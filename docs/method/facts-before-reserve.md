@@ -1,0 +1,29 @@
+# The facts checked before the blind reserve
+
+*Checked on 2026-11-21, from 18:18 to 18:30, by `date`, after the owner approved the plan with the rule that the promise closes before the blind reserve ([DECISIONS.md](../DECISIONS.md), decisions 16 and 25). One researcher (Sonnet 5.5, effort medium; [its brief](briefs/facts-before-reserve.md); 93 thousand tokens and 3 minutes, against an estimate of 100 to 150 thousand) brought the sources; the orchestrator downloaded each page again and checked each excerpt by code, in the page's body, and read the two PDFs itself, through macOS's PDFKit, because the researcher could not ([AGENTS.md](../../AGENTS.md), 4.7). What the plan does with each fact is in [PLAN.md](../PLAN.md), 2.2 and 4.1.*
+
+## 1. The alphanumeric CNPJ
+
+- **The weights, confirmed.** Serpro's document on the calculation, linked from Serpro's page on the alphanumeric CNPJ ([the PDF](https://www.serpro.gov.br/menu/noticias/videos/calculodvcnpjalfanaumerico.pdf), sha256 `7bb839f6c9beb968bd5bb67d31dd5db090d2333be55815759cfb293e639b4754`), gives the first digit's weights, "Peso 5 4 3 2 9 8 7 6 5 4 3 2", and the second's, "Peso 6 5 4 3 2 9 8 7 6 5 4 3 2", with the rule "Se o resto da divisão for igual a 1 ou 0, o primeiro dígito será igual a 0 (zero). Senão, o primeiro dígito será igual ao resultado de 11 – resto." Each character is worth its ASCII code minus 48. The orchestrator's code reproduced the document's worked example: the sums 459 and 424, the remainders 8 and 6, and the digits 3 and 5.
+- **The letters, confirmed: the 26 capitals.** The Receita Federal's questions and answers on the alphanumeric CNPJ ([the PDF](https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/cnpj/cnpj-alfanumerico.pdf), sha256 `c59ab587536ca22f634373cd6a0603afc834f286d3f557e60ad488f4e6264835`): "Poderá ser numerais de 0 a 9 e letras maiúsculas de A até Z", and "quaisquer uma das 26 letras de A até Z". Serpro's page says the same, in the news text but outside the page's `<main>` element: "qualquer das 12 primeiras posições poderá ser um número ou uma letra maiúscula". A secondary source quoted by the researcher, saying that some letters still waited for confirmation, could not be found in its page, and is not used.
+- **Already confirmed in the interview** (Q19): the module 11, the ASCII code minus 48, and the two check digits numeric ([the Receita's news](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2024/outubro/cnpj-tera-letras-e-numeros-a-partir-de-julho-de-2026), checked again).
+
+## 2. The six vendors' token prefixes
+
+| Vendor | The prefixes | The source, in the page's body | How |
+|---|---|---|---|
+| GitHub | `ghp_`, `github_pat_`, `gho_`, `ghu_`, `ghs_`, `ghr_` | [About authentication to GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github): its table of token prefixes | a table of the vendor |
+| Anthropic | `sk-ant-` | [Get an API key](https://platform.claude.com/docs/en/get-api-key): "The Console shows the full key, which starts with sk-ant-" | a sentence of the vendor |
+| OpenAI | `sk-proj-` | [a cookbook page of OpenAI's](https://developers.openai.com/cookbook/examples/agents_sdk/session_memory): its example sets the key to a value beginning with `sk-proj-` | an example of the vendor; counted for the prefix only (the owner) |
+| AWS | `AKIA`, `ASIA` | [IAM identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html): "AKIA Access key" and "ASIA Temporary (AWS STS) access key IDs use this prefix", in the page's `main-col-body` | a table of the vendor |
+| Slack | `xoxb-`, `xoxp-`, `xapp-` | [Tokens](https://docs.slack.dev/authentication/tokens): "Bot token strings begin with xoxb-", "User token strings begin with xoxp-", "App-level token strings begin with xapp-" | sentences of the vendor |
+| HubSpot | `pat-na1-` | [serverless functions](https://developers.hubspot.com/docs/apps/legacy-apps/private-apps/build-with-projects/serverless-functions) and [service keys](https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/account-service-keys): examples with the body masked | examples of the vendor; counted for the prefix only (the owner) |
+
+**The body's length is not confirmed** for any vendor, except Slack's: "User tokens created before August 2016 may have secrets with 6 or 10 characters instead of 32." So the length after each prefix is the kit's own rule ([PLAN.md](../PLAN.md), 2.2), and no case of the blind reserve sits at that edge.
+
+## 3. The phone's first digits
+
+- **In force today:** the Regulamento de Numeração, [Anatel's Resolution 749/2022](https://informacoes.anatel.gov.br/legislacao/resolucoes/2022/1641-resolucao-749). For a number of 8 digits: "“2” a “6”: Serviço Telefônico Fixo Comutado (STFC) e Serviço de Comunicação Multimídia (SCM)"; for one of 9: "“7”, "8" e “9”: Serviço Móvel Pessoal (SMP)".
+- **From 2027-03-01:** [Anatel's Resolution 777/2025](https://informacoes.anatel.gov.br/legislacao/resolucoes/2025/2022-resolucao-777), whose article 21 gives the regulation's article 11 a new text: for 8 digits, "“2” a “5”: Serviço Telefônico Fixo Comutado - STFC"; and for 9 digits, "“6”: Serviço de Comunicação Multimídia - SCM; b) "8" e “9”: Serviço Móvel Pessoal - SMP". Both articles carry the note "Este Artigo entrará em vigor em 1º de março de 2027."
+- **The owner's choice** (2026-11-21): the formatted phone follows both rules together, 8 digits starting with 2 to 6 and 9 digits starting with 6 to 9, so that no expected result of the reserve changes on 2027-03-01; the 11 bare digits keep only a valid DDD followed by 9 (the interview, E1).
+- Anatel's page of frequent questions, the earlier source, gives the older reading: "o 2, 3, 4, e 5, indicam que se trata de um telefone fixo".

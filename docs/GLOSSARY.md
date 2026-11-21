@@ -50,6 +50,7 @@
 | public corpus | three public Python repositories, pinned by commit and only read, on which the gate's alarms are counted per 1,000 files | real data (it is public code) |
 | alarm | a hit of the gate on the public corpus, where nobody looks at the value, so that a real person's datum and a false alarm count together | false alarm (there, it may not be false) |
 | context word | a word near bare digits, such as "cpf" or "tel", that the gate requires only if the alarm limit is passed ([PLAN.md](PLAN.md), 2.2) | keyword |
+| branch | one of the two versions of the rules of bare digits, without the context word and with it; P5 picks the one that holds, by the alarm count on the public corpus, and the choice freezes before P9 | variant, mode (the gate's modes are something else) |
 | near miss | a case one detail from a rule's edge, on either side, with its expected result: an address at example.com.br, which blocks, next to one at example.com, which passes | edge case (the method's axis is wider) |
 | review | the gate's third outcome, besides blocking and passing: a file it could not read in time, too big, binary or unreadable; it blocks, with the exit code 3 | skipped, undetermined |
 | trap file | a file built to stall the search; it has to end in review within 5 s | ReDoS file |
