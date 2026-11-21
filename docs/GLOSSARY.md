@@ -11,9 +11,9 @@
 | author | the agent that makes a change in its own worktree and delivers the patch, the expectation, the red run, the acceptance and the report (4.3) | owner (that is the person) |
 | reviewer | the agent that applies the author's patch in another worktree and reviews it blind (4.3) | auditor |
 | skeptic | the agent that checks each claim of a delivery against the literal excerpt of its source (4.4) | critic, validator |
-| checker | the single agent that checks a session's small changes, at the end (4.4) | reviewer (that is the role in 4.3) |
-| pre-flight | the read-only check, before a long round, of where it could stop for the wrong reason, come out inconclusive or be false by construction (4.5) | dry run (that is a run without effects) |
-| pre-mortem | imagining that a step that joins many pieces has already gone wrong, and writing the ready answers before it (4.5) | risk review |
+| checker | an agent that checks without being the skeptic or the reviewer: the single one for a session's small changes, at the end (4.4), or the read-only one of the pre-flight (4.5) | reviewer (that is the role in 4.3) |
+| pre-flight | the read-only check, before a long run (30 min or more) or a workflow with a ceiling of 1 h of agent time or more, of where the round could stop for the wrong reason, come out inconclusive or be false by construction (4.5) | dry run (that is a run without effects) |
+| pre-mortem | imagining that a step that depends on several pieces, or that is expensive to redo, has already gone wrong, and writing the ready answers before it (4.5) | risk review |
 | rehearsal merge | a merge done first in a throwaway worktree, so that the conflicts and the suite show up there, and not in the real one (4.5) | test merge (the suite is something else) |
 | piece | anything delivered with a promise: a module, a document, a page | component (only code), artifact |
 | threat model | what a piece promises, what it protects against and what stays out of it, written before and quoted in every brief | scope (narrower) |
