@@ -16,7 +16,7 @@ The gate's list, and what stays out of it, session records included. (to be fill
 
 ## How to run it, in one command
 
-On a clean clone, without credentials, installing the hook included. (to be filled)
+On a clean clone, without credentials, installing the hooks included. (to be filled)
 
 ## The main decision and what was discarded
 
@@ -24,7 +24,7 @@ Each with its reason in one line. (to be filled)
 
 ## The baseline and the result
 
-The kit, an open-source secret scanner and both together, on the same planted set; the mutants killed; the trap file. With how many runs and how many cases. (to be filled)
+The blind reserve's counts by type; the kit, gitleaks and both together, on the same sets; the false alarms on the clean set and the alarms on a public corpus; the mutants killed; the trap file. With how many runs and how many cases. (to be filled)
 
 ## Cost and time
 
@@ -40,7 +40,7 @@ How many agents, in which role; what the pre-flight, the pre-mortem and the skep
 
 ## The kit with agents
 
-The kit in a workflow with agents. Whether this section ships with the kit or later is to be decided in the plan. (to be decided)
+The kit in a workflow with agents: what runs, and the four steps of the script in one line, marked as planned ([decision 18](docs/DECISIONS.md)). (to be filled)
 
 ## What the AI wrote and what I decided
 

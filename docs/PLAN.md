@@ -1,0 +1,299 @@
+# Plan
+
+*Written on 2026-11-21, from 17:49, by `date`, after the plan's interview with the owner ([its record](method/plan-interview.md)). Before the owner saw it, its skeptic checked it, item by item, against that record ([AGENTS.md](../AGENTS.md), 4.4). Waiting for the owner's approval: no code before it ([STATUS.md](STATUS.md)).*
+
+The decisions, with the why, are in [DECISIONS.md](DECISIONS.md), from decision 6 on; this plan cites them by number and does not repeat their why. The terms are the [glossary's](GLOSSARY.md).
+
+## 1. The problem and the measure
+
+Whoever works with agents and publishes repositories decides, at each commit and each push, whether what leaves the machine is safe. The kit turns that decision into a rule that the code applies: it blocks what may be a secret or a personal datum, Brazilian documents included, before it reaches a repository.
+
+The numbers the README carries, each from a script and from one deterministic run, with the seed and the code's sha256 said (decision 14):
+- the blind reserve's count by type, from its single run, such as "9 of 10" (decision 16);
+- on the planted set, by type, what the kit catches, what gitleaks catches, and both together (decision 15);
+- the false alarms on the synthetic clean set, where every trap that passes has to give 0;
+- the alarms per 1,000 files on a public corpus;
+- the mutants killed, out of how many;
+- the trap file's outcome and time, and the time per commit and per file.
+
+The baseline is gitleaks, on the same sets. What the kit adds is the Brazilian personal data, the identity check and the owner's private terms. The kit has no AI model: the deletion test and the average of 5 runs ([AGENTS.md](../AGENTS.md), 7) do not apply, and the README says so.
+
+## 2. The pieces and the model of each one
+
+### 2.1 The gate
+
+- **What it promises:** to block the secrets and the personal data of the types in 2.2: in the content that goes into a commit (the index, not the working folder), in the commit message and in the file paths; at push time, in everything that leaves the machine; and, in the whole-repository mode, in every file of the tree and of the history, on every branch and tag, because a deleted file stays in the history.
+- **What it protects against:** a leak by carelessness, of a person or of an agent.
+- **What stays out:** section 6.
+- **What it cannot be asked for:** to stop `--no-verify`, which skips all three hooks. The hooks are a net against carelessness; the gate that counts is the whole-repository mode, before publishing (2.6); the CI catches, after a push, what came without the hooks (2.10).
+
+### 2.2 The rules, type by type (decision 10)
+
+Each rule reads the content, the commit message and the file paths; 2.6 says which mode reads what. "Bare" digits have no digit right before or after them.
+
+**The secrets** (step P4):
+
+| Type | It blocks | It passes |
+|---|---|---|
+| private key | a private-key block: a PEM, OpenSSH or PGP private-key header | — |
+| token | the formats of GitHub, Anthropic, OpenAI, AWS (the access key id), Slack and HubSpot, each format checked at its vendor's page in P4's expectation | the publishable key, made for the browser; the vendor's documentation marker |
+| password assignment | the keys `senha`, `password`, `passwd`, `pwd`, `token`, `secret`, `api_key`/`apikey`, `client_secret` and `aws_secret_access_key`, with `=` or `:`, and a literal value of 8 characters or more; a literal value is one between quotes, or one without quotes in a configuration file (`.env*`, `.ini`, `.yaml`/`.yml`, `.toml`, `.properties`, `.conf`) | an environment read (`os.environ`, `getenv`, `$VAR`, `${VAR}`); `<...>`; one repeated character; a bare name in code, which is a variable; the documentation markers: `changeme`, `change-me`, the `your-password-here` family ("your", a separator, and password, token, key or secret), a run of x's and a run of asterisks |
+| URL with credentials | a URL with a user and a password before its host | the same markers, as the password |
+| `.env` file | a file named `.env` or `.env.<anything>` | `.env.example`, `.env.sample` and `.env.template` |
+
+**The personal data** (step P5):
+
+| Type | It blocks | It passes |
+|---|---|---|
+| CPF | formatted (`NNN.NNN.NNN-NN`) or 11 bare digits, only with a valid check digit | the CPF of all-equal digits; a wrong check digit |
+| CNPJ, numeric | formatted (`NN.NNN.NNN/NNNN-NN`) or 14 bare digits, only with a valid check digit | 14 bare digits that form a valid date and time (`YYYYMMDDhhmmss`, from 1970 to 2099), even with a valid check digit: the accepted loss of section 6; a wrong check digit |
+| CNPJ, alphanumeric | formatted, with letters, or 14 bare characters with at least one letter and the last two numeric, only with a valid check digit: module 11, each character worth its ASCII code minus 48; the weights, and whether the letters are only capitals, are checked against the official text in P5's expectation | a wrong check digit |
+| the 11 bare digits | the label `cpf`, with a valid CPF check digit; the label `phone`, with a valid DDD followed by 9; one finding with both labels, when both hold | neither |
+| phone, formatted | with parentheses, a space, a hyphen or +55, and a valid DDD: the mobile (9 and eight digits) and the landline (eight digits, the first from 2 to 5) | a DDD outside the 67; 10 bare digits, shaped like a landline |
+| e-mail | any address | the reserved domains of RFC 2606 and RFC 6761: the top-level `.test`, `.example`, `.invalid` and `.localhost`, and `example.com`, `example.net` and `example.org`, with any subdomain of them; the exact strings of the identities list, in its own file and on identity trailer lines (2.8) |
+| home path | `/Users/<x>`, `/home/<x>` and a Windows drive's `Users\<x>` | the forms `<...>` and `$VAR`; the non-personal names `Shared` under `/Users/`, and `ubuntu`, `node`, `vscode` and `runner` under `/home/`, by a fixed list in the code |
+
+The DDDs are the 67 of Anatel's page of local areas: 11–19, 21, 22, 24, 27, 28, 31–35, 37, 38, 41–49, 51, 53–55, 61–69, 71, 73–75, 77, 79, 81–89 and 91–99. The portfolio's invented data are invalid by construction (a wrong check digit, a reserved domain, a DDD outside the list, such as 20, 23, 25, 26 or 29), so they need no exception. A real company's CNPJ that has to be in a repository goes to the exceptions list (2.7).
+
+**The context word** (decided beforehand, and applied by the measured number; decision 14). No context word is required at first. By the orchestrator's estimate, about 8 in 100 random 11-digit ids would be flagged, nearly all as phone numbers. If the rules of bare digits (11 and 14 digits), summed, give more than 1 alarm per 1,000 files on the public corpus (2.12), the bare digits start requiring a context word near them; formatted values never do. With commits of about 10 files, that limit is close to 1 commit in 100 blocked by mistake (estimate). The list of context words is fixed in P5's expectation, before the corpus is measured.
+
+**The owner's terms** (step P6): 2.5. **The identities** (step P6): 2.8.
+
+### 2.3 The engine (decision 8)
+
+- One child process lasts the whole scan and is reused from file to file, so that each file does not pay the start of Python. When a file passes its timeout of 2 s, the parent kills that child, sends the file to review and starts another child for the rest. The patterns have no catastrophic backtracking.
+- A file over 1 MiB, a binary file (a NUL byte in its first 8000 bytes, Git's own rule) and an unreadable file go to review too. Review blocks, with a message that says which limit was hit and what to do; the legitimate way out is an exception by the whole file's sha256 (2.7).
+- The time limits, said beforehand (estimate): a commit of 10 files within 1 s; one of 1,000 files within 10 s; the scan of a generated history of 1,000 commits within 60 s, reading each content once, by its hash; the trap file ends in review within 5 s. P2 measures the commits and the trap; P7 measures the history. If a limit is passed, the step stops, and the design goes back to the owner.
+
+### 2.4 The output and the exit codes (decision 9)
+
+- Each finding shows the file, the line and the type, never the value, and not even a masked excerpt.
+- A finding inside a file path shows the path with the hit replaced by `[<type>]`.
+- A private term is never printed, nor its length.
+- The exit codes: 0 clean; 1 blocked; 2 usage error (argparse's own); 3 review; 4 configuration error. Every hook blocks on any code other than 0.
+- The tests check the type, the line and the count of each finding, never only the exit code ([AGENTS.md](../AGENTS.md), 3.4).
+
+### 2.5 The private terms (decision 11)
+
+- Read from `~/.config/privacy-kit/private-terms.txt`, outside every repository. The tests point the kit at a fake list, by a flag, and never touch the owner's (section 9).
+- Matched as a substring, ignoring case and accents ("São Paulo" and "sao paulo" are the same term). A line that starts with `word:` matches only the whole word, from P6 on; until P6, no term carries the mark, because the manual check reads each line literally. Comment lines (`#`) and blank lines are ignored.
+- Read in the content, the commit message and the file paths.
+- The list missing: the check is off, and every run prints a line saying so. Present but empty or unreadable: review, which blocks. In a repository whose `.privacy-kit/config.toml` says `private_terms = "required"`, as every repository of the portfolio does, a missing list blocks too, and does not only warn. The CI runs with `--no-private-terms`, explicit and in view in the workflow file.
+- The only exception: the exact strings of the identities list pass inside the identities file and on identity trailer lines (2.8); anywhere else, a term blocks. The exceptions list never applies to a private term, because the hash of a short term breaks by dictionary, and the exception would expose the term; a term's hit goes away only by changing the text.
+
+### 2.6 The modes
+
+| Mode | When | What it reads |
+|---|---|---|
+| commit | the pre-commit hook | the index's content and paths; the effective identity (2.8) |
+| message | the commit-msg hook | the message, by every rule of 2.2 and by the terms; the identity trailers, by the identities list |
+| push | the pre-push hook | every commit that leaves the machine (its contents, paths, message, author and committer) and every annotated tag (its tagger and message) |
+| whole repository | by hand, before publishing, and in the CI | the tree and the history, on every branch and tag, each content once, by its hash; locally with the terms, in the CI without them |
+
+### 2.7 The exceptions list (decision 13)
+
+`.privacy-kit/exceptions.json`, in the repository: each exception with the path, the type, the sha256 of the matched excerpt (of the whole file, for a binary or oversize one) and the reason. It is narrow by construction: an exception matches one excerpt of one file. The CI reads it, and the whole-repository mode prints it whole, with the identities list, for the leak skeptic. It never applies to a private term. Without a way out like this, the only door left would be `--no-verify`.
+
+### 2.8 The identity check (decision 12)
+
+- **What it promises:** to refuse a commit, a push or a tag whose author, committer, tagger or identity trailer (`Signed-off-by:`, `Co-authored-by:`) is not an exact pair of name and e-mail on `.privacy-kit/identities`, one `Name <e-mail>` per line, in Git's format. Claude's pair is one more line; a new model in a trailer is a new line, in view in the diff.
+- **What it protects against:** a personal address in the history. Outside the repositories that set an identity of their own, Git signs with the owner's personal address.
+- **How:** the pre-commit checks the effective identity, `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT`; how `--author` and `--amend` show to it is checked by a test in P6's expectation (to be validated). The commit-msg checks the trailers. The pre-push checks the author and the committer of every commit that leaves, and the tagger of every annotated tag; it is the last barrier.
+- The exact strings of the identities file pass the e-mail rule and the private terms only in that file and on identity trailer lines.
+- **What stays out:** GitHub's own block, on in the owner's account since 2026-11-21, looks only at the author of a push's most recent commit; it is a partial layer (decision 21).
+
+### 2.9 The installer and the other repositories (decisions 7 and 23)
+
+- `kit install` installs the pre-commit, the commit-msg and the pre-push hooks. It refuses, with a clear message, when a hook already exists or `core.hooksPath` is set, and it never overwrites.
+- The hooks run the pinned installation of the machine folder, `~/.local/share/privacy-kit/venv/` (a non-editable install of a fixed commit), by the path of its Python, written into the hook; `.git/hooks` is not versioned, so the path does not leak. A hook that ran the working tree would block the commit of its own fix. The installation is updated by an explicit step, at the end of each closed step. If that Python is gone, the hook blocks with a clear message.
+- `kit status` fails if any of the three hooks is not the kit's.
+- The commits that agents make in worktrees go through the same hooks, which Git keeps in the repository's common folder (to be validated in P3, by a test).
+- The other repositories: on this machine, the same pinned installation serves them all; each repository's CI installs the kit from its public repository, by a tag (v1.0.0, in P10), checked by the commit's sha. Until the kit opens, no other repository of the portfolio exists.
+
+### 2.10 The CI
+
+GitHub Actions, on Ubuntu, with Python 3.13: the tests, run with `pytest --assert=plain` and without `--showlocals`, and the whole-repository mode, with `--no-private-terms`, on every push. It catches, after the push, what came without the hooks; with the repository public, what it catches is already out. While the repository is private, it draws from the $12 of monthly compute that GitHub Free includes; on a public repository, the standard runners are free. No macOS runner while the repository is private (its rate: to be validated); this is revisited when it opens. What stays out: the private terms.
+
+### 2.11 The stack (decision 6)
+
+Python 3.13 or newer: the floor is the version tested, and it goes down only with a CI that tests the lower one. Only the standard library at run time; pytest, at an exact version, in development. Tested on macOS (this machine) and on Linux (the CI); Windows stays out, because no test runs there.
+
+The layout: `src/privacy_kit/` (the kit), `tests/`, `evaluation/` (the generators, the reserve's reader, the corpus's manifest and the freeze file), `tools/` (the mutants, the check of deleted tests and the check of citations), `.privacy-kit/` (the identities, the exceptions and the configuration), `.github/workflows/` and `docs/`.
+
+### 2.12 The measure (decision 14; the support piece)
+
+- **What it promises:** to measure honestly. Every number of the README comes out of a script, and no planted value is ever printed or stored.
+- **What it protects against:** the false by construction, a 100% on a set written by whoever wrote the rules; and a valid CPF in a public log.
+- **The masked value** (decision 9): the type that carries each planted value in the tests. It does not inherit from `str`. The value comes out only through one explicit method, easy to find by a search. The assertions compare the type, the line and the count, never the text. The proof, in P0: a test that fails on purpose, run apart in a subprocess, and a script that checks that its output does not carry the planted value.
+- **The planted generator** (P1): per type, its values in the masked value, with the check digits computed by its own code, not by the detector's. It freezes by sha256 before any detector.
+- **The clean generator** (P1): from a seed, the files that must not alarm: ids, hashes, dates, UUIDs, base64, lock files, 14-digit timestamps, 14-character ids in capitals and digits, the container user folders and the documentation markers. It freezes with the planted one. Its report prints only counts and positions, never a value. Every trap that this plan says passes has to give 0 hits: a hit there is a defect, not a rate.
+- **The public corpus** (P1 chooses it, P5 measures it): three public Python repositories, of the same kind as the portfolio's projects, with no data dumps. The criterion is written in P1's expectation, before the choice. Each is pinned by commit, with its license and the downloaded archive's sha256. Together they hold at least about 10,000 files (estimate), so that the limit of 1 per 1,000 falls near 10 alarms, and not near 1 or 2, which jump by chance. They are downloaded as untrusted data into the machine folder (`corpus/`), and only read. Only counts are printed, never a position or a value: a hit there may be a real person's datum, so the count is of alarms, not of false alarms.
+- **The baseline** (P8; decision 15): gitleaks v8.30.1, the binary from its releases page, checked against that release's checksums file, in the machine folder (`gitleaks/`), with the owner's ok at the time. It runs on the generated sets in a temporary folder, with `--redact`, and a script checks that its report carries no value, since its README says "redact secrets from logs and stdout", not from the report.
+- **The mutants:** a list written by hand, in `tools/`. Each mutant switches off or swaps one rule and names the case that kills it; a script applies each one as a patch to a throwaway copy and checks that its case fails; a mutant killed by another case is a finding. No mutant in the production code, and no mutmut. The whole list runs once on the final tree (P9).
+- **The blind reserve:** section 4.
+
+### 2.13 The README (decision 18)
+
+- It claims only what runs; what is only described waits for the flagship or goes marked as planned.
+- "The kit with agents" ships with the kit: what runs (the gate on the commits made by agents, and the CI), and the four steps of the script (minimal access per agent, a read-only token where reading is enough, a log of the calls, a quick shutdown) in one line, marked as planned, pointing to the flagship.
+- The numbers come out of a script; the reserve's go as counts ("9 of 10"), not as percentages, which would make 10 cases look like more than they are.
+- What it does not catch: section 6.
+- Each example is written so that the gate passes it: a wrong check digit, a reserved domain, a DDD outside the list, `/home/<user>`, `<password>` or `changeme`; a migration name passes.
+- "How it was made" tells why the earlier attempt's reserve was archived (4.2).
+- A claim about a third party (the MEI, the regulator's lists, GitHub's layers) is checked at its source before it goes in.
+
+## 3. The steps (decision 24)
+
+Each step follows the cycle of [AGENTS.md](../AGENTS.md), 3: the expectation, in `docs/method/expectations/<step>.md`, with the clock's time; the red run; the minimum to green; the mutants; the whole suite green; one commit on `main`, whose message says why; and the report. The outputs go in `docs/method/<step>/`: `red.txt` (the red run), `acceptance.txt` (the suite and the mutants) and `report.md`, and a reviewer's findings in `review.md`. They pass through the gate like any file. No push without the owner's ok.
+
+The estimates are the orchestrator's. Each step's ceiling is 1.5 times the top of its estimate, in lines, in sessions or in agent tokens: a step that passes it stops, and the orchestrator says why (decision 19).
+
+| Step | What it delivers | Done when | Estimate | Agents |
+|---|---|---|---|---|
+| R | the blind reserve (section 4) | the coverage in PASS; the sha256 and the backup's date in DECISIONS.md; the agent's doubts turned into lines of this plan | half a session | the pre-flight; the reserve's agent; a second one, if the first is cut |
+| P0 | the skeleton: the `pyproject` (floor 3.13, pytest pinned); the `kit` command; the finding and the exit codes (2.4); the masked value and its proof; pytest with `--assert=plain`; the CI workflow, with the tests only; the mutants' script and the check of deleted tests; one detector that lives only in the tests, which proves the chain end to end and does not go into the kit | the suite green; the proof's script passes; the test detector's mutants killed | 300 to 450 lines; half a session to one | the checker |
+| P1 | the two generators; the counts' script; the freeze (a sha256 file and a test that fails when a frozen file changes); the reserve's reader, by the interface of 4.1, tested on a stand-in generator; the corpus's criterion, then its choice and download | the generators frozen before any detector's code; the corpus's manifest with its sha256 | 600 to 900 lines; 1.5 sessions | the checker |
+| P2 | the engine (2.3), the exceptions list (2.7) and the trap file | the limits of 2.3 met, on a commit of 10 and of 1,000 files | 400 to 600 lines; 1 session | the reviewer |
+| P3 | `kit install`, its refusals and `kit status` (2.9); the pinned installation; the hooks installed in this repository | every commit from here on goes through the hooks; the manual check goes on until P6 | 300 to 500 lines; 1 session | the reviewer |
+| P4 | the secrets of 2.2, the private key included | each rule with its cases and mutants; the formats checked at the vendors' pages | 400 to 600 lines; 1 session | the checker |
+| P5 | the personal data of 2.2; the corpus's measure, and the context word if the limit is passed | each rule with its cases and mutants; the alarm count on the corpus | 600 to 900 lines; 1.5 to 2 sessions | the reviewer |
+| P6 | the identity check (2.8); the private terms (2.5); the message mode; the manual check retired | the `--author` and `--amend` test; this repository with `private_terms = "required"` | 500 to 700 lines; 1 to 1.5 sessions | the reviewer |
+| P7 | the whole-repository mode (2.6); the CI running it without the terms | the generated history's limit met | 300 to 500 lines; 1 session | the reviewer |
+| P8 | the baseline (2.12), with the owner's ok for the binary | the table, by script; the report checked to carry no value | 200 to 300 lines; half a session | the checker |
+| P9 | the code freeze: the whole list of mutants on the final tree, the check of deleted tests over the whole range, the code's sha256; then the reserve's single run (4.1) | the results by type, as counts; each divergence with the owner's reason | 150 to 300 lines; 1 session | the reviewer |
+| P10 | the README; the whole-repository mode, locally, with the terms; the leak skeptic; with the owner's ok, the earlier repository renamed as an archive and this one opened; the tag v1.0.0; the reserve brought into the repository, through the gate; `kit status` in the portfolio's repositories | the definition of done of [AGENTS.md](../AGENTS.md), 12 | 200 to 400 lines; 1 to 1.5 sessions | the leak skeptic; the checker |
+
+The sum (estimate): 3,950 to 6,150 lines and 11.5 to 13.5 sessions, within the 10 to 14 sessions of decision 19 and the ceiling of about 4 weeks. The owner's time: 1 to 2 hours per step (the expectation, the report and the oks), 12 to 24 hours in the 4 weeks (estimate).
+
+The order's reasons: the reserve comes before P0, so that its agent sees no code by construction; the generators freeze in P1, before any detector; the hooks come in P3, so that the kit's own commits go through its gate from early on; the identity check and the terms come after the content's rules, which they reuse; and the code freezes in P9, before the reserve's single run.
+
+## 4. The blind reserve, with its pre-mortem
+
+### 4.1 The step (decision 16)
+
+- **Who writes it:** one agent, Opus 5.5 at effort max, passed explicitly, because an agent without an effort of its own inherits the session's. It goes right after the owner's 5-hour usage window resets, so that the limit does not cut it midway. It reads only this repository (this plan, [AGENTS.md](../AGENTS.md), [DECISIONS.md](DECISIONS.md), the [glossary](GLOSSARY.md) and the [interview's record](method/plan-interview.md)), and nothing of the attempt of 2026-11-17, neither its folder nor its GitHub repository. Before P0 the repository has no code, so the agent sees none by construction. Its brief goes in `docs/method/briefs/`, and a pre-flight checker (Opus 5.5, high, read only) reads it before the launch, because the agent's ceiling passes 1 hour ([AGENTS.md](../AGENTS.md), 4.5).
+- **Where it writes:** only in `~/.local/share/privacy-kit/reserve/`, type by type, as it closes each one, so that a cut does not lose everything.
+- **What it covers:**
+  - each type of 2.2, the identity check and the private terms: at least 10 cases that must block, 5 that must pass and 5 near misses, each with its expected result. A near miss sits one detail from a rule's edge, on either side, such as an address at example.com.br or at test.com, which block, next to one at example.com, which passes;
+  - about 5 review cases: too big, binary, slow;
+  - the places: the content, in several kinds of file (code, configuration, CSV, JSON, Markdown, a long minified line); the file path; the commit message; the identity of the author, of the committer and of a tag; and the trailers;
+  - the private terms, measured with a fake list that the generator itself brings; the owner's list never comes in;
+  - about 300 cases (estimate).
+- **The generator:** deterministic by the seed; the standard library only; no literal value, everything built at run time, so that its files pass the gate when they come into the repository. It also carries a self-check that compares each built case with its own expected result and prints only PASS or FAIL (section 9).
+- **The interface,** fixed here so that the reader is written in P1 without reading the reserve: `cases()` returns the cases' ids; `build(id)` returns the case, with the files (path and bytes), the commit message, the identities, the trailers and the fake terms list, and with the expected result: block, with the types and the lines; pass; or review. The reader wraps every value in the masked value.
+- **What it returns to the orchestrator:** only the files' names and each one's sha256; the total of cases; the PASS or FAIL of its coverage script (10, 5 and 5 per type) and of its self-check; the list of the paths it read; and its doubts, each as a question about a rule, with no example drawn from the cases. No case, no count per type, no example. Each doubt becomes a line of this plan before P0, valid for everything, and not an adjustment for one case. The orchestrator checks the sha256 by command.
+- **If it is cut,** by its ceiling of 90 minutes, by `date`, or by the usage window: a second agent, also without code, with the same model and effort, completes the coverage reading only what the first one wrote. The reserve freezes only with the coverage in PASS.
+- **The freeze:** each file's sha256, by command, into DECISIONS.md. Then the owner connects the Time Machine disk and runs a backup, and its date goes into DECISIONS.md next to the sha256.
+- **After it:** the owner sends `/usage`, and the account of the 4 weeks is redone by it (decision 19); the owner goes back to `/effort xhigh`; then P0.
+- **Until the code freezes (P9):** nobody reads it: not the orchestrator, not the owner, not a reviewer. It stays outside the repository, so that neither a search nor the gate's scan reads it by accident.
+- **The run, in P9:** a single run of the frozen code, by the reader. The reserve's generator runs isolated: the standard library, no network, a temporary folder, and nothing it produces is printed. The README's number is this first run's, by type, as counts. Each divergence gets a reason written by the owner, on this machine: a defect of the kit or of the generator. A defect of the generator is reported, not fixed in silence: the generator stays frozen, and a fixed one is a new version of the reserve, recorded. A run of the kit, fixed after looking at the divergences, on the same reserve, is marked "after seeing the reserve"; a new blind measure needs a new reserve. The divergences are never printed in the CI nor written to the repository.
+- **After the run, in P10:** the reserve comes into the repository, through the gate, with its sha256 matching DECISIONS.md.
+
+### 4.2 The earlier attempt's reserve (decision 17)
+
+It stays archived in the attempt of 2026-11-17, with no copy; its sha256 is in DECISIONS.md. It and that attempt's two files about it, the brief to its writer and its record, stay unread. The why: it never had a generator (its own README left one for a later step, which never existed), so whoever wrote one now would decide what it measures; and it measured that attempt's promise, which has changed. So there are no separation rules, no selector of its cases and no line for cases without a generator; the README shows the blind number by type, from the new reserve only, and its "How it was made" says why the earlier one left.
+
+### 4.3 The pre-mortem
+
+The step went wrong. Why, from the most likely, each with its ready answer and who decides:
+
+| # | Why it went wrong | The ready answer | Who decides |
+|---|---|---|---|
+| 1 | the agent is cut midway, by its ceiling or by the usage window | it wrote type by type; a second agent, without code, completes the coverage reading only what the first one wrote; no freeze before PASS | the orchestrator launches the second one, after telling the owner its model, effort and cost |
+| 2 | the coverage comes back FAIL | the same as 1 | the same |
+| 3 | the return leaks a case (an example in a doubt, a count per type) | stop; the orchestrator does not use the leaked part and records what appeared, the excerpt and its positions, as with line 50 of the earlier plan | the owner: whether the reserve still counts as blind, or a new one is written |
+| 4 | the agent read something outside this repository and its folder | its list of the paths it read shows it; then the same as 3 | the owner |
+| 5 | the generator has a defect, such as a "must block" case with a wrong check digit | its self-check should catch it before the freeze; if it shows only in the run, it is a divergence, reported as a defect of the generator (4.1) | the owner, in the divergence's reason |
+| 6 | a case does not fit the interface: it needs a Git operation the interface cannot describe | it comes back as a doubt about a rule; the interface widens in this plan before P0, for everything | the owner, with the plan's new line |
+| 7 | the reserve's folder is lost | the Time Machine backup, checked against the sha256 in DECISIONS.md; lost before the backup, it is written again, at the same cost | the owner |
+| 8 | someone reads it by accident before P9 | the orchestrator never searches the machine folder; if a read happens, what appeared is recorded | the owner, as in 3 |
+| 9 | the run shows many divergences that are defects of the generator | the blind number is weak, and the README says so, with the counts by reason | the owner |
+| 10 | R uses much more than its estimate | the `/usage` redoes the account of the 4 weeks, before P0 | the owner: cut the scope or stretch the time |
+
+**What can stop it midway, and what to do:** the usage window (the launch comes right after it resets); the ceiling of 90 minutes (the second agent); another session on this machine (the orchestrator asks the owner before the launch); the machine going to sleep (the owner keeps it awake during R).
+
+**The questions to the owner,** in one block: the interview answered them (Q20, Q26, Q27 and Q31 to Q35), and none is left.
+
+**What is already known about the step,** in one place:
+- Of the attempt of 2026-11-17, this session saw only: lines 37 to 49 and 51 to 61 of its plan's piece A, the promise called 2A; lines 81 to 89 of its plan's part C; its decisions 8 and 9; the README of its `evaluation/` folder, except its line 7; its `reserve.sha256`; and the names of its files. The sha256 of its reserve, computed without opening it, matches the recorded one.
+- Of line 50 of that plan, a command that showed the text around each "18" of the line printed these two excerpts, in Portuguese, as they appeared:
+
+  ```text
+    - *A nota de 18/11/2026, às 00h16, pelo `date`: esta 
+   posta em dia com os 8 casos da decisão 18, a pedido do dono, pro portão não faz
+  ```
+
+  In English: "the note of 18/11/2026, at 00:16, by `date`: this ..." and "... brought up to date with the 8 cases of decision 18, at the owner's request, so that the gate does not ...". That is 135 of the line's 182 characters: positions 0 to 54 and 64 to 143 were seen, and 55 to 63 and 144 to 181 were not. No case and no expected result appeared, and the owner judged it no breach of the blindness. Since then, a search in that attempt's files returns only line numbers (decision 22).
+- The owner does not recall having seen the earlier reserve's cases.
+- The earlier reserve had 113 cases, written blind and frozen on 2026-11-17 at 23:17 (the projects' decision, 4.1), and never had a generator.
+- What failed before in similar steps: the earlier reserve was written blind, but its measure depended on a generator not yet written, and so it was archived; and the base's skeptic used 211 thousand tokens against an estimate of 80 to 150 thousand ([skeptic/base.md](method/skeptic/base.md)): the agents' estimates run low.
+
+## 5. The cost (decision 19)
+
+| Agent | Model and effort | When | Estimate, in tokens |
+|---|---|---|---|
+| the plan's skeptic | Opus 5.5, high | before the owner sees the plan | 150 to 300 thousand |
+| R's pre-flight | Opus 5.5, high | before the reserve's agent | 60 to 120 thousand |
+| the reserve's agent | Opus 5.5, max | R | 150 to 300 thousand |
+| a second reserve agent, only if the first is cut | Opus 5.5, max | R | up to 150 to 300 thousand |
+| the blind reviewer, 6 times | Opus 5.5, high | P2, P3, P5, P6, P7, P9 | 480 to 900 thousand |
+| the checker of the small changes, at each session's close, 12 to 14 times | Sonnet 5.5, high | each session | 360 to 840 thousand |
+| the leak skeptic | Opus 5.5, max | P10 | 250 to 400 thousand |
+
+**The sum, recounted (estimate):** from 1.45 to 2.86 million tokens without the second reserve agent, and up to 3.16 million with it. That passes the 1.0 to 1.8 million of the interview (Q28), and its top passes the ceiling of 2.5 million. The interview's sum left out the plan's skeptic and R's pre-flight, counted fewer checkers than one per session, and had the leak skeptic at high, not max; and the base's skeptic passed its own estimate by 40%. **The ceiling is the owner's call, at the approval:** raise it to 3.2 million and keep every check; or keep 2.5 million and have the reviewer's brief also cover its session's small changes, instead of a separate checker in the sessions that have a reviewer (then 6 to 8 checkers, 180 to 480 thousand, and the sum 1.27 to 2.50 million).
+
+- **The main session:** 11.5 to 13.5 sessions (section 3), at `/effort xhigh`, and at max for the plan and for R.
+- **The owner's usage windows:** the tokens do not say how many windows they eat; after the reserve's agent, the owner sends `/usage`, and the account of the 4 weeks is redone by it.
+- **Money:** none on the API, because the kit has no AI; gitleaks is free; the CI fits in the $12 included while the repository is private, and is free once it is public.
+- **The stop rule:** a step past 1.5 times the top of its estimate stops, and the orchestrator says why.
+
+## 6. What the kit does not catch (the README's list, first version; decision 18)
+
+- the deliberate bypass: `--no-verify`, which skips the three hooks; a text in base64, or obfuscated; a secret split over several lines or strings;
+- a name and an address in free text, which have no reliable pattern;
+- the content of an image, a PDF or a binary: it goes to review, but is not read;
+- the session records: the kit has no session extractor, because no session transcript is published;
+- Windows, because no test runs there;
+- the private terms in the CI, which does not have the list;
+- the tokens outside the six vendors' formats: the others are the baseline's job;
+- the data invalid by construction (a wrong check digit, a reserved domain, a DDD outside the list), on purpose;
+- the landline written as ten bare digits;
+- a real CNPJ shaped like a date and time, written as 14 bare digits: the accepted loss, about 1 in 2,000 real CNPJs (estimate);
+- other countries' documents;
+- changing a leaked key, or rewriting a history already published: the kit finds them, but neither changes nor rewrites;
+- GitHub's layers, which are partial: its block looks only at the author of a push's most recent commit, and its secret scanning holds only on a public repository, and only for vendor keys.
+
+## 7. What lives outside the repository
+
+- **The machine folder,** `~/.local/share/privacy-kit/`, in the Time Machine: `venv/`, the pinned installation; `gitleaks/`, the baseline's binary; `reserve/`, the blind reserve, until P10; and `corpus/`, the public corpus (section 9).
+- **The owner's private terms list,** `~/.config/privacy-kit/private-terms.txt`, used only through the check's command, never opened nor printed.
+- **The attempt of 2026-11-17,** read only: nothing there is changed, moved or deleted. Its GitHub repository is never overwritten; it is renamed as an archive in P10, with the owner's ok, and deleted only with the owner's yes.
+- **The planning documents,** with notes only with the owner's ok, the previous version kept apart: the projects' decision, 4.1, gets the floor of 3.13 for the four repositories and the earlier reserve archived.
+- **The next session's prompt.**
+
+## 8. To be validated inside the steps
+
+- the alphanumeric CNPJ's weights, and whether its letters are only capitals: the official text, in P5's expectation;
+- the six vendors' token formats, at each vendor's page, in P4's expectation;
+- that the MEI's CNPJ may point to a person, at its source, before the README says it;
+- how `--author` and `--amend` show to `git var` inside the pre-commit: a test, in P6;
+- whether the worktrees share the hooks: a test, in P3;
+- whether gitleaks' `--redact` also covers its report file: a script, in P8;
+- the landline's first digits, again, in P5's expectation, because Anatel's questions page is old;
+- the macOS runner's rate, before any macOS runner in the CI.
+
+## 9. What this plan adds beyond the interview
+
+Each one can be changed at the approval:
+- the plan's draft got a commit before its skeptic, and the fixes get a second one, so that the previous version stays in Git ([AGENTS.md](../AGENTS.md), 4.4);
+- the per-repository setting lives in `.privacy-kit/config.toml`;
+- the public corpus lives in the machine folder, as a fourth part, `corpus/`;
+- a flag points the kit at another terms list, so that no test touches the owner's;
+- the freeze is a committed sha256 file, with a test that fails when a frozen file changes, so that the code decides;
+- the planted generator computes the check digits with its own code, not the detector's;
+- the reserve's reader is written in P1, and tested on a stand-in generator of the same interface, written by the orchestrator;
+- R's pre-flight, because the reserve agent's ceiling passes 1 hour;
+- the reserve's generator carries a self-check, PASS or FAIL only, and the agent returns the list of the paths it read;
+- each step's outputs go in `docs/method/<step>/`;
+- the check of deleted tests and the mutants' script come in P0, so that every step uses them;
+- the cost recount and its question (section 5).
