@@ -1,6 +1,6 @@
 # Status
 
-*Where we are, the next step and what is waiting for the owner ([AGENTS.md](../AGENTS.md), section 5). Updated on 2026-11-21, at 20:37, by `date`.*
+*Where we are, the next step and what is waiting for the owner ([AGENTS.md](../AGENTS.md), section 5). Updated on 2026-11-21, at 20:56, by `date`.*
 
 ## Where we are: the plan, approved, with the promise closed before the blind reserve
 
@@ -13,7 +13,7 @@
 
 1. The reserve agent's brief, in `docs/method/briefs/`, with the promise it attacks and what stays out of its cases ([PLAN.md](PLAN.md), 4.1).
 2. Its pre-flight: one checker, Opus 5.5, effort high, read only.
-3. The launch, right after the owner's 5-hour usage window resets, at effort max; then the freeze, the compressed copy in iCloud Drive (this machine has no Time Machine disk; decision 16, its note), the owner's `/usage`, the return to `/effort xhigh`, and P0.
+3. The launch, right after the owner's 5-hour usage window resets, at effort max; then the freeze, the compressed copy in a folder of its own in iCloud Drive, with its upload checked (this machine has no Time Machine disk; decision 16, its notes), the owner's `/usage`, the return to `/effort xhigh`, and P0.
 
 ## What is waiting for the owner
 
