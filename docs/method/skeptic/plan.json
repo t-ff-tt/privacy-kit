@@ -1,0 +1,651 @@
+{
+ "checked": [
+  "docs/method/plan-interview.md",
+  "docs/PLAN.md",
+  "docs/DECISIONS.md",
+  "AGENTS.md (section 11.4 to 12, lines 340-399)",
+  "docs/GLOSSARY.md",
+  "docs/STATUS.md",
+  "docs/START-HERE.md",
+  "README.md",
+  "docs/method/README.md"
+ ],
+ "coverage": [
+  {
+   "item": "A1",
+   "status": "present",
+   "plan": "docs/PLAN.md:99",
+   "plan_excerpt": "to refuse a commit, a push or a tag whose author, committer, tagger or identity trailer",
+   "note": "The GitHub step: PLAN.md:103 names only the push block; both settings are in DECISIONS.md:115 (decision 21), which PLAN.md:103 cites."
+  },
+  {
+   "item": "A2",
+   "status": "present",
+   "plan": "docs/PLAN.md:107",
+   "plan_excerpt": "It refuses, with a clear message, when a hook already exists or `core.hooksPath` is set, and it never overwrites.",
+   "note": "--no-verify and the whole history, every branch and tag: PLAN.md:25 and :28."
+  },
+  {
+   "item": "A3",
+   "status": "present",
+   "plan": "docs/PLAN.md:65",
+   "plan_excerpt": "Review blocks, with a message that says which limit was hit and what to do",
+   "note": ""
+  },
+  {
+   "item": "A4",
+   "status": "present",
+   "plan": "docs/PLAN.md:119",
+   "plan_excerpt": "Python 3.13 or newer: the floor is the version tested, and it goes down only with a CI that tests the lower one.",
+   "note": ""
+  },
+  {
+   "item": "A5",
+   "status": "present",
+   "plan": "docs/PLAN.md:51",
+   "plan_excerpt": "| the 11 bare digits | the label `cpf`, with a valid CPF check digit; the label `phone`, with a valid DDD followed by 9; one finding with both labels, when both hold | neither |",
+   "note": ""
+  },
+  {
+   "item": "A6",
+   "status": "superseded",
+   "plan": "docs/PLAN.md:194",
+   "plan_excerpt": "So there are no separation rules, no selector of its cases and no line for cases without a generator",
+   "note": "Superseded by Q26; the plan does not carry it as live."
+  },
+  {
+   "item": "A7",
+   "status": "present",
+   "plan": "docs/PLAN.md:137",
+   "plan_excerpt": "It claims only what runs; what is only described waits for the flagship or goes marked as planned.",
+   "note": ""
+  },
+  {
+   "item": "B0",
+   "status": "present",
+   "plan": "docs/PLAN.md:226",
+   "plan_excerpt": "Since then, a search in that attempt's files returns only line numbers (decision 22).",
+   "note": "The excerpts are at PLAN.md:221-224. A script found they are 55 and 80 characters long, which matches the seen positions 0-54 and 64-143."
+  },
+  {
+   "item": "B1",
+   "status": "superseded",
+   "plan": "docs/PLAN.md:194",
+   "plan_excerpt": "the README shows the blind number by type, from the new reserve only",
+   "note": "Superseded by Q26; no separate measure is carried."
+  },
+  {
+   "item": "B2",
+   "status": "present",
+   "plan": "docs/PLAN.md:42",
+   "plan_excerpt": "| `.env` file | a file named `.env` or `.env.<anything>` | `.env.example`, `.env.sample` and `.env.template` |",
+   "note": "The all-equal CPF is at PLAN.md:48, and the publishable key and the vendor's marker at :39. The three exempt names go beyond the record's \"except the examples\" (see S-07)."
+  },
+  {
+   "item": "B3",
+   "status": "present",
+   "plan": "docs/PLAN.md:102",
+   "plan_excerpt": "The exact strings of the identities file pass the e-mail rule and the private terms only in that file and on identity trailer lines.",
+   "note": ""
+  },
+  {
+   "item": "B4",
+   "status": "present",
+   "plan": "docs/PLAN.md:95",
+   "plan_excerpt": "The CI reads it, and the whole-repository mode prints it whole, with the identities list, for the leak skeptic.",
+   "note": ""
+  },
+  {
+   "item": "B5",
+   "status": "present",
+   "plan": "docs/PLAN.md:90",
+   "plan_excerpt": "| push | the pre-push hook | every commit that leaves the machine (its contents, paths, message, author and committer) and every annotated tag (its tagger and message) |",
+   "note": "The CI after the push: PLAN.md:115. The refusal: :107."
+  },
+  {
+   "item": "B6",
+   "status": "present",
+   "plan": "docs/PLAN.md:119",
+   "plan_excerpt": "Python 3.13 or newer: the floor is the version tested, and it goes down only with a CI that tests the lower one.",
+   "note": ""
+  },
+  {
+   "item": "B7",
+   "status": "present",
+   "plan": "docs/PLAN.md:129",
+   "plan_excerpt": "the files that must not alarm: ids, hashes, dates, UUIDs, base64, lock files",
+   "note": ""
+  },
+  {
+   "item": "B8",
+   "status": "present",
+   "plan": "docs/PLAN.md:138",
+   "plan_excerpt": "\"The kit with agents\" ships with the kit: what runs (the gate on the commits made by agents, and the CI)",
+   "note": ""
+  },
+  {
+   "item": "B9",
+   "status": "present",
+   "plan": "docs/PLAN.md:119",
+   "plan_excerpt": "Windows stays out, because no test runs there.",
+   "note": ""
+  },
+  {
+   "item": "C1",
+   "status": "superseded",
+   "plan": "docs/PLAN.md:194",
+   "plan_excerpt": "So there are no separation rules",
+   "note": "Superseded by Q26; not carried as live."
+  },
+  {
+   "item": "C3",
+   "status": "present",
+   "plan": "docs/PLAN.md:82",
+   "plan_excerpt": "The only exception: the exact strings of the identities list pass inside the identities file and on identity trailer lines (2.8); anywhere else, a term blocks.",
+   "note": ""
+  },
+  {
+   "item": "C5",
+   "status": "present",
+   "plan": "docs/PLAN.md:264",
+   "plan_excerpt": "its secret scanning holds only on a public repository, and only for vendor keys.",
+   "note": ""
+  },
+  {
+   "item": "C6",
+   "status": "present",
+   "plan": "docs/PLAN.md:271",
+   "plan_excerpt": "the projects' decision, 4.1, gets the floor of 3.13 for the four repositories and the earlier reserve archived.",
+   "note": ""
+  },
+  {
+   "item": "C7",
+   "status": "present",
+   "plan": "docs/PLAN.md:129",
+   "plan_excerpt": "Its report prints only counts and positions, never a value.",
+   "note": "The freeze before the code: PLAN.md:128-129."
+  },
+  {
+   "item": "C9",
+   "status": "present",
+   "plan": "docs/PLAN.md:256",
+   "plan_excerpt": "- Windows, because no test runs there;",
+   "note": ""
+  },
+  {
+   "item": "D1",
+   "status": "present",
+   "plan": "docs/PLAN.md:99",
+   "plan_excerpt": "Claude's pair is one more line; a new model in a trailer is a new line, in view in the diff.",
+   "note": ""
+  },
+  {
+   "item": "D2",
+   "status": "present",
+   "plan": "docs/PLAN.md:127",
+   "plan_excerpt": "It does not inherit from `str`. The value comes out only through one explicit method, easy to find by a search.",
+   "note": "(b) is at PLAN.md:115, (c) at :127 and (d) at :70."
+  },
+  {
+   "item": "D3",
+   "status": "present",
+   "plan": "docs/PLAN.md:101",
+   "plan_excerpt": "the pre-commit checks the effective identity, `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT`",
+   "note": ""
+  },
+  {
+   "item": "Q1",
+   "status": "present",
+   "plan": "docs/PLAN.md:154",
+   "plan_excerpt": "one detector that lives only in the tests, which proves the chain end to end and does not go into the kit",
+   "note": "The private key moves to P4: PLAN.md:34/38. The manual check until P6: :157, consistent with Q24."
+  },
+  {
+   "item": "Q2",
+   "status": "present",
+   "plan": "docs/PLAN.md:108",
+   "plan_excerpt": "The hooks run the pinned installation of the machine folder, `~/.local/share/privacy-kit/venv/` (a non-editable install of a fixed commit)",
+   "note": ""
+  },
+  {
+   "item": "Q3",
+   "status": "present",
+   "plan": "docs/PLAN.md:79",
+   "plan_excerpt": "A line that starts with `word:` matches only the whole word, from P6 on",
+   "note": "Never printing a term nor its length: PLAN.md:72. Content, message and paths: :80."
+  },
+  {
+   "item": "Q4",
+   "status": "present",
+   "plan": "docs/PLAN.md:81",
+   "plan_excerpt": "The list missing: the check is off, and every run prints a line saying so. Present but empty or unreadable: review, which blocks.",
+   "note": ""
+  },
+  {
+   "item": "Q5",
+   "status": "present",
+   "plan": "docs/PLAN.md:95",
+   "plan_excerpt": "each exception with the path, the type, the sha256 of the matched excerpt (of the whole file, for a binary or oversize one) and the reason.",
+   "note": ""
+  },
+  {
+   "item": "Q6",
+   "status": "present",
+   "plan": "docs/PLAN.md:73",
+   "plan_excerpt": "The exit codes: 0 clean; 1 blocked; 2 usage error (argparse's own); 3 review; 4 configuration error.",
+   "note": ""
+  },
+  {
+   "item": "Q7",
+   "status": "partial",
+   "plan": "docs/PLAN.md:64",
+   "plan_excerpt": "When a file passes its timeout of 2 s, the parent kills that child, sends the file to review and starts another child for the rest.",
+   "note": "Q7 says \"the numbers are estimates, measured in P2 on the kit's repository\". PLAN.md:64-65 gives the 2 s and the 1 MiB without the estimate mark and without the measure on the kit's repository; only the time limits at :66 are marked. See S-05."
+  },
+  {
+   "item": "Q8",
+   "status": "present",
+   "plan": "docs/PLAN.md:58",
+   "plan_excerpt": "If the rules of bare digits (11 and 14 digits), summed, give more than 1 alarm per 1,000 files on the public corpus (2.12)",
+   "note": ""
+  },
+  {
+   "item": "Q9",
+   "status": "present",
+   "plan": "docs/PLAN.md:56",
+   "plan_excerpt": "A real company's CNPJ that has to be in a repository goes to the exceptions list (2.7).",
+   "note": "Blocks with a valid check digit: PLAN.md:49. The MEI: :143 and :278."
+  },
+  {
+   "item": "Q10",
+   "status": "present",
+   "plan": "docs/PLAN.md:39",
+   "plan_excerpt": "the formats of GitHub, Anthropic, OpenAI, AWS (the access key id), Slack and HubSpot, each format checked at its vendor's page in P4's expectation",
+   "note": "The baseline's job: PLAN.md:258."
+  },
+  {
+   "item": "Q11",
+   "status": "present",
+   "plan": "docs/PLAN.md:40",
+   "plan_excerpt": "with `=` or `:`, and a literal value of 8 characters or more",
+   "note": "The URL: PLAN.md:41. The home path: :54."
+  },
+  {
+   "item": "Q12",
+   "status": "present",
+   "plan": "docs/PLAN.md:132",
+   "plan_excerpt": "a mutant killed by another case is a finding. No mutant in the production code, and no mutmut.",
+   "note": ""
+  },
+  {
+   "item": "Q13",
+   "status": "present",
+   "plan": "docs/PLAN.md:115",
+   "plan_excerpt": "No macOS runner while the repository is private (its rate: to be validated); this is revisited when it opens.",
+   "note": ""
+  },
+  {
+   "item": "Q14",
+   "status": "present",
+   "plan": "docs/PLAN.md:119",
+   "plan_excerpt": "Only the standard library at run time; pytest, at an exact version, in development.",
+   "note": ""
+  },
+  {
+   "item": "Q15",
+   "status": "partial",
+   "plan": "docs/PLAN.md:17",
+   "plan_excerpt": "- the trap file's outcome and time, and the time per commit and per file.",
+   "note": "Missing: \"the time per commit and per file is measured on the kit's repository\". See S-06. The rest is at PLAN.md:11 and :19."
+  },
+  {
+   "item": "Q16",
+   "status": "present",
+   "plan": "docs/PLAN.md:103",
+   "plan_excerpt": "GitHub's own block, on in the owner's account since 2026-11-21, looks only at the author of a push's most recent commit",
+   "note": "The \"Keep my email addresses private\" setting is in DECISIONS.md:115 only."
+  },
+  {
+   "item": "Q17",
+   "status": "present",
+   "plan": "docs/PLAN.md:218",
+   "plan_excerpt": "Of the attempt of 2026-11-17, this session saw only:",
+   "note": ""
+  },
+  {
+   "item": "Q18",
+   "status": "present",
+   "plan": "docs/PLAN.md:131",
+   "plan_excerpt": "gitleaks v8.30.1, the binary from its releases page, checked against that release's checksums file",
+   "note": ""
+  },
+  {
+   "item": "Q19",
+   "status": "present",
+   "plan": "docs/PLAN.md:50",
+   "plan_excerpt": "only with a valid check digit: module 11, each character worth its ASCII code minus 48",
+   "note": "The weights and capitals: PLAN.md:276."
+  },
+  {
+   "item": "Q20",
+   "status": "present",
+   "plan": "docs/PLAN.md:177",
+   "plan_excerpt": "A near miss sits one detail from a rule's edge, on either side, such as an address at example.com.br or at test.com",
+   "note": "The agent writes the generator, at max: PLAN.md:174 and :182."
+  },
+  {
+   "item": "Q21",
+   "status": "present",
+   "plan": "docs/PLAN.md:56",
+   "plan_excerpt": "The DDDs are the 67 of Anatel's page of local areas",
+   "note": "A script counted the listed ranges: 67. The domains: PLAN.md:53. The old questions page: :282."
+  },
+  {
+   "item": "Round 1, adjustment to Q8, Q9, Q11 and Q19",
+   "status": "present",
+   "plan": "docs/PLAN.md:129",
+   "plan_excerpt": "14-digit timestamps, 14-character ids in capitals and digits, the container user folders and the documentation markers",
+   "note": "Blocks or passes: PLAN.md:40, 49, 50 and 54. How to write an example: :141."
+  },
+  {
+   "item": "Round 1, adjustment to Q17 and Q20",
+   "status": "present",
+   "plan": "docs/PLAN.md:177",
+   "plan_excerpt": "each type of 2.2, the identity check and the private terms: at least 10 cases that must block, 5 that must pass and 5 near misses",
+   "note": "Its first list is superseded by Q26 and not carried. The second part, the reserve covering every type of the final plan, is present."
+  },
+  {
+   "item": "Q22",
+   "status": "present",
+   "plan": "docs/PLAN.md:130",
+   "plan_excerpt": "Only counts are printed, never a position or a value: a hit there may be a real person's datum, so the count is of alarms, not of false alarms.",
+   "note": ""
+  },
+  {
+   "item": "Q23",
+   "status": "present",
+   "plan": "docs/PLAN.md:66",
+   "plan_excerpt": "a commit of 10 files within 1 s; one of 1,000 files within 10 s; the scan of a generated history of 1,000 commits within 60 s",
+   "note": ""
+  },
+  {
+   "item": "Q24",
+   "status": "present",
+   "plan": "docs/PLAN.md:79",
+   "plan_excerpt": "until P6, no term carries the mark, because the manual check reads each line literally.",
+   "note": ""
+  },
+  {
+   "item": "Q25",
+   "status": "present",
+   "plan": "docs/PLAN.md:49",
+   "plan_excerpt": "14 bare digits that form a valid date and time (`YYYYMMDDhhmmss`, from 1970 to 2099), even with a valid check digit",
+   "note": "The loss in the list: PLAN.md:261. The markers: :40. The folders: :54."
+  },
+  {
+   "item": "Q26",
+   "status": "present",
+   "plan": "docs/PLAN.md:194",
+   "plan_excerpt": "It stays archived in the attempt of 2026-11-17, with no copy; its sha256 is in DECISIONS.md.",
+   "note": ""
+  },
+  {
+   "item": "Q27",
+   "status": "present",
+   "plan": "docs/PLAN.md:189",
+   "plan_excerpt": "a new blind measure needs a new reserve. The divergences are never printed in the CI nor written to the repository.",
+   "note": ""
+  },
+  {
+   "item": "Q28",
+   "status": "partial",
+   "plan": "docs/PLAN.md:241",
+   "plan_excerpt": "| the leak skeptic | Opus 5.5, max | P10 | 250 to 400 thousand |",
+   "note": "Missing from PLAN.md: \"a pre-flight with an agent only if a run passes 30 minutes; P9's pre-mortem is the orchestrator's, without an agent\" (S-02). Also missing: the reviewer's \"read only, in a worktree of its own, applying the patch by its sha256\" (S-03) and the leak skeptic's \"read only\" (S-04). PLAN.md:166 cites the 10 to 14 sessions to decision 19, which does not carry them (S-01)."
+  },
+  {
+   "item": "Q29",
+   "status": "present",
+   "plan": "docs/PLAN.md:252",
+   "plan_excerpt": "- the deliberate bypass: `--no-verify`, which skips the three hooks; a text in base64, or obfuscated; a secret split over several lines or strings;",
+   "note": "All 12 items of Q29 and the loss of Q25 are at PLAN.md:252-264."
+  },
+  {
+   "item": "Q30",
+   "status": "present",
+   "plan": "docs/PLAN.md:111",
+   "plan_excerpt": "each repository's CI installs the kit from its public repository, by a tag (v1.0.0, in P10), checked by the commit's sha.",
+   "note": ""
+  },
+  {
+   "item": "Q31",
+   "status": "present",
+   "plan": "docs/PLAN.md:174",
+   "plan_excerpt": "and nothing of the attempt of 2026-11-17, neither its folder nor its GitHub repository.",
+   "note": "\"cited by file and line\" is not said in PLAN.md:174; the method's 4.2 asks for it in every brief anyway."
+  },
+  {
+   "item": "Q32",
+   "status": "present",
+   "plan": "docs/PLAN.md:186",
+   "plan_excerpt": "Then the owner connects the Time Machine disk and runs a backup, and its date goes into DECISIONS.md next to the sha256.",
+   "note": "The folder: PLAN.md:268. Only reserve/ is written: :175. Into the repository in P10: :190."
+  },
+  {
+   "item": "Q33",
+   "status": "present",
+   "plan": "docs/PLAN.md:139",
+   "plan_excerpt": "the reserve's go as counts (\"9 of 10\"), not as percentages",
+   "note": "The coverage: PLAN.md:177-182. The rough count is 14 types x 20 + 5 = 285, close to the plan's \"about 300\"."
+  },
+  {
+   "item": "Q34",
+   "status": "present",
+   "plan": "docs/PLAN.md:183",
+   "plan_excerpt": "`cases()` returns the cases' ids; `build(id)` returns the case",
+   "note": "The return: PLAN.md:184."
+  },
+  {
+   "item": "Q35",
+   "status": "present",
+   "plan": "docs/PLAN.md:185",
+   "plan_excerpt": "a second agent, also without code, with the same model and effort, completes the coverage reading only what the first one wrote.",
+   "note": "The window and writing type by type: PLAN.md:174-175. The cost: :237."
+  },
+  {
+   "item": "E1",
+   "status": "present",
+   "plan": "docs/PLAN.md:38",
+   "plan_excerpt": "| private key | a private-key block: a PEM, OpenSSH or PGP private-key header | — |",
+   "note": "The rest of E1 is at PLAN.md:48-52."
+  },
+  {
+   "item": "E2",
+   "status": "present",
+   "plan": "docs/PLAN.md:81",
+   "plan_excerpt": "a missing list blocks too, and does not only warn.",
+   "note": ""
+  },
+  {
+   "item": "E3",
+   "status": "present",
+   "plan": "docs/PLAN.md:184",
+   "plan_excerpt": "Each doubt becomes a line of this plan before P0, valid for everything, and not an adjustment for one case.",
+   "note": ""
+  },
+  {
+   "item": "E4",
+   "status": "present",
+   "plan": "docs/PLAN.md:189",
+   "plan_excerpt": "A defect of the generator is reported, not fixed in silence",
+   "note": ""
+  },
+  {
+   "item": "E5",
+   "status": "present",
+   "plan": "docs/PLAN.md:248",
+   "plan_excerpt": "- **The stop rule:** a step past 1.5 times the top of its estimate stops, and the orchestrator says why.",
+   "note": "Also at PLAN.md:149. The list: section 6."
+  },
+  {
+   "item": "E6",
+   "status": "present",
+   "plan": "docs/PLAN.md:235",
+   "plan_excerpt": "| the plan's skeptic | Opus 5.5, high | before the owner sees the plan | 150 to 300 thousand |",
+   "note": "See S-13 on the past tense at PLAN.md:3."
+  },
+  {
+   "item": "E7",
+   "status": "present",
+   "plan": "docs/PLAN.md:187",
+   "plan_excerpt": "the owner goes back to `/effort xhigh`; then P0.",
+   "note": ""
+  }
+ ],
+ "findings": [
+  {
+   "id": "S-01",
+   "severity": "medium",
+   "file": "docs/DECISIONS.md",
+   "text_excerpt": "- What was discarded, and why: a reviewer on every step; the leak skeptic at high.",
+   "source": "docs/method/plan-interview.md:112",
+   "source_excerpt": "the agents' sum, from 1.0 to 1.8 million tokens (estimate), with a ceiling of 2.5 million; the main session counted in sessions, from 10 to 14 (estimate)",
+   "problem": "Decision 19 records Q28 without its numbers. It never states the 1.0 to 1.8 million sum or the 10 to 14 sessions, and names the 2.5 million ceiling only in passing at DECISIONS.md:107. Yet PLAN.md:166 cites \"the 10 to 14 sessions of decision 19\", a cross-reference to something decision 19 does not carry. It also leaves out Q28's pre-flight rule and P9's pre-mortem (DECISIONS.md has no match for \"pre-mortem\" or \"30 minutes\"). This edit fixes the cross-reference at PLAN.md:166 too.",
+   "new_text": "- The numbers the owner approved in the interview (estimate): the agents' sum, 1.0 to 1.8 million tokens, with a ceiling of 2.5 million; the main session, 10 to 14 sessions, within the 4 weeks. A pre-flight with an agent only for a run that passes 30 minutes; P9's pre-mortem is the orchestrator's, without an agent.\n- What was discarded, and why: a reviewer on every step; the leak skeptic at high."
+  },
+  {
+   "id": "S-02",
+   "severity": "medium",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "- **The stop rule:** a step past 1.5 times the top of its estimate stops, and the orchestrator says why.",
+   "source": "docs/method/plan-interview.md:111",
+   "source_excerpt": "a pre-flight with an agent only if a run passes 30 minutes; P9's pre-mortem is the orchestrator's, without an agent;",
+   "problem": "This Q28 item is missing from PLAN.md. The plan has only R's pre-flight (4.1, 9) and R's pre-mortem (4.3). It has no general pre-flight rule and does not say who writes P9's pre-mortem.",
+   "new_text": "- **The stop rule:** a step past 1.5 times the top of its estimate stops, and the orchestrator says why.\n- **The pre-flight and the pre-mortem:** a pre-flight with an agent only for a run that passes 30 minutes, besides R's (4.1); P9's pre-mortem is the orchestrator's, without an agent."
+  },
+  {
+   "id": "S-03",
+   "severity": "low",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "| the blind reviewer, 6 times | Opus 5.5, high | P2, P3, P5, P6, P7, P9 | 480 to 900 thousand |",
+   "source": "docs/method/plan-interview.md:108",
+   "source_excerpt": "the blind reviewer (Opus 5.5, high, read only, in a worktree of its own, applying the patch by its sha256)",
+   "problem": "Part of Q28 is missing. PLAN.md does not say that the reviewer is read only, works in a worktree of its own and applies the patch by its sha256; only DECISIONS.md:105 says it.",
+   "new_text": "| the blind reviewer, 6 times, read only, in a worktree of its own, applying the patch by its sha256 | Opus 5.5, high | P2, P3, P5, P6, P7, P9 | 480 to 900 thousand |"
+  },
+  {
+   "id": "S-04",
+   "severity": "low",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "| the leak skeptic | Opus 5.5, max | P10 | 250 to 400 thousand |",
+   "source": "docs/method/plan-interview.md:110",
+   "source_excerpt": "the leak skeptic (Opus 5.5, high, read only) before publishing",
+   "problem": "Part of Q28 is missing: the leak skeptic is \"read only\" in the record, which PLAN.md does not say. The owner's adjustment, effort max, is carried.",
+   "new_text": "| the leak skeptic, read only | Opus 5.5, max | P10 | 250 to 400 thousand |"
+  },
+  {
+   "id": "S-05",
+   "severity": "medium",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "When a file passes its timeout of 2 s, the parent kills",
+   "source": "docs/method/plan-interview.md:61",
+   "source_excerpt": "the numbers are estimates, measured in P2 on the kit's repository",
+   "problem": "Q7 is partial. The 2 s timeout and the 1 MiB cap (PLAN.md:64-65) are not marked as estimates, and the plan does not say they are measured in P2 on the kit's repository. Only the time limits at :66 carry \"(estimate)\". AGENTS.md, 6, requires the mark on an estimate.",
+   "new_text": "When a file passes its timeout of 2 s (estimate, like the 1 MiB below; P2 measures both on the kit's repository), the parent kills"
+  },
+  {
+   "id": "S-06",
+   "severity": "low",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "- the trap file's outcome and time, and the time per commit and per file.",
+   "source": "docs/method/plan-interview.md:74",
+   "source_excerpt": "the time per commit and per file is measured on the kit's repository",
+   "problem": "Q15 is partial: PLAN.md does not say where the time per commit and per file is measured.",
+   "new_text": "- the trap file's outcome and time, and the time per commit and per file, measured on the kit's repository."
+  },
+  {
+   "id": "S-07",
+   "severity": "medium",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "- the cost recount and its question (section 5).",
+   "source": "docs/PLAN.md:285",
+   "source_excerpt": "## 9. What this plan adds beyond the interview",
+   "problem": "Section 9 is meant to list everything the plan adds beyond the record. Some additions in PLAN.md are not in the interview and are not listed there:\n- the exempt names `.env.sample` and `.env.template`, where the record says \"except the examples\" (:42);\n- `.env*` and `.yml` among the configuration files (:40);\n- the PEM, OpenSSH and PGP headers (:38);\n- \"The patterns have no catastrophic backtracking\" (:64);\n- an unreadable file going to review (:65; Q7 has only time, size and binary; DECISIONS.md:47 also records it as the owner's);\n- `kit status` (:109);\n- the worktrees sharing the hooks (:110);\n- the path `~/.config/privacy-kit/private-terms.txt` (:78);\n- the layout, with `tools/` and the check of citations (:121);\n- P5 measuring the corpus (:130);\n- the context words fixed in P5's expectation before the measure (:58);\n- the second reserve agent at the same model and effort (:185);\n- the owner keeping the machine awake during R (:213);\n- the main session at max for the plan and for R (:245);\n- the owner's time of 12 to 24 hours (:166).\nA grep of the interview record found none of them.",
+   "new_text": "- the cost recount and its question (section 5);\n- in 2.2: the exempt names `.env.example`, `.env.sample` and `.env.template` (the record says \"the examples\"); `.env*` and `.yml` among the configuration files; the PEM, OpenSSH and PGP private-key headers;\n- in 2.2: the list of context words fixed in P5's expectation, before the corpus is measured; P5 measures the corpus (2.12);\n- in 2.3: patterns with no catastrophic backtracking; an unreadable file goes to review;\n- in 2.5: the terms list's path, `~/.config/privacy-kit/private-terms.txt`;\n- in 2.9: `kit status`; the worktrees' commits going through the same hooks, tested in P3;\n- in 2.11: the layout, with `tools/` holding the check of citations;\n- in 3: the owner's time, 1 to 2 hours per step;\n- in 4.1 and 4.3: the second reserve agent with the same model and effort; the owner keeping the machine awake during R;\n- in 5: the main session at max for the plan and for R."
+  },
+  {
+   "id": "S-08",
+   "severity": "low",
+   "file": "docs/DECISIONS.md",
+   "text_excerpt": "and the planted one computes the check digits with its own code",
+   "source": "docs/PLAN.md:293",
+   "source_excerpt": "- the planted generator computes the check digits with its own code, not the detector's;",
+   "problem": "Contradiction between the records. PLAN.md, 9, lists this point as the plan's own addition, open to change at the approval. Decision 14 records it as part of what the owner decided in the interview (the preamble at DECISIONS.md:35 says \"'The owner' decided each\"). The interview record has no such point.",
+   "new_text": "and the planted one computes the check digits with its own code (a plan addition, PLAN.md, 9, open at the approval)"
+  },
+  {
+   "id": "S-09",
+   "severity": "low",
+   "file": "docs/DECISIONS.md",
+   "text_excerpt": "the committer, the earlier commits and the tags stay with the pre-push (decision 12), and the README says so.",
+   "source": "AGENTS.md:343",
+   "source_excerpt": "- What was discarded, and why: ...",
+   "problem": "Decision 21 lacks the \"The why\" and \"What was discarded, and why\" parts that the template of AGENTS.md, 11.4 (lines 341-344) asks for.",
+   "new_text": "the committer, the earlier commits and the tags stay with the pre-push (decision 12), and the README says so.\n- The why: the identities list keeps the pair of name and e-mail (the interview, A1), and the settings hold \"before the next push, whatever the plan\" (Q16).\n- What was discarded, and why: waiting for the plan's approval, which would have left the next push without them (Q16)."
+  },
+  {
+   "id": "S-10",
+   "severity": "low",
+   "file": "docs/DECISIONS.md",
+   "text_excerpt": "From then on, a search there prints only line numbers, and nothing more of that line is to be seen.",
+   "source": "AGENTS.md:343",
+   "source_excerpt": "- What was discarded, and why: ...",
+   "problem": "Decision 22 lacks the \"What was discarded, and why\" part of AGENTS.md, 11.4.",
+   "new_text": "From then on, a search there prints only line numbers, and nothing more of that line is to be seen.\n- What was discarded, and why: a search that shows the text around a match, which printed part of line 50 (the interview, B0)."
+  },
+  {
+   "id": "S-11",
+   "severity": "low",
+   "file": "docs/DECISIONS.md",
+   "text_excerpt": "Until the kit opens, no other repository of the portfolio exists.",
+   "source": "AGENTS.md:343",
+   "source_excerpt": "- What was discarded, and why: ...",
+   "problem": "Decision 23 lacks the \"What was discarded, and why\" part of AGENTS.md, 11.4.",
+   "new_text": "Until the kit opens, no other repository of the portfolio exists.\n- What was discarded, and why: no alternative was put to the owner; the interview, Q30, offered this option only."
+  },
+  {
+   "id": "S-12",
+   "severity": "low",
+   "file": "docs/DECISIONS.md",
+   "text_excerpt": "and the manual check goes on until P6, when the kit's terms check replaces it.",
+   "source": "AGENTS.md:343",
+   "source_excerpt": "- What was discarded, and why: ...",
+   "problem": "Decision 24 lacks the \"What was discarded, and why\" part of AGENTS.md, 11.4.",
+   "new_text": "and the manual check goes on until P6, when the kit's terms check replaces it.\n- What was discarded, and why: P0's first detector being the private-key block, which would come before the generators freeze in P1, against P1's own rule (the interview, Q1); the reserve after P0, when its agent could see code (Q31)."
+  },
+  {
+   "id": "S-13",
+   "severity": "low",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "Before the owner saw it, its skeptic checked it, item by item, against that record",
+   "source": "docs/STATUS.md:10",
+   "source_excerpt": "The plan's skeptic runs before the owner sees the plan, checking it item by item against the interview's record.",
+   "problem": "PLAN.md:3 states in the past tense that the skeptic checked the plan. This draft was committed before its skeptic (commit 'Plan: the draft, before its skeptic'), so the claim was not yet true, and STATUS.md:10 says the skeptic \"runs\". AGENTS.md, 4.6: \"Checked\" is said only with this session's proof. Either reword it now, or make it past tense with a link to the findings once they are recorded.",
+   "new_text": "Before the owner sees it, its skeptic checks it, item by item, against that record"
+  }
+ ],
+ "doubts": [
+  "Leak read: no secret, no personal datum, no absolute path with a user name, no account name, nothing about a career and no mention of the owner's own project, by reading and by grep for names, home paths, e-mail addresses and token prefixes. DECISIONS.md:23-25 mentions 'the owner's full name' and 'GitHub's noreply address' without giving either. Generic references to other portfolio projects remain: 'the metrics project's database' (plan-interview.md:25, DECISIONS.md:38) and 'the flagship' (plan-interview.md:15/27, PLAN.md:137-138, DECISIONS.md:100-102). No name is given. Whether these fall under 'another project of the owner's' in the model's promise is the owner's call.",
+  "PLAN.md:115 and :247 say 'the $12 of monthly compute that GitHub Free includes' with no source and no date in PLAN.md (the record, Q28, has none either). By AGENTS.md, 6, it needs a source or 'to be validated'.",
+  "PLAN.md:229 (211 thousand tokens against 80 to 150 thousand) and :243 ('passed its own estimate by 40%') cite docs/method/skeptic/base.md, which is outside this brief's sources and was not read. To be validated by the citation script. 211/150 = 1.41 agrees with '40%' measured against the estimate's top.",
+  "Sums recomputed and correct:\n- lines: 3,950 to 6,150;\n- sessions: 11.5 to 13.5;\n- tokens: 1.45 to 2.86 million, 3.16 million with the second agent;\n- the alternative: 1.27 to 2.50 million, given 6 to 8 checkers;\n- the owner's time: 12 steps x 1 to 2 h = 12 to 24 h;\n- the DDD list: 67 codes;\n- 'about 8 in 100': 6.7% phone plus 1% CPF;\n- '1 commit in 100': 10 files x 1/1,000.\nThe '6 to 8 checkers' of the alternative do not follow from section 3: the sessions without a reviewer step (R, P0, P1, P4, P8, P10) sum to 5 to 6. The figure is conservative, so it does not understate the cost.",
+  "PLAN.md:58: Q8's 'the clean set measures the false alarm by type' was replaced by Q22's corpus measure for the context word. The plan keeps the clean set's 0-hit rule (PLAN.md:129). Read as consistent.",
+  "The glossary defines 'false alarm' as a hit on the synthetic clean set only. DECISIONS.md:74 ('a false alarm or of a file in review') and the glossary's own 'exceptions list' row use it for a hit in a real repository, which by the glossary's definitions is an 'alarm' or a plain hit. A wording point within the glossary.",
+  "PLAN.md:209 says 'the orchestrator never searches the machine folder', but P5 runs the gate on corpus/ and P8 runs gitleaks/, both inside that folder. Perhaps narrow it to 'never searches reserve/, nor the machine folder as a whole'.",
+  "The reserve agent reads PLAN.md (4.1), and PLAN.md 4.3 quotes parts of the attempt of 2026-11-17: the line 50 excerpts and '113 cases'. Q31 forbids reading that attempt itself. Whether reading these quotations through PLAN.md is compatible with Q31 is the owner's call (design, not a finding).",
+  "PLAN.md:221-224 holds Portuguese text in the repository. That is B0's decision ('the two excerpts, as they appeared'), with an English translation beside it, so it is not counted as a breach of decision 2.",
+  "Q34's 'the reader is written before the freeze' is read as the code freeze (P9), because the reserve freezes in R, before P0. Under that reading PLAN.md:155 (the reader in P1) is consistent.",
+  "Q29 says 'The final list is redone at the end of the plan'. PLAN.md 6 calls itself the 'first version'. It may need saying whether section 6 is that redone list or whether a later redo is still due.",
+  "Run time: started 17:55:41, ended about 18:02, by date; within the 40-minute ceiling."
+ ]
+}

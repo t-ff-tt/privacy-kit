@@ -76,7 +76,7 @@
 - When it is closed, and what would reopen it: closed.
 
 14. **The measure: the clean and the planted generators freeze before any detector; the alarms are counted per 1,000 files on a public corpus, against a limit said beforehand; one deterministic run.** (2026-11-21; the owner, the recommendations adjusted; the interview, B7, C7, Q8, Q15, Q22 and Q25; PLAN.md, 2.12.)
-- The why: a clean set written after the rules gives a low false alarm by construction, so the generators freeze, by sha256, before the code of any detector, and the planted one computes the check digits with its own code. How many alarms a synthetic set gives is decided by its generator, so the measure that decides the context word runs on public code: three Python repositories of the same kind as the portfolio's, with no data dumps, chosen by a criterion written before the choice, with at least about 10,000 files, so that the limit of 1 per 1,000 falls near 10 alarms. There, a hit may be a real person's datum, so it is called an alarm, and only counts are printed. The kit has no model, so the deletion test and the average of runs do not apply, and each number comes from one deterministic run, with the seed and the code's sha256.
+- The why: a clean set written after the rules gives a low false alarm by construction, so the generators freeze, by sha256, before the code of any detector, and the planted one computes the check digits with its own code (an addition of the plan, PLAN.md, 9, open at the approval). How many alarms a synthetic set gives is decided by its generator, so the measure that decides the context word runs on public code: three Python repositories of the same kind as the portfolio's, with no data dumps, chosen by a criterion written before the choice, with at least about 10,000 files, so that the limit of 1 per 1,000 falls near 10 alarms. There, a hit may be a real person's datum, so it is called an alarm, and only counts are printed. The kit has no model, so the deletion test and the average of runs do not apply, and each number comes from one deterministic run, with the seed and the code's sha256.
 - What was discarded, and why: the synthetic set alone for the alarm rate; deciding the context word after seeing the number; printing a position or a value from the corpus.
 - When it is closed, and what would reopen it: no three repositories that meet the criterion with about 10,000 files: the question goes back to the owner.
 
@@ -103,6 +103,7 @@
 
 19. **The agents and the cost: the main session writes the code; the blind reviewer on the risky steps; the checker at each session's close; the leak skeptic at max; a step past 1.5 times its estimate stops.** (2026-11-21; the owner, the recommendation adjusted; the interview, Q28, Q35 and E5; PLAN.md, 5.)
 - The why: the smallest number of agents that covers the work. The blind reviewer (Opus 5.5, high, read only, in a worktree of its own, applying the patch by its sha256) goes on P2, P3, P5, P6, P7 and P9; the checker of the small changes (Sonnet 5.5, high, the floor for whoever checks) at each session's close; the leak skeptic at max, because it is the only round with no fix afterwards: what opens does not close. The ceiling in tokens does not say how many of the owner's usage windows it eats, so after the reserve's agent the owner sends `/usage`, and the account of the 4 weeks is redone by it.
+- The numbers the owner approved in the interview (estimate): the agents' sum, 1.0 to 1.8 million tokens, with a ceiling of 2.5 million; the main session, 10 to 14 sessions, within the 4 weeks. A pre-flight with an agent only for a run that passes 30 minutes; P9's pre-mortem is the orchestrator's, without an agent.
 - What was discarded, and why: a reviewer on every step; the leak skeptic at high.
 - When it is closed, and what would reopen it: the owner's `/usage` after the reserve's agent. The plan's recount of the agents' tokens (PLAN.md, 5) passes this decision's ceiling of 2.5 million at its top, and the ceiling goes to the owner at the plan's approval.
 
@@ -113,16 +114,21 @@
 
 21. **The owner's GitHub e-mail settings are on.** (2026-11-21, during the interview; the owner; the interview, A1, Q16 and D3.)
 - "Keep my email addresses private" and "Block command line pushes that expose my email" were turned on before the next push. By GitHub's page, checked on 2026-11-21, the block looks only at the author of the most recent commit of a push, so it is a partial layer: the committer, the earlier commits and the tags stay with the pre-push (decision 12), and the README says so.
+- The why: a layer on GitHub's side, which `--no-verify` does not skip, for the owner's address (the interview, A1), turned on before the next push, whatever the plan (Q16).
+- What was discarded, and why: waiting for the plan's approval, which would have left the next push without it (Q16).
 - When it is closed, and what would reopen it: closed; a change of account.
 
 22. **A search in the earlier attempt's files returns only line numbers.** (2026-11-21; the owner; the interview, B0.)
 - The why: on 2026-11-21, a command that showed the text around a match printed part of line 50 of that attempt's plan, a note about its reserve. No case and no expected result appeared, and the owner judged it no breach of the blindness; what appeared is recorded in PLAN.md, 4.3. From then on, a search there prints only line numbers, and nothing more of that line is to be seen.
+- What was discarded, and why: a search that shows the text around a match, which is how part of line 50 was printed (the interview, B0).
 - When it is closed, and what would reopen it: closed.
 
 23. **The other repositories get the kit from the pinned installation on this machine, and, in their CI, from the public repository by a tag.** (2026-11-21; the owner; the interview, Q30; PLAN.md, 2.9.)
 - The why: one installation per machine serves every repository and runs no working tree; a tag, checked by its commit's sha, pins what each CI installs. Until the kit opens, no other repository of the portfolio exists.
+- What was discarded, and why: no alternative was put to the owner; the interview, Q30, offered only this one.
 - When it is closed, and what would reopen it: closed.
 
 24. **The steps: the blind reserve, then P0 to P10, with P0 closing its chain with a detector only for the tests.** (2026-11-21; the owner, the recommendation adjusted; the interview, Q1 and Q31; PLAN.md, 3.)
 - The why: the reserve comes before P0 so that its agent sees no code by construction; a first real detector in P0 would come before the generators freeze in P1, against P1's own rule, so P0 proves its chain with a detector that lives only in the tests, and the private-key detector comes in P4; the hooks come in P3, so that the kit's own commits go through its gate from early on, and the manual check goes on until P6, when the kit's terms check replaces it.
+- What was discarded, and why: a first real detector in P0, the private-key block, which would come before the generators freeze in P1, against P1's own rule (the interview, Q1); the reserve after P0, when its agent could see code (Q31).
 - When it is closed, and what would reopen it: a step that passes 1.5 times its estimate (decision 19).

@@ -1,6 +1,6 @@
 # Plan
 
-*Written on 2026-11-21, from 17:49, by `date`, after the plan's interview with the owner ([its record](method/plan-interview.md)). Before the owner saw it, its skeptic checked it, item by item, against that record ([AGENTS.md](../AGENTS.md), 4.4). Waiting for the owner's approval: no code before it ([STATUS.md](STATUS.md)).*
+*Written on 2026-11-21, from 17:49, by `date`, after the plan's interview with the owner ([its record](method/plan-interview.md)). Before the owner saw it, its skeptic checked it, item by item, against that record, and its findings were taken at 18:06, by `date` ([skeptic/plan.md](method/skeptic/plan.md); [AGENTS.md](../AGENTS.md), 4.4). Waiting for the owner's approval: no code before it ([STATUS.md](STATUS.md)).*
 
 The decisions, with the why, are in [DECISIONS.md](DECISIONS.md), from decision 6 on; this plan cites them by number and does not repeat their why. The terms are the [glossary's](GLOSSARY.md).
 
@@ -14,7 +14,7 @@ The numbers the README carries, each from a script and from one deterministic ru
 - the false alarms on the synthetic clean set, where every trap that passes has to give 0;
 - the alarms per 1,000 files on a public corpus;
 - the mutants killed, out of how many;
-- the trap file's outcome and time, and the time per commit and per file.
+- the trap file's outcome and time, and the time per commit and per file, measured on the kit's repository.
 
 The baseline is gitleaks, on the same sets. What the kit adds is the Brazilian personal data, the identity check and the owner's private terms. The kit has no AI model: the deletion test and the average of 5 runs ([AGENTS.md](../AGENTS.md), 7) do not apply, and the README says so.
 
@@ -61,7 +61,7 @@ The DDDs are the 67 of Anatel's page of local areas: 11–19, 21, 22, 24, 27, 28
 
 ### 2.3 The engine (decision 8)
 
-- One child process lasts the whole scan and is reused from file to file, so that each file does not pay the start of Python. When a file passes its timeout of 2 s, the parent kills that child, sends the file to review and starts another child for the rest. The patterns have no catastrophic backtracking.
+- One child process lasts the whole scan and is reused from file to file, so that each file does not pay the start of Python. When a file passes its timeout of 2 s (an estimate, like the 1 MiB below; P2 measures both on the kit's repository), the parent kills that child, sends the file to review and starts another child for the rest. The patterns have no catastrophic backtracking.
 - A file over 1 MiB, a binary file (a NUL byte in its first 8000 bytes, Git's own rule) and an unreadable file go to review too. Review blocks, with a message that says which limit was hit and what to do; the legitimate way out is an exception by the whole file's sha256 (2.7).
 - The time limits, said beforehand (estimate): a commit of 10 files within 1 s; one of 1,000 files within 10 s; the scan of a generated history of 1,000 commits within 60 s, reading each content once, by its hash; the trap file ends in review within 5 s. P2 measures the commits and the trap; P7 measures the history. If a limit is passed, the step stops, and the design goes back to the owner.
 
@@ -112,7 +112,7 @@ The DDDs are the 67 of Anatel's page of local areas: 11–19, 21, 22, 24, 27, 28
 
 ### 2.10 The CI
 
-GitHub Actions, on Ubuntu, with Python 3.13: the tests, run with `pytest --assert=plain` and without `--showlocals`, and the whole-repository mode, with `--no-private-terms`, on every push. It catches, after the push, what came without the hooks; with the repository public, what it catches is already out. While the repository is private, it draws from the $12 of monthly compute that GitHub Free includes; on a public repository, the standard runners are free. No macOS runner while the repository is private (its rate: to be validated); this is revisited when it opens. What stays out: the private terms.
+GitHub Actions, on Ubuntu, with Python 3.13: the tests, run with `pytest --assert=plain` and without `--showlocals`, and the whole-repository mode, with `--no-private-terms`, on every push. It catches, after the push, what came without the hooks; with the repository public, what it catches is already out. While the repository is private, it draws from the $12 of monthly compute that GitHub Free includes, and on a public repository the standard runners are free (GitHub's page on the billing of Actions, checked on 2026-11-21). No macOS runner while the repository is private (its rate: to be validated); this is revisited when it opens. What stays out: the private terms.
 
 ### 2.11 The stack (decision 6)
 
@@ -171,7 +171,7 @@ The order's reasons: the reserve comes before P0, so that its agent sees no code
 
 ### 4.1 The step (decision 16)
 
-- **Who writes it:** one agent, Opus 5.5 at effort max, passed explicitly, because an agent without an effort of its own inherits the session's. It goes right after the owner's 5-hour usage window resets, so that the limit does not cut it midway. It reads only this repository (this plan, [AGENTS.md](../AGENTS.md), [DECISIONS.md](DECISIONS.md), the [glossary](GLOSSARY.md) and the [interview's record](method/plan-interview.md)), and nothing of the attempt of 2026-11-17, neither its folder nor its GitHub repository. Before P0 the repository has no code, so the agent sees none by construction. Its brief goes in `docs/method/briefs/`, and a pre-flight checker (Opus 5.5, high, read only) reads it before the launch, because the agent's ceiling passes 1 hour ([AGENTS.md](../AGENTS.md), 4.5).
+- **Who writes it:** one agent, Opus 5.5 at effort max, passed explicitly, because an agent without an effort of its own inherits the session's. It goes right after the owner's 5-hour usage window resets, so that the limit does not cut it midway. It reads only this repository, and of it only the promise it attacks: this plan's sections 1 to 3, 4.1 and 6 to 8, [AGENTS.md](../AGENTS.md) and the [glossary](GLOSSARY.md). It does not read this plan's 4.2 and 4.3, the decisions or the interview's record, which also tell of the attempt of 2026-11-17, and it reads nothing of that attempt itself, neither its folder nor its GitHub repository. Before P0 the repository has no code, so the agent sees none by construction. Its brief goes in `docs/method/briefs/`, and a pre-flight checker (Opus 5.5, high, read only) reads it before the launch, because the agent's ceiling passes 1 hour ([AGENTS.md](../AGENTS.md), 4.5).
 - **Where it writes:** only in `~/.local/share/privacy-kit/reserve/`, type by type, as it closes each one, so that a cut does not lose everything.
 - **What it covers:**
   - each type of 2.2, the identity check and the private terms: at least 10 cases that must block, 5 that must pass and 5 near misses, each with its expected result. A near miss sits one detail from a rule's edge, on either side, such as an address at example.com.br or at test.com, which block, next to one at example.com, which passes;
@@ -206,7 +206,7 @@ The step went wrong. Why, from the most likely, each with its ready answer and w
 | 5 | the generator has a defect, such as a "must block" case with a wrong check digit | its self-check should catch it before the freeze; if it shows only in the run, it is a divergence, reported as a defect of the generator (4.1) | the owner, in the divergence's reason |
 | 6 | a case does not fit the interface: it needs a Git operation the interface cannot describe | it comes back as a doubt about a rule; the interface widens in this plan before P0, for everything | the owner, with the plan's new line |
 | 7 | the reserve's folder is lost | the Time Machine backup, checked against the sha256 in DECISIONS.md; lost before the backup, it is written again, at the same cost | the owner |
-| 8 | someone reads it by accident before P9 | the orchestrator never searches the machine folder; if a read happens, what appeared is recorded | the owner, as in 3 |
+| 8 | someone reads it by accident before P9 | the orchestrator never searches `reserve/`, nor the machine folder as a whole (P5 reads only `corpus/`, and P8 only runs `gitleaks/`); if a read happens, what appeared is recorded | the owner, as in 3 |
 | 9 | the run shows many divergences that are defects of the generator | the blind number is weak, and the README says so, with the counts by reason | the owner |
 | 10 | R uses much more than its estimate | the `/usage` redoes the account of the 4 weeks, before P0 | the owner: cut the scope or stretch the time |
 
@@ -232,22 +232,23 @@ The step went wrong. Why, from the most likely, each with its ready answer and w
 
 | Agent | Model and effort | When | Estimate, in tokens |
 |---|---|---|---|
-| the plan's skeptic | Opus 5.5, high | before the owner sees the plan | 150 to 300 thousand |
+| the plan's skeptic | Opus 5.5, high | before the owner saw the plan | 150 to 300 thousand; it used 153 thousand |
 | R's pre-flight | Opus 5.5, high | before the reserve's agent | 60 to 120 thousand |
 | the reserve's agent | Opus 5.5, max | R | 150 to 300 thousand |
 | a second reserve agent, only if the first is cut | Opus 5.5, max | R | up to 150 to 300 thousand |
-| the blind reviewer, 6 times | Opus 5.5, high | P2, P3, P5, P6, P7, P9 | 480 to 900 thousand |
+| the blind reviewer, 6 times, read only, in a worktree of its own, applying the patch by its sha256 | Opus 5.5, high | P2, P3, P5, P6, P7, P9 | 480 to 900 thousand |
 | the checker of the small changes, at each session's close, 12 to 14 times | Sonnet 5.5, high | each session | 360 to 840 thousand |
-| the leak skeptic | Opus 5.5, max | P10 | 250 to 400 thousand |
+| the leak skeptic, read only | Opus 5.5, max | P10 | 250 to 400 thousand |
 
-**The sum, recounted (estimate):** from 1.45 to 2.86 million tokens without the second reserve agent, and up to 3.16 million with it. That passes the 1.0 to 1.8 million of the interview (Q28), and its top passes the ceiling of 2.5 million. The interview's sum left out the plan's skeptic and R's pre-flight, counted fewer checkers than one per session, and had the leak skeptic at high, not max; and the base's skeptic passed its own estimate by 40%. **The ceiling is the owner's call, at the approval:** raise it to 3.2 million and keep every check; or keep 2.5 million and have the reviewer's brief also cover its session's small changes, instead of a separate checker in the sessions that have a reviewer (then 6 to 8 checkers, 180 to 480 thousand, and the sum 1.27 to 2.50 million).
+**The sum, recounted (estimate):** from 1.45 to 2.71 million tokens without the second reserve agent, and up to 3.01 million with it, counting the plan's skeptic at the 153 thousand it used. That passes the 1.0 to 1.8 million of the interview (Q28), and its top passes the ceiling of 2.5 million. The interview's sum left out the plan's skeptic and R's pre-flight, counted fewer checkers than one per session, and had the leak skeptic at high, not max; and the base's skeptic passed its own estimate by 40%. **The ceiling is the owner's call, at the approval:** raise it to 3.2 million and keep every check; or keep 2.5 million and have the reviewer's brief also cover its session's small changes, instead of a separate checker in the sessions that have a reviewer (then 5 to 6 checkers, one per session without a reviewer, 150 to 360 thousand, and the sum 1.24 to 2.23 million, or up to 2.53 million with the second reserve agent).
 
 - **The main session:** 11.5 to 13.5 sessions (section 3), at `/effort xhigh`, and at max for the plan and for R.
 - **The owner's usage windows:** the tokens do not say how many windows they eat; after the reserve's agent, the owner sends `/usage`, and the account of the 4 weeks is redone by it.
 - **Money:** none on the API, because the kit has no AI; gitleaks is free; the CI fits in the $12 included while the repository is private, and is free once it is public.
 - **The stop rule:** a step past 1.5 times the top of its estimate stops, and the orchestrator says why.
+- **The pre-flight and the pre-mortem:** a pre-flight with an agent only for a run that passes 30 minutes, and for R, whose agent's ceiling passes 1 hour (4.1); P9's pre-mortem is the orchestrator's, without an agent.
 
-## 6. What the kit does not catch (the README's list, first version; decision 18)
+## 6. What the kit does not catch (the README's list, as this plan leaves it; P10 checks it against the code; decision 18)
 
 - the deliberate bypass: `--no-verify`, which skips the three hooks; a text in base64, or obfuscated; a secret split over several lines or strings;
 - a name and an address in free text, which have no reliable pattern;
@@ -296,4 +297,13 @@ Each one can be changed at the approval:
 - the reserve's generator carries a self-check, PASS or FAIL only, and the agent returns the list of the paths it read;
 - each step's outputs go in `docs/method/<step>/`;
 - the check of deleted tests and the mutants' script come in P0, so that every step uses them;
-- the cost recount and its question (section 5).
+- the cost recount and its question (section 5);
+- in 2.2, beyond the interview's words: `.env.sample` and `.env.template` besides `.env.example`, and the PEM, OpenSSH and PGP headers, as the earlier promise (2A) named them; and `.env*` and `.yml` among the configuration files;
+- in 2.2 and 2.12: the list of context words, fixed in P5's expectation before the corpus is measured, and the corpus measured in P5;
+- in 2.3: the patterns with no catastrophic backtracking, which the projects' decision, 4.1, and the earlier attempt's decision 9 already said;
+- in 2.5: the terms list's path, the one that the manual check reads;
+- in 2.9: the worktrees' commits going through the same hooks, tested in P3;
+- in 2.11: the layout, with `tools/` holding the check of citations ([AGENTS.md](../AGENTS.md), 4.7);
+- in 3: the owner's time, 1 to 2 hours per step (estimate);
+- in 4.1: the reserve's agent reads only the promise (this plan's sections 1 to 3, 4.1 and 6 to 8, the method and the glossary), so that the quotes of the attempt of 2026-11-17 in this plan's 4.2 and 4.3, in the decisions and in the interview's record stay out of what it reads;
+- in 4.1 and 4.3: the second reserve agent with the same model and effort as the first; the owner keeping the machine awake during R.
