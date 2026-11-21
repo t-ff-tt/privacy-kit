@@ -1,0 +1,27 @@
+# Secrets: never in the repository (AGENTS.md, section 8)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+credentials*.json
+*.secret
+
+# The owner's private terms list lives outside every repository;
+# this line is only a second barrier, in case a copy lands here.
+private-terms*
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+
+# System
+.DS_Store
+
+# Agent worktrees and local agent settings, when they sit inside the project
+.claude/worktrees/
+.claude/settings.local.json
