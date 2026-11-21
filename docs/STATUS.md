@@ -1,6 +1,6 @@
 # Status
 
-*Where we are, the next step and what is waiting for the owner ([AGENTS.md](../AGENTS.md), section 5). Updated on 2026-11-21, at 11:23, by `date`.*
+*Where we are, the next step and what is waiting for the owner ([AGENTS.md](../AGENTS.md), section 5). Updated on 2026-11-21, at 12:27, by `date`.*
 
 ## Where we are: the base, with no code
 
@@ -8,7 +8,7 @@
 - The records: [DECISIONS.md](DECISIONS.md) (decisions 1 to 5), [GLOSSARY.md](GLOSSARY.md), this file, [START-HERE.md](START-HERE.md) and [method/](method/).
 - The [README](../README.md) skeleton, the [MIT license](../LICENSE) and the [.gitignore](../.gitignore).
 - The base's skeptic ran: one pass, read only. Of its 12 findings, 11 were taken and 1 in part; the record is in [method/skeptic/base.md](method/skeptic/base.md). The checker of the small changes after it found nothing ([method/skeptic/base-checker.md](method/skeptic/base-checker.md)).
-- The repository is local only, with no remote. The gate does not exist yet, so each commit of the base went through a manual leak check first, recorded in its commit message.
+- The repository is on GitHub, private, since 2026-11-21: its `main` was pushed at 12:17, by `date`, after the manual leak check of everything the push sent (each version of each file, the commit messages and the author's name), with no hit, and GitHub's API then listed the same commits as the local `main`. The gate does not exist yet, so each commit of the base went through a manual leak check first, recorded in its commit message.
 
 ## The next step: the plan
 
