@@ -1,0 +1,91 @@
+# P0, the red run: 2026-11-22 19:49:31, on 7d3289c plus the tests, the canary, the proof's file and the pyproject, before any module of src/, evaluation/ or tools/
+# command: .venv/bin/python -m pytest --continue-on-collection-errors -q -p no:cacheprovider
+FFFFFFFFF                                                                [100%]
+==================================== ERRORS ====================================
+______________________ ERROR collecting tests/test_cli.py ______________________
+ImportError while importing test module '<repo>/tests/test_cli.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/homebrew/Cellar/python@3.13/3.13.13_1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_cli.py:14: in <module>
+    from canary import CANARY, MARKER, detector, plant, seeded
+tests/canary.py:10: in <module>
+    from evaluation.masked import MaskedValue
+E   ModuleNotFoundError: No module named 'evaluation'
+____________________ ERROR collecting tests/test_masked.py _____________________
+ImportError while importing test module '<repo>/tests/test_masked.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/opt/homebrew/Cellar/python@3.13/3.13.13_1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_masked.py:7: in <module>
+    from canary import plant, seeded
+tests/canary.py:10: in <module>
+    from evaluation.masked import MaskedValue
+E   ModuleNotFoundError: No module named 'evaluation'
+=================================== FAILURES ===================================
+___________________________ test_masked_proof_passes ___________________________
+tests/test_proof.py:16: in test_masked_proof_passes
+    assert (done.returncode, done.stdout) == (0, "PASS\n")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_____________ test_masked_proof_fails_when_the_control_cannot_leak _____________
+tests/test_proof.py:23: in test_masked_proof_fails_when_the_control_cannot_leak
+    assert (done.returncode, done.stdout) == (1, "FAIL: the control run shows no leak, so the proof could not see one\n")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+____________________ test_check_tests_names_a_deleted_test _____________________
+tests/test_tools.py:38: in test_check_tests_names_a_deleted_test
+    assert done.returncode == 1 and "deleted: tests/test_a.py::test_gone" in done.stdout.splitlines()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+____________________ test_check_tests_names_a_weakened_test ____________________
+tests/test_tools.py:45: in test_check_tests_names_a_weakened_test
+    assert done.returncode == 1 and "weakened: tests/test_a.py::test_kept (assertions 2 -> 1, lines 3 -> 2)" in done.stdout
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+______________________ test_check_tests_names_a_new_skip _______________________
+tests/test_tools.py:52: in test_check_tests_names_a_new_skip
+    assert done.returncode == 1 and "new skip: tests/test_a.py::test_marked" in done.stdout.splitlines()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+__________________ test_check_tests_passes_an_unchanged_range __________________
+tests/test_tools.py:58: in test_check_tests_passes_an_unchanged_range
+    assert (done.returncode, done.stdout) == (0, "tests: 3 before, 3 after\n")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_____________________ test_check_tests_fails_with_no_test ______________________
+tests/test_tools.py:65: in test_check_tests_fails_with_no_test
+    assert done.returncode == 1 and f"no test in {head}: nothing to compare is a failure" in done.stdout
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+______________________ test_mutants_reports_each_verdict _______________________
+tests/test_tools.py:83: in test_mutants_reports_each_verdict
+    assert done.returncode == 1 and done.stdout.splitlines() == [
+E   AssertionError
+_____________ test_mutants_passes_when_each_is_killed_by_its_case ______________
+tests/test_tools.py:90: in test_mutants_passes_when_each_is_killed_by_its_case
+    assert (done.returncode, done.stdout) == (0, "killed: killed\nmutants: 1; killed by their case: 1\n")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_proof.py::test_masked_proof_passes - AssertionError
+FAILED tests/test_proof.py::test_masked_proof_fails_when_the_control_cannot_leak
+FAILED tests/test_tools.py::test_check_tests_names_a_deleted_test - Assertion...
+FAILED tests/test_tools.py::test_check_tests_names_a_weakened_test - Assertio...
+FAILED tests/test_tools.py::test_check_tests_names_a_new_skip - AssertionError
+FAILED tests/test_tools.py::test_check_tests_passes_an_unchanged_range - Asse...
+FAILED tests/test_tools.py::test_check_tests_fails_with_no_test - AssertionError
+FAILED tests/test_tools.py::test_mutants_reports_each_verdict - AssertionError
+FAILED tests/test_tools.py::test_mutants_passes_when_each_is_killed_by_its_case
+ERROR tests/test_cli.py
+ERROR tests/test_masked.py
+9 failed, 2 errors in 0.59s
+# exit code: 1
+# the reason of the 9 failures, checked by running the scripts they call: 19:49:40
+tools/check_tests.py: exit 2 (the file does not exist)
+tools/mutants.py: exit 2 (the file does not exist)
+tools/masked_proof.py: exit 2 (the file does not exist)

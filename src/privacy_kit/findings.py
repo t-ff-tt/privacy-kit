@@ -1,0 +1,66 @@
+"""The finding and the exit codes (PLAN.md, 2.4; decision 9, and its note of 2026-11-22).
+
+A finding names a place, the path as shown, a line and the set of its types, never a
+value: all the hits on one line of one place make one finding (the reserve agent's
+doubt 14), and a path is shown with each hit in it replaced by [<types>].
+"""
+from dataclasses import dataclass
+
+CLEAN, BLOCKED, USAGE, REVIEW, CONFIG = 0, 1, 2, 3, 4
+
+
+@dataclass(frozen=True)
+class Hit:
+    """What a detector returns: where in the text, and of which type."""
+    start: int
+    end: int
+    type: str
+
+
+@dataclass(frozen=True)
+class Finding:
+    place: str               # "path" or "content"
+    path: str                # as shown, never the raw path
+    line: int | None         # None for the path
+    types: tuple[str, ...]
+
+    def __str__(self):
+        where = f"{self.path}: in the path" if self.line is None else f"{self.path}:{self.line}"
+        return f"{where}: {', '.join(self.types)}"
+
+
+def line_of(text, offset):
+    """Lines count from 1, split at \\n only, as Git counts them."""
+    return text.count("\n", 0, offset) + 1
+
+
+def content_findings(shown, text, hits):
+    grouped = {}
+    for hit in hits:
+        grouped.setdefault((line_of(text, hit.start),), set()).add(hit.type)  # the key of one finding: its line
+    return [Finding("content", shown, key[0], tuple(sorted(types))) for key, types in sorted(grouped.items())]
+
+
+def redact_path(path, hits):
+    """The path with each hit replaced by [<types>], overlapping hits merged into one."""
+    spans = []
+    for hit in sorted(hits, key=lambda hit: (hit.start, hit.end)):
+        if spans and hit.start < spans[-1][1]:
+            spans[-1][1] = max(spans[-1][1], hit.end)
+            spans[-1][2].add(hit.type)
+        else:
+            spans.append([hit.start, hit.end, {hit.type}])
+    shown, at = "", 0
+    for start, end, types in spans:
+        shown += path[at:start] + "[" + ", ".join(sorted(types)) + "]"
+        at = end
+    return shown + path[at:]
+
+
+def outcome(findings, reviews):
+    """A finding wins over review (the reserve agent's doubt 13)."""
+    if findings:
+        return BLOCKED
+    if reviews:
+        return REVIEW
+    return CLEAN

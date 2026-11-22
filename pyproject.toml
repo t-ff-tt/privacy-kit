@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "privacy-kit"
+dynamic = ["version"]
+description = "A pre-commit gate that blocks secrets and personal data, Brazilian documents included."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+kit = "privacy_kit.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "privacy_kit.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+# Plain assertions and short tracebacks keep every planted value out of a failure's
+# report (PLAN.md, 2.12; the expectation of P0); the CI passes them too, in view.
+addopts = "--assert=plain --tb=short"
+testpaths = ["tests"]
+pythonpath = ["src", "."]
