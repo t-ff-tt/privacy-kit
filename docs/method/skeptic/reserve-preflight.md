@@ -1,6 +1,6 @@
 # R's pre-flight
 
-*One pass, read only, on 2026-11-21, launched at 21:10, by `date`; Opus 5.5, at effort high. The brief: [reserve-preflight.md](../briefs/reserve-preflight.md), on the reserve agent's brief as committed in `872e7c5`. The cost: 127,782 tokens and about 7 minutes (it ran `date` at 21:10:45 and last at 21:16:10), against an estimate of 60 to 120 thousand: 1.06 times its top, within the stop rule of 1.5 times ([PLAN.md](../../PLAN.md), 3). The raw return is [reserve-preflight.json](reserve-preflight.json).*
+*One pass, read only, on 2026-11-21, launched at 21:10, by `date`; Opus 5.5, at effort high. The brief: [reserve-preflight.md](../briefs/reserve-preflight.md), on the reserve agent's brief as committed in `872e7c5`. The cost: 127,782 tokens and about 7 minutes from its launch to its return, by the launch's own count (its first and last `date` read 21:10:45 and 21:16:10), against an estimate of 60 to 120 thousand: 1.06 times its top, within the stop rule of 1.5 times ([PLAN.md](../../PLAN.md), 3). The raw return is [reserve-preflight.json](reserve-preflight.json).*
 
 *Each finding was checked by code before use ([AGENTS.md](../../../AGENTS.md), 4.4 and 4.7): the 13 texts it replaces each occur once in the brief, and the 13 source excerpts are each on their cited line, letter by letter. A script read the pre-flight's transcript and printed only the paths of its tool calls: four reads in this repository and nothing written; one shell command named `DECISIONS.md`, a `wc -l` on its own sources that the pre-flight declared.*
 

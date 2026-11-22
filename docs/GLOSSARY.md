@@ -64,3 +64,4 @@
 | machine folder | `~/.local/share/privacy-kit/`, outside every repository: the pinned installation, the baseline's binary, the blind reserve and the public corpus | cache |
 | pinned installation | the kit installed in the machine folder from a fixed commit, not editable, which the hooks run | global install |
 | seed | the number that makes a generator produce the same values every time | — |
+| doubt | a question about a rule that the blind reserve's agent returned, in words, with no value and no example; each is a line of [PLAN.md](PLAN.md), 4.4, answered in its step | issue |
