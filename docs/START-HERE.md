@@ -2,8 +2,8 @@
 
 **Privacy kit:** a pre-commit gate that blocks secrets and personal data, Brazilian documents included.
 
-- **What is ready:** the base, with no code, and the plan, approved, with its promise closed before the blind reserve ([PLAN.md](PLAN.md)).
-- **What comes next:** the blind reserve, then P0 ([STATUS.md](STATUS.md)).
+- **What is ready:** the base, with no code; the plan, approved ([PLAN.md](PLAN.md)); and the blind reserve, frozen outside the repository, unread until P9 ([method/R/report.md](method/R/report.md)).
+- **What comes next:** P0, the skeleton, whose expectation also answers two of the reserve agent's doubts ([STATUS.md](STATUS.md); [PLAN.md](PLAN.md), 4.4).
 - **Where the rest is:**
   - the plan: [PLAN.md](PLAN.md), with the record of its interview: [method/plan-interview.md](method/plan-interview.md);
   - the decisions, with the why: [DECISIONS.md](DECISIONS.md);

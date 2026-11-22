@@ -1,0 +1,91 @@
+# R's checks, by command
+# Run again at 2026-11-21 22:43:48 -03, by date, to keep each output as the commands give it; the freeze's own output, of 22:29, is in report.md.
+
+## 1. The paths of the agent's tool calls, from its transcript (a script that prints only paths)
+tool calls: Bash 20, Edit 16, Read 6, SubagentHandback 1, Write 27
+  Edit   reserve  reserve/lib/scan.py  (x4)
+  Edit   reserve  reserve/rules/cnpj_alphanumeric.py  (x2)
+  Edit   reserve  reserve/rules/cnpj_numeric.py  (x2)
+  Edit   reserve  reserve/rules/cpf.py  (x2)
+  Edit   reserve  reserve/rules/email.py  (x2)
+  Edit   reserve  reserve/rules/home_path.py  (x1)
+  Edit   reserve  reserve/rules/private_term.py  (x1)
+  Edit   reserve  reserve/rules/token.py  (x2)
+  Read   repo     AGENTS.md  (x1)
+  Read   repo     docs/GLOSSARY.md  (x1)
+  Read   repo     docs/PLAN.md  (x3)
+  Read   reserve  reserve/lib/scan.py  (x1)
+  Write  reserve  reserve/coverage.py  (x1)
+  Write  reserve  reserve/lib/__init__.py  (x1)
+  Write  reserve  reserve/lib/case.py  (x1)
+  Write  reserve  reserve/lib/digits.py  (x1)
+  Write  reserve  reserve/lib/files.py  (x1)
+  Write  reserve  reserve/lib/scan.py  (x1)
+  Write  reserve  reserve/lib/shapes.py  (x1)
+  Write  reserve  reserve/lib/text.py  (x1)
+  Write  reserve  reserve/lib/values.py  (x1)
+  Write  reserve  reserve/reserve.py  (x1)
+  Write  reserve  reserve/rules/__init__.py  (x1)
+  Write  reserve  reserve/rules/bare_11_digits.py  (x1)
+  Write  reserve  reserve/rules/cnpj_alphanumeric.py  (x1)
+  Write  reserve  reserve/rules/cnpj_numeric.py  (x1)
+  Write  reserve  reserve/rules/cpf.py  (x1)
+  Write  reserve  reserve/rules/email.py  (x1)
+  Write  reserve  reserve/rules/env_file.py  (x1)
+  Write  reserve  reserve/rules/home_path.py  (x1)
+  Write  reserve  reserve/rules/identity.py  (x1)
+  Write  reserve  reserve/rules/password_assignment.py  (x1)
+  Write  reserve  reserve/rules/phone.py  (x1)
+  Write  reserve  reserve/rules/private_key.py  (x1)
+  Write  reserve  reserve/rules/private_term.py  (x1)
+  Write  reserve  reserve/rules/review.py  (x1)
+  Write  reserve  reserve/rules/token.py  (x1)
+  Write  reserve  reserve/rules/url_credentials.py  (x1)
+  Write  reserve  reserve/selfcheck.py  (x1)
+shell commands naming home paths: reserve: reserve (x25)
+shell tokens under /Users/ outside the home folder (counted only): 0
+markers in shell commands: none
+network or agent tools: 0
+RESULT: clean
+
+## 2. The agent's reads of docs/PLAN.md: offset and limit only
+PLAN.md: offset 1 limit 171
+PLAN.md: offset 173 limit 23
+PLAN.md: offset 260 limit 35
+
+## 3. Each file's sha256 against the return, and the folder's count
+coverage.py: OK
+reserve.py: OK
+selfcheck.py: OK
+lib/__init__.py: OK
+lib/case.py: OK
+lib/digits.py: OK
+lib/files.py: OK
+lib/scan.py: OK
+lib/shapes.py: OK
+lib/text.py: OK
+lib/values.py: OK
+rules/__init__.py: OK
+rules/bare_11_digits.py: OK
+rules/cnpj_alphanumeric.py: OK
+rules/cnpj_numeric.py: OK
+rules/cpf.py: OK
+rules/email.py: OK
+rules/env_file.py: OK
+rules/home_path.py: OK
+rules/identity.py: OK
+rules/password_assignment.py: OK
+rules/phone.py: OK
+rules/private_key.py: OK
+rules/private_term.py: OK
+rules/review.py: OK
+rules/token.py: OK
+rules/url_credentials.py: OK
+files in the folder: 27; named in the return: 27; symbolic links: 0
+
+## 4. The two scripts in the sandbox (network denied, no write into the folder); only the verdict, the exit code, the exception's class and the harness's counts
+coverage.py: PASS; exit 0; exception: none; writes into the reserve: 0; network calls: 0; child processes: 0
+selfcheck.py: PASS; exit 0; exception: none; writes into the reserve: 0; network calls: 0; child processes: 2
+
+## 5. The iCloud copy's upload, read again (the copy is not opened)
+{"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUploadedKey":true}
