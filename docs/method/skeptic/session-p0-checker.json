@@ -1,0 +1,90 @@
+{
+ "checked": [
+  "git log 6f88ea1..HEAD (3 commits: 7d3289c, 2defed0, ef9304d)",
+  "git diff 6f88ea1 HEAD, read in full: docs/DECISIONS.md, GLOSSARY.md, PLAN.md, START-HERE.md, STATUS.md; .github/workflows/ci.yml; pyproject.toml; src/privacy_kit/*; evaluation/*; tests/* (canary, proof, test_cli, test_masked, test_proof, test_tools); tools/* (check_tests, masked_proof, mutants.py, mutants.json); docs/method/P0/{red.txt,acceptance.txt,report.md}; docs/method/expectations/P0.md; docs/method/briefs/session-p0-checker.md",
+  "cited lines by sed/grep: docs/PLAN.md:73, 76, 119, 159 and 268; docs/DECISIONS.md:179 (decision 24)",
+  "read-only git: reflog of origin/main (pushes of 2026-11-21 incl. 23:03:58 confirmed), rev-parse of the commit trees (2defed0 tree 8a84d96b..., against acceptance.txt tree 1a8b72ea...), cat-file, diff --stat between those trees",
+  "checked by hand: the 18+4+2+7 = 31 case split against acceptance.txt; the 25 mutant ids, their killing cases and the expectation's mutant table; the 833 lines and the 18 files and the by-piece sizes (204+205+115+234+53+22 = 833); red.txt (9 failed, 2 errors, exit 1); acceptance.txt counts and exit codes; the exit codes 0-4, finding-wins-over-review, one-finding-per-line-of-one-place, lines split at \\n only (the U+2028 is in the test), the two review reasons, no rule gives exit 4, and both pytest flags in pyproject and ci.yml, all against the code in the diff",
+  "leak read of the diff by grep and by eye: no absolute path with a user name (the only absolute path is Homebrew's, in red.txt), no account name, nothing of the owner's career or of the owner's own project [its name removed from this record], no secret, no personal datum; kit@example.invalid is a reserved domain; nothing of the blind reserve beyond its brief's cited lines and the R return's doubt text"
+ ],
+ "findings": [
+  {
+   "id": "C-01",
+   "severity": "medium",
+   "file": "docs/method/P0/report.md",
+   "text_excerpt": "31 passed, in about 3 s, three runs in a row",
+   "source": "docs/method/P0/acceptance.txt:35",
+   "source_excerpt": "============================== 31 passed in 2.72s ==============================",
+   "problem": "The report's table says the suite ran three times in a row, and cites acceptance.txt, 1. That file holds one run only, at 2.72 s, with no run count. 'Three runs in a row' has no output behind it.",
+   "new_text": "31 passed, in 2.72 s"
+  },
+  {
+   "id": "C-02",
+   "severity": "medium",
+   "file": "docs/method/P0/report.md",
+   "text_excerpt": "25 of 25, in about 7 s",
+   "source": "docs/method/P0/acceptance.txt:68",
+   "source_excerpt": "mutants: 25; killed by their case: 25",
+   "problem": "The mutants' time, about 7 s, is in no output. acceptance.txt, 3 prints the verdicts and the count, and no duration.",
+   "new_text": "25 of 25"
+  },
+  {
+   "id": "C-03",
+   "severity": "low",
+   "file": "docs/method/P0/report.md",
+   "text_excerpt": "run against the exact tree of P0's commit (`git write-tree` of the staged step)",
+   "source": "docs/method/P0/acceptance.txt:1",
+   "source_excerpt": "# P0, the acceptance: 2026-11-22 19:53:22, on the tree 1a8b72ea8a65535e12104e53758cf4efd761c7a2 (git write-tree of the staged step), Python 3.13.13, pytest 9.2.0",
+   "problem": "Checked by git rev-parse 2defed0^{tree}: P0's commit tree is 8a84d96be7b094ee52f12c71b973c53cc0d2d24a, not 1a8b72ea. git diff --stat between the two trees lists exactly docs/method/P0/acceptance.txt and docs/method/P0/report.md. The code that ran is identical to the commit's, but 'the exact tree of P0's commit' is not literally true.",
+   "new_text": "run against the staged step's tree, 1a8b72e (`git write-tree`), which is P0's commit's tree less the two files the commit adds, `acceptance.txt` and `report.md`"
+  },
+  {
+   "id": "C-04",
+   "severity": "medium",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "run with `pytest --assert=plain` and without `--showlocals`",
+   "source": "docs/PLAN.md:119",
+   "source_excerpt": "GitHub Actions, on Ubuntu, with Python 3.13: the tests, run with `pytest --assert=plain` and without `--showlocals`, and the whole-repository mode",
+   "problem": "P0 added a second flag, `--tb=short`, in the pyproject and in ci.yml. STATUS.md, the expectation and the report say so, but PLAN.md 2.10 still gives the CI's command with the first flag only. A record the session touches says the CI does less than the code in the diff does.",
+   "new_text": "run with `pytest --assert=plain --tb=short` and without `--showlocals`"
+  },
+  {
+   "id": "C-05",
+   "severity": "medium",
+   "file": "docs/DECISIONS.md",
+   "text_excerpt": "closed; a test that shows a value in its output, which is a defect to fix, not a reason to reopen.",
+   "source": "docs/DECISIONS.md:53",
+   "source_excerpt": "The CI runs pytest with `--assert=plain` and without `--showlocals`, which closes the assertions' introspection.",
+   "problem": "Decision 9 gives `--assert=plain` as the only flag, and the session's one change to that promise (`--tb=short`, found by P0's control run, closing the frame arguments and the crash with the content) is in no dated note under it, though AGENTS.md section 5 asks for one. The diff adds a note to decision 9 for the doubts and none for this flag. The PLAN.md P0 row, line 159, also says only 'pytest with `--assert=plain`'.",
+   "new_text": "closed; a test that shows a value in its output, which is a defect to fix, not a reason to reopen.\n- **Note of 2026-11-22, by `date` (the orchestrator, at P0): the CI and the `pyproject` also run pytest with `--tb=short`.** The proof's control run showed that a failure's report prints the arguments of the frames it shows in the long style, and that a crash inside the kit, where a file's content is a plain `str`, would print a planted value; `--tb=short` closes it and `--assert=plain` closes the assertions' introspection, and without either the proof says FAIL ([method/P0/report.md](method/P0/report.md); [method/P0/acceptance.txt](method/P0/acceptance.txt), 7 and 8)."
+  },
+  {
+   "id": "C-06",
+   "severity": "low",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "shows the path with the hit replaced by `[<type>]`.",
+   "source": "docs/PLAN.md:73",
+   "source_excerpt": "- A finding inside a file path shows the path with the hit replaced by `[<type>]`.",
+   "problem": "The code (findings.py redact_path) and the expectation show `[<types>]`, with overlapping hits merged into one bracket (`ab[canary, marker, twin]d`, test_overlapping_path_hits_are_one_redaction). PLAN.md 2.4, the line just above the two lines this session added, still says one type per hit.",
+   "new_text": "shows the path with each hit replaced by `[<types>]`, overlapping hits merged into one bracket."
+  },
+  {
+   "id": "C-07",
+   "severity": "low",
+   "file": "docs/method/expectations/P0.md",
+   "text_excerpt": "checks that the list is not empty and that every case it names passes there, unmutated",
+   "source": "tools/mutants.py:69-71 (the diff's new file; main(): `if pytest(copy) != 0:` ... `print(\"the suite fails unmutated: no mutant can be judged\")`)",
+   "source_excerpt": "if pytest(copy) != 0:",
+   "problem": "The expectation says the script checks that every named case passes unmutated. The code runs the whole suite once, without naming a case, and the module docstring says 'the suite passes there'. A whole green suite implies each named case passes, but a named case that does not exist is only caught later, as error exit 4, at that mutant.",
+   "new_text": "checks that the list is not empty and that the whole suite passes there, unmutated (so every case it names passes, or does not exist, which shows as an error at its mutant)"
+  }
+ ],
+ "doubts": [
+  "The expectation (C6) and the code agree on `\\n` only, but the line count's test is checked only through the output the diff shows. The test file holds a literal U+2028 (bytes e2 80 a8), confirmed with od.",
+  "The CI's two action shas and their versions (`actions/checkout` v7.0.1, `actions/setup-python` v7.1.0), and the dates of pytest 9.2.0 and setuptools 84.2.1 on PyPI, cannot be checked without the network: to be validated.",
+  "Timestamps: decision 9's note and decision 19's first note are at 19:34 and say 'at P0's expectation' and 'at P0's session start'. The expectation, written at 19:44, and decision 19's second note (19:43) say the doubts were decided at 19:34. But decision 19's first note also says this session started at about 19:03. So '19:34' is the session's start for one note and 31 minutes after it for the other. Wording, not a contradiction of a number.",
+  "PLAN.md row P0 (line 159) still says '300 to 450 lines', with the rise to 600 to 800 and 1,200 in a note below the table (3). It reads as an amendment, not a conflict, so it is not a finding. The owner may prefer the row edited.",
+  "[paraphrased in this record, since its words named what the owner keeps out of every repository] STATUS.md waited for the owner's ok to save a document of the owner's that the diff does not explain; if that document is among what stays out of the repository, its mention should leave STATUS.md.",
+  "The report's sentence 'the test was green three runs in a row after it' (the bytecode fix) has no output to check: no file in the diff holds those runs. To be validated, or cut."
+ ]
+}

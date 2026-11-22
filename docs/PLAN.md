@@ -70,7 +70,7 @@ The DDDs are the 67 of Anatel's page of local areas: 11–19, 21, 22, 24, 27, 28
 ### 2.4 The output and the exit codes (decision 9)
 
 - Each finding shows the file, the line and the type, never the value, and not even a masked excerpt.
-- A finding inside a file path shows the path with the hit replaced by `[<type>]`.
+- A finding inside a file path shows the path with each hit replaced by `[<types>]`, overlapping hits merged into one bracket.
 - A private term is never printed, nor its length.
 - The exit codes: 0 clean; 1 blocked; 2 usage error (argparse's own); 3 review; 4 configuration error. Every hook blocks on any code other than 0.
 - A finding wins over review: a run with any finding exits 1, even with files in review, and exits 3 only when nothing blocks and something is in review; the output lists both (the owner, 2026-11-22, the reserve agent's doubt 13; decision 9, its note).
@@ -116,7 +116,7 @@ The DDDs are the 67 of Anatel's page of local areas: 11–19, 21, 22, 24, 27, 28
 
 ### 2.10 The CI
 
-GitHub Actions, on Ubuntu, with Python 3.13: the tests, run with `pytest --assert=plain` and without `--showlocals`, and the whole-repository mode, with `--no-private-terms`, on every push. It catches, after the push, what came without the hooks; with the repository public, what it catches is already out. While the repository is private, it draws from the $12 of monthly compute that GitHub Free includes, and on a public repository the standard runners are free (GitHub's page on the billing of Actions, checked on 2026-11-21). No macOS runner while the repository is private (its rate: to be validated); this is revisited when it opens. What stays out: the private terms.
+GitHub Actions, on Ubuntu, with Python 3.13: the tests, run with `pytest --assert=plain --tb=short` and without `--showlocals`, and the whole-repository mode, with `--no-private-terms`, on every push. It catches, after the push, what came without the hooks; with the repository public, what it catches is already out. While the repository is private, it draws from the $12 of monthly compute that GitHub Free includes, and on a public repository the standard runners are free (GitHub's page on the billing of Actions, checked on 2026-11-21). No macOS runner while the repository is private (its rate: to be validated); this is revisited when it opens. What stays out: the private terms.
 
 ### 2.11 The stack (decision 6)
 
@@ -286,6 +286,8 @@ The reserve's agent returned 19 doubts, each a question about a rule, in words, 
 **After R** (2026-11-21, at 22:45, by `date`): R's pre-flight used 128 thousand tokens and the reserve's agent 337 thousand, past the top of their estimates by 7 and 12%, and no second agent was needed. Counting them at what they used, the sum is from 1.96 to 2.98 million tokens (estimate), within the ceiling of 3.2 million. The owner's `/usage` redid the account of the 4 weeks (decision 19, its note of 22:45). At the session's close, its checker used 163 thousand tokens, against 30 to 60, after the plan session's 108: the checkers' estimate is wrong for the second time. Re-estimated at 100 to 170 thousand each, from those two (estimate), the 11 to 13 checkers left would bring the sum to 2.89 to 4.57 million, past the ceiling at its top; how the checks go on is the owner's question at the next session's start ([AGENTS.md](../AGENTS.md), 1.4; [STATUS.md](STATUS.md)).
 
 **At P0's start** (2026-11-22, at 19:34, by `date`): the owner chose one checker per session with a narrow brief (decision 19, its note): it lists only the session's diff and the lines it cites, the mechanical part goes by script before it, and its estimate is computed before each launch from the bytes it lists, by a line fitted on the three checkers so far (about 41 thousand tokens plus 0.37 per byte; estimate). At 80 to 130 KB per session (estimate), 71 to 89 thousand each, for the 11 to 13 sessions left, P0 to P10; the sum, 2.57 to 3.52 million (estimate). **The ceiling rises to 3.6 million tokens.**
+
+**At P0's close** (2026-11-22, at 20:04, by `date`): its checker, with the narrow brief, used 123,777 tokens against 86 to 91 thousand computed: 1.36 times the top, within the stop rule ([method/skeptic/session-p0-checker.md](method/skeptic/session-p0-checker.md)). Refitted on the four checkers (about 62 thousand tokens plus 0.30 per byte, missing each by up to a quarter; estimate), a session's checker costs 87 to 102 thousand, and the sum, with P0's at what it used and the 10 to 12 left, is 2.79 to 3.71 million (estimate): past the ceiling of 3.6 million at its top, by 0.11; the owner's question at this session's close.
 
 - **The main session:** 11.5 to 13.5 sessions (section 3), at `/effort xhigh`, and at max for the plan and for R.
 - **The owner's usage windows:** the tokens do not say how many windows they eat; after the reserve's agent, the owner sends `/usage`, and the account of the 4 weeks is redone by it.
