@@ -1,23 +1,27 @@
 # Status
 
-*Where we are, the next step and what is waiting for the owner ([AGENTS.md](../AGENTS.md), section 5). Updated on 2026-11-21, at 22:57, by `date`, at the close of the session of the blind reserve.*
+*Where we are, the next step and what is waiting for the owner ([AGENTS.md](../AGENTS.md), section 5). Updated on 2026-11-22, at 19:57, by `date`, at the close of P0's session.*
 
-## Where we are: the blind reserve, frozen; P0 next
+## Where we are: P0 closed; P1 next
 
-- The base, with no code: the method ([AGENTS.md](../AGENTS.md)), the records, the [README](../README.md) skeleton, the [MIT license](../LICENSE) and the [.gitignore](../.gitignore). The repository is on GitHub, private: its `main` was pushed at 12:17, 12:27, 20:51, 21:05 and 21:48 of 2026-11-21, by Git's reflog, each time after the manual leak check of everything the push sent and with the owner's ok (decision 26).
-- The plan, in [PLAN.md](PLAN.md), approved on 2026-11-21, with the promise closed before the blind reserve ([DECISIONS.md](DECISIONS.md), decisions 16, 19 and 25).
-- **The blind reserve is frozen** (step R; [method/R/report.md](method/R/report.md)): written by one agent, Opus 5.5 at effort max, in 37 minutes, uncut; 27 files and 372 cases, by its return; its coverage and its self-check in PASS, by its return and again in the orchestrator's sandbox; each file's sha256 in decision 16's note of 22:45, checked by command; its compressed copy in iCloud Drive, uploaded. Nobody reads it until the code freezes, in P9.
-- The agent's 19 doubts are lines of the plan, [PLAN.md](PLAN.md), 4.4: 18 answered in the expectation of their steps, and one in R's record; P9 checks that all are answered (decision 27).
-- The cost: R's pre-flight used 128 thousand tokens and the reserve's agent 337 thousand; the session's checker, 163 thousand, against 30 to 60 ([method/skeptic/session-r-checker.md](method/skeptic/session-r-checker.md)). The account of the 4 weeks, redone by the owner's `/usage`, fits the weekly limit (decision 19, its note of 22:45).
-- The gate does not exist yet, so each commit goes through a manual leak check first, recorded in its commit message; and, at each session's close, everything the push would send goes through it, before the owner's ok for the push (decision 26).
+- The base, the plan ([PLAN.md](PLAN.md), approved on 2026-11-21) and the blind reserve, frozen outside the repository and unread until the code freezes, in P9 ([method/R/report.md](method/R/report.md)).
+- **P0, the skeleton, is closed** ([method/P0/report.md](method/P0/report.md)): the `kit` command, with one mode, `kit scan`, which exits 4 while the kit has no rule; the finding and the exit codes; the masked value and its proof; the CI, with the tests only; the mutants' script and the check of deleted tests. 31 tests pass; 25 mutants, each killed by its own case; 833 lines outside `docs/`, within the ceiling of 1,200 that the owner set before the code (decision 19, its note of 19:43).
+- **What P0 caught:** the masked value needs `--tb=short` as well as `--assert=plain`, both now in the `pyproject` and in the CI's command; and the mutants' script writes no bytecode, since a mutant of the same size, written in the same second, ran from the cached `.pyc` and survived.
+- **The reserve agent's doubts** ([PLAN.md](PLAN.md), 4.4): 14 answered, and 13 in its part for P0, both with the owner's decisions and checked against the reserve's contract without opening it, now lines of 2.4 (decision 9, its note); the 19th was answered in R's record. Left: 1 to 12, 13's rest and 15 to 18, each in its step's expectation.
+- **The checkers** (decision 19, its note of 19:34): one per session, whose brief lists only the session's diff and the lines it cites, with its estimate computed before the launch from the bytes it lists; the agents' ceiling is 3.6 million tokens.
+- **The pushes:** `main` was pushed at 12:17, 12:27, 20:51, 21:05, 21:48 and 23:03 of 2026-11-21, by Git's reflog, each after the manual leak check and with the owner's ok (decision 26). This session's commits are not pushed yet, and the CI has not run.
+- The gate does not run on this repository yet (the hooks come in P3), so each commit goes through the manual leak check first, recorded in its message.
 
 ## The next step
 
-1. **The checkers' cost, the owner's question at the next session's start** ([AGENTS.md](../AGENTS.md), 1.4): the checker of the small changes used 108 and 163 thousand tokens, against 30 to 60, twice. Re-estimated at 100 to 170 thousand each (estimate), the 11 to 13 left bring the agents' sum to 2.89 to 4.57 million, past the ceiling of 3.2 million at its top ([PLAN.md](PLAN.md), 5). The options, to be put with the orchestrator's recommendation: the checker only in the sessions without a reviewer, whose brief also covers its session's small changes (2.29 to 3.55 million, estimate); one per session, with the ceiling raised; or one per session, with a narrower brief, measured at P0's close.
-2. **P0, the skeleton**, at `/effort xhigh`, by the cycle of [AGENTS.md](../AGENTS.md), 3: the expectation first, in `docs/method/expectations/P0.md`, which also answers the doubts 13 and 14 of [PLAN.md](PLAN.md), 4.4 (which outcome wins between review and block, and how many findings two hits on one line make); the red run; the minimum to green; the mutants; the commit, with no push until the session's close ([PLAN.md](PLAN.md), 3).
+1. **P1, the generators** ([PLAN.md](PLAN.md), 3), at `/effort xhigh`, by the cycle of [AGENTS.md](../AGENTS.md), 3: the planted and the clean generators, frozen before any detector; the counts' script; the freeze file and its test; the reserve's reader, tested on a stand-in generator, comparing the findings by their pairs of place, path, line and type (4.4); the corpus's criterion, then its choice. No doubt of 4.4 is P1's.
+2. **The open items**, each with the trigger and the proposed fix:
+   - **the check of citations** ([AGENTS.md](../AGENTS.md), 4.7) is in the layout of 2.11, in `tools/`, but in no step: until it exists, the orchestrator checks the citations by scripts of its own, outside the repository. Proposed: in P1, before its close; the owner decides at P1's expectation.
+   - **pytest's four dependencies**, which the CI installs by their own ranges, are not pinned by hash ([method/P0/report.md](method/P0/report.md)). Proposed: a constraints file, in a cleanup, if the owner wants it.
+   - **control characters in a printed path**, which could fake a line of output: P2, which reads the paths from Git.
+   - **a review line says its reason, not yet what to do** (2.3): P2, with the exceptions list.
 
 ## What is waiting for the owner
 
-- Now, at this session's close: the ok for the push of its commits, after the leak check (decision 26).
-- At the next session's start: the question of the checkers' cost.
-- At P0's expectation: the answers to the doubts 13 and 14, on the orchestrator's recommendation.
+- Now, at this session's close: the ok for the push of its commits, after the leak check (decision 26); the `/usage`, for the account of the weeks (decision 19); and the ok to save the study plan and the next session's prompt among the planning documents.
+- At P1's expectation: the corpus's criterion, before the choice, and whether the check of citations comes in P1.

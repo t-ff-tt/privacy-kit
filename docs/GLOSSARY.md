@@ -52,7 +52,7 @@
 | context word | a word near bare digits, such as "cpf" or "tel", that the gate requires only if the alarm limit is passed ([PLAN.md](PLAN.md), 2.2) | keyword |
 | branch | one of the two versions of the rules of bare digits, without the context word and with it; P5 picks the one that holds, by the alarm count on the public corpus, and the choice freezes before P9 | variant, mode (the gate's modes are something else) |
 | near miss | a case one detail from a rule's edge, on either side, with its expected result: an address at example.com.br, which blocks, next to one at example.com, which passes | edge case (the method's axis is wider) |
-| review | the gate's third outcome, besides blocking and passing: a file it could not read in time, too big, binary or unreadable; it blocks, with the exit code 3 | skipped, undetermined |
+| review | the gate's third outcome, besides blocking and passing: a file it could not read in time, too big, binary or unreadable (and, until P2, one whose bytes are not valid UTF-8); it blocks, with the exit code 3, and a finding wins over it | skipped, undetermined |
 | trap file | a file built to stall the search; it has to end in review within 5 s | ReDoS file |
 | baseline scanner | gitleaks, the open-source secret scanner the kit is measured against, on the same sets | competitor |
 | private terms list | the owner's terms that must never reach a repository, read from a file outside every repository, matched as a substring ignoring case and accents | blocklist |
@@ -65,3 +65,8 @@
 | pinned installation | the kit installed in the machine folder from a fixed commit, not editable, which the hooks run | global install |
 | seed | the number that makes a generator produce the same values every time | — |
 | doubt | a question about a rule that the blind reserve's agent returned, in words, with no value and no example; each is a line of [PLAN.md](PLAN.md), 4.4, answered in its step | issue |
+| hit | what a detector returns: where in a text, and of which type; the hits on one line of one place make one finding | match |
+| finding (of the gate) | what the gate reports: a place, the path as shown, a line and the set of its types, never the value ([PLAN.md](PLAN.md), 2.4); the method's "finding" is a skeptic's or a reviewer's claim | alert, match |
+| place | where a finding is: a file's content or its path, and, from their steps, the message, a trailer, an identity and a tag's message | location |
+| test detector | the detector that lives only in the tests, of a test type that holds no real data; it proves the chain end to end and never goes into the kit (decision 24) | fake rule, dummy |
+| control run | the masked value's proof's run with the value as a plain `str`, whose output must carry it, so that the proof can see a leak | baseline run |
