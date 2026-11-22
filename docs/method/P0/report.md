@@ -31,7 +31,7 @@ The size, by piece, against the prediction: the kit, the masked value and the `p
 
 ## What was not done, and why
 
-- **The CI has not run yet:** it runs on the push, which waits for the owner's ok at this session's close (decision 26); its result goes into this session's close.
+- **The CI ran after the report:** on both of the session's pushes, `f3bf47a` and `4c70a91`, every step passed, with 31 passed on Ubuntu and Python 3.13 ([STATUS.md](../../STATUS.md)).
 - **A review line says the reason, not yet what to do** (2.3): the legitimate way out, an exception by the file's sha256, is P2's exceptions list.
 - **To the list:** pinning pytest's four dependencies by hash, in the CI (they follow their own ranges); control characters in a printed path, which could fake a line of output (P2, which reads the paths from Git).
 
