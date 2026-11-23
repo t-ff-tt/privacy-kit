@@ -68,7 +68,7 @@
 | divergence | a case of the blind reserve where the kit's outcome differs from the expected result; the owner writes its reason | failure, miss |
 | after seeing the reserve | the mark on any run of the blind reserve made after its divergences were looked at | rerun |
 | freeze | recording a set of files' sha256, with a test that fails if they change; the generators freeze in P1, the blind reserve in R and the code in P9 | lock, snapshot |
-| machine folder | `~/.local/share/privacy-kit/`, outside every repository: the pinned installation, the baseline's binary, the blind reserve and the public corpus | cache |
+| machine folder | `~/.local/share/privacy-kit/`, outside every repository: the provisional hook, the pinned installation, the baseline's binary and the blind reserve; the public corpus and the session notes live outside it, so that no scan of theirs passes through the reserve (decisions 37 and 39) | cache |
 | pinned installation | the kit installed in the machine folder from a fixed commit, not editable, which the hooks run | global install |
 | seed | the number that makes a generator produce the same values every time | — |
 | doubt | a question about a rule that the blind reserve's agent returned, in words, with no value and no example; each is a line of [PLAN.md](PLAN.md), 4.4, answered in its step | issue |
