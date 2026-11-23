@@ -12,7 +12,7 @@
 | the proof still passes | PASS | [acceptance-step0.txt](acceptance-step0.txt), 3 |
 | 8 new mutants, each killed by its named case, and P0's `masked-is-str` still killed by S4 | 33 of 33, at the second run (below) | [acceptance-step0.txt](acceptance-step0.txt), 4 and 5 |
 | the three rewrites show as changed, none with fewer assertions | 31 tests before, 37 after; 3 changed, assertions 1 to 2, 1 to 1 and 1 to 1; none deleted; exit 0 | [acceptance-step0.txt](acceptance-step0.txt), 6 |
-| 150 to 198 lines outside `docs/` (estimate; ceiling 297) | 174 added, 18 deleted, in 7 files | [acceptance-step0.txt](acceptance-step0.txt), 7 |
+| 150 to 198 lines outside `docs/` (estimate; ceiling 297); its parts add up to 150 to 201, with a ceiling of 302, as its note of 22:34 says | 174 added, 18 deleted, in 7 files | [acceptance-step0.txt](acceptance-step0.txt), 7 |
 
 ## What the cycle caught
 

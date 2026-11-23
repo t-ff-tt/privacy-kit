@@ -1,0 +1,13 @@
+# The provisional hook's test (decision 29), run on 2026-11-22 at about 22:23, by the orchestrator, in a throwaway clone; the hook and its test live outside the repository, in the machine folder's provisional-hook/ (hook sha256 c0bea3e78b3de3d3e5b050da8e875c8e3f11e8a542366f7fd590f175456713d4; test sha256 2e8a2526be5807bd893144b3587cff426ede74861508af326f27269aab61ffd3). Cases 2 to 7 use a fake home folder with a fake terms list; case 1 runs the real check with the owner's list, on a clean commit. Exit: 0.
+1 clean, with the real list: expected passes, got passes; the hook: provisional hook: the leak check is clean
+2 clean, with the fake list: expected passes, got passes; the hook: provisional hook: the leak check is clean
+3 a fake term in the index only: expected refused, got refused; the hook: provisional hook: commit refused: the leak check exited 1
+      == private terms (file:line): 1
+         c.txt:1
+4 a fake term in the working folder only: expected passes, got passes; the hook: provisional hook: the leak check is clean
+5 a fake term in the message: expected refused, got refused; the hook: provisional hook: commit refused: the leak check exited 1
+      == private terms (file:line): 1
+         clone/.git/COMMIT_EDITMSG:1
+6 the check changed: expected refused, got refused; the hook: provisional hook: commit refused: the leak check's sha256 differs from the pinned one
+7 the check missing: expected refused, got refused; the hook: provisional hook: commit refused: the leak check is missing
+cases not as expected: 0

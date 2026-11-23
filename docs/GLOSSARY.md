@@ -20,6 +20,8 @@
 | round | one pass of work by one or more agents, with a stopping point, an expected cost and a ceiling | iteration, loop |
 | run | one execution of something long: an evaluation, whose numbers go to the README, or a long job (4.5, 9) | round (that is a pass of work) |
 | step | a unit of the plan, closed by one commit | phase, task |
+| a step's size | the lines added outside `docs/`, by `git diff --numstat`, tests included, as P0's was counted (decision 32) | lines of code (for this count) |
+| the test that cannot fail | a test that would pass with every imported function returning `None` ([AGENTS.md](../AGENTS.md), 3.4); `tools/none_check.py` finds it, in each step's acceptance and in the CI | weak test |
 | expectation | the record written before the code of a step: what changes and why, the cases on the four axes with their results before and after, the mutants and the predicted size (3.1) | spec, test plan |
 | red run | the new tests run on the code before the change, failing for the right reason, with the output kept (3.2) | failing build |
 | mutant | a rule switched off or swapped on purpose; a test has to fail with it (3.4) | fault injection |
@@ -37,6 +39,7 @@
 |---|---|---|
 | gate | the kit's check, which blocks secrets and personal data; it is never bypassed | filter, scanner, hook (in running text) |
 | hook | one of the three Git hooks that run the gate (pre-commit, commit-msg and pre-push), installed by `kit install` | (only in this sense) |
+| provisional hook | the `commit-msg` hook, outside the repository, that runs the manual leak check on the index and the message until P3's swap (decision 29); never called the hook alone | temporary gate |
 | mode | what the gate reads and when: commit (the pre-commit), message (the commit-msg), push (the pre-push) and whole repository (the tree and the history, before publishing and in the CI) ([PLAN.md](PLAN.md), 2.6) | scan type |
 | identity check | the check of the pair of name and e-mail of each commit's author and committer, of each annotated tag's tagger and of each identity trailer, against the identities list | author e-mail check (narrower; the earlier term) |
 | identities list | `.privacy-kit/identities`: the exact `Name <e-mail>` pairs that the identity check accepts, one per line | allowlist (it reads as the exceptions list), whitelist |
