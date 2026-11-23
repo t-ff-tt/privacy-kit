@@ -10,6 +10,7 @@ import json
 import subprocess
 import sys
 import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -40,6 +41,21 @@ OUTSIDE = "FAIL (not a file of the repository)"
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+    def do_GET(self):
+        if self.path != "/slow":
+            return super().do_GET()
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain")
+        self.send_header("Content-Length", "6")
+        self.end_headers()
+        try:
+            for _ in range(6):  # a byte every 0.4 s: no single wait reaches the limit, the whole does
+                self.wfile.write(b"x")
+                self.wfile.flush()
+                time.sleep(0.4)
+        except OSError:
+            pass
 
 
 @pytest.fixture(scope="module")
@@ -110,6 +126,11 @@ def test_page_refuses_other_schemes(tmp_path):
     (tmp_path / "local.txt").write_text("a plain text page")
     url = (tmp_path / "local.txt").as_uri()
     assert check("page", ROOT, url=url, excerpt="a plain text page") == "FAIL (only an http or https address)"
+
+
+def test_page_past_its_time(site, monkeypatch):
+    monkeypatch.setattr(citations, "TIMEOUT", 1)
+    assert check("page", ROOT, url=site + "slow", excerpt="x") == "FAIL (the page ran past its limit of 1 s)"
 
 
 def test_page_past_its_size(site, monkeypatch):

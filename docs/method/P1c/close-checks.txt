@@ -59,3 +59,74 @@ docs/method/facts-before-reserve.md: 7 relative links, missing 0; decisions cite
 mutants: 79 before, 105 after, 26 new; named by the expectation: 26; the same ids: True; cases not defined: 0
 problems: 0
 exit: 0
+
+# The session's start checks, run again at the close, 2026-11-23 09:15:00, by date (the checker's first doubt: they had no recorded output)
+the method guide sha256 equals AGENTS.md origin line: True
+the provisional hook sha256 equals the pinned one, c0bea3e7...: True
+the leak check sha256 equals the hook PINNED line, a617e826...: True
+evaluation/frozen.sha256 sha256 equals decision 14 note, c1020f17...: True
+frozen: 5 files; all match
+exit: 0
+the CI run on 36a2ffb: completed success
+
+# P1c's citations again, after the session's checker, 2026-11-23 09:45:51, by date: .venv/bin/python tools/citations.py docs/method/P1c/citations.json
+R-red-new (repository): ok
+R-red-old (repository): ok
+A-suite (repository): ok
+A-none (repository): ok
+A-proof (repository): ok
+A-mutants (repository): ok
+A-freeze (repository): ok
+A-tests (repository): ok
+A-size (repository): ok
+A-reasons (repository): ok
+A-keyerror (repository): ok
+K7-record (repository): ok
+K7-sha-receita (repository): ok
+K7-sha-serpro (repository): ok
+K7-excerpts (repository): ok
+C-suite (repository): ok
+C-none (repository): ok
+C-mutants (repository): ok
+C-tests (repository): ok
+C-size (repository): ok
+C-reasons (repository): ok
+C-red-s01 (repository): ok
+C-pages-receita (repository): ok
+C-pages-serpro (repository): ok
+C-redirect (repository): ok
+C-no-time (record): ok
+D-35 (record): ok
+N-planted (number): ok
+N-clean (number): ok
+N-freeze (number): ok
+F-anthropic (page): ok
+F-slack-bot (page): ok
+F-aws-akia (page): ok
+F-anatel-749 (page): ok
+citations: 34; ok: 34; failed: 0
+exit: 0
+
+# The checker's citations, one per finding, checked by the step's tool on the tree it read, 7c1d5d3 (git archive into a throwaway folder), 2026-11-23 09:46:03, by date
+S-01 (repository): FAIL (not at line 96; it is at line 87)
+S-02 (repository): ok
+S-03 (repository): ok
+S-04 (repository): ok
+citations: 4; ok: 3; failed: 1
+exit: 1
+
+# The mechanical part again, on the close's staged records, 2026-11-23 09:46:28, by date
+docs/DECISIONS.md: 30 relative links, missing 0; decisions cited 21, unknown 0
+docs/GLOSSARY.md: 7 relative links, missing 0; decisions cited 4, unknown 0
+docs/PLAN.md: 37 relative links, missing 0; decisions cited 31, unknown 0
+docs/START-HERE.md: 13 relative links, missing 0; decisions cited 1, unknown 0
+docs/STATUS.md: 11 relative links, missing 0; decisions cited 9, unknown 0
+docs/method/P1c/report.md: 25 relative links, missing 0; decisions cited 3, unknown 0
+docs/method/briefs/session-p1c-checker.md: 2 relative links, missing 0; decisions cited 3, unknown 0
+docs/method/expectations/P1.md: 16 relative links, missing 0; decisions cited 5, unknown 0
+docs/method/expectations/P1c.md: 10 relative links, missing 0; decisions cited 5, unknown 0
+docs/method/facts-before-reserve.md: 7 relative links, missing 0; decisions cited 2, unknown 0
+docs/method/skeptic/session-p1c-checker.md: 5 relative links, missing 0; decisions cited 2, unknown 0
+mutants: 79 before, 106 after, 27 new; named by the expectation: 27; the same ids: True; cases not defined: 0
+problems: 0
+exit: 0

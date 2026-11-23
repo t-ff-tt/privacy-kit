@@ -2,7 +2,7 @@
 
 Reads a JSON list of citations, or an object whose "citations" is that list, and checks each:
 - "repository": the excerpt, letter by letter, at the cited line of the cited file;
-- "page": the excerpt in the body of the page downloaded now from the cited http or https
+- "page": the excerpt in the body of the page downloaded now, within the time limit, from the cited http or https
   address: its <main> when it has one, else its <body>; never the head, a menu, a header, a
   footer, an aside, a script or a style, at any depth; whitespace squashed, as HTML renders it;
 - "record": in a JSON list of records, the one record that the cited fields select, and its
@@ -20,6 +20,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from html.parser import HTMLParser
@@ -83,10 +84,15 @@ def page(citation, root):
     if not citation["url"].startswith(("http://", "https://")):
         raise Fail("only an http or https address")
     request = urllib.request.Request(citation["url"], headers={"User-Agent": "privacy-kit-citations"})
+    deadline, raw, chunk = time.monotonic() + TIMEOUT, b"", b"-"
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as answer:
             kind, charset = answer.headers.get_content_type(), answer.headers.get_content_charset() or "utf-8"
-            raw = answer.read(MAX_BYTES + 1)
+            while chunk and len(raw) <= MAX_BYTES:  # one limit for the whole download, not for each wait
+                if time.monotonic() > deadline:
+                    raise Fail(f"the page ran past its limit of {TIMEOUT} s")
+                chunk = answer.read1(65_536)
+                raw += chunk
     except urllib.error.HTTPError as error:
         raise Fail(f"HTTP {error.code}")
     except (OSError, ValueError) as error:

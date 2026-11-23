@@ -35,3 +35,12 @@ is_cnpj(base + "53"): False
 exit: 0
 frozen: 5 files; all match
 exit: 0
+
+## 4. Added at the close, 2026-11-23 09:14:43, by date (the checker's S-02): each PDF's pages, and where the address without www. leads
+c59ab587536ca22f634373cd6a0603afc834f286d3f557e60ad488f4e6264835  receita.pdf
+7bb839f6c9beb968bd5bb67d31dd5db090d2333be55815759cfb293e639b4754  serpro.pdf
+receita.pdf: PDF document, version 1.7, 14 pages
+serpro.pdf:  PDF document, version 1.7, 4 pages
+exit: 0
+the address without www.: HTTP 200, 1 redirect(s), ending at https://www.serpro.gov.br/menu/noticias/videos/calculodvcnpjalfanaumerico.pdf
+exit: 0

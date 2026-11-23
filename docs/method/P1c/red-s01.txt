@@ -1,0 +1,7 @@
+# The checker's S-01, red first: the new case on the code before its fix (7c1d5d3), 2026-11-23 09:13:48, by date
+## .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_citations.py::test_page_past_its_time
+E   AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_citations.py::test_page_past_its_time - AssertionError
+1 failed in 2.62s
+exit: 1

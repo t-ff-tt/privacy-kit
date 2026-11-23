@@ -22,7 +22,7 @@ P1's expectation gave K7, the base `12ABC34501DE` with the digits `35`, as the R
 
 **The size, piece by piece** (by `git diff --numstat`, lines added): `tools/citations.py` 189, against 160 to 195; `tests/test_citations.py` 187, against 165 to 210; `tools/mutants.json` 53, against 46 to 54. In all, 429, inside the prediction and below its ceiling of 688.
 
-**The cases and the tests:** 44 cases (R1 to R11, P1 to P13, D1 to D8, N1 to N8, E1 to E4), in 13 test functions; the 46 new tests that pytest counts are those cases as it runs them, since E1 checks two citations in one test and E2 runs three.
+**The cases and the tests:** 44 cases (R1 to R11, P1 to P13, D1 to D8, N1 to N8, E1 to E4), in 13 test functions; the 46 new tests that pytest counts are those cases as it runs them, since E2 is one case that it runs as three tests (E1 is one test that checks two citations).
 
 **The session** (decision 31; [PLAN.md](../../PLAN.md), 3, half a session): P1c, from its expectation at 06:59 to this report at 07:13, by `date`; the session's checks and step 0b came before it, step 0b's record at 06:47.
 
@@ -46,3 +46,11 @@ Nothing of the expectation was left out. What stays out stays as it said: a PDF 
 ## The cost
 
 No agent ran in the step; the main session wrote the code and the records. The session's checker comes at the close.
+
+## After the session's checker (at 09:44, by `date`)
+
+The checker found 4 points, all taken ([skeptic/session-p1c-checker.md](../skeptic/session-p1c-checker.md)). S-01, the one that blocks: the page's time limit was a limit on each wait for its bytes, not on the whole download, so a page that sends a byte at a time was never cut; fixed at its root, red first ([red-s01.txt](red-s01.txt)), with one limit for the whole download, its case P14 and its mutant `page-no-time`. S-02: the PDFs' pages and the redirect of the address without `www.` had no recorded output; they have one now ([k7-sources.txt](k7-sources.txt), 4). S-03 and S-04: a number of the expectation's acceptance and the times of this report and of STATUS.md, which did not follow the clock: a dated note in the expectation, and this section. This report's first sections were written from 07:13, while the acceptance's section 9 ran (from 07:13:53), with the numbers the first acceptance and the note of 07:12 gave; the step's tool checked each against section 9 at 07:15:56, all `ok`, before the commit of 07:16. The checker's first doubt, the session's start checks with no recorded output, is answered by their run again at the close ([close-checks.txt](close-checks.txt)); its third, the loose wording about E1, is fixed above.
+
+The tool, on the checker's own return, refused one of its four citations: S-01 cited line 96 for an excerpt at line 87. It was the first run of the check on an agent's return, and the finding itself held at line 87.
+
+Then: 120 tests pass; none passes with every function returning `None`; the proof passes; 106 mutants, each killed by its own case (27 new, 26 at an assertion of their case and `citations-missing-value-passes` at the tool's `KeyError`, as the note of 07:12 says); the freeze holds; no test deleted or weakened from `36a2ffb`, 73 functions before and 87 after; 458 lines added outside `docs/`, within the prediction of 371 to 459 and its ceiling of 688 ([acceptance.txt](acceptance.txt), 10). The checker used 96,937 tokens against 87,033 to 91,533 computed, 1.06 times the top: decision 34's criterion closes.

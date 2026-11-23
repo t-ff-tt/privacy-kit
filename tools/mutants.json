@@ -209,5 +209,7 @@
  {"id": "number-no-time", "kills": "tests/test_citations.py::test_number_past_its_time", "file": "tools/citations.py",
   "old": "capture_output=True, text=True, timeout=TIMEOUT)", "new": "capture_output=True, text=True)"},
  {"id": "citations-missing-value-passes", "kills": "tests/test_citations.py::test_record_without_its_value", "file": "tools/citations.py",
-  "old": "            if value is MISSING or not isinstance(value, sort)", "new": "            if not isinstance(value, sort)"}
+  "old": "            if value is MISSING or not isinstance(value, sort)", "new": "            if not isinstance(value, sort)"},
+ {"id": "page-no-time", "kills": "tests/test_citations.py::test_page_past_its_time", "file": "tools/citations.py",
+  "old": "                if time.monotonic() > deadline:\n", "new": "                if False:\n"}
 ]

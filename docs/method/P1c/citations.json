@@ -31,7 +31,7 @@
   "id": "A-proof",
   "type": "repository",
   "file": "docs/method/P1c/acceptance.txt",
-  "line": 216,
+  "line": 391,
   "excerpt": "PASS"
  },
  {
@@ -45,7 +45,7 @@
   "id": "A-freeze",
   "type": "repository",
   "file": "docs/method/P1c/acceptance.txt",
-  "line": 329,
+  "line": 505,
   "excerpt": "frozen: 5 files; all match"
  },
  {
@@ -73,7 +73,7 @@
   "id": "A-keyerror",
   "type": "repository",
   "file": "docs/method/P1c/acceptance.txt",
-  "line": 375,
+  "line": 551,
   "excerpt": "citations-missing-value-passes: exit 1; not at an assertion:"
  },
  {
@@ -87,14 +87,14 @@
   "id": "K7-sha-receita",
   "type": "repository",
   "file": "docs/method/P1c/k7-sources.txt",
-  "line": 6,
+  "line": 40,
   "excerpt": "c59ab587536ca22f634373cd6a0603afc834f286d3f557e60ad488f4e6264835  receita.pdf"
  },
  {
   "id": "K7-sha-serpro",
   "type": "repository",
   "file": "docs/method/P1c/k7-sources.txt",
-  "line": 7,
+  "line": 41,
   "excerpt": "7bb839f6c9beb968bd5bb67d31dd5db090d2333be55815759cfb293e639b4754  serpro.pdf"
  },
  {
@@ -103,6 +103,86 @@
   "file": "docs/method/P1c/k7-sources.txt",
   "line": 27,
   "excerpt": "excerpts: 14, found: 14, missing: 0"
+ },
+ {
+  "id": "C-suite",
+  "type": "repository",
+  "file": "docs/method/P1c/acceptance.txt",
+  "line": 383,
+  "excerpt": "120 passed"
+ },
+ {
+  "id": "C-none",
+  "type": "repository",
+  "file": "docs/method/P1c/acceptance.txt",
+  "line": 387,
+  "excerpt": "functions rewritten: 91; tests run: 120; tests still passing: 0"
+ },
+ {
+  "id": "C-mutants",
+  "type": "repository",
+  "file": "docs/method/P1c/acceptance.txt",
+  "line": 501,
+  "excerpt": "mutants: 106; killed by their case: 106"
+ },
+ {
+  "id": "C-tests",
+  "type": "repository",
+  "file": "docs/method/P1c/acceptance.txt",
+  "line": 515,
+  "excerpt": "tests: 73 before, 87 after"
+ },
+ {
+  "id": "C-size",
+  "type": "repository",
+  "file": "docs/method/P1c/acceptance.txt",
+  "line": 522,
+  "excerpt": "in all: 458 lines added, 1 deleted, in 3 files"
+ },
+ {
+  "id": "C-reasons",
+  "type": "repository",
+  "file": "docs/method/P1c/acceptance.txt",
+  "line": 553,
+  "excerpt": "mutants: 27; each at an assertion of its own case: 26"
+ },
+ {
+  "id": "C-red-s01",
+  "type": "repository",
+  "file": "docs/method/P1c/red-s01.txt",
+  "line": 6,
+  "excerpt": "1 failed"
+ },
+ {
+  "id": "C-pages-receita",
+  "type": "repository",
+  "file": "docs/method/P1c/k7-sources.txt",
+  "line": 42,
+  "excerpt": "receita.pdf: PDF document, version 1.7, 14 pages"
+ },
+ {
+  "id": "C-pages-serpro",
+  "type": "repository",
+  "file": "docs/method/P1c/k7-sources.txt",
+  "line": 43,
+  "excerpt": "serpro.pdf:  PDF document, version 1.7, 4 pages"
+ },
+ {
+  "id": "C-redirect",
+  "type": "repository",
+  "file": "docs/method/P1c/k7-sources.txt",
+  "line": 45,
+  "excerpt": "HTTP 200, 1 redirect(s), ending at https://www.serpro.gov.br/"
+ },
+ {
+  "id": "C-no-time",
+  "type": "record",
+  "file": "tools/mutants.json",
+  "where": {
+   "id": "page-no-time"
+  },
+  "field": "kills",
+  "value": "tests/test_citations.py::test_page_past_its_time"
  },
  {
   "id": "D-35",
