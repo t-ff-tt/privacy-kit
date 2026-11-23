@@ -1,0 +1,278 @@
+# P1, the acceptance, from 2026-11-23 04:45:43, by date, on the final tree (the root shown as <root>)
+
+## 1. The suite: .venv/bin/python -m pytest -q -p no:cacheprovider
+72 passed in 10.36s
+exit: 0
+
+## 2. No test passes with every imported function returning None: .venv/bin/python tools/none_check.py
+functions rewritten: 83; tests run: 72; tests still passing: 0
+exit: 0
+
+## 3. The proof: .venv/bin/python tools/masked_proof.py
+PASS
+exit: 0
+
+## 4. The whole list of mutants: .venv/bin/python tools/mutants.py
+exit-review-wins: killed
+finding-per-type: killed
+finding-per-hit: killed
+line-from-zero: killed
+line-by-splitlines: killed
+path-not-scanned: killed
+content-line-raw-path: killed
+review-line-raw-path: killed
+path-hits-not-merged: killed
+no-rule-is-clean: killed
+invalid-utf8-replaced: killed
+unreadable-skipped: killed
+clean-not-zero: killed
+output-shows-the-line: killed
+masked-repr-shows-value: killed
+masked-is-str: killed
+masked-pickles: killed
+pytest-rewrites-asserts: killed
+pytest-long-tracebacks: killed
+proof-without-control: killed
+check-tests-misses-deleted: killed
+check-tests-misses-weakened: killed
+check-tests-misses-skip: killed
+check-tests-empty-passes: killed
+mutants-error-counts-as-killed: killed
+mutants-writes-bytecode: killed
+mutants-prefix-shared: killed
+mutants-reads-bytecode-beside-source: killed
+kit-entry-point-wrong: killed
+none-check-rewrites-nothing: killed
+none-check-ignores-passes: killed
+none-check-empty-passes: killed
+none-check-no-test-passes: killed
+mutants-runs-a-broken-mutant: killed
+cpf-weights-from-left: killed
+cpf-ten-as-one: killed
+cpf-second-without-first: killed
+cnpj-second-first-weights: killed
+cnpj-low-remainder: killed
+cnpj-letters-from-ten: killed
+ddd-drops-one: killed
+phone-nine-from-seven: killed
+datetime-year-floor: killed
+datetime-year-ceiling: killed
+cpf-equal-passes: killed
+phone-shaped-any-third: killed
+edge-free-no-windows: killed
+edge-free-no-runs: killed
+planted-cpf-wrong-digit: killed
+planted-cnpj-wrong-digit: killed
+planted-alnum-lowercase: killed
+planted-plain-value: killed
+planted-line-off-by-one: killed
+planted-word-dropped: killed
+planted-word-everywhere: killed
+planted-bare-glued: killed
+planted-datetime-cnpj: killed
+planted-aws-seventeen: killed
+planted-trailer-case: killed
+planted-body-unchecked: killed
+planted-small-big-file: killed
+planted-identity-listed: killed
+planted-unseeded: killed
+clean-id-valid-digit: killed
+clean-id-phone-shaped: killed
+clean-alnum-valid-digit: killed
+clean-timestamps-no-valid: killed
+clean-noise-unchecked: killed
+clean-container-case: killed
+clean-email-unreserved: killed
+clean-unseeded: killed
+freeze-skips-a-file: killed
+freeze-ignores-a-change: killed
+freeze-missing-passes: killed
+freeze-empty-passes: killed
+counts-skips-a-place: killed
+counts-prints-a-value: killed
+counts-no-freeze: killed
+mutants: 78; killed by their case: 78
+exit: 0
+
+## 5. The freeze: .venv/bin/python tools/freeze.py --check, and shasum -a 256 -c evaluation/frozen.sha256
+frozen: 5 files; all match
+exit: 0
+evaluation/clean.py: OK
+evaluation/digits.py: OK
+evaluation/filler.py: OK
+evaluation/masked.py: OK
+evaluation/planted.py: OK
+exit: 0
+
+## 6. The counts: .venv/bin/python tools/counts.py
+seed: 2026
+the freeze: evaluation/frozen.sha256, sha256 c1020f1786f37a51af82c6c8e5ac3865bf87442b1b36472f08d11435ddaf8557; it holds
+planted: 185 cases, 7 near misses; their bytes' sha256 39b36302c97a15b94249260fa435c852d4fb3aaebe4df10bd202638b131d2cb3
+planted bare_11_digits content csv: 2
+planted bare_11_digits content json: 1
+planted bare_11_digits content md: 9
+planted bare_11_digits content py: 1
+planted bare_11_digits message -: 1
+planted bare_11_digits path -: 1
+planted cnpj_alphanumeric content csv: 1
+planted cnpj_alphanumeric content json: 1
+planted cnpj_alphanumeric content md: 6
+planted cnpj_alphanumeric content py: 2
+planted cnpj_alphanumeric content yaml: 1
+planted cnpj_alphanumeric message -: 1
+planted cnpj_numeric content csv: 2
+planted cnpj_numeric content json: 1
+planted cnpj_numeric content md: 6
+planted cnpj_numeric content py: 3
+planted cnpj_numeric message -: 1
+planted cnpj_numeric tag_message -: 1
+planted cpf content csv: 2
+planted cpf content json: 2
+planted cpf content md: 3
+planted cpf content min.js: 1
+planted cpf content py: 2
+planted cpf content yaml: 1
+planted cpf message -: 1
+planted cpf tag_message -: 1
+planted email content csv: 2
+planted email content json: 2
+planted email content md: 4
+planted email content py: 4
+planted email message -: 2
+planted email path -: 1
+planted env_file path -: 10
+planted home_path content md: 4
+planted home_path content py: 3
+planted home_path content yaml: 5
+planted home_path message -: 1
+planted identity author -: 3
+planted identity committer -: 3
+planted identity tagger -: 2
+planted identity trailer -: 4
+planted password_assignment content conf: 1
+planted password_assignment content ini: 2
+planted password_assignment content properties: 1
+planted password_assignment content py: 3
+planted password_assignment content toml: 2
+planted password_assignment content yaml: 2
+planted password_assignment content yml: 1
+planted phone content csv: 2
+planted phone content json: 2
+planted phone content md: 7
+planted phone content py: 2
+planted phone message -: 2
+planted private_key content json: 5
+planted private_key content yaml: 5
+planted private_term content md: 2
+planted private_term content py: 2
+planted private_term content yaml: 1
+planted private_term message -: 3
+planted private_term path -: 3
+planted review content bin: 3
+planted review content txt: 2
+planted token content json: 2
+planted token content md: 3
+planted token content min.js: 1
+planted token content py: 5
+planted token content yaml: 3
+planted token message -: 2
+planted url_credentials content json: 2
+planted url_credentials content md: 2
+planted url_credentials content py: 3
+planted url_credentials content yaml: 3
+planted url_credentials message -: 2
+clean: 26 files, 288 traps; their bytes' sha256 2d4e7c09f463eb6b7597f507d852120f09d5680982504abe953f7779c3939210
+clean alnum14 content: 18
+clean bare10 content: 3
+clean base64 content: 16
+clean container_home content: 8
+clean date content: 12
+clean env_example path: 3
+clean equal_digits content: 6
+clean git_sha content: 12
+clean hash content: 50
+clean home_placeholder content: 7
+clean id11 content: 30
+clean id14 content: 24
+clean invalid_phone content: 6
+clean marker content: 20
+clean reserved_email content: 7
+clean timestamp14 content: 17
+clean timestamp14 path: 1
+clean timestamp14_valid content: 11
+clean timestamp14_valid path: 1
+clean uuid content: 30
+clean wrong_check_digit content: 6
+exit: 0
+
+## 7. No test deleted or weakened: .venv/bin/python tools/check_tests.py 271e820 (the working tree, staged)
+
+## 7. The check of deleted tests, from 271e820 to the staged step's tree, 8b90025b089051b7e113ad3f0195bd1ad628d52b (git write-tree): .venv/bin/python tools/check_tests.py 271e820 8b90025b089051b7e113ad3f0195bd1ad628d52b
+tests: 38 before, 72 after
+exit: 0
+
+## 8. The size, outside docs/, lines added, staged against 271e820: git diff --cached --numstat 271e820 -- . ':!docs'
+1	1	evaluation/__init__.py
+226	0	evaluation/clean.py
+93	0	evaluation/digits.py
+38	0	evaluation/filler.py
+5	0	evaluation/frozen.sha256
+325	0	evaluation/planted.py
+95	0	tests/test_clean.py
+54	0	tests/test_counts.py
+58	0	tests/test_digits.py
+62	0	tests/test_freeze.py
+221	0	tests/test_planted.py
+68	0	tools/counts.py
+55	0	tools/freeze.py
+89	1	tools/mutants.json
+in all: 1390 lines added, 2 deleted, in 14 files
+
+## 9. Each new mutant's kill, by its reason: in a throwaway copy, the mutant applied and its case run with --tb=line, the failure's line of the test
+(a script of the orchestrator's, outside the repository; each of the 44 fails at an assertion of its own case, with AssertionError)
+cpf-weights-from-left: exit 1; tests/test_digits.py:10: AssertionError
+cpf-ten-as-one: exit 1; tests/test_digits.py:10: AssertionError
+cpf-second-without-first: exit 1; tests/test_digits.py:10: AssertionError
+cnpj-second-first-weights: exit 1; tests/test_digits.py:15: AssertionError
+cnpj-low-remainder: exit 1; tests/test_digits.py:15: AssertionError
+cnpj-letters-from-ten: exit 1; tests/test_digits.py:15: AssertionError
+ddd-drops-one: exit 1; tests/test_digits.py:22: AssertionError
+phone-nine-from-seven: exit 1; tests/test_digits.py:29: AssertionError
+datetime-year-floor: exit 1; tests/test_digits.py:37: AssertionError
+datetime-year-ceiling: exit 1; tests/test_digits.py:37: AssertionError
+cpf-equal-passes: exit 1; tests/test_digits.py:45: AssertionError
+phone-shaped-any-third: exit 1; tests/test_digits.py:51: AssertionError
+edge-free-no-windows: exit 1; tests/test_digits.py:58: AssertionError
+edge-free-no-runs: exit 1; tests/test_digits.py:58: AssertionError
+planted-cpf-wrong-digit: exit 1; tests/test_planted.py:115: AssertionError
+planted-cnpj-wrong-digit: exit 1; tests/test_planted.py:120: AssertionError
+planted-alnum-lowercase: exit 1; tests/test_planted.py:120: AssertionError
+planted-plain-value: exit 1; tests/test_planted.py:88: AssertionError
+planted-line-off-by-one: exit 1; tests/test_planted.py:106: AssertionError
+planted-word-dropped: exit 1; tests/test_planted.py:145: AssertionError
+planted-word-everywhere: exit 1; tests/test_planted.py:136: AssertionError
+planted-bare-glued: exit 1; tests/test_planted.py:166: AssertionError
+planted-datetime-cnpj: exit 1; tests/test_planted.py:169: AssertionError
+planted-aws-seventeen: exit 1; tests/test_planted.py:177: AssertionError
+planted-trailer-case: exit 1; tests/test_planted.py:184: AssertionError
+planted-body-unchecked: exit 1; tests/test_planted.py:197: AssertionError
+planted-small-big-file: exit 1; tests/test_planted.py:205: AssertionError
+planted-identity-listed: exit 1; tests/test_planted.py:216: AssertionError
+planted-unseeded: exit 1; tests/test_planted.py:95: AssertionError
+clean-id-valid-digit: exit 1; tests/test_clean.py:48: AssertionError
+clean-id-phone-shaped: exit 1; tests/test_clean.py:48: AssertionError
+clean-alnum-valid-digit: exit 1; tests/test_clean.py:52: AssertionError
+clean-timestamps-no-valid: exit 1; tests/test_clean.py:66: AssertionError
+clean-noise-unchecked: exit 1; tests/test_clean.py:76: AssertionError
+clean-container-case: exit 1; tests/test_clean.py:90: AssertionError
+clean-email-unreserved: exit 1; tests/test_clean.py:94: AssertionError
+clean-unseeded: exit 1; tests/test_clean.py:43: AssertionError
+freeze-skips-a-file: exit 1; tests/test_freeze.py:29: AssertionError
+freeze-ignores-a-change: exit 1; tests/test_freeze.py:38: AssertionError
+freeze-missing-passes: exit 1; tests/test_freeze.py:45: AssertionError
+freeze-empty-passes: exit 1; tests/test_freeze.py:52: AssertionError
+counts-skips-a-place: exit 1; tests/test_counts.py:32: AssertionError
+counts-prints-a-value: exit 1; tests/test_counts.py:40: AssertionError
+counts-no-freeze: exit 1; tests/test_counts.py:45: AssertionError
+
+planted-bare-glued fails first at line 166, the token's neighbours, since the token cases of .md come first; run again with that assertion switched off, in a throwaway copy, it fails at line 164, the bare value's neighbours: its own rule kills it too.

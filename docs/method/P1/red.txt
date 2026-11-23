@@ -1,0 +1,29 @@
+# P1, the red run: its 34 new tests on the code before (this header said 39 when written, a sum made without a script; corrected at the green run), 2026-11-23 04:31:20, by date (the tests added to 271e820, no code yet)
+$ .venv/bin/python -m pytest -q -rfE --tb=no -p no:cacheprovider --continue-on-collection-errors   (the root shown as <root>)
+..................FFFFF....................                              [100%]
+=========================== short test summary info ============================
+FAILED tests/test_freeze.py::test_generators_are_frozen - FileNotFoundError: ...
+FAILED tests/test_freeze.py::test_freeze_refuses_a_changed_file - FileNotFoun...
+FAILED tests/test_freeze.py::test_freeze_refuses_a_missing_file - FileNotFoun...
+FAILED tests/test_freeze.py::test_freeze_refuses_an_empty_list - FileNotFound...
+FAILED tests/test_freeze.py::test_freeze_writes_by_command - FileNotFoundErro...
+ERROR tests/test_clean.py
+ERROR tests/test_counts.py
+ERROR tests/test_digits.py
+ERROR tests/test_planted.py
+5 failed, 38 passed, 4 errors in 10.36s
+exit: 1
+
+# The 38 tests of P0 and step 0, apart
+$ .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_cli.py tests/test_masked.py tests/test_proof.py tests/test_tools.py
+38 passed in 9.52s
+exit: 0
+
+# The reasons, probed apart (each module as its test imports it; the root shown as <root>)
+evaluation.digits: ImportError: cannot import name 'digits' from 'evaluation' (<root>/evaluation/__init__.py)
+evaluation.planted: ImportError: cannot import name 'planted' from 'evaluation' (<root>/evaluation/__init__.py)
+evaluation.clean: ImportError: cannot import name 'clean' from 'evaluation' (<root>/evaluation/__init__.py)
+evaluation.filler: ImportError: cannot import name 'filler' from 'evaluation' (<root>/evaluation/__init__.py)
+tools/freeze.py: does not exist
+tools/counts.py: does not exist
+evaluation/frozen.sha256: does not exist
