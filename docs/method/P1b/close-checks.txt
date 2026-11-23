@@ -121,3 +121,22 @@ tests/test_reader.py::test_validate_accepts_each_place[author-None-None]
 tests/test_reader.py::test_validate_accepts_each_place[committer-None-None]
 tests/test_reader.py::test_validate_accepts_each_place[tagger-None-None]
 exit: 1
+
+# The agents' projection, by decision 40's request, from 2026-11-23 12:06:44, by date, with P1b's checker measured: a script of the orchestrator's (projection.py 150966)
+measured so far: 1,537,698 + P1b's checker 150,966 = 1,688,664 tokens
+
+## the rates measured (P1c to P1b): 916 to 1421 lines a session
+P2 to P10: 5269 / 1421 = 3.7 and 12224 / 916 = 13.3 sessions, at least the plan's 9.0 to 10.5: 9.0 to 13.3 sessions; 2.5 to 3.7 a week over 3.57 weeks; 15 to 41 points of the week a week, at 6 to 11 a session
+checkers: 9 to 14, at 86,000 to 150,966: 774,000 to 2,113,524
+the reviewers 480,000 to 900,000; the leak skeptic 250,000 to 400,000; the extra reads 68,825 to 229,136
+the projection: 3,261,489 to 5,331,324 tokens; midpoint 4,296,406; the ceiling 3,600,000: the midpoint passes it by 696,406
+
+## the rates with decision 36's slowest: 724 to 1421 lines a session
+P2 to P10: 5269 / 1421 = 3.7 and 12224 / 724 = 16.9 sessions, at least the plan's 9.0 to 10.5: 9.0 to 16.9 sessions; 2.5 to 4.7 a week over 3.57 weeks; 15 to 52 points of the week a week, at 6 to 11 a session
+checkers: 9 to 17, at 86,000 to 150,966: 774,000 to 2,566,422
+the reviewers 480,000 to 900,000; the leak skeptic 250,000 to 400,000; the extra reads 68,825 to 229,136
+the projection: 3,261,489 to 5,784,222 tokens; midpoint 4,522,856; the ceiling 3,600,000: the midpoint passes it by 922,856
+exit: 0
+
+# The push of 2026-11-23 at 12:06:19, by date: git push origin d69f152:main
+   5a39613..d69f152  d69f152 -> main
