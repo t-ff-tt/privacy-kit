@@ -155,5 +155,7 @@
  {"id": "counts-prints-a-value", "kills": "tests/test_counts.py::test_counts_never_print_a_value", "file": "tools/counts.py",
   "old": "        f\"seed: {args.seed}\",\n", "new": "        f\"seed: {args.seed}\", built[0][\"values\"][0].reveal(),\n"},
  {"id": "counts-no-freeze", "kills": "tests/test_counts.py::test_counts_name_the_freeze", "file": "tools/counts.py",
-  "old": "        f\"the freeze: {LIST}, sha256 {frozen}; \" + (\"it holds\" if found == [] else \"it does not hold\"),\n", "new": ""}
+  "old": "        f\"the freeze: {LIST}, sha256 {frozen}; \" + (\"it holds\" if found == [] else \"it does not hold\"),\n", "new": ""},
+ {"id": "freeze-ignores-the-list", "kills": "tests/test_freeze.py::test_freeze_refuses_a_list_of_other_files", "file": "tools/freeze.py",
+  "old": "    if [name for _, name in listed] != list(FROZEN):\n", "new": "    if False:\n"}
 ]

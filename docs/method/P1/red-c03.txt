@@ -1,0 +1,6 @@
+# The checker's C-03, the red run: the branch of freeze --check that refuses a list of other files, switched off, against today's suite, 2026-11-23 05:01:05, by date
+# (the mutant's case is the whole of tests/test_freeze.py, since its own case does not exist yet)
+$ .venv/bin/python tools/mutants.py --list <a list of this one mutant>
+freeze-ignores-the-list: survived
+mutants: 1; killed by their case: 0
+exit: 1

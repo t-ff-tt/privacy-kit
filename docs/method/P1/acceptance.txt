@@ -276,3 +276,29 @@ counts-prints-a-value: exit 1; tests/test_counts.py:40: AssertionError
 counts-no-freeze: exit 1; tests/test_counts.py:45: AssertionError
 
 planted-bare-glued fails first at line 166, the token's neighbours, since the token cases of .md come first; run again with that assertion switched off, in a throwaway copy, it fails at line 164, the bare value's neighbours: its own rule kills it too.
+
+## 10. After the session's checker (its C-03: the case F6 and the mutant freeze-ignores-the-list), from 2026-11-23 05:02:29, by date, on the final tree
+### The suite
+73 passed in 9.99s
+exit: 0
+### none_check
+functions rewritten: 83; tests run: 73; tests still passing: 0
+exit: 0
+### The proof
+PASS
+exit: 0
+### The whole list of mutants
+counts-no-freeze: killed
+freeze-ignores-the-list: killed
+mutants: 79; killed by their case: 79
+exit: 0
+### The freeze
+frozen: 5 files; all match
+exit: 0
+### No test deleted or weakened, from 271e820 to the staged tree a48ee7330d8f60c64bca599137a364a791e99b37
+tests: 38 before, 73 after
+exit: 0
+### The size, outside docs/, staged against 271e820
+in all: 1401 lines added, 2 deleted, in 14 files
+71	0	tests/test_freeze.py
+91	1	tools/mutants.json

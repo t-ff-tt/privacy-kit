@@ -60,3 +60,12 @@ def test_freeze_writes_by_command(tmp_path):
     read = subprocess.run(command + ["evaluation/frozen.sha256"], cwd=root, capture_output=True, text=True)
     assert (wrote.returncode, checked.returncode, read.returncode) == (0, 0, 0)
     assert wrote.stdout == "wrote evaluation/frozen.sha256: 5 files\n" and read.stdout.count(": OK\n") == 5
+
+
+def test_freeze_refuses_a_list_of_other_files(tmp_path):
+    root = copy_of(tmp_path)
+    frozen = root / "evaluation" / "frozen.sha256"
+    frozen.write_text("".join(line + "\n" for line in frozen.read_text().splitlines() if "planted.py" not in line))
+    done = freeze(root, "--check")
+    assert done.returncode == 1 and done.stdout == ("the list is not the frozen files: evaluation/clean.py, evaluation/digits.py, "
+                                                    "evaluation/filler.py, evaluation/masked.py\nfrozen: 5 files; 1 differs\n")
