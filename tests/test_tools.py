@@ -94,6 +94,14 @@ def test_mutants_passes_when_each_is_killed_by_its_case(project):
     assert (done.returncode, done.stdout) == (0, "killed: killed\nmutants: 1; killed by their case: 1\n")
 
 
+def test_mutants_refuses_a_mutant_that_does_not_compile(project):
+    (project / "test_lazy.py").write_text("def test_double_lazily():\n    from pkg import double\n    assert double(2) == 4\n")
+    (project / "broken.json").write_text(json.dumps([{"id": "broken", "kills": "test_lazy.py::test_double_lazily",
+                                                        "file": "pkg.py", "old": "    return x * 2\n", "new": ""}]))
+    done = tool("mutants.py", "--root", str(project), "--list", str(project / "broken.json"), cwd=project)
+    assert (done.returncode, done.stdout) == (1, "broken: error (the mutant does not compile)\nmutants: 1; killed by their case: 0\n")
+
+
 def same_size_mutant(project):
     """pkg.py rewritten with a mutant of the same size, its time of change forced back."""
     source, before = project / "pkg.py", (project / "pkg.py").stat()

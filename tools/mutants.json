@@ -63,7 +63,9 @@
  {"id": "none-check-ignores-passes", "kills": "tests/test_tools.py::test_none_check_names_a_test_that_cannot_fail", "file": "tools/none_check.py",
   "old": "return 1 if passed else 0", "new": "return 0"},
  {"id": "none-check-empty-passes", "kills": "tests/test_tools.py::test_none_check_fails_with_nothing_to_rewrite", "file": "tools/none_check.py",
-  "old": "            print(\"nothing to rewrite: nothing to check is a failure\")\n            return 1\n", "new": ""},
+  "old": "            print(\"nothing to rewrite: nothing to check is a failure\")\n            return 1\n", "new": "            pass\n"},
  {"id": "none-check-no-test-passes", "kills": "tests/test_tools.py::test_none_check_fails_when_no_test_runs", "file": "tools/none_check.py",
-  "old": "        print(\"no test ran: nothing to check is a failure\")\n        return 1\n", "new": ""}
+  "old": "        print(\"no test ran: nothing to check is a failure\")\n        return 1\n", "new": "        pass\n"},
+ {"id": "mutants-runs-a-broken-mutant", "kills": "tests/test_tools.py::test_mutants_refuses_a_mutant_that_does_not_compile", "file": "tools/mutants.py",
+  "old": "        except SyntaxError:\n            return \"error (the mutant does not compile)\"\n", "new": "        except SyntaxError:\n            pass\n"}
 ]

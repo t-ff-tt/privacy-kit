@@ -31,6 +31,10 @@
 
 Nothing of the expectation was left out. The provisional hook (decision 29) lives outside the repository and is not counted here; its seven cases ran in a throwaway clone, all as expected, and the commit of decisions 29 to 32, `358982f`, was the first it checked: 0 hits, exit 0.
 
+## After the session's checker (at 22:41, by `date`)
+
+The checker found two of the eight new mutants killed by construction: each emptied an `if`'s body, which leaves Python that does not compile, so its case failed on a syntax error ([skeptic/session-p1-checker.md](../skeptic/session-p1-checker.md), C-01 and C-02; confirmed by compiling every mutant of the list). The 33 of 33 above was true by the script and false by construction for those two. Their new text is `pass`, and the root: the mutants' script refuses a mutant of a `.py` file that does not compile, before any case runs, red first ([red-s11.txt](red-s11.txt): today's script called such a mutant killed). Then: 38 tests pass; none passes with every function returning `None`; the proof passes; 34 mutants, each killed by its own case, and every Python mutant compiles; no test deleted or weakened from `82abdc9`; 195 lines added outside `docs/`, within the ceiling of 302 ([acceptance-step0.txt](acceptance-step0.txt), 8).
+
 ## The cost
 
-No agent ran in the step; the main session wrote the code and the records.
+No agent ran in the step; the main session wrote the code and the records. The session's checker used 88,989 tokens, against 88 thousand computed.

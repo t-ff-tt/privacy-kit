@@ -4,9 +4,10 @@ Each mutant of the list switches off or swaps one rule, as a patch to a throwawa
 and names the case that must kill it. The script copies the repository's files (tracked,
 and untracked but not ignored) into a temporary folder; checks that the list is not
 empty and that the suite passes there, unmutated; then, for each mutant, checks that its
-excerpt occurs exactly once in its file, applies it and runs its named case: exit 1 is
-"killed"; exit 0 runs the whole suite, where a failure is "killed by another case" (a
-finding) and none is "survived"; any other exit is an error. Only verdicts are printed.
+excerpt occurs exactly once in its file and, in a .py file, that the mutant compiles;
+applies it and runs its named case: exit 1 is "killed"; exit 0 runs the whole suite, where
+a failure is "killed by another case" (a finding) and none is "survived"; any other exit
+is an error. Only verdicts are printed.
 Usage: python tools/mutants.py [--root DIR] [--list FILE] [--only ID ...]
 """
 import argparse
@@ -46,7 +47,13 @@ def verdict(copy, mutant):
     text = target.read_text()
     if text.count(mutant["old"]) != 1:
         return f"error (its excerpt occurs {text.count(mutant['old'])} times)"
-    target.write_text(text.replace(mutant["old"], mutant["new"]))
+    mutated = text.replace(mutant["old"], mutant["new"])
+    if target.suffix == ".py":  # a mutant that does not compile would be killed by a syntax error, not by its rule
+        try:
+            compile(mutated, str(target), "exec")
+        except SyntaxError:
+            return "error (the mutant does not compile)"
+    target.write_text(mutated)
     try:
         code = pytest(copy, mutant["kills"])
         if code == 1:

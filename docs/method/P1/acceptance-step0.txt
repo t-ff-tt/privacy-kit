@@ -80,3 +80,34 @@ exit: 0
 18	11	tools/mutants.py
 65	0	tools/none_check.py
 added: 174; deleted: 18
+
+## 8. After the session's checker (C-01 and C-02, checked by compiling each mutant: two did not compile), from 22:39:42: the mutants' script refuses a mutant that does not compile (S11, red in red-s11.txt); the two mutants' new text is 'pass'
+### 8.1 The suite
+38 passed in 9.21s
+exit: 0
+### 8.2 none_check
+functions rewritten: 23; tests run: 38; tests still passing: 0
+exit: 0
+### 8.3 The proof
+PASS
+exit: 0
+### 8.4 The whole list of mutants
+mutants: 34; killed by their case: 34
+(lines with ': killed': 34)
+exit: 0
+### 8.5 The check of deleted tests, from 82abdc9 (the session's start) to the staged tree, 38dab001f777ad1fb96821f2324c4fadeaa75655
+tests: 31 before, 38 after
+changed: tests/test_cli.py::test_kit_command_points_at_main (assertions 1 -> 2, lines 3 -> 6)
+changed: tests/test_cli.py::test_version (assertions 1 -> 1, lines 3 -> 3)
+changed: tests/test_masked.py::test_masked_value_is_not_a_str (assertions 1 -> 1, lines 2 -> 2)
+exit: 0
+### 8.6 The size, outside docs/, lines added, staged against 82abdc9
+2	0	.github/workflows/ci.yml
+8	5	tests/test_cli.py
+1	1	tests/test_masked.py
+71	0	tests/test_tools.py
+19	1	tools/mutants.json
+29	15	tools/mutants.py
+65	0	tools/none_check.py
+added: 195; deleted: 22
+ended 22:40:26

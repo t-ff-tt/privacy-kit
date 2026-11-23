@@ -1,0 +1,47 @@
+{
+ "checked": [
+  "git log 82abdc9..HEAD; git diff --stat",
+  "whole diff 82abdc9..HEAD: .github/workflows/ci.yml, docs/DECISIONS.md (29-32), docs/GLOSSARY.md, docs/PLAN.md, docs/START-HERE.md, docs/STATUS.md, docs/method/P1/{acceptance-step0,provisional-hook,red-step0}.txt, report-step0.md, docs/method/briefs/session-p1-checker.md, docs/method/expectations/P1.md, tests/test_cli.py, tests/test_masked.py, tests/test_tools.py, tools/mutants.json, tools/mutants.py, tools/none_check.py",
+  "git grep: pyproject.toml's `kit = \"privacy_kit.cli:main\"` occurs once; `plural` exists in src/privacy_kit/cli.py:41",
+  "grep -n in tools/none_check.py and tools/mutants.json for line numbers",
+  "leak grep over the diff (user name, absolute paths, e-mail, career words, reserve.json, token): no hit except two prose uses of the word 'token' (STATUS.md, the brief), both about the GitHub access token's permission, no value",
+  "Cross-checks that held: 37 tests (31+6 new); red 5 failed/32 passed; 23 functions; 33 mutants (25+8); size 174 added/18 deleted (2+8+1+63+17+18+65; 0+5+1+0+1+11+0); expectation's size parts add to 150..201; ceilings 2,091 = 1.5 x 1,394 and 1,238 = 1.5 x 825; P1 977-1,394 + P1b 574-825 = 1,551-2,219 (rounded to 1,550-2,220); decisions 29-32 agree with PLAN.md rows P1, P1c, P1b, section 7, glossary, STATUS.md and START-HERE.md; none_check.py's three ways to exit 1, its files, module-level-only rewrite, fresh PYTHONPYCACHEPREFIX, and the three rewritten tests' literal values all match the records; the eight mutants' excerpts each occur once in their file (by reading) and name tests that exist; CI step present"
+ ],
+ "findings": [
+  {
+   "id": "C-01",
+   "severity": "medium",
+   "file": "tools/mutants.json",
+   "text_excerpt": "\"old\": \"            print(\\\"nothing to rewrite: nothing to check is a failure\\\")\\n            return 1\\n\", \"new\": \"\"}",
+   "source": "tools/none_check.py:49",
+   "source_excerpt": "        if not rewritten:\n            print(\"nothing to rewrite: nothing to check is a failure\")\n            return 1\n        done = subprocess.run(",
+   "problem": "The mutant none-check-empty-passes (expectation: 'exit 0 with nothing rewritten') replaces the body of `if not rewritten:` with nothing. That leaves `if not rewritten:` followed by `done = ...` at the same indentation (lines 49-52), an IndentationError. The script then exits 1 with an empty stdout, so S8's assertion (1, 'nothing to rewrite...') fails and the runner counts it 'killed' (tools/mutants.py:51, exit 1 = killed). It is killed by a syntax error, not by the rule being off, so it does not prove that S8 tells the rule's absence apart. This conclusion comes from reading the lines; I did not run it (to be validated by running). The acceptance's '33 of 33 killed' is true by the runner but false by construction for this mutant. Fix: a valid replacement, so the rule is really off.",
+   "new_text": "\"old\": \"            print(\\\"nothing to rewrite: nothing to check is a failure\\\")\\n            return 1\\n\", \"new\": \"            pass\\n\"}"
+  },
+  {
+   "id": "C-02",
+   "severity": "medium",
+   "file": "tools/mutants.json",
+   "text_excerpt": "\"old\": \"        print(\\\"no test ran: nothing to check is a failure\\\")\\n        return 1\\n\", \"new\": \"\"}",
+   "source": "tools/none_check.py:57",
+   "source_excerpt": "    if not ran:\n        print(\"no test ran: nothing to check is a failure\")\n        return 1\n    print(\"\\n\".join([f\"functions rewritten:",
+   "problem": "Same class as C-01. The mutant none-check-no-test-passes removes the whole body of `if not ran:`, which leaves `if not ran:` followed by the `print(...)` at the same indentation (lines 57 and 60), an IndentationError. S10 is then killed by a syntax error (exit 1, empty stdout), not by the rule 'no test ran' being off. To be validated by running. Fix: replace the body with `pass`, so the script goes on to print 'tests run: 0' and exit 0, which S10 does tell apart.",
+   "new_text": "\"old\": \"        print(\\\"no test ran: nothing to check is a failure\\\")\\n        return 1\\n\", \"new\": \"        pass\\n\"}"
+  },
+  {
+   "id": "C-03",
+   "severity": "low",
+   "file": "docs/STATUS.md",
+   "text_excerpt": "both of this session's commits went through it, with 0 hits",
+   "source": "docs/method/P1/report-step0.md:34",
+   "source_excerpt": "the commit of decisions 29 to 32, `358982f`, was the first it checked: 0 hits, exit 0.",
+   "problem": "The session has three commits (358982f, 9d9e534, e0db2ef), and STATUS.md says 'both'. The report names only the first. The count is true only if the close commit does not count. A wording point; it does not block, but 'both' should not stand beside three commits. I could not check the 0 hits of 9d9e534 and e0db2ef: no output of theirs is in the diff (to be validated).",
+   "new_text": "the session's first commit, `358982f`, went through it, with 0 hits (the output of the others is not recorded here)"
+  }
+ ],
+ "doubts": [
+  "PLAN.md, which the diff only touches in part: the sentence the diff appends says 'the sum below becomes 4,250 to 6,500 lines', and the unchanged line under it says 'The sum (estimate): 3,950 to 6,150 lines and 11.5 to 13.5 sessions'. These two sums disagree, and the sessions of P1, P1c and P1b (1 + 0.5 + 0.5 to 1) are not in the 11.5 to 13.5. The diff's own sentence says the sum is 'redone at each close', so I did not mark it as a finding. The line was not changed by this session, so it is a doubt for the owner or the next close.",
+  "Decision 29 lists five test cases of the provisional hook ('one case each': clean, index, message, script changed, script missing). provisional-hook.txt has seven (it adds a clean run with the real list and a term in the working folder only). STATUS.md and the report say seven. This is a superset, not a contradiction, so it does not block; the five may be the owner's list and the seven the orchestrator's.",
+  "I could not check, by the rules of this round, that `from mutants import ROOT, copy_repository` in tools/none_check.py and `from tools import mutants` in tests/test_tools.py both resolve. The 37 passing tests and the CI step vouch for it, but the CI's first run of the new step is not in the diff."
+ ]
+}

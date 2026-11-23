@@ -1,0 +1,8 @@
+# S11's red run, 2026-11-22 22:38:51, on the code before (the test only added)
+$ .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_tools.py::test_mutants_refuses_a_mutant_that_does_not_compile
+1 failed in 0.91s
+exit: 1
+## The reason, probed apart: the script's own output on that list, today
+broken: killed
+mutants: 1; killed by their case: 1
+exit: 0
