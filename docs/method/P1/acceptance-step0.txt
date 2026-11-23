@@ -1,0 +1,82 @@
+# Step 0's acceptance, from 2026-11-22 22:28:10
+
+## 1. The suite: .venv/bin/python -m pytest -q -p no:cacheprovider
+37 passed in 8.59s
+exit: 0
+
+## 2. No test passes with every imported function returning None (S9): .venv/bin/python tools/none_check.py
+functions rewritten: 23; tests run: 37; tests still passing: 0
+exit: 0
+
+## 3. The proof: .venv/bin/python tools/masked_proof.py
+PASS
+exit: 0
+
+## 4. The whole list of mutants: .venv/bin/python tools/mutants.py
+exit-review-wins: killed
+finding-per-type: killed
+finding-per-hit: killed
+line-from-zero: killed
+line-by-splitlines: killed
+path-not-scanned: killed
+content-line-raw-path: killed
+review-line-raw-path: killed
+path-hits-not-merged: killed
+no-rule-is-clean: killed
+invalid-utf8-replaced: killed
+unreadable-skipped: killed
+clean-not-zero: killed
+output-shows-the-line: killed
+masked-repr-shows-value: killed
+masked-is-str: killed
+masked-pickles: killed
+pytest-rewrites-asserts: killed
+pytest-long-tracebacks: killed
+proof-without-control: killed
+check-tests-misses-deleted: killed
+check-tests-misses-weakened: killed
+check-tests-misses-skip: killed
+check-tests-empty-passes: killed
+mutants-error-counts-as-killed: killed
+mutants-writes-bytecode: killed
+mutants-prefix-shared: killed
+mutants-reads-bytecode-beside-source: killed
+kit-entry-point-wrong: killed
+none-check-rewrites-nothing: killed
+none-check-ignores-passes: killed
+none-check-empty-passes: error (its excerpt occurs 0 times)
+none-check-no-test-passes: killed
+mutants: 33; killed by their case: 32
+exit: 1
+
+ended 22:28:50
+
+## 5. After the first run of 4 (22:28): one mutant's excerpt, none-check-empty-passes, had 8 spaces where the code has 12, inside its 'with'; the script gave it 'error (its excerpt occurs 0 times)', as it must; the list was fixed, not the code. The whole list again, 22:29:17: .venv/bin/python tools/mutants.py
+mutants-writes-bytecode: killed
+mutants-prefix-shared: killed
+mutants-reads-bytecode-beside-source: killed
+kit-entry-point-wrong: killed
+none-check-rewrites-nothing: killed
+none-check-ignores-passes: killed
+none-check-empty-passes: killed
+none-check-no-test-passes: killed
+mutants: 33; killed by their case: 33
+(the 25 of P0 above them, each 'killed'; the lines not shown: 0 not killed)
+exit: 0
+
+## 6. The check of deleted tests, from 358982f to the staged step's tree, 1246406053a5fac036e582d094c985754f9f054e (git write-tree): .venv/bin/python tools/check_tests.py 358982f 1246406053a5fac036e582d094c985754f9f054e
+tests: 31 before, 37 after
+changed: tests/test_cli.py::test_kit_command_points_at_main (assertions 1 -> 2, lines 3 -> 6)
+changed: tests/test_cli.py::test_version (assertions 1 -> 1, lines 3 -> 3)
+changed: tests/test_masked.py::test_masked_value_is_not_a_str (assertions 1 -> 1, lines 2 -> 2)
+exit: 0
+
+## 7. The size, outside docs/, lines added, staged against 358982f: git diff --cached --numstat 358982f -- . ':!docs'
+2	0	.github/workflows/ci.yml
+8	5	tests/test_cli.py
+1	1	tests/test_masked.py
+63	0	tests/test_tools.py
+17	1	tools/mutants.json
+18	11	tools/mutants.py
+65	0	tools/none_check.py
+added: 174; deleted: 18

@@ -1,0 +1,15 @@
+# Step 0's red run, 2026-11-22 22:26:22, on the code before (the tests of step 0 only added)
+$ .venv/bin/python -m pytest -q -rfE -p no:cacheprovider
+FAILED tests/test_tools.py::test_runner_ignores_bytecode_beside_the_source - ...
+FAILED tests/test_tools.py::test_none_check_passes_when_every_test_can_fail
+FAILED tests/test_tools.py::test_none_check_names_a_test_that_cannot_fail - A...
+FAILED tests/test_tools.py::test_none_check_fails_with_nothing_to_rewrite - A...
+FAILED tests/test_tools.py::test_none_check_fails_when_no_test_runs - Asserti...
+5 failed, 32 passed in 3.18s
+exit: 1
+
+# The reasons, probed apart:
+## S1: the runner's exit, in S1's scenario (a .pyc beside the source; a mutant of the same size; its time forced back)
+the runner returned 0 (1 would be killed): the stale bytecode ran
+## S6 to S10: the tool
+python tools/none_check.py exits 2: the file does not exist

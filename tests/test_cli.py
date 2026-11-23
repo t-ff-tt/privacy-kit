@@ -3,6 +3,7 @@
 Each case checks the whole output, line by line: the place, the line and the types of
 each finding, and their count; never only the exit code.
 """
+import importlib
 import os
 import subprocess
 import sys
@@ -12,7 +13,6 @@ from pathlib import Path
 import pytest
 
 from canary import CANARY, MARKER, detector, plant, seeded
-from privacy_kit import __version__
 from privacy_kit.cli import main
 from privacy_kit.findings import Hit, redact_path
 
@@ -138,9 +138,12 @@ def test_usage_error_exits_2(here):
 
 def test_version(here):
     done = kit("--version", cwd=here)
-    assert (done.returncode, done.stdout) == (0, f"kit {__version__}\n")
+    assert (done.returncode, done.stdout) == (0, "kit 0.1.0.dev0\n")
 
 
-def test_kit_command_points_at_main():
-    project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
-    assert project["scripts"] == {"kit": "privacy_kit.cli:main"} and callable(main)
+def test_kit_command_points_at_main(capsys):
+    target = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["scripts"]["kit"]
+    module, name = target.split(":")
+    with pytest.raises(SystemExit) as done:
+        getattr(importlib.import_module(module), name)(["--version"])
+    assert (target, done.value.code, capsys.readouterr().out) == ("privacy_kit.cli:main", 0, "kit 0.1.0.dev0\n")

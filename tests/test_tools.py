@@ -1,10 +1,14 @@
 """The two tools every step uses: the check of deleted tests and the mutants' script."""
 import json
+import os
+import py_compile
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
+
+from tools import mutants
 
 ROOT = Path(__file__).resolve().parent.parent
 GIT = ["git", "-c", "user.name=Kit Test", "-c", "user.email=kit@example.invalid",
@@ -88,3 +92,62 @@ def test_mutants_reports_each_verdict(project):
 def test_mutants_passes_when_each_is_killed_by_its_case(project):
     done = tool("mutants.py", "--root", str(project), "--list", str(project / "mutants.json"), "--only", "killed", cwd=project)
     assert (done.returncode, done.stdout) == (0, "killed: killed\nmutants: 1; killed by their case: 1\n")
+
+
+def same_size_mutant(project):
+    """pkg.py rewritten with a mutant of the same size, its time of change forced back."""
+    source, before = project / "pkg.py", (project / "pkg.py").stat()
+    source.write_text(source.read_text().replace("x * 2", "x * 3"))
+    os.utime(source, ns=(before.st_atime_ns, before.st_mtime_ns))
+
+
+def test_runner_ignores_bytecode_beside_the_source(project, monkeypatch):
+    monkeypatch.delenv("PYTHONPYCACHEPREFIX", raising=False)
+    py_compile.compile(str(project / "pkg.py"), cfile=str(project / "__pycache__" / f"pkg.{sys.implementation.cache_tag}.pyc"),
+                       doraise=True, invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
+    same_size_mutant(project)
+    assert mutants.pytest(project, "test_pkg.py::test_double") == 1
+
+
+def test_runner_never_reuses_bytecode_between_runs(project, monkeypatch):
+    monkeypatch.delenv("PYTHONPYCACHEPREFIX", raising=False)
+    assert mutants.pytest(project, "test_pkg.py::test_double") == 0
+    same_size_mutant(project)
+    assert mutants.pytest(project, "test_pkg.py::test_double") == 1
+
+
+@pytest.fixture
+def checked(tmp_path):
+    subprocess.run([*GIT, "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / "pkg.py").write_text("def double(x):\n    return x * 2\n")
+    (tmp_path / "test_pkg.py").write_text("from pkg import double\n\n\ndef test_double():\n    assert double(2) == 4\n")
+    return tmp_path
+
+
+def none_check(project, *stub):
+    return tool("none_check.py", "--root", str(project), "--stub", *stub, cwd=project)
+
+
+def test_none_check_passes_when_every_test_can_fail(checked):
+    done = none_check(checked, "pkg.py")
+    assert (done.returncode, done.stdout) == (0, "functions rewritten: 1; tests run: 1; tests still passing: 0\n")
+
+
+def test_none_check_names_a_test_that_cannot_fail(checked):
+    with (checked / "test_pkg.py").open("a") as handle:
+        handle.write("\n\ndef test_runs():\n    double(2)\n")
+    done = none_check(checked, "pkg.py")
+    assert (done.returncode, done.stdout.splitlines()) == (1, [
+        "functions rewritten: 1; tests run: 2; tests still passing: 1", "test_pkg.py::test_runs"])
+
+
+def test_none_check_fails_with_nothing_to_rewrite(checked):
+    (checked / "data.py").write_text("LIMIT = 2\n")
+    done = none_check(checked, "data.py")
+    assert (done.returncode, done.stdout) == (1, "nothing to rewrite: nothing to check is a failure\n")
+
+
+def test_none_check_fails_when_no_test_runs(checked):
+    (checked / "test_pkg.py").unlink()
+    done = none_check(checked, "pkg.py")
+    assert (done.returncode, done.stdout) == (1, "no test ran: nothing to check is a failure\n")

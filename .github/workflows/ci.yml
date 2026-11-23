@@ -20,3 +20,5 @@ jobs:
         run: kit --version
       - name: The tests, with plain assertions and short tracebacks, and no --showlocals
         run: python -m pytest --assert=plain --tb=short
+      - name: No test passes with every imported function returning None
+        run: python tools/none_check.py

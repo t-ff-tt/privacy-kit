@@ -22,11 +22,23 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def pytest(copy, *args):
-    # No bytecode is written: a mutant of the same size, written within the same second,
-    # would otherwise run from the unmutated file's cached .pyc and survive unseen.
-    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
-    return subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *args],
-                          cwd=copy, env=env, capture_output=True).returncode
+    # Each run reads and writes bytecode only in a fresh, empty folder of its own, never in a
+    # __pycache__ beside the code: a mutant of the same size and the same time of change would
+    # otherwise run from the unmutated file's bytecode and survive unseen.
+    with tempfile.TemporaryDirectory() as cache:
+        env = {**os.environ, "PYTHONPYCACHEPREFIX": cache}
+        return subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *args],
+                              cwd=copy, env=env, capture_output=True).returncode
+
+
+def copy_repository(root, copy):
+    """The repository's files, tracked and untracked but not ignored, copied into a folder."""
+    names = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                           capture_output=True, check=True).stdout.decode().split("\0")
+    for name in names:
+        if name and (root / name).is_file():
+            (copy / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(root / name, copy / name)
 
 
 def verdict(copy, mutant):
@@ -57,14 +69,9 @@ def main(argv=None):
     if not chosen:
         print("no mutant to run: an empty list is a failure")
         return 1
-    names = subprocess.run(["git", "-C", str(args.root), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
-                           capture_output=True, check=True).stdout.decode().split("\0")
     with tempfile.TemporaryDirectory() as folder:
         copy = Path(folder)
-        for name in names:
-            if name and (args.root / name).is_file():
-                (copy / name).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(args.root / name, copy / name)
+        copy_repository(args.root, copy)
         if pytest(copy) != 0:
             print("the suite fails unmutated: no mutant can be judged")
             return 1

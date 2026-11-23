@@ -14,7 +14,7 @@ def test_masked_value_never_prints_its_value():
 
 
 def test_masked_value_is_not_a_str():
-    assert not isinstance(plant(seeded()), str)
+    assert [kind.__name__ for kind in type(plant(seeded())).__mro__] == ["MaskedValue", "object"]
 
 
 def test_reveal_is_the_only_way_out():

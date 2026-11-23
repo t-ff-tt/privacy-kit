@@ -49,5 +49,21 @@
  {"id": "check-tests-empty-passes", "kills": "tests/test_tools.py::test_check_tests_fails_with_no_test", "file": "tools/check_tests.py",
   "old": "lines, bad = [f\"tests: {len(before)} before, {len(after)} after\"], not after", "new": "lines, bad = [f\"tests: {len(before)} before, {len(after)} after\"], False"},
  {"id": "mutants-error-counts-as-killed", "kills": "tests/test_tools.py::test_mutants_reports_each_verdict", "file": "tools/mutants.py",
-  "old": "        if code == 1:\n            return \"killed\"\n", "new": "        if code != 0:\n            return \"killed\"\n"}
+  "old": "        if code == 1:\n            return \"killed\"\n", "new": "        if code != 0:\n            return \"killed\"\n"},
+ {"id": "mutants-writes-bytecode", "kills": "tests/test_tools.py::test_runner_never_reuses_bytecode_between_runs", "file": "tools/mutants.py",
+  "old": "env = {**os.environ, \"PYTHONPYCACHEPREFIX\": cache}\n        return", "new": "env = dict(os.environ)\n        return"},
+ {"id": "mutants-prefix-shared", "kills": "tests/test_tools.py::test_runner_never_reuses_bytecode_between_runs", "file": "tools/mutants.py",
+  "old": "with tempfile.TemporaryDirectory() as cache:", "new": "for cache in [str(copy) + \"-pycache\"]:"},
+ {"id": "mutants-reads-bytecode-beside-source", "kills": "tests/test_tools.py::test_runner_ignores_bytecode_beside_the_source", "file": "tools/mutants.py",
+  "old": "env = {**os.environ, \"PYTHONPYCACHEPREFIX\": cache}\n        return", "new": "env = {**os.environ, \"PYTHONDONTWRITEBYTECODE\": \"1\"}\n        return"},
+ {"id": "kit-entry-point-wrong", "kills": "tests/test_cli.py::test_kit_command_points_at_main", "file": "pyproject.toml",
+  "old": "kit = \"privacy_kit.cli:main\"", "new": "kit = \"privacy_kit.cli:plural\""},
+ {"id": "none-check-rewrites-nothing", "kills": "tests/test_tools.py::test_none_check_names_a_test_that_cannot_fail", "file": "tools/none_check.py",
+  "old": "node.body = [ast.Return(ast.Constant(None))]", "new": "node.body = node.body"},
+ {"id": "none-check-ignores-passes", "kills": "tests/test_tools.py::test_none_check_names_a_test_that_cannot_fail", "file": "tools/none_check.py",
+  "old": "return 1 if passed else 0", "new": "return 0"},
+ {"id": "none-check-empty-passes", "kills": "tests/test_tools.py::test_none_check_fails_with_nothing_to_rewrite", "file": "tools/none_check.py",
+  "old": "            print(\"nothing to rewrite: nothing to check is a failure\")\n            return 1\n", "new": ""},
+ {"id": "none-check-no-test-passes", "kills": "tests/test_tools.py::test_none_check_fails_when_no_test_runs", "file": "tools/none_check.py",
+  "old": "        print(\"no test ran: nothing to check is a failure\")\n        return 1\n", "new": ""}
 ]
