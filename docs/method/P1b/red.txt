@@ -1,0 +1,48 @@
+# P1b: the red run, on the code before (0431153, with the new tests), from 2026-11-23 10:53:14, by date (the root shown as <root>)
+
+## 1. The reader's tests: .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_reader.py
+    from evaluation import planted, reader
+E   ImportError: cannot import name 'reader' from 'evaluation' (<root>/evaluation/__init__.py)
+=========================== short test summary info ============================
+ERROR tests/test_reader.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.05s
+exit: 2
+
+## 2. The corpus's tests: .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_corpus.py
+    from tools import corpus
+E   ImportError: cannot import name 'corpus' from 'tools' (unknown location)
+=========================== short test summary info ============================
+ERROR tests/test_corpus.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.10s
+exit: 2
+
+## 3. The download cases: .venv/bin/python -m pytest -q -p no:cacheprovider --tb=line tests/test_citations.py -k download
+E   AssertionError
+<root>/tests/test_citations.py:173: AssertionError
+E   AssertionError
+<root>/tests/test_citations.py:179: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_citations.py::test_download[same] - AssertionError
+FAILED tests/test_citations.py::test_download[other-file] - AssertionError
+FAILED tests/test_citations.py::test_download[missing] - AssertionError
+FAILED tests/test_citations.py::test_download[no-server] - AssertionError
+FAILED tests/test_citations.py::test_download[capitals] - AssertionError
+FAILED tests/test_citations.py::test_download[short] - AssertionError
+FAILED tests/test_citations.py::test_download[empty] - AssertionError
+FAILED tests/test_citations.py::test_download_past_its_time - AssertionError
+FAILED tests/test_citations.py::test_download_past_its_size - AssertionError
+FAILED tests/test_citations.py::test_download_refuses_other_schemes - Asserti...
+10 failed, 47 deselected in 0.65s
+exit: 1
+
+## 4. The tests of today, apart: .venv/bin/python -m pytest -q -p no:cacheprovider --ignore=tests/test_reader.py --ignore=tests/test_corpus.py -k 'not download'
+................................................                         [100%]
+120 passed, 10 deselected in 13.88s
+exit: 0
+
+## 5. Why the download cases fail: the verdict of the code before, on a download citation
+$ .venv/bin/python -c "from tools import citations; print(citations.verdict({'type': 'download', 'url': 'http://127.0.0.1:9/x', 'sha256': '0' * 64}, '.'))"
+FAIL (unknown type: download)
+exit: 0

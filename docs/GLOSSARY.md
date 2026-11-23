@@ -28,7 +28,7 @@
 | brief | what an agent receives: the sources, the piece and its model, what to look for, the limits and what to return (4.2) | prompt, ticket |
 | finding | a claim of a skeptic or a reviewer, with the literal excerpt of its source | issue, comment |
 | to be validated | the marker of a claim without a literal excerpt, or not checked yet | unverified, TBD |
-| citation | what a claim points to as its source, of one of four types: a line of the repository, an outside page, a data record or a calculated number (4.7) | reference, quote |
+| citation | what a claim points to as its source, of one of five types: a line of the repository, an outside page, a downloaded file by its sha256 (decision 38), a data record or a calculated number (4.7) | reference, quote |
 | check of citations | `tools/citations.py`: each citation checked by its type, where an empty result fails (4.7; decision 31) | link check, citation lint |
 | edit by script | a change to a text applied by a script: each starting excerpt checked to occur once, against the starting text's sha256 (4.4) | manual edit |
 | status | `docs/STATUS.md`: where we are, the next step and what is waiting for the owner | state, progress |
@@ -55,6 +55,10 @@
 | trap | a value in the clean set that must pass by a line of [PLAN.md](PLAN.md), 2.2, such as a timestamp of 14 digits with a valid CNPJ check digit; a hit on one is a defect | negative example |
 | false alarm | a hit of the gate on something that is neither a secret nor a personal datum: on the synthetic clean set, every hit is one by construction; in a repository, the person who looks at the hit knows | false positive (only in the metrics table) |
 | public corpus | three public Python repositories, pinned by commit and only read, on which the gate's alarms are counted per 1,000 files | real data (it is public code) |
+| corpus folder | `~/portfolio-corpus/privacy-kit/`, outside the machine folder: the corpus's archives and one folder per repository, extracted with no link, no path that leaves it and no execution bit (decision 39) | corpus cache |
+| corpus's manifest | `evaluation/corpus.json`: each repository of the corpus with its commit, its license, its archive's sha256 and its content's sha256, written by `tools/corpus.py download` | lock file |
+| reserve's reader | `evaluation/reader.py`: it loads a generator of the blind reserve's interface in a child process, checks each case against that interface, turns it into the planted set's form and makes its commit and tag; tested only on stand-ins until P9 | loader, adapter |
+| stand-in | a generator of the reserve's interface that a test writes, holding no planted value, on which the reserve's reader is tested | mock reserve, fake reserve |
 | alarm | a hit of the gate on the public corpus, where nobody looks at the value, so that a real person's datum and a false alarm count together | false alarm (there, it may not be false) |
 | context word | a word near bare digits, such as "cpf" or "tel", that the gate requires only if the alarm limit is passed ([PLAN.md](PLAN.md), 2.2) | keyword |
 | branch | one of the two versions of the rules of bare digits, without the context word and with it; P5 picks the one that holds, by the alarm count on the public corpus, and the choice freezes before P9 | variant, mode (the gate's modes are something else) |

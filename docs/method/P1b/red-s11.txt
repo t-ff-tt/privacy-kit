@@ -1,0 +1,17 @@
+
+# Red of S11, from 2026-11-23 11:04:07, by date: the choice's first real run stopped at "the API refused: over 10000000 bytes", a tree's listing past a page's size limit
+$ .venv/bin/python -m pytest -q -p no:cacheprovider --tb=line tests/test_corpus.py::test_choose_reads_a_tree_past_a_page_size
+E   TypeError: 'NoneType' object is not iterable
+<root>/tests/test_corpus.py:100: TypeError: 'NoneType' object is not iterable
+=========================== short test summary info ============================
+FAILED tests/test_corpus.py::test_choose_reads_a_tree_past_a_page_size - Type...
+1 failed in 0.62s
+exit: 1
+
+# Red of S11, again, from 2026-11-23 11:04:19, by date, the case comparing the output's first line, so that it fails at its assertion
+$ .venv/bin/python -m pytest -q -p no:cacheprovider --tb=line tests/test_corpus.py::test_choose_reads_a_tree_past_a_page_size
+<root>/tests/test_corpus.py:148: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_corpus.py::test_choose_reads_a_tree_past_a_page_size - Asse...
+1 failed in 0.61s
+exit: 1

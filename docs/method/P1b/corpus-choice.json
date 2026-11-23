@@ -1,0 +1,563 @@
+[
+ {
+  "kind": "agents",
+  "topics": [
+   "ai-agents",
+   "llm-agent"
+  ],
+  "queries": [
+   "topic:ai-agents language:Python stars:>=1000 pushed:>=2025-11-23",
+   "topic:llm-agent language:Python stars:>=1000 pushed:>=2025-11-23"
+  ],
+  "searched_at": "2026-11-23 11:05:04 -0300",
+  "judged": [
+   {
+    "repository": "NousResearch/hermes-agent",
+    "verdict": "point 7: 27477 files"
+   },
+   {
+    "repository": "Graphify-Labs/graphify",
+    "verdict": "point 7: 1292 files"
+   },
+   {
+    "repository": "langchain-ai/langchain",
+    "verdict": "point 7: 3308 files"
+   },
+   {
+    "repository": "browser-use/browser-use",
+    "verdict": "point 7: 146 files"
+   },
+   {
+    "repository": "unclecode/crawl4ai",
+    "verdict": "point 7: 1007 files"
+   },
+   {
+    "repository": "bytedance/deer-flow",
+    "verdict": "passes"
+   }
+  ],
+  "results": [
+   {
+    "repository": "NousResearch/hermes-agent",
+    "stars": 265587
+   },
+   {
+    "repository": "Graphify-Labs/graphify",
+    "stars": 152327
+   },
+   {
+    "repository": "langchain-ai/langchain",
+    "stars": 149989
+   },
+   {
+    "repository": "browser-use/browser-use",
+    "stars": 121832
+   },
+   {
+    "repository": "unclecode/crawl4ai",
+    "stars": 87714
+   },
+   {
+    "repository": "bytedance/deer-flow",
+    "stars": 85657
+   },
+   {
+    "repository": "ComposioHQ/awesome-claude-skills",
+    "stars": 80123
+   },
+   {
+    "repository": "rohitg00/ai-engineering-from-scratch",
+    "stars": 79910
+   },
+   {
+    "repository": "ai-job-search-dev/ai-job-search",
+    "stars": 73103
+   },
+   {
+    "repository": "asgeirtj/system_prompts_leaks",
+    "stars": 72496
+   },
+   {
+    "repository": "mem0ai/mem0",
+    "stars": 69371
+   },
+   {
+    "repository": "microsoft/autogen",
+    "stars": 61965
+   },
+   {
+    "repository": "HKUDS/DeepTutor",
+    "stars": 61837
+   },
+   {
+    "repository": "crewAIInc/crewAI",
+    "stars": 61197
+   },
+   {
+    "repository": "HKUDS/nanobot",
+    "stars": 50285
+   },
+   {
+    "repository": "sickn33/agentic-awesome-skills",
+    "stars": 50189
+   },
+   {
+    "repository": "zhayujie/CowAgent",
+    "stars": 48047
+   },
+   {
+    "repository": "langchain-ai/langgraph",
+    "stars": 45306
+   },
+   {
+    "repository": "agno-agi/agno",
+    "stars": 43268
+   },
+   {
+    "repository": "wshobson/agents",
+    "stars": 42830
+   },
+   {
+    "repository": "VectifyAI/PageIndex",
+    "stars": 40760
+   },
+   {
+    "repository": "ashishpatel26/500-AI-Agents-Projects",
+    "stars": 40621
+   },
+   {
+    "repository": "2noise/ChatTTS",
+    "stars": 40036
+   },
+   {
+    "repository": "alchaincyf/nuwa-skill",
+    "stars": 38879
+   },
+   {
+    "repository": "virgiliojr94/book-to-skill",
+    "stars": 38834
+   },
+   {
+    "repository": "agentscope-ai/QwenPaw",
+    "stars": 38129
+   },
+   {
+    "repository": "mukul975/Anthropic-Cybersecurity-Skills",
+    "stars": 36618
+   },
+   {
+    "repository": "agentscope-ai/agentscope",
+    "stars": 36542
+   },
+   {
+    "repository": "davila7/claude-code-templates",
+    "stars": 34123
+   },
+   {
+    "repository": "topoteretes/cognee",
+    "stars": 33509
+   }
+  ],
+  "chosen": {
+   "kind": "agents",
+   "repository": "bytedance/deer-flow",
+   "stars": 85657,
+   "commit": "fc0d4bd7bc2602b4ff0abdc8600545b23b620ef9",
+   "committed": "2026-11-23T14:00:36Z",
+   "files": 4795,
+   "data_files": 124,
+   "unpacked_bytes": 84892814,
+   "python_share": 0.814,
+   "license": "MIT",
+   "license_file": "LICENSE"
+  }
+ },
+ {
+  "kind": "api-or-sdk",
+  "topics": [
+   "rest-api",
+   "api",
+   "sdk"
+  ],
+  "queries": [
+   "topic:rest-api language:Python stars:>=1000 pushed:>=2025-11-23",
+   "topic:api language:Python stars:>=1000 pushed:>=2025-11-23",
+   "topic:sdk language:Python stars:>=1000 pushed:>=2025-11-23"
+  ],
+  "searched_at": "2026-11-23 11:05:16 -0300",
+  "judged": [
+   {
+    "repository": "public-apis/public-apis",
+    "verdict": "point 5: its topics say it is data"
+   },
+   {
+    "repository": "fastapi/fastapi",
+    "verdict": "point 7: 3279 files"
+   },
+   {
+    "repository": "ccxt/ccxt",
+    "verdict": "point 7: 9892 files"
+   },
+   {
+    "repository": "encode/django-rest-framework",
+    "verdict": "point 7: 586 files"
+   },
+   {
+    "repository": "Skyvern-AI/skyvern",
+    "verdict": "point 3: no MIT, BSD or Apache-2.0 license file"
+   },
+   {
+    "repository": "Evil0ctal/Douyin_TikTok_Download_API",
+    "verdict": "point 7: 801 files"
+   },
+   {
+    "repository": "teng-lin/notebooklm-py",
+    "verdict": "point 7: 2233 files"
+   },
+   {
+    "repository": "LibreTranslate/LibreTranslate",
+    "verdict": "point 7: 216 files"
+   },
+   {
+    "repository": "Evolink-AI/awesome-gpt-image-2-API-Prompts",
+    "verdict": "point 7: 1329 files"
+   },
+   {
+    "repository": "FlareSolverr/FlareSolverr",
+    "verdict": "point 7: 45 files"
+   },
+   {
+    "repository": "xszyou/Fay",
+    "verdict": "point 7: 398 files"
+   },
+   {
+    "repository": "postmanlabs/httpbin",
+    "verdict": "point 7: 48 files"
+   },
+   {
+    "repository": "ShishirPatil/gorilla",
+    "verdict": "point 7: 534 files"
+   },
+   {
+    "repository": "Farama-Foundation/Gymnasium",
+    "verdict": "point 7: 745 files"
+   },
+   {
+    "repository": "frappe/frappe",
+    "verdict": "passes"
+   }
+  ],
+  "results": [
+   {
+    "repository": "public-apis/public-apis",
+    "stars": 500975
+   },
+   {
+    "repository": "fastapi/fastapi",
+    "stars": 105053
+   },
+   {
+    "repository": "ccxt/ccxt",
+    "stars": 44966
+   },
+   {
+    "repository": "encode/django-rest-framework",
+    "stars": 30255
+   },
+   {
+    "repository": "Skyvern-AI/skyvern",
+    "stars": 23497
+   },
+   {
+    "repository": "Evil0ctal/Douyin_TikTok_Download_API",
+    "stars": 21527
+   },
+   {
+    "repository": "teng-lin/notebooklm-py",
+    "stars": 20347
+   },
+   {
+    "repository": "LibreTranslate/LibreTranslate",
+    "stars": 17830
+   },
+   {
+    "repository": "Evolink-AI/awesome-gpt-image-2-API-Prompts",
+    "stars": 17431
+   },
+   {
+    "repository": "FlareSolverr/FlareSolverr",
+    "stars": 16293
+   },
+   {
+    "repository": "xszyou/Fay",
+    "stars": 13652
+   },
+   {
+    "repository": "postmanlabs/httpbin",
+    "stars": 13639
+   },
+   {
+    "repository": "ShishirPatil/gorilla",
+    "stars": 13085
+   },
+   {
+    "repository": "Farama-Foundation/Gymnasium",
+    "stars": 12850
+   },
+   {
+    "repository": "frappe/frappe",
+    "stars": 11140
+   },
+   {
+    "repository": "falconry/falcon",
+    "stars": 9821
+   },
+   {
+    "repository": "vitalik/django-ninja",
+    "stars": 9254
+   },
+   {
+    "repository": "litestar-org/litestar",
+    "stars": 8569
+   },
+   {
+    "repository": "Qiskit/qiskit",
+    "stars": 7990
+   },
+   {
+    "repository": "Gozargah/Marzban",
+    "stars": 7535
+   },
+   {
+    "repository": "sammchardy/python-binance",
+    "stars": 7229
+   },
+   {
+    "repository": "davidteather/TikTok-Api",
+    "stars": 6766
+   },
+   {
+    "repository": "airweave-ai/airweave",
+    "stars": 6541
+   },
+   {
+    "repository": "Klavis-AI/klavis",
+    "stars": 5823
+   },
+   {
+    "repository": "PokeAPI/pokeapi",
+    "stars": 5482
+   },
+   {
+    "repository": "mediacms-io/mediacms",
+    "stars": 5198
+   },
+   {
+    "repository": "ckan/ckan",
+    "stars": 5163
+   },
+   {
+    "repository": "quantumlib/Cirq",
+    "stars": 5104
+   },
+   {
+    "repository": "GuanYixuan/pyJianYingDraft",
+    "stars": 4982
+   },
+   {
+    "repository": "dpgaspar/Flask-AppBuilder",
+    "stars": 4961
+   }
+  ],
+  "chosen": {
+   "kind": "api-or-sdk",
+   "repository": "frappe/frappe",
+   "stars": 11140,
+   "commit": "d666a92271cd578f79467a72acc97974375f67bb",
+   "committed": "2026-11-23T13:07:32Z",
+   "files": 5922,
+   "data_files": 581,
+   "unpacked_bytes": 125631362,
+   "python_share": 0.526,
+   "license": "MIT",
+   "license_file": "LICENSE"
+  }
+ },
+ {
+  "kind": "data",
+  "topics": [
+   "data-engineering",
+   "etl",
+   "analytics"
+  ],
+  "queries": [
+   "topic:data-engineering language:Python stars:>=1000 pushed:>=2025-11-23",
+   "topic:etl language:Python stars:>=1000 pushed:>=2025-11-23",
+   "topic:analytics language:Python stars:>=1000 pushed:>=2025-11-23"
+  ],
+  "searched_at": "2026-11-23 11:05:37 -0300",
+  "judged": [
+   {
+    "repository": "apache/superset",
+    "verdict": "point 7: 11726 files"
+   },
+   {
+    "repository": "pathwaycom/pathway",
+    "verdict": "point 7: 2620 files"
+   },
+   {
+    "repository": "apache/airflow",
+    "verdict": "point 7: 15613 files"
+   },
+   {
+    "repository": "PostHog/posthog",
+    "verdict": "point 7: its tree is truncated"
+   },
+   {
+    "repository": "PrefectHQ/prefect",
+    "verdict": "passes"
+   }
+  ],
+  "results": [
+   {
+    "repository": "apache/superset",
+    "stars": 75627
+   },
+   {
+    "repository": "pathwaycom/pathway",
+    "stars": 61965
+   },
+   {
+    "repository": "apache/airflow",
+    "stars": 47618
+   },
+   {
+    "repository": "PostHog/posthog",
+    "stars": 41043
+   },
+   {
+    "repository": "PrefectHQ/prefect",
+    "stars": 24212
+   },
+   {
+    "repository": "airbytehq/airbyte",
+    "stars": 22434
+   },
+   {
+    "repository": "ActivityWatch/activitywatch",
+    "stars": 19792
+   },
+   {
+    "repository": "Avaiga/taipy",
+    "stars": 19459
+   },
+   {
+    "repository": "dagster-io/dagster",
+    "stars": 16461
+   },
+   {
+    "repository": "andkret/Cookbook",
+    "stars": 15599
+   },
+   {
+    "repository": "semantica-agi/semantica",
+    "stars": 14743
+   },
+   {
+    "repository": "fivetran/great_expectations",
+    "stars": 11945
+   },
+   {
+    "repository": "modin-project/modin",
+    "stars": 10388
+   },
+   {
+    "repository": "xonsh/xonsh",
+    "stars": 9706
+   },
+   {
+    "repository": "mage-ai/mage-ai",
+    "stars": 8850
+   },
+   {
+    "repository": "Maciek-roboblog/Claude-Code-Usage-Monitor",
+    "stars": 8817
+   },
+   {
+    "repository": "Zipstack/unstract",
+    "stars": 7466
+   },
+   {
+    "repository": "feast-dev/feast",
+    "stars": 7363
+   },
+   {
+    "repository": "Tautulli/Tautulli",
+    "stars": 6644
+   },
+   {
+    "repository": "dlt-hub/dlt",
+    "stars": 6123
+   },
+   {
+    "repository": "DefectDojo/django-DefectDojo",
+    "stars": 5269
+   },
+   {
+    "repository": "ruc-datalab/DeepAnalyze",
+    "stars": 4836
+   },
+   {
+    "repository": "ucbepic/docetl",
+    "stars": 4271
+   },
+   {
+    "repository": "StructuredLabs/preswald",
+    "stars": 4266
+   },
+   {
+    "repository": "AgenticResourceRegistry/AgenticResourceRegistry",
+    "stars": 4169
+   },
+   {
+    "repository": "aws/aws-sdk-pandas",
+    "stars": 4124
+   },
+   {
+    "repository": "rotki/rotki",
+    "stars": 4097
+   },
+   {
+    "repository": "SQLMesh/sqlmesh",
+    "stars": 3360
+   },
+   {
+    "repository": "milesmcc/shynet",
+    "stars": 3156
+   },
+   {
+    "repository": "blockchain-etl/ethereum-etl",
+    "stars": 3132
+   }
+  ],
+  "chosen": {
+   "kind": "data",
+   "repository": "PrefectHQ/prefect",
+   "stars": 24212,
+   "commit": "b055980caf24955eebcb51fe6c9088522f48208a",
+   "committed": "2026-11-22T01:42:36Z",
+   "files": 5551,
+   "data_files": 67,
+   "unpacked_bytes": 90325932,
+   "python_share": 0.794,
+   "license": "Apache-2.0",
+   "license_file": "LICENSE"
+  }
+ },
+ {
+  "kind": "all three",
+  "files": 16268,
+  "largest_share": 0.364,
+  "unpacked_bytes": 300850108
+ }
+]

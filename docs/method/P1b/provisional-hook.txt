@@ -1,0 +1,24 @@
+# The provisional hook's test after decision 41, run on 2026-11-23 at 11:45:13, by date, by the orchestrator, in a throwaway clone; the hook, its test and its case 10's script live outside the repository, in the machine folder's provisional-hook/. Cases 2 to 10 use a fake home folder with a fake terms list; case 1 runs the real check with the owner's list, on a clean commit. Exit: 0.
+# The sha256, before and after (shasum -a 256): the leak check a617e826369a24147bde96a440cbd28a0253bf3bbdd5a9190982b2eed48e38c3, now 94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a; the hook c0bea3e78b3de3d3e5b050da8e875c8e3f11e8a542366f7fd590f175456713d4, now 6e372f77859ba33f6cdc438900f024e169e66755b78b6eeba8185600372036b2, the installed copy the same; its test 2e8a2526be5807bd893144b3587cff426ede74861508af326f27269aab61ffd3, now a14482a01f2ff309f886066f330cfdaccb4a4327b47c0d1aaeb61a73e591e474; case 10's script, new, 404f3839e2f40a568a4b26ddfd6614e0c7300313d244e46ad5000a91ced363fc.
+1 clean, with the real list: expected passes, got passes; the hook: provisional hook: the leak check is clean
+2 clean, with the fake list: expected passes, got passes; the hook: provisional hook: the leak check is clean
+3 a fake term in the index only: expected refused, got refused; the hook: provisional hook: commit refused: the leak check exited 1
+      == private terms (file:line): 1
+         c.txt:1
+4 a fake term in the working folder only: expected passes, got passes; the hook: provisional hook: the leak check is clean
+5 a fake term in the message: expected refused, got refused; the hook: provisional hook: commit refused: the leak check exited 1
+      == private terms (file:line): 1
+         clone/.git/COMMIT_EDITMSG:1
+6 the check changed: expected refused, got refused; the hook: provisional hook: commit refused: the leak check's sha256 differs from the pinned one
+7 the check missing: expected refused, got refused; the hook: provisional hook: commit refused: the leak check is missing
+8 a run of 11 digits with a wrong check digit, as in a hash: expected passes, got passes; the hook: provisional hook: the leak check is clean
+9 11 bare digits with a valid CPF check digit: expected refused, got refused; the hook: provisional hook: commit refused: the leak check exited 1
+      == CPF-shaped numbers: 1
+         j.txt:1
+10 the check digit agrees with the kit generator: P1's 3 known answers and a sample of 300: 303 with a valid check digit, 303 flagged; 303 with a wrong one, 0 flagged; other files flagged 0 the two computations agree: yes 
+cases not as expected: 0
+
+# Case 10's script on the leak check before decision 41 (the owner's previous version, kept apart): it fails, as it must
+P1's 3 known answers and a sample of 300: 303 with a valid check digit, 303 flagged; 303 with a wrong one, 303 flagged; other files flagged 0
+the two computations agree: no
+exit: 1

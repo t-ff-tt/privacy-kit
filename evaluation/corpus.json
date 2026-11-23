@@ -1,0 +1,47 @@
+[
+ {
+  "kind": "agents",
+  "repository": "bytedance/deer-flow",
+  "address": "https://github.com/bytedance/deer-flow",
+  "commit": "fc0d4bd7bc2602b4ff0abdc8600545b23b620ef9",
+  "license": "MIT",
+  "archive_url": "https://api.github.com/repos/bytedance/deer-flow/tarball/fc0d4bd7bc2602b4ff0abdc8600545b23b620ef9",
+  "archive_sha256": "445a41ff9daf35009584351c539da8791fb6ccb106cb3dff333b43e0c3cc1bfb",
+  "archive_bytes": 31453473,
+  "files": 4795,
+  "links_skipped": 0,
+  "members_refused": 0,
+  "content_sha256": "75097000d0d33c4590673b578c83ad680a85b0c2202ec79e231dd1e35e8e5d9b",
+  "downloaded_at": "2026-11-23 11:25:19 -0300"
+ },
+ {
+  "kind": "api-or-sdk",
+  "repository": "frappe/frappe",
+  "address": "https://github.com/frappe/frappe",
+  "commit": "d666a92271cd578f79467a72acc97974375f67bb",
+  "license": "MIT",
+  "archive_url": "https://api.github.com/repos/frappe/frappe/tarball/d666a92271cd578f79467a72acc97974375f67bb",
+  "archive_sha256": "75a6012ea29dfc51570ff49d2346e5052c94a68c9bfcbbd7b1de25a9c3ae4768",
+  "archive_bytes": 35913128,
+  "files": 5922,
+  "links_skipped": 0,
+  "members_refused": 0,
+  "content_sha256": "c89e1c24a38813b0f1bb4d8c0b16918ee8ab895707753917560dc2d609df4a13",
+  "downloaded_at": "2026-11-23 11:25:26 -0300"
+ },
+ {
+  "kind": "data",
+  "repository": "PrefectHQ/prefect",
+  "address": "https://github.com/PrefectHQ/prefect",
+  "commit": "b055980caf24955eebcb51fe6c9088522f48208a",
+  "license": "Apache-2.0",
+  "archive_url": "https://api.github.com/repos/PrefectHQ/prefect/tarball/b055980caf24955eebcb51fe6c9088522f48208a",
+  "archive_sha256": "d65e5d5868cb9316dd05077f281f9a8b40c2972bd35b839f5a0ca012f394bf3a",
+  "archive_bytes": 41284144,
+  "files": 5551,
+  "links_skipped": 0,
+  "members_refused": 0,
+  "content_sha256": "2d25cd0f23fbd59cdd00b72bd6406a58c465cc76fe84ab4739db4616e092657c",
+  "downloaded_at": "2026-11-23 11:25:30 -0300"
+ }
+]

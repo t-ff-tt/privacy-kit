@@ -1,0 +1,268 @@
+{
+ "citations": [
+  {
+   "id": "C-01",
+   "type": "repository",
+   "file": "docs/method/P1b/red.txt",
+   "line": 5,
+   "excerpt": "ImportError: cannot import name 'reader' from 'evaluation'"
+  },
+  {
+   "id": "C-02",
+   "type": "repository",
+   "file": "docs/method/P1b/red.txt",
+   "line": 14,
+   "excerpt": "ImportError: cannot import name 'corpus' from 'tools'"
+  },
+  {
+   "id": "C-03",
+   "type": "repository",
+   "file": "docs/method/P1b/red.txt",
+   "line": 37,
+   "excerpt": "10 failed, 47 deselected"
+  },
+  {
+   "id": "C-04",
+   "type": "repository",
+   "file": "docs/method/P1b/red.txt",
+   "line": 47,
+   "excerpt": "FAIL (unknown type: download)"
+  },
+  {
+   "id": "C-05",
+   "type": "repository",
+   "file": "docs/method/P1b/red.txt",
+   "line": 42,
+   "excerpt": "120 passed, 10 deselected"
+  },
+  {
+   "id": "C-06",
+   "type": "repository",
+   "file": "docs/method/P1b/red-s11.txt",
+   "line": 13,
+   "excerpt": "tests/test_corpus.py:148: AssertionError"
+  },
+  {
+   "id": "C-07",
+   "type": "repository",
+   "file": "docs/method/P1b/acceptance.txt",
+   "line": 321,
+   "excerpt": "230 passed"
+  },
+  {
+   "id": "C-08",
+   "type": "repository",
+   "file": "docs/method/P1b/acceptance.txt",
+   "line": 325,
+   "excerpt": "tests run: 230; tests still passing: 0"
+  },
+  {
+   "id": "C-09",
+   "type": "repository",
+   "file": "docs/method/P1b/acceptance.txt",
+   "line": 329,
+   "excerpt": "PASS"
+  },
+  {
+   "id": "C-10",
+   "type": "repository",
+   "file": "docs/method/P1b/acceptance.txt",
+   "line": 515,
+   "excerpt": "mutants: 182; killed by their case: 182"
+  },
+  {
+   "id": "C-11",
+   "type": "repository",
+   "file": "docs/method/P1b/acceptance.txt",
+   "line": 519,
+   "excerpt": "frozen: 5 files; all match"
+  },
+  {
+   "id": "C-12",
+   "type": "repository",
+   "file": "docs/method/P1b/acceptance.txt",
+   "line": 529,
+   "excerpt": "tests: 87 before, 135 after"
+  },
+  {
+   "id": "C-13",
+   "type": "repository",
+   "file": "docs/method/P1b/acceptance.txt",
+   "line": 541,
+   "excerpt": "in all: 1421 lines added, 15 deleted, in 8 files"
+  },
+  {
+   "id": "C-14",
+   "type": "repository",
+   "file": "docs/method/P1b/acceptance.txt",
+   "line": 623,
+   "excerpt": "mutants: 78; each at an assertion of its own case: 78"
+  },
+  {
+   "id": "C-15",
+   "type": "repository",
+   "file": "docs/method/P1b/acceptance.txt",
+   "line": 626,
+   "excerpt": "No file outside docs/ names the reserve's folder: git grep -n -I -e 'privacy-kit/reserve' -e 'share/privacy-kit' -- . ':!docs' (exit 1 is no match)\nexit: 1"
+  },
+  {
+   "id": "C-16",
+   "type": "repository",
+   "file": "docs/method/P1b/acceptance.txt",
+   "line": 630,
+   "excerpt": "corpus: 3 repositories; 16268 files; all match"
+  },
+  {
+   "id": "C-17",
+   "type": "number",
+   "script": "tools/corpus.py",
+   "args": [
+    "check"
+   ],
+   "pattern": "; (\\d+) files; all match",
+   "value": "16268"
+  },
+  {
+   "id": "C-18",
+   "type": "record",
+   "file": "evaluation/corpus.json",
+   "where": {
+    "repository": "bytedance/deer-flow"
+   },
+   "field": "archive_sha256",
+   "value": "445a41ff9daf35009584351c539da8791fb6ccb106cb3dff333b43e0c3cc1bfb"
+  },
+  {
+   "id": "C-19",
+   "type": "record",
+   "file": "evaluation/corpus.json",
+   "where": {
+    "repository": "frappe/frappe"
+   },
+   "field": "archive_sha256",
+   "value": "75a6012ea29dfc51570ff49d2346e5052c94a68c9bfcbbd7b1de25a9c3ae4768"
+  },
+  {
+   "id": "C-20",
+   "type": "record",
+   "file": "evaluation/corpus.json",
+   "where": {
+    "repository": "PrefectHQ/prefect"
+   },
+   "field": "archive_sha256",
+   "value": "d65e5d5868cb9316dd05077f281f9a8b40c2972bd35b839f5a0ca012f394bf3a"
+  },
+  {
+   "id": "C-21",
+   "type": "record",
+   "file": "evaluation/corpus.json",
+   "where": {
+    "repository": "bytedance/deer-flow"
+   },
+   "field": "commit",
+   "value": "fc0d4bd7bc2602b4ff0abdc8600545b23b620ef9"
+  },
+  {
+   "id": "C-22",
+   "type": "record",
+   "file": "evaluation/corpus.json",
+   "where": {
+    "repository": "frappe/frappe"
+   },
+   "field": "commit",
+   "value": "d666a92271cd578f79467a72acc97974375f67bb"
+  },
+  {
+   "id": "C-23",
+   "type": "record",
+   "file": "evaluation/corpus.json",
+   "where": {
+    "repository": "PrefectHQ/prefect"
+   },
+   "field": "commit",
+   "value": "b055980caf24955eebcb51fe6c9088522f48208a"
+  },
+  {
+   "id": "C-24",
+   "type": "record",
+   "file": "evaluation/corpus.json",
+   "where": {
+    "repository": "bytedance/deer-flow"
+   },
+   "field": "archive_bytes",
+   "value": 31453473
+  },
+  {
+   "id": "C-25",
+   "type": "record",
+   "file": "evaluation/corpus.json",
+   "where": {
+    "repository": "frappe/frappe"
+   },
+   "field": "archive_bytes",
+   "value": 35913128
+  },
+  {
+   "id": "C-26",
+   "type": "record",
+   "file": "evaluation/corpus.json",
+   "where": {
+    "repository": "PrefectHQ/prefect"
+   },
+   "field": "archive_bytes",
+   "value": 41284144
+  },
+  {
+   "id": "C-27",
+   "type": "record",
+   "file": "docs/method/P1b/corpus-choice.json",
+   "where": {
+    "kind": "all three"
+   },
+   "field": "files",
+   "value": 16268
+  },
+  {
+   "id": "C-28",
+   "type": "record",
+   "file": "docs/method/P1b/corpus-choice.json",
+   "where": {
+    "kind": "all three"
+   },
+   "field": "unpacked_bytes",
+   "value": 300850108
+  },
+  {
+   "id": "C-29",
+   "type": "record",
+   "file": "docs/method/P1b/corpus-choice.json",
+   "where": {
+    "kind": "all three"
+   },
+   "field": "largest_share",
+   "value": 0.364
+  },
+  {
+   "id": "C-30",
+   "type": "record",
+   "file": "tools/mutants.json",
+   "where": {
+    "id": "corpus-api-page-cap"
+   },
+   "field": "kills",
+   "value": "tests/test_corpus.py::test_choose_reads_a_tree_past_a_page_size"
+  },
+  {
+   "id": "C-31",
+   "type": "download",
+   "url": "https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/perguntas-e-respostas/cnpj/cnpj-alfanumerico.pdf",
+   "sha256": "c59ab587536ca22f634373cd6a0603afc834f286d3f557e60ad488f4e6264835"
+  },
+  {
+   "id": "C-32",
+   "type": "download",
+   "url": "https://www.serpro.gov.br/menu/noticias/videos/calculodvcnpjalfanaumerico.pdf",
+   "sha256": "7bb839f6c9beb968bd5bb67d31dd5db090d2333be55815759cfb293e639b4754"
+  }
+ ]
+}

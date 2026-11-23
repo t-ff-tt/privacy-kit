@@ -5,6 +5,9 @@ Reads a JSON list of citations, or an object whose "citations" is that list, and
 - "page": the excerpt in the body of the page downloaded now, within the time limit, from the cited http or https
   address: its <main> when it has one, else its <body>; never the head, a menu, a header, a
   footer, an aside, a script or a style, at any depth; whitespace squashed, as HTML renders it;
+- "download": the cited http or https address downloaded now, within the same limits, and its sha256
+  against the cited one; it fails as "not downloaded" (the network or the address) or as "another
+  file downloaded", with the new sha256 (decision 38 and its note);
 - "record": in a JSON list of records, the one record that the cited fields select, and its
   cited field with the cited value;
 - "number": the cited tool of tools/, run again from the root, exits 0, and the cited pattern,
@@ -16,6 +19,7 @@ value; exits 1 on any failure.
 Usage: python tools/citations.py FILE [--root DIR]
 """
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -28,7 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FIELDS = {"repository": {"file": str, "line": int, "excerpt": str}, "page": {"url": str, "excerpt": str},
-          "record": {"file": str, "where": dict, "field": str, "value": object},
+          "download": {"url": str, "sha256": str}, "record": {"file": str, "where": dict, "field": str, "value": object},
           "number": {"script": str, "pattern": str, "value": str}}
 SKIP = {"head", "title", "nav", "header", "footer", "aside", "script", "style", "noscript", "template"}
 MAX_BYTES, TIMEOUT = 10_000_000, 60
@@ -80,25 +84,39 @@ def repository(citation, root):
         raise Fail(f"not at line {citation['line']}" + (f"; it is at line {at[0]}" if at else ""))
 
 
-def page(citation, root):
-    if not citation["url"].startswith(("http://", "https://")):
+def fetch(url, what="the page", sink=None, headers=None, limit=None, cap=None):
+    """An http or https address downloaded: its type, its charset, its sha256 and its bytes (none, with a sink),
+    within one time limit for the whole download and one size limit. A page, a citation's download and
+    the corpus's archives all come through here (decision 38)."""
+    limit, cap = TIMEOUT if limit is None else limit, MAX_BYTES if cap is None else cap
+    if not url.startswith(("http://", "https://")):
         raise Fail("only an http or https address")
-    request = urllib.request.Request(citation["url"], headers={"User-Agent": "privacy-kit-citations"})
-    deadline, raw, chunk = time.monotonic() + TIMEOUT, b"", b"-"
+    request = urllib.request.Request(url, headers={"User-Agent": "privacy-kit-citations", **(headers or {})})
+    deadline, parts, size, digest, chunk = time.monotonic() + limit, [], 0, hashlib.sha256(), b"-"
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT) as answer:
+        with urllib.request.urlopen(request, timeout=limit) as answer:
             kind, charset = answer.headers.get_content_type(), answer.headers.get_content_charset() or "utf-8"
-            while chunk and len(raw) <= MAX_BYTES:  # one limit for the whole download, not for each wait
+            while chunk and size <= cap:  # one limit for the whole download, not for each wait
                 if time.monotonic() > deadline:
-                    raise Fail(f"the page ran past its limit of {TIMEOUT} s")
+                    raise Fail(f"{what} ran past its limit of {limit} s")
                 chunk = answer.read1(65_536)
-                raw += chunk
+                size += len(chunk)
+                digest.update(chunk)
+                if sink is None:
+                    parts.append(chunk)  # a list joined once: a growing bytes object is copied at each chunk
+                else:
+                    sink.write(chunk)
     except urllib.error.HTTPError as error:
         raise Fail(f"HTTP {error.code}")
     except (OSError, ValueError) as error:
         raise Fail(f"not downloaded: {type(error).__name__}")
-    if len(raw) > MAX_BYTES:
-        raise Fail(f"over {MAX_BYTES} bytes")
+    if size > cap:
+        raise Fail(f"over {cap} bytes")
+    return kind, charset, digest.hexdigest(), b"".join(parts)
+
+
+def page(citation, root):
+    kind, charset, _, raw = fetch(citation["url"])
     text = raw.decode(charset, errors="replace")
     if kind in ("text/html", "application/xhtml+xml"):
         body = Body()
@@ -109,6 +127,17 @@ def page(citation, root):
         raise Fail(f"a page of type {kind}, which this tool cannot read")
     if squash(citation["excerpt"]) not in squash(text):
         raise Fail("not in the page's body")
+
+
+def download(citation, root):
+    if not re.fullmatch(r"[0-9a-f]{64}", citation["sha256"]):
+        raise Fail("the sha256 is not 64 hexadecimal digits in lowercase")
+    try:
+        digest = fetch(citation["url"], "the download")[2]
+    except Fail as reason:
+        raise Fail(f"not downloaded: {str(reason).removeprefix('not downloaded: ')}")
+    if digest != citation["sha256"]:
+        raise Fail(f"another file downloaded: its sha256 is {digest}")
 
 
 def record(citation, root):
@@ -148,7 +177,7 @@ def number(citation, root):
         raise Fail(f"it gives {found[0]}")
 
 
-CHECKS = {"repository": repository, "page": page, "record": record, "number": number}
+CHECKS = {"repository": repository, "page": page, "download": download, "record": record, "number": number}
 
 
 def verdict(citation, root):

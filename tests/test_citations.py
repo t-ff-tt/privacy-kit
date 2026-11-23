@@ -5,8 +5,10 @@ same text and the same records, so that a citation read outside the repository w
 the pages are served from 127.0.0.1 by the standard library's server.
 """
 import functools
+import hashlib
 import http.server
 import json
+import socket
 import subprocess
 import sys
 import threading
@@ -35,6 +37,8 @@ PAGES = {
     "big.txt": "x" * 2000,
 }
 NOT_IN_BODY = "FAIL (not in the page's body)"
+PDF_SHA = hashlib.sha256(PAGES["doc.pdf"].encode()).hexdigest()
+FORMAT = "FAIL (the sha256 is not 64 hexadecimal digits in lowercase)"
 OUTSIDE = "FAIL (not a file of the repository)"
 
 
@@ -136,6 +140,43 @@ def test_page_past_its_time(site, monkeypatch):
 def test_page_past_its_size(site, monkeypatch):
     monkeypatch.setattr(citations, "MAX_BYTES", 1000)
     assert check("page", ROOT, url=site + "big.txt", excerpt="x") == "FAIL (over 1000 bytes)"
+
+
+def free_port():
+    with socket.socket() as probe:
+        probe.bind(("127.0.0.1", 0))
+        return probe.getsockname()[1]
+
+
+@pytest.mark.parametrize("name, sha256, expected", [
+    pytest.param("doc.pdf", PDF_SHA, "ok", id="same"),
+    pytest.param("doc.pdf", "0" * 64, f"FAIL (another file downloaded: its sha256 is {PDF_SHA})", id="other-file"),
+    pytest.param("gone.pdf", PDF_SHA, "FAIL (not downloaded: HTTP 404)", id="missing"),
+    pytest.param(None, PDF_SHA, "FAIL (not downloaded: URLError)", id="no-server"),
+    pytest.param("doc.pdf", PDF_SHA.upper(), FORMAT, id="capitals"),
+    pytest.param("doc.pdf", PDF_SHA[:63], FORMAT, id="short"),
+    pytest.param("doc.pdf", "", "FAIL (missing or empty field: sha256)", id="empty"),
+])
+def test_download(site, name, sha256, expected):
+    url = site + name if name else f"http://127.0.0.1:{free_port()}/doc.pdf"
+    assert check("download", ROOT, url=url, sha256=sha256) == expected
+
+
+def test_download_past_its_time(site, monkeypatch):
+    monkeypatch.setattr(citations, "TIMEOUT", 1)
+    expected = "FAIL (not downloaded: the download ran past its limit of 1 s)"
+    assert check("download", ROOT, url=site + "slow", sha256="0" * 64) == expected
+
+
+def test_download_past_its_size(site, monkeypatch):
+    monkeypatch.setattr(citations, "MAX_BYTES", 1000)
+    assert check("download", ROOT, url=site + "big.txt", sha256="0" * 64) == "FAIL (not downloaded: over 1000 bytes)"
+
+
+def test_download_refuses_other_schemes(tmp_path):
+    (tmp_path / "local.pdf").write_bytes(PAGES["doc.pdf"].encode())
+    expected = "FAIL (not downloaded: only an http or https address)"
+    assert check("download", ROOT, url=(tmp_path / "local.pdf").as_uri(), sha256=PDF_SHA) == expected
 
 
 @pytest.mark.parametrize("file, where, field, value, expected", [
