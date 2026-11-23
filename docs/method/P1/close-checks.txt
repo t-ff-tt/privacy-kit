@@ -1,0 +1,190 @@
+# P1's close: the mechanical checks, before the checker, 2026-11-23 04:51:37, by date
+# (a script of the orchestrator's, outside the repository: each number of P1's report against the output it cites; each new mutant's excerpt once in its file and its case defined; each link of the changed records; each decision cited by number; the known answers' hand sums, K1 to K7, recomputed apart from digits.py)
+ok: red: 5 failed, 38 passed, 4 errors
+ok: red: the 38 apart pass
+ok: red: the four modules do not import
+ok: suite: 72 passed
+ok: none_check: 83, 72, 0
+ok: proof: PASS
+ok: mutants: 78 of 78
+ok: freeze holds
+ok: check of deleted tests: 38 and 72
+ok: size: 1390, 2, 14
+ok: counts: 185 and 7
+ok: counts: 26 and 288
+ok: shasum -c: five OK
+ok: kill reasons: 44 AssertionError lines
+ok: the freeze's sha256 in docs/method/P1/report.md is HEAD's
+ok: the freeze's sha256 in docs/DECISIONS.md is HEAD's
+ok: the counts print the same freeze sha256
+ok: 78 mutants, 44 new
+ok: mutant cpf-weights-from-left: once in evaluation/digits.py, case defined
+ok: mutant cpf-ten-as-one: once in evaluation/digits.py, case defined
+ok: mutant cpf-second-without-first: once in evaluation/digits.py, case defined
+ok: mutant cnpj-second-first-weights: once in evaluation/digits.py, case defined
+ok: mutant cnpj-low-remainder: once in evaluation/digits.py, case defined
+ok: mutant cnpj-letters-from-ten: once in evaluation/digits.py, case defined
+ok: mutant ddd-drops-one: once in evaluation/digits.py, case defined
+ok: mutant phone-nine-from-seven: once in evaluation/digits.py, case defined
+ok: mutant datetime-year-floor: once in evaluation/digits.py, case defined
+ok: mutant datetime-year-ceiling: once in evaluation/digits.py, case defined
+ok: mutant cpf-equal-passes: once in evaluation/digits.py, case defined
+ok: mutant phone-shaped-any-third: once in evaluation/digits.py, case defined
+ok: mutant edge-free-no-windows: once in evaluation/digits.py, case defined
+ok: mutant edge-free-no-runs: once in evaluation/digits.py, case defined
+ok: mutant planted-cpf-wrong-digit: once in evaluation/planted.py, case defined
+ok: mutant planted-cnpj-wrong-digit: once in evaluation/planted.py, case defined
+ok: mutant planted-alnum-lowercase: once in evaluation/planted.py, case defined
+ok: mutant planted-plain-value: once in evaluation/planted.py, case defined
+ok: mutant planted-line-off-by-one: once in evaluation/planted.py, case defined
+ok: mutant planted-word-dropped: once in evaluation/planted.py, case defined
+ok: mutant planted-word-everywhere: once in evaluation/planted.py, case defined
+ok: mutant planted-bare-glued: once in evaluation/planted.py, case defined
+ok: mutant planted-datetime-cnpj: once in evaluation/planted.py, case defined
+ok: mutant planted-aws-seventeen: once in evaluation/planted.py, case defined
+ok: mutant planted-trailer-case: once in evaluation/planted.py, case defined
+ok: mutant planted-body-unchecked: once in evaluation/planted.py, case defined
+ok: mutant planted-small-big-file: once in evaluation/planted.py, case defined
+ok: mutant planted-identity-listed: once in evaluation/planted.py, case defined
+ok: mutant planted-unseeded: once in evaluation/planted.py, case defined
+ok: mutant clean-id-valid-digit: once in evaluation/clean.py, case defined
+ok: mutant clean-id-phone-shaped: once in evaluation/clean.py, case defined
+ok: mutant clean-alnum-valid-digit: once in evaluation/clean.py, case defined
+ok: mutant clean-timestamps-no-valid: once in evaluation/clean.py, case defined
+ok: mutant clean-noise-unchecked: once in evaluation/clean.py, case defined
+ok: mutant clean-container-case: once in evaluation/clean.py, case defined
+ok: mutant clean-email-unreserved: once in evaluation/clean.py, case defined
+ok: mutant clean-unseeded: once in evaluation/clean.py, case defined
+ok: mutant freeze-skips-a-file: once in tools/freeze.py, case defined
+ok: mutant freeze-ignores-a-change: once in tools/freeze.py, case defined
+ok: mutant freeze-missing-passes: once in tools/freeze.py, case defined
+ok: mutant freeze-empty-passes: once in tools/freeze.py, case defined
+ok: mutant counts-skips-a-place: once in tools/counts.py, case defined
+ok: mutant counts-prints-a-value: once in tools/counts.py, case defined
+ok: mutant counts-no-freeze: once in tools/counts.py, case defined
+ok: docs/DECISIONS.md links ../AGENTS.md
+ok: docs/DECISIONS.md links ../AGENTS.md
+ok: docs/DECISIONS.md links ../AGENTS.md
+ok: docs/DECISIONS.md links ../LICENSE
+ok: docs/DECISIONS.md links ../CLAUDE.md
+ok: docs/DECISIONS.md links method/plan-interview.md
+ok: docs/DECISIONS.md links PLAN.md
+ok: docs/DECISIONS.md links method/P0/report.md
+ok: docs/DECISIONS.md links method/P0/acceptance.txt
+ok: docs/DECISIONS.md links method/briefs/reserve.md
+ok: docs/DECISIONS.md links method/expectations/P0.md
+ok: docs/DECISIONS.md links method/facts-before-reserve.md
+ok: docs/DECISIONS.md links method/P1/report.md
+ok: docs/DECISIONS.md links method/skeptic/reserve-preflight.md
+ok: docs/DECISIONS.md links method/R/checks.txt
+ok: docs/DECISIONS.md links method/R/checks.txt
+ok: docs/DECISIONS.md links ../AGENTS.md
+ok: docs/DECISIONS.md links method/skeptic/plan.md
+ok: docs/DECISIONS.md links method/P1/provisional-hook.txt
+ok: docs/DECISIONS.md links STATUS.md
+ok: docs/DECISIONS.md links ../AGENTS.md
+ok: docs/DECISIONS.md links ../AGENTS.md
+ok: docs/DECISIONS.md links ../AGENTS.md
+ok: docs/GLOSSARY.md links ../AGENTS.md
+ok: docs/GLOSSARY.md links ../AGENTS.md
+ok: docs/GLOSSARY.md links PLAN.md
+ok: docs/GLOSSARY.md links PLAN.md
+ok: docs/GLOSSARY.md links PLAN.md
+ok: docs/GLOSSARY.md links PLAN.md
+ok: docs/GLOSSARY.md links PLAN.md
+ok: docs/PLAN.md links method/plan-interview.md
+ok: docs/PLAN.md links method/skeptic/plan.md
+ok: docs/PLAN.md links ../AGENTS.md
+ok: docs/PLAN.md links DECISIONS.md
+ok: docs/PLAN.md links method/facts-before-reserve.md
+ok: docs/PLAN.md links method/skeptic/plan-checker.md
+ok: docs/PLAN.md links method/skeptic/reserve-preflight.md
+ok: docs/PLAN.md links method/R/report.md
+ok: docs/PLAN.md links DECISIONS.md
+ok: docs/PLAN.md links GLOSSARY.md
+ok: docs/PLAN.md links ../AGENTS.md
+ok: docs/PLAN.md links method/facts-before-reserve.md
+ok: docs/PLAN.md links method/facts-before-reserve.md
+ok: docs/PLAN.md links method/facts-before-reserve.md
+ok: docs/PLAN.md links method/facts-before-reserve.md
+ok: docs/PLAN.md links ../AGENTS.md
+ok: docs/PLAN.md links method/P1/report.md
+ok: docs/PLAN.md links ../AGENTS.md
+ok: docs/PLAN.md links ../AGENTS.md
+ok: docs/PLAN.md links ../AGENTS.md
+ok: docs/PLAN.md links method/P1/report.md
+ok: docs/PLAN.md links method/facts-before-reserve.md
+ok: docs/PLAN.md links ../AGENTS.md
+ok: docs/PLAN.md links GLOSSARY.md
+ok: docs/PLAN.md links ../AGENTS.md
+ok: docs/PLAN.md links method/briefs/reserve.md
+ok: docs/PLAN.md links method/skeptic/base.md
+ok: docs/PLAN.md links method/R/report.md
+ok: docs/PLAN.md links method/R/return.json
+ok: docs/PLAN.md links method/briefs/reserve.md
+ok: docs/PLAN.md links ../AGENTS.md
+ok: docs/PLAN.md links STATUS.md
+ok: docs/PLAN.md links method/skeptic/session-p0-checker.md
+ok: docs/PLAN.md links method/facts-before-reserve.md
+ok: docs/PLAN.md links ../AGENTS.md
+ok: docs/PLAN.md links ../AGENTS.md
+ok: docs/START-HERE.md links PLAN.md
+ok: docs/START-HERE.md links method/R/report.md
+ok: docs/START-HERE.md links method/P0/report.md
+ok: docs/START-HERE.md links method/P1/report-step0.md
+ok: docs/START-HERE.md links method/P1/report.md
+ok: docs/START-HERE.md links STATUS.md
+ok: docs/START-HERE.md links PLAN.md
+ok: docs/START-HERE.md links method/plan-interview.md
+ok: docs/START-HERE.md links DECISIONS.md
+ok: docs/START-HERE.md links GLOSSARY.md
+ok: docs/START-HERE.md links STATUS.md
+ok: docs/START-HERE.md links method/
+ok: docs/STATUS.md links ../AGENTS.md
+ok: docs/STATUS.md links PLAN.md
+ok: docs/STATUS.md links method/R/report.md
+ok: docs/STATUS.md links method/P0/report.md
+ok: docs/STATUS.md links method/P1/report-step0.md
+ok: docs/STATUS.md links method/P1/report.md
+ok: docs/STATUS.md links PLAN.md
+ok: docs/STATUS.md links PLAN.md
+ok: docs/STATUS.md links ../AGENTS.md
+ok: docs/STATUS.md links method/P0/report.md
+ok: docs/method/P1/report.md links ../../../AGENTS.md
+ok: docs/method/P1/report.md links ../expectations/P1.md
+ok: docs/method/P1/report.md links red.txt
+ok: docs/method/P1/report.md links acceptance.txt
+ok: docs/method/P1/report.md links report-step0.md
+ok: docs/method/P1/report.md links red.txt
+ok: docs/method/P1/report.md links acceptance.txt
+ok: docs/method/P1/report.md links acceptance.txt
+ok: docs/method/P1/report.md links acceptance.txt
+ok: docs/method/P1/report.md links acceptance.txt
+ok: docs/method/P1/report.md links acceptance.txt
+ok: docs/method/P1/report.md links acceptance.txt
+ok: docs/method/P1/report.md links acceptance.txt
+ok: docs/method/P1/report.md links acceptance.txt
+ok: docs/method/P1/report.md links acceptance.txt
+ok: docs/method/P1/report.md links acceptance.txt
+ok: docs/method/expectations/P1.md links ../../../AGENTS.md
+ok: docs/method/expectations/P1.md links ../../PLAN.md
+ok: docs/method/expectations/P1.md links ../../DECISIONS.md
+ok: docs/method/expectations/P1.md links ../../../AGENTS.md
+ok: docs/method/expectations/P1.md links ../../../AGENTS.md
+ok: docs/method/expectations/P1.md links ../../../AGENTS.md
+ok: docs/method/expectations/P1.md links ../../PLAN.md
+ok: docs/method/expectations/P1.md links ../../PLAN.md
+ok: docs/method/expectations/P1.md links ../briefs/reserve.md
+ok: docs/method/expectations/P1.md links ../briefs/reserve.md
+ok: docs/method/expectations/P1.md links ../facts-before-reserve.md
+ok: docs/method/expectations/P1.md links ../briefs/reserve.md
+ok: decisions cited by the added lines exist: [14, 19, 26, 29, 30, 31, 32, 33]
+checks failed: 0
+ok: K1: digits 09, sums 285 and 240 in its row
+ok: K2: digits 00, sums 165 and 120 in its row
+ok: K3: digits 35, sums 234 and 225 in its row
+ok: K4: digits 81, sums 102 and 120 in its row
+ok: K5: digits 06, sums 12 and 16 in its row
+ok: K6: digits 80, sums 14 and 33 in its row
+ok: K7: digits 35, sums 459 and 424 in its row
+checks failed, with the known answers: 0
