@@ -1,0 +1,26 @@
+# P1c's citations, checked by the step's own tool, 2026-11-23 07:15:56, by date: .venv/bin/python tools/citations.py docs/method/P1c/citations.json
+R-red-new (repository): ok
+R-red-old (repository): ok
+A-suite (repository): ok
+A-none (repository): ok
+A-proof (repository): ok
+A-mutants (repository): ok
+A-freeze (repository): ok
+A-tests (repository): ok
+A-size (repository): ok
+A-reasons (repository): ok
+A-keyerror (repository): ok
+K7-record (repository): ok
+K7-sha-receita (repository): ok
+K7-sha-serpro (repository): ok
+K7-excerpts (repository): ok
+D-35 (record): ok
+N-planted (number): ok
+N-clean (number): ok
+N-freeze (number): ok
+F-anthropic (page): ok
+F-slack-bot (page): ok
+F-aws-akia (page): ok
+F-anatel-749 (page): ok
+citations: 23; ok: 23; failed: 0
+exit: 0

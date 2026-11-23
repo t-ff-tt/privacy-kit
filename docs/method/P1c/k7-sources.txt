@@ -1,0 +1,37 @@
+# Step 0b of P1c's session: K7 at its two sources (2026-11-23, at 06:47, by date).
+# The PDFs were downloaded into an empty folder, their text read by macOS's PDFKit (texto_do_pdf.swift),
+# and each excerpt checked by code on its own page. The whole example is masked in the printed lines below.
+
+## 1. The sha256 of each PDF, against the record (docs/method/facts-before-reserve.md, 1)
+c59ab587536ca22f634373cd6a0603afc834f286d3f557e60ad488f4e6264835  receita.pdf
+7bb839f6c9beb968bd5bb67d31dd5db090d2333be55815759cfb293e639b4754  serpro.pdf
+7bb839f6c9beb968bd5bb67d31dd5db090d2333be55815759cfb293e639b4754  serpro-www.pdf
+recorded, the Receita's: c59ab587536ca22f634373cd6a0603afc834f286d3f557e60ad488f4e6264835
+recorded, Serpro's:      7bb839f6c9beb968bd5bb67d31dd5db090d2333be55815759cfb293e639b4754
+
+## 2. Each excerpt on its page: the count, the file and page, the excerpt
+1	receita.txt p4	14) Como será calculado o Dígito Verificador do formato alfanumérico?
+1	receita.txt p6	Exemplo de Cálculo de Dígito Verificador de um CNPJ alfanumérico:
+1	receita.txt p6	Vamos tomar como exemplo o número do CNPJ 12.ABC.345/01DE-dv, onde dv é o dígito verificador.
+1	receita.txt p6	=> Soma = 459
+1	receita.txt p6	Primeiro dv = 11- 8 = 3
+1	receita.txt p6	=> Soma = 424
+1	receita.txt p6	Segundo dv = 11- 6 = 5
+1	receita.txt p6	temos o número do CNPJ: CNPJ: 1 2. A B C. 3 4 5 / 0 1 D E - <the two digits>
+1	serpro.txt p3	CNPJ Valor 1 2 A B C 3 4 5 0 1 D E
+1	serpro.txt p4	Somatório (5+8+...+42) = 459
+1	serpro.txt p4	1º DV = 3 (resultado de 11-8)
+1	serpro.txt p4	Somatório (6+10+...+6) = 424
+1	serpro.txt p4	2º DV = 5 (resultado de 11-6)
+1	serpro.txt p4	Resultado final: 12.ABC.345/01DE-<the two digits>
+excerpts: 14, found: 14, missing: 0
+exit: 0
+
+## 3. The frozen generator on the example (the base and the digits apart)
+cnpj_digits(base) == "35": True
+is_cnpj(base + "35"): True
+is_cnpj(base + "36"): False
+is_cnpj(base + "53"): False
+exit: 0
+frozen: 5 files; all match
+exit: 0

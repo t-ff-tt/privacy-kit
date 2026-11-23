@@ -1,0 +1,377 @@
+# P1c, the acceptance, from 2026-11-23 07:08:36, by date, on the final tree (the root shown as <root>)
+
+## 1. The suite: .venv/bin/python -m pytest -q -p no:cacheprovider
+..............................................                           [100%]
+118 passed in 12.55s
+exit: 0
+
+## 2. No test passes with every imported function returning None: .venv/bin/python tools/none_check.py
+functions rewritten: 91; tests run: 118; tests still passing: 0
+exit: 0
+
+## 3. The proof: .venv/bin/python tools/masked_proof.py
+PASS
+exit: 0
+
+## 4. The whole list of mutants: .venv/bin/python tools/mutants.py
+exit-review-wins: killed
+finding-per-type: killed
+finding-per-hit: killed
+line-from-zero: killed
+line-by-splitlines: killed
+path-not-scanned: killed
+content-line-raw-path: killed
+review-line-raw-path: killed
+path-hits-not-merged: killed
+no-rule-is-clean: killed
+invalid-utf8-replaced: killed
+unreadable-skipped: killed
+clean-not-zero: killed
+output-shows-the-line: killed
+masked-repr-shows-value: killed
+masked-is-str: killed
+masked-pickles: killed
+pytest-rewrites-asserts: killed
+pytest-long-tracebacks: killed
+proof-without-control: killed
+check-tests-misses-deleted: killed
+check-tests-misses-weakened: killed
+check-tests-misses-skip: killed
+check-tests-empty-passes: killed
+mutants-error-counts-as-killed: killed
+mutants-writes-bytecode: killed
+mutants-prefix-shared: killed
+mutants-reads-bytecode-beside-source: killed
+kit-entry-point-wrong: killed
+none-check-rewrites-nothing: killed
+none-check-ignores-passes: killed
+none-check-empty-passes: killed
+none-check-no-test-passes: killed
+mutants-runs-a-broken-mutant: killed
+cpf-weights-from-left: killed
+cpf-ten-as-one: killed
+cpf-second-without-first: killed
+cnpj-second-first-weights: killed
+cnpj-low-remainder: killed
+cnpj-letters-from-ten: killed
+ddd-drops-one: killed
+phone-nine-from-seven: killed
+datetime-year-floor: killed
+datetime-year-ceiling: killed
+cpf-equal-passes: killed
+phone-shaped-any-third: killed
+edge-free-no-windows: killed
+edge-free-no-runs: killed
+planted-cpf-wrong-digit: killed
+planted-cnpj-wrong-digit: killed
+planted-alnum-lowercase: killed
+planted-plain-value: killed
+planted-line-off-by-one: killed
+planted-word-dropped: killed
+planted-word-everywhere: killed
+planted-bare-glued: killed
+planted-datetime-cnpj: killed
+planted-aws-seventeen: killed
+planted-trailer-case: killed
+planted-body-unchecked: killed
+planted-small-big-file: killed
+planted-identity-listed: killed
+planted-unseeded: killed
+clean-id-valid-digit: killed
+clean-id-phone-shaped: killed
+clean-alnum-valid-digit: killed
+clean-timestamps-no-valid: killed
+clean-noise-unchecked: killed
+clean-container-case: killed
+clean-email-unreserved: killed
+clean-unseeded: killed
+freeze-skips-a-file: killed
+freeze-ignores-a-change: killed
+freeze-missing-passes: killed
+freeze-empty-passes: killed
+counts-skips-a-place: killed
+counts-prints-a-value: killed
+counts-no-freeze: killed
+freeze-ignores-the-list: killed
+citations-empty-list-passes: killed
+citations-exit-ignores-a-fail: killed
+citations-unknown-type-passes: killed
+citations-empty-field-passes: killed
+citations-empty-where-passes: killed
+citations-unconfined: killed
+citations-no-resolve: killed
+repository-anywhere: killed
+repository-window-wide: killed
+repository-squashed: killed
+page-whole-document: killed
+page-beside-main: killed
+page-needs-main: killed
+page-flat-skip: killed
+page-any-type: killed
+page-any-scheme: killed
+page-no-size: killed
+page-whitespace-exact: killed
+record-first-match: killed
+record-unconfined: killed
+number-first-match: killed
+number-ignores-exit: killed
+number-any-tool: killed
+number-any-groups: killed
+number-no-time: killed
+mutants: 104; killed by their case: 104
+exit: 0
+
+## 5. The freeze: .venv/bin/python tools/freeze.py --check, and shasum -a 256 -c evaluation/frozen.sha256
+frozen: 5 files; all match
+exit: 0
+evaluation/clean.py: OK
+evaluation/digits.py: OK
+evaluation/filler.py: OK
+evaluation/masked.py: OK
+evaluation/planted.py: OK
+exit: 0
+
+## 6. The check of deleted tests, from 36a2ffb to the staged step's tree, 8c1ec914e3078b0a0b14d680a5524735147e61bf (git write-tree): .venv/bin/python tools/check_tests.py 36a2ffb 8c1ec914e3078b0a0b14d680a5524735147e61bf
+tests: 73 before, 85 after
+exit: 0
+
+## 7. The size, outside docs/, lines added, staged against 36a2ffb: git diff --cached --numstat 36a2ffb -- . ':!docs'
+181	0	tests/test_citations.py
+189	0	tools/citations.py
+51	1	tools/mutants.json
+in all: 421 lines added, 1 deleted, in 3 files
+
+## 8. Each new mutant's kill, by its reason: in a throwaway copy, the mutant applied and its case run with --tb=line, the failure's line of the test
+(a script of the orchestrator's, outside the repository)
+citations-empty-list-passes: exit 1; /privatetests/test_citations.py:166: AssertionError; E   AssertionError  <- NOT its own assertion
+citations-exit-ignores-a-fail: exit 1; /privatetests/test_citations.py:173: AssertionError; E   AssertionError  <- NOT its own assertion
+citations-unknown-type-passes: exit 1; /privatetests/test_citations.py:154: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_unknown_type - AssertionError  <- NOT its own assertion
+citations-empty-field-passes: exit 1; /privatetests/test_citations.py:85: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_repository[empty-excerpt] - AssertionError  <- NOT its own assertion
+citations-empty-where-passes: exit 1; /privatetests/test_citations.py:130: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_record[empty-where] - AssertionError  <- NOT its own assertion
+citations-unconfined: exit 1; /privatetests/test_citations.py:85: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_repository[outside] - AssertionError  <- NOT its own assertion
+citations-no-resolve: exit 1; /privatetests/test_citations.py:85: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_repository[link] - AssertionError  <- NOT its own assertion
+repository-anywhere: exit 1; /privatetests/test_citations.py:85: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_repository[elsewhere] - AssertionError  <- NOT its own assertion
+repository-window-wide: exit 1; /privatetests/test_citations.py:85: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_repository[next-line] - AssertionError  <- NOT its own assertion
+repository-squashed: exit 1; /privatetests/test_citations.py:85: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_repository[whitespace] - AssertionError  <- NOT its own assertion
+page-whole-document: exit 1; /privatetests/test_citations.py:106: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_page[menu] - AssertionError  <- NOT its own assertion
+page-beside-main: exit 1; /privatetests/test_citations.py:106: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_page[beside-main] - AssertionError  <- NOT its own assertion
+page-needs-main: exit 1; /privatetests/test_citations.py:106: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_page[no-main] - AssertionError  <- NOT its own assertion
+page-flat-skip: exit 1; /privatetests/test_citations.py:106: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_page[nested-menu] - AssertionError  <- NOT its own assertion
+page-any-type: exit 1; /privatetests/test_citations.py:106: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_page[pdf] - AssertionError  <- NOT its own assertion
+page-any-scheme: exit 1; /privatetests/test_citations.py:112: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_page_refuses_other_schemes - AssertionError  <- NOT its own assertion
+page-no-size: exit 1; /privatetests/test_citations.py:117: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_page_past_its_size - AssertionError  <- NOT its own assertion
+page-whitespace-exact: exit 1; /privatetests/test_citations.py:106: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_page[across-tags] - AssertionError  <- NOT its own assertion
+record-first-match: exit 1; /privatetests/test_citations.py:130: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_record[two-records] - AssertionError  <- NOT its own assertion
+record-unconfined: exit 1; /privatetests/test_citations.py:130: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_record[outside] - AssertionError  <- NOT its own assertion
+number-first-match: exit 1; /privatetests/test_citations.py:143: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_number[twice] - AssertionError  <- NOT its own assertion
+number-ignores-exit: exit 1; /privatetests/test_citations.py:143: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_number[exit] - AssertionError  <- NOT its own assertion
+number-any-tool: exit 1; /privatetests/test_citations.py:143: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_number[outside-tools] - AssertionError  <- NOT its own assertion
+number-any-groups: exit 1; /privatetests/test_citations.py:143: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_number[no-group] - AssertionError  <- NOT its own assertion
+number-no-time: exit 1; /privatetests/test_citations.py:149: AssertionError; E   AssertionError; FAILED tests/test_citations.py::test_number_past_its_time - AssertionError  <- NOT its own assertion
+mutants: 25; each at an assertion of its own case: 0
+exit: 1
+
+## 8b. The same, run again at 07:11:04, by date: the first run of section 8 was the orchestrator's script failing, not a mutant: it took every line ending in AssertionError, pytest's summary lines included, and cut the throwaway copy's path without resolving /private, so it marked each mutant as not killed by its own assertion; fixed, it takes only the lines <file>:<line>: AssertionError, with the copy's path resolved
+citations-empty-list-passes: exit 1; tests/test_citations.py:166: AssertionError
+citations-exit-ignores-a-fail: exit 1; tests/test_citations.py:173: AssertionError
+citations-unknown-type-passes: exit 1; tests/test_citations.py:154: AssertionError
+citations-empty-field-passes: exit 1; tests/test_citations.py:85: AssertionError
+citations-empty-where-passes: exit 1; tests/test_citations.py:130: AssertionError
+citations-unconfined: exit 1; tests/test_citations.py:85: AssertionError
+citations-no-resolve: exit 1; tests/test_citations.py:85: AssertionError
+repository-anywhere: exit 1; tests/test_citations.py:85: AssertionError
+repository-window-wide: exit 1; tests/test_citations.py:85: AssertionError
+repository-squashed: exit 1; tests/test_citations.py:85: AssertionError
+page-whole-document: exit 1; tests/test_citations.py:106: AssertionError
+page-beside-main: exit 1; tests/test_citations.py:106: AssertionError
+page-needs-main: exit 1; tests/test_citations.py:106: AssertionError
+page-flat-skip: exit 1; tests/test_citations.py:106: AssertionError
+page-any-type: exit 1; tests/test_citations.py:106: AssertionError
+page-any-scheme: exit 1; tests/test_citations.py:112: AssertionError
+page-no-size: exit 1; tests/test_citations.py:117: AssertionError
+page-whitespace-exact: exit 1; tests/test_citations.py:106: AssertionError
+record-first-match: exit 1; tests/test_citations.py:130: AssertionError
+record-unconfined: exit 1; tests/test_citations.py:130: AssertionError
+number-first-match: exit 1; tests/test_citations.py:143: AssertionError
+number-ignores-exit: exit 1; tests/test_citations.py:143: AssertionError
+number-any-tool: exit 1; tests/test_citations.py:143: AssertionError
+number-any-groups: exit 1; tests/test_citations.py:143: AssertionError
+number-no-time: exit 1; tests/test_citations.py:149: AssertionError
+mutants: 25; each at an assertion of its own case: 25
+exit: 0
+
+
+# 9. After the case of a missing field (test_record_without_its_value) and its mutant: the acceptance again, from 2026-11-23 07:13:53, by date, on the final tree (the root shown as <root>)
+
+### 1. The suite: .venv/bin/python -m pytest -q -p no:cacheprovider
+...............................................                          [100%]
+119 passed in 12.14s
+exit: 0
+
+### 2. No test passes with every imported function returning None: .venv/bin/python tools/none_check.py
+functions rewritten: 91; tests run: 119; tests still passing: 0
+exit: 0
+
+### 3. The proof: .venv/bin/python tools/masked_proof.py
+PASS
+exit: 0
+
+### 4. The whole list of mutants: .venv/bin/python tools/mutants.py
+exit-review-wins: killed
+finding-per-type: killed
+finding-per-hit: killed
+line-from-zero: killed
+line-by-splitlines: killed
+path-not-scanned: killed
+content-line-raw-path: killed
+review-line-raw-path: killed
+path-hits-not-merged: killed
+no-rule-is-clean: killed
+invalid-utf8-replaced: killed
+unreadable-skipped: killed
+clean-not-zero: killed
+output-shows-the-line: killed
+masked-repr-shows-value: killed
+masked-is-str: killed
+masked-pickles: killed
+pytest-rewrites-asserts: killed
+pytest-long-tracebacks: killed
+proof-without-control: killed
+check-tests-misses-deleted: killed
+check-tests-misses-weakened: killed
+check-tests-misses-skip: killed
+check-tests-empty-passes: killed
+mutants-error-counts-as-killed: killed
+mutants-writes-bytecode: killed
+mutants-prefix-shared: killed
+mutants-reads-bytecode-beside-source: killed
+kit-entry-point-wrong: killed
+none-check-rewrites-nothing: killed
+none-check-ignores-passes: killed
+none-check-empty-passes: killed
+none-check-no-test-passes: killed
+mutants-runs-a-broken-mutant: killed
+cpf-weights-from-left: killed
+cpf-ten-as-one: killed
+cpf-second-without-first: killed
+cnpj-second-first-weights: killed
+cnpj-low-remainder: killed
+cnpj-letters-from-ten: killed
+ddd-drops-one: killed
+phone-nine-from-seven: killed
+datetime-year-floor: killed
+datetime-year-ceiling: killed
+cpf-equal-passes: killed
+phone-shaped-any-third: killed
+edge-free-no-windows: killed
+edge-free-no-runs: killed
+planted-cpf-wrong-digit: killed
+planted-cnpj-wrong-digit: killed
+planted-alnum-lowercase: killed
+planted-plain-value: killed
+planted-line-off-by-one: killed
+planted-word-dropped: killed
+planted-word-everywhere: killed
+planted-bare-glued: killed
+planted-datetime-cnpj: killed
+planted-aws-seventeen: killed
+planted-trailer-case: killed
+planted-body-unchecked: killed
+planted-small-big-file: killed
+planted-identity-listed: killed
+planted-unseeded: killed
+clean-id-valid-digit: killed
+clean-id-phone-shaped: killed
+clean-alnum-valid-digit: killed
+clean-timestamps-no-valid: killed
+clean-noise-unchecked: killed
+clean-container-case: killed
+clean-email-unreserved: killed
+clean-unseeded: killed
+freeze-skips-a-file: killed
+freeze-ignores-a-change: killed
+freeze-missing-passes: killed
+freeze-empty-passes: killed
+counts-skips-a-place: killed
+counts-prints-a-value: killed
+counts-no-freeze: killed
+freeze-ignores-the-list: killed
+citations-empty-list-passes: killed
+citations-exit-ignores-a-fail: killed
+citations-unknown-type-passes: killed
+citations-empty-field-passes: killed
+citations-empty-where-passes: killed
+citations-unconfined: killed
+citations-no-resolve: killed
+repository-anywhere: killed
+repository-window-wide: killed
+repository-squashed: killed
+page-whole-document: killed
+page-beside-main: killed
+page-needs-main: killed
+page-flat-skip: killed
+page-any-type: killed
+page-any-scheme: killed
+page-no-size: killed
+page-whitespace-exact: killed
+record-first-match: killed
+record-unconfined: killed
+number-first-match: killed
+number-ignores-exit: killed
+number-any-tool: killed
+number-any-groups: killed
+number-no-time: killed
+citations-missing-value-passes: killed
+mutants: 105; killed by their case: 105
+exit: 0
+
+### 5. The freeze: .venv/bin/python tools/freeze.py --check, and shasum -a 256 -c evaluation/frozen.sha256
+frozen: 5 files; all match
+exit: 0
+evaluation/clean.py: OK
+evaluation/digits.py: OK
+evaluation/filler.py: OK
+evaluation/masked.py: OK
+evaluation/planted.py: OK
+exit: 0
+
+### 6. The check of deleted tests, from 36a2ffb to the staged step's tree, 90721fe5013d30655b3f325013edc0162c73dee0 (git write-tree): .venv/bin/python tools/check_tests.py 36a2ffb 90721fe5013d30655b3f325013edc0162c73dee0
+tests: 73 before, 86 after
+exit: 0
+
+### 7. The size, outside docs/, lines added, staged against 36a2ffb: git diff --cached --numstat 36a2ffb -- . ':!docs'
+187	0	tests/test_citations.py
+189	0	tools/citations.py
+53	1	tools/mutants.json
+in all: 429 lines added, 1 deleted, in 3 files
+
+### 8. Each new mutant's kill, by its reason: in a throwaway copy, the mutant applied and its case run with --tb=line, the failure's line of the test
+(a script of the orchestrator's, outside the repository)
+citations-empty-list-passes: exit 1; tests/test_citations.py:172: AssertionError
+citations-exit-ignores-a-fail: exit 1; tests/test_citations.py:179: AssertionError
+citations-unknown-type-passes: exit 1; tests/test_citations.py:160: AssertionError
+citations-empty-field-passes: exit 1; tests/test_citations.py:85: AssertionError
+citations-empty-where-passes: exit 1; tests/test_citations.py:130: AssertionError
+citations-unconfined: exit 1; tests/test_citations.py:85: AssertionError
+citations-no-resolve: exit 1; tests/test_citations.py:85: AssertionError
+repository-anywhere: exit 1; tests/test_citations.py:85: AssertionError
+repository-window-wide: exit 1; tests/test_citations.py:85: AssertionError
+repository-squashed: exit 1; tests/test_citations.py:85: AssertionError
+page-whole-document: exit 1; tests/test_citations.py:106: AssertionError
+page-beside-main: exit 1; tests/test_citations.py:106: AssertionError
+page-needs-main: exit 1; tests/test_citations.py:106: AssertionError
+page-flat-skip: exit 1; tests/test_citations.py:106: AssertionError
+page-any-type: exit 1; tests/test_citations.py:106: AssertionError
+page-any-scheme: exit 1; tests/test_citations.py:112: AssertionError
+page-no-size: exit 1; tests/test_citations.py:117: AssertionError
+page-whitespace-exact: exit 1; tests/test_citations.py:106: AssertionError
+record-first-match: exit 1; tests/test_citations.py:130: AssertionError
+record-unconfined: exit 1; tests/test_citations.py:130: AssertionError
+number-first-match: exit 1; tests/test_citations.py:149: AssertionError
+number-ignores-exit: exit 1; tests/test_citations.py:149: AssertionError
+number-any-tool: exit 1; tests/test_citations.py:149: AssertionError
+number-any-groups: exit 1; tests/test_citations.py:149: AssertionError
+number-no-time: exit 1; tests/test_citations.py:155: AssertionError
+citations-missing-value-passes: exit 1; not at an assertion: tools/citations.py:119: KeyError: 'value'
+mutants: 26; each at an assertion of its own case: 25
+exit: 1

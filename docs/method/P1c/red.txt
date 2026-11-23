@@ -1,0 +1,13 @@
+# P1c's red run, on the code before (HEAD 36a2ffb, tools/citations.py absent), 2026-11-23 07:05:28, by date
+## 1. The new tests: .venv/bin/python -m pytest -q -p no:cacheprovider tests/test_citations.py
+    from tools import citations
+E   ImportError: cannot import name 'citations' from 'tools' (unknown location)
+=========================== short test summary info ============================
+ERROR tests/test_citations.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.12s
+exit: 2
+## 2. The tests of before, apart: .venv/bin/python -m pytest -q -p no:cacheprovider --ignore=tests/test_citations.py
+.                                                                        [100%]
+73 passed in 11.39s
+exit: 0

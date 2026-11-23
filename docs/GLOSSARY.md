@@ -28,6 +28,8 @@
 | brief | what an agent receives: the sources, the piece and its model, what to look for, the limits and what to return (4.2) | prompt, ticket |
 | finding | a claim of a skeptic or a reviewer, with the literal excerpt of its source | issue, comment |
 | to be validated | the marker of a claim without a literal excerpt, or not checked yet | unverified, TBD |
+| citation | what a claim points to as its source, of one of four types: a line of the repository, an outside page, a data record or a calculated number (4.7) | reference, quote |
+| check of citations | `tools/citations.py`: each citation checked by its type, where an empty result fails (4.7; decision 31) | link check, citation lint |
 | edit by script | a change to a text applied by a script: each starting excerpt checked to occur once, against the starting text's sha256 (4.4) | manual edit |
 | status | `docs/STATUS.md`: where we are, the next step and what is waiting for the owner | state, progress |
 | start page | `docs/START-HERE.md`: one screen to start a session | index, landing page |
