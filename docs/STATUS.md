@@ -8,7 +8,7 @@
 - **P1c is closed** ([method/P1c/report.md](method/P1c/report.md)): `tools/citations.py` checks each citation by its type (a line of the repository, letter by letter at its line; an outside page, in its body only; a data record, selected once; a calculated number, its tool run again), and an empty result fails; no citation can make it read outside the repository. 120 tests pass; none passes with every function returning `None`; 106 mutants, each killed by its own case; 458 lines added outside `docs/`, within decision 35's 371 to 459, ceiling 688. The tool checks the report's 34 citations, all `ok`, and, on the checker's return, it refused a citation with the wrong line. Step 0b found K7 at its two sources, each PDF with its recorded sha256; nothing to re-freeze ([method/facts-before-reserve.md](method/facts-before-reserve.md), 1). The session's checker found 4 points, all taken, one at its root with a new case and its mutant ([method/skeptic/session-p1c-checker.md](method/skeptic/session-p1c-checker.md)).
 - **The provisional hook** (decision 29) guards every commit, as `commit-msg`: this session's commits went through it with "the leak check is clean".
 - **Checked at the session's start, and again at its close:** the method guide's sha256 matches AGENTS.md's origin line; the provisional hook's, the leak check's and the freeze file's sha256 match, whole; `tools/freeze.py --check` passes; the CI's run on `36a2ffb` passed ([method/P1c/close-checks.txt](method/P1c/close-checks.txt)).
-- **The pushes:** P1's session went in the push of 2026-11-23 at 06:11 (`271e820..36a2ffb`), with the owner's ok; this session's commits go in its close's push, with the owner's ok, after their leak check (decision 26).
+- **The pushes:** P1c's session went in the push of 2026-11-23 at 09:52 (`36a2ffb..5a39613`), after its leak check (0 hits; the author and the committer right) and with the owner's ok; the CI passed on `5a39613`. The commit of this line and of the week's note (decision 19) goes in the next session's push, with the owner's ok (decision 26).
 
 ## The next step
 
@@ -24,4 +24,4 @@
 
 ## What is waiting for the owner
 
-- The week's `/usage` at this close, and the ok for the push of this session's commits, after their leak check (decision 26). At this close the owner decided P1c's size (decision 35), the agents' ceiling until P2 (decision 36), the notes' folder (decision 37) and the `download` type in P1b (decision 38).
+- Nothing in the repository. The owner sent the week's `/usage` (66%; decision 19, its note of 09:53) and gave the ok for the push. At this close the owner decided P1c's size (decision 35), the agents' ceiling until P2 (decision 36), the notes' folder (decision 37) and the `download` type in P1b (decision 38).
