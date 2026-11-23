@@ -1,0 +1,83 @@
+# P1b's close, the mechanical part, from 2026-11-23 11:51:25, by date (the root shown as <root>, the home folder as ~)
+
+## 1. The session's start checks, run again (the hook's and the leak check's sha256 are decision 41's)
+the guide's sha256: 4db5b172f8b65c76bda7a4f4ba24ecf0fb987a0e37653bea76dc36037991e87a; in AGENTS.md's origin line: 1
+the hook's sha256: 6e372f77859ba33f6cdc438900f024e169e66755b78b6eeba8185600372036b2 (decision 41: 6e372f77859ba33f6cdc438900f024e169e66755b78b6eeba8185600372036b2)
+the leak check's sha256: 94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a; the hook's PINNED: 94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a
+the freeze file's sha256: c1020f1786f37a51af82c6c8e5ac3865bf87442b1b36472f08d11435ddaf8557 (decision 14's note: c1020f1786f37a51af82c6c8e5ac3865bf87442b1b36472f08d11435ddaf8557)
+frozen: 5 files; all match
+exit: 0
+
+## 2. The records the session changed, and the mutants: a script of the orchestrator's (close_checks.py, outside the repository)
+docs/DECISIONS.md: 37 relative links, missing 0; decisions cited 26, unknown 0
+docs/GLOSSARY.md: 7 relative links, missing 0; decisions cited 7, unknown 0
+docs/PLAN.md: 41 relative links, missing 0; decisions cited 33, unknown 0
+docs/method/P1b/report.md: 22 relative links, missing 0; decisions cited 3, unknown 0
+docs/method/expectations/P1b.md: 10 relative links, missing 0; decisions cited 7, unknown 0
+mutants: 106 before, 182 after, 76 new; the expectation's tables name 75, less 1 and plus 2 by its notes: 76; the same ids: True; cases not defined: 0
+P1c's two moved mutants, each excerpt inside fetch: {'page-any-scheme': True, 'page-no-size': True}
+problems: 0
+exit: 0
+
+## 3. The report's citations: .venv/bin/python tools/citations.py docs/method/P1b/citations.json
+C-01 (repository): ok
+C-02 (repository): ok
+C-03 (repository): ok
+C-04 (repository): ok
+C-05 (repository): ok
+C-06 (repository): ok
+C-07 (repository): ok
+C-08 (repository): ok
+C-09 (repository): ok
+C-10 (repository): ok
+C-11 (repository): ok
+C-12 (repository): ok
+C-13 (repository): ok
+C-14 (repository): ok
+C-15 (repository): ok
+C-16 (repository): ok
+C-17 (number): ok
+C-18 (record): ok
+C-19 (record): ok
+C-20 (record): ok
+C-21 (record): ok
+C-22 (record): ok
+C-23 (record): ok
+C-24 (record): ok
+C-25 (record): ok
+C-26 (record): ok
+C-27 (record): ok
+C-28 (record): ok
+C-29 (record): ok
+C-30 (record): ok
+C-31 (download): ok
+C-32 (download): ok
+citations: 32; ok: 32; failed: 0
+exit: 0
+
+## 4. Decision 40's request, the gap against P2 to P10: a script of the orchestrator's (gap.py), on the step's commit
+## 1. The steps closed, lines added outside docs/ (code, tests, the mutants' list), and the whole over the code
+P0: code 424, tests 366, mutants' list 53; whole 843 lines; tests per line of code 0.86; whole over code 1.99
+P1 step 0: code 96, tests 80, mutants' list 19; whole 195 lines; tests per line of code 0.83; whole over code 2.03
+P1: code 811, tests 499, mutants' list 91; whole 1401 lines; tests per line of code 0.62; whole over code 1.73
+P1c: code 195, tests 208, mutants' list 55; whole 458 lines; tests per line of code 1.07; whole over code 2.35
+P1b: code 558, tests 708, mutants' list 155; whole 1421 lines; tests per line of code 1.27; whole over code 2.55
+the ratio over the four steps before P1b: 1.73 to 2.35 (decision 36 recorded 1.73 to 2.23)
+with P1b: 1.73 to 2.55; P1b's 2.55 is past the top
+
+## 2. P2 to P10, the plan's first unit: 400-600 + 300-500 + 400-600 + 600-900 + 500-700 + 300-500 + 200-300 + 150-300 + 200-400 = 3050 to 4800 lines
+in decision 32's unit, by the ratio before P1b: 5269 to 11274 lines (decision 36: 5269 to 10692)
+in decision 32's unit, by the ratio with P1b: 5269 to 12224 lines; the top +1532 lines on decision 36's
+
+## 3. The calendar: lines per session
+decision 36's rates, from its own numbers: (574 + 5269) / 6.4 = 913 and (825 + 10692) / 15.9 = 724 lines a session
+measured, in decision 32's unit: P1 1401 lines in 1.0 session(s) = 1401 a session; P1c 458 lines in 0.5 session(s) = 916 a session; P1b 1421 lines in 1.0 session(s) = 1421 a session
+the range used: 724 (the slowest of both) to 1421 (the fastest measured) lines a session
+P2 to P10, sessions: by the ratio before P1b 3.7 to 15.6; with P1b 3.7 to 16.9
+weeks left, from 2026-11-24 to 2026-12-19: 25 days = 3.57 weeks; with P1b, at the top: 4.7 sessions a week, 28 to 52 points of the week a week at 6 to 11 points a session (decision 33)
+the plan's own sessions for P2 to P10 (PLAN.md, 3): 1 + 1 + 1 + 1.5-2 + 1-1.5 + 1 + 0.5 + 1 + 1-1.5 = 9.0 to 10.5
+
+## 4. The agents' tokens: the extra reads of P2 to P10's lines in decision 32's unit
+before P1b: 68,825 to 199,819 tokens (each step's extra lines x 59.5 bytes x 0.3 tokens, by its checker, and by its reviewer too in P2, P3, P5, P6, P7, P9)
+with P1b: 68,825 to 229,136 tokens (each step's extra lines x 59.5 bytes x 0.3 tokens, by its checker, and by its reviewer too in P2, P3, P5, P6, P7, P9)
+exit: 0
