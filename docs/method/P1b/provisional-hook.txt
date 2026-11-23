@@ -22,3 +22,25 @@ cases not as expected: 0
 P1's 3 known answers and a sample of 300: 303 with a valid check digit, 303 flagged; 303 with a wrong one, 303 flagged; other files flagged 0
 the two computations agree: no
 exit: 1
+
+# The hook's test again, after the session's checker (its S-03: no case ran a formatted CPF), from 2026-11-23 11:59:13, by date: case 11 added; the test's sha256 now 86b397cf177c3ee79a90c411db0d38c2c29976d381a9fb8e7e01880a77ab350c (the hook's, the leak check's and case 10's script do not change). Exit: 0.
+1 clean, with the real list: expected passes, got passes; the hook: provisional hook: the leak check is clean
+2 clean, with the fake list: expected passes, got passes; the hook: provisional hook: the leak check is clean
+3 a fake term in the index only: expected refused, got refused; the hook: provisional hook: commit refused: the leak check exited 1
+      == private terms (file:line): 1
+         c.txt:1
+4 a fake term in the working folder only: expected passes, got passes; the hook: provisional hook: the leak check is clean
+5 a fake term in the message: expected refused, got refused; the hook: provisional hook: commit refused: the leak check exited 1
+      == private terms (file:line): 1
+         clone/.git/COMMIT_EDITMSG:1
+6 the check changed: expected refused, got refused; the hook: provisional hook: commit refused: the leak check's sha256 differs from the pinned one
+7 the check missing: expected refused, got refused; the hook: provisional hook: commit refused: the leak check is missing
+8 a run of 11 digits with a wrong check digit, as in a hash: expected passes, got passes; the hook: provisional hook: the leak check is clean
+9 11 bare digits with a valid CPF check digit: expected refused, got refused; the hook: provisional hook: commit refused: the leak check exited 1
+      == CPF-shaped numbers: 1
+         j.txt:1
+11 a formatted CPF with a wrong check digit (the formatted form blocks whatever its digits): expected refused, got refused; the hook: provisional hook: commit refused: the leak check exited 1
+      == CPF-shaped numbers: 1
+         k.txt:1
+10 the check digit agrees with the kit generator: P1's 3 known answers and a sample of 300: 303 with a valid check digit, 303 flagged; 303 with a wrong one, 0 flagged; other files flagged 0 the two computations agree: yes 
+cases not as expected: 0
