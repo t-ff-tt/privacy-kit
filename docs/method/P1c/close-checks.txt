@@ -24,3 +24,38 @@ F-aws-akia (page): ok
 F-anatel-749 (page): ok
 citations: 23; ok: 23; failed: 0
 exit: 0
+
+# The tests and the mutants, step by step, with their parts, 2026-11-23 09:08:34, by date (a script of the orchestrator's, outside the repository: each closed step's tree extracted by git archive, its tests collected by pytest, its mutants' list read)
+P0 (82abdc9): 31 tests collected, in 31 test functions; 25 mutants; new in the step: 31 tests, 25 mutants
+P1 step 0 (271e820): 38 tests collected, in 38 test functions; 34 mutants; new in the step: 7 tests, 9 mutants
+P1 (36a2ffb): 73 tests collected, in 73 test functions; 79 mutants; new in the step: 35 tests, 45 mutants
+P1c (HEAD): 119 tests collected, in 86 test functions; 105 mutants; new in the step: 46 tests, 26 mutants
+P1c's tests, by function: 46 tests collected in 13 functions
+  test_repository: 10
+  test_repository_refuses_an_absolute_path: 1
+  test_page: 11
+  test_page_refuses_other_schemes: 1
+  test_page_past_its_size: 1
+  test_record: 7
+  test_record_without_its_value: 1
+  test_number: 7
+  test_number_past_its_time: 1
+  test_unknown_type: 1
+  test_command_refuses_an_empty_list: 3
+  test_command_prints_verdicts_and_counts_never_an_excerpt: 1
+  test_command_passes_when_every_citation_holds: 1
+exit: 0
+
+# The mechanical part of the close, 2026-11-23 09:08:36, by date (a script of the orchestrator's: each relative link and each decision cited in the records the session changed; the mutants the expectation names against the list)
+docs/DECISIONS.md: 28 relative links, missing 0; decisions cited 19, unknown 0
+docs/GLOSSARY.md: 7 relative links, missing 0; decisions cited 4, unknown 0
+docs/PLAN.md: 37 relative links, missing 0; decisions cited 28, unknown 0
+docs/START-HERE.md: 13 relative links, missing 0; decisions cited 1, unknown 0
+docs/STATUS.md: 11 relative links, missing 0; decisions cited 7, unknown 0
+docs/method/P1c/report.md: 20 relative links, missing 0; decisions cited 2, unknown 0
+docs/method/expectations/P1.md: 16 relative links, missing 0; decisions cited 5, unknown 0
+docs/method/expectations/P1c.md: 8 relative links, missing 0; decisions cited 5, unknown 0
+docs/method/facts-before-reserve.md: 7 relative links, missing 0; decisions cited 2, unknown 0
+mutants: 79 before, 105 after, 26 new; named by the expectation: 26; the same ids: True; cases not defined: 0
+problems: 0
+exit: 0
