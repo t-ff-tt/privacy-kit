@@ -1,0 +1,111 @@
+# P2's close, the mechanical part, from 2026-11-23 21:03:44, by date, on f534347 (the root shown as <root>)
+
+## 1. The session's start checks, again: the guide's, the hook's, the leak check's and the freeze file's sha256, whole; the freeze and the corpus (p2-start-checks.sh)
+AGENTS.md origin line: 4db5b172f8b65c76bda7a4f4ba24ecf0fb987a0e37653bea76dc36037991e87a
+guide: OK (4db5b172f8b65c76bda7a4f4ba24ecf0fb987a0e37653bea76dc36037991e87a)
+hook: OK (6e372f77859ba33f6cdc438900f024e169e66755b78b6eeba8185600372036b2)
+hook's CHECK path: the planning folder's leak_check.sh
+hook pin: OK
+leak_check: OK (94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a)
+frozen: OK (c1020f1786f37a51af82c6c8e5ac3865bf87442b1b36472f08d11435ddaf8557)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+
+## 2. The suite on the step's commit, after the case renamed at the commit (G15): .venv/bin/python -m pytest -q -p no:cacheprovider
+300 passed in 33.03s
+exit: 0
+
+## 3. No test passes with every function returning None, on the step's commit: .venv/bin/python tools/none_check.py
+functions rewritten: 143; tests run: 300; tests still passing: 0
+exit: 0
+
+## 4. The check of deleted tests, eab7b1b to HEAD: .venv/bin/python tools/check_tests.py eab7b1b HEAD (exit 1 on the one deletion, replaced by V7, decision 43)
+tests: 135 before, 198 after
+changed: tests/test_cli.py::test_block_wins_over_review (assertions 1 -> 1, lines 4 -> 4)
+deleted: tests/test_cli.py::test_invalid_utf8_goes_to_review_until_p2
+changed: tests/test_cli.py::test_review_line_shows_the_redacted_path (assertions 2 -> 2, lines 6 -> 6)
+changed: tests/test_cli.py::test_unreadable_file_goes_to_review (assertions 1 -> 1, lines 2 -> 2)
+exit: 1
+
+## 5. The records' links and decisions, the expectation's mutants against the list, each case's test defined (close_checks.py)
+docs/DECISIONS.md: 41 relative links, missing 0; decisions cited 27, unknown 0
+docs/PLAN.md: 42 relative links, missing 0; decisions cited 34, unknown 0
+docs/method/P2/report.md: 19 relative links, missing 0; decisions cited 1, unknown 0
+docs/method/P2/review.md: 7 relative links, missing 0; decisions cited 1, unknown 0
+docs/method/briefs/p2-reviewer.md: 3 relative links, missing 0; decisions cited 4, unknown 0
+docs/method/expectations/P2.md: 12 relative links, missing 0; decisions cited 7, unknown 0
+mutants: 182 before, 231 after, 49 new; the expectation's table names 44, 49 new with the rename and the note of 20:54; the same ids: True; cases not defined: 0
+the tables' cases with a test name: 60; not defined: [('G10', 'test_the_limits_are_the_plans')]
+problems: 0
+exit: 0
+
+## 6. The report's citations: .venv/bin/python tools/citations.py docs/method/P2/citations.json
+C-01 (repository): ok
+C-02 (repository): ok
+C-03 (repository): ok
+C-04 (repository): ok
+C-05 (repository): ok
+C-06 (repository): ok
+C-07 (repository): ok
+C-08 (repository): ok
+C-09 (repository): ok
+C-10 (repository): ok
+C-11 (repository): ok
+C-12 (repository): ok
+C-13 (repository): ok
+C-14 (repository): ok
+C-15 (repository): ok
+C-16 (repository): ok
+C-17 (repository): ok
+C-18 (repository): ok
+C-19 (repository): ok
+C-20 (repository): ok
+C-21 (repository): ok
+C-22 (repository): ok
+C-23 (repository): ok
+C-24 (repository): ok
+C-25 (repository): ok
+C-26 (repository): ok
+C-27 (repository): ok
+C-28 (repository): ok
+C-29 (repository): ok
+C-30 (repository): ok
+C-31 (repository): ok
+C-32 (repository): ok
+C-33 (repository): ok
+C-34 (repository): ok
+C-35 (repository): ok
+citations: 35; ok: 35; failed: 0
+exit: 0
+
+## 7. The reviewer's citations, on the tree it read: a throwaway worktree at eab7b1b, the patch applied after its sha256, and its own tools/citations.py run there on review-citations.json
+the patch's sha256: a2bbdab3c7597ce84d1f3a8623ac2174fea10735f081e676237d2db87cad8533
+R-01 (repository): ok
+R-02 (repository): ok
+R-03 (repository): ok
+R-04 (repository): ok
+R-05 (repository): ok
+R-06 (repository): ok
+R-07 (repository): ok
+R-08 (repository): ok
+R-09 (repository): ok
+citations: 9; ok: 9; failed: 0
+exit: 0
+
+## 7b. The same citations on the step's commit, where the fixes moved four of the lines they cite: .venv/bin/python tools/citations.py docs/method/P2/review-citations.json
+R-01 (repository): ok
+R-02 (repository): FAIL (not at line 26; it is at line 36)
+R-03 (repository): FAIL (not at line 29)
+R-04 (repository): ok
+R-05 (repository): ok
+R-06 (repository): FAIL (not at line 27)
+R-07 (repository): FAIL (not at line 71)
+R-08 (repository): ok
+R-09 (repository): ok
+citations: 9; ok: 5; failed: 4
+exit: 1
+
+## 8. The CI's last run: gh run list --limit 1
+completed	success	Close of P1b's session: the checker's findings, the missing outputs r…	tests	main	push	45201447486	44s	2026-11-23T15:06:23Z
