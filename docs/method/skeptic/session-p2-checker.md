@@ -1,0 +1,12 @@
+# The checker of P2's session
+
+*Written on 2026-11-23, at 21:30, by `date`, by the orchestrator. The brief is [briefs/session-p2-checker.md](../briefs/session-p2-checker.md), and its launch, with the cost computed before it, [P2/checker-launch.txt](../P2/checker-launch.txt); the return, word for word, is [session-p2-checker.json](session-p2-checker.json). The checker (Sonnet 5.5, effort high, read only) ran from 21:06, by its own `date`, for 247 seconds and 27 tool calls, and used 166,272 tokens, by the launch's own count, against 122,707 to 127,207 computed from the 202,358 bytes its brief lists: 1.31 times the top, within decision 19's stop rule of 1.5 times. It counted nothing by hand (decision 34). The four citations of its findings were each checked by `tools/citations.py` on the tree it read, all `ok`; three of their lines changed with the fixes ([session-p2-checker-citations.json](session-p2-checker-citations.json); [P2/close-checks.txt](../P2/close-checks.txt), 11).*
+
+| # | Severity | What | Done |
+|---|---|---|---|
+| S-01 | medium | the report's 73 warnings, the reason for `spawn`, had no recorded output: the first whole run's count was read from the terminal | fixed at its root: the suite run again on the final code with the child forked, in a throwaway copy, gives 79 warnings, recorded ([P2/close-checks.txt](../P2/close-checks.txt), 9); the report says the first count was not kept |
+| S-02 | low | the expectation's three times of the fork draft had no recorded output | the draft run again and recorded ([P2/close-checks.txt](../P2/close-checks.txt), 10: 0.0075 s, 0.009 s, 2.001 s); the expectation's line says its first output was not kept |
+| S-03 | low | the expectation's body still said 56 cases and 42 rows, while its note of 20:04 and the script say 60 and 44 | the body's two lines say both counts now, the first and the one after the note of 20:04 |
+| S-04 | low | the header of the red run of the reviewer's findings said eight new cases; it lists seven, and pytest ran seven | a note below the output says so; the output itself is unchanged |
+
+**Its doubts:** the expectation's body still describes the forked child, which the note of 20:25 supersedes, as the report says; the hook's refusal on a case's label is checked only through its unchanged sha256, as the brief says; the third run's start, 20:54:50, and the records of 20:54 that already say 231 mutants agree, since 231 is the list's size, which the run confirms. None changes a record.

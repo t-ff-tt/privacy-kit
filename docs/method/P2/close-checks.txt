@@ -109,3 +109,42 @@ exit: 1
 
 ## 8. The CI's last run: gh run list --limit 1
 completed	success	Close of P1b's session: the checker's findings, the missing outputs r…	tests	main	push	45201447486	44s	2026-11-23T15:06:23Z
+
+# After the session's checker, from 2026-11-23 21:11:52, by date: the outputs its S-01 and S-02 found missing
+
+## 9. S-01: the whole suite with the child forked, on the final code, in a throwaway copy (fork_warnings.py); the first run's 73 were read from the terminal, not kept
+with fork: 300 passed, 79 warnings in 27.52s (exit 0)
+the warning's text, once: This process (pid=41304) is multi-threaded, use of fork() may lead to deadlocks in the child.
+exit: 0
+
+## 10. S-02: the draft of the forked child, run again (fork_probe.py, sha256 dd20e182ae4e7229b500c0f5f67daee80ff05c5fc1ee74e621f1ab622ada29d2); its first run's output was not kept
+hits [(6, 28, 'canary')] start+1 round trip 0.0067 s
+1000 round trips 0.015 s
+trap ready in 2 s? False 2.001 s
+killed, exitcode -9 total 2.001
+3.13.13 (main, Apr  7 2026, 18:19:01) [Clang 21.0.0 (clang-2100.0.123.102)]
+exit: 0
+
+# The agents' projection, for decision 42's choice of the ceiling, from 2026-11-23 21:12:49, by date, with P2's reviewer and checker measured and the week's points of this session read at 21:07 (77% to 83%): a script of the orchestrator's (projection.py 166272 1270 433 6)
+measured: 1,688,664 + P2's reviewer 168,284 + P2's checker 166,272 = 2,023,220 tokens (56% of the ceiling)
+P2: 1270 lines over 433 of code = 2.93; the ratio now 1.73 to 2.93
+P3 to P10, the plan's first unit: 2650 to 4200 lines; in decision 32's unit: 4584 to 12319 lines
+sessions: 4584 / 1421 = 3.2 and 12319 / 724 = 17.0, at least the plan's 8.0 to 9.5: 8.0 to 17.0 sessions
+checkers, 8 to 18, at 86,000 to 166,272: 688,000 to 2,992,896 tokens
+reviewers, 5, at 98,000 to 202,000: 490,000 to 1,010,000 tokens
+the leak skeptic: 250,000 to 400,000 tokens
+the projection: 3,451,220 to 6,426,116 tokens; midpoint 4,938,668; the ceiling 3,600,000: the midpoint passes it by 1,338,668; the top passes it
+
+the week: this session took 6 points; at 3 to 11 a session, 8.0 to 17.0 sessions take 24 to 187 points, over 3.57 weeks: 7 to 52 points a week, against 100 a week
+
+# Decision 42's options, by script (options.py), from 2026-11-23 21:13:03, by date
+option 1, the week as the limit: 7 to 52 points a week (projection.py), against a limit of 60 a week: the top within: True
+option 2, the tokens' ceiling at the projection's top, rounded up to the next 0.1 million: 6,500,000 tokens
+option 3, 3,600,000 kept, no checker in the 5 sessions with a reviewer: 3 to 13 checkers; 3,021,220 to 5,594,756 tokens; midpoint 4,307,988; past the ceiling at the midpoint by 707,988
+
+## 11. The checker's citations, on the tree it read (3e561de), in a throwaway worktree, by its own tools/citations.py; on the final tree three of the lines they cite changed with the fixes
+S-01 (repository): ok
+S-02 (repository): ok
+S-03 (repository): ok
+S-04 (repository): ok
+citations: 4; ok: 4; failed: 0

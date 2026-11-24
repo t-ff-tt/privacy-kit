@@ -16,3 +16,5 @@ FAILED tests/test_commit.py::test_a_submodule_hidden_by_the_configuration_is_rea
 FAILED tests/test_exceptions.py::test_a_malformed_list_is_a_configuration_error[too deep]
 6 failed, 1 passed in 0.73s
 exit: 1
+
+Note of the close, after the session's checker (S-04): the header above says eight new cases; the cases it lists are seven, and pytest ran seven (6 failed, 1 passed). The script's header was typed, not counted; the output below it is pytest's, unchanged.
