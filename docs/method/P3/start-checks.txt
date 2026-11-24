@@ -1,0 +1,45 @@
+# P3's start checks, from 2026-11-24 19:24:00, by date, on f159e35 (p3-start-checks.sh, the root not shown)
+
+## 1. The first run: the guide's sha256 differs (the revision of 2026-11-23); every other check passes
+AGENTS.md origin line: 4db5b172f8b65c76bda7a4f4ba24ecf0fb987a0e37653bea76dc36037991e87a
+guide: MISMATCH (got 71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb, expected 4db5b172f8b65c76bda7a4f4ba24ecf0fb987a0e37653bea76dc36037991e87a)
+hook: OK (6e372f77859ba33f6cdc438900f024e169e66755b78b6eeba8185600372036b2)
+15:PINNED=94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a
+21:[ "$actual" = "$PINNED" ] || refuse "the leak check's sha256 differs from the pinned one"
+hook's CHECK path: the planning folder's leak_check.sh
+PINNED in hook: 94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a
+hook pin: OK
+leak_check: OK (94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a)
+frozen: OK (c1020f1786f37a51af82c6c8e5ac3865bf87442b1b36472f08d11435ddaf8557)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+
+## 2. The guide's previous version, in the planning folder's versoes/, against the origin line: shasum -a 256, the folder not shown
+4db5b172f8b65c76bda7a4f4ba24ecf0fb987a0e37653bea76dc36037991e87a  versoes/guia-do-metodo-antes-do-preco-e-do-corte-23-11.md
+71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb  guia-do-metodo.md
+
+## 3. AGENTS.md takes the revision, by script (agents_swap.py: seven swaps, each excerpt once, against the starting sha256)
+swaps: 7; kept: AGENTS-before-guide-2026-11-23.md
+before: c3db22d505c866e2fa1dce670c526efb55330f594bb7ab14cb16ad3400c5dd9e
+after:  b308b683369de7c7b0a7932abaec0b108da77493e6744194dd382fa108d3c208
+
+## 4. The second run, after the swap
+AGENTS.md origin line: 71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+hook: OK (6e372f77859ba33f6cdc438900f024e169e66755b78b6eeba8185600372036b2)
+15:PINNED=94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a
+21:[ "$actual" = "$PINNED" ] || refuse "the leak check's sha256 differs from the pinned one"
+hook's CHECK path: the planning folder's leak_check.sh
+PINNED in hook: 94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a
+hook pin: OK
+leak_check: OK (94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a)
+frozen: OK (c1020f1786f37a51af82c6c8e5ac3865bf87442b1b36472f08d11435ddaf8557)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+
+## 5. The CI's last run: gh run list --limit 1
+completed	success	Close of P2's session: the checker's findings, decision 44 and the week	tests	main	push	45298814805	1m5s	2026-11-24T00:38:34Z

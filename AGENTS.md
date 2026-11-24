@@ -1,8 +1,8 @@
 # Method guide: how to work with AI agents rigorously
 
-> **Source:** the method guide, in Portuguese, revision of 2026-11-22, sha256 `4db5b172f8b65c76bda7a4f4ba24ecf0fb987a0e37653bea76dc36037991e87a`. Sections 0 to 11 and 13 are its translation, as they are; section 12 is filled in for this project. The terms follow [docs/GLOSSARY.md](docs/GLOSSARY.md).
+> **Source:** the method guide, in Portuguese, revision of 2026-11-23, sha256 `71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb`. Sections 0 to 11 and 13 are its translation, as they are; section 12 is filled in for this project. The terms follow [docs/GLOSSARY.md](docs/GLOSSARY.md).
 
-*Version 1, of 2026-11-17, at 20:08; revised on 2026-11-18, on 2026-11-20 (the pre-mortem, in 4.5, and checking citations by code, in 4.7) and on 2026-11-21 (the question to you and the close of a session, in the new lists 11.5 and 11.6, and small additions in 0, 1, 4.2, 4.5, 4.6, 9, 11.1 and 11.2, and two wording fixes, in 4.4 and 11.6) and on 2026-11-22 (six ideas from pstack, by Lauren Tan, with the credit on each one's line and in 8: in 3, 4.2, 4.4, 7 and 8). It is the base of the `AGENTS.md` (or `CLAUDE.md`) of every project in the portfolio: translate this file into English, copy the English version into the project folder (the repository's language is English, per the projects' decision, section 1, since 2026-11-20), fill in section 12 and leave the rest as it is. It holds for any agent (Claude Code, Codex and others). The agent reads this guide at the start of every session. Where it says "you", it means you, the project owner; "the orchestrator" is the main session, the one that orchestrates the agents and talks to you.*
+*Version 1, of 2026-11-17, at 20:08; revised on 2026-11-18, on 2026-11-20 (the pre-mortem, in 4.5, and checking citations by code, in 4.7) and on 2026-11-21 (the question to you and the close of a session, in the new lists 11.5 and 11.6, and small additions in 0, 1, 4.2, 4.5, 4.6, 9, 11.1 and 11.2, and two wording fixes, in 4.4 and 11.6) and on 2026-11-22 (six ideas from pstack, by Lauren Tan, with the credit on each one's line and in 8: in 3, 4.2, 4.4, 7 and 8) and on 2026-11-23 (two practices: the price of the worst case before the protection, in 0 and 1, and the option to cut, in 0, 9 and 11.5). It is the base of the `AGENTS.md` (or `CLAUDE.md`) of every project in the portfolio: translate this file into English, copy the English version into the project folder (the repository's language is English, per the projects' decision, section 1, since 2026-11-20), fill in section 12 and leave the rest as it is. It holds for any agent (Claude Code, Codex and others). The agent reads this guide at the start of every session. Where it says "you", it means you, the project owner; "the orchestrator" is the main session, the one that orchestrates the agents and talks to you.*
 
 ---
 
@@ -11,7 +11,8 @@
 - **The business problem comes first:** who decides what, with which number, against which baseline.
 - **Before touching anything:**
   - what the piece promises and what stays out of it;
-  - the stopping point, the expected cost and the ceiling of each round.
+  - the stopping point, the expected cost and the ceiling of each round;
+  - in a protection piece, the price of the worst case without it, which stays above the ceiling of its effort.
 - **The cycle of each change:** the expectation written before the code, the test that fails first, the minimum to green, and the mutants proving that the test tells the difference.
 - **The orchestration:**
   - the smallest number of agents that covers the task;
@@ -19,7 +20,7 @@
   - the pre-flight comes before what is expensive, and the pre-mortem before the step that joins many pieces.
 - **The fix goes to the root.** When the same error comes back, the question changes, instead of one more patch.
 - **Everything recorded:** the decision with the why, the status, the next step. A number comes only with a source, and the time from the clock.
-- **The questions to you:** only the ones that are yours, one decision per question, with the recommended option first and the context inside it.
+- **The questions to you:** only the ones that are yours, one decision per question, with the recommended option first and the context inside it; in one about a ceiling or a scope, the option to cut.
 - **The close of each session:** the records up to date, the start page and the status redone, and the next session's prompt.
 - **Nothing goes out without the leak gate:** no secret and no personal data.
 
@@ -33,6 +34,8 @@
    - the expected cost and the ceiling.
 
    A round without an end is not launched.
+
+   **The price of the worst case comes before the protection.** Every protection piece writes, on its first line, how much the worst case costs without it, and the ceiling of its effort stays below that price. Changing the threat model (from carelessness to an adversary) is a decision with the price beside it, asked of you.
 2. **The fix goes to the root.** Ask: "what would make this error impossible?". The way is to remove the source of the error, and not to add one more guard per case:
    - a single source for each fact;
    - generate, instead of copying by hand;
@@ -259,6 +262,7 @@ Its points change the brief before the start. It costs less than finding out mid
 
 - **Estimate the cost beforehand** (in tokens, in money and in machine time) and tell you.
 - **Near the limit, stop at a closed step, with everything saved.** The rest goes to the next session, with the prompt ready. The checking is not cut to fit.
+- **The option to cut.** Every question about a ceiling or a scope carries the option to cut, and the recommended one is the cheapest that keeps the written promise, saying what is lost. The product's honesty is not to be confused with the scaffolding's inviolability (the internal tools, the guards, the rounds of fixes). And the ceiling rises at most once: the second time, what changes is the scope. The cut is of scope or of scaffolding, never of the checking of what the product promises: the practice above still holds.
 - **A session of more than one day, or with the context near the ceiling:** close at a cut point and start again from scratch.
 - **Heavy load sized to the machine:** one or two heavy runs at a time. With two sessions on the same machine, agree on each one's turn, with a pause file the other one respects.
 - **The notices to you only at milestones:** the end of an agent, with the result and the findings; the end of a run; an alert. A question that is yours comes with the recommendation and with the context inside it (the list in 11.5).
@@ -358,6 +362,7 @@ N. **<the decision, in one line>** (<date and time, by date>; who decided; where
 - [ ] Only what is yours: the promise of a piece, the accepted risk, the cost, a new rule.
 - [ ] One decision per question, with options that do not depend on each other: from 2 to 4, the recommended one first.
 - [ ] Each option with the number it produces, copied from the checked source and with the source beside it; "estimate" on what is the orchestrator's calculation.
+- [ ] In a question about a ceiling or a scope, the option to cut, with what is lost; the recommended one is the cheapest that keeps the written promise; and the ceiling rises at most once (section 9); the cut is never of the checking of what the product promises.
 - [ ] The context inside the question itself: each one stands on its own.
 - [ ] In a problem that comes back, what point 4 of the house rule (section 1) says to say.
 - [ ] The table or the calculation of the question went through a skeptic beforehand.

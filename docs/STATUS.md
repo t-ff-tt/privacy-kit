@@ -1,6 +1,6 @@
 # Status
 
-*Where we are, the next step and what is waiting for the owner ([AGENTS.md](../AGENTS.md), section 5). Updated on 2026-11-23, at 21:04, by `date`, at P2's close, before its checker, and at 21:30, after it ([method/skeptic/session-p2-checker.md](method/skeptic/session-p2-checker.md)) and decision 44.*
+*Where we are, the next step and what is waiting for the owner ([AGENTS.md](../AGENTS.md), section 5). Updated on 2026-11-23, at 21:04, by `date`, at P2's close, before its checker, and at 21:30, after it ([method/skeptic/session-p2-checker.md](method/skeptic/session-p2-checker.md)) and decision 44. Corrected on 2026-11-24, at 19:33, by `date`, at P3's start, by `gh run list`: the push and the CI's last run.*
 
 ## Where we are: P2 closed; P3 next
 
@@ -10,7 +10,7 @@
 - **The agents' ceiling is the week** (decision 44): the kit's sessions take at most 60 points of each week of the Pro plan, the projection being 7 to 52 a week (estimate); the tokens, 2,023,220 measured, stay measured and projected at each close. P2's session took at least 6 points (77% to 83%).
 - **The provisional hook** (decisions 29 and 41) refused P2's first commit on a case's label that matched a term of the owner's list; the label changed. Its sha256 and the leak check's are unchanged ([method/P2/close-checks.txt](method/P2/close-checks.txt), 1).
 - **Checked at the session's start, and again at its close:** the method guide's sha256 matches AGENTS.md's origin line; the hook's, the leak check's and the freeze file's sha256 match, whole; `tools/freeze.py --check` and `tools/corpus.py check` pass; the CI's last run, on `d69f152`, passed ([method/P2/close-checks.txt](method/P2/close-checks.txt), 1 and 8).
-- **The pushes:** `eab7b1b`, of P1b's close, and this session's commits go in this session's push, after the leak check of everything it sends and with the owner's ok (decision 26).
+- **The pushes:** the push of 2026-11-23, at 21:38, sent `d69f152..f159e35` (`eab7b1b`, of P1b's close, and P2's three commits), after the leak check of everything it sent and with the owner's ok (decision 26); the CI's last run, on `f159e35`, passed (`gh run list`, at P3's start, 2026-11-24).
 
 ## The next step
 
@@ -31,4 +31,4 @@
 
 ## What is waiting for the owner
 
-- **The push** of `eab7b1b` and this session's commits, after the leak check of everything it sends. At this session the owner answered doubts 12, 13 and 18, with three checks (decision 43), and decided the agents' ceiling (decision 44).
+- **Nothing from P2's session:** its push went out on 2026-11-23, at 21:38, with the owner's ok. At that session the owner answered doubts 12, 13 and 18, with three checks (decision 43), and decided the agents' ceiling (decision 44). P3's questions come at its start: the kit's scope, the pinned installation's folder and the swap of the provisional hook.

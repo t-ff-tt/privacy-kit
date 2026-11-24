@@ -1,0 +1,63 @@
+# The scope question at P3's start (decisions 46 and 47): two scripts of the orchestrator's, run on 2026-11-24 from 19:36, by date, on f159e35's tree with AGENTS.md changed
+
+## 1. Where the lines outside docs/ are, by kind, at HEAD (where_lines.py: wc of each tracked file; the kinds are the orchestrator's reading of each file's role)
+product code: 458 lines (8%)
+product tests: 863 lines (14%)
+the product's check tools (mutants, masked proof): 677 lines (11%)
+the measure (generators, reader, corpus, counts, freeze) and its tests: 2554 lines (42%)
+process tools (citations, deleted tests, none check, timing) and their tests: 885 lines (15%)
+base (CI, pyproject, README, AGENTS, license, ignore): 588 lines (10%)
+all, outside docs/: 6025 lines; files not classified: []
+
+## 2. Each option's lines, sessions and week's points, P3 to P10 (scope_options.py, sha256 180c2d57ff0ea32b2732af4eb8a55b6e19f42d930bf061b01dd559cd2a401d8c); its first block reproduces decision 44's numbers
+weeks from 2026-11-24 to 2026-12-19: 25 days = 3.57
+
+check: decision 44 as it was (the plan, no push mode)
+  P3: 300 to 500 lines (plan's unit), 1 to 1 sessions (plan)
+  P4: 400 to 600 lines (plan's unit), 1 to 1 sessions (plan)
+  P5: 600 to 900 lines (plan's unit), 1.5 to 2 sessions (plan)
+  P6: 500 to 700 lines (plan's unit), 1 to 1.5 sessions (plan)
+  P7: 300 to 500 lines (plan's unit), 1 to 1 sessions (plan)
+  P8: 200 to 300 lines (plan's unit), 0.5 to 0.5 sessions (plan)
+  P9: 150 to 300 lines (plan's unit), 1 to 1 sessions (plan)
+  P10: 200 to 400 lines (plan's unit), 1 to 1.5 sessions (plan)
+  sum: 2650 to 4200 lines (plan's unit) x 1.73 to 2.933025404157044 = 4,584 to 12,319 lines (decision 32's unit)
+  sessions: plan 8.0 to 9.5; lines/rate 3.2 to 17.0; so 8.0 to 17.0
+  week's points: 8.0 x 3 to 17.0 x 11 over 3.57 weeks = 7 to 52 a week, against 60
+
+C, no cut: the plan, with the push mode in P7 (P7 +100 to 200 lines and +0 to 0.5 session for the push mode: estimate)
+  P3: 300 to 500 lines (plan's unit), 1 to 1 sessions (plan)
+  P4: 400 to 600 lines (plan's unit), 1 to 1 sessions (plan)
+  P5: 600 to 900 lines (plan's unit), 1.5 to 2 sessions (plan)
+  P6: 500 to 700 lines (plan's unit), 1 to 1.5 sessions (plan)
+  P7: 400 to 700 lines (plan's unit), 1 to 1.5 sessions (plan)
+  P8: 200 to 300 lines (plan's unit), 0.5 to 0.5 sessions (plan)
+  P9: 150 to 300 lines (plan's unit), 1 to 1 sessions (plan)
+  P10: 200 to 400 lines (plan's unit), 1 to 1.5 sessions (plan)
+  sum: 2750 to 4400 lines (plan's unit) x 1.73 to 2.933025404157044 = 4,758 to 12,905 lines (decision 32's unit)
+  sessions: plan 8.0 to 10.0; lines/rate 3.3 to 17.8; so 8.0 to 17.8
+  week's points: 8.0 x 3 to 17.8 x 11 over 3.57 weeks = 7 to 55 a week, against 60
+
+A, the scaffolding cut: C's scope; tools frozen; P7 and P8 in one session (lines 0 to 10% fewer, taken off the ratio's floor only: estimate)
+  P3: 300 to 500 lines (plan's unit), 1 to 1 sessions (plan)
+  P4: 400 to 600 lines (plan's unit), 1 to 1 sessions (plan)
+  P5: 600 to 900 lines (plan's unit), 1.5 to 2 sessions (plan)
+  P6: 500 to 700 lines (plan's unit), 1 to 1.5 sessions (plan)
+  P9: 150 to 300 lines (plan's unit), 1 to 1 sessions (plan)
+  P10: 200 to 400 lines (plan's unit), 1 to 1.5 sessions (plan)
+  P7+P8: 600 to 1000 lines (plan's unit), 1 to 1.5 sessions (plan)
+  sum: 2750 to 4400 lines (plan's unit) x 1.557 to 2.933025404157044 = 4,282 to 12,905 lines (decision 32's unit)
+  sessions: plan 7.5 to 9.5; lines/rate 3.0 to 17.8; so 7.5 to 17.8
+  week's points: 7.5 x 3 to 17.8 x 11 over 3.57 weeks = 6 to 55 a week, against 60
+
+B, the narrowest that meets 4.1's 'done when': out P8, P9's reserve run, P5's corpus measure, the push mode (P5 without the corpus 450 to 700, P9 freeze only 75 to 150: estimate)
+  P3: 300 to 500 lines (plan's unit), 1 to 1 sessions (plan)
+  P4: 400 to 600 lines (plan's unit), 1 to 1 sessions (plan)
+  P5: 450 to 700 lines (plan's unit), 1 to 1.5 sessions (plan)
+  P6: 500 to 700 lines (plan's unit), 1 to 1.5 sessions (plan)
+  P7: 300 to 500 lines (plan's unit), 1 to 1 sessions (plan)
+  P9: 75 to 150 lines (plan's unit), 0.5 to 0.5 sessions (plan)
+  P10: 200 to 400 lines (plan's unit), 1 to 1.5 sessions (plan)
+  sum: 2225 to 3550 lines (plan's unit) x 1.73 to 2.933025404157044 = 3,849 to 10,412 lines (decision 32's unit)
+  sessions: plan 6.5 to 8.0; lines/rate 2.7 to 14.4; so 6.5 to 14.4
+  week's points: 6.5 x 3 to 14.4 x 11 over 3.57 weeks = 5 to 44 a week, against 60

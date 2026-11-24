@@ -1,0 +1,13 @@
+# P3's size, estimated piece by piece before any code (size_estimate.py, the orchestrator's script), 2026-11-24, from 20:03, by date
+code: src/privacy_kit/install.py (the hooks folder, the refusals, the hook's text, the writing, kit status): 85 to 120 lines
+code: src/privacy_kit/cli.py (install, status, hook and the not-yet marks): 25 to 40 lines
+code: tools/timing.py (the installed hook, measured): 15 to 25 lines
+tests: tests/test_install.py, the fixtures (a venv with no pip, a repository, the kit run as a process): 30 to 45 lines
+tests: tests/test_install.py, install's 15 cases: 130 to 210 lines
+tests: tests/test_install.py, status's 7 cases: 45 to 75 lines
+tests: tests/test_install.py, the hook's 5 cases: 30 to 60 lines
+tests: tests/test_timing.py, T3 and T4: 12 to 20 lines
+the mutants' list: 24 new, about 2 lines each: 48 to 56 lines
+the code: 125 to 185 lines; the whole: 420 to 651 lines (estimate); the whole over the code: 3.36 to 3.52
+the ceiling, 1.5 times the top: 976 lines
+the plan's 300 to 500, by the measured ratio 1.73 to 2.93: 519 to 1467 lines; this estimate inside it: False

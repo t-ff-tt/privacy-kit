@@ -41,7 +41,8 @@
 |---|---|---|
 | gate | the kit's check, which blocks secrets and personal data; it is never bypassed | filter, scanner, hook (in running text) |
 | hook | one of the three Git hooks that run the gate (pre-commit, commit-msg and pre-push), installed by `kit install` | (only in this sense) |
-| provisional hook | the `commit-msg` hook, outside the repository, that runs the manual leak check on the index and the message until P3's swap (decision 29); never called the hook alone | temporary gate |
+| provisional hook | the `commit-msg` hook, outside the repository, that runs the manual leak check on the index and the message (decision 29); from P3, a configured hook beside the kit's hooks, until P6 (decision 49); never called the hook alone | temporary gate |
+| configured hook | a hook set in the repository's Git configuration (`hook.<name>.event` and `hook.<name>.command`), which Git runs besides the hooks folder's one (decision 49) | extra hook, chained hook |
 | mode | what the gate reads and when: commit (the pre-commit), message (the commit-msg), push (the pre-push) and whole repository (the tree and the history, before publishing and in the CI) ([PLAN.md](PLAN.md), 2.6) | scan type |
 | identity check | the check of the pair of name and e-mail of each commit's author and committer, of each annotated tag's tagger and of each identity trailer, against the identities list | author e-mail check (narrower; the earlier term) |
 | identities list | `.privacy-kit/identities`: the exact `Name <e-mail>` pairs that the identity check accepts, one per line | allowlist (it reads as the exceptions list), whitelist |
@@ -72,8 +73,10 @@
 | divergence | a case of the blind reserve where the kit's outcome differs from the expected result; the owner writes its reason | failure, miss |
 | after seeing the reserve | the mark on any run of the blind reserve made after its divergences were looked at | rerun |
 | freeze | recording a set of files' sha256, with a test that fails if they change; the generators freeze in P1, the blind reserve in R and the code in P9 | lock, snapshot |
-| machine folder | `~/.local/share/privacy-kit/`, outside every repository: the provisional hook, the pinned installation, the baseline's binary and the blind reserve; the public corpus and the session notes live outside it, so that no scan of theirs passes through the reserve (decisions 37 and 39) | cache |
-| pinned installation | the kit installed in the machine folder from a fixed commit, not editable, which the hooks run | global install |
+| machine folder | `~/.local/share/privacy-kit/`, outside every repository: the provisional hook's source and test, and the blind reserve; the pinned installation, the baseline's binary, the public corpus and the session notes live outside it, so that nothing of theirs passes through the reserve (decisions 37, 39 and 48) | cache |
+| tools folder | `~/portfolio-tools/privacy-kit/`, outside the machine folder, on this machine only: the pinned installation, `venv/`, with its pinned commit's sha beside it, and the baseline's binary, `gitleaks/` (decision 48) | install folder |
+| pinned installation | the kit installed from a fixed commit, not editable, which the hooks run by the path of its Python; the kit has no default folder for it, and on this machine it is in the tools folder (decision 48) | global install |
+| scaffolding | what serves the making and not the product: the internal tools, the guards and the rounds of fixes; what the owner may cut, never the checking of what the kit promises (decision 46) | overhead |
 | seed | the number that makes a generator produce the same values every time | — |
 | doubt | a question about a rule that the blind reserve's agent returned, in words, with no value and no example; each is a line of [PLAN.md](PLAN.md), 4.4, answered in its step | issue |
 | hit | what a detector returns: where in a text, and of which type; the hits on one line of one place make one finding | match |
