@@ -1,0 +1,92 @@
+"""The engine's limits, measured (PLAN.md, 2.3; decision 8; the expectation of P2).
+
+Runs `kit commit` as a process, from its start to its end, in a temporary repository: on a
+commit of 10 files and one of 1,000, made of the kit's own files, and on the trap alone; and, on
+the kit's own files, the largest against the size limit and the slowest search, in this process,
+against the time limit. Each against the limit 2.3 said beforehand; exits 1 past any. The kit has
+no rule until P4, so the detectors are the tests' own; P4 and P5 run it with their rules. Prints
+only times, counts and exit codes.
+Usage: python tools/timing.py [--small] [--limits TEN THOUSAND TRAP]
+"""
+import argparse
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests"), str(ROOT)]
+
+from canary import CANARY, MARKER, STALL, trap  # noqa: E402
+from privacy_kit.engine import SIZE_LIMIT, TIMEOUT, decode  # noqa: E402
+
+DETECTORS = (CANARY, MARKER, STALL)
+SKIP = {".git", ".venv", "__pycache__", ".pytest_cache", ".claude", ".DS_Store"}
+RUN = ("import sys; sys.path[:0] = {paths!r}; from canary import CANARY, MARKER, STALL; "
+       "from privacy_kit.cli import main; sys.exit(main(['commit'], detectors=[CANARY, MARKER, STALL]))")
+
+
+def own_files():
+    """The kit's own files, by path, outside the folders that are not the kit's."""
+    return sorted(path for path in ROOT.rglob("*") if path.is_file() and not any(
+        part in SKIP or part.endswith(".egg-info") for part in path.relative_to(ROOT).parts))
+
+
+def commit_time(files):
+    """`kit commit` on these (name, bytes), staged in a new repository: its seconds, its exit code
+    and its summary line, which says how many files it read."""
+    with tempfile.TemporaryDirectory() as folder:
+        subprocess.run(["git", "-c", "init.defaultBranch=main", "init", "-q", folder], check=True)
+        for name, data in files:
+            (Path(folder) / name).parent.mkdir(parents=True, exist_ok=True)
+            (Path(folder) / name).write_bytes(data)
+        subprocess.run(["git", "-C", folder, "add", "-A"], check=True)
+        code = RUN.format(paths=[str(ROOT / "src"), str(ROOT / "tests"), str(ROOT)])
+        start = time.monotonic()
+        done = subprocess.run([sys.executable, "-c", code], cwd=folder, capture_output=True)
+        return time.monotonic() - start, done.returncode, done.stdout.decode().splitlines()[-1:]
+
+
+def verdict(label, value, limit, unit, note=""):
+    within = value <= limit
+    shown, cap = (f"{value:.3f} s", f"{limit:g} s") if unit == "s" else (f"{value} bytes", f"{limit} bytes")
+    return within, f"{label}: {shown}{note}; limit {cap}: " + ("within" if within else "past its limit")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="timing")
+    parser.add_argument("--small", action="store_true", help="2 and 5 files, for the tool's own tests")
+    parser.add_argument("--limits", nargs=3, type=float, default=(1.0, 10.0, 5.0), metavar=("TEN", "THOUSAND", "TRAP"))
+    args = parser.parse_args(argv)
+    few, many = (2, 5) if args.small else (10, 1000)
+    files = [(path.relative_to(ROOT).as_posix(), path.read_bytes()) for path in own_files()]
+    results = []
+    for count, limit, files_in in ((few, args.limits[0], files[:few]), (many, args.limits[1], [
+            (f"n{n:04d}/{files[n % len(files)][0]}", files[n % len(files)][1] + f"\n{n}\n".encode()) for n in range(many)])):
+        seconds, code, last = commit_time(files_in)
+        read_all = last == [f"kit: clean: {count} files"]  # every file read, none in review, none blocked
+        within, line = verdict(f"a commit of {count} files", seconds, limit, "s", f", exit {code}")
+        results.append((within and read_all, line if read_all else line + "; not every file read clean"))
+    seconds, code, last = commit_time([("trap.txt", trap().encode())])
+    within, line = verdict("the trap", seconds, args.limits[2], "s", f", exit {code}")
+    results.append((within and code == 3, line if code == 3 else line + "; not in review"))
+    results.append(verdict("the largest file", max(len(data) for _, data in files), SIZE_LIMIT, "bytes", f", of {len(files)}"))
+    slowest = 0.0
+    for _, data in files:
+        text = decode(data)
+        if text is not None:
+            start = time.monotonic()
+            for detect in DETECTORS:
+                detect(text)
+            slowest = max(slowest, time.monotonic() - start)
+    results.append(verdict("the slowest search", slowest, TIMEOUT, "s", ", in this process"))
+    within = sum(ok for ok, _ in results)
+    print("\n".join(["detectors: the tests' own (canary, marker, stall): the kit has no rule until P4"]
+                    + [line for _, line in results] + [f"timing: {len(results)} measures; within their limits: {within}"]))
+    return 0 if within == len(results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,31 @@
+# P2: the report's counts, by script, on the staged tree, after the reviewer's findings were fixed, from 2026-11-23 21:00:18, by date
+
+## 1. The size by group and the new test functions: a script of the orchestrator's (counts.py)
+code: src/privacy_kit/__main__.py 2 + src/privacy_kit/cli.py 104 + src/privacy_kit/engine.py 99 + src/privacy_kit/exceptions.py 56 + src/privacy_kit/findings.py 19 + src/privacy_kit/gitindex.py 61 + tools/timing.py 92 = 433
+tests: tests/canary.py 67 + tests/proof/proof_fails_on_purpose.py 8 + tests/test_cli.py 46 + tests/test_commit.py 196 + tests/test_engine.py 217 + tests/test_exceptions.py 171 + tests/test_timing.py 28 = 733
+mutants: tools/mutants.json 104 = 104
+in all: 1270 lines added
+tests/test_engine.py: 22 new test functions, 0 gone
+tests/test_cli.py: 7 new test functions, 1 gone
+tests/test_commit.py: 19 new test functions, 0 gone
+tests/test_exceptions.py: 14 new test functions, 0 gone
+tests/test_timing.py: 2 new test functions, 0 gone
+new test functions: 64
+exit: 0
+
+## 2. The new tests, as pytest collects them: --co on the four new files, and on test_cli.py's seven new cases
+64 tests collected in 0.03s
+7/24 tests collected (17 deselected) in 0.01s
+
+## 3. The expectation's tables, counted (count_tables.py)
+G: 10 cases (1 to 10)
+V: 10 cases (1 to 10)
+S: 7 cases (1 to 7)
+C: 17 cases (1 to 17)
+X: 14 cases (1 to 14)
+T: 2 cases (1 to 2)
+cases in all: 60
+mutant rows: 44; of them P0's moved in the table: 1
+distinct: 44
+new tests: 64 + 7 = 71
+past the estimate top: 1270 - 1221 = 49; the review fixes: 1270 - 1161 = 109; ceiling left: 1831 - 1270 = 561

@@ -1,0 +1,65 @@
+[
+ {
+  "type": "repository",
+  "file": "src/privacy_kit/cli.py",
+  "line": 93,
+  "excerpt": "    if why:  # a path not searched is never printed",
+  "id": "R-01"
+ },
+ {
+  "type": "repository",
+  "file": "src/privacy_kit/engine.py",
+  "line": 26,
+  "excerpt": "        except Exception:\n            hits = None  # no message: it might hold the text",
+  "id": "R-02"
+ },
+ {
+  "type": "repository",
+  "file": "src/privacy_kit/gitindex.py",
+  "line": 29,
+  "excerpt": "    raw = git(root, \"diff\", \"--cached\", \"--raw\", \"-z\", \"--no-abbrev\", \"--no-renames\", \"--diff-filter=ACMT\").split(b\"\\0\")",
+  "id": "R-03"
+ },
+ {
+  "type": "repository",
+  "file": "src/privacy_kit/findings.py",
+  "line": 35,
+  "excerpt": "    return text.count(\"\\n\", 0, offset) + 1",
+  "id": "R-04"
+ },
+ {
+  "type": "repository",
+  "file": "src/privacy_kit/gitindex.py",
+  "line": 28,
+  "excerpt": "    \"\"\"Each added, copied, modified or retyped entry, a rename read whole: (path, mode, blob id).\"\"\"",
+  "id": "R-05"
+ },
+ {
+  "type": "repository",
+  "file": "src/privacy_kit/exceptions.py",
+  "line": 27,
+  "excerpt": "    except ValueError:\n        raise Malformed(\"not JSON\") from None",
+  "id": "R-06"
+ },
+ {
+  "type": "repository",
+  "file": "src/privacy_kit/engine.py",
+  "line": 71,
+  "excerpt": "        if self.child is None:\n            self.start()\n        try:\n            self.conn.send(text)\n            if not self.conn.poll(TIMEOUT):",
+  "id": "R-07"
+ },
+ {
+  "type": "repository",
+  "file": "tools/timing.py",
+  "line": 33,
+  "excerpt": "    return sorted(path for path in ROOT.rglob(\"*\") if path.is_file() and not any(",
+  "id": "R-08"
+ },
+ {
+  "type": "repository",
+  "file": "src/privacy_kit/findings.py",
+  "line": 70,
+  "excerpt": "        elif 0xDC80 <= code <= 0xDCFF:  # a byte that was not valid UTF-8, kept by surrogateescape\n            shown.append(f\"\\\\x{code - 0xDC00:02x}\")",
+  "id": "R-09"
+ }
+]

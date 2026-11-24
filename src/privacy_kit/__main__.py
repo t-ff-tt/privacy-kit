@@ -3,4 +3,5 @@ import sys
 
 from privacy_kit.cli import main
 
-sys.exit(main())
+if __name__ == "__main__":  # the engine's child, started by spawn, imports this module again
+    sys.exit(main())

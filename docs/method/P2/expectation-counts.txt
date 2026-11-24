@@ -1,0 +1,9 @@
+G: 10 cases (1 to 10)
+V: 10 cases (1 to 10)
+S: 7 cases (1 to 7)
+C: 17 cases (1 to 17)
+X: 14 cases (1 to 14)
+T: 2 cases (1 to 2)
+cases in all: 60
+mutant rows: 44; of them P0's moved in the table: 1
+distinct: 44

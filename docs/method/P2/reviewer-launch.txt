@@ -1,0 +1,26 @@
+# P2: the blind reviewer's launch, from 2026-11-23 20:38:32, by date (paths outside the repository shown as <scratch>)
+
+## The patch: git diff --cached --binary eab7b1b, staged, into <scratch>/p2.patch
+sha256: a2bbdab3c7597ce84d1f3a8623ac2174fea10735f081e676237d2db87cad8533
+bytes: 176984
+
+## The worktree: git worktree add --detach <scratch>/p2-review eab7b1b; git apply --check of the patch there
+eab7b1b8f160dab1c13a4005055e70178fd7a6fd
+apply --check: ok
+
+## The expected cost, from the bytes the brief lists: a script of the orchestrator's (reviewer_cost.py)
+the brief: 6860 bytes
+the patch's code, tests, timing tool and mutants (src/, tests/, tools/): 71140 bytes
+the expectation: 34119 bytes
+PLAN.md, 2.3 to 2.7: 6054 bytes
+DECISIONS.md, 8 and 9: 5127 bytes
+DECISIONS.md, 13: 762 bytes
+DECISIONS.md, 43: 4056 bytes
+AGENTS.md, 4.3 and 1: 2772 bytes
+the red run and the acceptance: 33177 bytes
+the report: 9191 bytes
+in all: 173258 bytes
+by the checkers' line: 113,977 tokens; the plan's range per reviewer: 80,000 to 150,000; the estimate: 113,977 to 170,966 tokens
+the patch: 176984 bytes
+
+## The agent: one, Opus 5.5, effort high, passed explicitly; read only but its worktree; the ceiling 45 minutes, by date

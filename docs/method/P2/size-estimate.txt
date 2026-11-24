@@ -1,0 +1,20 @@
+src/privacy_kit/engine.py (the child, the timeout, the limits, the decoding): 75 to 95 lines
+src/privacy_kit/gitindex.py (the index's entries, sizes and blobs): 45 to 65 lines
+src/privacy_kit/exceptions.py (load, check, match): 40 to 55 lines
+src/privacy_kit/findings.py (the shown path, escaped): 10 to 15 lines
+src/privacy_kit/cli.py (the commit mode, the review lines, the shared check): 55 to 80 lines
+tools/timing.py (the limits measured): 60 to 80 lines
+  code, summed: 285 to 390 lines
+tests/canary.py (the stalling detector, the trap, two detectors more): 10 to 15 lines
+tests/test_engine.py: 140 to 185 lines
+tests/test_commit.py: 200 to 260 lines
+tests/test_exceptions.py: 160 to 210 lines
+tests/test_cli.py (the changed review lines, the replaced UTF-8 test): 10 to 20 lines
+tests/test_timing.py: 30 to 45 lines
+  tests, summed: 550 to 735 lines
+tools/mutants.json (37 to 43 new mutants, 2 lines each, and 5 updated, 2 lines each): 84 to 96 lines
+  mutants, summed: 84 to 96 lines
+P2, in all: 919 to 1221 lines; ceiling (1.5 x top): 1831 lines
+the plan: 400 to 600 lines in its first unit; by the measured ratio 1.73 to 2.55: 692 to 1530 lines
+the design inside that range: True
+the design's whole over its code: 3.22 to 3.13

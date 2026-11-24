@@ -1,0 +1,59 @@
+# P2: the engine, the exceptions list and the trap file
+
+*The step's report, written on 2026-11-23, from 20:32, by `date`, before the blind reviewer, and revised at 21:00, after its findings were fixed ([AGENTS.md](../../../AGENTS.md), 3.6 and 4.3; [review.md](review.md)). The expectation is [expectations/P2.md](../expectations/P2.md), written from 19:53, before any code, with its notes of 20:04 (the owner's answers and three checks, decision 43), of 20:25 (what changed before the acceptance) and of 20:54 (the reviewer's findings); the red runs are [red.txt](red.txt) and, for the reviewer's findings, [red-review.txt](red-review.txt); the acceptance is [acceptance.txt](acceptance.txt), whose third run, on the final tree, is the one this report cites. Each number below that comes from an output is a citation in [citations.json](citations.json), checked by `tools/citations.py`.*
+
+## Against the expectation, number by number
+
+| What the expectation said | What happened | The source |
+|---|---|---|
+| the red run: three new test files fail at their import; the commit mode's cases fail, since `commit` is not a mode; the changed cases of `tests/test_cli.py` fail; the trap stalls the code before; the tests of today pass, apart | `ImportError` for `engine`, twice, and `ModuleNotFoundError` for `timing`, exit 2 each; 17 failed, each at `SystemExit: 2`; 9 failed and 15 passed in `tests/test_cli.py`, S6 among the 15; the trap "still running after 10.0 s"; 212 passed | [red.txt](red.txt) |
+| the reviewer's findings, red first | the six new cases that could fail on the code the reviewer read failed, each at its assertion; C19 passed, the code being right | [red-review.txt](red-review.txt) |
+| the suite green | 300 passed | [acceptance.txt](acceptance.txt), third run, 1 |
+| no test passes with every imported function returning `None` | 300 tests run, 0 still passing | third run, 2 |
+| the proof still passes | PASS | third run, 3 |
+| 41 new mutants and five of P0's moved; then 43 new and four moved (the note of 20:25); then 49 new (the note of 20:54), 231 in all, each killed by its case | 231 of 231; the 53 new and moved, each at an assertion of its own case | third run, 4 and 8 |
+| the freeze holds | "frozen: 5 files; all match" | third run, 5 |
+| no test deleted or weakened from `eab7b1b`, but the one replaced | `test_invalid_utf8_goes_to_review_until_p2` named deleted, replaced by V7, `test_invalid_utf8_is_read_as_latin1` (decision 43); three changed, each with as many assertions as before; the tool exits 1 on the deletion, as it must | third run, 6 |
+| 919 to 1,221 lines outside `docs/`, ceiling 1,831 | 1,270 added: 1,161 before the reviewer, within the range, and 109 for its findings, past the top by 49 and within the ceiling | third run, 7 and 12; [counts.txt](counts.txt) |
+| no file names the reserve's folder | none outside `docs/` (`git grep`, exit 1) | third run, 9 |
+| the corpus as downloaded | "corpus: 3 repositories; 16268 files; all match" | third run, 10 |
+| the limits of 2.3: a commit of 10 files within 1 s, one of 1,000 within 10 s, the trap in review within 5 s; the 1 MiB and the 2 s on the kit's repository | 10 files in 0.1 s; 1,000 distinct files in 0.3 s, each read clean; the trap in 2.1 s, exit 3; the largest file 95 KB; the slowest search under a millisecond: 5 of 5 within | third run, 11 |
+| the tool on this report: every citation `ok` | the tool's verdicts | [citations.json](citations.json) |
+
+**The size, piece by piece** (by `git diff --numstat`, lines added, against the expectation's estimate; the acceptance's third run, 12): the code, `src/privacy_kit/` and `tools/timing.py`, 433, against 285 to 390: the command took 104 against 55 to 80, by its two modes' entries and the review lines, the engine 99 against 75 to 95, with the child's ready message and its silenced output, and the timing tool 92 against 60 to 80, by its check that each commit read every file; the tests, 733, against 550 to 735, and the proof's 8 lines, which the estimate did not have: `tests/canary.py` took 67 against 10 to 15, since a detector became a class (below) and the reviewer's cases needed four detectors more; the mutants' list, 104, against 84 to 96. In all, 1,270 ([counts.txt](counts.txt), 1): 1,161 before the reviewer, inside 919 to 1,221, and 109 for its findings, past the top by 49, within the ceiling of 1,831.
+
+**The cases and the tests:** 65 cases, the expectation's 60 less G10 (the note of 20:25) and six of the reviewer's (G11 to G14, C18, C19; the note of 20:54): 64 new test functions, which pytest runs as 71 tests (X11's eight ways), and V6, P0's test changed ([counts.txt](counts.txt), 1 and 2); and the four of P0's tests that changed or left (above).
+
+**The session** (the plan's 1 session): P2, from its expectation at 19:53 to this report at 20:32, and to its revision after the reviewer at 21:00, by `date`; the session's start checks came before it.
+
+## The limits, measured
+
+`tools/timing.py` runs `kit commit` as a process, from its start to its end, in a temporary repository, with the tests' detectors, since the kit has no rule until P4: a commit of the first 10 of the kit's own files took 0.119 s and one of 1,000, the kit's files repeated under numbered folders, each with its own number on a line, so 1,000 distinct contents, 0.296 s, each with its summary saying every file was read clean; the trap, alone, ended in review in 2.119 s; the kit's largest file is 95,005 bytes, against the 1 MiB limit; and the slowest search of the kit's own files, in the tool's process, took under a millisecond, against 2 s ([acceptance.txt](acceptance.txt), its third run, 11). No limit is near: the 2 s and the 1 MiB stay as 2.3 said them. These are the engine's own cost; the rules' cost is P4's and P5's, which run the same tool with their rules.
+
+## What the cycle caught
+
+- **`fork` in a process with threads.** The first run of the whole suite gave 73 warnings that the engine's child was forked from a process with threads: the HTTP servers of P1c's and P1b's tests leave theirs, and a forked child can deadlock on a lock another thread held. Fixed at its root: the child is a fresh Python, started by `spawn`, which takes no thread or lock of the parent's, whatever the parent is; the detectors go to it by pickle, so the tests' `detector` returns an instance of a module-level class, and `python -m privacy_kit` runs `main` only as the main module, since the spawned child imports it again. The suite has run with no warning since.
+- **A door of the proof that the engine closed by itself.** The whole list of mutants, at the first acceptance, gave 224 of 225: P0's `pytest-long-tracebacks`, which takes `--tb=short` out of the tests' options, survived. P0's proof crashed a detector with the file's content as a plain string, and pytest's long traceback printed it; in P2 a detector runs in the child, which sends its file to review and whose output goes nowhere (after the reviewer's R-02), so that door no longer opened, while a crash of the kit in its own process, where the content is a plain string, still would. Fixed at the proof: its crash is now the kit's, in the function that holds the content as an argument, by a hit whose type cannot be grouped; the proof passes, and the mutant dies by its case again ([acceptance.txt](acceptance.txt), its second run).
+- **Two mutants that could not be told apart as written.** `commit-relative`'s first form, `--relative` added to the diff, survived, being equivalent: Git runs at the repository's root, where `--relative` changes nothing; its second form runs the diff in the current folder, killed by C15. `commit-path-by-line`, splitting Git's `-z` output at newlines, would break every case at an error, not at C10's assertion; it became `commit-path-replaced`, killed by C11.
+- **The blind reviewer** ([review.md](review.md)): nine findings, three that block, each fixed, red first: a path whose search failed said it passed its time (R-01); a detector that ends its process with the text, or prints it, put the value in the kit's output, through the child's own streams, which a test reading only the parent's output could not see (R-02, fixed at its root: the child's output and error go to the null device); and a submodule hidden by `diff.ignoreSubmodules` was never read (R-03). Of the six it put on the list, three were taken now, as the step's own promises or cycle: a retyped entry with no mutant (R-05), a list nested too deep that crashed instead of exit 4 (R-06), and a child's start counted in a search's time, which could fail the lowered cases in the CI (R-07); and one part of R-08, the 1,000 contents made distinct.
+- **A test that could not fail under the stubs.** G10 compared the engine's four constants with literals, which no stub of `tools/none_check.py` changes; it left before the red run, each limit being held by a case of behaviour.
+- **A number from the orchestrator's head.** The expectation's first count of its cases said 66, and its note of 20:04 said 61 and 45 rows: a script of its tables gave 56, then 60 and 44, and the text was fixed before the red run.
+- **The owner's three checks** (decision 43): the UTF-16 file whose first 8,000 bytes hold no NUL would have reached Latin-1, its digits split by zeros; a file that is not valid UTF-8 and holds a NUL anywhere is binary now, with its cases V9 and V10 and the mutant `latin1-with-nul`.
+
+## What changed from the expectation, and why
+
+The note of 20:25 records each: G10 out; G7's line says `rename it`, since no exception can lift a path never searched; `spawn`, not `fork`; S6 passed before, since P0 already read a path whole; the two mutants rewritten; four of P0's mutants moved, not five; and the timing tool's check that every file was read. After it, the proof's crash moved into the kit's process (above), which changes the proof's file, `tests/proof/proof_fails_on_purpose.py`, run apart and never by the suite, and no test function. The note of 20:54 records the reviewer's six cases and six mutants, the child's ready message, with its own limit of 10 s, and its silenced output.
+
+## What was not done, and why
+
+Nothing of the expectation was left out. What stays out stays as it said: the kit's rules (P4 to P6), the other modes and the hooks, `config.toml` and the private terms' fold (P6), and Windows. To the list:
+
+- **the rules' cost:** P4 and P5 run `tools/timing.py` with their rules, in their acceptance;
+- **a shown path's escapes and the reserve's reader:** the matching of a shown path to its raw path, P4's (STATUS), now also undoes the escapes of the shown path;
+- **reading a UTF-16 file by its BOM,** instead of sending it to review: discarded in decision 43, here if the owner wants it;
+- **the reviewer's list** ([review.md](review.md)): R-04, the hits grouped into lines in quadratic time, P0's code, to P5, whose rules make dense files; R-08 (a), the timing tool's files taken by a walk, not by Git, since the copies of the mutants and the stubs have no Git; R-08 (c), the installed command timed, P3 and P4; R-09, a byte not UTF-8 and a character of the same code point shown alike, P4's matching; its doubts: P3's hooks call the guarded entry point, and a crafted UTF-16 file with no BOM that is valid UTF-8 goes to the README's list (P10);
+- **an exception's sha256 by hand:** nothing in the kit prints an excerpt's sha256, since a short excerpt's hash breaks by dictionary; whoever writes an exception computes it, and the README says how (P10).
+
+## The cost
+
+The main session wrote the code and the records. The blind reviewer (Opus 5.5, high) used 168,284 tokens, against 113,977 to 170,966 computed before its launch, 0.98 times the top, in 633 seconds and 34 tool calls ([review.md](review.md)). The session's checker comes at the close, with its cost computed before its launch.

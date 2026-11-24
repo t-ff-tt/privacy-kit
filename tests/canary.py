@@ -4,16 +4,29 @@ It proves the chain end to end, from a file to the exit code, and never goes int
 kit. Its values are of a test type that holds no real data: a prefix and 12
 hexadecimal digits, built at run time from a seed, each carried in a masked value.
 """
+import os
 import random
 import re
+import sys
+import time
 
 from evaluation.masked import MaskedValue
 from privacy_kit.findings import Hit
 
 
+class Detector:
+    """Each match of its pattern is a hit of its kind. A class, not a closure, so that the engine's
+    child, a fresh Python started by spawn, receives it by pickle (the expectation of P2)."""
+
+    def __init__(self, kind, pattern):
+        self.kind, self.pattern = kind, re.compile(pattern)
+
+    def __call__(self, text):
+        return [Hit(m.start(), m.end(), self.kind) for m in self.pattern.finditer(text)]
+
+
 def detector(kind, prefix):
-    pattern = re.compile(re.escape(prefix) + "[0-9a-f]{12}")
-    return lambda text: [Hit(m.start(), m.end(), kind) for m in pattern.finditer(text)]
+    return Detector(kind, re.escape(prefix) + "[0-9a-f]{12}")
 
 
 CANARY = detector("canary", "KITCANARY-")
@@ -26,3 +39,55 @@ def seeded(seed=2026):
 
 def plant(rng, kind="canary", prefix="KITCANARY-"):
     return MaskedValue(kind, prefix + "".join(rng.choice("0123456789abcdef") for _ in range(12)))
+
+
+# P2's detectors (the expectation of P2): a value with a slash in it, a prefix with a letter outside
+# ASCII, and nested quantifiers that stall only on the trap's shape, the classic catastrophic
+# backtracking; and two that misbehave, only on their own marker.
+SLASHED = Detector("slashed", "KITSLASH-[0-9a-f]{4}/[0-9a-f]{4}")
+ACCENT = detector("accent", "KITÇ-")
+STALL = Detector("stall", "KITSTALL-(x+x+)+y")
+
+
+def trap():
+    """The trap file's text: STALL's prefix and a run of x's with no y after it."""
+    return "KITSTALL-" + "x" * 64 + "z\n"
+
+
+def raises(text):
+    if "KITRAISE" in text:
+        raise ValueError(text)  # a message that holds the text, which the kit must never show
+    return []
+
+
+def dies(text):
+    if "KITDIE" in text:
+        os._exit(3)
+    return []
+
+
+def slashed(rng):
+    hexes = "".join(rng.choice("0123456789abcdef") for _ in range(8))
+    return MaskedValue("slashed", f"KITSLASH-{hexes[:4]}/{hexes[4:]}")
+
+
+def exits(text):
+    if "KITEXIT" in text:
+        raise SystemExit(text)  # a BaseException, whose code Python prints as it ends the process
+    return []
+
+
+def prints(text):
+    if "KITPRINT" in text:
+        print(text)
+        print(text, file=sys.stderr)
+    return []
+
+
+class SlowStart(Detector):
+    """A detector that takes 0.6 s to reach the child, longer than a lowered time limit."""
+
+    def __setstate__(self, state):
+        time.sleep(0.6)
+        self.__dict__.update(state)
+

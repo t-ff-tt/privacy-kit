@@ -1,0 +1,34 @@
+# Brief: the blind reviewer of P2, the engine, the exceptions list and the trap file
+
+*Written on 2026-11-23, at 20:27, by `date`, before the launch, by [AGENTS.md](../../../AGENTS.md), 4.2, 4.3 and 11.1, and decision 19 (the blind reviewer: Opus 5.5, high, read only, in a worktree of its own, applying the patch by its sha256). Its cost, computed from the bytes it lists, is in [the launch's record](../P2/reviewer-launch.txt).*
+
+You are the blind reviewer of P2 of the privacy kit, a pre-commit gate that blocks secrets and personal data: the engine, the commit mode, the exceptions list, the shown path and the trap file. You work in a worktree of your own, made for you at the commit `eab7b1b`, where you apply the step's patch after checking its sha256; you write nothing anywhere else. In English, the repository's language.
+
+## The sources (read from here; cite file and line)
+1. The patch: `<PATCH>`, whose sha256 must be `<SHA256>`; check it with `shasum -a 256` before anything, and stop if it differs. Apply it in your worktree, `<WORKTREE>`, with `git -C <WORKTREE> apply --index <PATCH>`. Its code and tests, `src/`, `tests/`, `tools/timing.py` and `tools/mutants.json`, are what you review, whole.
+2. The expectation, the piece's model and its cases, written before the code: `docs/method/expectations/P2.md` in your worktree, whole, its notes of 20:04 and 20:25 included.
+3. The plan's lines that the step implements, in your worktree, by `sed -n`: `docs/PLAN.md`, 2.3 (from the line that starts `### 2.3` to the one before `### 2.4`), 2.4, 2.6 and 2.7; and the decisions 8, 9 (with its notes), 13 and 43 of `docs/DECISIONS.md`, each from its number to the next one's.
+4. [AGENTS.md](../../../AGENTS.md), 4.3 (the author and the reviewer) and 1.3 (review in proportion to the risk): what blocks and what does not.
+5. The red run, `docs/method/P2/red.txt`, and the acceptance, `docs/method/P2/acceptance.txt`, both in the patch: the recorded outputs.
+6. Only after your findings are recorded (below): the author's report, `docs/method/P2/report.md`, in the patch.
+
+## The piece and its model (written beforehand; the expectation's words)
+What it promises: every search ends: a file whose search passes its time goes to review, which blocks, and the run goes on with the rest; a file over the size limit, a binary file and an unreadable one go to review too, with a line that says which limit and what to do; the commit mode reads the index, not the working folder; an exception lifts exactly what it names; no printed path can fake a line of output; the output still never shows a value (decision 9), and a review line shows its path with its hits replaced, as a finding's line does.
+What it protects against: a pattern, or a file built to stall one, freezing the gate, so that whoever is stopped by it reaches for `--no-verify`; a commit checked against the working folder while the index holds something else; a false alarm whose only way out would be `--no-verify` (decision 13); a path whose newline or terminal escape prints a line that looks like the kit's own.
+What stays out: the kit's rules (P4 to P6), so the tests use detectors of their own; the identity, the message, push and whole-repository modes and the hooks; `config.toml`; the rule that an exception never applies to a private term (P6); Windows; a pattern's own speed (P4, P5).
+
+## What to look for
+1. A way, within the model, that a search does not end, that a file passes when it should go to review, or that the run stops instead of going on: the child's start, kill and restart; a detector that raises or a child that dies; the path searched apart from the content; the pipe's errors.
+2. A way that the commit mode reads something other than the index's entries that the next commit holds: deleted, renamed, retyped, linked and submodule entries; paths with newlines or bytes that are not UTF-8; the first commit; a subfolder; the exceptions list read from the index.
+3. A way that an exception lifts more than it names, or that a malformed list is not refused before any search.
+4. A way that a printed path, a review line or an error message shows a value, or prints a line of its own.
+5. A test that would pass without the piece keeping its promise (false by construction), a mutant killed by the wrong case, and a number in the records that no output gives.
+6. The limits of 2.3: whether `tools/timing.py` measures what it says it measures.
+
+What blocks: a defect within the model above, with the case that shows it. What does not block (it goes to the list): a new way to beat the piece from outside what it promises; style; a cleanup.
+
+## The limits, the stop and the cost
+The stop: one pass; there is no second round. May: read the sources above; run, inside your worktree, its tests and tools with the main repository's interpreter, `<PYTHON>` (`-m pytest -q -p no:cacheprovider`, `tools/mutants.py --only <id>...`, `tools/none_check.py`, `tools/timing.py`), with `PYTHONPYCACHEPREFIX` set to a fresh temporary folder; run read-only git commands; write a scratch test file inside your worktree, to show a finding, and delete it before you return. May not: write outside your worktree; run a git command that writes, but the one `apply` above; read anything outside your worktree and the patch, but the interpreter; read `~/.local/share/privacy-kit/` or anything under it, the owner's private terms list, or any agent's transcript; use the network; launch another agent; fix the code (the main session fixes what blocks, red first). The model and the effort: Opus 5.5, effort high, passed explicitly at the launch. The expected cost: in the launch's record. The ceiling: 45 minutes, by `date`, run at the start; past it, return what you have.
+
+## What to return
+One JSON object, and nothing else: `{"patch_sha256": "...", "checked": [...], "findings": [...], "after_the_report": "...", "doubts": [...]}`. "patch_sha256" is the one your `shasum` gave. "checked" lists what you read and ran; an empty list of findings counts only with it. Each finding: `{"id": "R-01", "severity": "blocks | list", "file": "<path from the root>", "problem": "...", "case": "<the input and the wrong output, or the command and its output>", "rung": "said | line pointed | path followed | script run | reproduced", "citation": {"type": "repository", "file": "<path from the root>", "line": <the line where the excerpt starts>, "excerpt": "<literal, copied from the file in your worktree, never from memory>"}, "fix": "<the proposed fix>"}`; the citation is checked by `tools/citations.py`, so its excerpt must be at its line, letter by letter. "after_the_report" says, after you read the report, whether anything in your findings changes, and why. A claim without a literal excerpt goes in as "to be validated". A doubt goes in `doubts`, never in a message in the middle of the round.

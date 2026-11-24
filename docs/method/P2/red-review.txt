@@ -1,0 +1,18 @@
+# P2: the red run of the reviewer's findings, on the code the reviewer read, with the new cases, from 2026-11-23 20:52:18, by date (the root shown as <root>)
+
+## .venv/bin/python -m pytest -q -p no:cacheprovider --tb=line, the eight new cases (G11 to G14, C18, C19, X11's new way)
+E   AssertionError
+<root>/tests/test_engine.py:216: AssertionError
+E   AssertionError
+<root>/tests/test_commit.py:181: AssertionError
+E   AssertionError
+<root>/tests/test_exceptions.py:137: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_engine.py::test_a_path_whose_search_fails_says_so - Asserti...
+FAILED tests/test_engine.py::test_a_detector_that_exits_shows_no_value - Asse...
+FAILED tests/test_engine.py::test_a_detector_that_prints_shows_no_value - Ass...
+FAILED tests/test_engine.py::test_the_childs_start_is_not_timed - AssertionError
+FAILED tests/test_commit.py::test_a_submodule_hidden_by_the_configuration_is_read
+FAILED tests/test_exceptions.py::test_a_malformed_list_is_a_configuration_error[too deep]
+6 failed, 1 passed in 0.73s
+exit: 1

@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from canary import CANARY, MARKER, detector, plant, seeded
+from canary import CANARY, MARKER, SLASHED, detector, plant, seeded, slashed
 from privacy_kit.cli import main
 from privacy_kit.findings import Hit, redact_path
 
@@ -105,22 +105,17 @@ def test_overlapping_path_hits_are_one_redaction():
 def test_block_wins_over_review(here, capsys):
     write(here, "a.txt", plant(seeded()).reveal() + "\n")
     code, out, _ = run(capsys, ["a.txt", "missing.txt"])
-    assert (code, out) == (1, ["a.txt:1: canary", "missing.txt: review: unreadable", "kit: blocked: 1 finding; 1 file in review"])
+    assert (code, out) == (1, ["a.txt:1: canary", "missing.txt: review: unreadable; make it readable, or leave it out", "kit: blocked: 1 finding; 1 file in review"])
 
 
 def test_unreadable_file_goes_to_review(here, capsys):
-    assert run(capsys, ["missing.txt"])[:2] == (3, ["missing.txt: review: unreadable", "kit: review: 1 file"])
-
-
-def test_invalid_utf8_goes_to_review_until_p2(here, capsys):
-    write(here, "a.txt", b"\xff\xfe " + plant(seeded()).reveal().encode() + b"\n")
-    assert run(capsys, ["a.txt"])[:2] == (3, ["a.txt: review: not valid UTF-8", "kit: review: 1 file"])
+    assert run(capsys, ["missing.txt"])[:2] == (3, ["missing.txt: review: unreadable; make it readable, or leave it out", "kit: review: 1 file"])
 
 
 def test_review_line_shows_the_redacted_path(here, capsys):
     value = plant(seeded())
     code, out, err = run(capsys, [f"gone-{value.reveal()}.txt"])
-    assert (code, out) == (1, ["gone-[canary].txt: in the path: canary", "gone-[canary].txt: review: unreadable",
+    assert (code, out) == (1, ["gone-[canary].txt: in the path: canary", "gone-[canary].txt: review: unreadable; make it readable, or leave it out",
                                "kit: blocked: 1 finding; 1 file in review"])
     assert value.reveal() not in "\n".join(out) + err
 
@@ -147,3 +142,45 @@ def test_kit_command_points_at_main(capsys):
     with pytest.raises(SystemExit) as done:
         getattr(importlib.import_module(module), name)(["--version"])
     assert (target, done.value.code, capsys.readouterr().out) == ("privacy_kit.cli:main", 0, "kit 0.1.0.dev0\n")
+
+
+# The shown path (the expectation of P2, S1 to S7): no printed path can fake a line of output.
+
+def shown(here, capsys, name, detectors=(CANARY,)):
+    (here / name).write_text(plant(seeded(7)).reveal() + "\n")
+    return run(capsys, [name], detectors)[:2]
+
+
+def test_a_newline_in_a_path_is_escaped(here, capsys):  # S1
+    assert shown(here, capsys, "a\nb.txt") == (1, ["a\\x0ab.txt:1: canary", "kit: blocked: 1 finding"])
+
+
+def test_a_terminal_escape_in_a_path_is_escaped(here, capsys):  # S2
+    assert shown(here, capsys, "\x1b[31m.txt") == (1, ["\\x1b[31m.txt:1: canary", "kit: blocked: 1 finding"])
+
+
+def test_a_backslash_in_a_path_is_doubled(here, capsys):  # S3
+    assert shown(here, capsys, "a\\x0ab.txt") == (1, ["a\\\\x0ab.txt:1: canary", "kit: blocked: 1 finding"])
+
+
+def test_a_bidirectional_override_in_a_path_is_escaped(here, capsys):  # S4
+    assert shown(here, capsys, "a\u202eb.txt") == (1, ["a\\u202eb.txt:1: canary", "kit: blocked: 1 finding"])
+
+
+def test_the_hits_are_replaced_before_the_escape(here, capsys):  # S5
+    name = f"\x1b-{plant(seeded()).reveal()}.txt"
+    assert shown(here, capsys, name) == (1, ["\\x1b-[canary].txt: in the path: canary", "\\x1b-[canary].txt:1: canary",
+                                              "kit: blocked: 2 findings"])
+
+
+def test_a_value_across_a_slash_is_found(here, capsys):  # S6, doubt 12: a path is read whole
+    value = slashed(seeded())
+    folder, name = value.reveal().split("/")
+    (here / folder).mkdir()
+    (here / folder / f"{name}.txt").write_text("clean\n")
+    assert run(capsys, [f"{value.reveal()}.txt"], (SLASHED,))[:2] == (1, ["[slashed].txt: in the path: slashed",
+                                                                          "kit: blocked: 1 finding"])
+
+
+def test_a_c1_line_break_in_a_path_is_escaped(here, capsys):  # S7: U+0085, a line break to Python
+    assert shown(here, capsys, "a\x85b.txt") == (1, ["a\\x85b.txt:1: canary", "kit: blocked: 1 finding"])

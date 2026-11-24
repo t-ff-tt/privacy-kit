@@ -4,6 +4,7 @@ A finding names a place, the path as shown, a line and the set of its types, nev
 value: all the hits on one line of one place make one finding (the reserve agent's
 doubt 14), and a path is shown with each hit in it replaced by [<types>].
 """
+import unicodedata
 from dataclasses import dataclass
 
 CLEAN, BLOCKED, USAGE, REVIEW, CONFIG = 0, 1, 2, 3, 4
@@ -55,6 +56,24 @@ def redact_path(path, hits):
         shown += path[at:start] + "[" + ", ".join(sorted(types)) + "]"
         at = end
     return shown + path[at:]
+
+
+def show(path):
+    """The path as printed (the expectation of P2): each control, format, line or paragraph
+    separator, and each byte that was not valid UTF-8, escaped, and a backslash doubled, so that
+    no path prints a line of its own, nor reads as another path's escape."""
+    shown = []
+    for ch in path:
+        code = ord(ch)
+        if ch == "\\":
+            shown.append("\\\\")
+        elif 0xDC80 <= code <= 0xDCFF:  # a byte that was not valid UTF-8, kept by surrogateescape
+            shown.append(f"\\x{code - 0xDC00:02x}")
+        elif unicodedata.category(ch) in ("Cc", "Cf", "Zl", "Zp", "Cs"):
+            shown.append(f"\\x{code:02x}" if code < 0x100 else f"\\u{code:04x}" if code < 0x10000 else f"\\U{code:08x}")
+        else:
+            shown.append(ch)
+    return "".join(shown)
 
 
 def outcome(findings, reviews):
