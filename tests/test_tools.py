@@ -159,3 +159,26 @@ def test_none_check_fails_when_no_test_runs(checked):
     (checked / "test_pkg.py").unlink()
     done = none_check(checked, "pkg.py")
     assert (done.returncode, done.stdout) == (1, "no test ran: nothing to check is a failure\n")
+
+
+@pytest.fixture
+def child_project(tmp_path):
+    """A project whose cases run its code in a child Python with -I, which reads no PYTHON* variable and
+    so writes its bytecode beside the source; its own conftest.py fixes the source's time of change at
+    every run, so that a mutant of the same size always finds the bytecode of the one before it."""
+    subprocess.run([*GIT, "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / "pkg.py").write_text("def double(x):\n    return x * 2\n")
+    (tmp_path / "conftest.py").write_text("import os\nos.utime('pkg.py', (1_000_000_000, 1_000_000_000))\n")
+    child = ("import subprocess, sys\n\n\ndef doubled():\n    code = \"import sys; sys.path.insert(0, '.'); from pkg import double; print(double(2))\"\n"
+             "    return subprocess.run([sys.executable, '-I', '-c', code], capture_output=True, text=True).stdout.strip()\n\n\n"
+             "def test_not_six():\n    assert doubled() != '6'\n\n\ndef test_not_ten():\n    assert doubled() != '10'\n")
+    (tmp_path / "test_child.py").write_text(child)
+    (tmp_path / "mutants.json").write_text(json.dumps(
+        [{"id": i, "kills": f"test_child.py::{k}", "file": "pkg.py", "old": "x * 2", "new": n}
+         for i, k, n in (("six", "test_not_six", "x * 3"), ("ten", "test_not_ten", "x * 5"))]))
+    return tmp_path
+
+
+def test_mutants_share_no_state_between_mutants(child_project):  # M1, the expectation of P3; decision 51
+    done = tool("mutants.py", "--root", str(child_project), "--list", str(child_project / "mutants.json"), cwd=child_project)
+    assert (done.returncode, done.stdout) == (0, "six: killed\nten: killed\nmutants: 2; killed by their case: 2\n")

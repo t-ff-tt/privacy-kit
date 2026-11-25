@@ -1,0 +1,21 @@
+# P3: the red run of the blind reviewer's findings, on the code before their fixes, from 2026-11-24 20:52:36, by date (the root and the home folder not shown)
+## The seven new cases, then I1 and I15, changed: .venv/bin/python -m pytest -q -p no:cacheprovider --tb=line -rA <the nine>
+<root>/tests/test_install.py:343: AssertionError
+<root>/tests/test_install.py:247: AssertionError
+<root>/tests/test_install.py:353: AssertionError
+<root>/tests/test_install.py:408: AssertionError
+<root>/tests/test_timing.py:51: AssertionError
+<root>/tests/test_install.py:258: AssertionError
+<root>/tests/test_install.py:268: OSError: no space left
+<root>/tests/test_install.py:116: AssertionError
+PASSED tests/test_install.py::test_a_hook_that_appears_while_installing_is_not_overwritten
+FAILED tests/test_install.py::test_status_fails_on_a_hook_with_crlf - Asserti...
+FAILED tests/test_install.py::test_a_python_that_does_not_import_this_kit_is_refused
+FAILED tests/test_install.py::test_status_fails_on_a_python_that_does_not_import_the_kit
+FAILED tests/test_install.py::test_a_remote_whose_name_starts_with_a_dash - A...
+FAILED tests/test_timing.py::test_timing_fails_a_program_that_is_not_the_kit
+FAILED tests/test_install.py::test_a_failed_worktree_list_is_refused - Assert...
+FAILED tests/test_install.py::test_a_failed_write_leaves_no_runnable_hook - O...
+FAILED tests/test_install.py::test_install_writes_the_three_hooks - Assertion...
+8 failed, 1 passed in 4.07s
+exit: 1

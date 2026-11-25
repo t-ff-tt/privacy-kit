@@ -3,11 +3,13 @@
 Each mutant of the list switches off or swaps one rule, as a patch to a throwaway copy,
 and names the case that must kill it. The script copies the repository's files (tracked,
 and untracked but not ignored) into a temporary folder; checks that the list is not
-empty and that the suite passes there, unmutated; then, for each mutant, checks that its
-excerpt occurs exactly once in its file and, in a .py file, that the mutant compiles;
-applies it and runs its named case: exit 1 is "killed"; exit 0 runs the whole suite, where
-a failure is "killed by another case" (a finding) and none is "survived"; any other exit
-is an error. Only verdicts are printed.
+empty and that the suite passes there, unmutated; then, for each mutant, in a fresh copy of
+its own, made for it and removed after it, so that nothing a run writes there, bytecode or
+anything else, reaches another mutant's (decision 51), checks that its excerpt occurs
+exactly once in its file and, in a .py file, that the mutant compiles; applies it and runs
+its named case: exit 1 is "killed"; exit 0 runs the whole suite, where a failure is "killed
+by another case" (a finding) and none is "survived"; any other exit is an error. Only
+verdicts are printed.
 Usage: python tools/mutants.py [--root DIR] [--list FILE] [--only ID ...]
 """
 import argparse
@@ -42,7 +44,17 @@ def copy_repository(root, copy):
             shutil.copy2(root / name, copy / name)
 
 
-def verdict(copy, mutant):
+def verdict(root, mutant):
+    """A mutant's verdict, in a fresh copy of its own (decision 51): a child that ignores the
+    environment's variables, as the kit run with -I does, writes its bytecode beside the source,
+    and in a shared copy the next mutant of the same size would run it."""
+    with tempfile.TemporaryDirectory() as folder:
+        copy = Path(folder)
+        copy_repository(root, copy)
+        return judged(copy, mutant)
+
+
+def judged(copy, mutant):
     target = copy / mutant["file"]
     text = target.read_text()
     if text.count(mutant["old"]) != 1:
@@ -82,7 +94,7 @@ def main(argv=None):
         if pytest(copy) != 0:
             print("the suite fails unmutated: no mutant can be judged")
             return 1
-        results = [(m["id"], verdict(copy, m)) for m in chosen]
+        results = [(m["id"], verdict(args.root, m)) for m in chosen]
     killed = sum(result == "killed" for _, result in results)
     print("\n".join([f"{name}: {result}" for name, result in results] + [f"mutants: {len(results)}; killed by their case: {killed}"]))
     return 0 if killed == len(results) else 1

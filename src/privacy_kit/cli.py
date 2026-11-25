@@ -4,6 +4,7 @@ Two modes: `kit scan <path>...` reads the named files as they are on disk, with 
 list of the current folder; `kit commit` reads what the next commit holds, the index's paths and
 contents, with the index's exceptions list. Every search runs in the engine (2.3). The kit's
 rules come in P4 to P6, and a run with no rule is a configuration error, never a clean result.
+`kit install` and `kit status` handle the hooks (2.9); `kit hook <name>` is what each hook runs.
 """
 import argparse
 import os
@@ -11,12 +12,21 @@ import sys
 from dataclasses import dataclass
 from typing import Callable
 
-from privacy_kit import __version__, engine, gitindex
+from privacy_kit import __version__, engine, gitindex, install
 from privacy_kit.engine import SIZE_LIMIT, Engine, decode
 from privacy_kit.exceptions import FILE, Malformed, excepted, lifts_review, load
 from privacy_kit.findings import BLOCKED, CONFIG, REVIEW, Finding, content_findings, outcome, redact_path, show
 
 RULES = ()  # the kit's detectors, from P4 on
+
+# What this version does not bring yet, per hook: fixed here, never taken from RULES at run time,
+# so that a list of rules left empty by a failure never lets a hook pass; each mark leaves with the
+# step that brings its mode, and a test that the hook then blocks with no rule comes in (decision 50).
+NOT_YET = {
+    "pre-commit": "the kit has no rule until P4",
+    "commit-msg": "the message mode comes in P6",
+    "pre-push": "the push mode comes in P7",
+}
 
 WAY = "to let it pass, add a whole-file exception to .privacy-kit/exceptions.json"
 
@@ -117,7 +127,19 @@ def main(argv=None, detectors=None):
     modes = parser.add_subparsers(dest="mode", required=True)
     modes.add_parser("scan", help="check the named files, as they are on disk").add_argument("paths", nargs="+", metavar="path")
     modes.add_parser("commit", help="check what the next commit holds: the index's paths and contents")
+    modes.add_parser("install", help="install the kit's three hooks in this repository, never over a hook")
+    modes.add_parser("status", help="say whether the kit's three hooks are installed and would run")
+    hook = modes.add_parser("hook", help="what each of the kit's hooks runs")
+    hook.add_argument("name", choices=install.NAMES)
+    hook.add_argument("arguments", nargs="*", help="the hook's own, from Git")
     args = parser.parse_args(argv)
+    if args.mode == "install":
+        return install.install()
+    if args.mode == "status":
+        return install.status()
+    if args.mode == "hook":
+        print(f"privacy kit: {args.name}: nothing checked yet: {NOT_YET[args.name]}", file=sys.stderr)
+        return 0
     detectors = RULES if detectors is None else detectors
     if not detectors:
         print("kit: no rule to check with: a run with no rule is never clean", file=sys.stderr)

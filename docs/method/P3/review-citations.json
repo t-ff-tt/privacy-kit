@@ -1,0 +1,65 @@
+[
+ {
+  "id": "R-01",
+  "type": "repository",
+  "file": "src/privacy_kit/install.py",
+  "line": 97,
+  "excerpt": "text = path.read_text()"
+ },
+ {
+  "id": "R-02",
+  "type": "repository",
+  "file": "src/privacy_kit/install.py",
+  "line": 87,
+  "excerpt": "written.write(hook_text(name, sys.executable))"
+ },
+ {
+  "id": "R-03",
+  "type": "repository",
+  "file": "src/privacy_kit/install.py",
+  "line": 26,
+  "excerpt": "exec \"$python\" -I -m privacy_kit hook {name} \"$@\""
+ },
+ {
+  "id": "R-04",
+  "type": "repository",
+  "file": "src/privacy_kit/install.py",
+  "line": 55,
+  "excerpt": "return git(\"config\", \"--get\", \"core.hooksPath\") is not None  # any scope Git reads"
+ },
+ {
+  "id": "R-05",
+  "type": "repository",
+  "file": "tools/timing.py",
+  "line": 107,
+  "excerpt": "results.append((within and code == 0, line if code == 0 else line + \"; the hook did not pass\"))"
+ },
+ {
+  "id": "R-06",
+  "type": "repository",
+  "file": "src/privacy_kit/install.py",
+  "line": 61,
+  "excerpt": "listed = git(\"worktree\", \"list\", \"--porcelain\", \"-z\") or \"\""
+ },
+ {
+  "id": "R-07",
+  "type": "repository",
+  "file": "src/privacy_kit/install.py",
+  "line": 82,
+  "excerpt": "handle = os.open(hooks / name, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o755)"
+ },
+ {
+  "id": "R-08",
+  "type": "repository",
+  "file": "docs/method/expectations/P3.md",
+  "line": 177,
+  "excerpt": "before, the second is killed by another case, exit 1"
+ },
+ {
+  "id": "R-09",
+  "type": "repository",
+  "file": "src/privacy_kit/install.py",
+  "line": 28,
+  "excerpt": "NOT_A_REPO = \"kit: not a Git repository: the kit's hooks live in a repository's hooks folder\""
+ }
+]

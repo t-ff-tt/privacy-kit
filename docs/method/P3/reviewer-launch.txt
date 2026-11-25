@@ -1,0 +1,27 @@
+# P3: the blind reviewer's launch, from 2026-11-24 20:39:59, by date (paths outside the repository shown as <scratch>)
+
+## The patch: git diff --cached --binary 9a36266, staged, into <scratch>/p3.patch
+sha256: 3b4f47d49c86869487332d5a18fa09d1971b2e792136e243f4742e7bf13c9313
+bytes: 108822
+
+## The worktree: git worktree add --detach <scratch>/p3-review 9a36266; git apply --check of the patch there
+9a3626626204200ea00209626c51b9a0ec6ec146
+apply --check: ok
+
+## The expected cost, from the bytes the brief lists: a script of the orchestrator's (reviewer_cost.py)
+the brief: 7625 bytes
+the patch's code, tests, timing tool and mutants (src/, tests/, tools/): 43885 bytes
+src/privacy_kit/__main__.py and cli.py, unchanged parts read whole: 8002 bytes
+the expectation: 24208 bytes
+PLAN.md, 2.4 and 2.9: 2637 bytes
+DECISIONS.md, 7: 1383 bytes
+DECISIONS.md, 48: 3474 bytes
+DECISIONS.md, 50: 4867 bytes
+AGENTS.md, 4.3 and 1: 3099 bytes
+the red run and the acceptance: 30534 bytes
+the report: 10637 bytes
+in all: 140351 bytes
+by the checkers' line: 104,105 tokens; the estimate: 104,105 to 156,158 tokens; the stop, 1.5 times the top: 234,237
+the patch: 108822 bytes
+
+## The agent: one, Opus 5.5, effort high, passed explicitly; read only but its worktree and the tests' temporary folders; never kit install nor a hook nor a Git setting outside a test's own repository; the ceiling 45 minutes, by date

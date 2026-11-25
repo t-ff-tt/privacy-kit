@@ -1,0 +1,1468 @@
+# P3: the acceptance, from 2026-11-24 20:14:36, by date, on the staged tree (the root and the home folder not shown)
+
+### 1. The suite: .venv/bin/python -m pytest -q -p no:cacheprovider
+...........................................                              [100%]
+331 passed in 42.31s
+exit: 0
+
+### 2. No test passes with every imported function returning None: .venv/bin/python tools/none_check.py
+functions rewritten: 156; tests run: 331; tests still passing: 0
+exit: 0
+
+### 3. The proof: .venv/bin/python tools/masked_proof.py
+PASS
+exit: 0
+
+### 4. The whole list of mutants: .venv/bin/python tools/mutants.py
+exit-review-wins: killed
+finding-per-type: killed
+finding-per-hit: killed
+line-from-zero: killed
+line-by-splitlines: killed
+path-not-scanned: killed
+content-line-raw-path: killed
+review-line-raw-path: killed
+path-hits-not-merged: killed
+no-rule-is-clean: killed
+invalid-utf8-replaced: killed
+unreadable-skipped: killed
+clean-not-zero: killed
+output-shows-the-line: killed
+masked-repr-shows-value: killed
+masked-is-str: killed
+masked-pickles: killed
+pytest-rewrites-asserts: killed
+pytest-long-tracebacks: killed
+proof-without-control: killed
+check-tests-misses-deleted: killed
+check-tests-misses-weakened: killed
+check-tests-misses-skip: killed
+check-tests-empty-passes: killed
+mutants-error-counts-as-killed: killed
+mutants-writes-bytecode: killed
+mutants-prefix-shared: killed
+mutants-reads-bytecode-beside-source: killed
+kit-entry-point-wrong: killed
+none-check-rewrites-nothing: killed
+none-check-ignores-passes: killed
+none-check-empty-passes: killed
+none-check-no-test-passes: killed
+mutants-runs-a-broken-mutant: killed
+cpf-weights-from-left: killed
+cpf-ten-as-one: killed
+cpf-second-without-first: killed
+cnpj-second-first-weights: killed
+cnpj-low-remainder: killed
+cnpj-letters-from-ten: killed
+ddd-drops-one: killed
+phone-nine-from-seven: killed
+datetime-year-floor: killed
+datetime-year-ceiling: killed
+cpf-equal-passes: killed
+phone-shaped-any-third: killed
+edge-free-no-windows: killed
+edge-free-no-runs: killed
+planted-cpf-wrong-digit: killed
+planted-cnpj-wrong-digit: killed
+planted-alnum-lowercase: killed
+planted-plain-value: killed
+planted-line-off-by-one: killed
+planted-word-dropped: killed
+planted-word-everywhere: killed
+planted-bare-glued: killed
+planted-datetime-cnpj: killed
+planted-aws-seventeen: killed
+planted-trailer-case: killed
+planted-body-unchecked: killed
+planted-small-big-file: killed
+planted-identity-listed: killed
+planted-unseeded: killed
+clean-id-valid-digit: killed
+clean-id-phone-shaped: killed
+clean-alnum-valid-digit: killed
+clean-timestamps-no-valid: killed
+clean-noise-unchecked: killed
+clean-container-case: killed
+clean-email-unreserved: killed
+clean-unseeded: killed
+freeze-skips-a-file: killed
+freeze-ignores-a-change: killed
+freeze-missing-passes: killed
+freeze-empty-passes: killed
+counts-skips-a-place: killed
+counts-prints-a-value: killed
+counts-no-freeze: killed
+freeze-ignores-the-list: killed
+citations-empty-list-passes: killed
+citations-exit-ignores-a-fail: killed
+citations-unknown-type-passes: killed
+citations-empty-field-passes: killed
+citations-empty-where-passes: killed
+citations-unconfined: killed
+citations-no-resolve: killed
+repository-anywhere: killed
+repository-window-wide: killed
+repository-squashed: killed
+page-whole-document: killed
+page-beside-main: killed
+page-needs-main: killed
+page-flat-skip: killed
+page-any-type: killed
+page-any-scheme: killed
+page-no-size: killed
+page-whitespace-exact: killed
+record-first-match: killed
+record-unconfined: killed
+number-first-match: killed
+number-ignores-exit: killed
+number-any-tool: killed
+number-any-groups: killed
+number-no-time: killed
+citations-missing-value-passes: killed
+page-no-time: killed
+reader-stdlib-after-folder: killed
+reader-shows-the-generator: killed
+reader-writes-bytecode: killed
+reader-cwd-is-folder: killed
+reader-error-without-class: killed
+reader-repeated-ids-pass: killed
+reader-ignores-wrapper: killed
+reader-no-time: killed
+reader-keys-subset: killed
+reader-id-any: killed
+reader-rule-any: killed
+reader-near-miss-any: killed
+reader-data-any: killed
+reader-validate-skips-paths: killed
+reader-repeat-by-case: killed
+reader-identity-any: killed
+reader-tag-any: killed
+reader-terms-comments-pass: killed
+reader-one-branch-passes: killed
+reader-review-any-path: killed
+reader-empty-findings-pass: killed
+reader-unsorted-types: killed
+reader-type-any: killed
+reader-line-anywhere: killed
+reader-line-from-zero: killed
+reader-line-bool: killed
+reader-finding-path-any: killed
+reader-unmasked-data: killed
+reader-branch-fixed: killed
+reader-same-by-findings: killed
+reader-default-cleanup: killed
+reader-tag-default-cleanup: killed
+reader-tagger-is-committer: killed
+reader-committer-is-author: killed
+reader-no-default-identities: killed
+reader-default-identities-always: killed
+reader-autocrlf: killed
+reader-path-leaves: killed
+reader-path-into-git: killed
+reader-path-into-git-case: killed
+reader-path-empty-part: killed
+reader-terms-inside: killed
+reader-reads-global-config: killed
+reader-keeps-git-dir: killed
+corpus-by-name: killed
+corpus-one-topic: killed
+corpus-any-kind: killed
+corpus-python-at-half: killed
+corpus-any-license: killed
+corpus-stars-any: killed
+corpus-any-date: killed
+corpus-data-topic-passes: killed
+corpus-data-at-tenth: killed
+corpus-words-pass: killed
+corpus-paths-pass: killed
+corpus-size-any: killed
+corpus-truncated-passes: killed
+corpus-band-open-below: killed
+corpus-band-open-above: killed
+corpus-links-are-files: killed
+corpus-past-thirty: killed
+corpus-three-any-size: killed
+corpus-no-filter: killed
+corpus-links-extracted: killed
+corpus-keeps-modes: killed
+corpus-other-archive-passes: killed
+corpus-no-unpack-cap: killed
+corpus-by-the-reserve: killed
+corpus-only-inside: killed
+corpus-merges-into-old: killed
+corpus-check-ignores-change: killed
+corpus-check-empty-passes: killed
+download-any-sha: killed
+download-sha-any-case: killed
+download-failure-unnamed: killed
+corpus-api-page-cap: killed
+engine-child-per-file: killed
+engine-timeout-wide: killed
+engine-timeout-passes: killed
+engine-no-restart: killed
+engine-failure-passes: killed
+engine-death-passes: killed
+engine-stalled-path-shown: killed
+engine-path-with-content: killed
+engine-child-left-alive: killed
+size-limit-off: killed
+size-limit-inclusive: killed
+size-ceiling-off: killed
+binary-off: killed
+binary-window-wide: killed
+binary-window-narrow: killed
+review-unread-read: killed
+review-no-way-out: killed
+invalid-utf8-review: killed
+latin1-with-nul: killed
+shown-control-raw: killed
+shown-backslash-raw: killed
+shown-format-raw: killed
+shown-escape-first: killed
+shown-c0-only: killed
+path-name-by-name: killed
+commit-working-folder: killed
+commit-deleted-read: killed
+commit-symlink-skipped: killed
+commit-path-replaced: killed
+commit-size-read: killed
+commit-gitlink-read: killed
+commit-relative: killed
+exception-any-path: killed
+exception-any-type: killed
+exception-any-excerpt: killed
+exception-content-only: killed
+exception-review-any-bytes: killed
+exception-review-lifts-findings: killed
+exceptions-malformed-ignored: killed
+exceptions-unknown-key: killed
+exceptions-short-sha256: killed
+exceptions-working-folder: killed
+timing-ignores-limit: killed
+engine-path-failure-as-time: killed
+engine-child-output-shown: killed
+engine-start-timed: killed
+commit-submodules-hidden: killed
+commit-retyped-skipped: killed
+exceptions-deep-crash: killed
+install-overwrites: killed
+install-partial: killed
+install-follows-a-link: killed
+install-hookspath-ignored: killed
+install-hookspath-local-only: killed
+install-inside-allowed: killed
+install-toplevel-only: killed
+hook-python-unquoted: killed
+install-folder-local: killed
+hook-cwd-first: killed
+hook-env-read: killed by another case
+hook-no-python-check: killed
+install-no-chmod: killed
+install-write-truncates: killed
+status-missing-passes: killed
+status-by-header: killed
+status-python-unchecked: killed
+status-hookspath-ignored: killed
+status-mode-unchecked: killed
+hook-not-yet-silent: killed
+hook-not-yet-blocks: killed
+hook-not-yet-from-rules: killed
+main-unguarded: killed
+timing-hook-exit-ignored: killed
+mutants: 255; killed by their case: 254
+exit: 1
+
+### 5. The freeze: .venv/bin/python tools/freeze.py --check, and shasum -a 256 -c evaluation/frozen.sha256
+frozen: 5 files; all match
+exit: 0
+evaluation/clean.py: OK
+evaluation/digits.py: OK
+evaluation/filler.py: OK
+evaluation/masked.py: OK
+evaluation/planted.py: OK
+exit: 0
+
+### 6. The check of deleted tests, from 9a36266 to the staged step's tree, 0567fd788711cc3bb25b832f8bfcaca0f06f1b56 (git write-tree): .venv/bin/python tools/check_tests.py 9a36266 0567fd788711cc3bb25b832f8bfcaca0f06f1b56
+tests: 198 before, 227 after
+exit: 0
+
+### 7. The size, outside docs/, lines added, staged against 9a36266: git diff --cached --numstat 9a36266 -- . ':!docs'
+23	1	src/privacy_kit/cli.py
+139	0	src/privacy_kit/install.py
+337	0	tests/test_install.py
+18	1	tests/test_timing.py
+15	0	tests/venvs.py
+49	1	tools/mutants.json
+31	8	tools/timing.py
+in all: 612 lines added, 11 deleted, in 7 files
+
+### 8. Each new mutant's kill, by its reason: in a throwaway copy, the mutant applied and its case run with --tb=line, the failure's line of the test
+(a script of the orchestrator's, outside the repository: the mutants from the 232nd)
+install-overwrites: exit 1; tests/test_install.py:118: AssertionError
+install-partial: exit 1; tests/test_install.py:120: AssertionError
+install-follows-a-link: exit 1; tests/test_install.py:126: AssertionError
+install-hookspath-ignored: exit 1; tests/test_install.py:133: AssertionError
+install-hookspath-local-only: exit 1; tests/test_install.py:140: AssertionError
+install-inside-allowed: exit 1; tests/test_install.py:158: AssertionError
+install-toplevel-only: exit 1; tests/test_install.py:167: AssertionError
+hook-python-unquoted: exit 1; tests/test_install.py:175: AssertionError
+install-folder-local: exit 1; not at an assertion: tests/test_install.py:88: AssertionError: Traceback (most recent call last):
+hook-cwd-first: exit 1; tests/test_install.py:199: AssertionError
+hook-env-read: exit 1; tests/test_install.py:207: AssertionError
+hook-no-python-check: exit 1; tests/test_install.py:215: AssertionError
+install-no-chmod: exit 1; tests/test_install.py:221: AssertionError
+install-write-truncates: exit 1; tests/test_install.py:231: AssertionError
+status-missing-passes: exit 1; tests/test_install.py:250: AssertionError
+status-by-header: exit 1; tests/test_install.py:259: AssertionError
+status-python-unchecked: exit 1; tests/test_install.py:268: AssertionError
+status-hookspath-ignored: exit 1; tests/test_install.py:276: AssertionError
+status-mode-unchecked: exit 1; tests/test_install.py:285: AssertionError
+hook-not-yet-silent: exit 1; tests/test_install.py:301: AssertionError
+hook-not-yet-blocks: exit 1; tests/test_install.py:301: AssertionError
+hook-not-yet-from-rules: exit 1; tests/test_install.py:319: AssertionError
+main-unguarded: exit 1; tests/test_install.py:334: AssertionError
+timing-hook-exit-ignored: exit 1; tests/test_timing.py:44: AssertionError
+mutants: 24; each at an assertion of its own case: 23
+exit: 1
+
+### 9. No file outside docs/ names the reserve's folder: git grep -n -I -e 'privacy-kit/reserve' -e 'share/privacy-kit' -- . ':!docs' (exit 1 is no match)
+exit: 1
+
+### 10. The corpus, as downloaded: .venv/bin/python tools/corpus.py check
+corpus: 3 repositories; 16268 files; all match
+exit: 0
+
+### 11. The limits of 2.3, measured, with the installed hook run by a pip-less venv whose .pth points at src/ (tests/venvs.py), the pinned installation's stand-in: .venv/bin/python tools/timing.py --python <a venv's python>
+detectors: the tests' own (canary, marker, stall): the kit has no rule until P4
+a commit of 10 files: 0.127 s, exit 0; limit 1 s: within
+a commit of 1000 files: 0.282 s, exit 0; limit 10 s: within
+the trap: 2.124 s, exit 3; limit 5 s: within
+the largest file: 112798 bytes, of 161; limit 1048576 bytes: within
+the slowest search: 0.000 s, in this process; limit 2 s: within
+the installed hook: 0.039 s, exit 0; limit 1 s: within
+timing: 6 measures; within their limits: 6
+exit: 0
+
+### 12. The size against the expectation's estimate: a script of the orchestrator's (size_check.py)
+src/privacy_kit/cli.py: 23 added, against 25 to 40
+src/privacy_kit/install.py: 139 added, against 85 to 120
+tests/test_install.py and tests/venvs.py: 352 added, against 235 to 390
+tests/test_timing.py: 18 added, against 12 to 20
+tools/mutants.json: 49 added, against 48 to 56
+tools/timing.py: 31 added, against 15 to 25
+in all: 612 added, against 420 to 651; ceiling 976; within the range: True; within the ceiling: True
+exit: 0
+
+
+# P3: the acceptance again, after decision 51 (a fresh copy per mutant) and the install helper's assertion, from 2026-11-24 20:33:08, by date, on the staged tree (the root and the home folder not shown)
+
+### 1. The suite: .venv/bin/python -m pytest -q -p no:cacheprovider
+............................................                             [100%]
+332 passed in 44.75s
+exit: 0
+
+### 2. No test passes with every imported function returning None: .venv/bin/python tools/none_check.py
+functions rewritten: 157; tests run: 332; tests still passing: 0
+exit: 0
+
+### 3. The proof: .venv/bin/python tools/masked_proof.py
+PASS
+exit: 0
+
+### 4. The whole list of mutants: .venv/bin/python tools/mutants.py
+exit-review-wins: killed
+finding-per-type: killed
+finding-per-hit: killed
+line-from-zero: killed
+line-by-splitlines: killed
+path-not-scanned: killed
+content-line-raw-path: killed
+review-line-raw-path: killed
+path-hits-not-merged: killed
+no-rule-is-clean: killed
+invalid-utf8-replaced: killed
+unreadable-skipped: killed
+clean-not-zero: killed
+output-shows-the-line: killed
+masked-repr-shows-value: killed
+masked-is-str: killed
+masked-pickles: killed
+pytest-rewrites-asserts: killed
+pytest-long-tracebacks: killed
+proof-without-control: killed
+check-tests-misses-deleted: killed
+check-tests-misses-weakened: killed
+check-tests-misses-skip: killed
+check-tests-empty-passes: killed
+mutants-error-counts-as-killed: killed
+mutants-writes-bytecode: killed
+mutants-prefix-shared: killed
+mutants-reads-bytecode-beside-source: killed
+kit-entry-point-wrong: killed
+none-check-rewrites-nothing: killed
+none-check-ignores-passes: killed
+none-check-empty-passes: killed
+none-check-no-test-passes: killed
+mutants-runs-a-broken-mutant: killed
+cpf-weights-from-left: killed
+cpf-ten-as-one: killed
+cpf-second-without-first: killed
+cnpj-second-first-weights: killed
+cnpj-low-remainder: killed
+cnpj-letters-from-ten: killed
+ddd-drops-one: killed
+phone-nine-from-seven: killed
+datetime-year-floor: killed
+datetime-year-ceiling: killed
+cpf-equal-passes: killed
+phone-shaped-any-third: killed
+edge-free-no-windows: killed
+edge-free-no-runs: killed
+planted-cpf-wrong-digit: killed
+planted-cnpj-wrong-digit: killed
+planted-alnum-lowercase: killed
+planted-plain-value: killed
+planted-line-off-by-one: killed
+planted-word-dropped: killed
+planted-word-everywhere: killed
+planted-bare-glued: killed
+planted-datetime-cnpj: killed
+planted-aws-seventeen: killed
+planted-trailer-case: killed
+planted-body-unchecked: killed
+planted-small-big-file: killed
+planted-identity-listed: killed
+planted-unseeded: killed
+clean-id-valid-digit: killed
+clean-id-phone-shaped: killed
+clean-alnum-valid-digit: killed
+clean-timestamps-no-valid: killed
+clean-noise-unchecked: killed
+clean-container-case: killed
+clean-email-unreserved: killed
+clean-unseeded: killed
+freeze-skips-a-file: killed
+freeze-ignores-a-change: killed
+freeze-missing-passes: killed
+freeze-empty-passes: killed
+counts-skips-a-place: killed
+counts-prints-a-value: killed
+counts-no-freeze: killed
+freeze-ignores-the-list: killed
+citations-empty-list-passes: killed
+citations-exit-ignores-a-fail: killed
+citations-unknown-type-passes: killed
+citations-empty-field-passes: killed
+citations-empty-where-passes: killed
+citations-unconfined: killed
+citations-no-resolve: killed
+repository-anywhere: killed
+repository-window-wide: killed
+repository-squashed: killed
+page-whole-document: killed
+page-beside-main: killed
+page-needs-main: killed
+page-flat-skip: killed
+page-any-type: killed
+page-any-scheme: killed
+page-no-size: killed
+page-whitespace-exact: killed
+record-first-match: killed
+record-unconfined: killed
+number-first-match: killed
+number-ignores-exit: killed
+number-any-tool: killed
+number-any-groups: killed
+number-no-time: killed
+citations-missing-value-passes: killed
+page-no-time: killed
+reader-stdlib-after-folder: killed
+reader-shows-the-generator: killed
+reader-writes-bytecode: killed
+reader-cwd-is-folder: killed
+reader-error-without-class: killed
+reader-repeated-ids-pass: killed
+reader-ignores-wrapper: killed
+reader-no-time: killed
+reader-keys-subset: killed
+reader-id-any: killed
+reader-rule-any: killed
+reader-near-miss-any: killed
+reader-data-any: killed
+reader-validate-skips-paths: killed
+reader-repeat-by-case: killed
+reader-identity-any: killed
+reader-tag-any: killed
+reader-terms-comments-pass: killed
+reader-one-branch-passes: killed
+reader-review-any-path: killed
+reader-empty-findings-pass: killed
+reader-unsorted-types: killed
+reader-type-any: killed
+reader-line-anywhere: killed
+reader-line-from-zero: killed
+reader-line-bool: killed
+reader-finding-path-any: killed
+reader-unmasked-data: killed
+reader-branch-fixed: killed
+reader-same-by-findings: killed
+reader-default-cleanup: killed
+reader-tag-default-cleanup: killed
+reader-tagger-is-committer: killed
+reader-committer-is-author: killed
+reader-no-default-identities: killed
+reader-default-identities-always: killed
+reader-autocrlf: killed
+reader-path-leaves: killed
+reader-path-into-git: killed
+reader-path-into-git-case: killed
+reader-path-empty-part: killed
+reader-terms-inside: killed
+reader-reads-global-config: killed
+reader-keeps-git-dir: killed
+corpus-by-name: killed
+corpus-one-topic: killed
+corpus-any-kind: killed
+corpus-python-at-half: killed
+corpus-any-license: killed
+corpus-stars-any: killed
+corpus-any-date: killed
+corpus-data-topic-passes: killed
+corpus-data-at-tenth: killed
+corpus-words-pass: killed
+corpus-paths-pass: killed
+corpus-size-any: killed
+corpus-truncated-passes: killed
+corpus-band-open-below: killed
+corpus-band-open-above: killed
+corpus-links-are-files: killed
+corpus-past-thirty: killed
+corpus-three-any-size: killed
+corpus-no-filter: killed
+corpus-links-extracted: killed
+corpus-keeps-modes: killed
+corpus-other-archive-passes: killed
+corpus-no-unpack-cap: killed
+corpus-by-the-reserve: killed
+corpus-only-inside: killed
+corpus-merges-into-old: killed
+corpus-check-ignores-change: killed
+corpus-check-empty-passes: killed
+download-any-sha: killed
+download-sha-any-case: killed
+download-failure-unnamed: killed
+corpus-api-page-cap: killed
+engine-child-per-file: killed
+engine-timeout-wide: killed
+engine-timeout-passes: killed
+engine-no-restart: killed
+engine-failure-passes: killed
+engine-death-passes: killed
+engine-stalled-path-shown: killed
+engine-path-with-content: killed
+engine-child-left-alive: killed
+size-limit-off: killed
+size-limit-inclusive: killed
+size-ceiling-off: killed
+binary-off: killed
+binary-window-wide: killed
+binary-window-narrow: killed
+review-unread-read: killed
+review-no-way-out: killed
+invalid-utf8-review: killed
+latin1-with-nul: killed
+shown-control-raw: killed
+shown-backslash-raw: killed
+shown-format-raw: killed
+shown-escape-first: killed
+shown-c0-only: killed
+path-name-by-name: killed
+commit-working-folder: killed
+commit-deleted-read: killed
+commit-symlink-skipped: killed
+commit-path-replaced: killed
+commit-size-read: killed
+commit-gitlink-read: killed
+commit-relative: killed
+exception-any-path: killed
+exception-any-type: killed
+exception-any-excerpt: killed
+exception-content-only: killed
+exception-review-any-bytes: killed
+exception-review-lifts-findings: killed
+exceptions-malformed-ignored: killed
+exceptions-unknown-key: killed
+exceptions-short-sha256: killed
+exceptions-working-folder: killed
+timing-ignores-limit: killed
+engine-path-failure-as-time: killed
+engine-child-output-shown: killed
+engine-start-timed: killed
+commit-submodules-hidden: killed
+commit-retyped-skipped: killed
+exceptions-deep-crash: killed
+install-overwrites: killed
+install-partial: killed
+install-follows-a-link: killed
+install-hookspath-ignored: killed
+install-hookspath-local-only: killed
+install-inside-allowed: killed
+install-toplevel-only: killed
+hook-python-unquoted: killed
+install-folder-local: killed
+hook-cwd-first: killed
+hook-env-read: killed
+hook-no-python-check: killed
+install-no-chmod: killed
+install-write-truncates: killed
+status-missing-passes: killed
+status-by-header: killed
+status-python-unchecked: killed
+status-hookspath-ignored: killed
+status-mode-unchecked: killed
+hook-not-yet-silent: killed
+hook-not-yet-blocks: killed
+hook-not-yet-from-rules: killed
+main-unguarded: killed
+timing-hook-exit-ignored: killed
+mutants-shared-copy: killed
+mutants: 256; killed by their case: 256
+exit: 0
+
+### 5. The freeze: .venv/bin/python tools/freeze.py --check, and shasum -a 256 -c evaluation/frozen.sha256
+frozen: 5 files; all match
+exit: 0
+evaluation/clean.py: OK
+evaluation/digits.py: OK
+evaluation/filler.py: OK
+evaluation/masked.py: OK
+evaluation/planted.py: OK
+exit: 0
+
+### 6. The check of deleted tests, from 9a36266 to the staged step's tree, 684d02027650533daf63eb6928566c8a02ae1c79 (git write-tree): .venv/bin/python tools/check_tests.py 9a36266 684d02027650533daf63eb6928566c8a02ae1c79
+tests: 198 before, 228 after
+exit: 0
+
+### 7. The size, outside docs/, lines added, staged against 9a36266: git diff --cached --numstat 9a36266 -- . ':!docs'
+23	1	src/privacy_kit/cli.py
+139	0	src/privacy_kit/install.py
+337	0	tests/test_install.py
+18	1	tests/test_timing.py
+23	0	tests/test_tools.py
+15	0	tests/venvs.py
+51	1	tools/mutants.json
+19	7	tools/mutants.py
+31	8	tools/timing.py
+in all: 656 lines added, 18 deleted, in 9 files
+
+### 8. Each new mutant's kill, by its reason: in a throwaway copy, the mutant applied and its case run with --tb=line, the failure's line of the test
+(a script of the orchestrator's, outside the repository, each mutant in a fresh copy of its own, decision 51: the mutants from the 232nd)
+install-overwrites: exit 1; tests/test_install.py:118: AssertionError
+install-partial: exit 1; tests/test_install.py:120: AssertionError
+install-follows-a-link: exit 1; tests/test_install.py:126: AssertionError
+install-hookspath-ignored: exit 1; tests/test_install.py:133: AssertionError
+install-hookspath-local-only: exit 1; tests/test_install.py:140: AssertionError
+install-inside-allowed: exit 1; tests/test_install.py:158: AssertionError
+install-toplevel-only: exit 1; tests/test_install.py:167: AssertionError
+hook-python-unquoted: exit 1; tests/test_install.py:175: AssertionError
+install-folder-local: exit 1; tests/test_install.py:88: AssertionError
+hook-cwd-first: exit 1; tests/test_install.py:199: AssertionError
+hook-env-read: exit 1; tests/test_install.py:207: AssertionError
+hook-no-python-check: exit 1; tests/test_install.py:215: AssertionError
+install-no-chmod: exit 1; tests/test_install.py:221: AssertionError
+install-write-truncates: exit 1; tests/test_install.py:231: AssertionError
+status-missing-passes: exit 1; tests/test_install.py:250: AssertionError
+status-by-header: exit 1; tests/test_install.py:259: AssertionError
+status-python-unchecked: exit 1; tests/test_install.py:268: AssertionError
+status-hookspath-ignored: exit 1; tests/test_install.py:276: AssertionError
+status-mode-unchecked: exit 1; tests/test_install.py:285: AssertionError
+hook-not-yet-silent: exit 1; tests/test_install.py:301: AssertionError
+hook-not-yet-blocks: exit 1; tests/test_install.py:301: AssertionError
+hook-not-yet-from-rules: exit 1; tests/test_install.py:319: AssertionError
+main-unguarded: exit 1; tests/test_install.py:334: AssertionError
+timing-hook-exit-ignored: exit 1; tests/test_timing.py:44: AssertionError
+mutants-shared-copy: exit 1; tests/test_tools.py:184: AssertionError
+mutants: 25; each at an assertion of its own case: 25
+exit: 0
+
+### 9. No file outside docs/ names the reserve's folder: git grep -n -I -e 'privacy-kit/reserve' -e 'share/privacy-kit' -- . ':!docs' (exit 1 is no match)
+exit: 1
+
+### 10. The corpus, as downloaded: .venv/bin/python tools/corpus.py check
+corpus: 3 repositories; 16268 files; all match
+exit: 0
+
+### 11. The limits of 2.3, measured, with the installed hook run by a pip-less venv whose .pth points at src/ (tests/venvs.py), the pinned installation's stand-in: .venv/bin/python tools/timing.py --python <a venv's python>
+detectors: the tests' own (canary, marker, stall): the kit has no rule until P4
+a commit of 10 files: 0.129 s, exit 0; limit 1 s: within
+a commit of 1000 files: 0.289 s, exit 0; limit 10 s: within
+the trap: 2.125 s, exit 3; limit 5 s: within
+the largest file: 115199 bytes, of 161; limit 1048576 bytes: within
+the slowest search: 0.000 s, in this process; limit 2 s: within
+the installed hook: 0.040 s, exit 0; limit 1 s: within
+timing: 6 measures; within their limits: 6
+exit: 0
+
+### 12. The size against the expectation's estimate: a script of the orchestrator's (size_check.py)
+src/privacy_kit/cli.py: 23 added, against 25 to 40
+src/privacy_kit/install.py: 139 added, against 85 to 120
+tests/test_install.py and tests/venvs.py: 352 added, against 235 to 390
+tests/test_timing.py: 18 added, against 12 to 20
+tests/test_tools.py: 23 added, against 15 to 25
+tools/mutants.json: 51 added, against 50 to 59
+tools/mutants.py: 19 added, against 10 to 15
+tools/timing.py: 31 added, against 15 to 25
+in all: 656 added, against 420 to 651, and 445 to 691 with the note of 20:31 (decision 51); ceiling 976; within the range with the note: True; within the ceiling: True
+exit: 0
+
+
+# P3: the acceptance a third time, after the blind reviewer's findings were fixed (the note of 20:51), from 2026-11-24 20:54:15, by date, on the staged tree (the root and the home folder not shown)
+
+### 1. The suite: .venv/bin/python -m pytest -q -p no:cacheprovider
+...................................................                      [100%]
+339 passed in 49.08s
+exit: 0
+
+### 2. No test passes with every imported function returning None: .venv/bin/python tools/none_check.py
+functions rewritten: 158; tests run: 339; tests still passing: 0
+exit: 0
+
+### 3. The proof: .venv/bin/python tools/masked_proof.py
+PASS
+exit: 0
+
+### 4. The whole list of mutants: .venv/bin/python tools/mutants.py
+exit-review-wins: killed
+finding-per-type: killed
+finding-per-hit: killed
+line-from-zero: killed
+line-by-splitlines: killed
+path-not-scanned: killed
+content-line-raw-path: killed
+review-line-raw-path: killed
+path-hits-not-merged: killed
+no-rule-is-clean: killed
+invalid-utf8-replaced: killed
+unreadable-skipped: killed
+clean-not-zero: killed
+output-shows-the-line: killed
+masked-repr-shows-value: killed
+masked-is-str: killed
+masked-pickles: killed
+pytest-rewrites-asserts: killed
+pytest-long-tracebacks: killed
+proof-without-control: killed
+check-tests-misses-deleted: killed
+check-tests-misses-weakened: killed
+check-tests-misses-skip: killed
+check-tests-empty-passes: killed
+mutants-error-counts-as-killed: killed
+mutants-writes-bytecode: killed
+mutants-prefix-shared: killed
+mutants-reads-bytecode-beside-source: killed
+kit-entry-point-wrong: killed
+none-check-rewrites-nothing: killed
+none-check-ignores-passes: killed
+none-check-empty-passes: killed
+none-check-no-test-passes: killed
+mutants-runs-a-broken-mutant: killed
+cpf-weights-from-left: killed
+cpf-ten-as-one: killed
+cpf-second-without-first: killed
+cnpj-second-first-weights: killed
+cnpj-low-remainder: killed
+cnpj-letters-from-ten: killed
+ddd-drops-one: killed
+phone-nine-from-seven: killed
+datetime-year-floor: killed
+datetime-year-ceiling: killed
+cpf-equal-passes: killed
+phone-shaped-any-third: killed
+edge-free-no-windows: killed
+edge-free-no-runs: killed
+planted-cpf-wrong-digit: killed
+planted-cnpj-wrong-digit: killed
+planted-alnum-lowercase: killed
+planted-plain-value: killed
+planted-line-off-by-one: killed
+planted-word-dropped: killed
+planted-word-everywhere: killed
+planted-bare-glued: killed
+planted-datetime-cnpj: killed
+planted-aws-seventeen: killed
+planted-trailer-case: killed
+planted-body-unchecked: killed
+planted-small-big-file: killed
+planted-identity-listed: killed
+planted-unseeded: killed
+clean-id-valid-digit: killed
+clean-id-phone-shaped: killed
+clean-alnum-valid-digit: killed
+clean-timestamps-no-valid: killed
+clean-noise-unchecked: killed
+clean-container-case: killed
+clean-email-unreserved: killed
+clean-unseeded: killed
+freeze-skips-a-file: killed
+freeze-ignores-a-change: killed
+freeze-missing-passes: killed
+freeze-empty-passes: killed
+counts-skips-a-place: killed
+counts-prints-a-value: killed
+counts-no-freeze: killed
+freeze-ignores-the-list: killed
+citations-empty-list-passes: killed
+citations-exit-ignores-a-fail: killed
+citations-unknown-type-passes: killed
+citations-empty-field-passes: killed
+citations-empty-where-passes: killed
+citations-unconfined: killed
+citations-no-resolve: killed
+repository-anywhere: killed
+repository-window-wide: killed
+repository-squashed: killed
+page-whole-document: killed
+page-beside-main: killed
+page-needs-main: killed
+page-flat-skip: killed
+page-any-type: killed
+page-any-scheme: killed
+page-no-size: killed
+page-whitespace-exact: killed
+record-first-match: killed
+record-unconfined: killed
+number-first-match: killed
+number-ignores-exit: killed
+number-any-tool: killed
+number-any-groups: killed
+number-no-time: killed
+citations-missing-value-passes: killed
+page-no-time: killed
+reader-stdlib-after-folder: killed
+reader-shows-the-generator: killed
+reader-writes-bytecode: killed
+reader-cwd-is-folder: killed
+reader-error-without-class: killed
+reader-repeated-ids-pass: killed
+reader-ignores-wrapper: killed
+reader-no-time: killed
+reader-keys-subset: killed
+reader-id-any: killed
+reader-rule-any: killed
+reader-near-miss-any: killed
+reader-data-any: killed
+reader-validate-skips-paths: killed
+reader-repeat-by-case: killed
+reader-identity-any: killed
+reader-tag-any: killed
+reader-terms-comments-pass: killed
+reader-one-branch-passes: killed
+reader-review-any-path: killed
+reader-empty-findings-pass: killed
+reader-unsorted-types: killed
+reader-type-any: killed
+reader-line-anywhere: killed
+reader-line-from-zero: killed
+reader-line-bool: killed
+reader-finding-path-any: killed
+reader-unmasked-data: killed
+reader-branch-fixed: killed
+reader-same-by-findings: killed
+reader-default-cleanup: killed
+reader-tag-default-cleanup: killed
+reader-tagger-is-committer: killed
+reader-committer-is-author: killed
+reader-no-default-identities: killed
+reader-default-identities-always: killed
+reader-autocrlf: killed
+reader-path-leaves: killed
+reader-path-into-git: killed
+reader-path-into-git-case: killed
+reader-path-empty-part: killed
+reader-terms-inside: killed
+reader-reads-global-config: killed
+reader-keeps-git-dir: killed
+corpus-by-name: killed
+corpus-one-topic: killed
+corpus-any-kind: killed
+corpus-python-at-half: killed
+corpus-any-license: killed
+corpus-stars-any: killed
+corpus-any-date: killed
+corpus-data-topic-passes: killed
+corpus-data-at-tenth: killed
+corpus-words-pass: killed
+corpus-paths-pass: killed
+corpus-size-any: killed
+corpus-truncated-passes: killed
+corpus-band-open-below: killed
+corpus-band-open-above: killed
+corpus-links-are-files: killed
+corpus-past-thirty: killed
+corpus-three-any-size: killed
+corpus-no-filter: killed
+corpus-links-extracted: killed
+corpus-keeps-modes: killed
+corpus-other-archive-passes: killed
+corpus-no-unpack-cap: killed
+corpus-by-the-reserve: killed
+corpus-only-inside: killed
+corpus-merges-into-old: killed
+corpus-check-ignores-change: killed
+corpus-check-empty-passes: killed
+download-any-sha: killed
+download-sha-any-case: killed
+download-failure-unnamed: killed
+corpus-api-page-cap: killed
+engine-child-per-file: killed
+engine-timeout-wide: killed
+engine-timeout-passes: killed
+engine-no-restart: killed
+engine-failure-passes: killed
+engine-death-passes: killed
+engine-stalled-path-shown: killed
+engine-path-with-content: killed
+engine-child-left-alive: killed
+size-limit-off: killed
+size-limit-inclusive: killed
+size-ceiling-off: killed
+binary-off: killed
+binary-window-wide: killed
+binary-window-narrow: killed
+review-unread-read: killed
+review-no-way-out: killed
+invalid-utf8-review: killed
+latin1-with-nul: killed
+shown-control-raw: killed
+shown-backslash-raw: killed
+shown-format-raw: killed
+shown-escape-first: killed
+shown-c0-only: killed
+path-name-by-name: killed
+commit-working-folder: killed
+commit-deleted-read: killed
+commit-symlink-skipped: killed
+commit-path-replaced: killed
+commit-size-read: killed
+commit-gitlink-read: killed
+commit-relative: killed
+exception-any-path: killed
+exception-any-type: killed
+exception-any-excerpt: killed
+exception-content-only: killed
+exception-review-any-bytes: killed
+exception-review-lifts-findings: killed
+exceptions-malformed-ignored: killed
+exceptions-unknown-key: killed
+exceptions-short-sha256: killed
+exceptions-working-folder: killed
+timing-ignores-limit: killed
+engine-path-failure-as-time: killed
+engine-child-output-shown: killed
+engine-start-timed: killed
+commit-submodules-hidden: killed
+commit-retyped-skipped: killed
+exceptions-deep-crash: killed
+install-overwrites: killed
+install-partial: killed
+install-follows-a-link: killed
+install-hookspath-ignored: killed
+install-hookspath-local-only: killed
+install-inside-allowed: killed
+install-toplevel-only: killed
+hook-python-unquoted: killed
+install-folder-local: killed
+hook-cwd-first: killed
+hook-env-read: killed
+hook-no-python-check: killed
+install-no-chmod: killed
+install-write-truncates: killed
+status-missing-passes: killed
+status-by-header: killed
+status-python-unchecked: killed
+status-hookspath-ignored: killed
+status-mode-unchecked: killed
+hook-not-yet-silent: killed
+hook-not-yet-blocks: killed
+hook-not-yet-from-rules: killed
+main-unguarded: killed
+timing-hook-exit-ignored: error (its excerpt occurs 0 times)
+mutants-shared-copy: killed
+status-text-compare: killed
+install-probe-off: killed
+status-probe-off: killed
+hook-no-double-dash: killed
+timing-hook-output-unchecked: killed
+install-worktrees-fail-open: killed
+install-written-executable: killed
+mutants: 263; killed by their case: 262
+exit: 1
+
+### 5. The freeze: .venv/bin/python tools/freeze.py --check, and shasum -a 256 -c evaluation/frozen.sha256
+frozen: 5 files; all match
+exit: 0
+evaluation/clean.py: OK
+evaluation/digits.py: OK
+evaluation/filler.py: OK
+evaluation/masked.py: OK
+evaluation/planted.py: OK
+exit: 0
+
+### 6. The check of deleted tests, from 9a36266 to the staged step's tree, 2252470fe671c27ee24b41ed8073d821bd22d1be (git write-tree): .venv/bin/python tools/check_tests.py 9a36266 2252470fe671c27ee24b41ed8073d821bd22d1be
+tests: 198 before, 235 after
+exit: 0
+
+### 7. The size, outside docs/, lines added, staged against 9a36266: git diff --cached --numstat 9a36266 -- . ':!docs'
+23	1	src/privacy_kit/cli.py
+163	0	src/privacy_kit/install.py
+408	0	tests/test_install.py
+25	1	tests/test_timing.py
+23	0	tests/test_tools.py
+15	0	tests/venvs.py
+66	3	tools/mutants.json
+19	7	tools/mutants.py
+33	8	tools/timing.py
+in all: 775 lines added, 20 deleted, in 9 files
+
+### 8. Each new mutant's kill, by its reason: in a throwaway copy, the mutant applied and its case run with --tb=line, the failure's line of the test
+(a script of the orchestrator's, outside the repository, each mutant in a fresh copy of its own, decision 51: the mutants from the 232nd)
+install-overwrites: exit 1; tests/test_install.py:123: AssertionError
+install-partial: exit 1; tests/test_install.py:125: AssertionError
+install-follows-a-link: exit 1; tests/test_install.py:131: AssertionError
+install-hookspath-ignored: exit 1; tests/test_install.py:138: AssertionError
+install-hookspath-local-only: exit 1; tests/test_install.py:145: AssertionError
+install-inside-allowed: exit 1; tests/test_install.py:163: AssertionError
+install-toplevel-only: exit 1; tests/test_install.py:172: AssertionError
+hook-python-unquoted: exit 1; tests/test_install.py:180: AssertionError
+install-folder-local: exit 1; tests/test_install.py:93: AssertionError
+hook-cwd-first: exit 1; tests/test_install.py:204: AssertionError
+hook-env-read: exit 1; tests/test_install.py:212: AssertionError
+hook-no-python-check: exit 1; tests/test_install.py:220: AssertionError
+install-no-chmod: exit 1; tests/test_install.py:226: AssertionError
+install-write-truncates: exit 1; tests/test_install.py:237: AssertionError
+status-missing-passes: exit 1; tests/test_install.py:293: AssertionError
+status-by-header: exit 1; tests/test_install.py:302: AssertionError
+status-python-unchecked: exit 1; tests/test_install.py:311: AssertionError
+status-hookspath-ignored: exit 1; tests/test_install.py:319: AssertionError
+status-mode-unchecked: exit 1; tests/test_install.py:328: AssertionError
+hook-not-yet-silent: exit 1; tests/test_install.py:363: AssertionError
+hook-not-yet-blocks: exit 1; tests/test_install.py:363: AssertionError
+hook-not-yet-from-rules: exit 1; tests/test_install.py:381: AssertionError
+main-unguarded: exit 1; tests/test_install.py:396: AssertionError
+timing-hook-exit-ignored: exit 0; not at an assertion: no error line
+mutants-shared-copy: exit 1; tests/test_tools.py:184: AssertionError
+status-text-compare: exit 1; tests/test_install.py:343: AssertionError
+install-probe-off: exit 1; tests/test_install.py:247: AssertionError
+status-probe-off: exit 1; tests/test_install.py:353: AssertionError
+hook-no-double-dash: exit 1; tests/test_install.py:408: AssertionError
+timing-hook-output-unchecked: exit 1; tests/test_timing.py:51: AssertionError
+install-worktrees-fail-open: exit 1; tests/test_install.py:258: AssertionError
+install-written-executable: exit 1; tests/test_install.py:276: AssertionError
+mutants: 32; each at an assertion of its own case: 31
+exit: 1
+
+### 9. No file outside docs/ names the reserve's folder: git grep -n -I -e 'privacy-kit/reserve' -e 'share/privacy-kit' -- . ':!docs' (exit 1 is no match)
+exit: 1
+
+### 10. The corpus, as downloaded: .venv/bin/python tools/corpus.py check
+corpus: 3 repositories; 16268 files; all match
+exit: 0
+
+### 11. The limits of 2.3, measured, with the installed hook run by a pip-less venv whose .pth points at src/ (tests/venvs.py), the pinned installation's stand-in: .venv/bin/python tools/timing.py --python <a venv's python>
+detectors: the tests' own (canary, marker, stall): the kit has no rule until P4
+a commit of 10 files: 0.123 s, exit 0; limit 1 s: within
+a commit of 1000 files: 0.278 s, exit 0; limit 10 s: within
+the trap: 2.125 s, exit 3; limit 5 s: within
+the largest file: 115199 bytes, of 168; limit 1048576 bytes: within
+the slowest search: 0.000 s, in this process; limit 2 s: within
+the installed hook: 0.039 s, exit 0; limit 1 s: within
+timing: 6 measures; within their limits: 6
+exit: 0
+
+### 12. The size against the expectation's estimate: a script of the orchestrator's (size_check.py)
+src/privacy_kit/cli.py: 23 added, against 25 to 40
+src/privacy_kit/install.py: 163 added, against 85 to 120
+tests/test_install.py and tests/venvs.py: 423 added, against 235 to 390
+tests/test_timing.py: 25 added, against 12 to 20
+tests/test_tools.py: 23 added, against 15 to 25
+tools/mutants.json: 66 added, against 50 to 59
+tools/mutants.py: 19 added, against 10 to 15
+tools/timing.py: 33 added, against 15 to 25
+in all: 775 added, against 420 to 651, 445 to 691 with the note of 20:31 (decision 51), and 766 to 826 with the note of 20:51 (the reviewer); ceiling 976; within the last range: True; within the ceiling: True
+exit: 0
+
+
+# P3: the acceptance a fourth time, on the final tree (the note of 21:01), from 2026-11-24 21:02:04, by date, on the staged tree (the root and the home folder not shown)
+
+### 1. The suite: .venv/bin/python -m pytest -q -p no:cacheprovider
+...................................................                      [100%]
+339 passed in 47.90s
+exit: 0
+
+### 2. No test passes with every imported function returning None: .venv/bin/python tools/none_check.py
+functions rewritten: 158; tests run: 339; tests still passing: 0
+exit: 0
+
+### 3. The proof: .venv/bin/python tools/masked_proof.py
+PASS
+exit: 0
+
+### 4. The whole list of mutants: .venv/bin/python tools/mutants.py
+exit-review-wins: killed
+finding-per-type: killed
+finding-per-hit: killed
+line-from-zero: killed
+line-by-splitlines: killed
+path-not-scanned: killed
+content-line-raw-path: killed
+review-line-raw-path: killed
+path-hits-not-merged: killed
+no-rule-is-clean: killed
+invalid-utf8-replaced: killed
+unreadable-skipped: killed
+clean-not-zero: killed
+output-shows-the-line: killed
+masked-repr-shows-value: killed
+masked-is-str: killed
+masked-pickles: killed
+pytest-rewrites-asserts: killed
+pytest-long-tracebacks: killed
+proof-without-control: killed
+check-tests-misses-deleted: killed
+check-tests-misses-weakened: killed
+check-tests-misses-skip: killed
+check-tests-empty-passes: killed
+mutants-error-counts-as-killed: killed
+mutants-writes-bytecode: killed
+mutants-prefix-shared: killed
+mutants-reads-bytecode-beside-source: killed
+kit-entry-point-wrong: killed
+none-check-rewrites-nothing: killed
+none-check-ignores-passes: killed
+none-check-empty-passes: killed
+none-check-no-test-passes: killed
+mutants-runs-a-broken-mutant: killed
+cpf-weights-from-left: killed
+cpf-ten-as-one: killed
+cpf-second-without-first: killed
+cnpj-second-first-weights: killed
+cnpj-low-remainder: killed
+cnpj-letters-from-ten: killed
+ddd-drops-one: killed
+phone-nine-from-seven: killed
+datetime-year-floor: killed
+datetime-year-ceiling: killed
+cpf-equal-passes: killed
+phone-shaped-any-third: killed
+edge-free-no-windows: killed
+edge-free-no-runs: killed
+planted-cpf-wrong-digit: killed
+planted-cnpj-wrong-digit: killed
+planted-alnum-lowercase: killed
+planted-plain-value: killed
+planted-line-off-by-one: killed
+planted-word-dropped: killed
+planted-word-everywhere: killed
+planted-bare-glued: killed
+planted-datetime-cnpj: killed
+planted-aws-seventeen: killed
+planted-trailer-case: killed
+planted-body-unchecked: killed
+planted-small-big-file: killed
+planted-identity-listed: killed
+planted-unseeded: killed
+clean-id-valid-digit: killed
+clean-id-phone-shaped: killed
+clean-alnum-valid-digit: killed
+clean-timestamps-no-valid: killed
+clean-noise-unchecked: killed
+clean-container-case: killed
+clean-email-unreserved: killed
+clean-unseeded: killed
+freeze-skips-a-file: killed
+freeze-ignores-a-change: killed
+freeze-missing-passes: killed
+freeze-empty-passes: killed
+counts-skips-a-place: killed
+counts-prints-a-value: killed
+counts-no-freeze: killed
+freeze-ignores-the-list: killed
+citations-empty-list-passes: killed
+citations-exit-ignores-a-fail: killed
+citations-unknown-type-passes: killed
+citations-empty-field-passes: killed
+citations-empty-where-passes: killed
+citations-unconfined: killed
+citations-no-resolve: killed
+repository-anywhere: killed
+repository-window-wide: killed
+repository-squashed: killed
+page-whole-document: killed
+page-beside-main: killed
+page-needs-main: killed
+page-flat-skip: killed
+page-any-type: killed
+page-any-scheme: killed
+page-no-size: killed
+page-whitespace-exact: killed
+record-first-match: killed
+record-unconfined: killed
+number-first-match: killed
+number-ignores-exit: killed
+number-any-tool: killed
+number-any-groups: killed
+number-no-time: killed
+citations-missing-value-passes: killed
+page-no-time: killed
+reader-stdlib-after-folder: killed
+reader-shows-the-generator: killed
+reader-writes-bytecode: killed
+reader-cwd-is-folder: killed
+reader-error-without-class: killed
+reader-repeated-ids-pass: killed
+reader-ignores-wrapper: killed
+reader-no-time: killed
+reader-keys-subset: killed
+reader-id-any: killed
+reader-rule-any: killed
+reader-near-miss-any: killed
+reader-data-any: killed
+reader-validate-skips-paths: killed
+reader-repeat-by-case: killed
+reader-identity-any: killed
+reader-tag-any: killed
+reader-terms-comments-pass: killed
+reader-one-branch-passes: killed
+reader-review-any-path: killed
+reader-empty-findings-pass: killed
+reader-unsorted-types: killed
+reader-type-any: killed
+reader-line-anywhere: killed
+reader-line-from-zero: killed
+reader-line-bool: killed
+reader-finding-path-any: killed
+reader-unmasked-data: killed
+reader-branch-fixed: killed
+reader-same-by-findings: killed
+reader-default-cleanup: killed
+reader-tag-default-cleanup: killed
+reader-tagger-is-committer: killed
+reader-committer-is-author: killed
+reader-no-default-identities: killed
+reader-default-identities-always: killed
+reader-autocrlf: killed
+reader-path-leaves: killed
+reader-path-into-git: killed
+reader-path-into-git-case: killed
+reader-path-empty-part: killed
+reader-terms-inside: killed
+reader-reads-global-config: killed
+reader-keeps-git-dir: killed
+corpus-by-name: killed
+corpus-one-topic: killed
+corpus-any-kind: killed
+corpus-python-at-half: killed
+corpus-any-license: killed
+corpus-stars-any: killed
+corpus-any-date: killed
+corpus-data-topic-passes: killed
+corpus-data-at-tenth: killed
+corpus-words-pass: killed
+corpus-paths-pass: killed
+corpus-size-any: killed
+corpus-truncated-passes: killed
+corpus-band-open-below: killed
+corpus-band-open-above: killed
+corpus-links-are-files: killed
+corpus-past-thirty: killed
+corpus-three-any-size: killed
+corpus-no-filter: killed
+corpus-links-extracted: killed
+corpus-keeps-modes: killed
+corpus-other-archive-passes: killed
+corpus-no-unpack-cap: killed
+corpus-by-the-reserve: killed
+corpus-only-inside: killed
+corpus-merges-into-old: killed
+corpus-check-ignores-change: killed
+corpus-check-empty-passes: killed
+download-any-sha: killed
+download-sha-any-case: killed
+download-failure-unnamed: killed
+corpus-api-page-cap: killed
+engine-child-per-file: killed
+engine-timeout-wide: killed
+engine-timeout-passes: killed
+engine-no-restart: killed
+engine-failure-passes: killed
+engine-death-passes: killed
+engine-stalled-path-shown: killed
+engine-path-with-content: killed
+engine-child-left-alive: killed
+size-limit-off: killed
+size-limit-inclusive: killed
+size-ceiling-off: killed
+binary-off: killed
+binary-window-wide: killed
+binary-window-narrow: killed
+review-unread-read: killed
+review-no-way-out: killed
+invalid-utf8-review: killed
+latin1-with-nul: killed
+shown-control-raw: killed
+shown-backslash-raw: killed
+shown-format-raw: killed
+shown-escape-first: killed
+shown-c0-only: killed
+path-name-by-name: killed
+commit-working-folder: killed
+commit-deleted-read: killed
+commit-symlink-skipped: killed
+commit-path-replaced: killed
+commit-size-read: killed
+commit-gitlink-read: killed
+commit-relative: killed
+exception-any-path: killed
+exception-any-type: killed
+exception-any-excerpt: killed
+exception-content-only: killed
+exception-review-any-bytes: killed
+exception-review-lifts-findings: killed
+exceptions-malformed-ignored: killed
+exceptions-unknown-key: killed
+exceptions-short-sha256: killed
+exceptions-working-folder: killed
+timing-ignores-limit: killed
+engine-path-failure-as-time: killed
+engine-child-output-shown: killed
+engine-start-timed: killed
+commit-submodules-hidden: killed
+commit-retyped-skipped: killed
+exceptions-deep-crash: killed
+install-overwrites: killed
+install-partial: killed
+install-follows-a-link: killed
+install-hookspath-ignored: killed
+install-hookspath-local-only: killed
+install-inside-allowed: killed
+install-toplevel-only: killed
+hook-python-unquoted: killed
+install-folder-local: killed
+hook-cwd-first: killed
+hook-env-read: killed
+hook-no-python-check: killed
+install-no-chmod: killed
+install-write-truncates: killed
+status-missing-passes: killed
+status-by-header: killed
+status-python-unchecked: killed
+status-hookspath-ignored: killed
+status-mode-unchecked: killed
+hook-not-yet-silent: killed
+hook-not-yet-blocks: killed
+hook-not-yet-from-rules: killed
+main-unguarded: killed
+timing-hook-exit-ignored: killed
+mutants-shared-copy: killed
+status-text-compare: killed
+install-probe-off: killed
+status-probe-off: killed
+hook-no-double-dash: killed
+timing-hook-output-unchecked: killed
+install-worktrees-fail-open: killed
+install-written-executable: killed
+mutants: 263; killed by their case: 263
+exit: 0
+
+### 5. The freeze: .venv/bin/python tools/freeze.py --check, and shasum -a 256 -c evaluation/frozen.sha256
+frozen: 5 files; all match
+exit: 0
+evaluation/clean.py: OK
+evaluation/digits.py: OK
+evaluation/filler.py: OK
+evaluation/masked.py: OK
+evaluation/planted.py: OK
+exit: 0
+
+### 6. The check of deleted tests, from 9a36266 to the staged step's tree, 0cb8e9379399ccb2bdfb7e88d96b1265205a261d (git write-tree): .venv/bin/python tools/check_tests.py 9a36266 0cb8e9379399ccb2bdfb7e88d96b1265205a261d
+tests: 198 before, 235 after
+exit: 0
+
+### 7. The size, outside docs/, lines added, staged against 9a36266: git diff --cached --numstat 9a36266 -- . ':!docs'
+23	1	src/privacy_kit/cli.py
+163	0	src/privacy_kit/install.py
+408	0	tests/test_install.py
+28	1	tests/test_timing.py
+23	0	tests/test_tools.py
+15	0	tests/venvs.py
+66	3	tools/mutants.json
+19	7	tools/mutants.py
+33	8	tools/timing.py
+in all: 778 lines added, 20 deleted, in 9 files
+
+### 8. Each new mutant's kill, by its reason: in a throwaway copy, the mutant applied and its case run with --tb=line, the failure's line of the test
+(a script of the orchestrator's, outside the repository, each mutant in a fresh copy of its own, decision 51: the mutants from the 232nd)
+install-overwrites: exit 1; tests/test_install.py:123: AssertionError
+install-partial: exit 1; tests/test_install.py:125: AssertionError
+install-follows-a-link: exit 1; tests/test_install.py:131: AssertionError
+install-hookspath-ignored: exit 1; tests/test_install.py:138: AssertionError
+install-hookspath-local-only: exit 1; tests/test_install.py:145: AssertionError
+install-inside-allowed: exit 1; tests/test_install.py:163: AssertionError
+install-toplevel-only: exit 1; tests/test_install.py:172: AssertionError
+hook-python-unquoted: exit 1; tests/test_install.py:180: AssertionError
+install-folder-local: exit 1; tests/test_install.py:93: AssertionError
+hook-cwd-first: exit 1; tests/test_install.py:204: AssertionError
+hook-env-read: exit 1; tests/test_install.py:212: AssertionError
+hook-no-python-check: exit 1; tests/test_install.py:220: AssertionError
+install-no-chmod: exit 1; tests/test_install.py:226: AssertionError
+install-write-truncates: exit 1; tests/test_install.py:237: AssertionError
+status-missing-passes: exit 1; tests/test_install.py:293: AssertionError
+status-by-header: exit 1; tests/test_install.py:302: AssertionError
+status-python-unchecked: exit 1; tests/test_install.py:311: AssertionError
+status-hookspath-ignored: exit 1; tests/test_install.py:319: AssertionError
+status-mode-unchecked: exit 1; tests/test_install.py:328: AssertionError
+hook-not-yet-silent: exit 1; tests/test_install.py:363: AssertionError
+hook-not-yet-blocks: exit 1; tests/test_install.py:363: AssertionError
+hook-not-yet-from-rules: exit 1; tests/test_install.py:381: AssertionError
+main-unguarded: exit 1; tests/test_install.py:396: AssertionError
+timing-hook-exit-ignored: exit 1; tests/test_timing.py:47: AssertionError
+mutants-shared-copy: exit 1; tests/test_tools.py:184: AssertionError
+status-text-compare: exit 1; tests/test_install.py:343: AssertionError
+install-probe-off: exit 1; tests/test_install.py:247: AssertionError
+status-probe-off: exit 1; tests/test_install.py:353: AssertionError
+hook-no-double-dash: exit 1; tests/test_install.py:408: AssertionError
+timing-hook-output-unchecked: exit 1; tests/test_timing.py:54: AssertionError
+install-worktrees-fail-open: exit 1; tests/test_install.py:258: AssertionError
+install-written-executable: exit 1; tests/test_install.py:276: AssertionError
+mutants: 32; each at an assertion of its own case: 32
+exit: 0
+
+### 9. No file outside docs/ names the reserve's folder: git grep -n -I -e 'privacy-kit/reserve' -e 'share/privacy-kit' -- . ':!docs' (exit 1 is no match)
+exit: 1
+
+### 10. The corpus, as downloaded: .venv/bin/python tools/corpus.py check
+corpus: 3 repositories; 16268 files; all match
+exit: 0
+
+### 11. The limits of 2.3, measured, with the installed hook run by a pip-less venv whose .pth points at src/ (tests/venvs.py), the pinned installation's stand-in: .venv/bin/python tools/timing.py --python <a venv's python>
+detectors: the tests' own (canary, marker, stall): the kit has no rule until P4
+a commit of 10 files: 0.128 s, exit 0; limit 1 s: within
+a commit of 1000 files: 0.281 s, exit 0; limit 10 s: within
+the trap: 2.129 s, exit 3; limit 5 s: within
+the largest file: 115199 bytes, of 168; limit 1048576 bytes: within
+the slowest search: 0.000 s, in this process; limit 2 s: within
+the installed hook: 0.039 s, exit 0; limit 1 s: within
+timing: 6 measures; within their limits: 6
+exit: 0
+
+### 12. The size against the expectation's estimate: a script of the orchestrator's (size_check.py)
+src/privacy_kit/cli.py: 23 added, against 25 to 40
+src/privacy_kit/install.py: 163 added, against 85 to 120
+tests/test_install.py and tests/venvs.py: 423 added, against 235 to 390
+tests/test_timing.py: 28 added, against 12 to 20
+tests/test_tools.py: 23 added, against 15 to 25
+tools/mutants.json: 66 added, against 50 to 59
+tools/mutants.py: 19 added, against 10 to 15
+tools/timing.py: 33 added, against 15 to 25
+in all: 778 added, against 420 to 651, 445 to 691 with the note of 20:31 (decision 51), and 766 to 826 with the note of 20:51 (the reviewer); ceiling 976; within the last range: True; within the ceiling: True
+exit: 0

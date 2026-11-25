@@ -4,9 +4,12 @@ Runs `kit commit` as a process, from its start to its end, in a temporary reposi
 commit of 10 files and one of 1,000, made of the kit's own files, and on the trap alone; and, on
 the kit's own files, the largest against the size limit and the slowest search, in this process,
 against the time limit. Each against the limit 2.3 said beforehand; exits 1 past any. The kit has
-no rule until P4, so the detectors are the tests' own; P4 and P5 run it with their rules. Prints
-only times, counts and exit codes.
-Usage: python tools/timing.py [--small] [--limits TEN THOUSAND TRAP]
+no rule until P4, so the detectors are the tests' own; P4 and P5 run it with their rules. With
+--python, it also times the pre-commit hook as the hooks run it, `<python> -I -m privacy_kit hook
+pre-commit`, on the small commit, against that commit's limit, since a hook's start is part of every
+commit; the hook must pass (P3's expectation; P2's reviewer, R-08 c). Prints only times, counts and
+exit codes.
+Usage: python tools/timing.py [--small] [--limits TEN THOUSAND TRAP] [--python PYTHON]
 """
 import argparse
 import os
@@ -34,15 +37,32 @@ def own_files():
         part in SKIP or part.endswith(".egg-info") for part in path.relative_to(ROOT).parts))
 
 
+def staged(folder, files):
+    """A new repository in the folder, with these (name, bytes) staged."""
+    subprocess.run(["git", "-c", "init.defaultBranch=main", "init", "-q", folder], check=True)
+    for name, data in files:
+        (Path(folder) / name).parent.mkdir(parents=True, exist_ok=True)
+        (Path(folder) / name).write_bytes(data)
+    subprocess.run(["git", "-C", folder, "add", "-A"], check=True)
+
+
+def hook_time(python, files):
+    """The pre-commit hook run by this Python, as the hooks run it, on these files staged: its seconds, its
+    exit code, and whether the kit ran, by a line of the kit's own on its output (P3's reviewer, R-05)."""
+    with tempfile.TemporaryDirectory() as folder:
+        staged(folder, files)
+        start = time.monotonic()
+        done = subprocess.run([python, "-I", "-m", "privacy_kit", "hook", "pre-commit", "--"], cwd=folder, capture_output=True)
+        seconds = time.monotonic() - start
+        said = (done.stdout + done.stderr).decode(errors="replace").splitlines()
+        return seconds, done.returncode, any(line.startswith(("privacy kit: pre-commit: ", "kit: ")) for line in said)
+
+
 def commit_time(files):
     """`kit commit` on these (name, bytes), staged in a new repository: its seconds, its exit code
     and its summary line, which says how many files it read."""
     with tempfile.TemporaryDirectory() as folder:
-        subprocess.run(["git", "-c", "init.defaultBranch=main", "init", "-q", folder], check=True)
-        for name, data in files:
-            (Path(folder) / name).parent.mkdir(parents=True, exist_ok=True)
-            (Path(folder) / name).write_bytes(data)
-        subprocess.run(["git", "-C", folder, "add", "-A"], check=True)
+        staged(folder, files)
         code = RUN.format(paths=[str(ROOT / "src"), str(ROOT / "tests"), str(ROOT)])
         start = time.monotonic()
         done = subprocess.run([sys.executable, "-c", code], cwd=folder, capture_output=True)
@@ -59,6 +79,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="timing")
     parser.add_argument("--small", action="store_true", help="2 and 5 files, for the tool's own tests")
     parser.add_argument("--limits", nargs=3, type=float, default=(1.0, 10.0, 5.0), metavar=("TEN", "THOUSAND", "TRAP"))
+    parser.add_argument("--python", help="also time the pre-commit hook run by this Python, as the hooks run it")
     args = parser.parse_args(argv)
     few, many = (2, 5) if args.small else (10, 1000)
     files = [(path.relative_to(ROOT).as_posix(), path.read_bytes()) for path in own_files()]
@@ -82,6 +103,10 @@ def main(argv=None):
                 detect(text)
             slowest = max(slowest, time.monotonic() - start)
     results.append(verdict("the slowest search", slowest, TIMEOUT, "s", ", in this process"))
+    if args.python:
+        seconds, code, ran = hook_time(args.python, files[:few])
+        within, line = verdict("the installed hook", seconds, args.limits[0], "s", f", exit {code}")
+        results.append((within and code == 0 and ran, line + ("; the hook did not pass" if code else "" if ran else "; it did not run the kit")))
     within = sum(ok for ok, _ in results)
     print("\n".join(["detectors: the tests' own (canary, marker, stall): the kit has no rule until P4"]
                     + [line for _, line in results] + [f"timing: {len(results)} measures; within their limits: {within}"]))

@@ -1,0 +1,289 @@
+[
+ {
+  "id": "C-01",
+  "type": "repository",
+  "file": "docs/method/P3/red.txt",
+  "line": 37,
+  "excerpt": "29 failed in"
+ },
+ {
+  "id": "C-02",
+  "type": "repository",
+  "file": "docs/method/P3/red.txt",
+  "line": 41,
+  "excerpt": "unrecognized arguments: --python"
+ },
+ {
+  "id": "C-03",
+  "type": "repository",
+  "file": "docs/method/P3/red.txt",
+  "line": 46,
+  "excerpt": "2 failed, 2 passed"
+ },
+ {
+  "id": "C-04",
+  "type": "repository",
+  "file": "docs/method/P3/red.txt",
+  "line": 51,
+  "excerpt": "298 passed"
+ },
+ {
+  "id": "C-05",
+  "type": "repository",
+  "file": "docs/method/P3/red.txt",
+  "line": 55,
+  "excerpt": "kit install: exit 2; its last line: kit: error: argument mode: invalid choice: 'install' (choose from scan, commit)"
+ },
+ {
+  "id": "C-06",
+  "type": "repository",
+  "file": "docs/method/P3/red.txt",
+  "line": 56,
+  "excerpt": "kit status: exit 2; its last line: kit: error: argument mode: invalid choice: 'status' (choose from scan, commit)"
+ },
+ {
+  "id": "C-07",
+  "type": "repository",
+  "file": "docs/method/P3/red.txt",
+  "line": 57,
+  "excerpt": "kit hook pre-commit: exit 2; its last line: kit: error: argument mode: invalid choice: 'hook' (choose from scan, commit)"
+ },
+ {
+  "id": "C-08",
+  "type": "repository",
+  "file": "docs/method/P3/red.txt",
+  "line": 59,
+  "excerpt": "No module named 'privacy_kit.install'"
+ },
+ {
+  "id": "C-09",
+  "type": "repository",
+  "file": "docs/method/P3/red.txt",
+  "line": 63,
+  "excerpt": "1 failed in"
+ },
+ {
+  "id": "C-10",
+  "type": "repository",
+  "file": "docs/method/P3/red.txt",
+  "line": 67,
+  "excerpt": "six: survived"
+ },
+ {
+  "id": "C-11",
+  "type": "repository",
+  "file": "docs/method/P3/red.txt",
+  "line": 68,
+  "excerpt": "ten: survived"
+ },
+ {
+  "id": "C-12",
+  "type": "repository",
+  "file": "docs/method/P3/red-review.txt",
+  "line": 20,
+  "excerpt": "8 failed, 1 passed"
+ },
+ {
+  "id": "C-13",
+  "type": "repository",
+  "file": "docs/method/P3/red-review.txt",
+  "line": 11,
+  "excerpt": "PASSED tests/test_install.py::test_a_hook_that_appears_while_installing_is_not_overwritten"
+ },
+ {
+  "id": "C-14",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 258,
+  "excerpt": "hook-env-read: killed by another case"
+ },
+ {
+  "id": "C-15",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 272,
+  "excerpt": "mutants: 255; killed by their case: 254"
+ },
+ {
+  "id": "C-16",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 309,
+  "excerpt": "install-folder-local: exit 1; not at an assertion"
+ },
+ {
+  "id": "C-17",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 989,
+  "excerpt": "timing-hook-exit-ignored: error (its excerpt occurs 0 times)"
+ },
+ {
+  "id": "C-18",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 998,
+  "excerpt": "mutants: 263; killed by their case: 262"
+ },
+ {
+  "id": "C-19",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1099,
+  "excerpt": "339 passed"
+ },
+ {
+  "id": "C-20",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1103,
+  "excerpt": "functions rewritten: 158; tests run: 339; tests still passing: 0"
+ },
+ {
+  "id": "C-21",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1107,
+  "excerpt": "PASS"
+ },
+ {
+  "id": "C-22",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1374,
+  "excerpt": "mutants: 263; killed by their case: 263"
+ },
+ {
+  "id": "C-23",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1437,
+  "excerpt": "mutants: 32; each at an assertion of its own case: 32"
+ },
+ {
+  "id": "C-24",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1378,
+  "excerpt": "frozen: 5 files; all match"
+ },
+ {
+  "id": "C-25",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1388,
+  "excerpt": "tests: 198 before, 235 after"
+ },
+ {
+  "id": "C-26",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1401,
+  "excerpt": "in all: 778 lines added, 20 deleted, in 9 files"
+ },
+ {
+  "id": "C-27",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1444,
+  "excerpt": "corpus: 3 repositories; 16268 files; all match"
+ },
+ {
+  "id": "C-28",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1449,
+  "excerpt": "a commit of 10 files: 0.128 s, exit 0; limit 1 s: within"
+ },
+ {
+  "id": "C-29",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1450,
+  "excerpt": "a commit of 1000 files: 0.281 s, exit 0; limit 10 s: within"
+ },
+ {
+  "id": "C-30",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1451,
+  "excerpt": "the trap: 2.129 s, exit 3; limit 5 s: within"
+ },
+ {
+  "id": "C-31",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1454,
+  "excerpt": "the installed hook: 0.039 s, exit 0; limit 1 s: within"
+ },
+ {
+  "id": "C-32",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1455,
+  "excerpt": "timing: 6 measures; within their limits: 6"
+ },
+ {
+  "id": "C-33",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1460,
+  "excerpt": "src/privacy_kit/install.py: 163 added, against 85 to 120"
+ },
+ {
+  "id": "C-34",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1459,
+  "excerpt": "src/privacy_kit/cli.py: 23 added, against 25 to 40"
+ },
+ {
+  "id": "C-35",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1466,
+  "excerpt": "tools/timing.py: 33 added, against 15 to 25"
+ },
+ {
+  "id": "C-36",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1461,
+  "excerpt": "tests/test_install.py and tests/venvs.py: 423 added, against 235 to 390"
+ },
+ {
+  "id": "C-37",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1462,
+  "excerpt": "tests/test_timing.py: 28 added, against 12 to 20"
+ },
+ {
+  "id": "C-38",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1463,
+  "excerpt": "tests/test_tools.py: 23 added, against 15 to 25"
+ },
+ {
+  "id": "C-39",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1464,
+  "excerpt": "tools/mutants.json: 66 added, against 50 to 59"
+ },
+ {
+  "id": "C-40",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1465,
+  "excerpt": "tools/mutants.py: 19 added, against 10 to 15"
+ },
+ {
+  "id": "C-41",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1467,
+  "excerpt": "in all: 778 added, against 420 to 651, 445 to 691 with the note of 20:31 (decision 51), and 766 to 826 with the note of 20:51 (the reviewer); ceiling 976; within the last range: True; within the ceiling: True"
+ }
+]
