@@ -404,5 +404,173 @@
   "file": "docs/method/P5/mutants-moved.txt",
   "line": 22,
   "excerpt": "mutants: 21; killed by their case: 21"
+ },
+ {
+  "id": "C-59",
+  "type": "repository",
+  "file": "docs/method/P5/red-review.txt",
+  "line": 36,
+  "excerpt": "9 failed, 13 passed"
+ },
+ {
+  "id": "C-60",
+  "type": "repository",
+  "file": "docs/method/P5/red-review.txt",
+  "line": 15,
+  "excerpt": "3 failed, 2 passed"
+ },
+ {
+  "id": "C-61",
+  "type": "repository",
+  "file": "docs/method/P5/red-review.txt",
+  "line": 40,
+  "excerpt": "stamp_cnpj-line-shipped: n 13056; the gate on 4n: exit 3, in review 2, 2.04 s"
+ },
+ {
+  "id": "C-62",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 777,
+  "excerpt": "766 passed in 143.01s"
+ },
+ {
+  "id": "C-63",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 5,
+  "excerpt": "737 passed in 94.93s"
+ },
+ {
+  "id": "C-64",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 781,
+  "excerpt": "tests run: 760; tests still passing: 0"
+ },
+ {
+  "id": "C-65",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 795,
+  "excerpt": "tests: 397 before, 403 after"
+ },
+ {
+  "id": "C-66",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 849,
+  "excerpt": "kit: clean: 233 files"
+ },
+ {
+  "id": "C-67",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 863,
+  "excerpt": "a commit of 1000 files: 3.351 s, exit 0; limit 10 s: within"
+ },
+ {
+  "id": "C-68",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 1142,
+  "excerpt": "mutants: 244; killed by their case: 244"
+ },
+ {
+  "id": "C-69",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 1164,
+  "excerpt": "mutants: 18; each at an assertion of its own case: 18"
+ },
+ {
+  "id": "C-70",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 875,
+  "excerpt": "in review 0, 0.36 s"
+ },
+ {
+  "id": "C-71",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 885,
+  "excerpt": "in review 0, 0.77 s"
+ },
+ {
+  "id": "C-72",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 883,
+  "excerpt": "growth 3.91"
+ },
+ {
+  "id": "C-73",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 889,
+  "excerpt": "growth 4.30"
+ },
+ {
+  "id": "C-74",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 885,
+  "excerpt": "slack of the 4n search against 2 s: 1.34 s"
+ },
+ {
+  "id": "C-75",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 875,
+  "excerpt": "slack of the 4n search against 2 s: 1.73 s"
+ },
+ {
+  "id": "C-76",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 1171,
+  "excerpt": "grouping 0.283 -> 4.601 s, growth 13.81"
+ },
+ {
+  "id": "C-77",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 1171,
+  "excerpt": "exit 1, in review 0, 4.86 s"
+ },
+ {
+  "id": "C-78",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 1173,
+  "excerpt": "growth 8.88"
+ },
+ {
+  "id": "C-79",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 799,
+  "excerpt": "the step, against 02a06ea: 1916 lines added"
+ },
+ {
+  "id": "C-80",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 807,
+  "excerpt": "the fixes, against 2433a9f: 192 lines added"
+ },
+ {
+  "id": "C-81",
+  "type": "repository",
+  "file": "docs/method/P5/close-checks.txt",
+  "line": 11,
+  "excerpt": "203,473 tokens, over the estimate's top, 240,575: 0.85 times"
+ },
+ {
+  "id": "C-82",
+  "type": "repository",
+  "file": "docs/method/P5/reviewer-launch.txt",
+  "line": 29,
+  "excerpt": "the estimate: 160,383 to 240,575 tokens"
  }
 ]

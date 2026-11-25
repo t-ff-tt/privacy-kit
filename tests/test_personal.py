@@ -589,6 +589,12 @@ def test_an_address_in_a_path(here, capsys):  # EM8
     assert scan(capsys, [(f"d/{address(rng('EM8'))}/x.txt", "a line\n")]) == found("d/[email]/x.txt: in the path: email")
 
 
+@pytest.mark.parametrize("after_the_host", ["?email=", "#"], ids=["query", "fragment"])
+def test_an_address_after_a_urls_authority_blocks(here, capsys, after_the_host):  # EM9, the blind reviewer's R-03
+    g = rng("EM9" + after_the_host)  # a URL with no path: its authority ends at ? or #, so the @ after them is no user's
+    assert one(capsys, "link https:" + f"//{word(g)}.com.br{after_the_host}{address(g)}\n") == found("a.txt:1: email")
+
+
 # home_path
 
 def home(g, form):

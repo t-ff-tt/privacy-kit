@@ -11,7 +11,7 @@ import datetime
 import re
 import unicodedata
 
-from privacy_kit.findings import Hit
+from privacy_kit.findings import Hit, Lines
 
 WORD_REQUIRED = False  # the branch the corpus measure picked (docs/method/P5/corpus-measure.txt; decision 56)
 DDDS = frozenset(str(n) for n in (*range(11, 20), 21, 22, 24, 27, 28, *range(31, 36), 37, 38, *range(41, 50), 51,
@@ -26,7 +26,7 @@ PHONE = re.compile(LEFT + r"(?:\+55[ -]?(?:\((?P<a>\d\d)\) ?|(?P<b>\d\d)[ -]?)|\
                    r"(?P<number>(?:[6-9] ?\d{4}|[2-6]\d{3})[ -]?\d{4})" + RIGHT)
 GLUED = re.compile(LEFT + r"55(?P<ddd>\d\d)(?P<number>9\d{8}|[2-6]\d{7})" + RIGHT)
 EMAIL = re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@(?P<domain>(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,})(?![\w-])")
-URL_USER = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://[^\s/@\"'`<>]*@")  # its last character, the user's @
+URL_USER = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://[^\s/?#@\"'`<>]*@")  # the user's @, before the authority ends
 RESERVED_NAMES, RESERVED_TOPS = ("example.com", "example.net", "example.org"), ("test", "example", "invalid", "localhost")
 SSH_PATH = re.compile(r":\S")
 NAME = r"\w[\w.@+-]*"  # a placeholder (<, $, %, {) is no name
@@ -128,19 +128,19 @@ class Context:
     column's header, the file's first line (doubts 1 and 2)."""
 
     def __init__(self, text, place, path):
-        self.text, self.lines, self.header = text, {}, None
+        self.text, self.lines, self.header, self.positions = text, {}, None, Lines(text)
         name = path.rsplit("/", 1)[-1].lower()
         if place == "content" and name.endswith((".csv", ".tsv")):
             first = text.split("\n", 1)[0]
             self.separator = "\t" if name.endswith(".tsv") else ";" if first.count(";") > first.count(",") else ","
             cuts = [-1, *separators(first, self.separator), len(first)]
             self.header = [first[cuts[n] + 1:cuts[n + 1]] for n in range(len(cuts) - 1)]
+            self.header_labels = [{WORDS[word] for _, _, word in words(cell)} for cell in self.header]  # each cell's, once (R-02)
 
     def line(self, at):
-        start = self.text.rfind("\n", 0, at) + 1
+        start, end = self.positions.span(at)  # by the one place that finds a line (R-01), never a scan back per value
         if start not in self.lines:
-            end = self.text.find("\n", at)
-            line = self.text[start:len(self.text) if end < 0 else end]
+            line = self.text[start:end]
             found = words(line)
             self.lines[start] = ([s for s, _, _ in found], found, separators(line, self.separator) if self.header else [])
         return start, self.lines[start]
@@ -153,7 +153,7 @@ class Context:
         if self.header is not None and start > 0:
             column = bisect.bisect_left(cuts, begin)
             if column < len(self.header):
-                near |= {WORDS[word] for _, _, word in words(self.header[column])}
+                near |= self.header_labels[column]
         return near
 
 

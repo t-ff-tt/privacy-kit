@@ -38,10 +38,27 @@ def line_starts(text):
     return [0, *(m.end() for m in re.finditer("\n", text))]
 
 
+class Lines:
+    """A text's lines, their starts computed once: the one place that says which line holds a position, for the findings,
+    the context word and the corpus tool (P2's reviewer, R-04; P5's reviewer, R-01)."""
+
+    def __init__(self, text):
+        self.text, self.starts = text, line_starts(text)
+
+    def number(self, at):
+        """The number of the line that holds `at`, from 1, by bisection over the starts."""
+        return bisect.bisect_right(self.starts, at)
+
+    def span(self, at):
+        """Where the line that holds `at` starts and ends, its \\n left out."""
+        n = self.number(at)
+        return self.starts[n - 1], self.starts[n] - 1 if n < len(self.starts) else len(self.text)
+
+
 def content_findings(shown, text, hits):
-    starts, grouped = line_starts(text), {}
+    lines, grouped = Lines(text), {}
     for hit in hits:
-        grouped.setdefault((bisect.bisect_right(starts, hit.start),), set()).add(hit.type)  # the key of one finding: its line
+        grouped.setdefault((lines.number(hit.start),), set()).add(hit.type)  # the key of one finding: its line
     return [Finding("content", shown, key[0], tuple(sorted(types))) for key, types in sorted(grouped.items())]
 
 

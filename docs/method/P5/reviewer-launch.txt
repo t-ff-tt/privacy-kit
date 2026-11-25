@@ -1,0 +1,29 @@
+# P5: the blind reviewer's launch, from 2026-11-25 19:05:21, by date (paths outside the repository shown as <scratch>)
+
+## The patch: git diff --binary 02a06ea 2433a9f (the step's commit against its start commit), into <scratch>/p5.patch
+sha256: 47e1bd81bbcd4e272b4a43cc1b269cc094dfbcb3f77f22185f92b69fb9aa7b7a
+bytes: 263227
+
+## The worktree: git worktree add --detach <scratch>/p5-review 02a06ea; git apply --check of the patch there
+02a06ea165eec225bf2c01a6b64399ac0071a092
+apply --check: ok
+
+## The expected cost, from the bytes the brief lists: a script of the orchestrator's (reviewer_cost.py)
+the brief: 11879 bytes
+the patch's code, tests, tools and evaluation (src/, tests/, tools/, evaluation/), by its hunks: 141183 bytes
+read whole beside the hunks: rules.py, test_rules.py, findings.py, engine.py: 33209 bytes
+the expectation, with its notes: 50680 bytes
+PLAN.md, 2.2: 12522 bytes
+DECISIONS.md, 53 and 56: 19811 bytes
+AGENTS.md, 4.3 and 1: 3101 bytes
+the red runs, the acceptance and the measure's verdict: 41212 bytes
+the report: 14108 bytes
+in all: 327705 bytes
+by the line: 160,312 tokens; the estimate: 160,312 to 240,467 tokens; the stop, 1.5 times the top: 360,701
+
+## The agent: one, Opus 5.5, effort high, passed explicitly; read only but its worktree and the tests' temporary folders; never kit install nor a hook nor a Git setting outside a test's own repository; never the real corpus; the ceiling 45 minutes, by date
+
+## After the owner's edit of the brief (the hunks read file by file, the report only after the findings), recomputed by the same script; the owner approved the launch at the estimate above
+the brief: 12118 bytes
+in all: 327944 bytes
+by the line: 160,383 tokens; the estimate: 160,383 to 240,575 tokens; the stop, 1.5 times the top: 360,862

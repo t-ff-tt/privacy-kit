@@ -1,0 +1,11 @@
+# P5's close: the mechanical checks, by script (AGENTS.md, 11.6), from 2026-11-25 20:46:56, by date (the home folder shown as <home>)
+
+## 1. The blind reviewer's cost, by a script over its transcript that prints only totals (session_tokens.py), against its launch's estimate (reviewer-launch.txt: 160,383 to 240,575 tokens, after the owner's edit of the brief)
+input_tokens: 80 tokens
+cache_creation_input_tokens: 196,970 tokens
+cache_read_input_tokens: 5,097,562 tokens
+output_tokens: 59,338 tokens
+assistant messages: 39; all four summed: 5,353,950 tokens
+the last message's four summed (the context at the end, as the agents' counts were read so far): 203,473 tokens
+tool calls: 41; from the first line to the last: 1157 s
+the context at its end, 203,473 tokens, over the estimate's top, 240,575: 0.85 times; over its low end, 160,383: 1.27 times; under the stop rule of 360,862: True (computed by this note's script)

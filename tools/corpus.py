@@ -14,7 +14,6 @@ Usage: python tools/corpus.py choose|download|check|measure|secrets [--api URL] 
 """
 import argparse
 import base64
-import bisect
 import datetime
 import hashlib
 import json
@@ -257,14 +256,14 @@ def files_of(manifest, folder):
 
 def searched(engine, name, text):
     """A file's hits, path and content, as (place, line, type, form), or None when a search passed its limit or failed."""
-    from privacy_kit.findings import line_starts
+    from privacy_kit.findings import Lines
     found = []
     for place, item in (("path", name), ("content", text)):
         hits, failed = engine.search(item, place, name)
         if failed:
             return None
-        starts = line_starts(item)
-        found += [(place, bisect.bisect_right(starts, hit.start), hit.type, form(hit, item)) for hit in hits]
+        lines = Lines(item)  # the one place that finds a line (P5's reviewer, R-01)
+        found += [(place, lines.number(hit.start), hit.type, form(hit, item)) for hit in hits]
     return found
 
 

@@ -1,0 +1,42 @@
+== R-03, EM9: an address after a URL's authority, from 2026-11-25 20:03:52, by date, on the step's code (2433a9f) and the new cases only (the root and the home folder not shown)
+E   AssertionError
+E   AssertionError
+FAILED tests/test_personal.py::test_an_address_after_a_urls_authority_blocks[query]
+FAILED tests/test_personal.py::test_an_address_after_a_urls_authority_blocks[fragment]
+2 failed in 0.16s
+exit: 1
+== R-04, PW17 to PW20: the operators := and => (decision 60; PW20 a guard, which passes on the step's code), from 2026-11-25 20:18:26, by date, on src/privacy_kit/rules.py as the step committed it (2433a9f; the tree held R-03's fix in personal.py only) and the new cases only (the root and the home folder not shown)
+E   AssertionError
+E   AssertionError
+E   AssertionError
+FAILED tests/test_rules.py::test_a_colon_equals_assignment_blocks - Assertion...
+FAILED tests/test_rules.py::test_an_arrow_after_a_quoted_key_blocks - Asserti...
+FAILED tests/test_rules.py::test_an_arrow_after_a_symbol_blocks - AssertionError
+3 failed, 2 passed, 169 deselected in 0.27s
+exit: 1
+== R-01 and R-02, PF6: every rule linear in its hits, on personal.py's Context as the step committed it (the tree held R-03's one-line fix in personal.py, and R-04's in rules.py), from 2026-11-25 20:28:15, by date, on the step's code (2433a9f) and the new cases only (the root and the home folder not shown)
+E   AssertionError
+E   AssertionError
+E   AssertionError
+E   AssertionError
+E   AssertionError
+E   AssertionError
+E   AssertionError
+E   AssertionError
+E   AssertionError
+FAILED tests/test_rules.py::test_every_rule_is_linear_in_its_hits[bare_cpf-line-word]
+FAILED tests/test_rules.py::test_every_rule_is_linear_in_its_hits[bare_phone-line-word]
+FAILED tests/test_rules.py::test_every_rule_is_linear_in_its_hits[bare_cnpj-line-word]
+FAILED tests/test_rules.py::test_every_rule_is_linear_in_its_hits[stamp_cnpj-line-shipped]
+FAILED tests/test_rules.py::test_every_rule_is_linear_in_its_hits[stamp_cnpj-line-word]
+FAILED tests/test_rules.py::test_every_rule_is_linear_in_its_hits[bare_alnum_cnpj-line-word]
+FAILED tests/test_rules.py::test_every_rule_is_linear_in_its_hits[stamp_cnpj-header-shipped]
+FAILED tests/test_rules.py::test_every_rule_is_linear_in_its_hits[stamp_cnpj-header-word]
+FAILED tests/test_rules.py::test_every_rule_is_linear_in_its_hits[bare_cpf-header-word]
+9 failed, 13 passed, 174 deselected in 42.36s
+exit: 1
+-- the reason, by a probe of the orchestrator's (pf6_probe.py, in the session notes; counts and times only), on four of the nine (the summary line counts as one of the two lines in review):
+bare_cpf-line-word: n 16320; the gate on 4n: exit 3, in review 2, 2.04 s
+stamp_cnpj-line-shipped: n 13056; the gate on 4n: exit 3, in review 2, 2.04 s
+stamp_cnpj-header-shipped: n 9637; the gate on 4n: exit 3, in review 2, 2.04 s
+bare_cpf-header-word: n 10844; the gate on 4n: exit 3, in review 2, 2.04 s

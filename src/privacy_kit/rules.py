@@ -27,8 +27,9 @@ TOKENS = tuple(re.compile(EDGE + pattern) for pattern in (  # each vendor's pref
 TOKEN_MARKER = re.compile(r"(?i:example)|(.)\1{7}")  # a documentation marker, anywhere in the body
 KEYS = ("senha", "password", "passwd", "pwd", "token", "secret", "api_key", "apikey", "client_secret", "aws_secret_access_key",
         "secret_key")
-ASSIGNMENT = re.compile(r"(?<![\w.-])([\"']?)[\w.-]*?(?i:" + "|".join(KEYS) + r")\1[ \t]*[:=](?!=)[ \t]*"
-                        r"(?:([\"'])(?P<quoted>(?:(?!\2)[^\n])*)\2|(?P<bare>[^\s\"']+))")
+ASSIGNMENT = re.compile(r"(?<![\w.-])(?P<symbol>(?<=:))?(?P<kq>[\"']?)[\w.-]*?(?i:" + "|".join(KEYS) + r")(?P=kq)(?P<quoted_key>(?<=[\"']))?"
+                        r"[ \t]*(?::=|[:=](?![=>])|(?(quoted_key)=>|(?(symbol)=>|(?!))))[ \t]*"  # => only after a quoted key or a symbol (decision 60)
+                        r"(?:(?P<vq>[\"'])(?P<quoted>(?:(?!(?P=vq))[^\n])*)(?P=vq)|(?P<bare>[^\s\"']+))")
 PASSES = re.compile(r"\$(?:[A-Za-z_]\w*|\{[^}\n]*\}|\{\{[^}\n]*\}\})|\$\([^)\n]*\)|<[^<>\n]*>|(.)\1*|(?i:x+)|(?i:changeme|change-me)"
                     r"|(?i:your[-_. ](?:[A-Za-z0-9]+[-_. ])*?(?:password|token|key|secret)(?:[-_. ]here)?)")  # words with no separator in them: one split
 CONFIGURATION = (".ini", ".yaml", ".yml", ".toml", ".properties", ".conf")

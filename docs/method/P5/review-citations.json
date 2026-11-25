@@ -1,0 +1,79 @@
+[
+ {
+  "id": "R-01",
+  "type": "repository",
+  "file": "src/privacy_kit/personal.py",
+  "line": 140,
+  "excerpt": "start = self.text.rfind(\"\\n\", 0, at) + 1"
+ },
+ {
+  "id": "R-02",
+  "type": "repository",
+  "file": "src/privacy_kit/personal.py",
+  "line": 156,
+  "excerpt": "near |= {WORDS[word] for _, _, word in words(self.header[column])}"
+ },
+ {
+  "id": "R-03",
+  "type": "repository",
+  "file": "src/privacy_kit/personal.py",
+  "line": 29,
+  "excerpt": "URL_USER = re.compile(r\"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://[^"
+ },
+ {
+  "id": "R-04",
+  "type": "repository",
+  "file": "src/privacy_kit/rules.py",
+  "line": 30,
+  "excerpt": "[:=](?!=)"
+ },
+ {
+  "id": "R-05",
+  "type": "repository",
+  "file": "src/privacy_kit/rules.py",
+  "line": 31,
+  "excerpt": "(?P<bare>[^"
+ },
+ {
+  "id": "R-06",
+  "type": "repository",
+  "file": "src/privacy_kit/rules.py",
+  "line": 36,
+  "excerpt": ":(?P<password>[^"
+ },
+ {
+  "id": "R-07",
+  "type": "repository",
+  "file": "src/privacy_kit/personal.py",
+  "line": 27,
+  "excerpt": "GLUED = re.compile(LEFT + r\"55(?P<ddd>"
+ },
+ {
+  "id": "R-08",
+  "type": "repository",
+  "file": "tools/corpus.py",
+  "line": 292,
+  "excerpt": "why = why or (\"search\" if None in seen.values() else None)"
+ },
+ {
+  "id": "R-09",
+  "type": "repository",
+  "file": "src/privacy_kit/cli.py",
+  "line": 49,
+  "excerpt": "real = os.path.join(os.path.realpath(os.path.dirname(path)), os.path.basename(path))"
+ },
+ {
+  "id": "R-10",
+  "type": "repository",
+  "file": "tests/test_personal.py",
+  "line": 342,
+  "excerpt": "# quotes only in the rows: a split there shifts the column"
+ },
+ {
+  "id": "R-11",
+  "type": "repository",
+  "file": "src/privacy_kit/personal.py",
+  "line": 151,
+  "excerpt": "found[bisect.bisect_left(starts, begin - GAP - LONGEST)"
+ }
+]

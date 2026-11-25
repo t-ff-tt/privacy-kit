@@ -208,7 +208,7 @@ The order's reasons: the reserve comes before P0, so that its agent sees no code
 - **P6 and P7:** a commit made from inside a linked worktree, a `git commit -a` and a `git commit <path>`, end to end through the installed hook, and 2.9's line on what P3's case I10 validated, set to what it proves;
 - **P6 and P7:** the runner of the places that are not a file (the message and the trailers, the author, the committer and the terms at P6; the push and the tag at P7), proved by `tools/counts.py --kit` on the planted set, with 0 on the clean set, by the runner P9 will use;
 - **P6 and P7:** a Git error ends the kit with exit 4 and one line with no path, never a traceback with exit 1;
-- **P6, at its start, the owner's question:** `:=`, an assignment by index and a read's default value (`getenv` with a literal), each caught or on the list of what the kit does not catch;
+- **P6, at its start, the owner's question:** an assignment by index and a read's default value (`getenv` with a literal), each caught or on the list of what the kit does not catch (`:=` is caught from P5's reviewer, decision 60);
 - **before P9:** the runner tells a path finding's file by its position, never by the shown path, with a case of two files in one folder; and one sentence on whether the runner enters P9's freeze and what counts as running the reserve again;
 - **P7 (the CI):** the newest Python and a job on macOS, or the promise shrinks to what was measured;
 - **P10:** the script that writes every number of the README, of section 1 and of "How it was made", and the repository's About, from the recorded outputs;
@@ -350,6 +350,7 @@ The reserve's agent returned 19 doubts, each a question about a rule, in words, 
 
 - the deliberate bypass: `--no-verify`, which skips the three hooks; a text in base64, or obfuscated; a secret split over several lines or strings;
 - a password written without quotes outside a configuration file or a shell script, as in a README or a commit message (decision 53);
+- a password after `=>` with a bare name as its key, as in Perl's hash, which is the form of a one-parameter arrow function (decision 60);
 - a name and an address in free text, which have no reliable pattern;
 - the content of an image, a PDF or a binary: it goes to review, but is not read;
 - the session records: the kit has no session extractor, because no session transcript is published;

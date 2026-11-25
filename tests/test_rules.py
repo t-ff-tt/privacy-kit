@@ -9,11 +9,12 @@ import hashlib
 import json
 import random
 import string
+import time
 from pathlib import Path
 
 import pytest
 
-from evaluation import planted
+from evaluation import digits, planted
 from evaluation.masked import MaskedValue
 from privacy_kit.cli import main
 
@@ -382,6 +383,114 @@ def test_every_rule_ends_at_the_engines_size(here, capsys, shape, word_required)
     assert (code in (0, 1), [line for line in out if ": review: " in line], "review" in out[-1]) == (True, [], False)
 
 
+
+# PF6: every rule is linear in its hits (P5's blind reviewer, R-01 and R-02; the owner's four precisions; the expectation of P5, its note of 20:26)
+
+def digit_run(g, size, first=string.digits):
+    return g.choice(first) + "".join(g.choice(string.digits) for _ in range(size - 1))
+
+
+def drawn(make, keeps):
+    for _ in range(100_000):
+        if keeps(value := make()):
+            return value
+    raise AssertionError("no value drawn that keeps")
+
+
+def cpf_run(g):
+    return drawn(lambda: (base := digit_run(g, 9)) + digits.cpf_digits(base), lambda v: digits.is_cpf(v) and not digits.phone_shaped(v))
+
+
+def cnpj_run(g, letters=False, stamp=False):
+    def make():
+        base = (f"{g.randint(1970, 2099)}{g.randint(1, 12):02d}{g.randint(1, 28):02d}{g.randint(0, 23):02d}{g.randint(0, 59):02d}" if stamp
+                else "".join(g.choice(CAPS if letters else string.digits) for _ in range(12)))
+        return base + digits.cnpj_digits(base)
+    return drawn(make, lambda v: digits.is_cnpj(v) and digits.is_datetime(v) == stamp and any(c.isalpha() for c in v) == letters)
+
+
+def phone_run(g):
+    return drawn(lambda: g.choice(digits.DDDS) + "9" + digit_run(g, 8), lambda v: not digits.equal(v[2:]) and not digits.is_cpf(v))
+
+
+DENSE = {  # each content rule's hit, after its context word where it has one (the .env file is a path's rule)
+    "private_key": ("", lambda g: DASHES + "BEGIN " + HEADERS["rsa"] + DASHES),
+    "token": ("", lambda g: "ghp_" + word(g, 24).reveal()),
+    "password_assignment": ("", lambda g: f'{KEYS[1]}="{word(g, 12).reveal()}"'),
+    "url_credentials": ("", lambda g: "postgres:" + f"//u:{word(g, 10).reveal()}" + "@h.test"),
+    "cpf": ("", lambda g: (v := cpf_run(g)) and f"{v[:3]}.{v[3:6]}.{v[6:9]}-{v[9:]}"),
+    "bare_cpf": ("cpf ", cpf_run),
+    "bare_phone": ("tel ", phone_run),
+    "cnpj": ("", lambda g: (v := cnpj_run(g)) and f"{v[:2]}.{v[2:5]}.{v[5:8]}/{v[8:12]}-{v[12:]}"),
+    "bare_cnpj": ("cnpj ", cnpj_run),
+    "stamp_cnpj": ("cnpj ", lambda g: cnpj_run(g, stamp=True)),
+    "bare_alnum_cnpj": ("cnpj ", lambda g: cnpj_run(g, letters=True)),
+    "phone": ("", lambda g: f"({g.choice(digits.DDDS)}) 9{digit_run(g, 4)}-{digit_run(g, 4)}"),
+    "email": ("", lambda g: f"{word(g, 6).reveal()}.{word(g, 6).reveal()}" + "@" + f"{word(g, 8).reveal()}.com.br"),
+    "home_path": ("", lambda g: "/home/" + "U" + word(g, 7).reveal()),
+}
+BRANCHED = ("bare_cpf", "bare_phone", "bare_cnpj", "stamp_cnpj", "bare_alnum_cnpj")  # the rules whose branch changes their work
+HEADED = (("stamp_cnpj", False), ("stamp_cnpj", True), ("bare_cpf", True))  # a context by a CSV's header, in each branch that builds one
+CELL = 12  # the header cell's letters a value, so that the cell grows with the values
+
+
+def linear_shape(kind, headed, count):
+    """PF6's text of `count` hits of a kind: one line of them, each after its word; or a .csv whose first line is one long
+    cell holding the word, then one value a line. Its name and its text, never printed."""
+    word_, make = DENSE[kind]
+    g = rng("PF6" + kind)
+    pool = [make(g) for _ in range(64)]
+    values = [pool[n % len(pool)] for n in range(count)]
+    if headed:
+        return "a.csv", word_.strip() + "_" + "a" * (CELL * count) + "\n" + "\n".join(values) + "\n"
+    return "a.txt", " ".join(word_ + value for value in values) + "\n"
+
+
+def linear_count(kind, headed):
+    """n, so that the text of 4n hits is just under the engine's size."""
+    from privacy_kit import engine
+    name, text = linear_shape(kind, headed, 64)
+    return (engine.SIZE_LIMIT - 4096) * 64 // len(text.encode()) // 4
+
+
+def linear_costs(kind, headed, word_required, count):
+    """The search, the branch's rules run in process as the engine's child runs them, and the grouping by line, as the
+    parent runs it: the least of three runs of each, in seconds, and the hits."""
+    from privacy_kit import rules
+    from privacy_kit.findings import content_findings
+    name, text = linear_shape(kind, headed, count)
+    detectors, search, group = rules.build(word_required), float("inf"), float("inf")
+    for _ in range(3):
+        start = time.perf_counter()
+        hits = [hit for detect in detectors for hit in detect(text, "content", name)]
+        middle = time.perf_counter()
+        content_findings(name, text, hits)
+        search, group = min(search, middle - start), min(group, time.perf_counter() - middle)
+    return search, group, len(hits)
+
+
+GROWTH, GATE = 8, 5.0  # written before the red: linear gives about 4, quadratic about 16; the single file's limit of PLAN.md, 2.3
+LINEAR = [(kind, False, branch) for kind in DENSE for branch in ((False, True) if kind in BRANCHED else (False,))] + [
+    (kind, True, branch) for kind, branch in HEADED]
+
+
+@pytest.mark.parametrize("kind, headed, word_required", LINEAR,
+                         ids=[f"{kind}-{'header' if headed else 'line'}-{'word' if branch else 'shipped'}" for kind, headed, branch in LINEAR])
+def test_every_rule_is_linear_in_its_hits(here, capsys, kind, headed, word_required):  # PF6
+    from privacy_kit import engine, rules
+    n = linear_count(kind, headed)
+    name, text = linear_shape(kind, headed, 4 * n)
+    Path(name).write_text(text)
+    start = time.perf_counter()
+    code = main(["scan", name], detectors=rules.build(word_required))
+    gate = time.perf_counter() - start
+    out = capsys.readouterr().out.splitlines()
+    # the whole gate first: a search that grows past the child's 2 s ends in review there, never stalling this run
+    assert (len(text.encode()) < engine.SIZE_LIMIT, gate <= GATE, code, [line for line in out if ": review: " in line]) == (True, True, 1, [])
+    small, large = linear_costs(kind, headed, word_required, n), linear_costs(kind, headed, word_required, 4 * n)
+    assert (large[2] >= 4 * n, (large[0] + large[1]) / (small[0] + small[1]) <= GROWTH) == (True, True)
+
+
 ACTIONS = "${{ secrets.X }}"
 
 
@@ -393,6 +502,23 @@ def test_an_actions_expression_passes(here, capsys, line):  # PW15, the expectat
 
 def test_an_actions_expression_inside_a_longer_value_blocks(here, capsys):  # PW16
     assert scan(capsys, ("ci.yml", KEYS[4] + ': "' + ACTIONS + word(rng("PW16"), 8).reveal() + '"\n')) == found("ci.yml:1: password_assignment")
+
+
+def test_a_colon_equals_assignment_blocks(here, capsys):  # PW17, the blind reviewer's R-04 (decision 60): Go's, Pascal's, Python's :=
+    assert scan(capsys, ("main.go", f'\t{KEYS[1]} := "{word(rng("PW17"), 11).reveal()}"\n')) == found("main.go:1: password_assignment")
+
+
+def test_an_arrow_after_a_quoted_key_blocks(here, capsys):  # PW18 (decision 60): PHP's array, the JSON key's form
+    assert scan(capsys, ("config.php", f"    '{KEYS[1]}' => '{word(rng('PW18'), 11).reveal()}',\n")) == found("config.php:1: password_assignment")
+
+
+def test_an_arrow_after_a_symbol_blocks(here, capsys):  # PW19 (decision 60): Ruby's hash with a symbol's key
+    assert scan(capsys, ("db.rb", f'  :{KEYS[1]} => "{word(rng("PW19"), 11).reveal()}",\n')) == found("db.rb:1: password_assignment")
+
+
+@pytest.mark.parametrize("name", ("check.js", "db.pl"), ids=("an arrow function", "a bare key"))
+def test_an_arrow_after_a_bare_name_passes(here, capsys, name):  # PW20 (decision 60): out of the promise, as P4 left it
+    assert scan(capsys, (name, f'  {KEYS[1]} => "{word(rng("PW20" + name), 11).reveal()}",\n')) == CLEAN
 
 
 def except_first(text):

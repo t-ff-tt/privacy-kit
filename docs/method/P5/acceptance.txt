@@ -769,3 +769,405 @@ mutants: 134; each at an assertion of its own case: 134
 exit: 0
 
 # P5: the acceptance's second part ended at 2026-11-25 17:08:43, by date
+
+# P5: the acceptance, its third part, after the blind reviewer's fixes, from 2026-11-25 20:35:17, by date, on the staged tree 97e7ca283697523d24de686baffb712755dd8dc0 (git write-tree)
+
+### C1. The suite, with its time: .venv/bin/python -m pytest -q -p no:cacheprovider
+..............................................                           [100%]
+766 passed in 143.01s (0:02:23)
+exit: 0
+
+### C2. No test passes with every imported function returning None: .venv/bin/python tools/none_check.py
+functions rewritten: 188; tests run: 760; tests still passing: 0
+exit: 0
+
+### C3. The freeze, with no re-freeze: .venv/bin/python tools/freeze.py --check, and shasum -a 256 -c evaluation/frozen.sha256
+frozen: 5 files; all match
+exit: 0
+evaluation/clean.py: OK
+evaluation/digits.py: OK
+evaluation/filler.py: OK
+evaluation/masked.py: OK
+evaluation/planted.py: OK
+exit: 0
+
+### C4. The check of deleted tests, from the step's commit 2433a9f to 97e7ca283697523d24de686baffb712755dd8dc0: .venv/bin/python tools/check_tests.py 2433a9f 97e7ca283697523d24de686baffb712755dd8dc0
+tests: 397 before, 403 after
+exit: 0
+
+### C5. The size, outside docs/, lines added: the step's whole against 02a06ea, and the fixes' part against 2433a9f
+the step, against 02a06ea: 1916 lines added, 83 deleted, in 19 files; the ceiling 2601
+19	2	src/privacy_kit/findings.py
+7	7	src/privacy_kit/personal.py
+3	2	src/privacy_kit/rules.py
+6	0	tests/test_personal.py
+127	1	tests/test_rules.py
+3	4	tools/corpus.py
+27	11	tools/mutants.json
+the fixes, against 2433a9f: 192 lines added, 27 deleted, in 7 files; the note of 20:26: 150 to 250 (estimate)
+
+### C6. The kit on both sets, by the runner, in both branches: .venv/bin/python tools/counts.py --kit (its kit lines)
+seed: 2026
+the freeze: evaluation/frozen.sha256, sha256 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e; it holds
+planted: 191 cases, 7 near misses; their bytes' sha256 2b6e0e063b872e80f566eae2ff0a8cfb73c6a26db23a3643519f7730ec287360
+clean: 26 files, 288 traps; their bytes' sha256 2d4e7c09f463eb6b7597f507d852120f09d5680982504abe953f7779c3939210
+kit, planted bare_11_digits content, without_word: 13 of 13 as expected
+kit, planted bare_11_digits path, without_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, without_word: 11 of 11 as expected
+kit, planted cnpj_numeric content, without_word: 12 of 12 as expected
+kit, planted cpf content, without_word: 11 of 11 as expected
+kit, planted email content, without_word: 12 of 12 as expected
+kit, planted email path, without_word: 1 of 1 as expected
+kit, planted env_file path, without_word: 10 of 10 as expected
+kit, planted home_path content, without_word: 12 of 12 as expected
+kit, planted password_assignment content, without_word: 12 of 12 as expected
+kit, planted phone content, without_word: 13 of 13 as expected
+kit, planted private_key content, without_word: 16 of 16 as expected
+kit, planted token content, without_word: 14 of 14 as expected
+kit, planted url_credentials content, without_word: 10 of 10 as expected
+kit, without_word: the planted set's other cases: 43; with a finding of the kit's types: 0
+kit, without_word: the clean set: 26 files; hits: 0
+kit, planted bare_11_digits content, with_word: 13 of 13 as expected
+kit, planted bare_11_digits path, with_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, with_word: 11 of 11 as expected
+kit, planted cnpj_numeric content, with_word: 12 of 12 as expected
+kit, planted cpf content, with_word: 11 of 11 as expected
+kit, planted email content, with_word: 12 of 12 as expected
+kit, planted email path, with_word: 1 of 1 as expected
+kit, planted env_file path, with_word: 10 of 10 as expected
+kit, planted home_path content, with_word: 12 of 12 as expected
+kit, planted password_assignment content, with_word: 12 of 12 as expected
+kit, planted phone content, with_word: 13 of 13 as expected
+kit, planted private_key content, with_word: 16 of 16 as expected
+kit, planted token content, with_word: 14 of 14 as expected
+kit, planted url_credentials content, with_word: 10 of 10 as expected
+kit, with_word: the planted set's other cases: 43; with a finding of the kit's types: 0
+kit, with_word: the clean set: 26 files; hits: 0
+exit: 0
+
+### C7. The kit on its own repository: kit scan, with the working tree's rules, on every file the index holds (git ls-files)
+kit: clean: 233 files
+exit: 0
+
+### C8. The kit's email rule alone, its own code, on every file the repository tracks: file, line and count only
+email alone: 0 hits in 0 files, of the files the repository tracks
+exit: 0
+
+### C9. Every mutant's excerpt once, and no id repeated (excerpts_once.py)
+mutants: 485; ids repeated: 0; excerpts not occurring once: 0
+exit: 0
+
+### C10. The limits of 2.3, with the fixed rules, by a pip-less venv whose .pth points at src/: .venv/bin/python tools/timing.py --python <a venv's python>
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), and the tests' stall for the trap
+a commit of 10 files: 0.235 s, exit 0; limit 1 s: within
+a commit of 1000 files: 3.351 s, exit 0; limit 10 s: within
+the trap: 2.130 s, exit 3; limit 5 s: within
+the largest file: 162138 bytes, of 234; limit 1048576 bytes: within
+the slowest search: 0.056 s, in this process; limit 2 s: within
+a dense file: 0.556 s, exit 1, 17000 findings; limit 10 s: within
+the installed hook: 0.233 s, exit 0; limit 1 s: within
+timing: 7 measures; within their limits: 7
+exit: 0
+
+### C11. PF6's cases, each: n, the whole gate on the 4n file (its exit, files in review, time), the search and the grouping at n and 4n (the least of three runs), the growth (at most 8), and the 4n search's slack against the engine's 2 s (pf6_probe.py, a script of the orchestrator's; counts and times only)
+private_key-line-shipped: n 8160; the gate on 4n: exit 1, in review 0, 0.42 s; search 0.084 -> 0.333 s, grouping 0.001 -> 0.003 s, growth 3.98; slack of the 4n search against 2 s: 1.67 s; hits 32640
+token-line-shipped: n 9004; the gate on 4n: exit 1, in review 0, 0.37 s; search 0.070 -> 0.281 s, grouping 0.001 -> 0.003 s, growth 4.03; slack of the 4n search against 2 s: 1.72 s; hits 36016
+password_assignment-line-shipped: n 10880; the gate on 4n: exit 1, in review 0, 0.36 s; search 0.067 -> 0.270 s, grouping 0.001 -> 0.004 s, growth 4.03; slack of the 4n search against 2 s: 1.73 s; hits 43520
+url_credentials-line-shipped: n 8423; the gate on 4n: exit 1, in review 0, 0.42 s; search 0.084 -> 0.335 s, grouping 0.001 -> 0.003 s, growth 3.98; slack of the 4n search against 2 s: 1.67 s; hits 33692
+cpf-line-shipped: n 17408; the gate on 4n: exit 1, in review 0, 0.54 s; search 0.103 -> 0.413 s, grouping 0.001 -> 0.006 s, growth 4.03; slack of the 4n search against 2 s: 1.59 s; hits 69632
+bare_cpf-line-shipped: n 16320; the gate on 4n: exit 1, in review 0, 0.53 s; search 0.101 -> 0.407 s, grouping 0.001 -> 0.005 s, growth 4.04; slack of the 4n search against 2 s: 1.59 s; hits 65280
+bare_cpf-line-word: n 16320; the gate on 4n: exit 1, in review 0, 0.73 s; search 0.151 -> 0.608 s, grouping 0.001 -> 0.005 s, growth 4.03; slack of the 4n search against 2 s: 1.39 s; hits 65280
+bare_phone-line-shipped: n 16320; the gate on 4n: exit 1, in review 0, 0.50 s; search 0.094 -> 0.381 s, grouping 0.001 -> 0.005 s, growth 4.06; slack of the 4n search against 2 s: 1.62 s; hits 65280
+bare_phone-line-word: n 16320; the gate on 4n: exit 1, in review 0, 0.70 s; search 0.144 -> 0.582 s, grouping 0.001 -> 0.005 s, growth 4.05; slack of the 4n search against 2 s: 1.42 s; hits 65280
+cnpj-line-shipped: n 13743; the gate on 4n: exit 1, in review 0, 0.50 s; search 0.100 -> 0.395 s, grouping 0.001 -> 0.005 s, growth 3.97; slack of the 4n search against 2 s: 1.60 s; hits 54972
+bare_cnpj-line-shipped: n 13056; the gate on 4n: exit 1, in review 0, 0.54 s; search 0.111 -> 0.433 s, grouping 0.001 -> 0.004 s, growth 3.91; slack of the 4n search against 2 s: 1.57 s; hits 52224
+bare_cnpj-line-word: n 13056; the gate on 4n: exit 1, in review 0, 0.63 s; search 0.131 -> 0.524 s, grouping 0.001 -> 0.004 s, growth 3.99; slack of the 4n search against 2 s: 1.48 s; hits 52224
+stamp_cnpj-line-shipped: n 13056; the gate on 4n: exit 1, in review 0, 0.77 s; search 0.164 -> 0.661 s, grouping 0.001 -> 0.004 s, growth 4.03; slack of the 4n search against 2 s: 1.34 s; hits 52224
+stamp_cnpj-line-word: n 13056; the gate on 4n: exit 1, in review 0, 0.63 s; search 0.130 -> 0.526 s, grouping 0.001 -> 0.004 s, growth 4.05; slack of the 4n search against 2 s: 1.47 s; hits 52224
+bare_alnum_cnpj-line-shipped: n 13056; the gate on 4n: exit 1, in review 0, 0.49 s; search 0.095 -> 0.380 s, grouping 0.001 -> 0.004 s, growth 3.99; slack of the 4n search against 2 s: 1.62 s; hits 52224
+bare_alnum_cnpj-line-word: n 13056; the gate on 4n: exit 1, in review 0, 0.65 s; search 0.138 -> 0.545 s, grouping 0.001 -> 0.004 s, growth 3.96; slack of the 4n search against 2 s: 1.46 s; hits 52224
+phone-line-shipped: n 16320; the gate on 4n: exit 1, in review 0, 0.50 s; search 0.088 -> 0.379 s, grouping 0.001 -> 0.006 s, growth 4.30; slack of the 4n search against 2 s: 1.62 s; hits 65280
+email-line-shipped: n 8704; the gate on 4n: exit 1, in review 0, 0.41 s; search 0.083 -> 0.335 s, grouping 0.001 -> 0.003 s, growth 4.05; slack of the 4n search against 2 s: 1.66 s; hits 34816
+home_path-line-shipped: n 17408; the gate on 4n: exit 1, in review 0, 0.50 s; search 0.079 -> 0.317 s, grouping 0.002 -> 0.006 s, growth 3.99; slack of the 4n search against 2 s: 1.68 s; hits 69632
+stamp_cnpj-header-shipped: n 9637; the gate on 4n: exit 1, in review 0, 0.72 s; search 0.136 -> 0.550 s, grouping 0.006 -> 0.033 s, growth 4.09; slack of the 4n search against 2 s: 1.45 s; hits 38548
+stamp_cnpj-header-word: n 9637; the gate on 4n: exit 1, in review 0, 0.64 s; search 0.113 -> 0.444 s, grouping 0.007 -> 0.031 s, growth 3.97; slack of the 4n search against 2 s: 1.56 s; hits 38548
+bare_cpf-header-word: n 10844; the gate on 4n: exit 1, in review 0, 0.61 s; search 0.118 -> 0.475 s, grouping 0.008 -> 0.032 s, growth 4.04; slack of the 4n search against 2 s: 1.52 s; hits 43376
+exit: 0
+
+### C12. The mutants of the four files the fixes changed (personal.py, rules.py, findings.py, tools/corpus.py), each in a fresh copy of its own (decision 51): .venv/bin/python tools/mutants.py --only <their 244 ids>
+exit-review-wins: killed
+finding-per-type: killed
+finding-per-hit: killed
+line-from-zero: killed
+line-by-splitlines: killed
+path-hits-not-merged: killed
+clean-not-zero: killed
+corpus-by-name: killed
+corpus-one-topic: killed
+corpus-any-kind: killed
+corpus-python-at-half: killed
+corpus-any-license: killed
+corpus-stars-any: killed
+corpus-any-date: killed
+corpus-data-topic-passes: killed
+corpus-data-at-tenth: killed
+corpus-words-pass: killed
+corpus-paths-pass: killed
+corpus-size-any: killed
+corpus-truncated-passes: killed
+corpus-band-open-below: killed
+corpus-band-open-above: killed
+corpus-links-are-files: killed
+corpus-past-thirty: killed
+corpus-three-any-size: killed
+corpus-no-filter: killed
+corpus-links-extracted: killed
+corpus-keeps-modes: killed
+corpus-other-archive-passes: killed
+corpus-no-unpack-cap: killed
+corpus-by-the-reserve: killed
+corpus-only-inside: killed
+corpus-merges-into-old: killed
+corpus-check-ignores-change: killed
+corpus-check-empty-passes: killed
+corpus-api-page-cap: killed
+shown-control-raw: killed
+shown-backslash-raw: killed
+shown-format-raw: killed
+shown-c0-only: killed
+key-type-dropped: killed
+key-pgp-block-dropped: killed
+key-without-dashes: killed
+key-case-ignored: killed
+key-needs-footer: killed
+key-footer-blocks: killed
+key-line-start-only: killed
+key-first-only: killed
+key-line-after-header: killed
+token-github-off: killed
+token-github-pat-off: killed
+token-sk-off: killed
+token-aws-off: killed
+token-slack-off: killed
+token-xapp-off: killed
+token-hubspot-off: killed
+token-github-21: killed
+token-github-pat-21: killed
+token-sk-21: killed
+token-aws-open: killed
+token-aws-15: killed
+token-slack-11: killed
+token-hubspot-31: killed
+token-case-ignored: killed
+token-left-edge-off: killed
+token-left-edge-alnum: killed
+token-marker-example-off: killed
+token-marker-example-capitals: killed
+token-marker-run-off: killed
+token-marker-run-7: killed
+password-key-case: killed
+password-key-whole-name: killed
+password-key-at-start: killed
+password-key-quotes-off: killed
+password-secret-key-off: killed
+password-senha-off: killed
+password-aws-key-off: killed
+password-bare-in-code: killed
+password-bare-in-text: killed
+password-shell-off: killed
+password-envrc-off: killed
+password-length-7: killed
+password-length-9: killed
+password-env-read-off: killed
+password-quoted-passes-off: killed
+password-substitution-off: killed
+password-markers-off: killed
+password-marker-inside: killed
+password-angle-off: killed
+password-repeat-off: killed
+password-your-off: killed
+password-x-run-off: killed
+password-name-unbounded: killed
+url-off: killed
+url-empty-user-off: killed
+url-empty-password-counts: killed
+url-markers-off: killed
+url-marker-inside: killed
+url-scheme-unbounded: killed
+env-off: killed
+env-dotted-off: killed
+env-examples-off: killed
+env-case-exact: killed
+env-examples-case-exact: killed
+env-any-part: killed
+env-whole-path: killed
+password-your-ambiguous: killed
+password-your-ambiguous-hostile: killed
+cpf-formatted-off: killed
+cpf-check-off: killed
+cpf-second-off: killed
+cpf-ten-not-zero: killed
+cpf-equal-blocks: killed
+edge-letter-off: killed
+edge-underscore-off: killed
+edge-decimal-before-off: killed
+edge-decimal-after-off: killed
+edge-hyphen: killed
+edge-comma: killed
+edge-dot-letter: killed
+bare-off: killed
+bare-cpf-label-off: killed
+bare-phone-label-off: killed
+bare-phone-ddd-off: killed
+bare-phone-nine-off: killed
+bare-phone-equal-whole: killed
+bare-one-label: killed
+word-ignored: killed
+word-gap-41: killed
+word-gap-39: killed
+word-before-only: killed
+word-camel-off: killed
+word-acronym-off: killed
+word-underscore-joins: killed
+word-digit-joins: killed
+word-edge-inside: killed
+word-fold-off: killed
+word-case-exact: killed
+word-any-line: killed
+word-every-label: killed
+word-cnpj-off: killed
+header-off: killed
+header-semicolon-off: killed
+header-quotes-off: killed
+header-exact-cell: killed
+header-any-column: killed
+header-extension-case: killed
+header-tie-semicolon: killed
+header-any-file: killed
+header-own-line: killed
+cnpj-formatted-off: killed
+cnpj-bare-off: killed
+cnpj-check-off: killed
+cnpj-second-off: killed
+cnpj-remainder-one: killed
+cnpj-equal-blocks: killed
+cnpj-date-off: killed
+cnpj-date-formatted: killed
+cnpj-date-sixty: killed
+cnpj-date-word-off: killed
+cnpj-date-1900: killed
+cnpj-decimal-off: killed
+alnum-formatted-off: killed
+alnum-bare-off: killed
+alnum-check-off: killed
+alnum-value-base36: killed
+alnum-lowercase: killed
+alnum-no-letter: killed
+alnum-edge-capitals: killed
+alnum-word-off: killed
+phone-off: killed
+phone-paren-space: killed
+phone-plus-glued-off: killed
+phone-plus-paren-off: killed
+phone-ddd-hyphen-off: killed
+phone-number-sep: killed
+phone-nine-space-off: killed
+phone-bare-ddd: killed
+phone-ddd-off: killed
+phone-eight-any: killed
+phone-nine-only: killed
+phone-equal-whole: killed
+phone-equal-off: killed
+phone-glued-off: killed
+phone-glued-twelve-off: killed
+phone-glued-nine-any: killed
+phone-glued-ddd-off: killed
+phone-left-edge-off: killed
+phone-right-edge-off: killed
+phone-dots: killed
+email-off: killed
+email-reserved-off: killed
+email-reserved-case: killed
+email-reserved-suffix: killed
+email-reserved-inside: killed
+email-subdomain-off: killed
+email-test-off: killed
+email-url-user: killed
+email-ssh-off: killed
+email-ssh-any-user: killed
+email-ssh-space: killed
+email-mailto-off: killed
+email-dotless: killed
+home-off: killed
+home-start-off: killed
+home-file-url-off: killed
+home-posix-case: killed
+home-windows-case: killed
+home-double-backslash-off: killed
+home-wsl-off: killed
+home-gitbash-off: killed
+home-cygwin-off: killed
+home-list-off: killed
+home-list-case: killed
+home-list-prefix: killed
+home-runner-users-off: killed
+home-windows-names-off: killed
+home-runneradmin-off: killed
+home-percent-name: killed
+home-brace-name: killed
+lines-per-hit: killed
+measure-base-all: killed
+measure-unit-findings: killed
+measure-at-one: killed
+measure-path-off: killed
+measure-glued-in-sum: killed
+measure-glued-stop-off: killed
+measure-check-off: killed
+email-left-edge-off: killed
+password-actions-off: killed
+password-actions-anywhere: killed
+secrets-rule-dropped: killed
+key-span-header: killed
+key-span-no-body: killed
+measure-glued-at-one: killed
+measure-by-the-reserve: killed
+email-url-user-past-authority: killed
+password-colon-equals-off: killed
+password-arrow-off: killed
+password-arrow-symbol-off: killed
+password-arrow-anywhere: killed
+context-line-rfind: killed
+header-words-per-value: killed
+line-number-per-hit: killed
+mutants: 244; killed by their case: 244
+exit: 0
+
+### C13. The new mutants' kills (the 478th on) and the moved ones', by their reason: in a throwaway copy, the mutant applied and its case run with --tb=line, the failure's line of the test (kill_reasons.py)
+email-url-user-past-authority: exit 1; tests/test_personal.py:595: AssertionError
+password-colon-equals-off: exit 1; tests/test_rules.py:508: AssertionError
+password-arrow-off: exit 1; tests/test_rules.py:512: AssertionError
+password-arrow-symbol-off: exit 1; tests/test_rules.py:516: AssertionError
+password-arrow-anywhere: exit 1; tests/test_rules.py:521: AssertionError
+context-line-rfind: exit 1; tests/test_rules.py:489: AssertionError
+header-words-per-value: exit 1; tests/test_rules.py:489: AssertionError
+line-number-per-hit: exit 1; tests/test_rules.py:489: AssertionError
+finding-per-type: exit 1; tests/test_cli.py:66: AssertionError
+finding-per-hit: exit 1; tests/test_cli.py:60: AssertionError
+line-from-zero: exit 1; tests/test_cli.py:53: AssertionError
+password-key-whole-name: exit 1; tests/test_rules.py:178: AssertionError
+password-key-at-start: exit 1; tests/test_rules.py:183: AssertionError
+password-key-quotes-off: exit 1; tests/test_rules.py:191: AssertionError
+word-any-line: exit 1; tests/test_personal.py:301: AssertionError
+header-exact-cell: exit 1; tests/test_personal.py:350: AssertionError
+header-any-column: exit 1; tests/test_personal.py:355: AssertionError
+lines-per-hit: exit 1; tests/test_cli.py:196: AssertionError
+mutants: 18; each at an assertion of its own case: 18
+exit: 0
+
+# P5: the acceptance's third part ended at 2026-11-25 20:44:55, by date
+
+### C14. Two probes in a throwaway copy (pf6_mutant_probe.sh, a script of the orchestrator's; counts and times only), from 2026-11-25 20:46:56, by date: (1) line-number-per-hit applied, PF6's token line, where only the parent's grouping uses the one function; (2) the step's Context, 2433a9f's personal.py, on the stamp line at n/4 and n, where the gate passes
+(1) line-number-per-hit applied:
+token-line-shipped: n 9004; the gate on 4n: exit 1, in review 0, 4.86 s; search 0.070 -> 0.278 s, grouping 0.283 -> 4.601 s, growth 13.81; slack of the 4n search against 2 s: 1.72 s; hits 36016
+(2) the step's Context (2433a9f's personal.py), stamp_cnpj's line in the shipped branch, at n/4 and n (n of PF6: 13056):
+n 3264: search 0.069 -> 0.614 s, grouping 0.000 -> 0.001 s; growth 8.88 (PF6: at most 8); hits 13056
