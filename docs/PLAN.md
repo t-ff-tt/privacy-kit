@@ -116,7 +116,7 @@ The push mode, which no step of section 3 held, comes in P7, beside the whole-re
 - `kit install` installs the pre-commit, the commit-msg and the pre-push hooks. It refuses, with a clear message, when a hook already exists or `core.hooksPath` is set, and it never overwrites.
 - The hooks run the pinned installation (a non-editable install of a fixed commit), by the path of its Python, written into the hook: the Python that runs `kit install` itself, so the kit has no default folder, and `kit install` refuses when the kit runs from the repository's own working tree; on this machine, the pinned installation lives in the tools folder, `~/portfolio-tools/privacy-kit/venv/`, made and updated by one script of the session notes, and each session's checks compare each hook's Python path and the pinned commit's sha (decision 48). `.git/hooks` is not versioned, so the path does not leak. A hook that ran the working tree would block the commit of its own fix. The installation is updated by an explicit step, at the end of each closed step. If that Python is gone, the hook blocks with a clear message.
 - `kit status` fails if any of the three hooks is not the kit's.
-- The commits that agents make in worktrees go through the same hooks, which Git keeps in the repository's common folder (to be validated in P3, by a test).
+- The commits that agents make in worktrees go through the same hooks, which Git keeps in the repository's common folder (validated in P3 by its case I10, `tests/test_install.py::test_the_worktrees_share_the_hooks`; [method/P3/report.md](method/P3/report.md)).
 - The other repositories: on this machine, the same pinned installation serves them all; each repository's CI installs the kit from its public repository, by a tag (v1.0.0, in P10), checked by the commit's sha. Until the kit opens, no other repository of the portfolio exists.
 
 ### 2.10 The CI
@@ -346,7 +346,7 @@ The three facts that would change an expected result of the blind reserve were c
 
 - that the MEI's CNPJ may point to a person, at its source, before the README says it;
 - how `--author` and `--amend` show to `git var` inside the pre-commit: a test, in P6;
-- whether the worktrees share the hooks: a test, in P3;
+- whether the worktrees share the hooks: validated in P3, by its case I10;
 - whether gitleaks' `--redact` also covers its report file: a script, in P8;
 - the macOS runner's rate, before any macOS runner in the CI.
 

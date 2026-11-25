@@ -114,3 +114,59 @@ cache_read_input_tokens: 2,214,605 tokens
 output_tokens: 39,238 tokens
 assistant messages: 22; all four summed: 2,395,958 tokens
 the last message's four summed (the context at the end, as the agents' counts were read so far): 147,788 tokens
+
+# After the session's checker, from 2026-11-24 21:37:07, by date: the outputs its findings and doubts asked for
+
+## 8. The two agents, from their transcripts, totals only (session_tokens.py): the launch's own count is the last message's four parts, the context at the agent's end; the tool calls counted here include the agent's hand-back, one more than the launch's count
+### the blind reviewer
+input_tokens: 44 tokens
+cache_creation_input_tokens: 142,071 tokens
+cache_read_input_tokens: 2,214,605 tokens
+output_tokens: 39,238 tokens
+assistant messages: 22; all four summed: 2,395,958 tokens
+the last message's four summed (the context at the end, as the agents' counts were read so far): 147,788 tokens
+tool calls: 29; from the first line to the last: 528 s
+### the session's checker
+input_tokens: 30 tokens
+cache_creation_input_tokens: 156,367 tokens
+cache_read_input_tokens: 1,481,554 tokens
+output_tokens: 22,474 tokens
+assistant messages: 15; all four summed: 1,660,425 tokens
+the last message's four summed (the context at the end, as the agents' counts were read so far): 159,639 tokens
+tool calls: 19; from the first line to the last: 169 s
+
+## 9. Decision 51's reproduction (the checker's S-02): two mutants of the same size in one shared copy, the source's time of change fixed, each case run as the old script ran it (stale_probe.py); the second's case passes, exit 0, on the first's bytecode
+hook-cwd-first: its case exit 1 (1 is killed); bytecode beside the source after it: ['install.cpython-313.pyc']
+hook-env-read: its case exit 0 (1 is killed); bytecode beside the source after it: ['install.cpython-313.pyc']
+
+## 10. Decision 51's cost (the checker's S-02): copy_repository, five runs, and one copy per mutant at the slowest
+copy_repository, 5 runs: 0.040, 0.041, 0.039, 0.039, 0.039 s; one copy per mutant, 263 mutants, at the slowest: 10.8 s more per whole list (estimate)
+
+## 11. The checker's citations, on the tree it read (2d54b3d): .venv/bin/python tools/citations.py docs/method/skeptic/session-p3-checker-citations.json
+S-01 (repository): ok
+S-02 (repository): ok
+S-03 (repository): ok
+S-04 (repository): ok
+citations: 4; ok: 4; failed: 0
+
+## 12. The main session's tokens so far, from its transcript, totals only (session_tokens.py; decision 44's open item), measured before the owner's last /usage
+input_tokens: 462 tokens
+cache_creation_input_tokens: 605,660 tokens
+cache_read_input_tokens: 84,357,257 tokens
+output_tokens: 370,607 tokens
+assistant messages: 223; all four summed: 85,333,986 tokens
+the last message's four summed (the context at the end, as the agents' counts were read so far): 630,417 tokens
+tool calls: 229; from the first line to the last: 8035 s
+
+## 13. The projection of P4 to P10 and the week (projection.py, decision 44 with decision 46's scope), with P3's checker measured and the session's points so far, about 10, by the owner's /usage at 21:53 (2% to 12% of the week); the session's points are recorded from the /usage at the close's end, after the push
+the agents measured: 2,023,220 + P3's reviewer 147,788 + P3's checker 159,639 = 2,330,647 tokens
+P3: 778 lines over 219 of code = 3.55; the ratio now 1.73 to 3.55
+P4 to P10, the plan's first unit with decision 46's push mode: 2450 to 3900 lines; in decision 32's unit: 4,238 to 13,855 lines
+sessions: 4,238 / 1421 = 3.0 and 13,855 / 724 = 19.1, at least the plan's 7.0 to 9.0: 7.0 to 19.1 sessions
+checkers, 7 to 20, at 86,000 to 166,272: 602,000 to 3,325,440 tokens
+reviewers, 4 (P5, P6, P7, P9), at 98,000 to 202,000: 392,000 to 808,000 tokens
+the leak skeptic: 250,000 to 400,000 tokens
+the agents' projection: 3,574,647 to 6,864,087 tokens; midpoint 5,219,367
+
+the week: this session took 10 points; at 3 to 11 a session, 7.0 to 19.1 sessions over 3.43 weeks (2026-11-25 to 2026-12-19): 6 to 61 points a week, against 60: the top passes
+sessions a week needed at the top: 5.6; this session passes 11 points: False

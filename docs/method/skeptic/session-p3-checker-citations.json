@@ -1,0 +1,6 @@
+[
+ {"id": "S-01", "type": "repository", "file": "docs/STATUS.md", "line": 32, "excerpt": "this close records the main session's tokens, by a script that prints only totals, beside its `/usage` points"},
+ {"id": "S-02", "type": "repository", "file": "docs/DECISIONS.md", "line": 362, "excerpt": "The cost, measured: a copy takes 0.035 s, about 9 s more on the whole list of 255 (estimate)."},
+ {"id": "S-03", "type": "repository", "file": "docs/method/P3/report.md", "line": 46, "excerpt": "so its check of decision 44 gave 12,306 lines, not 12,319"},
+ {"id": "S-04", "type": "repository", "file": "docs/PLAN.md", "line": 119, "excerpt": "(to be validated in P3, by a test)"}
+]
