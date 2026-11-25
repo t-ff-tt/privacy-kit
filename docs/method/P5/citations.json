@@ -1,0 +1,408 @@
+[
+ {
+  "id": "C-01",
+  "type": "repository",
+  "file": "docs/method/P5/red.txt",
+  "line": 2,
+  "excerpt": "112 failed, 86 passed"
+ },
+ {
+  "id": "C-02",
+  "type": "repository",
+  "file": "docs/method/P5/red.txt",
+  "line": 94,
+  "excerpt": "107 AssertionError"
+ },
+ {
+  "id": "C-03",
+  "type": "repository",
+  "file": "docs/method/P5/red.txt",
+  "line": 95,
+  "excerpt": "47 No module named 'privacy_kit.personal'"
+ },
+ {
+  "id": "C-04",
+  "type": "repository",
+  "file": "docs/method/P5/red.txt",
+  "line": 96,
+  "excerpt": "12 has no attribute 'build'"
+ },
+ {
+  "id": "C-05",
+  "type": "repository",
+  "file": "docs/method/P5/red.txt",
+  "line": 97,
+  "excerpt": "1 unexpected keyword argument 'word_required'"
+ },
+ {
+  "id": "C-06",
+  "type": "repository",
+  "file": "docs/method/P5/red.txt",
+  "line": 57,
+  "excerpt": "1 failed in 6.40s"
+ },
+ {
+  "id": "C-07",
+  "type": "repository",
+  "file": "docs/method/P5/red.txt",
+  "line": 81,
+  "excerpt": "9 failed, 41 deselected"
+ },
+ {
+  "id": "C-08",
+  "type": "repository",
+  "file": "docs/method/P5/red.txt",
+  "line": 99,
+  "excerpt": "468 passed, 26 deselected"
+ },
+ {
+  "id": "C-09",
+  "type": "repository",
+  "file": "docs/method/P5/red-note.txt",
+  "line": 3,
+  "excerpt": "7 failed, 27 passed"
+ },
+ {
+  "id": "C-10",
+  "type": "repository",
+  "file": "docs/method/P5/red-nc1.txt",
+  "line": 3,
+  "excerpt": "1 failed in"
+ },
+ {
+  "id": "C-11",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 5,
+  "excerpt": "737 passed"
+ },
+ {
+  "id": "C-12",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 9,
+  "excerpt": "functions rewritten: 188; tests run: 731; tests still passing: 0"
+ },
+ {
+  "id": "C-13",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 13,
+  "excerpt": "PASS"
+ },
+ {
+  "id": "C-14",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 629,
+  "excerpt": "mutants: 477; killed by their case: 477"
+ },
+ {
+  "id": "C-15",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 768,
+  "excerpt": "mutants: 134; each at an assertion of its own case: 134"
+ },
+ {
+  "id": "C-16",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 17,
+  "excerpt": "frozen: 5 files; all match"
+ },
+ {
+  "id": "C-17",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 27,
+  "excerpt": "tests: 292 before, 397 after"
+ },
+ {
+  "id": "C-18",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 57,
+  "excerpt": "in all: 1742 lines added"
+ },
+ {
+  "id": "C-19",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 95,
+  "excerpt": "in all: 1742 added, against 1218 to 1734, and with the note of 16:18 1368 to 1964 (estimate); ceiling 2601"
+ },
+ {
+  "id": "C-20",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 95,
+  "excerpt": "the code: 513 added, against 328 to 494"
+ },
+ {
+  "id": "C-21",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 95,
+  "excerpt": "the whole over the code: 3.40"
+ },
+ {
+  "id": "C-22",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 79,
+  "excerpt": "src/privacy_kit/personal.py: 263 added"
+ },
+ {
+  "id": "C-23",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 80,
+  "excerpt": "src/privacy_kit/rules.py: 38 added"
+ },
+ {
+  "id": "C-24",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 85,
+  "excerpt": "tools/corpus.py: 134 added"
+ },
+ {
+  "id": "C-25",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 87,
+  "excerpt": "tests/test_personal.py: 659 added"
+ },
+ {
+  "id": "C-26",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 88,
+  "excerpt": "tests/test_rules.py and tests/test_cli.py: 86 added"
+ },
+ {
+  "id": "C-27",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 93,
+  "excerpt": "tools/mutants.json: 280 added"
+ },
+ {
+  "id": "C-28",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 117,
+  "excerpt": "kit, without_word: the planted set's other cases: 43; with a finding of the kit's types: 0"
+ },
+ {
+  "id": "C-29",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 133,
+  "excerpt": "kit, with_word: the planted set's other cases: 43; with a finding of the kit's types: 0"
+ },
+ {
+  "id": "C-30",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 118,
+  "excerpt": "kit, without_word: the clean set: 26 files; hits: 0"
+ },
+ {
+  "id": "C-31",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 134,
+  "excerpt": "kit, with_word: the clean set: 26 files; hits: 0"
+ },
+ {
+  "id": "C-32",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 75,
+  "excerpt": "timing: 7 measures; within their limits: 7"
+ },
+ {
+  "id": "C-33",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 68,
+  "excerpt": "a commit of 10 files: 0.238 s"
+ },
+ {
+  "id": "C-34",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 69,
+  "excerpt": "a commit of 1000 files: 3.243 s"
+ },
+ {
+  "id": "C-35",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 70,
+  "excerpt": "the trap: 2.136 s, exit 3"
+ },
+ {
+  "id": "C-36",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 72,
+  "excerpt": "the slowest search: 0.052 s"
+ },
+ {
+  "id": "C-37",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 73,
+  "excerpt": "a dense file: 0.566 s, exit 1, 17000 findings"
+ },
+ {
+  "id": "C-38",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 74,
+  "excerpt": "the installed hook: 0.233 s, exit 0"
+ },
+ {
+  "id": "C-39",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 142,
+  "excerpt": "kit: clean: 219 files"
+ },
+ {
+  "id": "C-40",
+  "type": "repository",
+  "file": "docs/method/P5/acceptance.txt",
+  "line": 146,
+  "excerpt": "email alone: 0 hits in 0 files"
+ },
+ {
+  "id": "C-41",
+  "type": "repository",
+  "file": "docs/method/P5/corpus-measure.txt",
+  "line": 3,
+  "excerpt": "measure: files read: 15734; in review: 534 (over 1 MiB 49, binary 485"
+ },
+ {
+  "id": "C-42",
+  "type": "repository",
+  "file": "docs/method/P5/corpus-measure.txt",
+  "line": 4,
+  "excerpt": "alarms: 0 files of 15734 read"
+ },
+ {
+  "id": "C-43",
+  "type": "repository",
+  "file": "docs/method/P5/corpus-measure.txt",
+  "line": 5,
+  "excerpt": "the branch with the word would give: 0 files"
+ },
+ {
+  "id": "C-44",
+  "type": "repository",
+  "file": "docs/method/P5/corpus-measure.txt",
+  "line": 6,
+  "excerpt": "the forms with 55 glued: 0 files"
+ },
+ {
+  "id": "C-45",
+  "type": "repository",
+  "file": "docs/method/P5/corpus-measure.txt",
+  "line": 7,
+  "excerpt": "cpf, formatted: 1 file, 2 findings"
+ },
+ {
+  "id": "C-46",
+  "type": "repository",
+  "file": "docs/method/P5/corpus-measure.txt",
+  "line": 15,
+  "excerpt": "email: 162 files, 519 findings"
+ },
+ {
+  "id": "C-47",
+  "type": "repository",
+  "file": "docs/method/P5/corpus-measure.txt",
+  "line": 16,
+  "excerpt": "home_path: 78 files, 333 findings"
+ },
+ {
+  "id": "C-48",
+  "type": "repository",
+  "file": "docs/method/P5/corpus-measure.txt",
+  "line": 17,
+  "excerpt": "the branch: without the word"
+ },
+ {
+  "id": "C-49",
+  "type": "repository",
+  "file": "docs/method/P5/corpus-secrets.txt",
+  "line": 6,
+  "excerpt": "password_assignment: 540 files, 2015 findings"
+ },
+ {
+  "id": "C-50",
+  "type": "repository",
+  "file": "docs/method/P5/corpus-secrets.txt",
+  "line": 7,
+  "excerpt": "url_credentials: 106 files, 223 findings"
+ },
+ {
+  "id": "C-51",
+  "type": "repository",
+  "file": "docs/method/P5/corpus-secrets.txt",
+  "line": 5,
+  "excerpt": "token: 15 files, 43 findings"
+ },
+ {
+  "id": "C-52",
+  "type": "repository",
+  "file": "docs/method/P5/corpus-secrets.txt",
+  "line": 4,
+  "excerpt": "private_key: 13 files, 17 findings"
+ },
+ {
+  "id": "C-53",
+  "type": "repository",
+  "file": "docs/method/P5/corpus-secrets.txt",
+  "line": 8,
+  "excerpt": "env_file: 1 file, 1 finding"
+ },
+ {
+  "id": "C-54",
+  "type": "repository",
+  "file": "docs/method/P5/count-tables.txt",
+  "line": 2,
+  "excerpt": "new cases: 94: happy 32, edge 33, negative 23, adversarial 6"
+ },
+ {
+  "id": "C-55",
+  "type": "repository",
+  "file": "docs/method/P5/mutants-first-run.txt",
+  "line": 127,
+  "excerpt": "mutants: 126; killed by their case: 122"
+ },
+ {
+  "id": "C-56",
+  "type": "repository",
+  "file": "docs/method/P5/none-check-first-fixed-run.txt",
+  "line": 1,
+  "excerpt": "functions rewritten: 188; tests run: 731; tests still passing: 2"
+ },
+ {
+  "id": "C-57",
+  "type": "repository",
+  "file": "docs/method/P5/none-check-coverage.txt",
+  "line": 3,
+  "excerpt": "tests/test_timing.py: 7 tests, 0 collected under the rewrite"
+ },
+ {
+  "id": "C-58",
+  "type": "repository",
+  "file": "docs/method/P5/mutants-moved.txt",
+  "line": 22,
+  "excerpt": "mutants: 21; killed by their case: 21"
+ }
+]

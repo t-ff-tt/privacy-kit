@@ -1,0 +1,19 @@
+the corpus measure, run once, from 2026-11-25 15:56, by date, on the code of the working tree over 02a06ea (P5, before its commit); python tools/corpus.py measure
+corpus: 3 repositories; 16268 files; all match
+measure: files read: 15734; in review: 534 (over 1 MiB 49, binary 485, unreadable 0, by its search 0)
+alarms: 0 files of 15734 read, 0.000 per 1,000; findings: 0
+the branch with the word would give: 0 files
+the forms with 55 glued: 0 files, 0.000 per 1,000 files read
+cpf, formatted: 1 file, 2 findings
+cpf, bare: 0 files, 0 findings
+phone, formatted: 0 files, 0 findings
+phone, bare: 0 files, 0 findings
+cnpj_numeric, formatted: 0 files, 0 findings
+cnpj_numeric, bare: 0 files, 0 findings
+cnpj_alphanumeric, formatted: 0 files, 0 findings
+cnpj_alphanumeric, bare: 0 files, 0 findings
+email: 162 files, 519 findings
+home_path: 78 files, 333 findings
+the branch: without the word
+exit: 0
+seconds: 54

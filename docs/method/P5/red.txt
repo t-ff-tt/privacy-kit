@@ -1,0 +1,99 @@
+== the red run, 2026-11-25 15:41:51, on 02a06ea (code as at the step's start)
+-- tests/test_personal.py: exit 1: 112 failed, 86 passed in 6.31s
+  64 E   AssertionError
+   1 E   FileNotFoundError: [Errno 2] No such file or directory: '<home>/portfolio/privacy-kit/docs/method/P5/corpus-measure.txt'
+  47 E   ModuleNotFoundError: No module named 'privacy_kit.personal'
+   1 FAILED tests/test_personal.py::test_a_cell_with_more_than_the_word[CPF do cliente-cpf]
+   1 FAILED tests/test_personal.py::test_a_cell_with_more_than_the_word[cpf_cnpj-cnpj_numeric]
+   1 FAILED tests/test_personal.py::test_a_cpf_between_separators_blocks["]
+   1 FAILED tests/test_personal.py::test_a_cpf_between_separators_blocks[(]
+   1 FAILED tests/test_personal.py::test_a_cpf_between_separators_blocks[,]
+   1 FAILED tests/test_personal.py::test_a_cpf_between_separators_blocks[-]
+   1 FAILED tests/test_personal.py::test_a_cpf_between_separators_blocks[/]
+   1 FAILED tests/test_personal.py::test_a_cpf_in_a_sentence
+   1 FAILED tests/test_personal.py::test_a_drive_as_a_folder[cygwin]
+   1 FAILED tests/test_personal.py::test_a_drive_as_a_folder[gitbash]
+   1 FAILED tests/test_personal.py::test_a_drive_as_a_folder[wsl]
+   1 FAILED tests/test_personal.py::test_a_file_url[file drive]
+   1 FAILED tests/test_personal.py::test_a_file_url[file]
+   1 FAILED tests/test_personal.py::test_a_formatted_alphanumeric_cnpj
+   1 FAILED tests/test_personal.py::test_a_formatted_cnpj_blocks
+   1 FAILED tests/test_personal.py::test_a_formatted_cpf_blocks
+   1 FAILED tests/test_personal.py::test_a_formatted_date_blocks
+   1 FAILED tests/test_personal.py::test_a_header_only_in_a_csv_or_tsv
+   1 FAILED tests/test_personal.py::test_a_home_path_blocks[doubled]
+   1 FAILED tests/test_personal.py::test_a_home_path_blocks[drive]
+   1 FAILED tests/test_personal.py::test_a_home_path_blocks[home]
+   1 FAILED tests/test_personal.py::test_a_home_path_blocks[lowercase]
+   1 FAILED tests/test_personal.py::test_a_home_path_blocks[slash]
+   1 FAILED tests/test_personal.py::test_a_home_path_blocks[users]
+   1 FAILED tests/test_personal.py::test_a_reserved_domain_at_a_labels_edge[example.com.br]
+   1 FAILED tests/test_personal.py::test_a_reserved_domain_at_a_labels_edge[myexample.com]
+   1 FAILED tests/test_personal.py::test_a_second_of_60_is_no_time
+   1 FAILED tests/test_personal.py::test_a_semicolon_header
+   1 FAILED tests/test_personal.py::test_a_tie_goes_to_the_comma
+   1 FAILED tests/test_personal.py::test_a_tsv_in_capitals
+   1 FAILED tests/test_personal.py::test_a_whole_word[CPF:-cpf]
+   1 FAILED tests/test_personal.py::test_a_whole_word[CPFS-None]
+   1 FAILED tests/test_personal.py::test_a_whole_word[cpf2-cpf]
+   1 FAILED tests/test_personal.py::test_a_whole_word[cpfCliente-cpf]
+   1 FAILED tests/test_personal.py::test_a_whole_word[cpf_cliente-cpf]
+   1 FAILED tests/test_personal.py::test_a_whole_word[cpfs-None]
+   1 FAILED tests/test_personal.py::test_a_whole_word[numeroCpf-cpf]
+-- tests/test_rules.py::test_every_rule_ends_on_digit_shaped_lines: exit 1: 12 failed in 0.07s
+  12 E   AttributeError: module 'privacy_kit.rules' has no attribute 'build'
+   1 FAILED tests/test_rules.py::test_every_rule_ends_on_digit_shaped_lines[at-False]
+   1 FAILED tests/test_rules.py::test_every_rule_ends_on_digit_shaped_lines[at-True]
+   1 FAILED tests/test_rules.py::test_every_rule_ends_on_digit_shaped_lines[capitals-False]
+   1 FAILED tests/test_rules.py::test_every_rule_ends_on_digit_shaped_lines[capitals-True]
+   1 FAILED tests/test_rules.py::test_every_rule_ends_on_digit_shaped_lines[decimal-False]
+   1 FAILED tests/test_rules.py::test_every_rule_ends_on_digit_shaped_lines[decimal-True]
+   1 FAILED tests/test_rules.py::test_every_rule_ends_on_digit_shaped_lines[hyphens-False]
+   1 FAILED tests/test_rules.py::test_every_rule_ends_on_digit_shaped_lines[hyphens-True]
+   1 FAILED tests/test_rules.py::test_every_rule_ends_on_digit_shaped_lines[nines-False]
+   1 FAILED tests/test_rules.py::test_every_rule_ends_on_digit_shaped_lines[nines-True]
+   1 FAILED tests/test_rules.py::test_every_rule_ends_on_digit_shaped_lines[phone-False]
+   1 FAILED tests/test_rules.py::test_every_rule_ends_on_digit_shaped_lines[phone-True]
+-- tests/test_cli.py::test_a_dense_file_is_grouped_in_time: exit 1: 1 failed in 6.40s
+   1 E   AssertionError
+   1 FAILED tests/test_cli.py::test_a_dense_file_is_grouped_in_time
+-- tests/test_runner.py::test_the_runner_runs_a_branch: exit 1: 1 failed in 0.02s
+   1 E   TypeError: run() got an unexpected keyword argument 'word_required'
+   1 FAILED tests/test_runner.py::test_the_runner_runs_a_branch
+-- tests/test_counts.py::test_counts_with_the_kit: exit 1: 1 failed in 0.28s
+   1 E   AssertionError
+   1 FAILED tests/test_counts.py::test_counts_with_the_kit
+-- tests/test_counts.py::test_counts_report_a_miss_and_a_clean_hit: exit 1: 1 failed in 0.01s
+   1 E   AssertionError
+   1 FAILED tests/test_counts.py::test_counts_report_a_miss_and_a_clean_hit
+-- tests/test_counts.py::test_counts_report_a_miss_in_the_word_branch: exit 1: 1 failed in 0.01s
+   1 E   TypeError: kit_report() takes 4 positional arguments but 5 were given
+   1 FAILED tests/test_counts.py::test_counts_report_a_miss_in_the_word_branch
+-- tests/test_timing.py: exit 1: 7 failed in 23.19s
+   7 E   AssertionError
+   1 FAILED tests/test_timing.py::test_timing_fails_a_hook_that_fails
+   1 FAILED tests/test_timing.py::test_timing_fails_a_program_that_is_not_the_kit
+   1 FAILED tests/test_timing.py::test_timing_fails_past_a_limit
+   1 FAILED tests/test_timing.py::test_timing_passes_within_its_limits
+   1 FAILED tests/test_timing.py::test_timing_runs_the_kits_rules
+   1 FAILED tests/test_timing.py::test_timing_takes_a_dense_file
+   1 FAILED tests/test_timing.py::test_timing_times_a_hook_by_its_python
+-- tests/test_corpus.py, the measure's cases: exit 1: 9 failed, 41 deselected in 1.20s
+   9 E   argparse.ArgumentError: argument action: invalid choice: 'measure' (choose from choose, download, check)
+   1 FAILED tests/test_corpus.py::test_a_bare_value_in_a_path_alarms
+   1 FAILED tests/test_corpus.py::test_a_changed_corpus_is_refused
+   1 FAILED tests/test_corpus.py::test_a_file_is_one_alarm
+   1 FAILED tests/test_corpus.py::test_fifty_five_glued_stop
+   1 FAILED tests/test_corpus.py::test_one_per_thousand_stays_without_the_word
+   1 FAILED tests/test_corpus.py::test_past_one_per_thousand_takes_the_word
+   1 FAILED tests/test_corpus.py::test_review_is_out_of_the_base
+   1 FAILED tests/test_corpus.py::test_the_measure_prints_no_value_nor_path
+   1 FAILED tests/test_corpus.py::test_the_word_branch_beside
+   9 corpus: error: argument action: invalid choice: 'measure' (choose from choose, download, check)
+-- the reasons, by kind, across the new tests:
+ 107 AssertionError
+  47 No module named 'privacy_kit.personal'
+  12 has no attribute 'build'
+   1 unexpected keyword argument 'word_required'
+-- the tests of today, the rest of the suite:
+exit 0: 468 passed, 26 deselected in 42.31s

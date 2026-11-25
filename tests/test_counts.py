@@ -58,11 +58,15 @@ def test_counts_are_the_same_in_two_processes():
 def test_counts_with_the_kit():  # CT1, the expectation of P4: the kit on both sets, by the runner
     done = counts("--kit")
     assert done.returncode == 0
-    assert [line for line in done.stdout.splitlines() if line.startswith("kit")] == [
-        "kit, planted env_file path: 10 of 10 as expected", "kit, planted password_assignment content: 12 of 12 as expected",
-        "kit, planted private_key content: 16 of 16 as expected", "kit, planted token content: 14 of 14 as expected",
-        "kit, planted url_credentials content: 10 of 10 as expected",
-        "kit: the planted set's other cases: 129; with a finding of P4's types: 0", "kit: the clean set: 26 files; hits: 0"]
+    planted_lines = [("bare_11_digits content", 13), ("bare_11_digits path", 1), ("cnpj_alphanumeric content", 11),
+                     ("cnpj_numeric content", 12), ("cpf content", 11), ("email content", 12), ("email path", 1),
+                     ("env_file path", 10), ("home_path content", 12), ("password_assignment content", 12), ("phone content", 13),
+                     ("private_key content", 16), ("token content", 14), ("url_credentials content", 10)]
+    assert [line for line in done.stdout.splitlines() if line.startswith("kit")] == [  # the expectation of P5: both branches
+        line for branch in ("without_word", "with_word") for line in [
+            *[f"kit, planted {where}, {branch}: {n} of {n} as expected" for where, n in planted_lines],
+            f"kit, {branch}: the planted set's other cases: 43; with a finding of the kit's types: 0",
+            f"kit, {branch}: the clean set: 26 files; hits: 0"]]
     values = [value.reveal() for case_id in planted.cases() for value in planted.build(case_id)["values"]]
     values += [trap["value"].reveal() for f in clean.files() for trap in f["traps"]]
     assert len(values) == 186 + 288 and not [value for value in values if value in done.stdout]
@@ -75,7 +79,20 @@ def test_counts_report_a_miss_and_a_clean_hit():  # CT2, in process: the report'
         {"types": ["token"], "place": "content", "file": 0, "line": 2}]}}}
     made = [{"traps": [{"trap": "uuid", "place": "content", "line": 3}]}]
     hit = {"outcome": "block", "findings": [{"types": ["token"], "place": "content", "file": 0, "line": 3}]}
-    assert tool.kit_report([case], [{"outcome": "pass"}], made, hit) == ([
-        "kit, not as expected: token-01", "kit, planted token content: 0 of 1 as expected",
-        "kit: the planted set's other cases: 0; with a finding of P4's types: 0",
-        "kit, a clean hit: file 0, line 3: token; on the trap uuid", "kit: the clean set: 1 file; hits: 1"], 1)
+    assert tool.kit_report([case], [{"outcome": "pass"}], made, hit) == ([  # the lines name their branch (the expectation of P5)
+        "kit, not as expected, without_word: token-01", "kit, planted token content, without_word: 0 of 1 as expected",
+        "kit, without_word: the planted set's other cases: 0; with a finding of the kit's types: 0",
+        "kit, a clean hit, without_word: file 0, line 3: token; on the trap uuid",
+        "kit, without_word: the clean set: 1 file; hits: 1"], 1)
+
+
+def test_counts_report_a_miss_in_the_word_branch():  # CT3, the expectation of P5: each branch against its own expected result
+    sys.path.insert(0, str(ROOT / "tools"))
+    import counts as tool
+    finding = {"types": ["cpf"], "place": "content", "file": 0, "line": 1}
+    case = {"id": "bare_11_digits-01", "rule": "bare_11_digits",
+            "expected": {"without_word": {"outcome": "block", "findings": [finding]}, "with_word": {"outcome": "pass"}}}
+    got, clean_outcome = {"outcome": "block", "findings": [finding]}, {"outcome": "pass"}
+    reports = [tool.kit_report([case], [got], [], clean_outcome, branch) for branch in ("without_word", "with_word")]
+    assert [code for _, code in reports] == [0, 1]
+    assert reports[1][0][0] == "kit, not as expected, with_word: bare_11_digits-01"

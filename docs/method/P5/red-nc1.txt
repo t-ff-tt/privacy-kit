@@ -1,0 +1,3 @@
+=========================== short test summary info ============================
+FAILED tests/test_tools.py::test_none_check_runs_past_a_collection_error - As...
+1 failed in 0.49s

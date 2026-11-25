@@ -1,0 +1,771 @@
+# P5: the acceptance, its first part, from 2026-11-25 16:43:37, by date, on the staged tree (the root and the home folder not shown); the whole list of mutants and the new ones' kill reasons follow in its second part
+
+### 1. The suite: .venv/bin/python -m pytest -q -p no:cacheprovider
+.................                                                        [100%]
+737 passed in 94.93s (0:01:34)
+exit: 0
+
+### 2. No test passes with every imported function returning None: .venv/bin/python tools/none_check.py
+functions rewritten: 188; tests run: 731; tests still passing: 0
+exit: 0
+
+### 3. The proof: .venv/bin/python tools/masked_proof.py
+PASS
+exit: 0
+
+### 5. The freeze, with no re-freeze: .venv/bin/python tools/freeze.py --check, and shasum -a 256 -c evaluation/frozen.sha256
+frozen: 5 files; all match
+exit: 0
+evaluation/clean.py: OK
+evaluation/digits.py: OK
+evaluation/filler.py: OK
+evaluation/masked.py: OK
+evaluation/planted.py: OK
+exit: 0
+
+### 6. The check of deleted tests, from 02a06ea (P5's start commit) to the staged step's tree, dc6a454c78ea913f10c911136a90365d4b07b628 (git write-tree): .venv/bin/python tools/check_tests.py 02a06ea dc6a454c78ea913f10c911136a90365d4b07b628
+tests: 292 before, 397 after
+changed: tests/test_counts.py::test_counts_report_a_miss_and_a_clean_hit (assertions 1 -> 1, lines 11 -> 12)
+changed: tests/test_counts.py::test_counts_with_the_kit (assertions 3 -> 3, lines 11 -> 15)
+changed: tests/test_timing.py::test_timing_fails_a_hook_that_fails (assertions 2 -> 2, lines 8 -> 8)
+changed: tests/test_timing.py::test_timing_fails_a_program_that_is_not_the_kit (assertions 2 -> 2, lines 5 -> 5)
+changed: tests/test_timing.py::test_timing_fails_past_a_limit (assertions 2 -> 2, lines 5 -> 5)
+changed: tests/test_timing.py::test_timing_passes_within_its_limits (assertions 2 -> 2, lines 5 -> 5)
+changed: tests/test_timing.py::test_timing_runs_the_kits_rules (assertions 1 -> 1, lines 5 -> 6)
+changed: tests/test_timing.py::test_timing_times_a_hook_by_its_python (assertions 2 -> 2, lines 6 -> 6)
+exit: 0
+
+### 7. The size, outside docs/, lines added, staged against 02a06ea: git diff --cached --numstat 02a06ea -- . ':!docs'
+8	4	evaluation/runner.py
+10	1	src/privacy_kit/cli.py
+8	5	src/privacy_kit/findings.py
+263	0	src/privacy_kit/personal.py
+38	5	src/privacy_kit/rules.py
+19	1	tests/test_cli.py
+139	0	tests/test_corpus.py
+26	9	tests/test_counts.py
+659	0	tests/test_personal.py
+67	0	tests/test_rules.py
+6	0	tests/test_runner.py
+22	10	tests/test_timing.py
+9	0	tests/test_tools.py
+134	4	tools/corpus.py
+28	21	tools/counts.py
+280	12	tools/mutants.json
+2	1	tools/none_check.py
+24	2	tools/timing.py
+in all: 1742 lines added, 75 deleted, in 18 files
+
+### 9. No file outside docs/ names the reserve's folder: git grep -n -I -e 'privacy-kit/reserve' -e 'share/privacy-kit' -- . ':!docs' (exit 1 is no match)
+exit: 1
+
+### 10. The corpus, as downloaded: .venv/bin/python tools/corpus.py check
+corpus: 3 repositories; 16268 files; all match
+exit: 0
+
+### 11. The limits of 2.3, with the kit's rules, P5's included, the dense file, and the installed hook, by a pip-less venv whose .pth points at src/ (tests/venvs.py), the pinned installation's stand-in: .venv/bin/python tools/timing.py --python <a venv's python>
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), and the tests' stall for the trap
+a commit of 10 files: 0.238 s, exit 0; limit 1 s: within
+a commit of 1000 files: 3.243 s, exit 0; limit 10 s: within
+the trap: 2.136 s, exit 3; limit 5 s: within
+the largest file: 149858 bytes, of 219; limit 1048576 bytes: within
+the slowest search: 0.052 s, in this process; limit 2 s: within
+a dense file: 0.566 s, exit 1, 17000 findings; limit 10 s: within
+the installed hook: 0.233 s, exit 0; limit 1 s: within
+timing: 7 measures; within their limits: 7
+exit: 0
+
+### 12. The size against the expectation's estimate: a script of the orchestrator's (size_check.py)
+src/privacy_kit/personal.py: 263 added, against 190 to 260 (the expectation's piece)
+src/privacy_kit/rules.py: 38 added, against 3 to 8 (the expectation's piece)
+src/privacy_kit/findings.py: 8 added, against 4 to 8 (the expectation's piece)
+src/privacy_kit/cli.py: 10 added, against 0 to 4 (the expectation's piece)
+evaluation/runner.py: 8 added, against 6 to 14 (the expectation's piece)
+tools/counts.py: 28 added, against 25 to 45 (the expectation's piece)
+tools/corpus.py: 134 added, against 80 to 120 (the expectation's piece)
+tools/timing.py: 24 added, against 20 to 35 (the expectation's piece)
+tests/test_personal.py: 659 added, against 520 to 720 (the expectation's piece)
+tests/test_rules.py and tests/test_cli.py: 86 added, against 20 to 35 (the expectation's piece)
+tests/test_counts.py: 26 added, against 20 to 40 (the expectation's piece)
+tests/test_runner.py: 6 added, against 10 to 20 (the expectation's piece)
+tests/test_corpus.py: 139 added, against 90 to 140 (the expectation's piece)
+tests/test_timing.py: 22 added, against 10 to 25 (the expectation's piece)
+tools/mutants.json: 280 added, against 220 to 260 (the expectation's piece)
+files outside the pieces: {'tests/test_tools.py': 9, 'tools/none_check.py': 2}
+the code: 513 added, against 328 to 494; in all: 1742 added, against 1218 to 1734, and with the note of 16:18 1368 to 1964 (estimate); ceiling 2601; within the ceiling: True; the whole over the code: 3.40
+exit: 0
+
+### 13. The kit on both sets, by the runner, in both branches: .venv/bin/python tools/counts.py --kit (its kit lines)
+seed: 2026
+the freeze: evaluation/frozen.sha256, sha256 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e; it holds
+planted: 191 cases, 7 near misses; their bytes' sha256 2b6e0e063b872e80f566eae2ff0a8cfb73c6a26db23a3643519f7730ec287360
+clean: 26 files, 288 traps; their bytes' sha256 2d4e7c09f463eb6b7597f507d852120f09d5680982504abe953f7779c3939210
+kit, planted bare_11_digits content, without_word: 13 of 13 as expected
+kit, planted bare_11_digits path, without_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, without_word: 11 of 11 as expected
+kit, planted cnpj_numeric content, without_word: 12 of 12 as expected
+kit, planted cpf content, without_word: 11 of 11 as expected
+kit, planted email content, without_word: 12 of 12 as expected
+kit, planted email path, without_word: 1 of 1 as expected
+kit, planted env_file path, without_word: 10 of 10 as expected
+kit, planted home_path content, without_word: 12 of 12 as expected
+kit, planted password_assignment content, without_word: 12 of 12 as expected
+kit, planted phone content, without_word: 13 of 13 as expected
+kit, planted private_key content, without_word: 16 of 16 as expected
+kit, planted token content, without_word: 14 of 14 as expected
+kit, planted url_credentials content, without_word: 10 of 10 as expected
+kit, without_word: the planted set's other cases: 43; with a finding of the kit's types: 0
+kit, without_word: the clean set: 26 files; hits: 0
+kit, planted bare_11_digits content, with_word: 13 of 13 as expected
+kit, planted bare_11_digits path, with_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, with_word: 11 of 11 as expected
+kit, planted cnpj_numeric content, with_word: 12 of 12 as expected
+kit, planted cpf content, with_word: 11 of 11 as expected
+kit, planted email content, with_word: 12 of 12 as expected
+kit, planted email path, with_word: 1 of 1 as expected
+kit, planted env_file path, with_word: 10 of 10 as expected
+kit, planted home_path content, with_word: 12 of 12 as expected
+kit, planted password_assignment content, with_word: 12 of 12 as expected
+kit, planted phone content, with_word: 13 of 13 as expected
+kit, planted private_key content, with_word: 16 of 16 as expected
+kit, planted token content, with_word: 14 of 14 as expected
+kit, planted url_credentials content, with_word: 10 of 10 as expected
+kit, with_word: the planted set's other cases: 43; with a finding of the kit's types: 0
+kit, with_word: the clean set: 26 files; hits: 0
+exit: 0
+
+### 14. Every mutant's excerpt once, and no id repeated: a script of the orchestrator's (excerpts_once.py)
+mutants: 477; ids repeated: 0; excerpts not occurring once: 0
+exit: 0
+
+### 15. The kit on its own repository: kit scan, with the working tree's rules, on every file the index holds (git ls-files)
+kit: clean: 219 files
+exit: 0
+
+### 16. The kit's email rule alone, its own code, on every file the repository tracks, path and content: file, line and count only (the owner, in place of the start's grep)
+email alone: 0 hits in 0 files, of the files the repository tracks
+exit: 0
+
+# P5: the acceptance, its second part, from 2026-11-25 16:58:51, by date, on the same staged tree
+
+### 4. The whole list of mutants, each in a fresh copy of its own (decision 51): .venv/bin/python tools/mutants.py
+exit-review-wins: killed
+finding-per-type: killed
+finding-per-hit: killed
+line-from-zero: killed
+line-by-splitlines: killed
+path-not-scanned: killed
+content-line-raw-path: killed
+review-line-raw-path: killed
+path-hits-not-merged: killed
+no-rule-is-clean: killed
+invalid-utf8-replaced: killed
+unreadable-skipped: killed
+clean-not-zero: killed
+output-shows-the-line: killed
+masked-repr-shows-value: killed
+masked-is-str: killed
+masked-pickles: killed
+pytest-rewrites-asserts: killed
+pytest-long-tracebacks: killed
+proof-without-control: killed
+check-tests-misses-deleted: killed
+check-tests-misses-weakened: killed
+check-tests-misses-skip: killed
+check-tests-empty-passes: killed
+mutants-error-counts-as-killed: killed
+mutants-writes-bytecode: killed
+mutants-prefix-shared: killed
+mutants-reads-bytecode-beside-source: killed
+kit-entry-point-wrong: killed
+none-check-rewrites-nothing: killed
+none-check-ignores-passes: killed
+none-check-empty-passes: killed
+none-check-no-test-passes: killed
+mutants-runs-a-broken-mutant: killed
+cpf-weights-from-left: killed
+cpf-ten-as-one: killed
+cpf-second-without-first: killed
+cnpj-second-first-weights: killed
+cnpj-low-remainder: killed
+cnpj-letters-from-ten: killed
+ddd-drops-one: killed
+phone-nine-from-seven: killed
+datetime-year-floor: killed
+datetime-year-ceiling: killed
+cpf-equal-passes: killed
+phone-shaped-any-third: killed
+edge-free-no-windows: killed
+edge-free-no-runs: killed
+planted-cpf-wrong-digit: killed
+planted-cnpj-wrong-digit: killed
+planted-alnum-lowercase: killed
+planted-plain-value: killed
+planted-line-off-by-one: killed
+planted-word-dropped: killed
+planted-word-everywhere: killed
+planted-bare-glued: killed
+planted-datetime-cnpj: killed
+planted-aws-seventeen: killed
+planted-trailer-case: killed
+planted-body-unchecked: killed
+planted-small-big-file: killed
+planted-identity-listed: killed
+planted-unseeded: killed
+clean-id-valid-digit: killed
+clean-id-phone-shaped: killed
+clean-alnum-valid-digit: killed
+clean-timestamps-no-valid: killed
+clean-noise-unchecked: killed
+clean-container-case: killed
+clean-email-unreserved: killed
+clean-unseeded: killed
+freeze-skips-a-file: killed
+freeze-ignores-a-change: killed
+freeze-missing-passes: killed
+freeze-empty-passes: killed
+counts-skips-a-place: killed
+counts-prints-a-value: killed
+counts-no-freeze: killed
+freeze-ignores-the-list: killed
+citations-empty-list-passes: killed
+citations-exit-ignores-a-fail: killed
+citations-unknown-type-passes: killed
+citations-empty-field-passes: killed
+citations-empty-where-passes: killed
+citations-unconfined: killed
+citations-no-resolve: killed
+repository-anywhere: killed
+repository-window-wide: killed
+repository-squashed: killed
+page-whole-document: killed
+page-beside-main: killed
+page-needs-main: killed
+page-flat-skip: killed
+page-any-type: killed
+page-any-scheme: killed
+page-no-size: killed
+page-whitespace-exact: killed
+record-first-match: killed
+record-unconfined: killed
+number-first-match: killed
+number-ignores-exit: killed
+number-any-tool: killed
+number-any-groups: killed
+number-no-time: killed
+citations-missing-value-passes: killed
+page-no-time: killed
+reader-stdlib-after-folder: killed
+reader-shows-the-generator: killed
+reader-writes-bytecode: killed
+reader-cwd-is-folder: killed
+reader-error-without-class: killed
+reader-repeated-ids-pass: killed
+reader-ignores-wrapper: killed
+reader-no-time: killed
+reader-keys-subset: killed
+reader-id-any: killed
+reader-rule-any: killed
+reader-near-miss-any: killed
+reader-data-any: killed
+reader-validate-skips-paths: killed
+reader-repeat-by-case: killed
+reader-identity-any: killed
+reader-tag-any: killed
+reader-terms-comments-pass: killed
+reader-one-branch-passes: killed
+reader-review-any-path: killed
+reader-empty-findings-pass: killed
+reader-unsorted-types: killed
+reader-type-any: killed
+reader-line-anywhere: killed
+reader-line-from-zero: killed
+reader-line-bool: killed
+reader-finding-path-any: killed
+reader-unmasked-data: killed
+reader-branch-fixed: killed
+reader-same-by-findings: killed
+reader-default-cleanup: killed
+reader-tag-default-cleanup: killed
+reader-tagger-is-committer: killed
+reader-committer-is-author: killed
+reader-no-default-identities: killed
+reader-default-identities-always: killed
+reader-autocrlf: killed
+reader-path-leaves: killed
+reader-path-into-git: killed
+reader-path-into-git-case: killed
+reader-path-empty-part: killed
+reader-terms-inside: killed
+reader-reads-global-config: killed
+reader-keeps-git-dir: killed
+corpus-by-name: killed
+corpus-one-topic: killed
+corpus-any-kind: killed
+corpus-python-at-half: killed
+corpus-any-license: killed
+corpus-stars-any: killed
+corpus-any-date: killed
+corpus-data-topic-passes: killed
+corpus-data-at-tenth: killed
+corpus-words-pass: killed
+corpus-paths-pass: killed
+corpus-size-any: killed
+corpus-truncated-passes: killed
+corpus-band-open-below: killed
+corpus-band-open-above: killed
+corpus-links-are-files: killed
+corpus-past-thirty: killed
+corpus-three-any-size: killed
+corpus-no-filter: killed
+corpus-links-extracted: killed
+corpus-keeps-modes: killed
+corpus-other-archive-passes: killed
+corpus-no-unpack-cap: killed
+corpus-by-the-reserve: killed
+corpus-only-inside: killed
+corpus-merges-into-old: killed
+corpus-check-ignores-change: killed
+corpus-check-empty-passes: killed
+download-any-sha: killed
+download-sha-any-case: killed
+download-failure-unnamed: killed
+corpus-api-page-cap: killed
+engine-child-per-file: killed
+engine-timeout-wide: killed
+engine-timeout-passes: killed
+engine-no-restart: killed
+engine-failure-passes: killed
+engine-death-passes: killed
+engine-stalled-path-shown: killed
+engine-path-with-content: killed
+engine-child-left-alive: killed
+size-limit-off: killed
+size-limit-inclusive: killed
+size-ceiling-off: killed
+binary-off: killed
+binary-window-wide: killed
+binary-window-narrow: killed
+review-unread-read: killed
+review-no-way-out: killed
+invalid-utf8-review: killed
+latin1-with-nul: killed
+shown-control-raw: killed
+shown-backslash-raw: killed
+shown-format-raw: killed
+shown-escape-first: killed
+shown-c0-only: killed
+path-name-by-name: killed
+commit-working-folder: killed
+commit-deleted-read: killed
+commit-symlink-skipped: killed
+commit-path-replaced: killed
+commit-size-read: killed
+commit-gitlink-read: killed
+commit-relative: killed
+exception-any-path: killed
+exception-any-type: killed
+exception-any-excerpt: killed
+exception-content-only: killed
+exception-review-any-bytes: killed
+exception-review-lifts-findings: killed
+exceptions-malformed-ignored: killed
+exceptions-unknown-key: killed
+exceptions-short-sha256: killed
+exceptions-working-folder: killed
+timing-ignores-limit: killed
+engine-path-failure-as-time: killed
+engine-child-output-shown: killed
+engine-start-timed: killed
+commit-submodules-hidden: killed
+commit-retyped-skipped: killed
+exceptions-deep-crash: killed
+install-overwrites: killed
+install-partial: killed
+install-follows-a-link: killed
+install-hookspath-ignored: killed
+install-hookspath-local-only: killed
+install-inside-allowed: killed
+install-toplevel-only: killed
+hook-python-unquoted: killed
+install-folder-local: killed
+hook-cwd-first: killed
+hook-env-read: killed
+hook-no-python-check: killed
+install-no-chmod: killed
+install-write-truncates: killed
+status-missing-passes: killed
+status-by-header: killed
+status-python-unchecked: killed
+status-hookspath-ignored: killed
+status-mode-unchecked: killed
+hook-not-yet-silent: killed
+hook-not-yet-blocks: killed
+hook-not-yet-from-rules: killed
+main-unguarded: killed
+timing-hook-exit-ignored: killed
+mutants-shared-copy: killed
+status-text-compare: killed
+install-probe-off: killed
+status-probe-off: killed
+hook-no-double-dash: killed
+timing-hook-output-unchecked: killed
+install-worktrees-fail-open: killed
+install-written-executable: killed
+key-type-dropped: killed
+key-pgp-block-dropped: killed
+key-without-dashes: killed
+key-case-ignored: killed
+key-needs-footer: killed
+key-footer-blocks: killed
+key-line-start-only: killed
+key-first-only: killed
+key-line-after-header: killed
+token-github-off: killed
+token-github-pat-off: killed
+token-sk-off: killed
+token-aws-off: killed
+token-slack-off: killed
+token-xapp-off: killed
+token-hubspot-off: killed
+token-github-21: killed
+token-github-pat-21: killed
+token-sk-21: killed
+token-aws-open: killed
+token-aws-15: killed
+token-slack-11: killed
+token-hubspot-31: killed
+token-case-ignored: killed
+token-left-edge-off: killed
+token-left-edge-alnum: killed
+token-marker-example-off: killed
+token-marker-example-capitals: killed
+token-marker-run-off: killed
+token-marker-run-7: killed
+password-key-case: killed
+password-key-whole-name: killed
+password-key-at-start: killed
+password-key-quotes-off: killed
+password-secret-key-off: killed
+password-senha-off: killed
+password-aws-key-off: killed
+password-bare-in-code: killed
+password-bare-in-text: killed
+password-shell-off: killed
+password-envrc-off: killed
+password-length-7: killed
+password-length-9: killed
+password-env-read-off: killed
+password-quoted-passes-off: killed
+password-substitution-off: killed
+password-markers-off: killed
+password-marker-inside: killed
+password-angle-off: killed
+password-repeat-off: killed
+password-your-off: killed
+password-x-run-off: killed
+password-name-unbounded: killed
+url-off: killed
+url-empty-user-off: killed
+url-empty-password-counts: killed
+url-markers-off: killed
+url-marker-inside: killed
+url-scheme-unbounded: killed
+env-off: killed
+env-dotted-off: killed
+env-examples-off: killed
+env-case-exact: killed
+env-examples-case-exact: killed
+env-any-part: killed
+env-whole-path: killed
+hook-pre-commit-not-yet: killed
+hook-no-rule-passes: killed
+protocol-path-as-content: killed
+protocol-no-path: killed
+runner-ambiguous-first: killed
+runner-unmatched-skipped: killed
+runner-exit-unchecked: killed
+runner-brackets-literal: killed
+runner-line-dropped: killed
+counts-miss-hidden: killed
+counts-clean-hit-hidden: killed
+timing-tests-detectors: killed
+password-your-ambiguous: killed
+password-your-ambiguous-hostile: killed
+cpf-formatted-off: killed
+cpf-check-off: killed
+cpf-second-off: killed
+cpf-ten-not-zero: killed
+cpf-equal-blocks: killed
+edge-letter-off: killed
+edge-underscore-off: killed
+edge-decimal-before-off: killed
+edge-decimal-after-off: killed
+edge-hyphen: killed
+edge-comma: killed
+edge-dot-letter: killed
+bare-off: killed
+bare-cpf-label-off: killed
+bare-phone-label-off: killed
+bare-phone-ddd-off: killed
+bare-phone-nine-off: killed
+bare-phone-equal-whole: killed
+bare-one-label: killed
+word-ignored: killed
+word-gap-41: killed
+word-gap-39: killed
+word-before-only: killed
+word-camel-off: killed
+word-acronym-off: killed
+word-underscore-joins: killed
+word-digit-joins: killed
+word-edge-inside: killed
+word-fold-off: killed
+word-case-exact: killed
+word-any-line: killed
+word-every-label: killed
+word-cnpj-off: killed
+header-off: killed
+header-semicolon-off: killed
+header-quotes-off: killed
+header-exact-cell: killed
+header-any-column: killed
+header-extension-case: killed
+header-tie-semicolon: killed
+header-any-file: killed
+header-own-line: killed
+cnpj-formatted-off: killed
+cnpj-bare-off: killed
+cnpj-check-off: killed
+cnpj-second-off: killed
+cnpj-remainder-one: killed
+cnpj-equal-blocks: killed
+cnpj-date-off: killed
+cnpj-date-formatted: killed
+cnpj-date-sixty: killed
+cnpj-date-word-off: killed
+cnpj-date-1900: killed
+cnpj-decimal-off: killed
+alnum-formatted-off: killed
+alnum-bare-off: killed
+alnum-check-off: killed
+alnum-value-base36: killed
+alnum-lowercase: killed
+alnum-no-letter: killed
+alnum-edge-capitals: killed
+alnum-word-off: killed
+phone-off: killed
+phone-paren-space: killed
+phone-plus-glued-off: killed
+phone-plus-paren-off: killed
+phone-ddd-hyphen-off: killed
+phone-number-sep: killed
+phone-nine-space-off: killed
+phone-bare-ddd: killed
+phone-ddd-off: killed
+phone-eight-any: killed
+phone-nine-only: killed
+phone-equal-whole: killed
+phone-equal-off: killed
+phone-glued-off: killed
+phone-glued-twelve-off: killed
+phone-glued-nine-any: killed
+phone-glued-ddd-off: killed
+phone-left-edge-off: killed
+phone-right-edge-off: killed
+phone-dots: killed
+email-off: killed
+email-reserved-off: killed
+email-reserved-case: killed
+email-reserved-suffix: killed
+email-reserved-inside: killed
+email-subdomain-off: killed
+email-test-off: killed
+email-url-user: killed
+email-ssh-off: killed
+email-ssh-any-user: killed
+email-ssh-space: killed
+email-mailto-off: killed
+email-dotless: killed
+home-off: killed
+home-start-off: killed
+home-file-url-off: killed
+home-posix-case: killed
+home-windows-case: killed
+home-double-backslash-off: killed
+home-wsl-off: killed
+home-gitbash-off: killed
+home-cygwin-off: killed
+home-list-off: killed
+home-list-case: killed
+home-list-prefix: killed
+home-runner-users-off: killed
+home-windows-names-off: killed
+home-runneradmin-off: killed
+home-percent-name: killed
+home-brace-name: killed
+lines-per-hit: killed
+runner-branch-ignored: killed
+counts-one-branch: killed
+counts-p5-off: killed
+measure-base-all: killed
+measure-unit-findings: killed
+measure-at-one: killed
+measure-path-off: killed
+measure-glued-in-sum: killed
+measure-glued-stop-off: killed
+measure-check-off: killed
+timing-dense-off: killed
+scan-path-as-typed: killed
+email-left-edge-off: killed
+password-actions-off: killed
+password-actions-anywhere: killed
+secrets-rule-dropped: killed
+key-span-header: killed
+key-span-no-body: killed
+measure-glued-at-one: killed
+measure-by-the-reserve: killed
+none-check-stops-at-collection: killed
+mutants: 477; killed by their case: 477
+exit: 0
+
+### 8. Each new mutant's kill, by its reason: in a throwaway copy, the mutant applied and its case run with --tb=line, the failure's line of the test
+(a script of the orchestrator's, outside the repository, each mutant in a fresh copy of its own, decision 51: the mutants from the 344th)
+cpf-formatted-off: exit 1; tests/test_personal.py:168: AssertionError
+cpf-check-off: exit 1; tests/test_personal.py:180: AssertionError
+cpf-second-off: exit 1; tests/test_personal.py:180: AssertionError
+cpf-ten-not-zero: exit 1; tests/test_personal.py:137: AssertionError
+cpf-equal-blocks: exit 1; tests/test_personal.py:184: AssertionError
+edge-letter-off: exit 1; tests/test_personal.py:190: AssertionError
+edge-underscore-off: exit 1; tests/test_personal.py:239: AssertionError
+edge-decimal-before-off: exit 1; tests/test_personal.py:190: AssertionError
+edge-decimal-after-off: exit 1; tests/test_personal.py:239: AssertionError
+edge-hyphen: exit 1; tests/test_personal.py:244: AssertionError
+edge-comma: exit 1; tests/test_personal.py:244: AssertionError
+edge-dot-letter: exit 1; tests/test_personal.py:244: AssertionError
+bare-off: exit 1; tests/test_personal.py:207: AssertionError
+bare-cpf-label-off: exit 1; tests/test_personal.py:215: AssertionError
+bare-phone-label-off: exit 1; tests/test_personal.py:211: AssertionError
+bare-phone-ddd-off: exit 1; tests/test_personal.py:224: AssertionError
+bare-phone-nine-off: exit 1; tests/test_personal.py:224: AssertionError
+bare-phone-equal-whole: exit 1; tests/test_personal.py:234: AssertionError
+bare-one-label: exit 1; tests/test_personal.py:215: AssertionError
+word-ignored: exit 1; tests/test_personal.py:263: AssertionError
+word-gap-41: exit 1; tests/test_personal.py:271: AssertionError
+word-gap-39: exit 1; tests/test_personal.py:271: AssertionError
+word-before-only: exit 1; tests/test_personal.py:271: AssertionError
+word-camel-off: exit 1; tests/test_personal.py:278: AssertionError
+word-acronym-off: exit 1; tests/test_personal.py:285: AssertionError
+word-underscore-joins: exit 1; tests/test_personal.py:278: AssertionError
+word-digit-joins: exit 1; tests/test_personal.py:278: AssertionError
+word-edge-inside: exit 1; tests/test_personal.py:289: AssertionError
+word-fold-off: exit 1; tests/test_personal.py:297: AssertionError
+word-case-exact: exit 1; tests/test_personal.py:278: AssertionError
+word-any-line: exit 1; tests/test_personal.py:301: AssertionError
+word-every-label: exit 1; tests/test_personal.py:306: AssertionError
+word-cnpj-off: exit 1; tests/test_personal.py:314: AssertionError
+header-off: exit 1; tests/test_personal.py:330: AssertionError
+header-semicolon-off: exit 1; tests/test_personal.py:337: AssertionError
+header-quotes-off: exit 1; tests/test_personal.py:343: AssertionError
+header-exact-cell: exit 1; tests/test_personal.py:350: AssertionError
+header-any-column: exit 1; tests/test_personal.py:355: AssertionError
+header-extension-case: exit 1; tests/test_personal.py:362: AssertionError
+header-tie-semicolon: exit 1; tests/test_personal.py:368: AssertionError
+header-any-file: exit 1; tests/test_personal.py:373: AssertionError
+header-own-line: exit 1; tests/test_personal.py:379: AssertionError
+cnpj-formatted-off: exit 1; tests/test_personal.py:397: AssertionError
+cnpj-bare-off: exit 1; tests/test_personal.py:401: AssertionError
+cnpj-check-off: exit 1; tests/test_personal.py:409: AssertionError
+cnpj-second-off: exit 1; tests/test_personal.py:409: AssertionError
+cnpj-remainder-one: exit 1; tests/test_personal.py:146: AssertionError
+cnpj-equal-blocks: exit 1; tests/test_personal.py:409: AssertionError
+cnpj-date-off: exit 1; tests/test_personal.py:413: AssertionError
+cnpj-date-formatted: exit 1; tests/test_personal.py:423: AssertionError
+cnpj-date-sixty: exit 1; tests/test_personal.py:430: AssertionError
+cnpj-date-word-off: exit 1; tests/test_personal.py:419: AssertionError
+cnpj-date-1900: exit 1; tests/test_personal.py:154: AssertionError
+cnpj-decimal-off: exit 1; tests/test_personal.py:435: AssertionError
+alnum-formatted-off: exit 1; tests/test_personal.py:441: AssertionError
+alnum-bare-off: exit 1; tests/test_personal.py:445: AssertionError
+alnum-check-off: exit 1; tests/test_personal.py:454: AssertionError
+alnum-value-base36: exit 1; tests/test_personal.py:146: AssertionError
+alnum-lowercase: exit 1; tests/test_personal.py:454: AssertionError
+alnum-no-letter: exit 1; tests/test_personal.py:401: AssertionError
+alnum-edge-capitals: exit 1; tests/test_personal.py:459: AssertionError
+alnum-word-off: exit 1; tests/test_personal.py:314: AssertionError
+phone-off: exit 1; tests/test_personal.py:481: AssertionError
+phone-paren-space: exit 1; tests/test_personal.py:489: AssertionError
+phone-plus-glued-off: exit 1; tests/test_personal.py:489: AssertionError
+phone-plus-paren-off: exit 1; tests/test_personal.py:489: AssertionError
+phone-ddd-hyphen-off: exit 1; tests/test_personal.py:489: AssertionError
+phone-number-sep: exit 1; tests/test_personal.py:489: AssertionError
+phone-nine-space-off: exit 1; tests/test_personal.py:489: AssertionError
+phone-bare-ddd: exit 1; tests/test_personal.py:541: AssertionError
+phone-ddd-off: exit 1; tests/test_personal.py:511: AssertionError
+phone-eight-any: exit 1; tests/test_personal.py:511: AssertionError
+phone-nine-only: exit 1; tests/test_personal.py:481: AssertionError
+phone-equal-whole: exit 1; tests/test_personal.py:519: AssertionError
+phone-equal-off: exit 1; tests/test_personal.py:519: AssertionError
+phone-glued-off: exit 1; tests/test_personal.py:495: AssertionError
+phone-glued-twelve-off: exit 1; tests/test_personal.py:495: AssertionError
+phone-glued-nine-any: exit 1; tests/test_personal.py:503: AssertionError
+phone-glued-ddd-off: exit 1; tests/test_personal.py:503: AssertionError
+phone-left-edge-off: exit 1; tests/test_personal.py:532: AssertionError
+phone-right-edge-off: exit 1; tests/test_personal.py:532: AssertionError
+phone-dots: exit 1; tests/test_personal.py:526: AssertionError
+email-off: exit 1; tests/test_personal.py:547: AssertionError
+email-reserved-off: exit 1; tests/test_personal.py:557: AssertionError
+email-reserved-case: exit 1; tests/test_personal.py:557: AssertionError
+email-reserved-suffix: exit 1; tests/test_personal.py:562: AssertionError
+email-reserved-inside: exit 1; tests/test_personal.py:562: AssertionError
+email-subdomain-off: exit 1; tests/test_personal.py:557: AssertionError
+email-test-off: exit 1; tests/test_personal.py:557: AssertionError
+email-url-user: exit 1; tests/test_personal.py:574: AssertionError
+email-ssh-off: exit 1; tests/test_personal.py:581: AssertionError
+email-ssh-any-user: exit 1; tests/test_personal.py:581: AssertionError
+email-ssh-space: exit 1; tests/test_personal.py:581: AssertionError
+email-mailto-off: exit 1; tests/test_personal.py:585: AssertionError
+email-dotless: exit 1; tests/test_personal.py:567: AssertionError
+home-off: exit 1; tests/test_personal.py:605: AssertionError
+home-start-off: exit 1; tests/test_personal.py:622: AssertionError
+home-file-url-off: exit 1; tests/test_personal.py:615: AssertionError
+home-posix-case: exit 1; tests/test_personal.py:629: AssertionError
+home-windows-case: exit 1; tests/test_personal.py:605: AssertionError
+home-double-backslash-off: exit 1; tests/test_personal.py:605: AssertionError
+home-wsl-off: exit 1; tests/test_personal.py:610: AssertionError
+home-gitbash-off: exit 1; tests/test_personal.py:610: AssertionError
+home-cygwin-off: exit 1; tests/test_personal.py:610: AssertionError
+home-list-off: exit 1; tests/test_personal.py:636: AssertionError
+home-list-case: exit 1; tests/test_personal.py:636: AssertionError
+home-list-prefix: exit 1; tests/test_personal.py:636: AssertionError
+home-runner-users-off: exit 1; tests/test_personal.py:636: AssertionError
+home-windows-names-off: exit 1; tests/test_personal.py:643: AssertionError
+home-runneradmin-off: exit 1; tests/test_personal.py:643: AssertionError
+home-percent-name: exit 1; tests/test_personal.py:649: AssertionError
+home-brace-name: exit 1; tests/test_personal.py:649: AssertionError
+lines-per-hit: exit 1; tests/test_cli.py:196: AssertionError
+runner-branch-ignored: exit 1; tests/test_runner.py:55: AssertionError
+counts-one-branch: exit 1; tests/test_counts.py:97: AssertionError
+counts-p5-off: exit 1; tests/test_counts.py:65: AssertionError
+measure-base-all: exit 1; tests/test_corpus.py:379: AssertionError
+measure-unit-findings: exit 1; tests/test_corpus.py:387: AssertionError
+measure-at-one: exit 1; tests/test_corpus.py:366: AssertionError
+measure-path-off: exit 1; tests/test_corpus.py:419: AssertionError
+measure-glued-in-sum: exit 1; tests/test_corpus.py:395: AssertionError
+measure-glued-stop-off: exit 1; tests/test_corpus.py:395: AssertionError
+measure-check-off: exit 1; tests/test_corpus.py:413: AssertionError
+timing-dense-off: exit 1; tests/test_timing.py:74: AssertionError
+scan-path-as-typed: exit 1; tests/test_cli.py:204: AssertionError
+email-left-edge-off: exit 1; tests/test_rules.py:382: AssertionError
+password-actions-off: exit 1; tests/test_rules.py:390: AssertionError
+password-actions-anywhere: exit 1; tests/test_rules.py:394: AssertionError
+secrets-rule-dropped: exit 1; tests/test_corpus.py:448: AssertionError
+key-span-header: exit 1; tests/test_rules.py:409: AssertionError
+key-span-no-body: exit 1; tests/test_rules.py:415: AssertionError
+measure-glued-at-one: exit 1; tests/test_corpus.py:434: AssertionError
+measure-by-the-reserve: exit 1; tests/test_corpus.py:464: AssertionError
+none-check-stops-at-collection: exit 1; tests/test_tools.py:169: AssertionError
+mutants: 134; each at an assertion of its own case: 134
+exit: 0
+
+# P5: the acceptance's second part ended at 2026-11-25 17:08:43, by date

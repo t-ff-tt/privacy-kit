@@ -49,7 +49,8 @@ def main(argv=None):
         if not rewritten:
             print("nothing to rewrite: nothing to check is a failure")
             return 1
-        done = subprocess.run([sys.executable, "-m", "pytest", "-q", "-rA", "-p", "no:cacheprovider"], cwd=copy,
+        # a module that fails at its import under the rewrite is an error, never a pass, and the rest still runs (P5)
+        done = subprocess.run([sys.executable, "-m", "pytest", "-q", "-rA", "-p", "no:cacheprovider", "--continue-on-collection-errors"], cwd=copy,
                               env={**os.environ, "PYTHONPYCACHEPREFIX": cache}, capture_output=True, text=True)
     summary = [line.split(" ") for line in done.stdout.splitlines() if " " in line]
     passed = [parts[1] for parts in summary if parts[0] == "PASSED"]

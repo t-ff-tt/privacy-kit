@@ -1,4 +1,5 @@
 """The timing tool (PLAN.md, 2.3; the expectation of P2, T1 and T2, and of P3, T3 and T4), on its small setting."""
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -9,7 +10,7 @@ import timing  # noqa: E402
 from venvs import make_venv  # noqa: E402
 
 LABELS = ["detectors", "a commit of 2 files", "a commit of 5 files", "the trap", "the largest file", "the slowest search",
-          "timing"]
+          "a dense file", "timing"]  # the dense file, from P5
 
 
 def labels(out):
@@ -19,15 +20,15 @@ def labels(out):
 def test_timing_passes_within_its_limits(capsys):  # T1
     code = timing.main(["--small"])
     out = capsys.readouterr().out.splitlines()
-    assert (code, labels(out), [line.endswith("within") for line in out[1:6]]) == (0, LABELS, [True] * 5)
-    assert out[-1] == "timing: 5 measures; within their limits: 5"
+    assert (code, labels(out), [line.endswith("within") for line in out[1:7]]) == (0, LABELS, [True] * 6)
+    assert out[-1] == "timing: 6 measures; within their limits: 6"
 
 
 def test_timing_fails_past_a_limit(capsys):  # T2
     code = timing.main(["--small", "--limits", "0", "0", "0"])
     out = capsys.readouterr().out.splitlines()
-    assert (code, labels(out), [line.endswith("past its limit") for line in out[1:4]]) == (1, LABELS, [True] * 3)
-    assert out[-1] == "timing: 5 measures; within their limits: 2"
+    assert (code, labels(out), [line.endswith("past its limit") for line in out[1:4] + out[6:7]]) == (1, LABELS, [True] * 4)
+    assert out[-1] == "timing: 6 measures; within their limits: 2"
 
 
 def test_timing_times_a_hook_by_its_python(tmp_path, capsys):  # T3, the expectation of P3
@@ -35,7 +36,7 @@ def test_timing_times_a_hook_by_its_python(tmp_path, capsys):  # T3, the expecta
     code = timing.main(["--small", "--python", str(python)])
     out = capsys.readouterr().out.splitlines()
     assert (code, labels(out)) == (0, LABELS[:-1] + ["the installed hook", "timing"])
-    assert (", exit 0;" in out[-2], out[-2].endswith("within"), out[-1]) == (True, True, "timing: 6 measures; within their limits: 6")
+    assert (", exit 0;" in out[-2], out[-2].endswith("within"), out[-1]) == (True, True, "timing: 7 measures; within their limits: 7")
 
 
 def test_timing_fails_a_hook_that_fails(tmp_path, capsys):  # T4: a kit's line on its output, so only its exit fails it
@@ -45,18 +46,29 @@ def test_timing_fails_a_hook_that_fails(tmp_path, capsys):  # T4: a kit's line o
     code = timing.main(["--small", "--python", str(blocks)])
     out = capsys.readouterr().out.splitlines()
     assert (code, labels(out)[-2], out[-2].endswith("; the hook did not pass")) == (1, "the installed hook", True)
-    assert out[-1] == "timing: 6 measures; within their limits: 5"
+    assert out[-1] == "timing: 7 measures; within their limits: 6"
 
 
 def test_timing_fails_a_program_that_is_not_the_kit(capsys):  # T5, R-05
     code = timing.main(["--small", "--python", shutil.which("true")])
     out = capsys.readouterr().out.splitlines()
     assert (code, labels(out)[-2], out[-2].endswith("; it did not run the kit")) == (1, "the installed hook", True)
-    assert out[-1] == "timing: 6 measures; within their limits: 5"
+    assert out[-1] == "timing: 7 measures; within their limits: 6"
 
 
 def test_timing_runs_the_kits_rules(capsys):  # T6, the expectation of P4
     code = timing.main(["--small"])
     out = capsys.readouterr().out.splitlines()
-    assert (code, out[0], out[-1]) == (0, "detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file), "
-                                          "and the tests' stall for the trap", "timing: 5 measures; within their limits: 5")
+    assert (code, out[0], out[-1]) == (0, "detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, "
+                                          "cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), "
+                                          "and the tests' stall for the trap", "timing: 6 measures; within their limits: 6")
+
+
+def test_timing_takes_a_dense_file(capsys):  # T7, the expectation of P5 (P2's reviewer, R-04)
+    dense = re.compile(r"a dense file: [0-9]+\.[0-9]{3} s, exit 1, 100 findings; limit (10|0) s: (within|past its limit)")
+    runs = []
+    for limits in ([], ["--limits", "1", "0", "5"]):
+        timing.main(["--small", *limits])
+        line = [line for line in capsys.readouterr().out.splitlines() if line.startswith("a dense file: ")]
+        runs.append(dense.fullmatch(line[0]).group(2) if len(line) == 1 and dense.fullmatch(line[0]) else line)
+    assert runs == ["within", "past its limit"]

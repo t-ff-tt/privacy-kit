@@ -7,6 +7,7 @@ import importlib
 import os
 import subprocess
 import sys
+import time
 import tomllib
 from pathlib import Path
 
@@ -14,7 +15,7 @@ import pytest
 
 from canary import CANARY, MARKER, SLASHED, detector, plant, seeded, slashed
 from privacy_kit.cli import main
-from privacy_kit.findings import Hit, redact_path
+from privacy_kit.findings import Hit, content_findings, redact_path
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -184,3 +185,20 @@ def test_a_value_across_a_slash_is_found(here, capsys):  # S6, doubt 12: a path 
 
 def test_a_c1_line_break_in_a_path_is_escaped(here, capsys):  # S7: U+0085, a line break to Python
     assert shown(here, capsys, "a\x85b.txt") == (1, ["a\\x85b.txt:1: canary", "kit: blocked: 1 finding"])
+
+
+def test_a_dense_file_is_grouped_in_time():  # DN1, the expectation of P5 (P2's reviewer, R-04): a file's lines counted once
+    text = "".join(f"line {n:06d} of a file\n" for n in range(45_000))
+    hits = [Hit(at, at + 1, "line") for at in range(0, len(text), len(text) // 45_000)]
+    start = time.monotonic()
+    grouped = content_findings("dense.txt", text, hits)
+    seconds = time.monotonic() - start
+    assert (len(text) < 1 << 20, len(grouped), str(grouped[0]), str(grouped[-1]), seconds < 1) == (
+        True, 45_000, "dense.txt:1: line", "dense.txt:45000: line", True)
+
+
+def test_an_absolute_path_is_searched_relative(here, capsys):  # SC1, the expectation of P5, its note of 16:18
+    value = plant(seeded())
+    write(here, "a.txt", f"key {value.reveal()} end\n")
+    code, out, err = run(capsys, [str(here / "a.txt")])
+    assert (code, out) == (1, ["a.txt:1: canary", "kit: blocked: 1 finding"])

@@ -17,7 +17,9 @@ SRC = str(Path(__file__).resolve().parent.parent / "src")
 sys.path.insert(0, SRC)
 from privacy_kit.findings import show  # noqa: E402
 
-RUN = "import sys; sys.path.insert(0, sys.argv[1]); from privacy_kit.cli import main; sys.exit(main(['scan', *sys.argv[2:]]))"
+RUN = ("import sys; sys.path.insert(0, sys.argv[1]); from privacy_kit import rules; from privacy_kit.cli import main; "
+       "word = {'ships': None, 'with': True, 'without': False}[sys.argv[2]]; "
+       "sys.exit(main(['scan', *sys.argv[3:]], detectors=None if word is None else rules.build(word)))")
 TYPES = r"[a-z0-9_]+(?:, [a-z0-9_]+)*"
 FINDING = re.compile(rf"(?P<shown>.+?)(?::(?P<line>[1-9][0-9]*)|: in the path): (?P<types>{TYPES})")
 REVIEW = re.compile(r"(?P<shown>.+?): review: .*")
@@ -38,8 +40,10 @@ def match(shown, raws, case):
     return found[0]
 
 
-def run(cases, python=sys.executable):
-    """Each case, a list of (raw path, bytes): its outcome, in the planted set's form."""
+def run(cases, python=sys.executable, word_required=None):
+    """Each case, a list of (raw path, bytes): its outcome, in the planted set's form. With word_required None, the kit
+    runs as it ships, as P9 runs it; True or False runs that branch of the context word (the expectation of P5)."""
+    branch = {None: "ships", True: "with", False: "without"}[word_required]
     with tempfile.TemporaryDirectory() as work:
         paths = []
         for n, files in enumerate(cases):
@@ -48,7 +52,7 @@ def run(cases, python=sys.executable):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(data)
                 paths.append(f"c{n}/{raw}")
-        done = subprocess.run([python, "-I", "-c", RUN, SRC, *paths], cwd=work, capture_output=True)  # -I: no PYTHON* variable read
+        done = subprocess.run([python, "-I", "-c", RUN, SRC, branch, *paths], cwd=work, capture_output=True)  # -I: no PYTHON* variable read
     if done.returncode not in (0, 1, 3):
         raise RunnerError(f"the kit exited {done.returncode}")
     findings, reviews = [[] for _ in cases], [[] for _ in cases]

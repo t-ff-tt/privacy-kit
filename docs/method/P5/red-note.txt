@@ -1,0 +1,14 @@
+== the red run of the note of 16:18, 2026-11-25 16:19:37, on the working tree over 02a06ea
+(two of PW15's test ids are masked, as <the quoted form> and <the form with no space>: they held a password key before the expression, which the pinned installation of P4's rules reads as a literal; the run is the same)
+   1 7 failed, 27 passed in 8.52s
+   5 E   AssertionError
+   2 E   argparse.ArgumentError: argument action: invalid choice: 'secrets' (choose from choose, download, check, measure)
+   1 FAILED tests/test_cli.py::test_an_absolute_path_is_searched_relative
+   1 FAILED tests/test_corpus.py::test_the_secrets_baseline
+   1 FAILED tests/test_corpus.py::test_the_secrets_baseline_prints_no_value_nor_path
+   1 FAILED tests/test_rules.py::test_a_key_with_no_footer_spans_its_body
+   1 FAILED tests/test_rules.py::test_a_keys_exception_covers_its_block_only
+   1 FAILED tests/test_rules.py::test_an_actions_expression_passes[<the form with no space>]
+   1 FAILED tests/test_rules.py::test_an_actions_expression_passes[<the quoted form>]
+   2 corpus: error: argument action: invalid choice: 'secrets' (choose from choose, download, check, measure)
+exit: 1

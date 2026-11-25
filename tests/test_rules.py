@@ -5,6 +5,8 @@ rules, checking the whole standard output and the exit code. Every value is buil
 seeded generator and carried in a masked value until it is written; no test holds one, and no pattern
 is written as the text it looks for (five dashes are built, never typed).
 """
+import hashlib
+import json
 import random
 import string
 from pathlib import Path
@@ -346,3 +348,69 @@ def test_every_rule_ends_on_hostile_lines(here, capsys, shape):  # PF3, the owne
     lines = [context.format(h=run.reveal(), key=KEYS[1], scheme="postgres") for context in HOSTILE_CONTEXTS]
     code, out = scan(capsys, (f"hostile-{shape}.yaml", "\n".join(lines) + "\n"))
     assert (code, [line for line in out if ": review: " in line], out[-1].startswith("kit: blocked: "), "review" in out[-1]) == (1, [], True, False)
+
+
+DIGIT_SHAPED = {"nines": "9", "capitals": "A", "decimal": "1.", "hyphens": "1-", "phone": "(11) ", "at": "a@"}
+DIGIT_CONTEXTS = ("{h}", "cpf {h}", "{h} telefone", "{h},{h}", "C:" + "\\" + "Users" + "\\" + "{h}")
+
+
+@pytest.mark.parametrize("word_required", [False, True])
+@pytest.mark.parametrize("shape", DIGIT_SHAPED)
+def test_every_rule_ends_on_digit_shaped_lines(here, capsys, shape, word_required):  # PF4, the class for P5's alphabet (the expectation of P5)
+    from privacy_kit import rules
+    run = MaskedValue("value", DIGIT_SHAPED[shape] * (100_000 // len(DIGIT_SHAPED[shape])))
+    lines = ["cpf,telefone"] + [context.format(h=run.reveal()) for context in DIGIT_CONTEXTS]
+    Path(f"digits-{shape}.csv").write_text("\n".join(lines) + "\n")
+    code = main(["scan", f"digits-{shape}.csv"], detectors=rules.build(word_required))
+    out = capsys.readouterr().out.splitlines()
+    assert (code in (0, 1), [line for line in out if ": review: " in line], "review" in out[-1]) == (True, [], False)
+
+
+
+@pytest.mark.parametrize("word_required", [False, True])
+@pytest.mark.parametrize("shape", [*HOSTILE, *DIGIT_SHAPED])
+def test_every_rule_ends_at_the_engines_size(here, capsys, shape, word_required):  # PF5, the expectation of P5, its note of 16:18
+    from privacy_kit import engine, rules
+    unit = HOSTILE.get(shape) or DIGIT_SHAPED[shape]
+    contexts = [context.replace("{key}", KEYS[1]).replace("{scheme}", "postgres")
+                for context in (*HOSTILE_CONTEXTS, *DIGIT_CONTEXTS, DASHES + "BEGIN " + HEADERS["rsa"] + DASHES + "{h}")]
+    room = engine.SIZE_LIMIT - 4096 - sum(len(context) for context in contexts)  # the file fills the size the engine reads
+    run = MaskedValue("value", unit * (room // sum(context.count("{h}") for context in contexts) // len(unit)))
+    Path(f"limit-{shape}.csv").write_text("\n".join(["cpf,telefone"] + [context.replace("{h}", run.reveal()) for context in contexts]) + "\n")
+    code = main(["scan", f"limit-{shape}.csv"], detectors=rules.build(word_required))
+    out = capsys.readouterr().out.splitlines()
+    assert (code in (0, 1), [line for line in out if ": review: " in line], "review" in out[-1]) == (True, [], False)
+
+
+ACTIONS = "${{ secrets.X }}"
+
+
+@pytest.mark.parametrize("line", [KEYS[4] + ': "' + ACTIONS + '"', KEYS[1] + ": " + ACTIONS.replace(" ", ""), KEYS[4] + ": " + ACTIONS],
+                         ids=["quoted", "unquoted with no space", "unquoted with its spaces"])
+def test_an_actions_expression_passes(here, capsys, line):  # PW15, the expectation of P5, its note of 16:18
+    assert scan(capsys, ("ci.yml", line + "\n")) == CLEAN
+
+
+def test_an_actions_expression_inside_a_longer_value_blocks(here, capsys):  # PW16
+    assert scan(capsys, ("ci.yml", KEYS[4] + ': "' + ACTIONS + word(rng("PW16"), 8).reveal() + '"\n')) == found("ci.yml:1: password_assignment")
+
+
+def except_first(text):
+    """The exceptions list naming one excerpt of k.pem, by its sha256 (PLAN.md, 2.7)."""
+    Path(".privacy-kit").mkdir(exist_ok=True)
+    Path(".privacy-kit/exceptions.json").write_text(json.dumps(
+        [{"path": "k.pem", "type": "private_key", "sha256": hashlib.sha256(text.encode()).hexdigest(), "reason": "a test key"}]))
+
+
+def test_a_keys_exception_covers_its_block_only(here, capsys):  # PK9, the expectation of P5, its note of 16:18
+    g = rng("PK9")
+    first, second = key(HEADERS["rsa"], g), key(HEADERS["rsa"], g)
+    except_first(first.reveal())
+    lines = first.reveal().count("\n") + 1
+    assert scan(capsys, ("k.pem", first.reveal() + "\n" + second.reveal() + "\n")) == found(f"k.pem:{lines + 1}: private_key")
+
+
+def test_a_key_with_no_footer_spans_its_body(here, capsys):  # PK10
+    cut = MaskedValue("private_key", key(HEADERS["rsa"], rng("PK10")).reveal().rsplit("\n", 1)[0])
+    except_first(cut.reveal())
+    assert scan(capsys, ("k.pem", cut.reveal() + "\n")) == CLEAN

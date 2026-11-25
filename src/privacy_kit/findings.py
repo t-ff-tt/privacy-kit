@@ -4,6 +4,8 @@ A finding names a place, the path as shown, a line and the set of its types, nev
 value: all the hits on one line of one place make one finding (the reserve agent's
 doubt 14), and a path is shown with each hit in it replaced by [<types>].
 """
+import bisect
+import re
 import unicodedata
 from dataclasses import dataclass
 
@@ -30,15 +32,16 @@ class Finding:
         return f"{where}: {', '.join(self.types)}"
 
 
-def line_of(text, offset):
-    """Lines count from 1, split at \\n only, as Git counts them."""
-    return text.count("\n", 0, offset) + 1
+def line_starts(text):
+    """Where each line starts, computed once per text (P2's reviewer, R-04): lines count from 1, split at \\n only,
+    as Git counts them."""
+    return [0, *(m.end() for m in re.finditer("\n", text))]
 
 
 def content_findings(shown, text, hits):
-    grouped = {}
+    starts, grouped = line_starts(text), {}
     for hit in hits:
-        grouped.setdefault((line_of(text, hit.start),), set()).add(hit.type)  # the key of one finding: its line
+        grouped.setdefault((bisect.bisect_right(starts, hit.start),), set()).add(hit.type)  # the key of one finding: its line
     return [Finding("content", shown, key[0], tuple(sorted(types))) for key, types in sorted(grouped.items())]
 
 

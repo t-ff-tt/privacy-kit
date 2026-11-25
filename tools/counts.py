@@ -5,8 +5,8 @@ freeze holds; the planted cases by rule, place and kind of file, with the sha256
 their bytes; and the clean traps by name and place, with the same. Only counts and
 digests, never a value. With --kit (P4), the kit's outcome on both sets, by the runner: each planted
 case of the kit's rules in a content or a path against its expected result, the other cases with no
-finding of those types, and each clean hit by its position; in P8, gitleaks's. Exits 1 when the
-freeze does not hold, or, with --kit, on a case not as expected or a clean hit.
+finding of those types, and each clean hit by its position, in each branch of the context word (P5); in P8, gitleaks's.
+Exits 1 when the freeze does not hold, or, with --kit, on a case not as expected or a clean hit in either branch.
 Usage: python tools/counts.py [--seed N] [--kit]
 """
 import argparse
@@ -44,41 +44,45 @@ def where(case):
     return place, case["files"][0]["path"].reveal().rsplit("/", 1)[-1].split(".", 1)[1] if place == "content" else "-"
 
 
-P4 = ("private_key", "token", "password_assignment", "url_credentials", "env_file")  # the kit's rules, from P4
+KIT = ("private_key", "token", "password_assignment", "url_credentials", "env_file",  # the kit's rules, from P4
+       "cpf", "bare_11_digits", "cnpj_numeric", "cnpj_alphanumeric", "phone", "email", "home_path")  # and from P5
+TYPES = {kind for kind in KIT if kind != "bare_11_digits"}  # the types of their findings: the 11 bare digits' are cpf and phone
+BRANCHES = ("without_word", "with_word")
 
 
 def plural(count, word):
     return f"{count} {word}{'' if count == 1 else 's'}"
 
 
-def kit_report(built, outcomes, made, clean_outcome):
-    """The kit's outcomes against both sets, as lines of counts and positions, never a value; and 1 on a planted
-    case not as expected, a finding of the kit's types in another case, or a clean hit or review."""
+def kit_report(built, outcomes, made, clean_outcome, branch="without_word"):
+    """The kit's outcomes in one branch of the context word against both sets, as lines of counts and positions, never
+    a value; and 1 on a planted case not as expected, a finding of the kit's types in another case, or a clean hit or review."""
     lines, checked, kept, others, crossed = [], Counter(), Counter(), 0, 0
     for case, got in zip(built, outcomes):
-        expected = case["expected"]["without_word"]
-        places = {finding["place"] for finding in expected.get("findings", [])}
-        if case["rule"] in P4 and places and places <= {"content", "path"}:
+        expected = case["expected"][branch]
+        found = case["expected"]["without_word"].get("findings", [])  # a case's place, which a pass in the word's branch hides
+        places = {finding["place"] for finding in found}
+        if case["rule"] in KIT and places and places <= {"content", "path"}:
             where = f"{case['rule']} {min(places)}"
             checked[where] += 1
             if reader.same(expected, got):
                 kept[where] += 1
             else:
-                lines.append(f"kit, not as expected: {case['id']}")
+                lines.append(f"kit, not as expected, {branch}: {case['id']}")
         else:
             others += 1
-            if any(kind in P4 for finding in got.get("findings", []) for kind in finding["types"]):
+            if any(kind in TYPES for finding in got.get("findings", []) for kind in finding["types"]):
                 crossed += 1
-                lines.append(f"kit, a finding of P4's types in another case: {case['id']}")
-    lines += [f"kit, planted {where}: {kept[where]} of {checked[where]} as expected" for where in sorted(checked)]
-    lines.append(f"kit: the planted set's other cases: {others}; with a finding of P4's types: {crossed}")
+                lines.append(f"kit, a finding of the kit's types in another case, {branch}: {case['id']}")
+    lines += [f"kit, planted {where}, {branch}: {kept[where]} of {checked[where]} as expected" for where in sorted(checked)]
+    lines.append(f"kit, {branch}: the planted set's other cases: {others}; with a finding of the kit's types: {crossed}")
     hits = clean_outcome.get("findings", [])
     for hit in hits:
         traps = [trap["trap"] for trap in made[hit["file"]]["traps"] if (trap["place"], trap["line"]) == (hit["place"], hit["line"])]
-        lines.append(f"kit, a clean hit: file {hit['file']}, line {hit['line']}: {', '.join(hit['types'])}; "
+        lines.append(f"kit, a clean hit, {branch}: file {hit['file']}, line {hit['line']}: {', '.join(hit['types'])}; "
                      + (f"on the trap {', '.join(traps)}" if traps else "on no trap"))
-    lines += [f"kit, a clean file in review: file {index}" for index in clean_outcome.get("files", [])]
-    lines.append(f"kit: the clean set: {plural(len(made), 'file')}; hits: {len(hits)}")
+    lines += [f"kit, a clean file in review, {branch}: file {index}" for index in clean_outcome.get("files", [])]
+    lines.append(f"kit, {branch}: the clean set: {plural(len(made), 'file')}; hits: {len(hits)}")
     bad = sum(checked.values()) - sum(kept.values()) + crossed + len(hits) + len(clean_outcome.get("files", []))
     return lines, 1 if bad else 0
 
@@ -106,10 +110,13 @@ def main(argv=None):
     code = 0
     if args.kit:
         from evaluation.runner import run
-        outcomes = run([[(f["path"].reveal(), f["data"].reveal()) for f in case["files"]] for case in built]
-                       + [[(f["path"].reveal(), f["data"].reveal()) for f in made]])
-        lines, code = kit_report(built, outcomes[:-1], made, outcomes[-1])
-        print("\n".join(lines))
+        cases = ([[(f["path"].reveal(), f["data"].reveal()) for f in case["files"]] for case in built]
+                 + [[(f["path"].reveal(), f["data"].reveal()) for f in made]])
+        for branch in BRANCHES:
+            outcomes = run(cases, word_required=branch == "with_word")
+            lines, failed = kit_report(built, outcomes[:-1], made, outcomes[-1], branch)
+            print("\n".join(lines))
+            code = code or failed
     return 0 if found == [] and code == 0 else 1
 
 

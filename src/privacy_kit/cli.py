@@ -41,6 +41,15 @@ class Entry:
     content: bool = True
 
 
+def relative(path):
+    """A typed path as the rules read it: an absolute one relative to the current folder, so that the folders above a
+    file, a home folder among them, never block it by themselves (the expectation of P5, its note of 16:18)."""
+    if not os.path.isabs(path):
+        return path
+    real = os.path.join(os.path.realpath(os.path.dirname(path)), os.path.basename(path))
+    return os.path.relpath(real, os.path.realpath(os.getcwd()))
+
+
 def on_disk(path):
     def read():
         with open(path, "rb") as handle:
@@ -49,7 +58,7 @@ def on_disk(path):
         size = os.path.getsize(path) if os.path.isfile(path) else None
     except OSError:
         size = None
-    return Entry(path, size, read)
+    return Entry(relative(path), size, read)
 
 
 def list_on_disk():

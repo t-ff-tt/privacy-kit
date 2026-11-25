@@ -1,0 +1,3 @@
+functions rewritten: 188; tests collected: 737 unrewritten, 730 under the rewrite
+test files failing at their import under the rewrite: ['tests/test_timing.py']
+  tests/test_timing.py: 7 tests, 0 collected under the rewrite

@@ -1,0 +1,4 @@
+functions rewritten: 188; tests run: 731; tests still passing: 2
+tests/test_personal.py::test_the_67_ddds
+tests/test_personal.py::test_the_branch_is_the_measures
+exit: 1

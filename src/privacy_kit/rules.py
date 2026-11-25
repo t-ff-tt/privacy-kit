@@ -1,4 +1,4 @@
-"""The kit's rules (PLAN.md, 2.2, and its secrets' edges; decisions 10 and 53): the secrets, from P4.
+"""The kit's rules (PLAN.md, 2.2, and its edges; decisions 10, 53 and 56): the secrets, from P4, and the personal data, from P5.
 
 Each rule is called with a text, its place ("path" or "content") and the file's path, and returns its
 hits; a hit's span is the secret's own characters, over which an exception's sha256 is taken (2.7).
@@ -7,10 +7,13 @@ rules; each left edge keeps a search linear, a run of letters searched once, not
 """
 import re
 
+from privacy_kit import personal
 from privacy_kit.findings import Hit
 
 DASHES = "-{5}"
-PRIVATE_KEY = re.compile(DASHES + r"BEGIN (?:(?:RSA |DSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY|PGP PRIVATE KEY BLOCK)" + DASHES)
+PRIVATE_KEY = re.compile(DASHES + r"BEGIN (?P<words>(?:RSA |DSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY|PGP PRIVATE KEY BLOCK)" + DASHES)
+DASHES_TEXT = "-" * 5
+BODY = re.compile(r"(?:[A-Za-z0-9+/=\s]|\\[nr])*")  # a key's body: base64, line breaks, and \n or \r escapes
 EDGE = r"(?<![A-Za-z0-9_-])"  # no letter, digit, _ or - right before a token's prefix
 TOKENS = tuple(re.compile(EDGE + pattern) for pattern in (  # each vendor's prefix, in its case, and the body's rule
     r"(gh[pousr]_)([A-Za-z0-9]{20,})",  # GitHub
@@ -26,7 +29,7 @@ KEYS = ("senha", "password", "passwd", "pwd", "token", "secret", "api_key", "api
         "secret_key")
 ASSIGNMENT = re.compile(r"(?<![\w.-])([\"']?)[\w.-]*?(?i:" + "|".join(KEYS) + r")\1[ \t]*[:=](?!=)[ \t]*"
                         r"(?:([\"'])(?P<quoted>(?:(?!\2)[^\n])*)\2|(?P<bare>[^\s\"']+))")
-PASSES = re.compile(r"\$(?:[A-Za-z_]\w*|\{[^}\n]*\})|\$\([^)\n]*\)|<[^<>\n]*>|(.)\1*|(?i:x+)|(?i:changeme|change-me)"
+PASSES = re.compile(r"\$(?:[A-Za-z_]\w*|\{[^}\n]*\}|\{\{[^}\n]*\}\})|\$\([^)\n]*\)|<[^<>\n]*>|(.)\1*|(?i:x+)|(?i:changeme|change-me)"
                     r"|(?i:your[-_. ](?:[A-Za-z0-9]+[-_. ])*?(?:password|token|key|secret)(?:[-_. ]here)?)")  # words with no separator in them: one split
 CONFIGURATION = (".ini", ".yaml", ".yml", ".toml", ".properties", ".conf")
 SHELL = (".sh", ".bash", ".zsh")
@@ -47,11 +50,33 @@ def unquoted_counts(place, path):
     return place == "content" and (name.startswith(".env") or name.endswith(CONFIGURATION + SHELL))
 
 
+def trimmed(body):
+    """The length of a key's body without its trailing breaks and escapes, by one walk back, in linear time."""
+    end = len(body)
+    while True:
+        while end and body[end - 1].isspace():
+            end -= 1
+        if end >= 2 and body[end - 2] == "\\" and body[end - 1] in "nr":
+            end -= 2
+        else:
+            return end
+
+
 class PrivateKey:
+    """A key's span is its block (the expectation of P5, its note of 16:18), so that an exception names one key, never
+    every key with the same header (PLAN.md, 2.7): from its header to the footer of its words, if one comes before the
+    next header, or else to the end of its body; its finding stays on its header's line."""
     type = "private_key"
 
     def __call__(self, text, place, path):
-        return [Hit(m.start(), m.end(), self.type) for m in PRIVATE_KEY.finditer(text)]
+        headers, hits = list(PRIVATE_KEY.finditer(text)), []
+        for n, m in enumerate(headers):
+            limit = headers[n + 1].start() if n + 1 < len(headers) else len(text)
+            footer = DASHES_TEXT + "END " + m.group("words") + DASHES_TEXT
+            at = text.find(footer, m.end(), limit)
+            end = at + len(footer) if at >= 0 else m.end() + trimmed(BODY.match(text, m.end(), limit).group())
+            hits.append(Hit(m.start(), end, self.type))
+        return hits
 
 
 class Token:
@@ -95,4 +120,12 @@ class EnvFile:
         return []
 
 
-RULES = (PrivateKey(), Token(), PasswordAssignment(), UrlCredentials(), EnvFile())
+SECRETS = (PrivateKey(), Token(), PasswordAssignment(), UrlCredentials(), EnvFile())
+
+
+def build(word_required=personal.WORD_REQUIRED):
+    """The kit's rules in one branch of the context word: the secrets, then the personal data (decision 56)."""
+    return SECRETS + personal.rules(word_required)
+
+
+RULES = build()

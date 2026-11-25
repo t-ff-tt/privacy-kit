@@ -161,6 +161,15 @@ def test_none_check_fails_when_no_test_runs(checked):
     assert (done.returncode, done.stdout) == (1, "no test ran: nothing to check is a failure\n")
 
 
+def test_none_check_runs_past_a_collection_error(checked):  # NC1, the expectation of P5, its note of 16:30
+    (checked / "test_built.py").write_text("from pkg import double\n\nBUILT = double(1) + 1\n\n\ndef test_built():\n    assert BUILT == 3\n")
+    with (checked / "test_pkg.py").open("a") as handle:
+        handle.write("\n\ndef test_runs():\n    double(2)\n")
+    done = none_check(checked, "pkg.py")
+    assert (done.returncode, done.stdout.splitlines()) == (1, [
+        "functions rewritten: 1; tests run: 3; tests still passing: 1", "test_pkg.py::test_runs"])
+
+
 @pytest.fixture
 def child_project(tmp_path):
     """A project whose cases run its code in a child Python with -I, which reads no PYTHON* variable and

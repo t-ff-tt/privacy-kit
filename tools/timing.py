@@ -3,8 +3,10 @@
 Runs `kit commit` as a process, from its start to its end, in a temporary repository: on a
 commit of 10 files and one of 1,000, made of the kit's own files, and on the trap alone; and, on
 the kit's own files, the largest against the size limit and the slowest search, in this process,
-against the time limit. Each against the limit 2.3 said beforehand; exits 1 past any. The detectors are the kit's rules, from P4,
-and the tests' stall, which the trap file is built for. With
+against the time limit; and a dense file, just under the size limit, its every line a formatted CPF, a formatted phone and an
+address, which must end blocked, not in review, within the 1,000 files' limit (P5; P2's reviewer, R-04). Each against the
+limit 2.3 said beforehand; exits 1 past any. The detectors are the kit's rules, from P4, and the tests' stall, which the trap
+file is built for. With
 --python, it also times the pre-commit hook as the hooks run it, `<python> -I -m privacy_kit hook
 pre-commit`, on the small commit, against that commit's limit, since a hook's start is part of every
 commit; the hook must pass (P3's expectation; P2's reviewer, R-08 c). Prints only times, counts and
@@ -13,6 +15,7 @@ Usage: python tools/timing.py [--small] [--limits TEN THOUSAND TRAP] [--python P
 """
 import argparse
 import os
+import random
 import subprocess
 import sys
 import tempfile
@@ -23,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "src"), str(ROOT / "tests"), str(ROOT)]
 
 from canary import STALL, trap  # noqa: E402
+from evaluation import digits  # noqa: E402
 from privacy_kit.cli import RULES  # noqa: E402
 from privacy_kit.engine import SIZE_LIMIT, TIMEOUT, decode  # noqa: E402
 
@@ -70,6 +74,20 @@ def commit_time(files):
         return time.monotonic() - start, done.returncode, done.stdout.decode().splitlines()[-1:]
 
 
+def dense(lines):
+    """A file whose every line holds a formatted CPF, a formatted phone and an address, from a seed, by the generators'
+    check digits, never the kit's; printed by none of the measures."""
+    rng, made = random.Random("dense"), []
+    for _ in range(lines):
+        base = "".join(rng.choice("0123456789") for _ in range(9))
+        cpf = base + digits.cpf_digits(base)
+        number = "9" + "".join(rng.choice("0123456789") for _ in range(8))
+        name = "".join(rng.choice("dglmnrv") + rng.choice("aeiou") for _ in range(3))
+        made.append(f"{cpf[:3]}.{cpf[3:6]}.{cpf[6:9]}-{cpf[9:]} ({rng.choice(digits.DDDS)}) {number[:5]}-{number[5:]} "
+                    f"{name}.{name[::-1]}" + "@" + f"{name}.com.br")
+    return ("\n".join(made) + "\n").encode()
+
+
 def verdict(label, value, limit, unit, note=""):
     within = value <= limit
     shown, cap = (f"{value:.3f} s", f"{limit:g} s") if unit == "s" else (f"{value} bytes", f"{limit} bytes")
@@ -104,6 +122,10 @@ def main(argv=None):
                 detect(text, "content", path)
             slowest = max(slowest, time.monotonic() - start)
     results.append(verdict("the slowest search", slowest, TIMEOUT, "s", ", in this process"))
+    seconds, code, last = commit_time([("dense.txt", dense(100 if args.small else 17_000))])
+    blocked = last[0].removeprefix("kit: blocked: ").removesuffix(" findings") if last and "review" not in last[0] else ""
+    within, line = verdict("a dense file", seconds, args.limits[1], "s", f", exit {code}, {blocked or 'not'} findings")
+    results.append((within and code == 1 and blocked.isdigit(), line if code == 1 and blocked.isdigit() else line + "; not blocked, or in review"))
     if args.python:
         seconds, code, ran = hook_time(args.python, files[:few])
         within, line = verdict("the installed hook", seconds, args.limits[0], "s", f", exit {code}")

@@ -5,12 +5,16 @@ token of GITHUB_TOKEN when it is set, never printed nor written), in a record of
 time, the first 30 results and each verdict. download: each chosen repository's archive at its pinned
 commit, through the check of citations' fetch, extracted into a folder of its own by tarfile's "data"
 filter, with every link skipped and no execution bit kept, into the manifest. check: each repository's
-content sha256, again. Only names, counts and sha256 are printed, never a path or a value of the
-corpus, and nothing of it runs. Exits 1 on any failure.
-Usage: python tools/corpus.py choose|download|check [--api URL] [--date DAY] [--record FILE] [--folder DIR] [--manifest FILE]
+content sha256, again. measure (P5; decision 56): after the check, each file searched, path and content, by the kit's
+personal rules in the engine, in each branch of the context word, its alarms counted per 1,000 files read, which picks the
+branch. Only names, counts and sha256 are printed, never a path or a value of the corpus, and nothing of it runs. Exits 1
+on any failure, and when the forms with 55 glued alone pass 1 per 1,000 files read (the owner's question). secrets: the
+secrets' rules on the corpus, each type's files and findings, a baseline with no limit and no verdict.
+Usage: python tools/corpus.py choose|download|check|measure|secrets [--api URL] [--date DAY] [--record FILE] [--folder DIR] [--manifest FILE]
 """
 import argparse
 import base64
+import bisect
 import datetime
 import hashlib
 import json
@@ -20,10 +24,12 @@ import sys
 import tarfile
 import time
 import urllib.parse
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "src"))
 from tools import citations  # noqa: E402  the same download code as the check of citations (decision 38)
 
 KINDS = {"agents": ("ai-agents", "llm-agent"), "api-or-sdk": ("rest-api", "api", "sdk"),
@@ -213,9 +219,131 @@ def check(manifest, folder):
     return 0
 
 
+BARE = ("cpf", "phone", "cnpj_numeric", "cnpj_alphanumeric")  # the types a bare form's hits take
+KINDS_SHOWN = [f"{kind}, {form}" for kind in BARE for form in ("formatted", "bare")] + ["email", "home_path"]
+
+
+def plural(count, word):
+    return f"{count} {word}{'' if count == 1 else 's'}"
+
+
+def form(hit, text):
+    """A hit's form, from its span, never printed: bare (its digits or characters alone), glued (55 and a phone's 10 or
+    11 digits) or formatted."""
+    span = text[hit.start:hit.end]
+    if hit.type not in BARE or not span.isalnum():
+        return "formatted"
+    return "glued" if hit.type == "phone" and len(span) in (12, 13) else "bare"
+
+
+def files_of(manifest, folder):
+    """Each file of the manifest's repositories, sorted: its path from the repository's root (the archive's top folder
+    dropped), and its text, or None with the reason it goes to review unread, by the engine's own rules."""
+    from privacy_kit.engine import SIZE_LIMIT, decode
+    for entry in json.loads(manifest.read_text()):
+        target = folder / entry["repository"].replace("/", "__")
+        for path in sorted(item for item in target.rglob("*") if item.is_file() and not item.is_symlink()):
+            name = path.relative_to(target).as_posix().split("/", 1)[-1]
+            if path.stat().st_size > SIZE_LIMIT:
+                yield name, None, "size"
+                continue
+            try:
+                text = decode(path.read_bytes())
+            except OSError:
+                yield name, None, "unreadable"
+                continue
+            yield name, text, "binary" if text is None else None
+
+
+def searched(engine, name, text):
+    """A file's hits, path and content, as (place, line, type, form), or None when a search passed its limit or failed."""
+    from privacy_kit.findings import line_starts
+    found = []
+    for place, item in (("path", name), ("content", text)):
+        hits, failed = engine.search(item, place, name)
+        if failed:
+            return None
+        starts = line_starts(item)
+        found += [(place, bisect.bisect_right(starts, hit.start), hit.type, form(hit, item)) for hit in hits]
+    return found
+
+
+def review_line(label, read, review):
+    return (f"{label}: files read: {read}; in review: {sum(review.values())} (over 1 MiB {review['size']}, binary {review['binary']}, "
+            f"unreadable {review['unreadable']}, by its search {review['search']})")
+
+
+def checked(manifest, folder):
+    if by_the_reserve(folder):
+        raise Refused("the folder is by the blind reserve: refused")
+    return check(manifest, folder) == 0
+
+
+def measure(manifest, folder):
+    """The corpus measure of decision 56: an alarm is a file read with a bare finding, in its path or its content."""
+    from privacy_kit import personal
+    from privacy_kit.engine import Engine
+    if not checked(manifest, folder):
+        return 1
+    read, review, files, findings = 0, Counter(), Counter(), Counter()
+    with Engine(list(personal.rules(False))) as without, Engine(list(personal.rules(True))) as with_word:
+        for name, text, why in files_of(manifest, folder):
+            seen = {} if why else {"without": searched(without, name, text), "with": searched(with_word, name, text)}
+            why = why or ("search" if None in seen.values() else None)
+            if why:
+                review[why] += 1
+                continue
+            read += 1
+            for key, kept in (("alarm", [h for h in seen["without"] if h[3] == "bare"]),
+                              ("word", [h for h in seen["with"] if h[3] == "bare"]),
+                              ("glued", [h for h in seen["without"] if h[3] == "glued"]),
+                              *((shown, [h for h in seen["without"] if f"{h[2]}, {h[3]}" == shown or h[2] == shown])
+                                for shown in KINDS_SHOWN)):
+                files[key] += bool(kept)
+                findings[key] += len({(place, line) for place, line, _, _ in kept})
+    if not read:
+        raise Refused("no file read: the measure has no base")
+    rate = lambda key: f"{files[key] * 1000 / read:.3f} per 1,000"
+    stop = files["glued"] * 1000 > read
+    print("\n".join([
+        review_line("measure", read, review),
+        f"alarms: {plural(files['alarm'], 'file')} of {read} read, {rate('alarm')}; findings: {findings['alarm']}",
+        f"the branch with the word would give: {plural(files['word'], 'file')}",
+        f"the forms with 55 glued: {plural(files['glued'], 'file')}, {rate('glued')} files read"
+        + (": stop, the owner's question (decision 56)" if stop else ""),
+        *[f"{shown}: {plural(files[shown], 'file')}, {plural(findings[shown], 'finding')}" for shown in KINDS_SHOWN],
+        f"the branch: {'with' if files['alarm'] * 1000 > read else 'without'} the word"]))
+    return 1 if stop else 0
+
+
+def secrets(manifest, folder):
+    """The secrets' rules on the corpus, as a baseline: each type's files and findings, with no limit and no verdict
+    (the expectation of P5, its note of 16:18: the measure had run, so no limit is decided from a number seen)."""
+    from privacy_kit import rules
+    from privacy_kit.engine import Engine
+    if not checked(manifest, folder):
+        return 1
+    read, review, files, findings = 0, Counter(), Counter(), Counter()
+    with Engine(list(rules.SECRETS)) as engine:
+        for name, text, why in files_of(manifest, folder):
+            found = None if why else searched(engine, name, text)
+            why = why or ("search" if found is None else None)
+            if why:
+                review[why] += 1
+                continue
+            read += 1
+            for rule in rules.SECRETS:
+                kept = {(place, line) for place, line, kind, _ in found if kind == rule.type}
+                files[rule.type] += bool(kept)
+                findings[rule.type] += len(kept)
+    print("\n".join([review_line("secrets", read, review)]
+                    + [f"{rule.type}: {plural(files[rule.type], 'file')}, {plural(findings[rule.type], 'finding')}" for rule in rules.SECRETS]))
+    return 0
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="corpus")
-    parser.add_argument("action", choices=("choose", "download", "check"))
+    parser.add_argument("action", choices=("choose", "download", "check", "measure", "secrets"))
     parser.add_argument("--api", default="https://api.github.com")
     parser.add_argument("--date", default=time.strftime("%Y-%m-%d"))
     parser.add_argument("--record", type=Path, default=ROOT / "docs" / "method" / "P1b" / "corpus-choice.json")
@@ -226,6 +354,8 @@ def main(argv=None):
     try:
         if args.action == "choose":
             return choose(args.api, args.date, args.record)
+        if args.action in ("measure", "secrets"):
+            return (measure if args.action == "measure" else secrets)(args.manifest, folder)
         return download(args.api, args.record, folder, args.manifest) if args.action == "download" else check(args.manifest, folder)
     except Refused as reason:
         print(reason)

@@ -1,0 +1,23 @@
+finding-per-type: killed
+finding-per-hit: killed
+corpus-by-the-reserve: killed
+key-footer-blocks: killed
+key-first-only: killed
+key-line-after-header: killed
+password-env-read-off: killed
+counts-miss-hidden: killed
+counts-clean-hit-hidden: killed
+measure-base-all: killed
+measure-path-off: killed
+measure-check-off: killed
+scan-path-as-typed: killed
+email-left-edge-off: killed
+password-actions-off: killed
+password-actions-anywhere: killed
+secrets-rule-dropped: killed
+key-span-header: killed
+key-span-no-body: killed
+measure-glued-at-one: killed
+measure-by-the-reserve: killed
+mutants: 21; killed by their case: 21
+exit: 0

@@ -323,3 +323,142 @@ def test_check_finds_a_change(api, tmp_path, capsys):
 def test_check_refuses_an_empty_manifest(tmp_path, capsys):
     (tmp_path / "corpus.json").write_text("[]")
     assert check(tmp_path, capsys) == (1, "no repository to check: an empty manifest is a failure\n")
+
+
+# the measure (the expectation of P5; decision 56), on a stand-in corpus that each case writes
+
+def stand_in(tmp_path, files):
+    """A corpus of one repository: its files (name, bytes) under the archive's top folder, and its manifest."""
+    folder = tmp_path / "corpus"
+    target = folder / "owner__r"
+    for name, data in files:
+        path = target / "r-sha" / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    count, inside = corpus.content(target)
+    manifest = tmp_path / "corpus.json"
+    manifest.write_text(json.dumps([{"repository": "owner/r", "files": count, "content_sha256": inside}]))
+    return folder, manifest
+
+
+def measured(tmp_path, capsys, files):
+    folder, manifest = stand_in(tmp_path, files)
+    code = corpus.main(["measure", "--folder", str(folder), "--manifest", str(manifest)])
+    return code, capsys.readouterr().out.splitlines()
+
+
+def filler(count, start=0):
+    return [(f"src/f{n:05d}.py", f"line {n} of the file\n".encode()) for n in range(start, start + count)]
+
+
+def bare(seed, word=""):
+    from test_personal import eleven, rng
+    return f"the one {word}{eleven(rng(seed), True, False)} here\n".encode()
+
+
+def line_of(out, start):
+    found = [line for line in out if line.startswith(start)]
+    return found[0] if len(found) == 1 else found
+
+
+def test_one_per_thousand_stays_without_the_word(tmp_path, capsys):  # CM1
+    code, out = measured(tmp_path, capsys, filler(999) + [("src/a.py", bare("CM1"))])
+    assert (code, line_of(out, "alarms: "), out[-1]) == (0, "alarms: 1 file of 1000 read, 1.000 per 1,000; findings: 1",
+                                                         "the branch: without the word")
+
+
+def test_past_one_per_thousand_takes_the_word(tmp_path, capsys):  # CM2
+    code, out = measured(tmp_path, capsys, filler(998) + [("src/a.py", bare("CM2a")), ("src/b.py", bare("CM2b"))])
+    assert (code, line_of(out, "alarms: "), out[-1]) == (0, "alarms: 2 files of 1000 read, 2.000 per 1,000; findings: 2",
+                                                         "the branch: with the word")
+
+
+def test_review_is_out_of_the_base(tmp_path, capsys):  # CM3
+    binary = [(f"bin/b{n:05d}.bin", b"\0" + bytes([n % 256])) for n in range(1000)]
+    code, out = measured(tmp_path, capsys, filler(998) + binary + [("src/a.py", bare("CM3a")), ("src/b.py", bare("CM3b"))])
+    assert (code, line_of(out, "measure: "), line_of(out, "alarms: "), out[-1]) == (
+        0, "measure: files read: 1000; in review: 1000 (over 1 MiB 0, binary 1000, unreadable 0, by its search 0)",
+        "alarms: 2 files of 1000 read, 2.000 per 1,000; findings: 2", "the branch: with the word")
+
+
+def test_a_file_is_one_alarm(tmp_path, capsys):  # CM4
+    many = b"".join(bare(f"CM4{n}") for n in range(5))
+    code, out = measured(tmp_path, capsys, filler(999) + [("src/a.py", many)])
+    assert (code, line_of(out, "alarms: "), out[-1]) == (0, "alarms: 1 file of 1000 read, 1.000 per 1,000; findings: 5",
+                                                         "the branch: without the word")
+
+
+def test_fifty_five_glued_stop(tmp_path, capsys):  # CM5
+    from test_personal import mobile, rng
+    glued = [(f"src/g{n}.py", f"call 55{''.join(mobile(rng(f'CM5{n}')))} now\n".encode()) for n in range(2)]
+    code, out = measured(tmp_path, capsys, filler(998) + glued)
+    assert (code, line_of(out, "alarms: "), line_of(out, "the forms with 55 glued: ")) == (
+        1, "alarms: 0 files of 1000 read, 0.000 per 1,000; findings: 0",
+        "the forms with 55 glued: 2 files, 2.000 per 1,000 files read: stop, the owner's question (decision 56)")
+
+
+def test_the_measure_prints_no_value_nor_path(tmp_path, capsys):  # CM6
+    files = filler(997) + [("src/a.py", bare("CM6a")), (f"d/{bare('CM6b').decode().split()[2]}.txt", b"x\n"),
+                           ("src/c.py", b"to joao.silva" + b"@" + b"empresa.com.br\n")]
+    code, out = measured(tmp_path, capsys, files)
+    values = [bare("CM6a").decode().split()[2], bare("CM6b").decode().split()[2], "joao.silva", "empresa.com.br"]
+    names = [name for name, _ in files]
+    assert (code, [value for value in values if value in "\n".join(out)], [name for name in names if name in "\n".join(out)]) == (0, [], [])
+
+
+def test_a_changed_corpus_is_refused(tmp_path, capsys):  # CM7
+    folder, manifest = stand_in(tmp_path, filler(10))
+    (folder / "owner__r" / "r-sha" / "src" / "f00000.py").write_bytes(b"changed\n")
+    code = corpus.main(["measure", "--folder", str(folder), "--manifest", str(manifest)])
+    assert (code, capsys.readouterr().out) == (1, "owner/r: changed\n")
+
+
+def test_a_bare_value_in_a_path_alarms(tmp_path, capsys):  # CM8
+    names = [(f"d/{bare(f'CM8{n}').decode().split()[2]}.txt", b"x\n") for n in range(2)]
+    code, out = measured(tmp_path, capsys, filler(998) + names)
+    assert (code, line_of(out, "alarms: "), out[-1]) == (0, "alarms: 2 files of 1000 read, 2.000 per 1,000; findings: 2",
+                                                         "the branch: with the word")
+
+
+def test_the_word_branch_beside(tmp_path, capsys):  # CM9
+    code, out = measured(tmp_path, capsys, filler(998) + [("src/a.py", bare("CM9a", "cpf ")), ("src/b.py", bare("CM9b"))])
+    assert (code, line_of(out, "the branch with the word would give: "), line_of(out, "cpf, bare: "),
+            line_of(out, "cpf, formatted: ")) == (0, "the branch with the word would give: 1 file", "cpf, bare: 2 files, 2 findings",
+                                                   "cpf, formatted: 0 files, 0 findings")
+
+
+
+def test_one_glued_per_thousand_does_not_stop(tmp_path, capsys):  # CM10, the owner's: the stop's edge, exactly 1 per 1,000
+    from test_personal import mobile, rng
+    code, out = measured(tmp_path, capsys, filler(999) + [("src/g.py", f"call 55{''.join(mobile(rng('CM10')))} now\n".encode())])
+    assert (code, line_of(out, "the forms with 55 glued: ")) == (0, "the forms with 55 glued: 1 file, 1.000 per 1,000 files read")
+
+
+def secrets_baseline(tmp_path, capsys):
+    from test_personal import rng, word
+    literal = "".join(word(rng("SB"), 6) for _ in range(2))
+    files = filler(8) + [("deploy/app.yaml", ("pass" + "word: " + '"' + literal + '"' + "\n").encode()), ("config/.env", b"NAME=one\n")]
+    folder, manifest = stand_in(tmp_path, files)
+    code = corpus.main(["secrets", "--folder", str(folder), "--manifest", str(manifest)])
+    return code, capsys.readouterr().out.splitlines(), [literal] + [name for name, _ in files]
+
+
+def test_the_secrets_baseline(tmp_path, capsys):  # SB1, the expectation of P5, its note of 16:18: counts, no branch, no verdict
+    code, out, _ = secrets_baseline(tmp_path, capsys)
+    assert (code, out[1:]) == (0, ["secrets: files read: 10; in review: 0 (over 1 MiB 0, binary 0, unreadable 0, by its search 0)",
+                                   "private_key: 0 files, 0 findings", "token: 0 files, 0 findings",
+                                   "password_assignment: 1 file, 1 finding", "url_credentials: 0 files, 0 findings",
+                                   "env_file: 1 file, 1 finding"])
+
+
+def test_the_secrets_baseline_prints_no_value_nor_path(tmp_path, capsys):  # SB2
+    code, out, planted = secrets_baseline(tmp_path, capsys)
+    assert (code, [item for item in planted if item in "\n".join(out)]) == (0, [])
+
+
+def test_the_measure_refuses_a_folder_by_the_reserve(tmp_path, capsys, monkeypatch):  # CM11: decision 39, by a home of the test's
+    monkeypatch.setenv("HOME", str(tmp_path / "home"))
+    folder = tmp_path / "home" / ".local" / "share" / "privacy-kit" / "corpus"
+    folder.mkdir(parents=True)
+    code = corpus.main(["measure", "--folder", str(folder), "--manifest", str(tmp_path / "corpus.json")])
+    assert (code, capsys.readouterr().out) == (1, "the folder is by the blind reserve: refused\n")

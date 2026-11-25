@@ -47,3 +47,9 @@ def test_a_kit_that_ends_otherwise_is_refused(tmp_path, capsys):  # RN6: nothing
     fake.write_text(f"#!/bin/sh\necho 'a.txt:1: canary {value.reveal()}'\nexit 4\n")
     fake.chmod(0o755)
     assert (refused(run, [[("a.txt", b"one\n")]], python=str(fake)), capsys.readouterr()) == ("the kit exited 4", ("", ""))
+
+
+def test_the_runner_runs_a_branch():  # RN7, the expectation of P5: the context word's branch, by its argument
+    from test_personal import eleven, rng
+    text = MaskedValue("value", f"the one {eleven(rng('RN7'), True, True)} here\n").reveal().encode()
+    assert [run([[("n.md", text)]], word_required=word)[0]["outcome"] for word in (False, True)] == ["block", "pass"]
