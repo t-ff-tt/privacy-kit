@@ -626,7 +626,7 @@
  {"id": "password-repeat-off", "kills": "tests/test_rules.py::test_a_marker_passes_as_the_whole_value[asterisks]", "file": "src/privacy_kit/rules.py",
   "old": "|(.)\\1*|", "new": "|"},
  {"id": "password-your-off", "kills": "tests/test_rules.py::test_a_marker_passes_as_the_whole_value[your-password-here]", "file": "src/privacy_kit/rules.py",
-  "old": "r\"|(?i:your[-_. ](?:\\w+[-_. ])*?(?:password|token|key|secret)(?:[-_. ]here)?)\")", "new": "r\"\")"},
+  "old": "r\"|(?i:your[-_. ](?:[A-Za-z0-9]+[-_. ])*?(?:password|token|key|secret)(?:[-_. ]here)?)\")", "new": "r\"\")"},
  {"id": "password-x-run-off", "kills": "tests/test_rules.py::test_a_marker_passes_as_the_whole_value[x's]", "file": "src/privacy_kit/rules.py",
   "old": "|(?i:x+)", "new": ""},
  {"id": "password-name-unbounded", "kills": "tests/test_rules.py::test_a_long_run_of_name_characters_ends_in_time", "file": "src/privacy_kit/rules.py",
@@ -680,5 +680,9 @@
  {"id": "counts-clean-hit-hidden", "kills": "tests/test_counts.py::test_counts_report_a_miss_and_a_clean_hit", "file": "tools/counts.py",
   "old": "        lines.append(f\"kit, a clean hit: file {hit['file']}, line {hit['line']}: {', '.join(hit['types'])}; \"\n                     + (f\"on the trap {', '.join(traps)}\" if traps else \"on no trap\"))\n", "new": "        pass\n"},
  {"id": "timing-tests-detectors", "kills": "tests/test_timing.py::test_timing_runs_the_kits_rules", "file": "tools/timing.py",
-  "old": "DETECTORS = (*RULES, STALL)", "new": "DETECTORS = (STALL,)"}
+  "old": "DETECTORS = (*RULES, STALL)", "new": "DETECTORS = (STALL,)"},
+ {"id": "password-your-ambiguous", "kills": "tests/test_rules.py::test_a_long_your_value_ends_in_time", "file": "src/privacy_kit/rules.py",
+  "old": "(?:[A-Za-z0-9]+[-_. ])*?", "new": "(?:\\w+[-_. ])*?"},
+ {"id": "password-your-ambiguous-hostile", "kills": "tests/test_rules.py::test_every_rule_ends_on_hostile_lines[underscore]", "file": "src/privacy_kit/rules.py",
+  "old": "(?:[A-Za-z0-9]+[-_. ])*?", "new": "(?:\\w+[-_. ])*?"}
 ]

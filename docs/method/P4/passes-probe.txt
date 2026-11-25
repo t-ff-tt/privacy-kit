@@ -1,0 +1,13 @@
+The checker's first doubt, run (passes_probe.py, a script of the orchestrator's): the "your" marker on "your", a run of n underscores and "x", by n; with timeout 240 s; the line with 250 never printed, exit 124, the timeout's. At n = 22, a first run gave 0.001 s.
+exit: 124
+after the fix (the family's words letters and digits), the same script, unbuffered:
+underscores, 1000: 0.000 s
+underscores, 16000: 0.000 s
+underscores, 250000: 0.000 s
+word and underscore, 1000: 0.000 s
+word and underscore, 16000: 0.001 s
+word and underscore, 250000: 0.011 s
+letters, 1000: 0.000 s
+letters, 16000: 0.000 s
+letters, 250000: 0.002 s
+exit: 0

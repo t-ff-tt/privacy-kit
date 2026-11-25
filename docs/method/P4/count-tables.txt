@@ -1,0 +1,6 @@
+P4's expectation, its tables counted at 04:2x, before the red run, by count_tables.py, a script of the orchestrator's (the checker's sixth doubt); PF2 and PF3 came later, in the notes of 05:24 and 05:29.
+cases in the tables: 61; of them the re-freeze's changed tests (FZ): 6; new cases: 55
+new cases by axis: {'adversarial': 9, 'edge': 9, 'happy': 19, 'negative': 18}
+new test functions by file: {'test_counts': 2, 'test_install': 2, 'test_rules': 44, 'test_runner': 6, 'test_timing': 1} total 55
+test_rules by rule: {'PK': 8, 'TK': 7, 'PW': 14, 'UC': 6, 'EF': 8, 'PF': 1}
+mutants in the table: 78; distinct: 78; with P3's 263: 341

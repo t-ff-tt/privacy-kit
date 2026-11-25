@@ -1,0 +1,12 @@
+# P4: the session's checker's launch, from 2026-11-25 05:08:34, by date, on d492a62
+
+## The expected cost, from the bytes the brief lists: a script of the orchestrator's (checker_cost.py)
+the brief: 6969 bytes
+the session's log: 3916 bytes
+the session's diff, less the outputs and the mutants' list: 177393 bytes
+the twelve recorded outputs, whole: 15666 bytes
+the acceptance, less each killed mutant's line: 12281 bytes
+in all: 216225 bytes; the estimate: 126,868 to 131,368 tokens; the stop rule, 1.5 times the top: 197,051
+
+## The agent: one, Sonnet 5.5, effort high, passed explicitly; read only, in this repository; the ceiling 25 minutes, by date
+## The owner's /usage before the launch, in the owner's words: the 5-hour window at 55%, the week at 20%

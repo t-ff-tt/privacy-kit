@@ -93,274 +93,232 @@
  {
   "id": "C-14",
   "type": "repository",
-  "file": "docs/method/P4/acceptance.txt",
-  "line": 6,
-  "excerpt": "469 passed"
+  "file": "docs/method/P4/red-checker.txt",
+  "line": 5,
+  "excerpt": "1 failed in"
  },
  {
   "id": "C-15",
   "type": "repository",
-  "file": "docs/method/P4/acceptance.txt",
-  "line": 10,
-  "excerpt": "functions rewritten: 166; tests run: 469; tests still passing: 0"
+  "file": "docs/method/P4/red-checker.txt",
+  "line": 7,
+  "excerpt": "exit 3; its output: a.py: review: its search passed 2 s"
  },
  {
   "id": "C-16",
   "type": "repository",
-  "file": "docs/method/P4/acceptance.txt",
+  "file": "docs/method/P4/red-checker.txt",
   "line": 14,
-  "excerpt": "PASS"
+  "excerpt": "1 failed, 5 passed"
  },
  {
   "id": "C-17",
   "type": "repository",
-  "file": "docs/method/P4/acceptance.txt",
-  "line": 359,
-  "excerpt": "mutants: 341; killed by their case: 341"
+  "file": "docs/method/P4/red-checker.txt",
+  "line": 11,
+  "excerpt": "password-your-ambiguous-hostile: killed"
  },
  {
   "id": "C-18",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 492,
-  "excerpt": "mutants: 78; each at an assertion of its own case: 78"
+  "line": 551,
+  "excerpt": "476 passed"
  },
  {
   "id": "C-19",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 363,
-  "excerpt": "frozen: 5 files; all match"
+  "line": 555,
+  "excerpt": "functions rewritten: 166; tests run: 476; tests still passing: 0"
  },
  {
   "id": "C-20",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 373,
-  "excerpt": "tests: 235 before, 290 after"
+  "line": 559,
+  "excerpt": "PASS"
  },
  {
   "id": "C-21",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 374,
-  "excerpt": "changed: tests/test_cli.py::test_no_rule_is_a_configuration_error"
+  "line": 906,
+  "excerpt": "mutants: 343; killed by their case: 343"
  },
  {
   "id": "C-22",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 410,
-  "excerpt": "in all: 904 lines added, 68 deleted, in 18 files"
+  "line": 1041,
+  "excerpt": "mutants: 80; each at an assertion of its own case: 80"
  },
  {
   "id": "C-23",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 514,
-  "excerpt": "src/privacy_kit/rules.py: 98 added, against 110 to 160"
+  "line": 910,
+  "excerpt": "frozen: 5 files; all match"
  },
  {
   "id": "C-24",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 515,
-  "excerpt": "src/privacy_kit/cli.py and engine.py: 19 added, against 12 to 25"
+  "line": 920,
+  "excerpt": "tests: 235 before, 292 after"
  },
  {
   "id": "C-25",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 516,
-  "excerpt": "evaluation/planted.py and frozen.sha256: 29 added, against 22 to 35"
+  "line": 957,
+  "excerpt": "in all: 928 lines added, 68 deleted, in 18 files"
  },
  {
   "id": "C-26",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 517,
-  "excerpt": "evaluation/runner.py: 69 added, against 65 to 95"
+  "line": 1063,
+  "excerpt": "src/privacy_kit/rules.py: 98 added, against 110 to 160"
  },
  {
   "id": "C-27",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 518,
-  "excerpt": "tools/counts.py: 54 added, against 30 to 45"
+  "line": 1069,
+  "excerpt": "tests/test_rules.py: 348 added, against 260 to 360"
  },
  {
   "id": "C-28",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 519,
-  "excerpt": "tools/timing.py: 12 added, against 4 to 10"
+  "line": 1073,
+  "excerpt": "tools/mutants.json: 164 added, against 150 to 170"
  },
  {
   "id": "C-29",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 520,
-  "excerpt": "tests/test_rules.py: 328 added, against 260 to 360"
+  "line": 1075,
+  "excerpt": "in all: 928 added, against 778 to 1105; ceiling 1658; within the range: True; within the ceiling: True; the whole over the code: 3.30"
  },
  {
   "id": "C-30",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 521,
-  "excerpt": "tests/test_runner.py: 49 added, against 70 to 110"
+  "line": 1085,
+  "excerpt": "kit, planted private_key content: 16 of 16 as expected"
  },
  {
   "id": "C-31",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 522,
-  "excerpt": "tests/test_install.py: 31 added, against 25 to 45"
+  "line": 1088,
+  "excerpt": "kit: the planted set's other cases: 129; with a finding of P4's types: 0"
  },
  {
   "id": "C-32",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 523,
-  "excerpt": "the other tests (test_counts, test_planted, test_timing, test_cli, canary.py, the proof): 55 added, against 30 to 50"
+  "line": 1089,
+  "excerpt": "kit: the clean set: 26 files; hits: 0"
  },
  {
   "id": "C-33",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 524,
-  "excerpt": "tools/mutants.json: 160 added, against 150 to 170"
+  "line": 1054,
+  "excerpt": "a commit of 1000 files: 1.585 s, exit 1; limit 10 s: within; not every file read clean"
  },
  {
   "id": "C-34",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 526,
-  "excerpt": "the code: 281 added, against 243 to 370; in all: 904 added, against 778 to 1105; ceiling 1658; within the range: True; within the ceiling: True; the whole over the code: 3.22"
+  "line": 1100,
+  "excerpt": "a commit of 10 files: 0.172 s, exit 0; limit 1 s: within"
  },
  {
   "id": "C-35",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 534,
-  "excerpt": "kit, planted env_file path: 10 of 10 as expected"
+  "line": 1101,
+  "excerpt": "a commit of 1000 files: 1.588 s, exit 0; limit 10 s: within"
  },
  {
   "id": "C-36",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 535,
-  "excerpt": "kit, planted password_assignment content: 12 of 12 as expected"
+  "line": 1102,
+  "excerpt": "the trap: 2.131 s, exit 3; limit 5 s: within"
  },
  {
   "id": "C-37",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 536,
-  "excerpt": "kit, planted private_key content: 16 of 16 as expected"
+  "line": 1105,
+  "excerpt": "the installed hook: 0.171 s, exit 0; limit 1 s: within"
  },
  {
   "id": "C-38",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 537,
-  "excerpt": "kit, planted token content: 14 of 14 as expected"
+  "line": 1106,
+  "excerpt": "timing: 6 measures; within their limits: 6"
  },
  {
   "id": "C-39",
   "type": "repository",
   "file": "docs/method/P4/acceptance.txt",
-  "line": 538,
-  "excerpt": "kit, planted url_credentials content: 10 of 10 as expected"
+  "line": 1110,
+  "excerpt": "kit: clean: 206 files"
  },
  {
   "id": "C-40",
-  "type": "repository",
-  "file": "docs/method/P4/acceptance.txt",
-  "line": 539,
-  "excerpt": "kit: the planted set's other cases: 129; with a finding of P4's types: 0"
- },
- {
-  "id": "C-41",
-  "type": "repository",
-  "file": "docs/method/P4/acceptance.txt",
-  "line": 540,
-  "excerpt": "kit: the clean set: 26 files; hits: 0"
- },
- {
-  "id": "C-42",
-  "type": "repository",
-  "file": "docs/method/P4/acceptance.txt",
-  "line": 504,
-  "excerpt": "a commit of 10 files: 0.172 s, exit 0; limit 1 s: within"
- },
- {
-  "id": "C-43",
-  "type": "repository",
-  "file": "docs/method/P4/acceptance.txt",
-  "line": 505,
-  "excerpt": "a commit of 1000 files: 1.658 s, exit 0; limit 10 s: within"
- },
- {
-  "id": "C-44",
-  "type": "repository",
-  "file": "docs/method/P4/acceptance.txt",
-  "line": 506,
-  "excerpt": "the trap: 2.127 s, exit 3; limit 5 s: within"
- },
- {
-  "id": "C-45",
-  "type": "repository",
-  "file": "docs/method/P4/acceptance.txt",
-  "line": 508,
-  "excerpt": "the slowest search: 0.022 s, in this process"
- },
- {
-  "id": "C-46",
-  "type": "repository",
-  "file": "docs/method/P4/acceptance.txt",
-  "line": 507,
-  "excerpt": "the largest file: 130013 bytes, of 193"
- },
- {
-  "id": "C-47",
-  "type": "repository",
-  "file": "docs/method/P4/acceptance.txt",
-  "line": 509,
-  "excerpt": "the installed hook: 0.172 s, exit 0; limit 1 s: within"
- },
- {
-  "id": "C-48",
-  "type": "repository",
-  "file": "docs/method/P4/acceptance.txt",
-  "line": 510,
-  "excerpt": "timing: 6 measures; within their limits: 6"
- },
- {
-  "id": "C-49",
   "type": "repository",
   "file": "docs/method/P3/acceptance.txt",
   "line": 1450,
   "excerpt": "a commit of 1000 files: 0.281 s, exit 0; limit 10 s: within"
  },
  {
-  "id": "C-50",
+  "id": "C-41",
+  "type": "repository",
+  "file": "docs/method/P4/passes-probe.txt",
+  "line": 9,
+  "excerpt": "word and underscore, 250000: 0.011 s"
+ },
+ {
+  "id": "C-42",
   "type": "repository",
   "file": "docs/method/P4/hash-14-rate.txt",
   "line": 2,
   "excerpt": "with a bare run of 14 digits, 2068 (1.034%)"
  },
  {
-  "id": "C-51",
+  "id": "C-43",
   "type": "repository",
   "file": "docs/method/P4/marker-loss.txt",
   "line": 11,
   "excerpt": "is 1.58e-07 (estimate, a union bound)"
  },
  {
-  "id": "C-52",
+  "id": "C-44",
   "type": "repository",
-  "file": "docs/method/expectations/P4.md",
-  "line": 165,
-  "excerpt": "19 happy, 9 edge, 18 negative and 9 adversarial"
+  "file": "docs/method/P4/count-tables.txt",
+  "line": 3,
+  "excerpt": "new cases by axis: {'adversarial': 9, 'edge': 9, 'happy': 19, 'negative': 18}"
+ },
+ {
+  "id": "C-45",
+  "type": "repository",
+  "file": "docs/method/skeptic/session-p4-checker.md",
+  "line": 3,
+  "excerpt": "used 184,207 tokens, the context at its end, against 126,868 to 131,368 computed"
+ },
+ {
+  "id": "C-46",
+  "type": "repository",
+  "file": "docs/method/P4/checker-launch.txt",
+  "line": 9,
+  "excerpt": "the estimate: 126,868 to 131,368 tokens"
  }
 ]

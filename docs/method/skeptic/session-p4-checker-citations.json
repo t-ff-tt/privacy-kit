@@ -1,0 +1,16 @@
+[
+ {
+  "type": "repository",
+  "file": "docs/DECISIONS.md",
+  "line": 88,
+  "excerpt": "Note of 2026-11-25, at 04:26, by `date` (the orchestrator, at P4's start, after decision 53 and before any line of P4's rules)",
+  "id": "S-01"
+ },
+ {
+  "type": "repository",
+  "file": "docs/STATUS.md",
+  "line": 12,
+  "excerpt": "the CI's last run, on `9d6084b`, passed",
+  "id": "S-02"
+ }
+]

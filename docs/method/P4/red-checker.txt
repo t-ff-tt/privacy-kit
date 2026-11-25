@@ -1,0 +1,14 @@
+# P4: the red run of PF2, the checker's first doubt, on the rules of fbecb83, from 2026-11-25 05:24:58, by date (the root not shown)
+<root>/tests/test_rules.py:333: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rules.py::test_a_long_your_value_ends_in_time - AssertionError
+1 failed in 2.09s
+exit: 1
+the reason: kit scan on that file: exit 3; its output: a.py: review: its search passed 2 s; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json|kit: review: 1 file|
+
+## PF3, the owner's class test, its red: the old marker put back as the mutant password-your-ambiguous-hostile, its case PF3 on the run of underscores, from 2026-11-25 05:28:18, by date
+password-your-ambiguous: killed
+password-your-ambiguous-hostile: killed
+mutants: 2; killed by their case: 2
+exit: 0
+PF3 on the rules of fbecb83 (a copy of src/ with that commit's rules.py): 1 failed, 5 passed in 2.34s

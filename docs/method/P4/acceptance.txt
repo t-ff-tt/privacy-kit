@@ -543,3 +543,569 @@ exit: 0
 ### 14. Every mutant's excerpt once, and no id repeated: a script of the orchestrator's (excerpts_once.py)
 mutants: 341; ids repeated: 0; excerpts not occurring once: 0
 exit: 0
+
+# P4: the acceptance, its second run, on the final tree, after the checker's first doubt was fixed (the notes of 05:24 and 05:29), from 2026-11-25 05:29:58, by date, on the staged tree (the root and the home folder not shown)
+
+### 1. The suite: .venv/bin/python -m pytest -q -p no:cacheprovider
+............................................                             [100%]
+476 passed in 58.71s
+exit: 0
+
+### 2. No test passes with every imported function returning None: .venv/bin/python tools/none_check.py
+functions rewritten: 166; tests run: 476; tests still passing: 0
+exit: 0
+
+### 3. The proof: .venv/bin/python tools/masked_proof.py
+PASS
+exit: 0
+
+### 4. The whole list of mutants, each in a fresh copy of its own (decision 51): .venv/bin/python tools/mutants.py
+exit-review-wins: killed
+finding-per-type: killed
+finding-per-hit: killed
+line-from-zero: killed
+line-by-splitlines: killed
+path-not-scanned: killed
+content-line-raw-path: killed
+review-line-raw-path: killed
+path-hits-not-merged: killed
+no-rule-is-clean: killed
+invalid-utf8-replaced: killed
+unreadable-skipped: killed
+clean-not-zero: killed
+output-shows-the-line: killed
+masked-repr-shows-value: killed
+masked-is-str: killed
+masked-pickles: killed
+pytest-rewrites-asserts: killed
+pytest-long-tracebacks: killed
+proof-without-control: killed
+check-tests-misses-deleted: killed
+check-tests-misses-weakened: killed
+check-tests-misses-skip: killed
+check-tests-empty-passes: killed
+mutants-error-counts-as-killed: killed
+mutants-writes-bytecode: killed
+mutants-prefix-shared: killed
+mutants-reads-bytecode-beside-source: killed
+kit-entry-point-wrong: killed
+none-check-rewrites-nothing: killed
+none-check-ignores-passes: killed
+none-check-empty-passes: killed
+none-check-no-test-passes: killed
+mutants-runs-a-broken-mutant: killed
+cpf-weights-from-left: killed
+cpf-ten-as-one: killed
+cpf-second-without-first: killed
+cnpj-second-first-weights: killed
+cnpj-low-remainder: killed
+cnpj-letters-from-ten: killed
+ddd-drops-one: killed
+phone-nine-from-seven: killed
+datetime-year-floor: killed
+datetime-year-ceiling: killed
+cpf-equal-passes: killed
+phone-shaped-any-third: killed
+edge-free-no-windows: killed
+edge-free-no-runs: killed
+planted-cpf-wrong-digit: killed
+planted-cnpj-wrong-digit: killed
+planted-alnum-lowercase: killed
+planted-plain-value: killed
+planted-line-off-by-one: killed
+planted-word-dropped: killed
+planted-word-everywhere: killed
+planted-bare-glued: killed
+planted-datetime-cnpj: killed
+planted-aws-seventeen: killed
+planted-trailer-case: killed
+planted-body-unchecked: killed
+planted-small-big-file: killed
+planted-identity-listed: killed
+planted-unseeded: killed
+clean-id-valid-digit: killed
+clean-id-phone-shaped: killed
+clean-alnum-valid-digit: killed
+clean-timestamps-no-valid: killed
+clean-noise-unchecked: killed
+clean-container-case: killed
+clean-email-unreserved: killed
+clean-unseeded: killed
+freeze-skips-a-file: killed
+freeze-ignores-a-change: killed
+freeze-missing-passes: killed
+freeze-empty-passes: killed
+counts-skips-a-place: killed
+counts-prints-a-value: killed
+counts-no-freeze: killed
+freeze-ignores-the-list: killed
+citations-empty-list-passes: killed
+citations-exit-ignores-a-fail: killed
+citations-unknown-type-passes: killed
+citations-empty-field-passes: killed
+citations-empty-where-passes: killed
+citations-unconfined: killed
+citations-no-resolve: killed
+repository-anywhere: killed
+repository-window-wide: killed
+repository-squashed: killed
+page-whole-document: killed
+page-beside-main: killed
+page-needs-main: killed
+page-flat-skip: killed
+page-any-type: killed
+page-any-scheme: killed
+page-no-size: killed
+page-whitespace-exact: killed
+record-first-match: killed
+record-unconfined: killed
+number-first-match: killed
+number-ignores-exit: killed
+number-any-tool: killed
+number-any-groups: killed
+number-no-time: killed
+citations-missing-value-passes: killed
+page-no-time: killed
+reader-stdlib-after-folder: killed
+reader-shows-the-generator: killed
+reader-writes-bytecode: killed
+reader-cwd-is-folder: killed
+reader-error-without-class: killed
+reader-repeated-ids-pass: killed
+reader-ignores-wrapper: killed
+reader-no-time: killed
+reader-keys-subset: killed
+reader-id-any: killed
+reader-rule-any: killed
+reader-near-miss-any: killed
+reader-data-any: killed
+reader-validate-skips-paths: killed
+reader-repeat-by-case: killed
+reader-identity-any: killed
+reader-tag-any: killed
+reader-terms-comments-pass: killed
+reader-one-branch-passes: killed
+reader-review-any-path: killed
+reader-empty-findings-pass: killed
+reader-unsorted-types: killed
+reader-type-any: killed
+reader-line-anywhere: killed
+reader-line-from-zero: killed
+reader-line-bool: killed
+reader-finding-path-any: killed
+reader-unmasked-data: killed
+reader-branch-fixed: killed
+reader-same-by-findings: killed
+reader-default-cleanup: killed
+reader-tag-default-cleanup: killed
+reader-tagger-is-committer: killed
+reader-committer-is-author: killed
+reader-no-default-identities: killed
+reader-default-identities-always: killed
+reader-autocrlf: killed
+reader-path-leaves: killed
+reader-path-into-git: killed
+reader-path-into-git-case: killed
+reader-path-empty-part: killed
+reader-terms-inside: killed
+reader-reads-global-config: killed
+reader-keeps-git-dir: killed
+corpus-by-name: killed
+corpus-one-topic: killed
+corpus-any-kind: killed
+corpus-python-at-half: killed
+corpus-any-license: killed
+corpus-stars-any: killed
+corpus-any-date: killed
+corpus-data-topic-passes: killed
+corpus-data-at-tenth: killed
+corpus-words-pass: killed
+corpus-paths-pass: killed
+corpus-size-any: killed
+corpus-truncated-passes: killed
+corpus-band-open-below: killed
+corpus-band-open-above: killed
+corpus-links-are-files: killed
+corpus-past-thirty: killed
+corpus-three-any-size: killed
+corpus-no-filter: killed
+corpus-links-extracted: killed
+corpus-keeps-modes: killed
+corpus-other-archive-passes: killed
+corpus-no-unpack-cap: killed
+corpus-by-the-reserve: killed
+corpus-only-inside: killed
+corpus-merges-into-old: killed
+corpus-check-ignores-change: killed
+corpus-check-empty-passes: killed
+download-any-sha: killed
+download-sha-any-case: killed
+download-failure-unnamed: killed
+corpus-api-page-cap: killed
+engine-child-per-file: killed
+engine-timeout-wide: killed
+engine-timeout-passes: killed
+engine-no-restart: killed
+engine-failure-passes: killed
+engine-death-passes: killed
+engine-stalled-path-shown: killed
+engine-path-with-content: killed
+engine-child-left-alive: killed
+size-limit-off: killed
+size-limit-inclusive: killed
+size-ceiling-off: killed
+binary-off: killed
+binary-window-wide: killed
+binary-window-narrow: killed
+review-unread-read: killed
+review-no-way-out: killed
+invalid-utf8-review: killed
+latin1-with-nul: killed
+shown-control-raw: killed
+shown-backslash-raw: killed
+shown-format-raw: killed
+shown-escape-first: killed
+shown-c0-only: killed
+path-name-by-name: killed
+commit-working-folder: killed
+commit-deleted-read: killed
+commit-symlink-skipped: killed
+commit-path-replaced: killed
+commit-size-read: killed
+commit-gitlink-read: killed
+commit-relative: killed
+exception-any-path: killed
+exception-any-type: killed
+exception-any-excerpt: killed
+exception-content-only: killed
+exception-review-any-bytes: killed
+exception-review-lifts-findings: killed
+exceptions-malformed-ignored: killed
+exceptions-unknown-key: killed
+exceptions-short-sha256: killed
+exceptions-working-folder: killed
+timing-ignores-limit: killed
+engine-path-failure-as-time: killed
+engine-child-output-shown: killed
+engine-start-timed: killed
+commit-submodules-hidden: killed
+commit-retyped-skipped: killed
+exceptions-deep-crash: killed
+install-overwrites: killed
+install-partial: killed
+install-follows-a-link: killed
+install-hookspath-ignored: killed
+install-hookspath-local-only: killed
+install-inside-allowed: killed
+install-toplevel-only: killed
+hook-python-unquoted: killed
+install-folder-local: killed
+hook-cwd-first: killed
+hook-env-read: killed
+hook-no-python-check: killed
+install-no-chmod: killed
+install-write-truncates: killed
+status-missing-passes: killed
+status-by-header: killed
+status-python-unchecked: killed
+status-hookspath-ignored: killed
+status-mode-unchecked: killed
+hook-not-yet-silent: killed
+hook-not-yet-blocks: killed
+hook-not-yet-from-rules: killed
+main-unguarded: killed
+timing-hook-exit-ignored: killed
+mutants-shared-copy: killed
+status-text-compare: killed
+install-probe-off: killed
+status-probe-off: killed
+hook-no-double-dash: killed
+timing-hook-output-unchecked: killed
+install-worktrees-fail-open: killed
+install-written-executable: killed
+key-type-dropped: killed
+key-pgp-block-dropped: killed
+key-without-dashes: killed
+key-case-ignored: killed
+key-needs-footer: killed
+key-footer-blocks: killed
+key-line-start-only: killed
+key-first-only: killed
+key-line-after-header: killed
+token-github-off: killed
+token-github-pat-off: killed
+token-sk-off: killed
+token-aws-off: killed
+token-slack-off: killed
+token-xapp-off: killed
+token-hubspot-off: killed
+token-github-21: killed
+token-github-pat-21: killed
+token-sk-21: killed
+token-aws-open: killed
+token-aws-15: killed
+token-slack-11: killed
+token-hubspot-31: killed
+token-case-ignored: killed
+token-left-edge-off: killed
+token-left-edge-alnum: killed
+token-marker-example-off: killed
+token-marker-example-capitals: killed
+token-marker-run-off: killed
+token-marker-run-7: killed
+password-key-case: killed
+password-key-whole-name: killed
+password-key-at-start: killed
+password-key-quotes-off: killed
+password-secret-key-off: killed
+password-senha-off: killed
+password-aws-key-off: killed
+password-bare-in-code: killed
+password-bare-in-text: killed
+password-shell-off: killed
+password-envrc-off: killed
+password-length-7: killed
+password-length-9: killed
+password-env-read-off: killed
+password-quoted-passes-off: killed
+password-substitution-off: killed
+password-markers-off: killed
+password-marker-inside: killed
+password-angle-off: killed
+password-repeat-off: killed
+password-your-off: killed
+password-x-run-off: killed
+password-name-unbounded: killed
+url-off: killed
+url-empty-user-off: killed
+url-empty-password-counts: killed
+url-markers-off: killed
+url-marker-inside: killed
+url-scheme-unbounded: killed
+env-off: killed
+env-dotted-off: killed
+env-examples-off: killed
+env-case-exact: killed
+env-examples-case-exact: killed
+env-any-part: killed
+env-whole-path: killed
+hook-pre-commit-not-yet: killed
+hook-no-rule-passes: killed
+protocol-path-as-content: killed
+protocol-no-path: killed
+runner-ambiguous-first: killed
+runner-unmatched-skipped: killed
+runner-exit-unchecked: killed
+runner-brackets-literal: killed
+runner-line-dropped: killed
+counts-miss-hidden: killed
+counts-clean-hit-hidden: killed
+timing-tests-detectors: killed
+password-your-ambiguous: killed
+password-your-ambiguous-hostile: killed
+mutants: 343; killed by their case: 343
+exit: 0
+
+### 5. The freeze: .venv/bin/python tools/freeze.py --check, and shasum -a 256 -c evaluation/frozen.sha256
+frozen: 5 files; all match
+exit: 0
+evaluation/clean.py: OK
+evaluation/digits.py: OK
+evaluation/filler.py: OK
+evaluation/masked.py: OK
+evaluation/planted.py: OK
+exit: 0
+
+### 6. The check of deleted tests, from 8623160 (the commit before P4's start, so the re-freeze's changed tests show) to the staged step's tree, 8cfd497b797fa74e9439dfd294b93e44a0eaed7a (git write-tree): .venv/bin/python tools/check_tests.py 8623160 8cfd497b797fa74e9439dfd294b93e44a0eaed7a
+tests: 235 before, 292 after
+changed: tests/test_cli.py::test_no_rule_is_a_configuration_error (assertions 1 -> 1, lines 4 -> 4)
+changed: tests/test_counts.py::test_counts_never_print_a_value (assertions 2 -> 2, lines 6 -> 6)
+changed: tests/test_counts.py::test_counts_print_the_totals (assertions 3 -> 3, lines 10 -> 11)
+changed: tests/test_install.py::test_a_commit_and_a_push_go_through_the_hooks (assertions 2 -> 2, lines 7 -> 7)
+changed: tests/test_install.py::test_a_privacy_kit_at_the_root_is_not_run (assertions 1 -> 1, lines 5 -> 5)
+changed: tests/test_install.py::test_a_python_path_with_a_space_and_a_quote (assertions 1 -> 1, lines 5 -> 5)
+changed: tests/test_install.py::test_each_hook_says_it_checks_nothing_yet (assertions 1 -> 1, lines 3 -> 3)
+changed: tests/test_install.py::test_pythonpath_is_not_read (assertions 1 -> 1, lines 6 -> 6)
+changed: tests/test_install.py::test_the_entry_point_runs_main_only_as_main (assertions 3 -> 3, lines 11 -> 11)
+changed: tests/test_install.py::test_the_mark_holds_whatever_the_rules (assertions 1 -> 1, lines 7 -> 7)
+changed: tests/test_install.py::test_the_worktrees_share_the_hooks (assertions 3 -> 3, lines 9 -> 9)
+changed: tests/test_planted.py::test_each_finding_holds_its_value (assertions 4 -> 4, lines 9 -> 9)
+changed: tests/test_planted.py::test_planted_counts (assertions 2 -> 2, lines 7 -> 7)
+changed: tests/test_planted.py::test_planted_is_deterministic (assertions 3 -> 3, lines 5 -> 5)
+changed: tests/test_planted.py::test_planted_keeps_away_from_the_doubts (assertions 12 -> 14, lines 41 -> 45)
+exit: 0
+
+### 7. The size, outside docs/, lines added, staged against 8623160: git diff --cached --numstat 8623160 -- . ':!docs'
+1	1	evaluation/frozen.sha256
+28	4	evaluation/planted.py
+69	0	evaluation/runner.py
+12	10	src/privacy_kit/cli.py
+7	6	src/privacy_kit/engine.py
+98	0	src/privacy_kit/rules.py
+5	5	tests/canary.py
+1	1	tests/proof/proof_fails_on_purpose.py
+3	3	tests/test_cli.py
+30	3	tests/test_counts.py
+31	11	tests/test_install.py
+9	5	tests/test_planted.py
+348	0	tests/test_rules.py
+49	0	tests/test_runner.py
+7	0	tests/test_timing.py
+54	5	tools/counts.py
+164	4	tools/mutants.json
+12	10	tools/timing.py
+in all: 928 lines added, 68 deleted, in 18 files
+
+### 8. Each new mutant's kill, by its reason: in a throwaway copy, the mutant applied and its case run with --tb=line, the failure's line of the test
+(a script of the orchestrator's, outside the repository, each mutant in a fresh copy of its own, decision 51: the mutants from the 264th)
+key-type-dropped: exit 1; tests/test_rules.py:70: AssertionError
+key-pgp-block-dropped: exit 1; tests/test_rules.py:70: AssertionError
+key-without-dashes: exit 1; tests/test_rules.py:90: AssertionError
+key-case-ignored: exit 1; tests/test_rules.py:95: AssertionError
+key-needs-footer: exit 1; tests/test_rules.py:81: AssertionError
+key-footer-blocks: exit 1; tests/test_rules.py:86: AssertionError
+key-line-start-only: exit 1; tests/test_rules.py:76: AssertionError
+key-first-only: exit 1; tests/test_rules.py:101: AssertionError
+key-line-after-header: exit 1; tests/test_rules.py:65: AssertionError
+token-github-off: exit 1; tests/test_rules.py:110: AssertionError
+token-github-pat-off: exit 1; tests/test_rules.py:110: AssertionError
+token-sk-off: exit 1; tests/test_rules.py:110: AssertionError
+token-aws-off: exit 1; tests/test_rules.py:110: AssertionError
+token-slack-off: exit 1; tests/test_rules.py:110: AssertionError
+token-xapp-off: exit 1; tests/test_rules.py:110: AssertionError
+token-hubspot-off: exit 1; tests/test_rules.py:110: AssertionError
+token-github-21: exit 1; tests/test_rules.py:123: AssertionError
+token-github-pat-21: exit 1; tests/test_rules.py:123: AssertionError
+token-sk-21: exit 1; tests/test_rules.py:123: AssertionError
+token-aws-open: exit 1; tests/test_rules.py:123: AssertionError
+token-aws-15: exit 1; tests/test_rules.py:123: AssertionError
+token-slack-11: exit 1; tests/test_rules.py:123: AssertionError
+token-hubspot-31: exit 1; tests/test_rules.py:123: AssertionError
+token-case-ignored: exit 1; tests/test_rules.py:130: AssertionError
+token-left-edge-off: exit 1; tests/test_rules.py:137: AssertionError
+token-left-edge-alnum: exit 1; tests/test_rules.py:137: AssertionError
+token-marker-example-off: exit 1; tests/test_rules.py:146: AssertionError
+token-marker-example-capitals: exit 1; tests/test_rules.py:146: AssertionError
+token-marker-run-off: exit 1; tests/test_rules.py:146: AssertionError
+token-marker-run-7: exit 1; tests/test_rules.py:152: AssertionError
+password-key-case: exit 1; tests/test_rules.py:184: AssertionError
+password-key-whole-name: exit 1; tests/test_rules.py:175: AssertionError
+password-key-at-start: exit 1; tests/test_rules.py:180: AssertionError
+password-key-quotes-off: exit 1; tests/test_rules.py:188: AssertionError
+password-secret-key-off: exit 1; tests/test_rules.py:170: AssertionError
+password-senha-off: exit 1; tests/test_rules.py:170: AssertionError
+password-aws-key-off: exit 1; tests/test_rules.py:170: AssertionError
+password-bare-in-code: exit 1; tests/test_rules.py:194: AssertionError
+password-bare-in-text: exit 1; tests/test_rules.py:203: AssertionError
+password-shell-off: exit 1; tests/test_rules.py:208: AssertionError
+password-envrc-off: exit 1; tests/test_rules.py:212: AssertionError
+password-length-7: exit 1; tests/test_rules.py:218: AssertionError
+password-length-9: exit 1; tests/test_rules.py:218: AssertionError
+password-env-read-off: exit 1; tests/test_rules.py:227: AssertionError
+password-quoted-passes-off: exit 1; tests/test_rules.py:227: AssertionError
+password-substitution-off: exit 1; tests/test_rules.py:227: AssertionError
+password-markers-off: exit 1; tests/test_rules.py:236: AssertionError
+password-marker-inside: exit 1; tests/test_rules.py:242: AssertionError
+password-angle-off: exit 1; tests/test_rules.py:236: AssertionError
+password-repeat-off: exit 1; tests/test_rules.py:236: AssertionError
+password-your-off: exit 1; tests/test_rules.py:236: AssertionError
+password-x-run-off: exit 1; tests/test_rules.py:236: AssertionError
+password-name-unbounded: exit 1; tests/test_rules.py:328: AssertionError
+url-off: exit 1; tests/test_rules.py:255: AssertionError
+url-empty-user-off: exit 1; tests/test_rules.py:273: AssertionError
+url-empty-password-counts: exit 1; tests/test_rules.py:279: AssertionError
+url-markers-off: exit 1; tests/test_rules.py:268: AssertionError
+url-marker-inside: exit 1; tests/test_rules.py:284: AssertionError
+url-scheme-unbounded: exit 1; tests/test_rules.py:328: AssertionError
+env-off: exit 1; tests/test_rules.py:291: AssertionError
+env-dotted-off: exit 1; tests/test_rules.py:295: AssertionError
+env-examples-off: exit 1; tests/test_rules.py:300: AssertionError
+env-case-exact: exit 1; tests/test_rules.py:305: AssertionError
+env-examples-case-exact: exit 1; tests/test_rules.py:309: AssertionError
+env-any-part: exit 1; tests/test_rules.py:313: AssertionError
+env-whole-path: exit 1; tests/test_rules.py:295: AssertionError
+hook-pre-commit-not-yet: exit 1; tests/test_install.py:417: AssertionError
+hook-no-rule-passes: exit 1; tests/test_install.py:428: AssertionError
+protocol-path-as-content: exit 1; tests/test_rules.py:291: AssertionError
+protocol-no-path: exit 1; tests/test_rules.py:170: AssertionError
+runner-ambiguous-first: exit 1; tests/test_runner.py:37: AssertionError
+runner-unmatched-skipped: exit 1; tests/test_runner.py:41: AssertionError
+runner-exit-unchecked: exit 1; tests/test_runner.py:49: AssertionError
+runner-brackets-literal: exit 1; tests/test_runner.py:33: AssertionError
+runner-line-dropped: exit 1; tests/test_runner.py:24: AssertionError
+counts-miss-hidden: exit 1; tests/test_counts.py:78: AssertionError
+counts-clean-hit-hidden: exit 1; tests/test_counts.py:78: AssertionError
+timing-tests-detectors: exit 1; tests/test_timing.py:61: AssertionError
+password-your-ambiguous: exit 1; tests/test_rules.py:333: AssertionError
+password-your-ambiguous-hostile: exit 1; tests/test_rules.py:348: AssertionError
+mutants: 80; each at an assertion of its own case: 80
+exit: 0
+
+### 9. No file outside docs/ names the reserve's folder: git grep -n -I -e 'privacy-kit/reserve' -e 'share/privacy-kit' -- . ':!docs' (exit 1 is no match)
+exit: 1
+
+### 10. The corpus, as downloaded: .venv/bin/python tools/corpus.py check
+corpus: 3 repositories; 16268 files; all match
+exit: 0
+
+### 11. The limits of 2.3, with the kit's rules, and the installed hook, which now runs the commit mode, by a pip-less venv whose .pth points at src/ (tests/venvs.py), the pinned installation's stand-in: .venv/bin/python tools/timing.py --python <a venv's python>
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file), and the tests' stall for the trap
+a commit of 10 files: 0.169 s, exit 0; limit 1 s: within
+a commit of 1000 files: 1.585 s, exit 1; limit 10 s: within; not every file read clean
+the trap: 2.128 s, exit 3; limit 5 s: within
+the largest file: 130104 bytes, of 207; limit 1048576 bytes: within
+the slowest search: 0.022 s, in this process; limit 2 s: within
+the installed hook: 0.166 s, exit 0; limit 1 s: within
+timing: 6 measures; within their limits: 5
+exit: 1
+
+### 12. The size against the expectation's estimate: a script of the orchestrator's (size_check.py)
+src/privacy_kit/rules.py: 98 added, against 110 to 160
+src/privacy_kit/cli.py and engine.py: 19 added, against 12 to 25
+evaluation/planted.py and frozen.sha256: 29 added, against 22 to 35
+evaluation/runner.py: 69 added, against 65 to 95
+tools/counts.py: 54 added, against 30 to 45
+tools/timing.py: 12 added, against 4 to 10
+tests/test_rules.py: 348 added, against 260 to 360
+tests/test_runner.py: 49 added, against 70 to 110
+tests/test_install.py: 31 added, against 25 to 45
+the other tests (test_counts, test_planted, test_timing, test_cli, canary.py, the proof): 55 added, against 30 to 50
+tools/mutants.json: 164 added, against 150 to 170
+files outside the pieces: none
+the code: 281 added, against 243 to 370; in all: 928 added, against 778 to 1105; ceiling 1658; within the range: True; within the ceiling: True; the whole over the code: 3.30
+exit: 0
+
+### 13. The kit on both sets, by the runner: .venv/bin/python tools/counts.py --kit (its kit lines)
+seed: 2026
+the freeze: evaluation/frozen.sha256, sha256 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e; it holds
+planted: 191 cases, 7 near misses; their bytes' sha256 2b6e0e063b872e80f566eae2ff0a8cfb73c6a26db23a3643519f7730ec287360
+clean: 26 files, 288 traps; their bytes' sha256 2d4e7c09f463eb6b7597f507d852120f09d5680982504abe953f7779c3939210
+kit, planted env_file path: 10 of 10 as expected
+kit, planted password_assignment content: 12 of 12 as expected
+kit, planted private_key content: 16 of 16 as expected
+kit, planted token content: 14 of 14 as expected
+kit, planted url_credentials content: 10 of 10 as expected
+kit: the planted set's other cases: 129; with a finding of P4's types: 0
+kit: the clean set: 26 files; hits: 0
+exit: 0
+
+### 14. Every mutant's excerpt once, and no id repeated: a script of the orchestrator's (excerpts_once.py)
+mutants: 343; ids repeated: 0; excerpts not occurring once: 0
+exit: 0
+
+# P4: the acceptance, its third run, its section 11 alone, from 2026-11-25 05:38:32, by date: the second run's commit of 1,000 of the kit's files was blocked, by the kit's own password rule on a line of the expectation's note of 05:24, which wrote PF2's case as a key with a quoted literal; the note was reworded, and the rest of the second run stands
+
+### 11. The limits of 2.3, with the kit's rules, and the installed hook: .venv/bin/python tools/timing.py --python <a venv's python>
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file), and the tests' stall for the trap
+a commit of 10 files: 0.172 s, exit 0; limit 1 s: within
+a commit of 1000 files: 1.588 s, exit 0; limit 10 s: within
+the trap: 2.131 s, exit 3; limit 5 s: within
+the largest file: 130104 bytes, of 207; limit 1048576 bytes: within
+the slowest search: 0.022 s, in this process; limit 2 s: within
+the installed hook: 0.171 s, exit 0; limit 1 s: within
+timing: 6 measures; within their limits: 6
+exit: 0
+
+### 15. The kit on its own repository: kit scan, with the working tree's rules, on every file the index holds (git ls-files)
+kit: clean: 206 files
+exit: 0

@@ -326,3 +326,23 @@ def test_a_content_that_names_dotenv_passes(here, capsys):  # EF8
 
 def test_a_long_run_of_name_characters_ends_in_time(here, capsys):  # PF1: searched within the engine's limit, not sent to review
     assert scan(capsys, ("long.txt", "a" * 1_000_000 + "\n")) == CLEAN
+
+
+def test_a_long_your_value_ends_in_time(here, capsys):  # PF2, the checker's first doubt: the "your" marker splits one way only
+    value = MaskedValue("value", "your" + "_" * 300 + "x")
+    assert scan(capsys, ("a.py", f'{KEYS[1]} = "{value.reveal()}"\n')) == found("a.py:1: password_assignment")
+
+
+HOSTILE = {"underscore": "_", "hyphen": "-", "dot": ".", "x": "x", "asterisk": "*", "space": " "}
+HOSTILE_CONTEXTS = ("{h}", "your{h}", '{key} = "{h}"', '{key} = "your{h}"', "{key}: {h}", "{key}: your{h}",
+                    "{scheme}:" + "//user:{h}@host.test/x", "{scheme}:" + "//user:your{h}@host.test/x",
+                    *(prefix + "{h}" for prefix in ("ghp_", "github_pat_", "sk-", "AKIA", "xoxb-", "xapp-", "pat-na1-")),
+                    '"{h}{key}": "{h}"', "{h}@{h}.test", "/{h}/{h}")
+
+
+@pytest.mark.parametrize("shape", HOSTILE)
+def test_every_rule_ends_on_hostile_lines(here, capsys, shape):  # PF3, the owner's: every rule, a new one included, within the limit
+    run = MaskedValue("value", HOSTILE[shape] * 3000 + "a")
+    lines = [context.format(h=run.reveal(), key=KEYS[1], scheme="postgres") for context in HOSTILE_CONTEXTS]
+    code, out = scan(capsys, (f"hostile-{shape}.yaml", "\n".join(lines) + "\n"))
+    assert (code, [line for line in out if ": review: " in line], out[-1].startswith("kit: blocked: "), "review" in out[-1]) == (1, [], True, False)

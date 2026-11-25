@@ -44,11 +44,5 @@ C-43 (repository): ok
 C-44 (repository): ok
 C-45 (repository): ok
 C-46 (repository): ok
-C-47 (repository): ok
-C-48 (repository): ok
-C-49 (repository): ok
-C-50 (repository): ok
-C-51 (repository): ok
-C-52 (repository): ok
-citations: 52; ok: 52; failed: 0
+citations: 46; ok: 46; failed: 0
 exit: 0

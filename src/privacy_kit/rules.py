@@ -27,7 +27,7 @@ KEYS = ("senha", "password", "passwd", "pwd", "token", "secret", "api_key", "api
 ASSIGNMENT = re.compile(r"(?<![\w.-])([\"']?)[\w.-]*?(?i:" + "|".join(KEYS) + r")\1[ \t]*[:=](?!=)[ \t]*"
                         r"(?:([\"'])(?P<quoted>(?:(?!\2)[^\n])*)\2|(?P<bare>[^\s\"']+))")
 PASSES = re.compile(r"\$(?:[A-Za-z_]\w*|\{[^}\n]*\})|\$\([^)\n]*\)|<[^<>\n]*>|(.)\1*|(?i:x+)|(?i:changeme|change-me)"
-                    r"|(?i:your[-_. ](?:\w+[-_. ])*?(?:password|token|key|secret)(?:[-_. ]here)?)")
+                    r"|(?i:your[-_. ](?:[A-Za-z0-9]+[-_. ])*?(?:password|token|key|secret)(?:[-_. ]here)?)")  # words with no separator in them: one split
 CONFIGURATION = (".ini", ".yaml", ".yml", ".toml", ".properties", ".conf")
 SHELL = (".sh", ".bash", ".zsh")
 URL = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://[^\s:/@\"'`]*:(?P<password>[^\s/@\"'`]+)@(?=[A-Za-z0-9\[])")
