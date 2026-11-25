@@ -34,3 +34,35 @@ mutants: 263 before, 341 after, 78 new; the expectation names 78; the same ids: 
 the tables' cases with a test name: 61; not defined: 0
 problems: 0
 exit: 0
+
+## 3. The session's checker's cost, by a script over its transcript that prints only totals (session_tokens.py), against its launch's estimate (checker-launch.txt: 126,868 to 131,368 tokens)
+input_tokens: 66 tokens
+cache_creation_input_tokens: 180,385 tokens
+cache_read_input_tokens: 3,868,863 tokens
+output_tokens: 40,859 tokens
+assistant messages: 33; all four summed: 4,090,173 tokens
+the last message's four summed (the context at the end, as the agents' counts were read so far): 184,207 tokens
+tool calls: 34; from the first line to the last: 316 s
+the context at its end, 184,207 tokens, over the estimate's top, 131,368: 1.40 times; under the stop rule's 197,051: True (computed by this note's script)
+
+## 4. The main session's tokens, by the same script over the session's transcript, at 05:41:10, before the push (each type apart: input, the cache's writing and reading, output)
+input_tokens: 410 tokens
+cache_creation_input_tokens: 620,484 tokens
+cache_read_input_tokens: 77,904,648 tokens
+output_tokens: 359,108 tokens
+assistant messages: 198; all four summed: 78,884,650 tokens
+the last message's four summed (the context at the end, as the agents' counts were read so far): 643,470 tokens
+tool calls: 199; from the first line to the last: 6638 s
+
+## 5. The projection of P5 to P10 and the week (projection.py; decision 52 asks it at this close), with this session's points provisional, 13% to 20% of the week at 05:08, by the owner's /usage; the final points come from the /usage at the close's end
+the agents measured: 2,330,647 + P4's checker 184,207 = 2,514,854 tokens (P4's step ran no agent)
+P4: 928 lines over 281 of code = 3.30; the ratio stays 1.73 to 3.55
+P5 to P10, the plan's first unit with decision 46's push mode: 2050 to 3300 lines; in decision 32's unit: 3,546 to 11,723 lines
+sessions: 3,546 / 1421 = 2.5 and 11,723 / 724 = 16.2, at least the plan's 6.0 to 8.0: 6.0 to 16.2 sessions
+checkers, 6 to 17, at 86,000 to 184,207: 516,000 to 3,131,519 tokens
+reviewers, 4 (P5, P6, P7, P9), at 98,000 to 202,000: 392,000 to 808,000 tokens
+the leak skeptic: 250,000 to 400,000 tokens
+the agents' projection: 3,672,854 to 6,854,373 tokens; midpoint 5,263,614
+
+the week: this session took 7 points; at 3 to 11 a session, 6.0 to 16.2 sessions over 3.29 weeks (2026-11-26 to 2026-12-19): 5 to 54 points a week, against 60: the top is within
+sessions a week needed at the top: 4.9; this session passes 11 points: False
