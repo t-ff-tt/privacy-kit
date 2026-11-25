@@ -86,3 +86,7 @@
 | place | where a finding is: a file's content or its path, and, from their steps, the message, a trailer, an identity and a tag's message | location |
 | test detector | the detector that lives only in the tests, of a test type that holds no real data; it proves the chain end to end and never goes into the kit (decision 24) | fake rule, dummy |
 | control run | the masked value's proof's run with the value as a plain `str`, whose output must carry it, so that the proof can see a leak | baseline run |
+| re-freeze | a recorded step that changes a frozen generator before the detector it would favour, with its why, the old cases shown to build the same bytes, and the new freeze file's sha256 (decision 14, its notes) | refreeze, regenerate |
+| documentation marker | a value that documentation writes in a secret's place, which passes: for a password or a URL's password, the whole value is a run of x's, `changeme`, `change-me` or the "your ... password" family; for a token, its body holds `EXAMPLE` or a run of 8 of one character (decision 53) | placeholder, dummy |
+| configuration file (of the password rule) | a file whose name starts with `.env` or ends in `.ini`, `.yaml`, `.yml`, `.toml`, `.properties` or `.conf`, where an unquoted value counts as a literal; a shell script counts the same (decision 53) | config |
+| runner | `evaluation/runner.py`: it runs the kit once, as a process, over many cases' files and reads its output back into each case's outcome, never printing it; the planted, the clean and, in P9, the blind sets share it | harness, driver |

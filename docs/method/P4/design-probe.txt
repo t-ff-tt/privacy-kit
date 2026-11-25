@@ -1,0 +1,6 @@
+planted, caught exactly: {'private_key': 10, 'token': 14, 'password_assignment': 12, 'url_credentials': 10, 'env_file': 10}
+planted, not exactly: {}
+other: {'P4 rule, message place (P6): skipped': 4}
+clean hits: {} total 0
+(Above: a rough probe of P4's designed rules, a script of the orchestrator's in the session notes, over the frozen sets at P4's start, before any of its code: counts only. Below: the same probe over the kit's own 177 tracked files, which print a file, a line and a type only.)
+probe: 177 tracked files; lines with a hit: 0

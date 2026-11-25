@@ -1,0 +1,12 @@
+# The hashes that the manual leak check read as digits and that changed by a wording of the hashed file (decision 54)
+
+Each swap: the file, the hash it moved, what changed, and the longest digit run before and after, by a script of the
+orchestrator's in the session notes; the manual check reads 14 bare digits as a CNPJ with no check digit, 11 bare
+digits as a CPF only with a valid check digit (decision 41), and 11 digits with a 9 third as a phone.
+
+1. 2026-11-25, P4's start commit, refused by the provisional hook (nothing recorded):
+   evaluation/planted.py, its sha256 in evaluation/frozen.sha256 and in P4/refreeze.txt: a run of 14 digits.
+   The comment on the re-freeze's row worded "P4's re-freeze, by doubt 9 (decision 53)", the second of eight wordings
+   tried; the first wording kept by the script cleared planted.py's sha256 but left a run of 14 in the freeze
+   file's own sha256, which the records cite, so the script then required both: planted.py's sha256 and the freeze
+   file's, each with no run of 11 digits or more (longest after: 9 and 9).

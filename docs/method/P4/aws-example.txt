@@ -1,0 +1,5 @@
+The example access key ID of AWS's documentation, its body checked in two of its pages by tools/citations.py (decision 53), run on aws-example-citations.json at P4's start, 2026-11-25. The prefix stays out of the excerpt, since the manual leak check refuses the whole example; the whole one was checked in the session notes, ok.
+AWS-cli-files (page): ok
+AWS-iam-access-keys (page): ok
+citations: 2; ok: 2; failed: 0
+exit: 0

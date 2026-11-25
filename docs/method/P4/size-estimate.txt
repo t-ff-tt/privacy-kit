@@ -1,0 +1,14 @@
+code: src/privacy_kit/rules.py, new (the five rules, their markers, the configuration files): 110 to 160 lines
+code: src/privacy_kit/cli.py and engine.py (the place and the path to each rule; RULES; the pre-commit hook's commit mode): 12 to 25 lines
+code: evaluation/planted.py and frozen.sha256 (the re-freeze: 6 cases): 22 to 35 lines
+code: evaluation/runner.py, new (the kit run once over many cases; its output read back): 65 to 95 lines
+code: tools/counts.py (--kit: the kit's hits on both sets; the clean hits' positions): 30 to 45 lines
+code: tools/timing.py (the kit's rules): 4 to 10 lines
+tests: tests/test_rules.py, new (the five rules' cases): 260 to 360 lines
+tests: tests/test_runner.py, new: 70 to 110 lines
+tests: tests/test_install.py (H7, H8 and the cases the mark's removal changes): 25 to 45 lines
+tests: test_counts, test_planted, test_timing, test_cli, canary.py and the proof: 30 to 50 lines
+the mutants' list: 78 new, about 2 lines each: 150 to 170 lines
+the code: 243 to 370 lines; the whole: 778 to 1105 lines (estimate); the whole over the code: 3.20 to 2.99
+the ceiling, 1.5 times the top: 1658 lines
+the plan's 400 to 600, by the measured ratio 1.73 to 3.55 (P3's, 778 over 219): 692 to 2132 lines; this estimate inside it: True

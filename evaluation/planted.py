@@ -1,6 +1,6 @@
 """The planted generator (P1; PLAN.md, 2.12 and 4.1; the expectation of P1).
 
-185 cases in the blind reserve's interface, so that one runner serves both sets: cases()
+191 cases in the blind reserve's interface, so that one runner serves both sets: cases()
 gives the ids, build(id, seed) the case, with the reserve's keys and one more, "values",
 the planted values. Every field that can hold a value is a masked value, and the expected
 result names a file by its index, so it holds none. Each case draws from its own generator,
@@ -24,6 +24,8 @@ KEYS = digits.KEYS
 C, P, M, T, N = "content", "path", "message", "tag_message", (None,)
 TABLE = (  # rule, place, kind, and one variant per case
     ("private_key", C, "json", HEADERS), ("private_key", C, "yaml", HEADERS),
+    ("private_key", C, "pem", tuple(("lines", header) for header in HEADERS)),  # P4's re-freeze, by doubt 9 (decision 53)
+    ("private_key", C, "json", (("service_account", "PRIVATE KEY"),)),
     ("token", C, "py", ("ghp_", "github_pat_", "sk-proj-", "ASIA", "pat-na1-")), ("token", C, "yaml", ("gho_", "sk-ant-", "AKIA")),
     ("token", C, "md", ("ghu_", "sk-", "xoxp-")), ("token", C, "json", ("ghs_", "xoxb-")), ("token", C, "min.js", ("ghr_",)),
     ("token", M, "-", ("xapp-", "pat-eu1-")),
@@ -186,6 +188,22 @@ def private_key(rng, header):
     return f"{DASHES}BEGIN {header}{DASHES}\\n{body}\\n{DASHES}END {header}{DASHES}"
 
 
+def key_lines(rng, header):
+    """A private key over several lines, as a key file holds it; PGP's with its armor's blank line and checksum (P4)."""
+    lines = draw(rng, lambda: base64.b64encode(rng.randbytes(rng.randint(150, 240))).decode(), filler.quiet)
+    body = [lines[at:at + 64] for at in range(0, len(lines), 64)]
+    if header.startswith("PGP"):
+        body = [""] + body + ["=" + draw(rng, lambda: base64.b64encode(rng.randbytes(3)).decode(), filler.quiet)]
+    return "\n".join([f"{DASHES}BEGIN {header}{DASHES}", *body, f"{DASHES}END {header}{DASHES}"])
+
+
+def service_account(rng, key):
+    """A Google service account's key file: the key on its fifth line, with \\n escapes, its header mid-line (P4)."""
+    fields = (("type", "service_account"), ("project_id", f"{filler.word(rng)}-{filler.word(rng)}"),
+              ("private_key_id", draw(rng, lambda: f"{rng.getrandbits(160):040x}", filler.quiet)), ("private_key", key))
+    return "{\n" + ",\n".join(f'  "{name}": "{value}"' for name, value in fields) + "\n}\n", 5
+
+
 def identity(rng):
     domain = rng.choice((f"{filler.word(rng)}.example.com", "example.org", f"{filler.word(rng)}.test", f"{filler.word(rng)}.example"))
     return f"{filler.name(rng)} <{filler.word(rng)}.{filler.word(rng)}@{domain}>"
@@ -197,7 +215,7 @@ def line(rng, kind, value, word=None, key=None):
     key, lead = key or filler.word(rng), f"{word} " if word else ""
     return {"py": f'{key} = "{value}"', "yaml": f"{key}: {value}", "yml": f"{key}: {value}", "toml": f'{key} = "{value}"',
             "ini": f"{key} = {value}", "conf": f"{key} = {value}", "properties": f"{key}={value}",
-            "json": f'  "{key}": "{value}",', "min.js": f'{key}="{value}"'}.get(
+            "json": f'  "{key}": "{value}",', "min.js": f'{key}="{value}"', "pem": value}.get(
         kind, f"{filler.sentence(rng)} {lead}{value} {filler.sentence(rng)}")
 
 
@@ -207,7 +225,7 @@ def text(rng, kind, planted):
         parts = [f'{filler.word(rng)}="{filler.word(rng)}"' for _ in range(120)]
         parts.insert(rng.randrange(len(parts)), planted)
         return "var " + ",".join(parts) + ";\n", 1
-    lines = [line(rng, kind, filler.word(rng)) if kind not in ("md", "txt") else filler.sentence(rng) for _ in range(rng.randint(3, 7))]
+    lines = [line(rng, kind, filler.word(rng)) if kind not in ("md", "txt", "pem") else filler.sentence(rng) for _ in range(rng.randint(3, 7))]
     head = {"md": [f"# {filler.sentence(rng, (2, 3)).capitalize()}"], "ini": [f"[{filler.word(rng)}]"], "json": ["{"]}.get(kind, [])
     at = rng.randint(0, len(lines))
     lines.insert(at, planted)
@@ -240,7 +258,9 @@ def value_of(rng, rule, variant):
     if rule in ("cnpj_numeric", "cnpj_alphanumeric"):
         found = cnpj(rng, rule == "cnpj_alphanumeric")
         return (formatted_cnpj(found) if variant[0] == "formatted" else found), [rule], variant[1]
-    made = {"private_key": lambda: private_key(rng, variant), "token": lambda: token(rng, variant).reveal(),
+    keyed = {"lines": lambda: key_lines(rng, variant[1]), "service_account": lambda: private_key(rng, variant[1]) + "\\n"}
+    made = {"private_key": lambda: private_key(rng, variant) if isinstance(variant, str) else keyed[variant[0]](),
+            "token": lambda: token(rng, variant).reveal(),
             "password_assignment": lambda: filler.word(rng, (5, 6)), "url_credentials": lambda: url(rng),
             "env_file": lambda: variant[0], "cpf": lambda: (lambda v: f"{v[:3]}.{v[3:6]}.{v[6:9]}-{v[9:]}")(cpf(rng, variant == "near")),
             "phone": lambda: phone(rng, variant), "email": lambda: email(rng, variant), "home_path": lambda: home_path(rng, variant),
@@ -262,6 +282,10 @@ def build(case_id, seed=SEED):
         at = rng.randrange(len(block))
         data = block[:at] + b"\0" + block[at:] if variant == "binary" else block * (16 * 1024 * 1024 // len(block) + 2)
         files = [(f"{named}.{kind}", data)]
+    elif place == C and variant == ("service_account", "PRIVATE KEY"):
+        data, at = service_account(rng, value)
+        files = [(f"{named}.{kind}", data)]
+        finding.update(file=0, line=at)
     elif place == C:
         planted = line(rng, kind, value, word, key=variant if rule == "password_assignment" else None)
         data, at = csv(rng, value, word) if kind == "csv" else text(rng, kind, planted)

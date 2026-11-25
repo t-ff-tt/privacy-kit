@@ -1,0 +1,14 @@
+# The re-freeze's red run, on the generator frozen at P1 (evaluation/frozen.sha256 c1020f1786f37a51af82c6c8e5ac3865bf87442b1b36472f08d11435ddaf8557), by red_refreeze.sh
+E   AssertionError
+_______________________ test_counts_never_print_a_value ________________________
+tests/test_counts.py:40: in test_counts_never_print_a_value
+    assert len(values) == 186 + 288 and out
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_planted.py::test_planted_counts - AssertionError
+FAILED tests/test_planted.py::test_planted_is_deterministic - AssertionError
+FAILED tests/test_counts.py::test_counts_print_the_totals - AssertionError
+FAILED tests/test_counts.py::test_counts_never_print_a_value - AssertionError
+4 failed, 2 passed in 0.15s
+exit: 1

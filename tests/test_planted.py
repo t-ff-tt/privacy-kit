@@ -62,10 +62,10 @@ def blocked(case, branch="without_word"):
 def test_planted_counts():
     cases = every_case()
     assert Counter(case["rule"] for case in cases) == {
-        "private_key": 10, "token": 16, "password_assignment": 12, "url_credentials": 12, "env_file": 10, "cpf": 13,
+        "private_key": 16, "token": 16, "password_assignment": 12, "url_credentials": 12, "env_file": 10, "cpf": 13,
         "bare_11_digits": 15, "cnpj_numeric": 14, "cnpj_alphanumeric": 12, "phone": 15, "email": 15, "home_path": 13,
         "identity": 12, "private_term": 11, "review": 5}
-    assert len(cases) == 185 and sum(case["near_miss"] is True for case in cases) == 7
+    assert len(cases) == 191 and sum(case["near_miss"] is True for case in cases) == 7
 
 
 def test_planted_fields_are_masked():
@@ -91,7 +91,7 @@ def test_planted_fields_are_masked():
 
 def test_planted_is_deterministic():
     first, again = planted.cases(), planted.cases()
-    assert first == again and len(first) == 185
+    assert first == again and len(first) == 191
     assert [planted.build(case_id) for case_id in first[::9]] == [planted.build(case_id) for case_id in again[::9]]
     assert planted.build(first[0]) != planted.build(first[0], seed=7)
 
@@ -103,7 +103,7 @@ def test_each_finding_holds_its_value():
         values = [value.reveal() for value in case["values"]]
         assert len(values) == len(findings)
         for value, finding in zip(values, findings):
-            assert value in where(case, finding)
+            assert value.split("\n")[0] in where(case, finding)  # a key over several lines: its header's line
             assert sum(text.count(value) for text in texts(case, terms=False)) == 1
 
 
@@ -172,7 +172,11 @@ def test_planted_keeps_away_from_the_doubts():
         if rule == "phone":
             assert any(re.fullmatch(form, value) for form in FORMS)
         if rule == "private_key":
-            assert "\n" not in value and value.startswith("-" * 5 + "BEGIN ") and "-" * 5 + "END " in value and value.endswith("-" * 5)
+            lined = case["files"][0]["path"].reveal().endswith(".pem")  # over several lines only in a key file (doubt 9)
+            assert ("\n" in value) is lined and value.startswith("-" * 5 + "BEGIN ") and "-" * 5 + "END " in value
+            assert value.removesuffix("\\n").endswith("-" * 5)
+            if lined and "PGP" in value.split("\n")[0]:  # PGP's armor: a blank line after the header, a checksum before the footer
+                assert value.split("\n")[1] == "" and value.split("\n")[-2].startswith("=")
         if rule == "token" and value[:4] in ("AKIA", "ASIA"):
             assert re.fullmatch(r"A[KS]IA[0-9A-Z]{16}", value)
         if rule == "password_assignment":

@@ -25,9 +25,10 @@ def test_counts_print_the_totals():
     lines = done.stdout.splitlines()
     assert done.returncode == 0 and lines[0] == "seed: 2026"
     assert [line.split(";")[0] for line in lines if line.startswith(("planted:", "clean:"))] == [
-        "planted: 185 cases, 7 near misses", "clean: 26 files, 288 traps"]
+        "planted: 191 cases, 7 near misses", "clean: 26 files, 288 traps"]
     for line in ("planted bare_11_digits content md: 9", "planted token message -: 2", "planted identity trailer -: 4",
-                 "planted review content bin: 3", "planted env_file path -: 10", "clean hash content: 50",
+                 "planted review content bin: 3", "planted env_file path -: 10", "planted private_key content pem: 5",
+                 "planted private_key content json: 6", "clean hash content: 50",
                  "clean env_example path: 3", "clean timestamp14_valid content: 11"):
         assert line in lines
 
@@ -36,7 +37,7 @@ def test_counts_never_print_a_value():
     out = counts().stdout
     values = [value.reveal() for case_id in planted.cases() for value in planted.build(case_id)["values"]]
     values += [trap["value"].reveal() for f in clean.files() for trap in f["traps"]]
-    assert len(values) == 180 + 288 and out
+    assert len(values) == 186 + 288 and out
     assert not [value for value in values if value in out]
 
 

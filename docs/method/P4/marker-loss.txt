@@ -1,0 +1,11 @@
+ghp_ (and gho_, ghu_, ghs_, ghr_): body 36 characters of 62; run of 8: 8.23e-12; the word: 1.09e-09; together, at most 1.10e-09
+github_pat_: body 82 characters of 63; run of 8: 1.90e-11; the word: 2.47e-09; together, at most 2.49e-09
+sk-ant-: body 105 characters of 64; run of 8: 2.23e-11; the word: 2.88e-09; together, at most 2.90e-09
+sk-proj-: body 156 characters of 64; run of 8: 3.39e-11; the word: 4.37e-09; together, at most 4.40e-09
+sk-: body 48 characters of 62; run of 8: 1.16e-11; the word: 1.53e-09; together, at most 1.54e-09
+AKIA/ASIA: body 16 characters of 36; run of 8: 1.15e-10; the word: 1.28e-10; together, at most 2.42e-10
+xoxb-: body 51 characters of 63; run of 8: 1.12e-11; the word: 1.46e-09; together, at most 1.47e-09
+xoxp-: body 72 characters of 17; run of 8: 1.58e-07; the word: 0.00e+00; together, at most 1.58e-07
+xapp-: body 92 characters of 43; run of 8: 3.13e-10; the word: 2.53e-09; together, at most 2.84e-09
+pat-na1-: body 36 characters of 17; run of 8: 7.07e-08; the word: 0.00e+00; together, at most 7.07e-08
+the largest of them, for one drawn body, is 1.58e-07 (estimate, a union bound)

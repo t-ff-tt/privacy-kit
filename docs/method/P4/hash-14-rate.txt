@@ -1,0 +1,2 @@
+The manual check's CNPJ-shaped rule on sha256 digests, by hash_14_rate.py, a script of the orchestrator's in the session notes (decision 54):
+sha256 of 200000 inputs: with a bare run of 14 digits, 2068 (1.034%); with one whose CNPJ check digit is valid, 23 (0.0115%)

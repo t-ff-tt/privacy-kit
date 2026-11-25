@@ -1,0 +1,37 @@
+# P4's re-freeze (decision 14, its note of 2026-11-25; decision 53, doubt 9), before any line of P4's rules
+
+## 1. The freeze, before and after (tools/freeze.py, which writes the list from the files)
+before: evaluation/frozen.sha256 sha256 c1020f1786f37a51af82c6c8e5ac3865bf87442b1b36472f08d11435ddaf8557
+after:  evaluation/frozen.sha256 sha256 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e
+the files whose sha256 changed in the list:
+  -fe6957e5b3635f40ef52c2b1bdae6bb5ce56c2e1ba7c63b99ad1bc350a02b64d  evaluation/planted.py
+  +fced2f240cfc514a484c229aa67993675c8cecd81047a85561b47b818758f9db  evaluation/planted.py
+tools/freeze.py --check: frozen: 5 files; all match; exit 0
+(the wording of one comment of evaluation/planted.py changed before this freeze, by decision 54: P4/hash-swaps.txt)
+
+## 2. P1's 185 cases, by their ids, before and after (old_cases_digest.py, a script of the orchestrator's)
+before:
+  cases: 185; their bytes' sha256 39b36302c97a15b94249260fa435c852d4fb3aaebe4df10bd202638b131d2cb3
+  their expected results' sha256 45d767fa5601b87500a292a4020b73d5ed7c00c2d81b39e5b87a4d66ca7e29b9
+after:
+  cases: 185; their bytes' sha256 39b36302c97a15b94249260fa435c852d4fb3aaebe4df10bd202638b131d2cb3
+  their expected results' sha256 45d767fa5601b87500a292a4020b73d5ed7c00c2d81b39e5b87a4d66ca7e29b9
+the same: each case draws from its own generator, seeded by its id, and the new rows add ids of private_key only
+
+## 3. The six new cases, by tools/counts.py (counts only)
+  seed: 2026
+  planted: 191 cases, 7 near misses; their bytes' sha256 2b6e0e063b872e80f566eae2ff0a8cfb73c6a26db23a3643519f7730ec287360
+  planted private_key content json: 6
+  planted private_key content pem: 5
+  planted private_key content yaml: 5
+
+## 4. The red run of the changed tests, on the generator frozen at P1: docs/method/P4/red-refreeze.txt
+  FAILED tests/test_planted.py::test_planted_counts - AssertionError
+  FAILED tests/test_planted.py::test_planted_is_deterministic - AssertionError
+  FAILED tests/test_counts.py::test_counts_print_the_totals - AssertionError
+  FAILED tests/test_counts.py::test_counts_never_print_a_value - AssertionError
+  4 failed, 2 passed in 0.15s
+  exit: 1
+
+## 5. After: the generator's and the counts' tests
+  27 passed in 1.37s
