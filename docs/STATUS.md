@@ -18,6 +18,7 @@
 2. **The open items**, each with the trigger and the proposed fix:
    - **The class test of a rule's cost** (PF3; the owner, at P4's close): every new rule of P5 and P6 runs in it with no change, on long hostile lines, within the engine's limit; a rule that stalls fails at its red.
    - **The marks' removal** (decision 50): the commit-msg's at P6, the pre-push's at P7, each with the test that the hook then blocks with no rule; P9's freeze checks that none is left.
+   - **A checker's estimate** (decision 34, its note of 2026-11-25): the line by the bytes its brief lists times the median of the checkers' measured ratios, by the notes' script from the records (1.262 at P4's close), with the stop rule at 1.5 times that top; the blind reviewer's stays the line.
    - **The pin at each close** (decision 48): each close that changes the kit's code pins its commit with the notes' pin script and records the sha it pinned; the next session's checks compare it, and the freeze file's sha256.
    - **A hash the manual check reads as digits** (decisions 41 and 54): until P6, a hash that can change is changed by a wording, each swap in its step's record; one that cannot change comes back to the owner.
    - **A `core.hooksPath` set for one linked worktree alone** (P3's reviewer, R-04): proposed: check each worktree's setting, in a cleanup or at P10's README.
@@ -31,5 +32,5 @@
 
 ## What is waiting for the owner
 
-- **The push** of the commit of P4's week, at the next session's close, after the leak check of everything it sends. The push of 2026-11-25, at about 05:50, sent `9d6084b..9932793` (`8623160`, `d5198c6`, `fbecb83`, `d492a62`, `5ddc25e` and `9932793`), after the leak check of everything it sent (0 hits in each commit, author and committer right) and with the owner's ok, through the kit's pre-push hook; the CI passed on `9932793` ([method/P4/close-checks.txt](method/P4/close-checks.txt), 6). At this session the owner decided 53 and 54.
+- **The push** of the two commits of P4's close that stayed local (the week, and decision 34's note), at the next session's close, after the leak check of everything it sends. The push of 2026-11-25, at about 05:50, sent `9d6084b..9932793` (`8623160`, `d5198c6`, `fbecb83`, `d492a62`, `5ddc25e` and `9932793`), after the leak check of everything it sent (0 hits in each commit, author and committer right) and with the owner's ok, through the kit's pre-push hook; the CI passed on `9932793` ([method/P4/close-checks.txt](method/P4/close-checks.txt), 6). At this session the owner decided 53 and 54.
 - **The account's move** to a Team plan's Premium seat: decision 44's limit is then rewritten in tokens a week, with the question to the owner.
