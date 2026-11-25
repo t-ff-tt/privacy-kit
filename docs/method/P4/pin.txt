@@ -1,0 +1,24 @@
+# P4: the pin (decision 48), from 2026-11-25 05:00:11, by date (the home folder shown as <home>)
+
+## 1. The pin: the notes' pin script, its destination the tools folder's venv, with the step's commit
+pin: kit 0.1.0.dev0; pinned commit: fbecb8328d0ce5b05d73e5fdd40455fae222459f
+exit: 0
+the commit recorded beside the venv: fbecb8328d0ce5b05d73e5fdd40455fae222459f
+
+## 2. The pinned Python's hook, which now runs the commit mode with the rules, timed: .venv/bin/python tools/timing.py --python <the pinned Python>
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file), and the tests' stall for the trap
+a commit of 10 files: 0.184 s, exit 0; limit 1 s: within
+a commit of 1000 files: 1.689 s, exit 0; limit 10 s: within
+the trap: 2.138 s, exit 3; limit 5 s: within
+the largest file: 130013 bytes, of 197; limit 1048576 bytes: within
+the slowest search: 0.022 s, in this process; limit 2 s: within
+the installed hook: 0.176 s, exit 0; limit 1 s: within
+timing: 6 measures; within their limits: 6
+exit: 0
+
+## 3. kit status, by the pinned Python
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+exit: 0

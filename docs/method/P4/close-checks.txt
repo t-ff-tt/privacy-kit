@@ -1,0 +1,36 @@
+# P4's close: the mechanical checks, by script, before the session's checker (AGENTS.md, 11.6), from 2026-11-25 05:02:13, by date (the home folder shown as <home>)
+
+## 1. The session checks at the close, with the pinned commit fbecb83 and the freeze file's new sha256 (the notes' session-checks.sh, which now takes both)
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook, at its new place: OK (6e372f77859ba33f6cdc438900f024e169e66755b78b6eeba8185600372036b2)
+provisional hook's declaration: OK (commit-msg, the script at its new place)
+leak_check: OK (94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (fbecb8328d0ce5b05d73e5fdd40455fae222459f)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+session checks: all pass
+exit: 0
+
+## 2. The records the session changed, their links and the decisions they cite; the mutants against the expectation's table; the tables' cases defined (close_checks.py, a script of the orchestrator's)
+docs/DECISIONS.md: 64 relative links, missing 0; decisions cited 38, unknown 0
+docs/GLOSSARY.md: 7 relative links, missing 0; decisions cited 13, unknown 0
+docs/PLAN.md: 50 relative links, missing 0; decisions cited 42, unknown 0
+docs/START-HERE.md: 10 relative links, missing 0; decisions cited 0, unknown 0
+docs/STATUS.md: 7 relative links, missing 0; decisions cited 10, unknown 0
+docs/method/P4/report.md: 15 relative links, missing 0; decisions cited 4, unknown 0
+docs/method/expectations/P4.md: 10 relative links, missing 0; decisions cited 12, unknown 0
+mutants: 263 before, 341 after, 78 new; the expectation names 78; the same ids: True; cases not defined: 0
+the tables' cases with a test name: 61; not defined: 0
+problems: 0
+exit: 0
