@@ -9,3 +9,46 @@ assistant messages: 39; all four summed: 5,353,950 tokens
 the last message's four summed (the context at the end, as the agents' counts were read so far): 203,473 tokens
 tool calls: 41; from the first line to the last: 1157 s
 the context at its end, 203,473 tokens, over the estimate's top, 240,575: 0.85 times; over its low end, 160,383: 1.27 times; under the stop rule of 360,862: True (computed by this note's script)
+
+## 2. The records the session changed since the last push (9932793), their links and the decisions they cite; the mutants added since the step's start against the expectation, its notes and the report's renames; the expectation's cases defined (close_checks.py, a script of the orchestrator's)
+AGENTS.md: 19 relative links, missing 0; decisions cited 10, unknown 0
+docs/DECISIONS.md: 76 relative links, missing 0; decisions cited 42, unknown 0
+docs/PLAN.md: 50 relative links, missing 0; decisions cited 46, unknown 0
+docs/START-HERE.md: 11 relative links, missing 0; decisions cited 0, unknown 0
+docs/STATUS.md: 13 relative links, missing 0; decisions cited 15, unknown 0
+docs/method/P5/report.md: 27 relative links, missing 0; decisions cited 5, unknown 0
+docs/method/P5/review.md: 8 relative links, missing 0; decisions cited 1, unknown 0
+docs/method/briefs/p5-reviewer.md: 3 relative links, missing 0; decisions cited 5, unknown 0
+docs/method/expectations/P5.md: 9 relative links, missing 0; decisions cited 14, unknown 0
+mutants: 343 at the step's start, 485 now, 142 new; named by the expectation and its notes, or the report's renames: 142; new but not named: 0; cases not defined: 0
+the expectation's cases with a test name: 106; not defined: 0
+problems: 0
+exit: 0
+
+## 3. The main sessions' tokens, each type apart, raw and weighted by the API's list prices (session_tokens_priced.py, a script of the session notes; the prices from the pricing page, fetched on 2026-11-25: Opus 5.5 at 4, 5, 8, 0.20 and 20 dollars a million for the input, the 5-minute and 1-hour cache writes, the cache reads and the output), from 2026-11-25 20:51:07, by date
+### P5's first session, its whole transcript (25% to 35% of the Pro week, 10 points, by the owner's /usage)
+claude-opus-5-5: input 414 tokens; write_5m 0 tokens; write_1h 711,514 tokens; read 93,987,231 tokens; output 427,024 tokens; raw sum 95,126,183 tokens
+assistant messages: 198; of them with no split of the cache's writing by time to live: 0
+raw, all types summed: 95,126,183 tokens; weighted by price: 33.03 dollars at the API's list prices
+### This session, so far (its last measure comes at the close's end, with the owner's /usage)
+claude-opus-5-5: input 320 tokens; write_5m 0 tokens; write_1h 532,925 tokens; read 55,323,470 tokens; output 213,002 tokens; raw sum 56,069,717 tokens
+assistant messages: 154; of them with no split of the cache's writing by time to live: 0
+raw, all types summed: 56,069,717 tokens; weighted by price: 19.59 dollars at the API's list prices
+
+## 4. The projection of P6 to P10, against the date (projection.py, decision 59), with P5's checker at its estimate's top until it is measured, and this session's points at 0 until the owner's /usage at the close's end
+the agents measured: 2,514,854 + P5's reviewer 203,473 + P5's checker 224,543 = 2,942,870 tokens
+P5: 1916 lines over 534 of code = 3.59; the ratio: 1.73 to 3.59
+P5: 1916 lines in 2 sessions = 958 a session; the rates: 724 to 1421 lines a session
+P6 to P10, the plan's first unit with decision 46's push mode: 1450 to 2400 lines; in decision 32's unit: 2,508 to 8,611 lines
+sessions: 2,508 / 1421 = 1.8 and 8,611 / 724 = 11.9, at least the plan's 4.5 to 6.0: 4.5 to 11.9 sessions
+checkers, 5 to 12, at 86,000 to 224,543: 430,000 to 2,694,516 tokens
+reviewers, 3 (P6, P7, P9), at 98,000 to 203,473: 294,000 to 610,419 tokens
+the leak skeptic: 250,000 to 400,000 tokens
+the agents' projection: 3,916,870 to 6,647,805 tokens; midpoint 5,282,338
+
+the top is 12, P4's whole session, from its opening to the next one's (13% to 25%), the highest measured that way (P3 11, P5's first session 10), not decision 33's 11: the closes' readings came before the push and the next prompt
+the date: 23 days from 2026-11-26 to 2026-12-19 (decision 47's valve, until P6's close sets decision 57's date); 4.5 to 11.9 sessions need 0.20 to 0.52 sessions a day
+the pace measured: 10 sessions over 4 days, 2026-11-22 to 2026-11-25, 2.5 a day; the slowest day, 1; at the slowest day's pace the top takes 12 days: within the date
+as information (decision 59), at 3 to 12 Pro points a session: 14 to 143 Pro points, 2.7% to 28.5% of a Max week in all
+this week's record only (decision 59): 35 Pro points before the move, and this session 0% of the Max week = 0 Pro points
+decision 44's trigger per session (11 Pro points, 2.2% of the Max week), by this session's reading: not past
