@@ -1,0 +1,23 @@
+# P3: the swap's proof (decision 49; swap-premortem.md, 3), in a throwaway clone of this repository at 0558150, before the real swap, from 2026-11-24 21:10:01, by date: the provisional hook's script copied into the clone's own .git and declared there, the pinned installation's kit install, a fake home folder with a fake terms list (only exit codes and the hooks' own lines are shown)
+
+the script in the clone: sha256 6e372f77859ba33f6cdc438900f024e169e66755b78b6eeba8185600372036b2
+## The clone's hooks: the pinned installation's kit install, then kit status
+kit install exit: 0
+kit: the 3 hooks are active
+kit status exit: 0
+
+## (a) a clean commit: exit 0
+privacy kit: pre-commit: nothing checked yet: the kit has no rule until P4
+provisional hook: the leak check is clean
+privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## (b) a fake term staged, the declaration in place: exit 1
+privacy kit: pre-commit: nothing checked yet: the kit has no rule until P4
+provisional hook: commit refused: the leak check exited 1
+privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## (c) the same commit, the declaration removed: exit 0
+privacy kit: pre-commit: nothing checked yet: the kit has no rule until P4
+privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+proof script exit: 0

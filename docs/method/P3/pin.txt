@@ -1,0 +1,21 @@
+# P3: the pin (decision 48), from 2026-11-24 21:09:41, by date (the home folder shown as <home>)
+
+## 1. The guard, once: a copy of the notes' pin script whose only constant names a folder inside the machine folder, run with the step's commit; it must refuse before it touches anything
+pin: refused: the destination is inside the machine folder; nothing was touched
+exit: 3
+
+## 2. The pin: the notes' pin script, its destination the tools folder's venv, with the step's commit (a first run failed: pip read a setting of the user's that asks for a --user install; the script now runs pip --isolated)
+pin: kit 0.1.0.dev0; pinned commit: 0558150c079683cf74e8f964f0fcf53aae997731
+exit: 0
+the commit recorded beside the venv: 0558150c079683cf74e8f964f0fcf53aae997731
+
+## 3. The pinned Python's hook, timed (R-08 c): .venv/bin/python tools/timing.py --python <the pinned Python>
+detectors: the tests' own (canary, marker, stall): the kit has no rule until P4
+a commit of 10 files: 0.132 s, exit 0; limit 1 s: within
+a commit of 1000 files: 0.277 s, exit 0; limit 10 s: within
+the trap: 2.127 s, exit 3; limit 5 s: within
+the largest file: 115199 bytes, of 169; limit 1048576 bytes: within
+the slowest search: 0.000 s, in this process; limit 2 s: within
+the installed hook: 0.041 s, exit 0; limit 1 s: within
+timing: 6 measures; within their limits: 6
+exit: 0

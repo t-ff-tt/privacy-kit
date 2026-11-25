@@ -1,0 +1,29 @@
+# P3: the swap (decision 49), with the owner's ok, from 2026-11-24 21:29:44, by date (the home folder shown as <home>)
+
+moved: the provisional hook, sha256 unchanged
+declared: hook.provisional-leak-check, for commit-msg
+installed: pre-commit
+installed: commit-msg
+installed: pre-push
+kit: 3 hooks installed; they run <home>/portfolio-tools/privacy-kit/venv/bin/python
+
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook, at its new place: OK (6e372f77859ba33f6cdc438900f024e169e66755b78b6eeba8185600372036b2)
+provisional hook's declaration: OK (commit-msg, the script at its new place)
+leak_check: OK (94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (0558150c079683cf74e8f964f0fcf53aae997731)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (c1020f1786f37a51af82c6c8e5ac3865bf87442b1b36472f08d11435ddaf8557)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+session checks: all pass
+swap script exit: 0

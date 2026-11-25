@@ -43,6 +43,8 @@
 | hook | one of the three Git hooks that run the gate (pre-commit, commit-msg and pre-push), installed by `kit install` | (only in this sense) |
 | provisional hook | the `commit-msg` hook, outside the repository, that runs the manual leak check on the index and the message (decision 29); from P3, a configured hook beside the kit's hooks, until P6 (decision 49); never called the hook alone | temporary gate |
 | configured hook | a hook set in the repository's Git configuration (`hook.<name>.event` and `hook.<name>.command`), which Git runs besides the hooks folder's one (decision 49) | extra hook, chained hook |
+| "not yet" mark | a hook's line, fixed in the code per hook, that says the hook checks nothing yet and why, and lets the commit or the push pass; it leaves with the step that brings its mode, never taken from an empty list of rules (decision 50) | stub, placeholder hook |
+| pin script | the session notes' script, the only one that makes or updates the pinned installation, whose destination is its only constant (decision 48) | installer (that is `kit install`) |
 | mode | what the gate reads and when: commit (the pre-commit), message (the commit-msg), push (the pre-push) and whole repository (the tree and the history, before publishing and in the CI) ([PLAN.md](PLAN.md), 2.6) | scan type |
 | identity check | the check of the pair of name and e-mail of each commit's author and committer, of each annotated tag's tagger and of each identity trailer, against the identities list | author e-mail check (narrower; the earlier term) |
 | identities list | `.privacy-kit/identities`: the exact `Name <e-mail>` pairs that the identity check accepts, one per line | allowlist (it reads as the exceptions list), whitelist |
