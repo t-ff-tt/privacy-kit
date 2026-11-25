@@ -66,3 +66,44 @@ the agents' projection: 3,672,854 to 6,854,373 tokens; midpoint 5,263,614
 
 the week: this session took 7 points; at 3 to 11 a session, 6.0 to 16.2 sessions over 3.29 weeks (2026-11-26 to 2026-12-19): 5 to 54 points a week, against 60: the top is within
 sessions a week needed at the top: 4.9; this session passes 11 points: False
+
+## 6. The push and the week, at the close's end (2026-11-25 05:52:18, by date)
+the leak check of everything the push sent (the notes' push_check.sh over the owner's leak_check_push.sh), before it:
+range: origin/main..HEAD; commits: 6; tags in the repository: 0
+### 8623160: checked: 177 files in the repository, 1 outside it; private terms: 25 (not shown); total: 0; exit 0; author ok; committer ok
+### d5198c6: checked: 187 files in the repository, 1 outside it; private terms: 25 (not shown); total: 0; exit 0; author ok; committer ok
+### fbecb83: checked: 196 files in the repository, 1 outside it; private terms: 25 (not shown); total: 0; exit 0; author ok; committer ok
+### d492a62: checked: 199 files in the repository, 1 outside it; private terms: 25 (not shown); total: 0; exit 0; author ok; committer ok
+### 5ddc25e: checked: 207 files in the repository, 1 outside it; private terms: 25 (not shown); total: 0; exit 0; author ok; committer ok
+### 9932793: checked: 207 files in the repository, 1 outside it; private terms: 25 (not shown); total: 0; exit 0; author ok; committer ok
+commits with a hit or a different identity: 0
+exit: 0
+the push, with the owner's ok (git push origin main), through the kit's pre-push hook:
+privacy kit: pre-push: nothing checked yet: the push mode comes in P7
+To <the repository's remote, not shown>
+   9d6084b..9932793  main -> main
+exit: 0
+the CI's run of the push, by gh run list --limit 1, after gh run watch ended:
+completed	success	Close of P4's session: the second pin, the tokens and the projection	tests	main	push	45579801716	1m31s	2026-11-25T08:50:17Z
+the owner's /usage before the push, read from the owner's screen: the 5-hour window at 78%, resetting at 08:50; the week at 23%, resetting on 2026-12-01 at 05:00; at the session's start, 3% and 13%
+this session took 10 points of the week (13% to 23%), against decision 44's 11 a session: within: True
+the projection, with those points (projection.py):
+the agents measured: 2,330,647 + P4's checker 184,207 = 2,514,854 tokens (P4's step ran no agent)
+P4: 928 lines over 281 of code = 3.30; the ratio stays 1.73 to 3.55
+P5 to P10, the plan's first unit with decision 46's push mode: 2050 to 3300 lines; in decision 32's unit: 3,546 to 11,723 lines
+sessions: 3,546 / 1421 = 2.5 and 11,723 / 724 = 16.2, at least the plan's 6.0 to 8.0: 6.0 to 16.2 sessions
+checkers, 6 to 17, at 86,000 to 184,207: 516,000 to 3,131,519 tokens
+reviewers, 4 (P5, P6, P7, P9), at 98,000 to 202,000: 392,000 to 808,000 tokens
+the leak skeptic: 250,000 to 400,000 tokens
+the agents' projection: 3,672,854 to 6,854,373 tokens; midpoint 5,263,614
+
+the week: this session took 10 points; at 3 to 11 a session, 6.0 to 16.2 sessions over 3.29 weeks (2026-11-26 to 2026-12-19): 5 to 54 points a week, against 60: the top is within
+sessions a week needed at the top: 4.9; this session passes 11 points: False
+the main session's tokens after the push (session_tokens.py), each type apart:
+input_tokens: 434 tokens
+cache_creation_input_tokens: 635,043 tokens
+cache_read_input_tokens: 85,033,969 tokens
+output_tokens: 367,261 tokens
+assistant messages: 209; all four summed: 86,036,707 tokens
+the last message's four summed (the context at the end, as the agents' counts were read so far): 658,333 tokens
+tool calls: 209; from the first line to the last: 7296 s
