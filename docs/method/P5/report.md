@@ -34,6 +34,7 @@ The run that counts is the first and the only one with a verdict: `tools/corpus.
 - 15,734 files read, 534 in review (49 over 1 MiB, 485 binary); **0 files with a bare-digit finding**, so **the branch without the word**; the branch with the word would give 0; the forms with `55` glued, 0, so no stop. Beside it: a formatted CPF in 1 file (2 findings), an e-mail in 162 files (519), a home path in 78 files (333).
 - `personal.WORD_REQUIRED` stays `False`, and BR1 ties the kit's shipped rules to that verdict line.
 - The secrets' baseline, once, from 16:26 ([corpus-secrets.txt](corpus-secrets.txt)), with no limit and no verdict, since a limit decided from a number seen would tune the rule to it: the password assignment in 540 files (2,015 findings), a URL with credentials in 106 (223), a token in 15 (43), a private key in 13 (17), a `.env` file in 1. How to look at those alarms without biasing the next measure is the owner's question, before it (PLAN.md, 3).
+- Both ran on the rules before the blind reviewer's fixes of R-03 and R-04: the next measure counts `:=`, and `=>` after a key between quotes or a symbol (decision 60), and an e-mail after a URL's authority, so the password assignment's 540 files of the owner's open question, and the e-mail's counts beside the measure, do not compare one to one with it; the bare digits' verdict rests on rules these fixes did not touch.
 
 ## The limits, measured
 
