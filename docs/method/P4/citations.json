@@ -1,0 +1,366 @@
+[
+ {
+  "id": "C-01",
+  "type": "repository",
+  "file": "docs/method/P4/red-refreeze.txt",
+  "line": 13,
+  "excerpt": "4 failed, 2 passed"
+ },
+ {
+  "id": "C-02",
+  "type": "repository",
+  "file": "docs/method/P4/refreeze.txt",
+  "line": 14,
+  "excerpt": "cases: 185; their bytes' sha256 39b36302c97a15b94249260fa435c852d4fb3aaebe4df10bd202638b131d2cb3"
+ },
+ {
+  "id": "C-03",
+  "type": "repository",
+  "file": "docs/method/P4/refreeze.txt",
+  "line": 17,
+  "excerpt": "cases: 185; their bytes' sha256 39b36302c97a15b94249260fa435c852d4fb3aaebe4df10bd202638b131d2cb3"
+ },
+ {
+  "id": "C-04",
+  "type": "repository",
+  "file": "docs/method/P4/refreeze.txt",
+  "line": 5,
+  "excerpt": "after:  evaluation/frozen.sha256 sha256 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e"
+ },
+ {
+  "id": "C-05",
+  "type": "repository",
+  "file": "docs/method/P4/red.txt",
+  "line": 6,
+  "excerpt": "120 failed in"
+ },
+ {
+  "id": "C-06",
+  "type": "repository",
+  "file": "docs/method/P4/red.txt",
+  "line": 11,
+  "excerpt": "No module named 'evaluation.runner'"
+ },
+ {
+  "id": "C-07",
+  "type": "repository",
+  "file": "docs/method/P4/red.txt",
+  "line": 30,
+  "excerpt": "7 failed, 4 passed"
+ },
+ {
+  "id": "C-08",
+  "type": "repository",
+  "file": "docs/method/P4/red.txt",
+  "line": 39,
+  "excerpt": "3 failed, 9 deselected"
+ },
+ {
+  "id": "C-09",
+  "type": "repository",
+  "file": "docs/method/P4/red.txt",
+  "line": 44,
+  "excerpt": "333 passed, 10 deselected"
+ },
+ {
+  "id": "C-10",
+  "type": "repository",
+  "file": "docs/method/P4/red.txt",
+  "line": 48,
+  "excerpt": "kit scan .env: exit 4; its standard output: 0 lines; its standard error: kit: no rule to check with"
+ },
+ {
+  "id": "C-11",
+  "type": "repository",
+  "file": "docs/method/P4/red.txt",
+  "line": 49,
+  "excerpt": "kit hook pre-commit: exit 0; its standard error: privacy kit: pre-commit: nothing checked yet"
+ },
+ {
+  "id": "C-12",
+  "type": "repository",
+  "file": "docs/method/P4/red.txt",
+  "line": 50,
+  "excerpt": "unrecognized arguments: --kit"
+ },
+ {
+  "id": "C-13",
+  "type": "repository",
+  "file": "docs/method/P4/red.txt",
+  "line": 52,
+  "excerpt": "detectors: the tests' own (canary, marker, stall)"
+ },
+ {
+  "id": "C-14",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 6,
+  "excerpt": "469 passed"
+ },
+ {
+  "id": "C-15",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 10,
+  "excerpt": "functions rewritten: 166; tests run: 469; tests still passing: 0"
+ },
+ {
+  "id": "C-16",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 14,
+  "excerpt": "PASS"
+ },
+ {
+  "id": "C-17",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 359,
+  "excerpt": "mutants: 341; killed by their case: 341"
+ },
+ {
+  "id": "C-18",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 492,
+  "excerpt": "mutants: 78; each at an assertion of its own case: 78"
+ },
+ {
+  "id": "C-19",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 363,
+  "excerpt": "frozen: 5 files; all match"
+ },
+ {
+  "id": "C-20",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 373,
+  "excerpt": "tests: 235 before, 290 after"
+ },
+ {
+  "id": "C-21",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 374,
+  "excerpt": "changed: tests/test_cli.py::test_no_rule_is_a_configuration_error"
+ },
+ {
+  "id": "C-22",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 410,
+  "excerpt": "in all: 904 lines added, 68 deleted, in 18 files"
+ },
+ {
+  "id": "C-23",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 514,
+  "excerpt": "src/privacy_kit/rules.py: 98 added, against 110 to 160"
+ },
+ {
+  "id": "C-24",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 515,
+  "excerpt": "src/privacy_kit/cli.py and engine.py: 19 added, against 12 to 25"
+ },
+ {
+  "id": "C-25",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 516,
+  "excerpt": "evaluation/planted.py and frozen.sha256: 29 added, against 22 to 35"
+ },
+ {
+  "id": "C-26",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 517,
+  "excerpt": "evaluation/runner.py: 69 added, against 65 to 95"
+ },
+ {
+  "id": "C-27",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 518,
+  "excerpt": "tools/counts.py: 54 added, against 30 to 45"
+ },
+ {
+  "id": "C-28",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 519,
+  "excerpt": "tools/timing.py: 12 added, against 4 to 10"
+ },
+ {
+  "id": "C-29",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 520,
+  "excerpt": "tests/test_rules.py: 328 added, against 260 to 360"
+ },
+ {
+  "id": "C-30",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 521,
+  "excerpt": "tests/test_runner.py: 49 added, against 70 to 110"
+ },
+ {
+  "id": "C-31",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 522,
+  "excerpt": "tests/test_install.py: 31 added, against 25 to 45"
+ },
+ {
+  "id": "C-32",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 523,
+  "excerpt": "the other tests (test_counts, test_planted, test_timing, test_cli, canary.py, the proof): 55 added, against 30 to 50"
+ },
+ {
+  "id": "C-33",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 524,
+  "excerpt": "tools/mutants.json: 160 added, against 150 to 170"
+ },
+ {
+  "id": "C-34",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 526,
+  "excerpt": "the code: 281 added, against 243 to 370; in all: 904 added, against 778 to 1105; ceiling 1658; within the range: True; within the ceiling: True; the whole over the code: 3.22"
+ },
+ {
+  "id": "C-35",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 534,
+  "excerpt": "kit, planted env_file path: 10 of 10 as expected"
+ },
+ {
+  "id": "C-36",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 535,
+  "excerpt": "kit, planted password_assignment content: 12 of 12 as expected"
+ },
+ {
+  "id": "C-37",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 536,
+  "excerpt": "kit, planted private_key content: 16 of 16 as expected"
+ },
+ {
+  "id": "C-38",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 537,
+  "excerpt": "kit, planted token content: 14 of 14 as expected"
+ },
+ {
+  "id": "C-39",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 538,
+  "excerpt": "kit, planted url_credentials content: 10 of 10 as expected"
+ },
+ {
+  "id": "C-40",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 539,
+  "excerpt": "kit: the planted set's other cases: 129; with a finding of P4's types: 0"
+ },
+ {
+  "id": "C-41",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 540,
+  "excerpt": "kit: the clean set: 26 files; hits: 0"
+ },
+ {
+  "id": "C-42",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 504,
+  "excerpt": "a commit of 10 files: 0.172 s, exit 0; limit 1 s: within"
+ },
+ {
+  "id": "C-43",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 505,
+  "excerpt": "a commit of 1000 files: 1.658 s, exit 0; limit 10 s: within"
+ },
+ {
+  "id": "C-44",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 506,
+  "excerpt": "the trap: 2.127 s, exit 3; limit 5 s: within"
+ },
+ {
+  "id": "C-45",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 508,
+  "excerpt": "the slowest search: 0.022 s, in this process"
+ },
+ {
+  "id": "C-46",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 507,
+  "excerpt": "the largest file: 130013 bytes, of 193"
+ },
+ {
+  "id": "C-47",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 509,
+  "excerpt": "the installed hook: 0.172 s, exit 0; limit 1 s: within"
+ },
+ {
+  "id": "C-48",
+  "type": "repository",
+  "file": "docs/method/P4/acceptance.txt",
+  "line": 510,
+  "excerpt": "timing: 6 measures; within their limits: 6"
+ },
+ {
+  "id": "C-49",
+  "type": "repository",
+  "file": "docs/method/P3/acceptance.txt",
+  "line": 1450,
+  "excerpt": "a commit of 1000 files: 0.281 s, exit 0; limit 10 s: within"
+ },
+ {
+  "id": "C-50",
+  "type": "repository",
+  "file": "docs/method/P4/hash-14-rate.txt",
+  "line": 2,
+  "excerpt": "with a bare run of 14 digits, 2068 (1.034%)"
+ },
+ {
+  "id": "C-51",
+  "type": "repository",
+  "file": "docs/method/P4/marker-loss.txt",
+  "line": 11,
+  "excerpt": "is 1.58e-07 (estimate, a union bound)"
+ },
+ {
+  "id": "C-52",
+  "type": "repository",
+  "file": "docs/method/expectations/P4.md",
+  "line": 165,
+  "excerpt": "19 happy, 9 edge, 18 negative and 9 adversarial"
+ }
+]

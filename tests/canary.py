@@ -21,7 +21,7 @@ class Detector:
     def __init__(self, kind, pattern):
         self.kind, self.pattern = kind, re.compile(pattern)
 
-    def __call__(self, text):
+    def __call__(self, text, *_):  # the place and the file's path, from P4, unused
         return [Hit(m.start(), m.end(), self.kind) for m in self.pattern.finditer(text)]
 
 
@@ -54,13 +54,13 @@ def trap():
     return "KITSTALL-" + "x" * 64 + "z\n"
 
 
-def raises(text):
+def raises(text, *_):
     if "KITRAISE" in text:
         raise ValueError(text)  # a message that holds the text, which the kit must never show
     return []
 
 
-def dies(text):
+def dies(text, *_):
     if "KITDIE" in text:
         os._exit(3)
     return []
@@ -71,13 +71,13 @@ def slashed(rng):
     return MaskedValue("slashed", f"KITSLASH-{hexes[:4]}/{hexes[4:]}")
 
 
-def exits(text):
+def exits(text, *_):
     if "KITEXIT" in text:
         raise SystemExit(text)  # a BaseException, whose code Python prints as it ends the process
     return []
 
 
-def prints(text):
+def prints(text, *_):
     if "KITPRINT" in text:
         print(text)
         print(text, file=sys.stderr)

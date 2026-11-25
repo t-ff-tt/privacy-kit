@@ -2,9 +2,10 @@
 
 Two modes: `kit scan <path>...` reads the named files as they are on disk, with the exceptions
 list of the current folder; `kit commit` reads what the next commit holds, the index's paths and
-contents, with the index's exceptions list. Every search runs in the engine (2.3). The kit's
-rules come in P4 to P6, and a run with no rule is a configuration error, never a clean result.
-`kit install` and `kit status` handle the hooks (2.9); `kit hook <name>` is what each hook runs.
+contents, with the index's exceptions list. Every search runs in the engine (2.3), with the kit's
+rules (`rules.py`), the secrets from P4; a run with no rule is a configuration error, never a clean result.
+`kit install` and `kit status` handle the hooks (2.9); `kit hook <name>` is what each hook runs: the pre-commit
+hook runs the commit mode, with the kit's rules, from P4.
 """
 import argparse
 import os
@@ -12,18 +13,17 @@ import sys
 from dataclasses import dataclass
 from typing import Callable
 
-from privacy_kit import __version__, engine, gitindex, install
+from privacy_kit import __version__, engine, gitindex, install, rules
 from privacy_kit.engine import SIZE_LIMIT, Engine, decode
 from privacy_kit.exceptions import FILE, Malformed, excepted, lifts_review, load
 from privacy_kit.findings import BLOCKED, CONFIG, REVIEW, Finding, content_findings, outcome, redact_path, show
 
-RULES = ()  # the kit's detectors, from P4 on
+RULES = rules.RULES  # the kit's detectors: the secrets, from P4
 
 # What this version does not bring yet, per hook: fixed here, never taken from RULES at run time,
 # so that a list of rules left empty by a failure never lets a hook pass; each mark leaves with the
 # step that brings its mode, and a test that the hook then blocks with no rule comes in (decision 50).
 NOT_YET = {
-    "pre-commit": "the kit has no rule until P4",
     "commit-msg": "the message mode comes in P6",
     "pre-push": "the push mode comes in P7",
 }
@@ -93,13 +93,13 @@ def content_of(entry, searcher):
     text = decode(data)
     if text is None:
         return None, None, "binary"
-    hits, why = searcher.search(text)
+    hits, why = searcher.search(text, "content", entry.path)
     return text, hits, why
 
 
 def check(entry, searcher, exceptions):
     """One file's output lines, its number of findings, and 1 if it went to review."""
-    hits, why = searcher.search(entry.path)
+    hits, why = searcher.search(entry.path, "path", entry.path)
     if why:  # a path not searched is never printed
         what = f"search passed {engine.TIMEOUT:g} s" if why == "time" else "search failed"
         return [f"[a path whose {what}]: review: its path's {what}; rename it"], 0, 1
@@ -138,8 +138,10 @@ def main(argv=None, detectors=None):
     if args.mode == "status":
         return install.status()
     if args.mode == "hook":
-        print(f"privacy kit: {args.name}: nothing checked yet: {NOT_YET[args.name]}", file=sys.stderr)
-        return 0
+        if args.name in NOT_YET:
+            print(f"privacy kit: {args.name}: nothing checked yet: {NOT_YET[args.name]}", file=sys.stderr)
+            return 0
+        args.mode = "commit"  # the pre-commit hook: the commit mode, with the kit's rules (decision 50)
     detectors = RULES if detectors is None else detectors
     if not detectors:
         print("kit: no rule to check with: a run with no rule is never clean", file=sys.stderr)

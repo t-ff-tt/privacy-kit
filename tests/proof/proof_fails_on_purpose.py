@@ -38,7 +38,7 @@ def test_introspection():
     assert REVEALED == "something else"
 
 
-def crashing_detector(text):
+def crashing_detector(text, *_):
     """A hit that the kit cannot group, its type a list: the kit crashes in its own process, in the
     function that holds the content as a plain str argument. A detector that raised would not do:
     it runs in the engine's child, which sends its file to review and shows no traceback (P2)."""

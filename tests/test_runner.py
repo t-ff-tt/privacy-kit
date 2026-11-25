@@ -1,0 +1,49 @@
+"""The runner (the expectation of P4; PLAN.md, 2.12 and 4.1): the kit run once, as a process, over many cases'
+files, its output read back into each case's outcome and never printed; a shown path matched to its raw path,
+or refused (P2's reviewer, R-09).
+"""
+import random
+
+from canary import plant, seeded
+from evaluation import planted
+from evaluation.masked import MaskedValue
+from evaluation.runner import RunnerError, match, run
+
+
+def refused(call, *args, **options):
+    """What the runner returns, or its error's message: so a mutant that stops the refusal dies at an assertion."""
+    try:
+        return call(*args, **options)
+    except RunnerError as error:
+        return str(error)
+
+
+def test_findings_are_read_back_by_file_and_line():  # RN1
+    block = MaskedValue("private_key", planted.key_lines(random.Random("RN1"), "RSA PRIVATE KEY"))
+    outcomes = run([[("keys/id.pem", f"one\n{block.reveal()}\n".encode()), ("config/.env", b"NAME=one\n")]])
+    assert outcomes == [{"outcome": "block", "findings": [{"types": ["private_key"], "place": "content", "file": 0, "line": 2},
+                                                          {"types": ["env_file"], "place": "path", "file": 1, "line": None}]}]
+
+
+def test_a_clean_case_passes_and_a_binary_goes_to_review():  # RN2
+    assert run([[("a.txt", b"one\n")], [("b.bin", b"\0one\n")]]) == [{"outcome": "pass"}, {"outcome": "review", "files": [0]}]
+
+
+def test_a_shown_path_with_brackets_matches_its_raw_path():  # RN3
+    assert refused(match, "config/[env_file]", ["other/.env", "config/.env"], 3) == 1
+
+
+def test_two_paths_that_print_alike_are_refused():  # RN4: U+0085, and a byte 0x85 that is not UTF-8, both shown as \x85
+    assert refused(match, "a\\x85", ["a\x85", "a\udc85"], 7) == "case 7: a shown path matches 2 of its files"
+
+
+def test_a_shown_path_that_matches_no_file_is_refused():  # RN5
+    assert refused(match, "b.txt", ["a.txt"], 2) == "case 2: a shown path matches 0 of its files"
+
+
+def test_a_kit_that_ends_otherwise_is_refused(tmp_path, capsys):  # RN6: nothing printed, no value in the message
+    value = plant(seeded())
+    fake = tmp_path / "fake"
+    fake.write_text(f"#!/bin/sh\necho 'a.txt:1: canary {value.reveal()}'\nexit 4\n")
+    fake.chmod(0o755)
+    assert (refused(run, [[("a.txt", b"one\n")]], python=str(fake)), capsys.readouterr()) == ("the kit exited 4", ("", ""))

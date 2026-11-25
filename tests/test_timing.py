@@ -53,3 +53,10 @@ def test_timing_fails_a_program_that_is_not_the_kit(capsys):  # T5, R-05
     out = capsys.readouterr().out.splitlines()
     assert (code, labels(out)[-2], out[-2].endswith("; it did not run the kit")) == (1, "the installed hook", True)
     assert out[-1] == "timing: 6 measures; within their limits: 5"
+
+
+def test_timing_runs_the_kits_rules(capsys):  # T6, the expectation of P4
+    code = timing.main(["--small"])
+    out = capsys.readouterr().out.splitlines()
+    assert (code, out[0], out[-1]) == (0, "detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file), "
+                                          "and the tests' stall for the trap", "timing: 5 measures; within their limits: 5")

@@ -120,10 +120,10 @@ def test_review_line_shows_the_redacted_path(here, capsys):
     assert value.reveal() not in "\n".join(out) + err
 
 
-def test_no_rule_is_a_configuration_error(here):
+def test_no_rule_is_a_configuration_error(here, capsys):  # in process from P4, since the kit has rules: the list emptied
     write(here, "a.txt", "anything\n")
-    done = kit("scan", "a.txt", cwd=here)
-    assert (done.returncode, done.stdout) == (4, "") and "no rule" in done.stderr
+    code = main(["scan", "a.txt"], detectors=[])
+    assert (code, capsys.readouterr()) == (4, ("", "kit: no rule to check with: a run with no rule is never clean\n"))
 
 
 def test_usage_error_exits_2(here):

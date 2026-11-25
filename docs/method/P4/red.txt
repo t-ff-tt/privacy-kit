@@ -1,0 +1,52 @@
+# P4: the red run, on the code before (d5198c6, with the new and the changed tests), from 2026-11-25 04:38:57, by date (the root and the home folder not shown; each failure's line, which holds no value, left out)
+
+## tests/test_rules.py: the five rules' 44 new test functions
+FAILED tests/test_rules.py::test_a_content_that_names_dotenv_passes - Asserti...
+FAILED tests/test_rules.py::test_a_long_run_of_name_characters_ends_in_time
+120 failed in 0.38s
+exit: 1
+
+## tests/test_runner.py
+    from evaluation.runner import RunnerError, match, run
+E   ModuleNotFoundError: No module named 'evaluation.runner'
+=========================== short test summary info ============================
+ERROR tests/test_runner.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.04s
+exit: 2
+
+## tests/test_install.py: H7 and H8, new; I9 to I12 and H2, changed with a red; H1, H3 and H5, changed with no red
+E   AssertionError
+E   AssertionError
+E   AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_install.py::test_a_python_path_with_a_space_and_a_quote - A...
+FAILED tests/test_install.py::test_the_worktrees_share_the_hooks - AssertionE...
+FAILED tests/test_install.py::test_a_privacy_kit_at_the_root_is_not_run - Ass...
+FAILED tests/test_install.py::test_pythonpath_is_not_read - AssertionError
+FAILED tests/test_install.py::test_a_commit_and_a_push_go_through_the_hooks
+FAILED tests/test_install.py::test_the_pre_commit_hook_blocks_a_secret - Asse...
+FAILED tests/test_install.py::test_the_pre_commit_hook_blocks_with_no_rule - ...
+7 failed, 4 passed, 25 deselected in 3.84s
+exit: 1
+
+## tests/test_counts.py (CT1, CT2) and tests/test_timing.py (T6)
+E   AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_counts.py::test_counts_with_the_kit - AssertionError
+FAILED tests/test_counts.py::test_counts_report_a_miss_and_a_clean_hit - Attr...
+FAILED tests/test_timing.py::test_timing_runs_the_kits_rules - AssertionError
+3 failed, 9 deselected in 2.59s
+exit: 1
+
+## The tests of today, apart (test_cli's no-rule case changed with no red: in process, the list emptied)
+.............................................                            [100%]
+333 passed, 10 deselected in 44.73s
+exit: 0
+
+## The reason, on the code before (red_reasons in red.sh)
+kit scan .env: exit 4; its standard output: 0 lines; its standard error: kit: no rule to check with: a run with no rule is never clean
+kit hook pre-commit: exit 0; its standard error: privacy kit: pre-commit: nothing checked yet: the kit has no rule until P4
+tools/counts.py --kit: exit 2; its last line: counts: error: unrecognized arguments: --kit
+import evaluation.runner: ModuleNotFoundError: No module named 'evaluation.runner'
+tools/timing.py --small, its first line: detectors: the tests' own (canary, marker, stall): the kit has no rule until P4

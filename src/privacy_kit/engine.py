@@ -5,7 +5,8 @@ and serves every file. When a search passes its time limit, the parent kills tha
 file goes to review, which blocks; the next search starts another child. The child is a fresh
 Python, started by spawn, so that no thread or lock of the parent's goes with it, as a fork's
 would; it receives the detectors by pickle, so each is a module-level function or an instance of
-a module-level class.
+a module-level class. Each detector gets the text, its place ("path" or "content") and the file's path, so
+that a rule can tell a name from a content, and a configuration file from code (P4).
 """
 import multiprocessing
 import os
@@ -21,7 +22,7 @@ START_LIMIT = 10.0  # seconds for a child to start, apart from any search's time
 
 
 def serve(conn, detectors):
-    """The child's loop: each text received, its hits sent back; None, after a detector raised.
+    """The child's loop: each text received, with its place and its file's path, its hits sent back; None, after a detector raised.
     Nothing the child writes reaches the kit's output, which never shows a value (decision 9): its
     standard output and error go to the null device, a traceback of its end included."""
     null = os.open(os.devnull, os.O_WRONLY)
@@ -30,9 +31,9 @@ def serve(conn, detectors):
     sys.stdout = sys.stderr = open(os.devnull, "w")
     conn.send("ready")
     while True:
-        text = conn.recv()
+        text, place, path = conn.recv()
         try:
-            hits = [hit for detect in detectors for hit in detect(text)]
+            hits = [hit for detect in detectors for hit in detect(text, place, path)]
         except Exception:
             hits = None  # no message: it might hold the text
         conn.send(hits)
@@ -81,12 +82,12 @@ class Engine:
             self.conn.close()
             self.child = None
 
-    def search(self, text):
+    def search(self, text, place="content", path=""):
         if self.child is None and not self.start():
             self.stop()
             return None, "failed"
         try:
-            self.conn.send(text)
+            self.conn.send((text, place, path))
             if not self.conn.poll(TIMEOUT):
                 self.stop()
                 return None, "time"
