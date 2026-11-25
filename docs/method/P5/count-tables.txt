@@ -1,0 +1,4 @@
+mutants' table: 124 rows; unique names: 124
+new cases: 94: happy 32, edge 33, negative 23, adversarial 6
+rows marked changed or unchanged: PF3, CT1
+P4's mutants 343 + these 124 = 467

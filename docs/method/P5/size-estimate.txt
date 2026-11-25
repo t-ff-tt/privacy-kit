@@ -1,0 +1,21 @@
+code: 328 to 494 lines
+  src/privacy_kit/personal.py (new: the seven rules, the context word, the check digits): 190 to 260
+  src/privacy_kit/rules.py (the personal rules in RULES, the branch's build): 3 to 8
+  src/privacy_kit/findings.py (a file's lines once, R-04): 4 to 8
+  src/privacy_kit/cli.py (its docstring): 0 to 4
+  evaluation/runner.py (a branch to run): 6 to 14
+  tools/counts.py (P5's rules, both branches): 25 to 45
+  tools/corpus.py (measure): 80 to 120
+  tools/timing.py (the dense file): 20 to 35
+tests: 670 to 980 lines
+  tests/test_personal.py (new): 520 to 720
+  tests/test_rules.py (PF4) and tests/test_cli.py (DN1): 20 to 35
+  tests/test_counts.py: 20 to 40
+  tests/test_runner.py: 10 to 20
+  tests/test_corpus.py (the measure): 90 to 140
+  tests/test_timing.py: 10 to 25
+mutants: 220 to 260 lines
+  tools/mutants.json (110 to 130 new): 220 to 260
+in all: 1218 to 1734 lines (estimate); the ceiling, 1.5 times the top: 2601 lines
+the prompt's account: the plan's 600 to 900 by the measured ratio, 1.73 to 778/219 (P3): 1038 to 3197 lines
+this estimate passes the prompt's account: False

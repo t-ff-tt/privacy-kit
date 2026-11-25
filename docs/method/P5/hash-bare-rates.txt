@@ -1,0 +1,5 @@
+sha256, 200000 digests, the plan's literal rule: with a CPF-valid run 103 (0.051%), with a phone-shaped run 593 (0.296%), with a valid CNPJ run 25 (0.0125%); any of them 715 (0.357%)
+sha256, the rule where a letter touching stops a run: 0 by construction (every run inside a hash touches a letter or is the whole hash)
+git sha-1, 200000 digests, the plan's literal rule: with a CPF-valid run 70 (0.035%), with a phone-shaped run 339 (0.170%), with a valid CNPJ run 8 (0.0040%); any of them 414 (0.207%)
+git sha-1, the rule where a letter touching stops a run: 0 by construction (every run inside a hash touches a letter or is the whole hash)
+exit: 0
