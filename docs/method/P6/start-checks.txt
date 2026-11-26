@@ -1,0 +1,94 @@
+# P6's start: the session's checks, the CI, the previous session's points and tokens, and the outputs behind the owner's questions
+# Written by the session notes' start_record.sh, from 2026-11-25 23:43:46, by date; each section is a script's output, as it printed it.
+
+## 1. The session's checks (session-checks.sh, with the pinned commit and the freeze file's sha256 that P5's close recorded)
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook, at its new place: OK (6e372f77859ba33f6cdc438900f024e169e66755b78b6eeba8185600372036b2)
+provisional hook's declaration: OK (commit-msg, the script at its new place)
+leak_check: OK (94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (67a40349d41850a5c6cc7d09ba2378e030b89c47)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+session checks: all pass
+session checks' exit: 0
+
+## 2. The CI's last three runs (gh run list)
+015847a completed success 2026-11-26T00:22:35Z
+9932793 completed success 2026-11-25T08:50:17Z
+9d6084b completed success 2026-11-25T01:31:52Z
+
+## 3. Every main transcript of the account, its span (transcript_spans.py of P5's close, run at this session's start)
+2026-11-25 14:42:19 to 2026-11-25 17:54:45  80560bbe  assistant lines 466  (ortfolio-privacy-kit)
+2026-11-25 19:01:31 to 2026-11-25 22:11:05  01612b43  assistant lines 488  (ortfolio-privacy-kit)
+2026-11-25 22:12:53 to 2026-11-25 22:24:48  75cb988e  assistant lines 46  (ortfolio-privacy-kit)
+
+## 4. The previous session, P5's close: its points and its tokens by type, and the ratio of a Max point to a Pro point (previous_session.py)
+== The previous session, by type ==
+  P5's second session (P5's close), main transcript, claude-opus-5-5: input 486; write_5m 0; write_1h 688,932; read 103,391,391; output 320,962 (tokens); raw 104,401,771 tokens
+  P5's second session (P5's close), main transcript: 229 assistant messages; with no split of the cache's writing: 0; unpriced: 0; weighted 32.61 dollars
+  P5's second session (P5's close), agent 1, claude-sonnet-5-5: input 92; write_5m 243,495; write_1h 0; read 7,282,469; output 56,621 (tokens); raw 7,582,677 tokens
+  P5's second session (P5's close), agent 1: 46 assistant messages; with no split of the cache's writing: 0; unpriced: 0; weighted 1.90 dollars
+  P5's second session (P5's close), agent 2, claude-opus-5-5: input 80; write_5m 196,970; write_1h 0; read 5,097,562; output 59,338 (tokens); raw 5,353,950 tokens
+  P5's second session (P5's close), agent 2: 39 assistant messages; with no split of the cache's writing: 0; unpriced: 0; weighted 3.19 dollars
+P5's second session (P5's close): main transcript raw 104,401,771 tokens, weighted 32.61 dollars; its 2 agents raw 12,936,627 tokens, weighted 5.09 dollars; together raw 117,338,398 tokens, weighted 37.71 dollars
+P5's second session (P5's close): 3 points of the Max week (the Max week at 0% at its opening, 2026-11-25 19:01, and at 3% at P6's opening, 22:13, by the owner's /usage; no other main transcript of the account between them (transcript-spans.out))
+== The Pro sessions measured whole (decision 55, its note of 2026-11-25), at today's prices ==
+P3: main transcript raw 106,364,155 tokens, weighted 34.47 dollars; its 2 agents raw 4,056,383 tokens, weighted 2.70 dollars; together raw 110,420,538 tokens, weighted 37.17 dollars
+P4: main transcript raw 110,009,228 tokens, weighted 35.43 dollars; its 1 agents raw 4,090,173 tokens, weighted 1.25 dollars; together raw 114,099,401 tokens, weighted 36.67 dollars
+P5's first session: main transcript raw 95,126,183 tokens, weighted 33.03 dollars; its 0 agents raw 0 tokens, weighted 0.00 dollars; together raw 95,126,183 tokens, weighted 33.03 dollars
+-- main transcripts only: the Pro sessions 102.93 dollars over 33 Pro points = 3.119 dollars a Pro point
+   P5's close at 2 Max points: 16.305 dollars a Max point; a Max point = 5.23 Pro points (the reading's margin of one point)
+   P5's close at 3 Max points: 10.870 dollars a Max point; a Max point = 3.49 Pro points (the reading)
+   P5's close at 4 Max points: 8.153 dollars a Max point; a Max point = 2.61 Pro points (the reading's margin of one point)
+-- main transcripts and their agents: the Pro sessions 106.88 dollars over 33 Pro points = 3.239 dollars a Pro point
+   P5's close at 2 Max points: 18.853 dollars a Max point; a Max point = 5.82 Pro points (the reading's margin of one point)
+   P5's close at 3 Max points: 12.569 dollars a Max point; a Max point = 3.88 Pro points (the reading)
+   P5's close at 4 Max points: 9.426 dollars a Max point; a Max point = 2.91 Pro points (the reading's margin of one point)
+the subscription's ratio: 5 Pro points to a Max point (decision 55, its note of 2026-11-25, by the subscription screen)
+an estimate from one session of 3 points, read in whole points: the margin above spans the reading's rounding
+
+## 5. The pricing page, fetched at this session (pricing-excerpt.txt)
+# Fetched on 2026-11-25, at 22:3x (by the session's clock), from https://platform.claude.com/docs/en/about-claude/pricing.md, by curl; the page's sha256 at the fetch: 0f6deb28aacef431995b73e5eb024c86823df8189750045a86f9846e2dcaa2df; its lines 15, 17, 23, 31, 40 and 42, literal
+| Model | Base input tokens | 5m cache writes | 1h cache writes | Cache hits and refreshes | Output tokens |
+| Claude Fable 5.2 | $8 / MTok | $10 / MTok | $16 / MTok | $0.20 / MTok<sup>1</sup> | $40 / MTok |
+| Claude Opus 5.5 | $4 / MTok | $5 / MTok | $8 / MTok | $0.20 / MTok<sup>2</sup> | $20 / MTok |
+| Claude Sonnet 5.5 | $2 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok<sup>2</sup> | $10 / MTok |
+*<sup>1 Cache hits and refreshes on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1 are priced at 0.025x the base input price.</sup>*
+*<sup>2 Cache hits and refreshes on Claude Opus 5.5 and Claude Sonnet 5.5 are priced at 0.05x the base input price.</sup>*
+
+## 6. Each role of P5's close priced at each model's list prices, an estimate with the tokens held fixed (roles_cost.py)
+the main session (Opus 5.5, xhigh): input 486; write_5m 0; write_1h 688,932; read 103,391,391; output 320,962 (tokens)
+   at each model's list prices: claude-opus-5-5 32.61 dollars; claude-sonnet-5-5 16.31 dollars; claude-fable-5-2 44.54 dollars; Fable 5.2 over Opus 5.5: 1.37; Sonnet 5.5 over Opus 5.5: 0.50
+the session's checker (Sonnet 5.5, high): input 92; write_5m 243,495; write_1h 0; read 7,282,469; output 56,621 (tokens)
+   at each model's list prices: claude-opus-5-5 3.81 dollars; claude-sonnet-5-5 1.90 dollars; claude-fable-5-2 6.16 dollars; Fable 5.2 over Opus 5.5: 1.62; Sonnet 5.5 over Opus 5.5: 0.50
+the blind reviewer (Opus 5.5, high): input 80; write_5m 196,970; write_1h 0; read 5,097,562; output 59,338 (tokens)
+   at each model's list prices: claude-opus-5-5 3.19 dollars; claude-sonnet-5-5 1.60 dollars; claude-fable-5-2 5.36 dollars; Fable 5.2 over Opus 5.5: 1.68; Sonnet 5.5 over Opus 5.5: 0.50
+decision 44's trigger, P5's close's whole main transcript: raw 104,401,771 tokens, weighted 32.61 dollars; 11 Pro points: raw 103,833,189 tokens, weighted 34.31 dollars; weighted 0.95 of 11 points, past: False; raw 1.01, past: True
+
+## 7. Decision 44's trigger for P5's close, with and without its agents (trigger_with_agents.py; the owner's note to question a4)
+-- main transcripts only: 11 Pro points = raw 103,833,189 tokens, weighted 34.31 dollars (the mean over 33 Pro points of P3, P4 and P5's first session)
+   P5's close: raw 104,401,771 tokens, weighted 32.61 dollars = 10.46 Pro points; weighted 0.95 of 11, past: False; raw 1.01 of 11, past: True
+-- main transcripts and their agents: 11 Pro points = raw 106,548,707 tokens, weighted 35.63 dollars (the mean over 33 Pro points of P3, P4 and P5's first session)
+   P5's close: raw 117,338,398 tokens, weighted 37.71 dollars = 11.64 Pro points; weighted 1.06 of 11, past: True; raw 1.10 of 11, past: True
+
+## 8. The password rule today on an assignment by index and on a read's default value, values built at run time (probe_b.py)
+index, Python dict: 0 hit(s)
+index, single quotes: 0 hit(s)
+index, PHP: 0 hit(s)
+index, environ: 0 hit(s)
+default, getenv: 0 hit(s)
+default, environ.get: 0 hit(s)
+default, shell form in yaml: 0 hit(s)
+default, shell script: 0 hit(s)
+control, plain assignment: 1 hit(s)

@@ -42,7 +42,7 @@ Each rule reads the content, the commit message and the file paths; 2.6 says whi
 | `.env` file | a file named `.env` or `.env.<anything>` | `.env.example`, `.env.sample` and `.env.template` |
 
 **The secrets' edges** (the reserve agent's doubts 5, 6, 7, 9 and the `.env` part of 12, answered at P4's start; decision 53):
-- **password assignment:** a key matches ignoring case, at the end of a longer name too (`DB_PASSWORD`, `stripeApiKey`), never only at its start (`password_hash` passes), and between quotes, as a JSON key; an unquoted value is a literal in a configuration file and in a shell script (`.sh`, `.bash`, `.zsh`), and a configuration file's `.env*` is every name that starts with `.env`, `.envrc` included; elsewhere (Markdown, plain text, JSON, a commit message) only a quoted value counts; an environment read and a marker pass only as the whole value, quoted or not, the markers ignoring case; in code, a read such as `os.environ[...]` or `getenv(...)` is an unquoted name, which code never counts; the "your" family's words are letters and digits, so each value splits one way (the session's checker, its first doubt);
+- **password assignment:** a key matches ignoring case, at the end of a longer name too (`DB_PASSWORD`, `stripeApiKey`), never only at its start (`password_hash` passes), and between quotes, as a JSON key; an unquoted value is a literal in a configuration file and in a shell script (`.sh`, `.bash`, `.zsh`), and a configuration file's `.env*` is every name that starts with `.env`, `.envrc` included; elsewhere (Markdown, plain text, JSON, a commit message) only a quoted value counts; an environment read and a marker pass only as the whole value, quoted or not, the markers ignoring case; in code, a read such as `os.environ[...]` or `getenv(...)` is an unquoted name, which code never counts; the "your" family's words are letters and digits, so each value splits one way (the session's checker, its first doubt); a key between quotes followed by `]`, an assignment by index, counts as that key does, and a read's default value passes, on section 6's list (decision 64);
 - **URL with credentials:** its password passes by the password assignment's list (`<...>`, an environment read, one repeated character, the markers), as the whole password; an empty user counts, an empty password passes;
 - **token:** a prefix matches in its vendor's case, and only with no letter, digit, `_` or `-` right before it; no listed prefix is a publishable key; the documentation marker is a body that holds `EXAMPLE`, in any case, or a run of 8 or more of one character, as AWS's documentation writes its example access key ID;
 - **private key:** one finding per block, on its header's line, the header blocking anywhere in a line (a JSON value with `\n` escapes) and with no footer; a footer alone and the header's words without its five dashes pass; the case is exact; PGP's header ends in `PRIVATE KEY BLOCK`;
@@ -103,6 +103,7 @@ The DDDs are the 67 of Anatel's page of local areas: 11–19, 21, 22, 24, 27, 28
 - Read in the content, the commit message and the file paths.
 - The list missing: the check is off, and every run prints a line saying so. Present but empty or unreadable: review, which blocks. In a repository whose `.privacy-kit/config.toml` says `private_terms = "required"`, as every repository of the portfolio does, a missing list blocks too, and does not only warn. The CI runs with `--no-private-terms`, explicit and in view in the workflow file.
 - The only exception: the exact strings of the identities list pass inside the identities file and on identity trailer lines (2.8); anywhere else, a term blocks. The exceptions list never applies to a private term, because the hash of a short term breaks by dictionary, and the exception would expose the term; a term's hit goes away only by changing the text.
+- **The reserve agent's doubts 15 and 18, P6's part** (decision 66, recorded on 2026-11-25 from 22:58 to 23:43, by `date`): a `word:` term's word ends where a letter ends, after folding accents and case (`_`, `-`, a digit and a camelCase step end it), by the context word's own function (decision 56); a line of spaces and then `#` is a comment, and a term is its line with the spaces around it stripped; a term counts in a tag's message and name (P7) and in the identities file outside its exact strings; a missing list under `required` goes to review, exit 3, with a line saying what is missing, its path written from `~`; a list of comments and blank lines only is empty, so review. `.privacy-kit/config.toml` accepts one key, `private_terms`, with one value, `"required"`; with no file or no key the list is optional; anything else, a TOML that `tomllib` does not read included, is a configuration error, exit 4, before any search.
 
 ### 2.6 The modes
 
@@ -115,7 +116,7 @@ The DDDs are the 67 of Anatel's page of local areas: 11–19, 21, 22, 24, 27, 28
 
 The commit mode reads the entries that the commit adds, copies, modifies or retypes, a rename whole under its new name, from the index and never from the working folder; a file the commit does not touch was read when it came in, and the push and whole-repository modes read it again (P2's reviewer, its first doubt; [method/P2/review.md](method/P2/review.md)).
 
-The push mode, which no step of section 3 held, comes in P7, beside the whole-repository mode, which already walks the history; until then, the pre-push hook says the mode is not there yet, and the leak check of everything a push sends, at each close, covers it (decision 46).
+The push mode, which no step of section 3 held, comes in P7, beside the whole-repository mode, which already walks the history; until then, the pre-push hook says the mode is not there yet, and the leak check of everything a push sends, at each close, covers it (decision 46). In the push mode, a tag's name goes through every rule and the terms as a path does, one string; a branch's name stays out (section 6), and its question comes back at P7 (doubt 17; decision 66). Until P7, the leak check of a push stays the manual one, with `.privacy-kit/identities` checked by its sha256 (decision 65).
 
 ### 2.7 The exceptions list (decision 13)
 
@@ -128,6 +129,7 @@ The push mode, which no step of section 3 held, comes in P7, beside the whole-re
 - **How:** the pre-commit checks the effective identity, `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT`; how `--author` and `--amend` show to it is checked by a test in P6's expectation (to be validated). The commit-msg checks the trailers. The pre-push checks the author and the committer of every commit that leaves, and the tagger of every annotated tag; it is the last barrier.
 - The exact strings of the identities file pass the e-mail rule and the private terms only in that file and on identity trailer lines.
 - **What stays out:** GitHub's own block, on in the owner's account since 2026-11-21, looks only at the author of a push's most recent commit; it is a partial layer (decision 21).
+- **The reserve agent's doubts 10 and 16, P6's part, and Claude's pairs** (decision 66, recorded on 2026-11-25 from 22:47 to 22:58, by `date`): the author, the committer and the tagger are judged by the identity check alone, not by the e-mail rule nor the terms; the message goes through every rule, its trailer lines included, so an e-mail off the list on a trailer line gives one finding with both types. The list allows `#` comments and blank lines; a line that is not `Name <e-mail>` exits 4; a name and an e-mail compare exactly, case included, as Git records them; a trailer is what `git interpret-trailers --parse` reads, its key ignoring case, and a line shaped like one outside that block is ordinary text; a tag's message's trailers are read the same way (P7). The list holds, beside the owner's pair, Claude's pair for each model the portfolio can run today (Opus 5.5, Sonnet 5.5, Fable 5.2 and Haiku 5.5); a model off it blocks, with a line naming the line to add; the kit reads the list from the index, so the commit that adds a model's line passes with that model's trailer.
 
 ### 2.9 The installer and the other repositories (decisions 7 and 23)
 
@@ -208,7 +210,7 @@ The order's reasons: the reserve comes before P0, so that its agent sees no code
 - **P6 and P7:** a commit made from inside a linked worktree, a `git commit -a` and a `git commit <path>`, end to end through the installed hook, and 2.9's line on what P3's case I10 validated, set to what it proves;
 - **P6 and P7:** the runner of the places that are not a file (the message and the trailers, the author, the committer and the terms at P6; the push and the tag at P7), proved by `tools/counts.py --kit` on the planted set, with 0 on the clean set, by the runner P9 will use;
 - **P6 and P7:** a Git error ends the kit with exit 4 and one line with no path, never a traceback with exit 1;
-- **P6, at its start, the owner's question:** an assignment by index and a read's default value (`getenv` with a literal), each caught or on the list of what the kit does not catch (`:=` is caught from P5's reviewer, decision 60);
+- **P6, at its start, the owner's question:** an assignment by index and a read's default value (`getenv` with a literal), each caught or on the list of what the kit does not catch (`:=` is caught from P5's reviewer, decision 60); answered at P6's start: the form by index caught, a read's default on the list (decision 64);
 - **before P9:** the runner tells a path finding's file by its position, never by the shown path, with a case of two files in one folder; and one sentence on whether the runner enters P9's freeze and what counts as running the reserve again;
 - **P7 (the CI):** the newest Python and a job on macOS, or the promise shrinks to what was measured;
 - **P10:** the script that writes every number of the README, of section 1 and of "How it was made", and the repository's About, from the recorded outputs;
@@ -312,6 +314,8 @@ The reserve's agent returned 19 doubts, each a question about a rule, in words, 
 
 **Against the reserve's contract, for P9** (2026-11-22, at P0's expectation): R's report does not say how the reserve marks its findings or its outcome; the reserve's brief does ([method/briefs/reserve.md](method/briefs/reserve.md), lines 41 and 75 to 84): a finding is its types, place, path and line, counted once by them; an outcome is pass, review or block, with no exit code; and it kept the edges of doubts 13 and 14 out of the cases (its line 31). So, when the reserve opens, P9 checks that no case both blocks and goes to review; and the reader (P1) compares the findings by their pairs of place, path, line and type, so that how the hits of one line are grouped (doubt 14) moves no case's result.
 
+*Note of 2026-11-25, at 23:45, by `date`: doubts 15, 16 and 17, and P6's parts of 10 and 18, were answered at P6's start, before its expectation (decision 66; their lines in 2.5, 2.6 and 2.8).*
+
 ## 5. The cost (decision 19)
 
 | Agent | Model and effort | When | Estimate, in tokens |
@@ -342,6 +346,8 @@ The reserve's agent returned 19 doubts, each a question about a rule, in words, 
 
 **At P5's close** (2026-11-25, at 20:51, by `date`): the blind reviewer used 203,473 tokens against 160,383 to 240,575 computed from its brief's bytes, 0.85 times the top ([method/P5/close-checks.txt](method/P5/close-checks.txt), 1). **The kit has no weekly limit of its own** (decision 59): the account is on the Max plan, the portfolio's alone; what keeps braking is decision 57's date, checked by the projection at each close, each step's size ceiling, each agent's stop at 1.5 times its top and the trigger per session; the points and the tokens stay measured, as information.
 
+**At P6's start** (2026-11-25, recorded at 22:42, by `date`): the blind reviewer runs on Fable 5.2, at high, from P6, and every role's effort stays (decision 61); the multi-agent mode stays out unless the owner asks for it for a step (decision 62); decision 44's trigger per session leaves (decision 63).
+
 - **The main session:** 11.5 to 13.5 sessions (section 3), at `/effort xhigh`, and at max for the plan and for R.
 - **The owner's usage windows:** the tokens do not say how many windows they eat; after the reserve's agent, the owner sends `/usage`, and the account of the 4 weeks is redone by it.
 - **Money:** none on the API, because the kit has no AI; gitleaks is free; the CI fits in the $12 included while the repository is private, and is free once it is public.
@@ -353,6 +359,8 @@ The reserve's agent returned 19 doubts, each a question about a rule, in words, 
 - the deliberate bypass: `--no-verify`, which skips the three hooks; a text in base64, or obfuscated; a secret split over several lines or strings;
 - a password written without quotes outside a configuration file or a shell script, as in a README or a commit message (decision 53);
 - a password after `=>` with a bare name as its key, as in Perl's hash, which is the form of a one-parameter arrow function (decision 60);
+- a read's default value, as `os.getenv("<KEY>", "<literal>")`, the shell's `${<KEY>:-<literal>}` or a template's default (decision 64);
+- a branch's name, which leaves the machine at a push (decision 66; its question comes back at P7);
 - a name and an address in free text, which have no reliable pattern;
 - the content of an image, a PDF or a binary: it goes to review, but is not read;
 - the session records: the kit has no session extractor, because no session transcript is published;
