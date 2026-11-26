@@ -108,3 +108,19 @@ decision 44's trigger per session (11 Pro points, 2.2% of the Max week), by this
 ## 9. The 21 mutants of P5/mutants-moved.txt by origin, by git (moved_origin.py)
 the run's ids: 21; the first 12, moved: 9 of P4's (in 02a06ea's list), 3 of P5's own planned table (measure-base-all, measure-path-off, measure-check-off), 0 else
 the last 9, new: in 02a06ea's list 0; in the expectation's table 0; named in its note of 16:18 or the acceptance: 9
+
+## 10. The session's close: the owner's /usage, this session's tokens, and decision 44's trigger by decision 55's note (from 2026-11-25 21:21:51, by date)
+the owner's /usage at the close, read from the owner's screenshot: the 5-hour window at 16% (resetting at 23:50), the week (all models) at 3% (resetting on 2026-12-01 at 05:00), the Max plan; at this session's opening, both at 0%
+### This session's main transcript, whole to this point (session_tokens_priced.py)
+claude-opus-5-5: input 400 tokens; write_5m 0 tokens; write_1h 611,757 tokens; read 77,448,822 tokens; output 259,265 tokens; raw sum 78,320,244 tokens
+assistant messages: 191; of them with no split of the cache's writing by time to live: 0
+raw, all types summed: 78,320,244 tokens; weighted by price: 25.57 dollars at the API's list prices
+### The trigger, by the tokens, the session read at 3% (session_trigger.py)
+P3: 11 Pro points (2% at its opening (2026-11-24 19:33) to 13% at P4's opening, by the owner's /usage); raw 106,364,155 tokens; weighted 34.47 dollars = 8,617,500 input-token equivalents
+P4: 12 Pro points (13% at its opening to 25% at P5's opening (its transcript's first line at 2026-11-25 14:42), by the owner's /usage); raw 110,009,228 tokens; weighted 35.43 dollars = 8,857,500 input-token equivalents
+P5's first session: 10 Pro points (25% at its opening to 35%, the last Pro reading, at its end, before the move to Max, by the owner's /usage); raw 95,126,183 tokens; weighted 33.03 dollars = 8,257,500 input-token equivalents
+the mean per Pro point: raw 9,439,381 tokens; weighted 3.119 dollars = 779,773 input-token equivalents (over 33 points)
+11 Pro points: raw 103,833,189 tokens; weighted 34.31 dollars = 8,577,500 input-token equivalents
+this session's main transcript: raw 77,677,668 tokens; weighted 25.41 dollars = 6,352,500 input-token equivalents
+weighted, this session over 11 points: 0.74; past 11 points by the weighted measure: False; by the raw, beside: 0.75, past: False
+the agents' tokens are in no session's main transcript, on either side; the points of P3 and P4 include their agents
