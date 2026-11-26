@@ -1,0 +1,8 @@
+# The identities this repository's commits may carry: one Name <e-mail> per line, as Git records it
+# (PLAN.md, 2.8); a comment line starts with #.
+Gabriel Toffetti Cintra de Pinheiro <279854998+t-ff-tt@users.noreply.github.com>
+# Claude's pairs, one for each model the portfolio can run today (decision 66).
+Claude Opus 5.5 <noreply@anthropic.com>
+Claude Sonnet 5.5 <noreply@anthropic.com>
+Claude Fable 5.2 <noreply@anthropic.com>
+Claude Haiku 5.5 <noreply@anthropic.com>
