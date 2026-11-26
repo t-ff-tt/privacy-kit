@@ -1,0 +1,65 @@
+[
+ {
+  "id": "R-01",
+  "type": "repository",
+  "file": "src/privacy_kit/cli.py",
+  "line": 166,
+  "excerpt": "hits = [hit for hit in hits if not excepted(exceptions, entry.path, hit.type, entry.path[hit.start:hit.end])]"
+ },
+ {
+  "id": "R-02",
+  "type": "repository",
+  "file": "src/privacy_kit/identities.py",
+  "line": 45,
+  "excerpt": "if LINE.fullmatch(line):"
+ },
+ {
+  "id": "R-03",
+  "type": "repository",
+  "file": "src/privacy_kit/gitindex.py",
+  "line": 91,
+  "excerpt": "return git(root, \"interpret-trailers\", \"--parse\", data=message.encode(\"utf-8\", \"surrogateescape\")).decode("
+ },
+ {
+  "id": "R-04",
+  "type": "repository",
+  "file": "src/privacy_kit/gitindex.py",
+  "line": 92,
+  "excerpt": "\"utf-8\", \"surrogateescape\").splitlines()"
+ },
+ {
+  "id": "R-05",
+  "type": "repository",
+  "file": "src/privacy_kit/cli.py",
+  "line": 233,
+  "excerpt": "listed, configuration = list_on_disk(), list_on_disk(CONFIGURATION)"
+ },
+ {
+  "id": "R-06",
+  "type": "repository",
+  "file": "src/privacy_kit/terms.py",
+  "line": 28,
+  "excerpt": "for line in data.decode(\"utf-8\").splitlines():"
+ },
+ {
+  "id": "R-07",
+  "type": "repository",
+  "file": "src/privacy_kit/cli.py",
+  "line": 276,
+  "excerpt": "hits, why = searcher.search(text, \"message\", \"\")"
+ },
+ {
+  "id": "R-08",
+  "type": "repository",
+  "file": "tests/test_runner.py",
+  "line": 79,
+  "excerpt": "assert (kit_flags(None), kit_flags(\"c3.terms\")) == ([\"--no-private-terms\"], [\"--terms\", \"c3.terms\"])"
+ },
+ {
+  "id": "R-09",
+  "type": "repository",
+  "file": "evaluation/runner.py",
+  "line": 23,
+  "excerpt": "\"sys.exit(main(['scan', *sys.argv[3:]], detectors=None if word is None else rules.build(word)))\")"
+ }
+]

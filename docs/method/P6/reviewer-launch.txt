@@ -1,0 +1,43 @@
+# P6: the blind reviewer's launch, from 2026-11-26 17:58:14, by date (paths outside the repository shown as <scratch>)
+
+## The patch: git diff --binary 75cc3a1 8fd557f (the step's commit against the expectation's last commit), into <scratch>/p6.patch
+sha256: 296c33d08295a28e8c52841e101693459c64b63c8bd35cfa9afbe7fb0c88616b
+bytes: 229776
+applied to 75cc3a1 in a throwaway index: tree fdf90be9f8da14758edbd0597e63947d48b402f6; 8fd557f's tree fdf90be9f8da14758edbd0597e63947d48b402f6
+
+## The worktree: git worktree add --detach <scratch>/p6-review 75cc3a1; git apply --check of the patch there
+75cc3a1a9983be18bbdaf6d2ed5f492c2c29854e
+apply --check: ok
+
+## The expected cost, from the bytes the brief lists: a script of the orchestrator's (s2_reviewer_cost.py, P5's reviewer_cost.py adapted)
+the brief: 13,636 bytes
+the patch's code, tests, tools and evaluation (src/, tests/, tools/, evaluation/), and PLAN.md, by its hunks: 140,840 bytes
+read whole beside the hunks: the 9 files of source 2: 88,714 bytes
+the expectation, whole: 51,344 bytes
+PLAN.md, 2.2's secrets, 2.5, 2.6, 2.8 and 6: 13,968 bytes
+DECISIONS.md, 11, 12, 58, 64, 65, 66 and 67: 16,304 bytes
+AGENTS.md, 4.3 and 1: 3,101 bytes
+the step's records (source 7): 76,045 bytes
+the report: 10,228 bytes
+in all: 414,180 bytes
+by the line: 186,254 tokens; the estimate: 186,254 to 279,381 tokens; the stop, 1.5 times the top: 419,072
+read whole, its lines at 8fd557f: src/privacy_kit/rules.py 134
+read whole, its lines at 8fd557f: tests/test_rules.py 591
+read whole, its lines at 8fd557f: src/privacy_kit/terms.py 72
+read whole, its lines at 8fd557f: src/privacy_kit/identities.py 80
+read whole, its lines at 8fd557f: tests/conftest.py 21
+read whole, its lines at 8fd557f: tests/repos.py 21
+read whole, its lines at 8fd557f: tests/test_terms.py 387
+read whole, its lines at 8fd557f: tests/test_identities.py 280
+read whole, its lines at 8fd557f: src/privacy_kit/cli.py 303
+
+## The agent: one, Fable 5.2, effort high, passed explicitly (decision 61); read only but its worktree and the tests' temporary folders; the kit outside pytest only with --no-private-terms or a fake list; never kit install nor a hook nor a Git setting outside a test's own repository; the ceiling 60 minutes, by date
+
+## After the owner's check of the brief, at 18:07, by date (which kit runs outside pytest, the cache's folder, the environment's token), recomputed by the same script
+the brief's sha256: 2d7ce253523a91a4f59341bee90de7f19f690b447d6cd7e385228286ba76986e; its bytes: 14823
+the brief: 14,823 bytes
+in all: 415,367 bytes
+by the line: 186,610 tokens; the estimate: 186,610 to 279,915 tokens; the stop, 1.5 times the top: 419,873
+the interpreter given as <python>: the main repository's .venv, with pytest and no kit installed (checked); the tools folder's venv holds the kit at 67a4034
+
+## The owner's /usage before it, at 18:03: the 5-hour window at 3% (resets 21:49), the week at 6% (resets 2026-12-01 04:59), the Fable week at 0% (resets 2026-12-01 05:00)
