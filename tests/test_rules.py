@@ -589,3 +589,51 @@ def test_an_assignment_by_index_blocks(here, capsys, name, line):  # IX1, IX2, I
     ids=["a comparison", "a read", "a placeholder", "an unquoted key, a variable", "a space before ] (decision 64)"])
 def test_these_forms_by_index_pass(here, capsys, line):  # IX5, IX6, IX7, IX10
     assert scan(capsys, ("app.py", line(word(rng("IX-pass"), 12).reveal()) + "\n")) == CLEAN
+
+
+# PF7 and PF8: PF6's class over the parent's filters, the identities' exception and the exceptions list, with large lists
+# from n to 4n (the review tool's ninth; decision 69, the owner's precision; the expectation of P6, its note "The fixes", F8)
+
+def whole_gate(*args):
+    """The least of two runs of the kit, in process, in seconds, and the last run's exit code."""
+    best, code, reviews = float("inf"), None, None
+    for _ in range(2):
+        start = time.perf_counter()
+        code = main(list(args))
+        best = min(best, time.perf_counter() - start)
+    return best, code
+
+
+def identities_text(count):
+    g = rng("PF7")
+    return "".join(f"Person {n} <{planted.email(g)}>\n" for n in range(count))
+
+
+def test_the_identities_exception_is_linear_in_the_lists_length(here, capsys):  # PF7
+    from privacy_kit import engine
+    n = int(engine.SIZE_LIMIT * 0.9) * 64 // len(identities_text(64).encode()) // 4  # 4n's text under the engine's size
+    Path(".privacy-kit").mkdir()
+    times = []
+    for count in (n, 4 * n):
+        Path(".privacy-kit/identities").write_text(identities_text(count))
+        assert Path(".privacy-kit/identities").stat().st_size < engine.SIZE_LIMIT
+        times.append(whole_gate("--no-private-terms", "scan", ".privacy-kit/identities"))
+    out = capsys.readouterr().out.splitlines()
+    assert (times[1][0] <= GATE, times[1][1], [line for line in out if ": review: " in line], times[1][0] / times[0][0] <= GROWTH) == (
+        True, 0, [], True)
+
+
+def test_the_exceptions_list_is_linear_in_its_length(here, capsys):  # PF8
+    g, n = rng("PF8"), 2000
+    addresses = [planted.email(g) for _ in range(4 * n)]
+    Path(".privacy-kit").mkdir()
+    times = []
+    for count in (n, 4 * n):
+        Path("a.txt").write_text("".join(f"{address}\n" for address in addresses[:count]))
+        Path(".privacy-kit/exceptions.json").write_text(json.dumps([
+            {"path": "a.txt", "type": "email", "sha256": hashlib.sha256(f"PF8-{k}".encode()).hexdigest(), "reason": "PF8"}
+            for k in range(count)]))
+        times.append(whole_gate("--no-private-terms", "scan", "a.txt"))
+    out = capsys.readouterr().out.splitlines()
+    assert (times[1][0] <= GATE, times[1][1], [line for line in out if ": review: " in line], times[1][0] / times[0][0] <= GROWTH) == (
+        True, 1, [], True)

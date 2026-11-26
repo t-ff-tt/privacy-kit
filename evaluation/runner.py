@@ -20,7 +20,7 @@ from privacy_kit.findings import show  # noqa: E402
 
 RUN = ("import sys; sys.path.insert(0, sys.argv[1]); from privacy_kit import rules; from privacy_kit.cli import main; "
        "word = {'ships': None, 'with': True, 'without': False}[sys.argv[2]]; "
-       "sys.exit(main(['scan', *sys.argv[3:]], detectors=None if word is None else rules.build(word)))")
+       "sys.exit(main(['--no-private-terms', 'scan', *sys.argv[3:]], detectors=None if word is None else rules.build(word)))")  # R-09: a flag, always
 TYPES = r"[a-z0-9_]+(?:, [a-z0-9_]+)*"
 FINDING = re.compile(rf"(?P<shown>.+?)(?::(?P<line>[1-9][0-9]*)|: in the path): (?P<types>{TYPES})")
 REVIEW = re.compile(r"(?P<shown>.+?): review: .*")

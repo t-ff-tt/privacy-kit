@@ -1,0 +1,118 @@
+# The red run of the fixes, from 2026-11-26 19:18:00, by date; the code at d3cc06d; src/ against 8fd557f: unchanged
+# by file, failed: {'tests/test_terms.py': 2, 'tests/test_identities.py': 17, 'tests/test_lists.py': 5, 'tests/test_errors.py': 9, 'tests/test_rules.py': 2, 'tests/test_runner.py': 1}; in all 36
+# by reason: {'AssertionError': 36}, each at its case's final assertion, by its line
+# PF7 and PF8's measures on the same code (the session notes' s2_pf78_probe.py, numbers only): PF7: n 6795; n: 0.74 s, exit 0; 4n: 9.92 s, exit 0, review lines 0; growth 13.4; PF8: n 2000; n: 0.29 s, exit 1; 4n: 3.65 s, exit 1, review lines 0; growth 12.7
+FF.FFFFFFFFFFFFFFFFFFFF..F..F.F..F.F.....F...F..FFFFFFF.                 [100%]
+=================================== FAILURES ===================================
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_terms.py:401: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_terms.py:415: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:307: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:320: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:330: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:336: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:342: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:347: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:355: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:355: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:355: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:355: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:355: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:355: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:355: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:355: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:355: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:361: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_identities.py:367: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_lists.py:102: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_lists.py:102: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_lists.py:102: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_lists.py:108: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_lists.py:134: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_errors.py:100: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_errors.py:100: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_errors.py:100: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_errors.py:100: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_errors.py:100: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_errors.py:116: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_errors.py:127: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_errors.py:127: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_errors.py:127: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_rules.py:622: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_rules.py:638: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_runner.py:101: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_terms.py::test_an_exception_never_lifts_a_term - AssertionE...
+FAILED tests/test_terms.py::test_a_whole_word_is_found_behind_an_overlapping_occurrence
+FAILED tests/test_identities.py::test_an_exception_never_lifts_a_term_in_the_commit_mode
+FAILED tests/test_identities.py::test_a_comment_shaped_like_an_identity_is_no_identity
+FAILED tests/test_identities.py::test_an_identities_list_with_crlf_is_read - ...
+FAILED tests/test_identities.py::test_the_identities_file_is_the_list_however_its_path_is_written
+FAILED tests/test_identities.py::test_a_listed_trailer_after_a_line_of_hyphens_passes
+FAILED tests/test_identities.py::test_a_trailer_off_the_list_after_a_line_of_hyphens_is_refused
+FAILED tests/test_identities.py::test_two_identities_in_a_trailer_by_any_separator[cr]
+FAILED tests/test_identities.py::test_two_identities_in_a_trailer_by_any_separator[vt]
+FAILED tests/test_identities.py::test_two_identities_in_a_trailer_by_any_separator[ff]
+FAILED tests/test_identities.py::test_two_identities_in_a_trailer_by_any_separator[fs]
+FAILED tests/test_identities.py::test_two_identities_in_a_trailer_by_any_separator[gs]
+FAILED tests/test_identities.py::test_two_identities_in_a_trailer_by_any_separator[rs]
+FAILED tests/test_identities.py::test_two_identities_in_a_trailer_by_any_separator[nel]
+FAILED tests/test_identities.py::test_two_identities_in_a_trailer_by_any_separator[ls]
+FAILED tests/test_identities.py::test_two_identities_in_a_trailer_by_any_separator[ps]
+FAILED tests/test_identities.py::test_a_trailer_that_cannot_be_placed_goes_to_review
+FAILED tests/test_identities.py::test_a_folded_trailer_is_read_whole - Assert...
+FAILED tests/test_lists.py::test_a_byte_order_mark_never_turns_a_check_off[terms]
+FAILED tests/test_lists.py::test_a_byte_order_mark_never_turns_a_check_off[identities]
+FAILED tests/test_lists.py::test_a_byte_order_mark_never_turns_a_check_off[configuration]
+FAILED tests/test_lists.py::test_crlf_line_ends_are_read_as_line_feeds[identities]
+FAILED tests/test_lists.py::test_no_file_is_decoded_outside_the_reader - Asse...
+FAILED tests/test_errors.py::test_a_malformed_file_never_ends_in_a_traceback[scan-exceptions.json-folder]
+FAILED tests/test_errors.py::test_a_malformed_file_never_ends_in_a_traceback[scan-config.toml-folder]
+FAILED tests/test_errors.py::test_a_malformed_file_never_ends_in_a_traceback[scan-config.toml-deep]
+FAILED tests/test_errors.py::test_a_malformed_file_never_ends_in_a_traceback[commit-config.toml-deep]
+FAILED tests/test_errors.py::test_a_malformed_file_never_ends_in_a_traceback[message-config.toml-deep]
+FAILED tests/test_errors.py::test_an_unexpected_error_ends_with_one_fixed_line
+FAILED tests/test_errors.py::test_the_scan_modes_unreadable_lists_are_named[config-folder]
+FAILED tests/test_errors.py::test_the_scan_modes_unreadable_lists_are_named[exceptions-folder]
+FAILED tests/test_errors.py::test_the_scan_modes_unreadable_lists_are_named[config-deep]
+FAILED tests/test_rules.py::test_the_identities_exception_is_linear_in_the_lists_length
+FAILED tests/test_rules.py::test_the_exceptions_list_is_linear_in_its_length
+FAILED tests/test_runner.py::test_the_files_runner_names_its_terms_list - Ass...
+36 failed, 20 passed in 36.93s
+pytest's exit: 1
+# ended at 2026-11-26 19:18:37, by date

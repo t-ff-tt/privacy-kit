@@ -278,3 +278,91 @@ def test_an_authors_e_mail_and_term_are_judged_by_the_identity_alone(repo, capsy
         code = main(["--terms", "list.txt", "commit"])
         results.append((code, capsys.readouterr().out.splitlines()))
     assert results == [(0, ["kit: clean: 1 file"]), (1, found("author: identity"))]
+
+
+# the fixes of the blind reviewer's and the review tool's findings (the expectation of P6, its note "The fixes"; decision 69)
+
+HINT_LINE = ("kit: trailer:{}: if that trailer's identity is yours, or the pair of a model you use, add it to .privacy-kit/identities, "
+             "as Git records it")
+ELSE = "Else Where <else" + "@" + "example.com>"
+UNPLACED = "message: review: a trailer Git reads is not one the kit can place; write each trailer as Key: value on a line of its own"
+
+
+def fake_term(name):
+    g = random.Random(f"P6:{name}")
+    return "".join(g.choice("bcdfghjklmnpqrstvwxz") for _ in range(7))
+
+
+def test_an_exception_never_lifts_a_term_in_the_commit_mode(repo, capsys):  # EX-T2 (R-01)
+    import hashlib
+    import json
+    listed(repo)
+    t = fake_term("EX-T2")
+    Path("list.txt").write_text(f"{t}\n")
+    stage(".privacy-kit/exceptions.json", json.dumps([
+        {"path": "a.txt", "type": "private_term", "sha256": hashlib.sha256(t.encode()).hexdigest(), "reason": "EX-T2"}]))
+    stage("a.txt", f"{t}\n")
+    code = main(["--terms", "list.txt", "commit"])
+    out = capsys.readouterr()
+    assert (code, out.out.splitlines(), out.err.splitlines()) == (
+        4, [], ["kit: .privacy-kit/exceptions.json: exception 1: of the type private_term, which no exception lifts (PLAN.md, 2.5)"])
+
+
+def test_a_comment_shaped_like_an_identity_is_no_identity(repo, capsys):  # ID20 (R-02)
+    listed(repo)
+    t = fake_term("ID20")
+    Path("list.txt").write_text(f"{t}\n")
+    comment = f"# {t.capitalize()} Other <{planted.email(random.Random('P6:ID20'))}>"
+    Path(".privacy-kit/identities").write_text(f"{comment}\n{IDENTITY}\n")
+    scanned = main(["--terms", "list.txt", "scan", ".privacy-kit/identities"]), capsys.readouterr().out.splitlines()
+    git("add", "--", ".privacy-kit/identities")
+    committed = main(["--terms", "list.txt", "commit"]), capsys.readouterr().out.splitlines()
+    assert (scanned, committed) == ((1, found(".privacy-kit/identities:1: email, private_term")),) * 2
+
+
+def test_an_identities_list_with_crlf_is_read(repo, capsys):  # ID21 (the tool's eighth)
+    other = outside(random.Random("P6:ID21"))
+    Path(".privacy-kit").mkdir()
+    Path(".privacy-kit/identities").write_bytes(f"{IDENTITY}\r\n{other}\r\n".encode())
+    git("add", "--", ".privacy-kit/identities")
+    git("commit", "-q", "-m", "the identities list, with CRLF")
+    stage("a.txt", "one\n")
+    assert (run(capsys, "commit")[:2], run(capsys, "scan", ".privacy-kit/identities")[:2]) == (
+        (0, ["kit: clean: 1 file"]), (0, ["kit: clean: 1 file"]))
+
+
+def test_the_identities_file_is_the_list_however_its_path_is_written(repo, capsys):  # ID22 (the tool's seventh)
+    listed(repo, IDENTITY, outside(random.Random("P6:ID22")))
+    assert run(capsys, "scan", "./.privacy-kit/identities")[:2] == (0, ["kit: clean: 1 file"])
+
+
+def test_a_listed_trailer_after_a_line_of_hyphens_passes(repo, capsys):  # TR1 (R-03)
+    other = outside(random.Random("P6:TR1"))
+    listed(repo, IDENTITY, other)
+    assert message(capsys, f"A subject\n\nA body.\n\n---\n\nMore of the body.\n\nCo-Authored-By: {other}\n") == (0, [MESSAGE_CLEAN], [])
+
+
+def test_a_trailer_off_the_list_after_a_line_of_hyphens_is_refused(repo, capsys):  # TR2 (R-03)
+    listed(repo)
+    assert message(capsys, f"A subject\n\nA body.\n\n---\n\nMore of the body.\n\nCo-Authored-By: {ELSE}\n") == (
+        1, found("trailer:9: identity"), [HINT_LINE.format(9)])
+
+
+@pytest.mark.parametrize("separator", ["\r", "\v", "\f", "\x1c", "\x1d", "\x1e", "\x85", " ", " "],
+                         ids=["cr", "vt", "ff", "fs", "gs", "rs", "nel", "ls", "ps"])
+def test_two_identities_in_a_trailer_by_any_separator(repo, capsys, separator):  # TR3 (R-04): ID17 by its separator
+    listed(repo)
+    assert message(capsys, f"A subject\n\nCo-authored-by: {IDENTITY}{separator}{ELSE}\n")[:2] == (1, found("trailer:3: identity"))
+
+
+def test_a_trailer_that_cannot_be_placed_goes_to_review(repo, capsys):  # TR4 (the tool's third; the reviewer's fourth doubt)
+    listed(repo)
+    git("config", "trailer.separators", ":=")
+    assert message(capsys, f"A subject\n\nCo-authored-by={ELSE}\n")[:2] == (3, [UNPLACED, "kit: review: 1 file"])
+
+
+def test_a_folded_trailer_is_read_whole(repo, capsys):  # TR5 (the tool's fifth)
+    other = outside(random.Random("P6:TR5"))
+    listed(repo, IDENTITY, other)
+    assert (message(capsys, f"A subject\n\nCo-authored-by:\n {other}\n"), message(capsys, f"A subject\n\nCo-authored-by:\n {ELSE}\n")) == (
+        (0, [MESSAGE_CLEAN], []), (1, found("trailer:3: identity"), [HINT_LINE.format(3)]))

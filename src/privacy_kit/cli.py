@@ -16,9 +16,9 @@ import tomllib
 from dataclasses import dataclass
 from typing import Callable
 
-from privacy_kit import __version__, engine, gitindex, identities, install, rules, terms
+from privacy_kit import __version__, engine, gitindex, identities, install, lists, rules, terms
 from privacy_kit.engine import SIZE_LIMIT, Engine, decode
-from privacy_kit.exceptions import FILE, Malformed, excepted, lifts_review, load
+from privacy_kit.exceptions import FILE, Malformed, excepted, index, lifts_review, load
 from privacy_kit.findings import BLOCKED, CONFIG, REVIEW, Finding, Lines, content_findings, outcome, redact_path, show
 
 RULES = rules.RULES  # the kit's detectors: the secrets, from P4
@@ -38,6 +38,9 @@ MESSAGE_MISSING = "kit: the message file is missing: the commit-msg hook reads t
 HINT = ("kit: trailer:{}: if that trailer's identity is yours, or the pair of a model you use, add it to "
         ".privacy-kit/identities, as Git records it")
 OFF_FLAG = "kit: private terms: off: --no-private-terms"
+UNEXPECTED = ("kit: {}: stopped by an unexpected error ({}); nothing passed: run it again, and keep the files as they are if "
+              "it stays")  # the root (decision 69): the mode and the error's type, never its message
+UNPLACED = "message: review: a trailer Git reads is not one the kit can place; write each trailer as Key: value on a line of its own"
 
 
 class Stop(Exception):
@@ -75,13 +78,15 @@ def on_disk(path):
 
 
 def list_on_disk(name=FILE):
+    """A list of the current folder, read in the scan mode: its bytes, or None if it is missing; unreadable, the run stops
+    with the line that names it (R-05; decision 69)."""
     try:
         with open(name, "rb") as handle:
             return handle.read()
     except FileNotFoundError:
         return None
     except OSError:
-        raise Malformed("unreadable") from None
+        raise Stop(f"kit: {name}: unreadable") from None
 
 
 def required_by(data):
@@ -90,8 +95,8 @@ def required_by(data):
     if data is None:
         return False
     try:
-        found = tomllib.loads(data.decode("utf-8"))
-    except (UnicodeDecodeError, tomllib.TOMLDecodeError):
+        found = tomllib.loads(lists.text(data))
+    except (UnicodeDecodeError, tomllib.TOMLDecodeError, RecursionError):  # nested past the parser's limit: R-05
         raise Stop(f"kit: {CONFIGURATION}: not TOML") from None
     if set(found) - {"private_terms"}:
         raise Stop(f"kit: {CONFIGURATION}: a key other than private_terms")
@@ -157,13 +162,13 @@ def content_of(entry, searcher):
     return text, hits, why
 
 
-def check(entry, searcher, exceptions):
-    """One file's output lines, its number of findings, and 1 if it went to review."""
+def check(entry, searcher, exceptions, named):
+    """One file's output lines, its number of findings, and 1 if it went to review; `named` is the exceptions' index."""
     hits, why = searcher.search(entry.path, "path", entry.path)
     if why:  # a path not searched is never printed
         what = f"search passed {engine.TIMEOUT:g} s" if why == "time" else "search failed"
         return [f"[a path whose {what}]: review: its path's {what}; rename it"], 0, 1
-    hits = [hit for hit in hits if not excepted(exceptions, entry.path, hit.type, entry.path[hit.start:hit.end])]
+    hits = [hit for hit in hits if not excepted(named, entry.path, hit.type, entry.path[hit.start:hit.end])]
     shown = show(redact_path(entry.path, hits))
     found = [Finding("path", shown, None, tuple(sorted({hit.type for hit in hits})))] if hits else []
     if entry.content:
@@ -172,9 +177,9 @@ def check(entry, searcher, exceptions):
             text, hits, why = "", [], None  # a whole-file exception: the file passes unread
         if why:
             return [str(f) for f in found] + [review_line(shown, why)], len(found), 1
-        if entry.path == identities.FILE:  # the list's own lines pass the e-mail rule and the terms (decision 66)
+        if identities.is_list(entry.path):  # the list's own lines pass the e-mail rule and the terms (decision 66)
             hits = identities.excepted(hits, identities.spans(text))
-        found += content_findings(shown, text, [hit for hit in hits if not excepted(exceptions, entry.path, hit.type, text[hit.start:hit.end])])
+        found += content_findings(shown, text, [hit for hit in hits if not excepted(named, entry.path, hit.type, text[hit.start:hit.end])])
     return [str(f) for f in found], len(found), 0
 
 
@@ -198,6 +203,21 @@ def main(argv=None, detectors=None):
     hook.add_argument("name", choices=install.NAMES)
     hook.add_argument("arguments", nargs="*", help="the hook's own, from Git")
     args = parser.parse_args(argv)
+    try:
+        return run(args, detectors)
+    except Stop as stop:
+        print(stop.args[0], file=sys.stderr)
+    except gitindex.GitMissing:
+        print(GIT_MISSING, file=sys.stderr)
+    except gitindex.GitError as error:
+        print(GIT_FAILED.format(error.args[0]), file=sys.stderr)
+    except Exception as error:  # the root of the family (decision 69): any error that escapes a mode, one fixed line
+        print(UNEXPECTED.format(args.mode, type(error).__name__), file=sys.stderr)
+    return CONFIG
+
+
+def run(args, detectors):
+    """The mode the arguments name; an error that escapes it is main's."""
     if args.mode == "install":
         return install.install()
     if args.mode == "status":
@@ -211,15 +231,7 @@ def main(argv=None, detectors=None):
     if not detectors:
         print("kit: no rule to check with: a run with no rule is never clean", file=sys.stderr)
         return CONFIG
-    try:
-        return message(args, list(detectors)) if args.mode == "message" else files(args, list(detectors))
-    except Stop as stop:
-        print(stop.args[0], file=sys.stderr)
-    except gitindex.GitMissing:
-        print(GIT_MISSING, file=sys.stderr)
-    except gitindex.GitError as error:
-        print(GIT_FAILED.format(error.args[0]), file=sys.stderr)
-    return CONFIG
+    return message(args, list(detectors)) if args.mode == "message" else files(args, list(detectors))
 
 
 def files(args, detectors):
@@ -235,6 +247,7 @@ def files(args, detectors):
         exceptions = load(listed)
     except Malformed as error:
         raise Stop(f"kit: {FILE}: {error}") from None
+    named = index(exceptions)
     required = required_by(configuration)
     people = listed_in(gitindex.indexed(root, identities.FILE)) if root else None
     rule, off, review = terms_of(args, required)
@@ -244,7 +257,7 @@ def files(args, detectors):
     lines, findings, reviews = ([review], 0, 1) if review else ([], 0, 0)
     with Engine(detectors + ([rule] if rule else [])) as searcher:
         for entry in entries:
-            out, found, review_ = check(entry, searcher, exceptions)
+            out, found, review_ = check(entry, searcher, exceptions, named)
             lines, findings, reviews = lines + out, findings + found, reviews + review_
     for role, ident in who:  # never printed: only the role (PLAN.md, 2.4)
         if ident not in people:
@@ -271,7 +284,9 @@ def message(args, detectors):
     text = decode(data)
     if text is None:
         return summary(lines + ["message: review: binary; write the message as text"], 0, reviews + 1, "the message")
-    found = identities.trailers(text, gitindex.parsed_trailers(root, text))
+    found, unplaced = identities.trailers(text, gitindex.parsed_trailers(root, text))
+    if unplaced:  # a trailer that Git reads and the kit cannot place goes to review, never away (decision 69)
+        lines, reviews = lines + [UNPLACED], reviews + 1
     with Engine(detectors + ([rule] if rule else [])) as searcher:
         hits, why = searcher.search(text, "message", "")
     if why:

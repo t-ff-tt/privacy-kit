@@ -9,6 +9,9 @@ import hashlib
 import json
 import re
 
+from privacy_kit import lists
+from privacy_kit.terms import TYPE as TERM
+
 FILE = ".privacy-kit/exceptions.json"
 KEYS = {"path", "type", "sha256", "reason"}
 SHA256 = re.compile("[0-9a-f]{64}")
@@ -23,7 +26,7 @@ def load(data):
     if data is None:
         return []
     try:
-        items = json.loads(data)
+        items = json.loads(lists.text(data))
     except (ValueError, RecursionError):
         raise Malformed("not JSON") from None
     if not isinstance(items, list):
@@ -37,6 +40,8 @@ def load(data):
             raise Malformed(f"exception {number}: each value must be a non-empty string")
         if not SHA256.fullmatch(item["sha256"]):
             raise Malformed(f"exception {number}: its sha256 is not 64 lowercase hexadecimal digits")
+        if item["type"] == TERM:  # a short term's hash breaks by dictionary: never committed (PLAN.md, 2.5; decision 69)
+            raise Malformed(f"exception {number}: of the type private_term, which no exception lifts (PLAN.md, 2.5)")
     return items
 
 
@@ -44,10 +49,15 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def excepted(exceptions, path, kind, excerpt):
-    """Whether an exception names this excerpt, of this type, in this file (its UTF-8 bytes)."""
-    wanted = digest(excerpt.encode("utf-8", "surrogateescape"))
-    return any(e["path"] == path and e["type"] == kind and e["sha256"] == wanted for e in exceptions)
+def index(exceptions):
+    """The exceptions by what they name, (path, type, sha256), so that a hit's check never grows with the list's length
+    (decision 69)."""
+    return frozenset((e["path"], e["type"], e["sha256"]) for e in exceptions)
+
+
+def excepted(named, path, kind, excerpt):
+    """Whether an exception names this excerpt, of this type, in this file (its UTF-8 bytes); `named` is the list's index."""
+    return (path, kind, digest(excerpt.encode("utf-8", "surrogateescape"))) in named
 
 
 def lifts_review(exceptions, path, read):

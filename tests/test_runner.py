@@ -77,3 +77,35 @@ def test_each_place_is_read_back_as_the_planted_set_expects():  # RN1 of P6's ex
 def test_the_runner_always_names_its_terms_list():  # RN2 of P6's expectation: --terms with the case's list, or --no-private-terms
     from evaluation.runner import kit_flags
     assert (kit_flags(None), kit_flags("c3.terms")) == (["--no-private-terms"], ["--terms", "c3.terms"])
+
+
+# the runner's terms flag on every run (R-08, R-09; the expectation of P6, its note "The fixes", F5)
+
+def default_list(term):
+    """A fake default terms list in the suite's own home folder, which a run with no flag would read."""
+    import os
+    from pathlib import Path
+    path = Path(os.environ["HOME"], ".config", "privacy-kit", "private-terms.txt")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"{term}\n")
+
+
+def fake_term(name):
+    g = random.Random(f"P6:{name}")
+    return "".join(g.choice("bcdfghjklmnpqrstvwxz") for _ in range(7))
+
+
+def test_the_files_runner_names_its_terms_list():  # RN4 (R-09): run() passes --no-private-terms
+    t = fake_term("RN4")
+    default_list(t)
+    assert run([[("a.txt", f"{t}\n".encode())]]) == [{"outcome": "pass"}]
+
+
+def test_run_places_gives_its_flag_to_both_runs():  # RN5 (R-08): a case with no terms list, the default list in the home
+    from evaluation.runner import run_places
+    t = fake_term("RN5")
+    default_list(t)
+    case = {"files": [{"path": MaskedValue("path", "a.txt"), "data": MaskedValue("data", f"{t}\n".encode())}],
+            "message": MaskedValue("message", f"A subject\n\nsee {t} here\n"), "author": None, "committer": None, "tag": None,
+            "terms": None}
+    assert run_places([case]) == [{"outcome": "pass"}]

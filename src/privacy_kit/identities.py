@@ -6,7 +6,11 @@ gives them, with the list; the message mode, each identity trailer, as `git inte
 The comparison is exact, case included. The list's exact strings pass the e-mail rule and the private terms only inside the
 list's own lines and inside a listed trailer's value (`excepted`). Nothing here prints a name or an e-mail.
 """
+import bisect
+import posixpath
 import re
+
+from privacy_kit import lists
 
 FILE = ".privacy-kit/identities"
 LINE = re.compile(r"\S(?:[^<>\n]*\S)? +<[^<>\s]+>")
@@ -22,19 +26,37 @@ class Malformed(Exception):
     """A line of the list that is not an identity: its number, never its text."""
 
 
+def is_list(path):
+    """Whether a path, as typed or as the index names it, is the identities list (decision 69: `./` and the like)."""
+    return posixpath.normpath(path) == FILE
+
+
+def identity(line):
+    """The identity a line of the list holds, or None for a blank line or a comment: one function for the list and for its
+    exception (decision 69), so that a comment shaped like an identity is neither. A line's trailing carriage return is no
+    part of it. ValueError for any other line."""
+    line = line[:-1] if line.endswith("\r") else line
+    if not line.strip() or line.lstrip().startswith("#"):
+        return None
+    if not LINE.fullmatch(line):
+        raise ValueError
+    return line
+
+
 def parse(data):
-    """The list's identities, as written, from its bytes."""
+    """The list's identities, as written, from its bytes, by the one reader of the kit's text files."""
     try:
-        text = data.decode("utf-8")
+        text = lists.text(data)
     except UnicodeDecodeError:
         raise Malformed("is not UTF-8") from None
     found = set()
     for number, line in enumerate(text.split("\n"), 1):
-        if not line.strip() or line.strip().startswith("#"):
-            continue
-        if not LINE.fullmatch(line):
-            raise Malformed(f"line {number} is not Name <e-mail>")
-        found.add(line)
+        try:
+            held = identity(line)
+        except ValueError:
+            raise Malformed(f"line {number} is not Name <e-mail>") from None
+        if held is not None:
+            found.add(held)
     return found
 
 
@@ -42,15 +64,28 @@ def spans(text):
     """Where the well-formed identity lines of the list's own text stand: the spans its exception covers."""
     found, at = [], 0
     for line in text.split("\n"):
-        if LINE.fullmatch(line):
-            found.append((at, at + len(line)))
+        try:
+            held = identity(line)
+        except ValueError:
+            held = None
+        if held is not None:
+            found.append((at, at + len(held)))
         at += len(line) + 1
     return found
 
 
 def excepted(hits, covered):
-    """The hits left once those of the e-mail and the terms' types inside a covered span are taken out."""
-    return [hit for hit in hits if not (hit.type in EXCEPTED and any(start <= hit.start and hit.end <= end for start, end in covered))]
+    """The hits left once those of the e-mail and the terms' types inside a covered span are taken out. The spans lie apart,
+    so a hit's one candidate is found by bisection, and the work never grows with the list's length (decision 69)."""
+    covered = sorted(covered)
+    starts = [start for start, _ in covered]
+    kept = []
+    for hit in hits:
+        at = bisect.bisect_right(starts, hit.start) - 1
+        if hit.type in EXCEPTED and at >= 0 and hit.end <= covered[at][1]:
+            continue
+        kept.append(hit)
+    return kept
 
 
 def undated(ident):
@@ -60,13 +95,15 @@ def undated(ident):
 
 
 def trailers(message, parsed):
-    """Each identity trailer of the message: (its line's number, from 1, its value, the value's span in the message). The
-    trailers are Git's (`parsed`, the lines of `git interpret-trailers --parse`), each found back at its line, from the end."""
+    """Each identity trailer of the message, and how many identity trailers Git reads that the kit cannot place. A trailer
+    found is (its line's number, from 1, its value, the value's span in the message, over its continuation lines when Git
+    folds it). The trailers are Git's (`parsed`, the lines of `git interpret-trailers --parse --no-divider`), each found back
+    at its line, from the end; an identity trailer not found back is counted, never dropped in silence (decision 69)."""
     lines, starts, at = message.split("\n"), [], 0
     for line in lines:
         starts.append(at)
         at += len(line) + 1
-    found, last = [], len(lines)
+    found, unplaced, last = [], 0, len(lines)
     for item in reversed([TRAILER.fullmatch(line) for line in parsed if TRAILER.fullmatch(line)]):
         key, value = item.group(1).lower(), item.group(2).strip()
         for n in range(last - 1, -1, -1):
@@ -75,6 +112,13 @@ def trailers(message, parsed):
                 last = n
                 if key in KEYS:
                     begin = starts[n] + line.start(2)
-                    found.append((n + 1, value, (begin, begin + len(line.group(2).rstrip()))))
+                    end = begin + len(line.group(2).rstrip())
+                    for k in range(n + 1, len(lines)):  # a folded trailer's continuation lines start with a space or a tab
+                        if lines[k][:1] not in (" ", "\t") or not lines[k].strip():
+                            break
+                        end = starts[k] + len(lines[k].rstrip())
+                    found.append((n + 1, value, (begin, end)))
                 break
-    return sorted(found)
+        else:
+            unplaced += key in KEYS
+    return sorted(found), unplaced

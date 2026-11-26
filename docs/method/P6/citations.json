@@ -194,5 +194,229 @@
   "file": "docs/method/expectations/P6.md",
   "line": 49,
   "excerpt": "91 cases, by a script of these tables: 21 happy, 34 edge, 30 negative and 6 adversarial"
+ },
+ {
+  "id": "C-29",
+  "type": "repository",
+  "file": "docs/method/P6/red-fixes.txt",
+  "line": 116,
+  "excerpt": "36 failed, 20 passed"
+ },
+ {
+  "id": "C-30",
+  "type": "repository",
+  "file": "docs/method/P6/red-fixes.txt",
+  "line": 4,
+  "excerpt": "4n: 9.92 s, exit 0, review lines 0; growth 13.4"
+ },
+ {
+  "id": "C-31",
+  "type": "repository",
+  "file": "docs/method/P6/red-fixes.txt",
+  "line": 4,
+  "excerpt": "growth 12.7"
+ },
+ {
+  "id": "C-32",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 5,
+  "excerpt": "934 passed in 313.80s"
+ },
+ {
+  "id": "C-33",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 9,
+  "excerpt": "tests run: 934; tests still passing: 0"
+ },
+ {
+  "id": "C-34",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 17,
+  "excerpt": "frozen: 5 files; all match"
+ },
+ {
+  "id": "C-35",
+  "type": "repository",
+  "file": "docs/method/P6/mutants-fixes.txt",
+  "line": 32,
+  "excerpt": "mutants: 30; killed by their case: 29"
+ },
+ {
+  "id": "C-36",
+  "type": "repository",
+  "file": "docs/method/P6/mutants-fixes.txt",
+  "line": 17,
+  "excerpt": "reader-crlf-kept: survived"
+ },
+ {
+  "id": "C-37",
+  "type": "repository",
+  "file": "docs/method/P6/mutants-fixes-reasons.txt",
+  "line": 32,
+  "excerpt": "mutants: 30; each at an assertion of its own case: 30"
+ },
+ {
+  "id": "C-38",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 187,
+  "excerpt": "mutants: 562; killed by their case: 560"
+ },
+ {
+  "id": "C-39",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 185,
+  "excerpt": "pytest-long-tracebacks: survived"
+ },
+ {
+  "id": "C-40",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 186,
+  "excerpt": "identity-malformed-skipped: error (the mutant does not compile)"
+ },
+ {
+  "id": "C-41",
+  "type": "repository",
+  "file": "docs/method/P6/mutants-fixes-two.txt",
+  "line": 8,
+  "excerpt": "mutants: 2; each at an assertion of its own case: 2"
+ },
+ {
+  "id": "C-42",
+  "type": "repository",
+  "file": "docs/method/P6/mutants-fixes-two.txt",
+  "line": 18,
+  "excerpt": "mutants: 6; killed by their case: 6"
+ },
+ {
+  "id": "C-43",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 44,
+  "excerpt": "tests: 481 before, 505 after"
+ },
+ {
+  "id": "C-44",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 27,
+  "excerpt": "tests: 403 before, 505 after"
+ },
+ {
+  "id": "C-45",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 223,
+  "excerpt": "the fixes, against 8fd557f: 698 lines added"
+ },
+ {
+  "id": "C-46",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 222,
+  "excerpt": "P6, against 75cc3a1: 2212 lines added"
+ },
+ {
+  "id": "C-47",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 114,
+  "excerpt": "kit, without_word: the clean set: 26 files; hits: 0"
+ },
+ {
+  "id": "C-48",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 151,
+  "excerpt": "kit: clean: 266 files"
+ },
+ {
+  "id": "C-49",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 155,
+  "excerpt": "email alone: 0 hits in 0 files"
+ },
+ {
+  "id": "C-50",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 164,
+  "excerpt": "a commit of 10 files: 0.379 s"
+ },
+ {
+  "id": "C-51",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 165,
+  "excerpt": "a commit of 1000 files: 4.653 s"
+ },
+ {
+  "id": "C-52",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 166,
+  "excerpt": "the trap: 2.176 s, exit 3"
+ },
+ {
+  "id": "C-53",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 170,
+  "excerpt": "the installed hook: 0.351 s, exit 0"
+ },
+ {
+  "id": "C-54",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 171,
+  "excerpt": "timing: 7 measures; within their limits: 7"
+ },
+ {
+  "id": "C-55",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 208,
+  "excerpt": "934 passed in 315.01s"
+ },
+ {
+  "id": "C-56",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 228,
+  "excerpt": "PF7: n 6795; n: 0.13 s, exit 0; 4n: 0.41 s"
+ },
+ {
+  "id": "C-57",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 228,
+  "excerpt": "growth 3.1"
+ },
+ {
+  "id": "C-58",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 229,
+  "excerpt": "PF8: n 2000; n: 0.07 s, exit 1; 4n: 0.14 s"
+ },
+ {
+  "id": "C-59",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance-fixes.txt",
+  "line": 229,
+  "excerpt": "growth 2.1"
+ },
+ {
+  "id": "C-60",
+  "type": "repository",
+  "file": "docs/method/expectations/P6.md",
+  "line": 360,
+  "excerpt": "**F9. Case ignored letter by letter**"
  }
 ]

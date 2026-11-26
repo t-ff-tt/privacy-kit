@@ -10,7 +10,7 @@ a word (decision 56's function, one source). A term is never printed, nor its le
 import re
 from pathlib import Path
 
-from privacy_kit import personal
+from privacy_kit import lists, personal
 from privacy_kit.findings import Hit
 
 TYPE = "private_term"
@@ -25,7 +25,7 @@ def parse(data):
     """The list's terms from its bytes, each as (its folded text, whether it is a whole word); UnicodeDecodeError when the
     bytes are not UTF-8, which the caller takes as unreadable."""
     found = []
-    for line in data.decode("utf-8").splitlines():
+    for line in lists.text(data).split("\n"):  # the reader turns each CRLF into a line feed: one rule for the line ends
         line = line.strip()
         if not line or line.startswith("#"):
             continue
@@ -47,8 +47,11 @@ class PrivateTerms:
         folded, origin = personal.fold(text)
         hits = []
         for term, whole in self.terms:
-            for m in re.finditer(re.escape(term), folded, re.IGNORECASE):
-                start, end = m.span()
+            # a word: term from every start, so that an occurrence that is no whole word never hides an overlapping one
+            # that is (decision 69); a substring term keeps one hit per match
+            pattern = f"(?=({re.escape(term)}))" if whole else re.escape(term)
+            for m in re.finditer(pattern, folded, re.IGNORECASE):
+                start, end = m.span(1) if whole else m.span()
                 if whole and not (personal.edge(folded, start) and personal.edge(folded, end)):
                     continue
                 hits.append(Hit(start, end, TYPE) if origin is None else Hit(origin[start], origin[end - 1] + 1, TYPE))

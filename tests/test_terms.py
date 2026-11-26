@@ -385,3 +385,51 @@ def test_the_suite_runs_in_the_tests_own_folder(own_folder):  # HM4: never in th
     root = Path(__file__).resolve().parent.parent
     assert (Path.cwd() == own_folder, Path.cwd() != root, root not in Path.cwd().parents,
             cli.required_by(cli.list_on_disk(cli.CONFIGURATION))) == (True, True, True, False)  # the scan mode reads none here
+
+
+# the fixes of the blind reviewer's and the review tool's findings (the expectation of P6, its note "The fixes"; decision 69)
+
+
+def test_an_exception_never_lifts_a_term(here, capsys):  # EX-T1 (R-01): an exception of the type private_term is refused
+    import hashlib
+    import json
+    t = term("EX-T1")
+    write(".privacy-kit/exceptions.json", json.dumps([
+        {"path": "a.txt", "type": "private_term", "sha256": hashlib.sha256(t.encode()).hexdigest(), "reason": "EX-T1"},
+        {"path": f"{t}.md", "type": "private_term", "sha256": hashlib.sha256(t.encode()).hexdigest(), "reason": "EX-T1"}]))
+    code, out, err = scan(capsys, [("a.txt", f"one\n{t} here\n"), (f"{t}.md", "one\n")], f"{t}\n")
+    assert (code, out, err, t in "\n".join(out + err)) == (
+        4, [], ["kit: .privacy-kit/exceptions.json: exception 1: of the type private_term, which no exception lifts (PLAN.md, 2.5)"], False)
+
+
+def bordered(name):
+    """A fake term whose first and last letters are alike, so that its occurrences can overlap."""
+    t = term(name, 5)
+    return t + t[0]
+
+
+def test_a_whole_word_is_found_behind_an_overlapping_occurrence(here, capsys):  # PT26 (the tool's second)
+    t = bordered("PT26")
+    glued = "z" + t[:-1] + t.capitalize()  # the first occurrence, glued to the letter before it, overlaps the camelCase one
+    code, out, _ = scan(capsys, [("a.txt", f"see {glued} here\n"), (f"{glued}.md", "one\n")], f"word:{t}\n")
+    assert (code, out) == (1, found("a.txt:1: private_term", f"z{t[:-1]}[private_term].md: in the path: private_term"))
+    from privacy_kit import terms
+    assert [(hit.start, hit.end) for hit in terms.PrivateTerms(terms.parse(f"word:{t}\n".encode()))(f"see {glued}", "message", "")] == [
+        (4 + len(t), 4 + 2 * len(t))]
+
+
+def test_the_search_from_every_start_is_linear(here, capsys):  # PT27, PF6's hostile class for the search from every start
+    from privacy_kit import engine, terms
+    left, right = term("PT27-a", 1), term("PT27-b", 1)
+    t = left + right + left  # occurrences that overlap at every second letter
+    write("list.txt", f"word:{t}\n")
+    detector = terms.PrivateTerms(terms.parse(Path("list.txt").read_bytes()))
+    unit = left + right
+    n = (engine.SIZE_LIMIT - 4096) // len(unit) // 4
+    write("a.txt", unit * 4 * n + "\n")  # one word of 4n overlapping starts, none a whole word but the run's own ends
+    start = time.perf_counter()
+    code = main(["--terms", "list.txt", "scan", "a.txt"])
+    gate = time.perf_counter() - start
+    out = capsys.readouterr().out.splitlines()
+    small, large = costs(detector, unit * n + "\n"), costs(detector, unit * 4 * n + "\n")
+    assert (gate <= GATE, code, [line for line in out if ": review: " in line], large[0] / small[0] <= GROWTH) == (True, 0, [], True)

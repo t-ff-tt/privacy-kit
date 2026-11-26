@@ -1,0 +1,229 @@
+# P6's fixes: the acceptance, its first part, from 2026-11-26 19:49:47, by date, on the staged tree 1b65bfd8fdbf73efee2eb3f848e8e4c5bc4c9e3d (git write-tree), the fixes' files staged by their exact paths
+
+### A1. The suite, with its time: .venv/bin/python -m pytest -q -p no:cacheprovider
+......................................................................   [100%]
+934 passed in 313.80s (0:05:13)
+exit: 0
+
+### A2. No test passes with every imported function returning None: .venv/bin/python tools/none_check.py
+functions rewritten: 219; tests run: 934; tests still passing: 0
+exit: 0
+
+### A3. The masked value's proof: .venv/bin/python tools/masked_proof.py
+PASS
+exit: 0
+
+### A4. The freeze, with no re-freeze: .venv/bin/python tools/freeze.py --check, and shasum -a 256 -c evaluation/frozen.sha256
+frozen: 5 files; all match
+exit: 0
+evaluation/clean.py: OK
+evaluation/digits.py: OK
+evaluation/filler.py: OK
+evaluation/masked.py: OK
+evaluation/planted.py: OK
+exit: 0
+
+### A5. The check of deleted tests, from f25cbc8 (P6's start) to 1b65bfd8fdbf73efee2eb3f848e8e4c5bc4c9e3d, and from 8fd557f (the step's commit) to it
+tests: 403 before, 505 after
+changed: tests/test_commit.py::test_before_the_first_commit (assertions 1 -> 1, lines 3 -> 4)
+changed: tests/test_counts.py::test_counts_with_the_kit (assertions 3 -> 3, lines 15 -> 20)
+changed: tests/test_exceptions.py::test_the_commit_mode_reads_the_list_from_the_index (assertions 1 -> 1, lines 10 -> 11)
+changed: tests/test_exceptions.py::test_the_list_itself_is_searched (assertions 1 -> 1, lines 10 -> 11)
+changed: tests/test_install.py::test_a_commit_and_a_push_go_through_the_hooks (assertions 2 -> 2, lines 7 -> 7)
+changed: tests/test_install.py::test_a_privacy_kit_at_the_root_is_not_run (assertions 1 -> 1, lines 5 -> 5)
+changed: tests/test_install.py::test_a_python_path_with_a_space_and_a_quote (assertions 1 -> 1, lines 5 -> 5)
+changed: tests/test_install.py::test_each_hook_says_it_checks_nothing_yet (assertions 1 -> 1, lines 3 -> 3)
+changed: tests/test_install.py::test_pythonpath_is_not_read (assertions 1 -> 1, lines 6 -> 6)
+changed: tests/test_install.py::test_the_entry_point_runs_main_only_as_main (assertions 3 -> 3, lines 11 -> 11)
+changed: tests/test_install.py::test_the_mark_holds_whatever_the_rules (assertions 1 -> 1, lines 7 -> 7)
+changed: tests/test_install.py::test_the_pre_commit_hook_blocks_a_secret (assertions 2 -> 2, lines 7 -> 7)
+changed: tests/test_install.py::test_the_worktrees_share_the_hooks (assertions 3 -> 3, lines 9 -> 9)
+changed: tests/test_personal.py::test_commit_reads_the_whole_csv (assertions 1 -> 1, lines 10 -> 13)
+changed: tests/test_timing.py::test_timing_runs_the_kits_rules (assertions 1 -> 1, lines 6 -> 7)
+exit: 0
+tests: 481 before, 505 after
+exit: 0
+
+### A6. The size, outside docs/, lines added: the step against 75cc3a1 (the expectation's last commit), and the fixes against 8fd557f
+82	1	evaluation/runner.py
+176	38	src/privacy_kit/cli.py
+15	5	src/privacy_kit/exceptions.py
+37	4	src/privacy_kit/gitindex.py
+124	0	src/privacy_kit/identities.py
+13	0	src/privacy_kit/lists.py
+3	1	src/privacy_kit/rules.py
+75	0	src/privacy_kit/terms.py
+21	0	tests/conftest.py
+21	0	tests/repos.py
+3	0	tests/test_commit.py
+20	5	tests/test_counts.py
+127	0	tests/test_errors.py
+12	2	tests/test_exceptions.py
+368	0	tests/test_identities.py
+98	13	tests/test_install.py
+156	0	tests/test_lists.py
+5	1	tests/test_personal.py
+97	0	tests/test_rules.py
+56	0	tests/test_runner.py
+435	0	tests/test_terms.py
+2	1	tests/test_timing.py
+7	0	tests/test_tools.py
+21	9	tools/counts.py
+169	15	tools/mutants.json
+10	6	tools/mutants.py
+50	18	tools/timing.py
+P6, against 75cc3a1: 2203 lines added, 119 deleted, in 27 files; the expectation 1,165 to 1,983, the fixes 490 to 730 (estimate); the ceiling 2,974
+the fixes, against 8fd557f: 688 lines added, 60 deleted, in 14 files; the estimate 490 to 730
+
+### A7. The kit on both sets, by the runner of the places that are not a file, in both branches: .venv/bin/python tools/counts.py --kit
+seed: 2026
+the freeze: evaluation/frozen.sha256, sha256 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e; it holds
+planted: 191 cases, 7 near misses; their bytes' sha256 2b6e0e063b872e80f566eae2ff0a8cfb73c6a26db23a3643519f7730ec287360
+clean: 26 files, 288 traps; their bytes' sha256 2d4e7c09f463eb6b7597f507d852120f09d5680982504abe953f7779c3939210
+kit, planted bare_11_digits content, without_word: 13 of 13 as expected
+kit, planted bare_11_digits message, without_word: 1 of 1 as expected
+kit, planted bare_11_digits path, without_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, without_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, without_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, without_word: 1 of 1 as expected
+kit, planted cpf content, without_word: 11 of 11 as expected
+kit, planted cpf message, without_word: 1 of 1 as expected
+kit, planted email content, without_word: 12 of 12 as expected
+kit, planted email message, without_word: 2 of 2 as expected
+kit, planted email path, without_word: 1 of 1 as expected
+kit, planted env_file path, without_word: 10 of 10 as expected
+kit, planted home_path content, without_word: 12 of 12 as expected
+kit, planted home_path message, without_word: 1 of 1 as expected
+kit, planted identity author, without_word: 3 of 3 as expected
+kit, planted identity committer, without_word: 3 of 3 as expected
+kit, planted identity trailer, without_word: 4 of 4 as expected
+kit, planted password_assignment content, without_word: 12 of 12 as expected
+kit, planted phone content, without_word: 13 of 13 as expected
+kit, planted phone message, without_word: 2 of 2 as expected
+kit, planted private_key content, without_word: 16 of 16 as expected
+kit, planted private_term content, without_word: 5 of 5 as expected
+kit, planted private_term message, without_word: 3 of 3 as expected
+kit, planted private_term path, without_word: 3 of 3 as expected
+kit, planted token content, without_word: 14 of 14 as expected
+kit, planted token message, without_word: 2 of 2 as expected
+kit, planted url_credentials content, without_word: 10 of 10 as expected
+kit, planted url_credentials message, without_word: 2 of 2 as expected
+kit, without_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, without_word: the tag's places, P7's: 4; with a finding of the kit's types: 0
+kit, without_word: the clean set: 26 files; hits: 0
+kit, planted bare_11_digits content, with_word: 13 of 13 as expected
+kit, planted bare_11_digits message, with_word: 1 of 1 as expected
+kit, planted bare_11_digits path, with_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, with_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, with_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, with_word: 1 of 1 as expected
+kit, planted cpf content, with_word: 11 of 11 as expected
+kit, planted cpf message, with_word: 1 of 1 as expected
+kit, planted email content, with_word: 12 of 12 as expected
+kit, planted email message, with_word: 2 of 2 as expected
+kit, planted email path, with_word: 1 of 1 as expected
+kit, planted env_file path, with_word: 10 of 10 as expected
+kit, planted home_path content, with_word: 12 of 12 as expected
+kit, planted home_path message, with_word: 1 of 1 as expected
+kit, planted identity author, with_word: 3 of 3 as expected
+kit, planted identity committer, with_word: 3 of 3 as expected
+kit, planted identity trailer, with_word: 4 of 4 as expected
+kit, planted password_assignment content, with_word: 12 of 12 as expected
+kit, planted phone content, with_word: 13 of 13 as expected
+kit, planted phone message, with_word: 2 of 2 as expected
+kit, planted private_key content, with_word: 16 of 16 as expected
+kit, planted private_term content, with_word: 5 of 5 as expected
+kit, planted private_term message, with_word: 3 of 3 as expected
+kit, planted private_term path, with_word: 3 of 3 as expected
+kit, planted token content, with_word: 14 of 14 as expected
+kit, planted token message, with_word: 2 of 2 as expected
+kit, planted url_credentials content, with_word: 10 of 10 as expected
+kit, planted url_credentials message, with_word: 2 of 2 as expected
+kit, with_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, with_word: the tag's places, P7's: 4; with a finding of the kit's types: 0
+kit, with_word: the clean set: 26 files; hits: 0
+exit: 0
+
+### A8. The kit on its own repository, with --no-private-terms: kit scan, with the working tree's code, on every file the index holds
+kit: private terms: off: --no-private-terms
+kit: clean: 266 files
+exit: 0
+
+### A9. The kit's e-mail rule alone, in process and with no terms, its own code, on every file the repository tracks
+email alone: 0 hits in 0 files, of the files the repository tracks
+exit: 0
+
+### A10. Every mutant's excerpt once, and no id repeated (excerpts_once.py)
+mutants: 562; ids repeated: 0; excerpts not occurring once: 0
+exit: 0
+
+### A11. The limits of 2.3, with the terms' rule and a fake list of 25 terms: .venv/bin/python tools/timing.py --python <a venv's python>
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.379 s, exit 0; limit 1 s: within
+a commit of 1000 files: 4.653 s, exit 0; limit 10 s: within
+the trap: 2.176 s, exit 3; limit 5 s: within
+the largest file: 189228 bytes, of 270; limit 1048576 bytes: within
+the slowest search: 0.098 s, in this process; limit 2 s: within
+a dense file: 0.688 s, exit 1, 17000 findings; limit 10 s: within
+the installed hook: 0.351 s, exit 0; limit 1 s: within
+timing: 7 measures; within their limits: 7
+exit: 0
+
+### A12. The fixes' 21 new mutants and the 9 they moved (mutants-fixes.txt), each killed at an assertion of its own case (mutants-fixes-reasons.txt); reader-crlf-kept, which survived the first run, killed by RD5 (the reader's own contract)
+reader-crlf-kept: survived
+mutants: 30; killed by their case: 29
+mutants' exit: 1
+mutants: 30; each at an assertion of its own case: 30
+
+# P6's fixes: the acceptance's first part ended at 2026-11-26 19:57:44, by date
+
+# P6's fixes: the acceptance, its second part, from 2026-11-26 19:58:06, by date, on the staged tree 1b65bfd8fdbf73efee2eb3f848e8e4c5bc4c9e3d (git write-tree)
+
+### B1. The whole list of mutants, each in a copy of its own (decision 51), each copy's suite in a home folder of its own: .venv/bin/python tools/mutants.py
+pytest-long-tracebacks: survived
+identity-malformed-skipped: error (the mutant does not compile)
+mutants: 562; killed by their case: 560
+reader-crlf-kept: killed
+exit: 1
+
+# P6's fixes: the acceptance's second part ended at 2026-11-26 20:20:31, by date
+
+# P6's fixes: the acceptance, its third part, from 2026-11-26 20:32:51, by date, on the staged tree 5b9a63b9bed3ebe78d7ebcd960d8c6ad9d349e70 (git write-tree)
+
+### C1. The whole list's two findings, after their fix (mutants-fixes-two.txt): the two, and every mutant whose case or file is the proof's
+pytest-long-tracebacks: killed
+identity-malformed-skipped: killed
+mutants: 2; killed by their case: 2
+mutants' exit: 0
+pytest-long-tracebacks: exit 1; tests/test_proof.py:16: AssertionError
+identity-malformed-skipped: exit 1; tests/test_identities.py:118: AssertionError
+mutants: 2; each at an assertion of its own case: 2
+pytest-long-tracebacks: killed
+mutants: 6; killed by their case: 6
+mutants' exit: 0
+
+### C2. The suite on this tree, with its time
+934 passed in 315.01s (0:05:15)
+exit: 0
+
+### C3. The masked value's proof, and every mutant's excerpt once
+PASS
+exit: 0
+mutants: 562; ids repeated: 0; excerpts not occurring once: 0
+exit: 0
+
+### C4. The check of deleted tests, from 8fd557f (the step's commit) to 5b9a63b9bed3ebe78d7ebcd960d8c6ad9d349e70
+tests: 481 before, 505 after
+exit: 0
+
+### C5. The size, outside docs/, lines added: the step against 75cc3a1, and the fixes against 8fd557f
+P6, against 75cc3a1: 2212 lines added, 135 deleted, in 28 files; the expectation 1,165 to 1,983; the ceiling 2,974
+the fixes, against 8fd557f: 698 lines added, 77 deleted, in 15 files; the estimate 490 to 730
+
+# P6's fixes: the acceptance's third part ended at 2026-11-26 20:38:09, by date
+
+### C6. PF7's and PF8's measures after the fixes, on the same code, numbers only (the session notes' s2_pf78_probe.py, run at 19:2x; its output as it printed it)
+PF7: n 6795; n: 0.13 s, exit 0; 4n: 0.41 s, exit 0, review lines 0; growth 3.1
+PF8: n 2000; n: 0.07 s, exit 1; 4n: 0.14 s, exit 1, review lines 0; growth 2.1

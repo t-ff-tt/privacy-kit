@@ -1,0 +1,34 @@
+# P6's fixes: the 21 new mutants and the 9 moved, each killed at an assertion of its own case? From 2026-11-26 19:47:58, by date
+exceptions-term-allowed: exit 1; tests/test_terms.py:401: AssertionError
+identity-comment-excepted: exit 1; tests/test_identities.py:320: AssertionError
+identity-crlf-kept: exit 1; tests/test_identities.py:330: AssertionError
+identity-path-spelled: exit 1; tests/test_identities.py:336: AssertionError
+terms-word-no-overlap: exit 1; tests/test_terms.py:415: AssertionError
+reader-bom-kept: exit 1; tests/test_lists.py:102: AssertionError
+reader-crlf-kept: exit 1; tests/test_lists.py:156: AssertionError
+terms-own-decode: exit 1; tests/test_lists.py:134: AssertionError
+runner-files-no-flag: exit 1; tests/test_runner.py:101: AssertionError
+runner-places-commit-no-flag: exit 1; tests/test_runner.py:111: AssertionError
+runner-places-message-no-flag: exit 1; tests/test_runner.py:111: AssertionError
+root-handler-off: exit 1; tests/test_errors.py:116: AssertionError
+root-handler-message: exit 1; tests/test_errors.py:116: AssertionError
+scan-list-unnamed: exit 1; tests/test_errors.py:127: AssertionError
+toml-deep-uncaught: exit 1; tests/test_errors.py:127: AssertionError
+trailers-divider: exit 1; tests/test_identities.py:347: AssertionError
+trailers-splitlines: exit 1; tests/test_identities.py:355: AssertionError
+trailers-unplaced-dropped: exit 1; tests/test_identities.py:361: AssertionError
+trailers-fold-first-line: exit 1; tests/test_identities.py:367: AssertionError
+identities-excepted-scan: exit 1; tests/test_rules.py:622: AssertionError
+exceptions-excepted-scan: exit 1; tests/test_rules.py:638: AssertionError
+exception-any-path: exit 1; tests/test_exceptions.py:55: AssertionError
+exception-any-type: exit 1; tests/test_exceptions.py:62: AssertionError
+exception-any-excerpt: exit 1; tests/test_exceptions.py:70: AssertionError
+exception-content-only: exit 1; tests/test_exceptions.py:77: AssertionError
+terms-case-off: exit 1; tests/test_terms.py:91: AssertionError
+terms-literal-regex: exit 1; tests/test_terms.py:250: AssertionError
+identity-comments-strict: exit 1; tests/test_identities.py:112: AssertionError
+identity-trailers-off: exit 1; tests/test_identities.py:156: AssertionError
+config-after-search: exit 1; tests/test_terms.py:323: AssertionError
+mutants: 30; each at an assertion of its own case: 30
+exit: 0
+# ended at 2026-11-26 19:49:24, by date

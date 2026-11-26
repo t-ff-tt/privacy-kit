@@ -87,6 +87,8 @@ def identity(root, who):
 
 
 def parsed_trailers(root, message):
-    """The message's trailers, as Git reads them: one `Key: value` a line."""
-    return git(root, "interpret-trailers", "--parse", data=message.encode("utf-8", "surrogateescape")).decode(
-        "utf-8", "surrogateescape").splitlines()
+    """The message's trailers, as Git reads a commit's message (`git log` reads past a line of three hyphens, so
+    `--no-divider`; decision 66, its note): one `Key: value` a line, split at the line feed alone, as Git splits them."""
+    out = git(root, "interpret-trailers", "--parse", "--no-divider", data=message.encode("utf-8", "surrogateescape")).decode(
+        "utf-8", "surrogateescape")
+    return out.split("\n")[:-1] if out.endswith("\n") else out.split("\n") if out else []

@@ -1,0 +1,20 @@
+# P6's fixes: the two mutants the whole list showed, after their fix, from 2026-11-26 20:21:42, by date
+pytest-long-tracebacks: killed
+identity-malformed-skipped: killed
+mutants: 2; killed by their case: 2
+mutants' exit: 0
+pytest-long-tracebacks: exit 1; tests/test_proof.py:16: AssertionError
+identity-malformed-skipped: exit 1; tests/test_identities.py:118: AssertionError
+mutants: 2; each at an assertion of its own case: 2
+exit: 0
+# ended at 2026-11-26 20:27:02, by date
+# P6's fixes: every mutant whose case or file is the masked value's proof, after its crash's door moved, from 2026-11-26 20:27:17, by date
+masked-repr-shows-value: killed
+masked-is-str: killed
+masked-pickles: killed
+pytest-rewrites-asserts: killed
+pytest-long-tracebacks: killed
+proof-without-control: killed
+mutants: 6; killed by their case: 6
+mutants' exit: 0
+# ended at 2026-11-26 20:32:37, by date
