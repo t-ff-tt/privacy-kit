@@ -1,0 +1,51 @@
+[
+ {
+  "id": "S-01",
+  "type": "repository",
+  "file": "docs/method/P5/review.md",
+  "line": 3,
+  "excerpt": "read the patch's hunks file by file and `src/privacy_kit/rules.py` and `tests/test_rules.py` whole"
+ },
+ {
+  "id": "S-02",
+  "type": "repository",
+  "file": "docs/method/P5/report.md",
+  "line": 75,
+  "excerpt": "read the patch's hunks file by file and the secrets' rules and their tests whole"
+ },
+ {
+  "id": "S-03",
+  "type": "repository",
+  "file": "docs/method/P5/report.md",
+  "line": 49,
+  "excerpt": "Twelve excerpts no longer occurred once: three since P5's first edits (the grouping by line, the counts' lines) and nine from the later changes"
+ },
+ {
+  "id": "S-04",
+  "type": "repository",
+  "file": "docs/STATUS.md",
+  "line": 7,
+  "excerpt": "485 mutants, each killed by its case, the 142 new each at an assertion of its own case"
+ },
+ {
+  "id": "S-05",
+  "type": "repository",
+  "file": "docs/method/P5/report.md",
+  "line": 37,
+  "excerpt": "the bare digits' verdict rests on rules these fixes did not touch"
+ },
+ {
+  "id": "S-06",
+  "type": "repository",
+  "file": "docs/method/P5/report.md",
+  "line": 86,
+  "excerpt": "The main session wrote the code and the records; no agent ran in the step."
+ },
+ {
+  "id": "S-07",
+  "type": "repository",
+  "file": "docs/STATUS.md",
+  "line": 3,
+  "excerpt": "Updated on 2026-11-25, at 20:49, by `date`, at P5's close, before its checker"
+ }
+]

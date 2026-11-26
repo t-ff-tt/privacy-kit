@@ -1,0 +1,10 @@
+# The checker's citations, checked by tools/citations.py on the tree it read, 0220e4c (a throwaway worktree), from 2026-11-25 21:06:43, by date; after its findings were taken, their excerpts no longer stand in the working tree
+S-01 (repository): ok
+S-02 (repository): ok
+S-03 (repository): ok
+S-04 (repository): ok
+S-05 (repository): ok
+S-06 (repository): ok
+S-07 (repository): ok
+citations: 7; ok: 7; failed: 0
+exit: 0

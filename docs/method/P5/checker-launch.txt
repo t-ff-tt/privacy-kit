@@ -1,0 +1,24 @@
+# P5: the session's checker's launch, from 2026-11-25 20:56:13, by date, on 0220e4c
+
+## The expected cost, from the bytes the brief lists, times the median of the checkers' measured ratios (decision 34, its note of 2026-11-25): a script of the orchestrator's (checker_cost.py, over checker_ratio.py)
+the brief: 6371 bytes
+the sessions' log (git log 9932793..HEAD): 5696 bytes
+the sessions' diff, less the outputs and the mutants' list: 293191 bytes
+the 18 recorded outputs of P5 but the acceptance, whole: 30661 bytes
+P4's close-checks.txt and checker-ratio.txt, whole: 9458 bytes
+the reviewer's return, review.json, whole: 15000 bytes
+the acceptance, less each killed mutant's line: 31483 bytes
+in all: 391860 bytes
+session-p0-checker.md: 123,777 tokens used, against an estimate's top of 91,000 tokens: 1.36 times
+session-p1-checker.md: 88,989 tokens used, against an estimate's top of 88,000 tokens: 1.01 times
+session-p1-generators-checker.md: 165,995 tokens used, against an estimate's top of 107,445 tokens: 1.54 times
+session-p1b-checker.md: 150,966 tokens used, against an estimate's top of 124,049 tokens: 1.22 times
+session-p1c-checker.md: 96,937 tokens used, against an estimate's top of 91,533 tokens: 1.06 times
+session-p2-checker.md: 166,272 tokens used, against an estimate's top of 127,207 tokens: 1.31 times
+session-p3-checker.md: 159,639 tokens used, against an estimate's top of 136,145 tokens: 1.17 times
+session-p4-checker.md: 184,207 tokens used, against an estimate's top of 131,368 tokens: 1.40 times
+checkers: 8; the median of their ratios: 1.262
+a brief of 391,860 bytes: by the line, 179,558 to 184,058 tokens; times the median, 226,610 to 232,289 tokens; the stop rule, 1.5 times that top: 348,433 tokens
+
+## The agent: one, Sonnet 5.5, effort high, passed explicitly; read only, in this repository; the ceiling 30 minutes, by date
+## The owner's /usage before the launch, read from the owner's screenshot: the 5-hour window at 12% (resetting at 23:50), the week (all models) at 2% (resetting on 2026-12-01 at 05:00), on the Max plan

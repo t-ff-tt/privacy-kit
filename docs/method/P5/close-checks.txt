@@ -52,3 +52,59 @@ the pace measured: 10 sessions over 4 days, 2026-11-22 to 2026-11-25, 2.5 a day;
 as information (decision 59), at 3 to 12 Pro points a session: 14 to 143 Pro points, 2.7% to 28.5% of a Max week in all
 this week's record only (decision 59): 35 Pro points before the move, and this session 0% of the Max week = 0 Pro points
 decision 44's trigger per session (11 Pro points, 2.2% of the Max week), by this session's reading: not past
+
+## 5. The session's checker's cost, by the same script over its transcript, against its launch's estimate (checker-launch.txt: 226,610 to 232,289 tokens)
+input_tokens: 92 tokens
+cache_creation_input_tokens: 243,495 tokens
+cache_read_input_tokens: 7,282,469 tokens
+output_tokens: 56,621 tokens
+assistant messages: 46; all four summed: 7,582,677 tokens
+the last message's four summed (the context at the end, as the agents' counts were read so far): 249,365 tokens
+tool calls: 48; from the first line to the last: 440 s
+the context at its end, 249,365 tokens, over the estimate's top, 232,289: 1.07 times; under the stop rule of 348,433, the launch's: True (computed by this note's script)
+
+## 6. The figures behind decision 55's note of 19:05 (a session's points and tokens over the same stretch), from the session notes' scripts, counts and times only
+### Where the closes' recorded totals sit in their transcripts (cumulative_at.py)
+the recorded total: 85,333,986 tokens; the whole transcript: 106,364,155 tokens, 24.6% more
+the running total first reaches it at 2026-11-24 21:36:57, with 223 messages, at 85,333,986 tokens; after that line, 21,030,169 tokens, to the last message at 22:47:35
+the recorded total: 86,036,707 tokens; the whole transcript: 110,009,228 tokens, 27.9% more
+the running total first reaches it at 2026-11-25 05:50:18, with 209 messages, at 86,036,707 tokens; after that line, 23,972,521 tokens, to the last message at 06:03:07
+### The account's main transcripts around P3 to P5, their first and last lines, local time (transcript_spans.py; one project folder in the account's configuration, ids left out; the last row is this session as the script read it, at 19:50)
+2026-11-24 19:23:12 to 2026-11-24 22:47:35
+2026-11-25 03:50:22 to 2026-11-25 06:03:07
+2026-11-25 14:42:19 to 2026-11-25 17:54:45
+2026-11-25 19:01:31 to 2026-11-25 19:49:03
+
+## 7. The code lines behind the projection's ratio, P5's against its start (git diff --numstat 02a06ea HEAD -- src evaluation tools, the mutants' list left out)
+8	4	evaluation/runner.py
+10	1	src/privacy_kit/cli.py
+25	5	src/privacy_kit/findings.py
+263	0	src/privacy_kit/personal.py
+41	7	src/privacy_kit/rules.py
+133	4	tools/corpus.py
+28	21	tools/counts.py
+2	1	tools/none_check.py
+24	2	tools/timing.py
+the code: 534 lines added
+
+## 8. The projection of P6 to P10 again, with P5's checker measured (projection.py, decision 59)
+the agents measured: 2,514,854 + P5's reviewer 203,473 + P5's checker 249,365 = 2,967,692 tokens
+P5: 1916 lines over 534 of code = 3.59; the ratio: 1.73 to 3.59
+P5: 1916 lines in 2 sessions = 958 a session; the rates: 724 to 1421 lines a session
+P6 to P10, the plan's first unit with decision 46's push mode: 1450 to 2400 lines; in decision 32's unit: 2,508 to 8,611 lines
+sessions: 2,508 / 1421 = 1.8 and 8,611 / 724 = 11.9, at least the plan's 4.5 to 6.0: 4.5 to 11.9 sessions
+checkers, 5 to 12, at 86,000 to 249,365: 430,000 to 2,992,380 tokens
+reviewers, 3 (P6, P7, P9), at 98,000 to 203,473: 294,000 to 610,419 tokens
+the leak skeptic: 250,000 to 400,000 tokens
+the agents' projection: 3,941,692 to 6,970,491 tokens; midpoint 5,456,092
+
+the top is 12, P4's whole session, from its opening to the next one's (13% to 25%), the highest measured that way (P3 11, P5's first session 10), not decision 33's 11: the closes' readings came before the push and the next prompt
+the date: 23 days from 2026-11-26 to 2026-12-19 (decision 47's valve, until P6's close sets decision 57's date); 4.5 to 11.9 sessions need 0.20 to 0.52 sessions a day
+the pace measured: 10 sessions over 4 days, 2026-11-22 to 2026-11-25, 2.5 a day; the slowest day, 1; at the slowest day's pace the top takes 12 days: within the date
+as information (decision 59), at 3 to 12 Pro points a session: 14 to 143 Pro points, 2.7% to 28.5% of a Max week in all
+this week's record only (decision 59): 35 Pro points before the move, and this session 0% of the Max week = 0 Pro points
+decision 44's trigger per session (11 Pro points, 2.2% of the Max week), by this session's reading: not past
+
+## 9. The 21 mutants of P5/mutants-moved.txt by origin, by git (moved_origin.py)
+the run's ids: 21; the first 12, moved: 9 of P4's (in 02a06ea's list), 3 of P5's own planned table (measure-base-all, measure-path-off, measure-check-off), 0 else
+the last 9, new: in 02a06ea's list 0; in the expectation's table 0; named in its note of 16:18 or the acceptance: 9
