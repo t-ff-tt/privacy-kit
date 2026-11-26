@@ -28,9 +28,11 @@ TOKEN_MARKER = re.compile(r"(?i:example)|(.)\1{7}")  # a documentation marker, a
 KEYS = ("senha", "password", "passwd", "pwd", "token", "secret", "api_key", "apikey", "client_secret", "aws_secret_access_key",
         "secret_key")
 ASSIGNMENT = re.compile(r"(?<![\w.-])(?P<symbol>(?<=:))?(?P<kq>[\"']?)[\w.-]*?(?i:" + "|".join(KEYS) + r")(?P=kq)(?P<quoted_key>(?<=[\"']))?"
+                        r"(?(quoted_key)\]?)"  # a key between quotes, then a ] right after it: an assignment by index (decision 64)
                         r"[ \t]*(?::=|[:=](?![=>])|(?(quoted_key)=>|(?(symbol)=>|(?!))))[ \t]*"  # => only after a quoted key or a symbol (decision 60)
                         r"(?:(?P<vq>[\"'])(?P<quoted>(?:(?!(?P=vq))[^\n])*)(?P=vq)|(?P<bare>[^\s\"']+))")
-PASSES = re.compile(r"\$(?:[A-Za-z_]\w*|\{[^}\n]*\}|\{\{[^}\n]*\}\})|\$\([^)\n]*\)|<[^<>\n]*>|(.)\1*|(?i:x+)|(?i:changeme|change-me)"
+PASSES = re.compile(r"\$(?:[A-Za-z_]\w*|\{[^}\n]*\}|\{\{[^}\n]*\}\})|\$\([^)\n]*\)|\{\{[^}\n]*\}\}|<[^<>\n]*>|(.)\1*|(?i:x+)"  # {{ }}: a template's (decision 58)
+                    r"|(?i:changeme|change-me)"
                     r"|(?i:your[-_. ](?:[A-Za-z0-9]+[-_. ])*?(?:password|token|key|secret)(?:[-_. ]here)?)")  # words with no separator in them: one split
 CONFIGURATION = (".ini", ".yaml", ".yml", ".toml", ".properties", ".conf")
 SHELL = (".sh", ".bash", ".zsh")

@@ -20,12 +20,14 @@ import pytest
 from canary import plant, seeded, CANARY
 from evaluation import planted
 from privacy_kit import cli
+from repos import listed
 from venvs import SRC, make_venv
 
 NAMES = ("pre-commit", "commit-msg", "pre-push")
 CLEAN_ONE = "kit: clean: 1 file"  # the pre-commit hook runs the commit mode from P4 (decision 50)
+OFF = "kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt"  # the suite's home holds no list (P6)
+CLEAN_COMMIT = [OFF, CLEAN_ONE, OFF, "kit: clean: the message"]  # the pre-commit's, then the commit-msg's, from P6
 NOT_YET = {
-    "commit-msg": "privacy kit: commit-msg: nothing checked yet: the message mode comes in P6",
     "pre-push": "privacy kit: pre-push: nothing checked yet: the push mode comes in P7",
 }
 EXISTS = "kit: {}: already exists: the kit never overwrites a hook; move it away, then run kit install again"
@@ -70,6 +72,7 @@ def repo(home):
     folder = home / "repo"
     folder.mkdir()
     git(folder, "-c", "init.defaultBranch=main", "init", "-q")
+    listed(folder)  # decision 67: the commit and message modes read the identities list from the index
     return folder
 
 
@@ -179,7 +182,7 @@ def test_a_python_path_with_a_space_and_a_quote(repo, home):  # I9
     odd = make_venv(home / "a b'c" / "venv")
     installed(odd, repo)
     done = commit(repo)
-    assert (done.returncode, done.stderr.splitlines()) == (0, [CLEAN_ONE, NOT_YET["commit-msg"]])
+    assert (done.returncode, done.stderr.splitlines()) == (0, CLEAN_COMMIT)
 
 
 def test_the_worktrees_share_the_hooks(repo, home, python):  # I10, PLAN.md, 8
@@ -188,7 +191,7 @@ def test_the_worktrees_share_the_hooks(repo, home, python):  # I10, PLAN.md, 8
     installed(python, home / "linked")
     assert [(hooks(repo) / name).is_file() for name in NAMES] == [True, True, True]
     done = commit(repo)
-    assert (done.returncode, done.stderr.splitlines()) == (0, [CLEAN_ONE, NOT_YET["commit-msg"]])
+    assert (done.returncode, done.stderr.splitlines()) == (0, CLEAN_COMMIT)
     status = kit(python, "status", cwd=home / "linked")
     assert (status.returncode, status.stdout.splitlines()[-1]) == (0, "kit: the 3 hooks are active")
 
@@ -203,7 +206,7 @@ def test_a_privacy_kit_at_the_root_is_not_run(repo, python):  # I11
     installed(python, repo)
     hijack(repo)
     done = commit(repo)
-    assert (done.returncode, done.stdout, done.stderr.splitlines()) == (0, "", [CLEAN_ONE, NOT_YET["commit-msg"]])
+    assert (done.returncode, done.stdout, done.stderr.splitlines()) == (0, "", CLEAN_COMMIT)
 
 
 def test_pythonpath_is_not_read(repo, python, home, monkeypatch):  # I12
@@ -211,7 +214,7 @@ def test_pythonpath_is_not_read(repo, python, home, monkeypatch):  # I12
     hijack(home / "elsewhere")
     monkeypatch.setenv("PYTHONPATH", str(home / "elsewhere"))
     done = commit(repo)
-    assert (done.returncode, done.stdout, done.stderr.splitlines()) == (0, "", [CLEAN_ONE, NOT_YET["commit-msg"]])
+    assert (done.returncode, done.stdout, done.stderr.splitlines()) == (0, "", CLEAN_COMMIT)
 
 
 def test_a_gone_python_blocks(repo, home):  # I13
@@ -359,7 +362,7 @@ def test_status_fails_on_a_python_that_does_not_import_the_kit(repo, home):  # S
 # kit hook and the entry point
 
 
-@pytest.mark.parametrize("name", ("commit-msg", "pre-push"))
+@pytest.mark.parametrize("name", ("pre-push",))  # the commit-msg's mark left with P6 (decision 50)
 def test_each_hook_says_it_checks_nothing_yet(name, capsys):  # H1, in process
     code = cli.main(["hook", name])
     assert (code, capsys.readouterr()) == (0, ("", NOT_YET[name] + "\n"))
@@ -370,7 +373,7 @@ def test_a_commit_and_a_push_go_through_the_hooks(repo, python, home):  # H2
     git(home, "-c", "init.defaultBranch=main", "init", "-q", "--bare", "remote.git")
     done = commit(repo)
     pushed = git(repo, "push", "-q", str(home / "remote.git"), "main", check=False)
-    assert (done.returncode, done.stderr.splitlines()) == (0, [CLEAN_ONE, NOT_YET["commit-msg"]])
+    assert (done.returncode, done.stderr.splitlines()) == (0, CLEAN_COMMIT)
     assert (pushed.returncode, pushed.stderr.splitlines()) == (0, [NOT_YET["pre-push"]])
 
 
@@ -379,8 +382,8 @@ def test_the_mark_holds_whatever_the_rules(repo, monkeypatch, capsys):  # H3, in
     git(repo, "add", "a.txt")
     monkeypatch.setattr(cli, "RULES", (CANARY,))
     monkeypatch.chdir(repo)
-    code = cli.main(["hook", "commit-msg"])
-    assert (code, capsys.readouterr()) == (0, ("", NOT_YET["commit-msg"] + "\n"))
+    code = cli.main(["hook", "pre-push"])
+    assert (code, capsys.readouterr()) == (0, ("", NOT_YET["pre-push"] + "\n"))
 
 
 def test_an_unknown_hook_is_a_usage_error(repo, python):  # H4
@@ -389,7 +392,7 @@ def test_an_unknown_hook_is_a_usage_error(repo, python):  # H4
 
 
 def test_the_entry_point_runs_main_only_as_main(monkeypatch, capsys):  # H5, in process
-    monkeypatch.setattr(sys, "argv", ["kit", "hook", "commit-msg"])
+    monkeypatch.setattr(sys, "argv", ["kit", "hook", "pre-push"])
     try:  # as the engine's child, started by spawn, imports it
         runpy.run_module("privacy_kit.__main__", run_name="__mp_main__")
         code = None
@@ -398,7 +401,7 @@ def test_the_entry_point_runs_main_only_as_main(monkeypatch, capsys):  # H5, in 
     assert (code, capsys.readouterr()) == (None, ("", ""))
     with pytest.raises(SystemExit) as ended:  # the control: as the main module, it runs main
         runpy.run_module("privacy_kit.__main__", run_name="__main__")
-    assert (ended.value.code, capsys.readouterr()) == (0, ("", NOT_YET["commit-msg"] + "\n"))
+    assert (ended.value.code, capsys.readouterr()) == (0, ("", NOT_YET["pre-push"] + "\n"))
 
 
 def test_a_remote_whose_name_starts_with_a_dash(repo, python, home):  # H6, R-03
@@ -414,9 +417,9 @@ def test_the_pre_commit_hook_blocks_a_secret(repo, python):  # H7: end to end, t
     installed(python, repo)
     value = planted.token(random.Random("P4:H7"), "ghp_")
     done = commit(repo, text=f"key {value.reveal()}\n")
-    assert (done.returncode, done.stderr.splitlines()) == (1, ["a.txt:1: token", "kit: blocked: 1 finding"])
+    assert (done.returncode, done.stderr.splitlines()) == (1, [OFF, "a.txt:1: token", "kit: blocked: 1 finding"])  # P6: the off line
     again = commit(repo, text="one\n")
-    assert (again.returncode, again.stderr.splitlines()) == (0, [CLEAN_ONE, NOT_YET["commit-msg"]])
+    assert (again.returncode, again.stderr.splitlines()) == (0, CLEAN_COMMIT)
 
 
 def test_the_pre_commit_hook_blocks_with_no_rule(repo, monkeypatch, capsys):  # H8, in process (decision 50)
@@ -426,3 +429,85 @@ def test_the_pre_commit_hook_blocks_with_no_rule(repo, monkeypatch, capsys):  # 
     monkeypatch.chdir(repo)
     code = cli.main(["hook", "pre-commit", "--"])
     assert (code, capsys.readouterr()) == (4, ("", "kit: no rule to check with: a run with no rule is never clean\n"))
+
+
+# P6: the message mode and the identity, end to end through the installed hooks (the expectation of P6, D, E and I)
+
+MISSING = ("kit: .privacy-kit/identities: missing: write one identity a line, Name <e-mail>, as Git records it; "
+           "git var GIT_AUTHOR_IDENT shows yours")
+REFUSED = [OFF, "author: identity", "kit: blocked: 1 finding"]
+
+
+def test_the_commit_msg_hook_blocks_with_no_rule(repo, monkeypatch, capsys):  # MS2, in process (decision 50)
+    (repo / "msg.txt").write_text("one\n")
+    monkeypatch.setattr(cli, "RULES", ())
+    monkeypatch.chdir(repo)
+    code = cli.main(["hook", "commit-msg", "--", "msg.txt"])
+    assert (code, capsys.readouterr()) == (4, ("", "kit: no rule to check with: a run with no rule is never clean\n"))
+
+
+def outsider():
+    return "Out Side <" + planted.email(random.Random("P6:outsider")) + ">"
+
+
+def test_an_author_flag_off_the_list_is_refused(repo, python):  # ID4
+    installed(python, repo)
+    (repo / "a.txt").write_text("one\n")
+    git(repo, "add", "a.txt")
+    done = git(repo, "commit", "-q", "-m", "one", f"--author={outsider()}", check=False)
+    assert (done.returncode, done.stderr.splitlines()) == (1, REFUSED)
+
+
+def test_an_amend_keeps_its_author_and_a_reset_takes_the_listed_one(repo, python):  # ID5
+    installed(python, repo)
+    (repo / "a.txt").write_text("one\n")
+    git(repo, "add", "a.txt")
+    git(repo, "commit", "-q", "--no-verify", "-m", "one", f"--author={outsider()}")
+    kept = git(repo, "commit", "-q", "--amend", "-m", "two", check=False)
+    reset = git(repo, "commit", "-q", "--amend", "--reset-author", "-m", "three", check=False)
+    assert (kept.returncode, kept.stderr.splitlines()) == (1, REFUSED)
+    assert (reset.returncode, reset.stderr.splitlines()) == (0, [OFF, "kit: clean: 0 files", OFF, "kit: clean: the message"])
+
+
+def token_line(name):
+    return f"key {planted.token(random.Random(f'P6:{name}'), 'ghp_').reveal()}\n"
+
+
+def test_a_commit_from_a_linked_worktree_runs_the_kit(repo, python, home):  # EE1
+    installed(python, repo)
+    git(repo, "worktree", "add", "-q", str(home / "linked"))
+    refused = commit(home / "linked", text=token_line("EE1"))
+    passed = commit(home / "linked", text="one\n")
+    assert (refused.returncode, refused.stderr.splitlines()) == (1, [OFF, "a.txt:1: token", "kit: blocked: 1 finding"])
+    assert (passed.returncode, passed.stderr.splitlines()) == (0, CLEAN_COMMIT)
+
+
+def test_commit_all_reads_the_change_not_staged(repo, python):  # EE2
+    installed(python, repo)
+    commit(repo)
+    (repo / "a.txt").write_text(token_line("EE2"))
+    done = git(repo, "commit", "-q", "-a", "-m", "two", check=False)
+    assert (done.returncode, done.stderr.splitlines()) == (1, [OFF, "a.txt:1: token", "kit: blocked: 1 finding"])
+
+
+def test_commit_of_a_path_reads_that_path_only(repo, python):  # EE3
+    installed(python, repo)
+    commit(repo)
+    (repo / "b.txt").write_text(token_line("EE3"))
+    git(repo, "add", "b.txt")
+    (repo / "a.txt").write_text("two\n")
+    passed = git(repo, "commit", "-q", "-m", "two", "--", "a.txt", check=False)
+    (repo / "a.txt").write_text(token_line("EE3a"))
+    refused = git(repo, "commit", "-q", "-m", "three", "--", "a.txt", check=False)
+    assert (passed.returncode, passed.stderr.splitlines()) == (0, CLEAN_COMMIT)
+    assert (refused.returncode, refused.stderr.splitlines()) == (1, [OFF, "a.txt:1: token", "kit: blocked: 1 finding"])
+
+
+def test_a_repository_with_no_identities_list_is_refused(home, python):  # EE4 (decision 67)
+    folder = home / "unlisted"
+    folder.mkdir()
+    git(folder, "-c", "init.defaultBranch=main", "init", "-q")
+    installed(python, folder)
+    done = commit(folder)
+    assert (done.returncode, done.stderr.splitlines()) == (1, [MISSING])
+

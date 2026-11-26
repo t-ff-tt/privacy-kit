@@ -1,0 +1,198 @@
+[
+ {
+  "id": "C-01",
+  "type": "repository",
+  "file": "docs/method/P6/red.txt",
+  "line": 671,
+  "excerpt": "110 failed, 767 passed"
+ },
+ {
+  "id": "C-02",
+  "type": "repository",
+  "file": "docs/method/P6/red.txt",
+  "line": 4,
+  "excerpt": "'SystemExit: 2': 69"
+ },
+ {
+  "id": "C-03",
+  "type": "repository",
+  "file": "docs/method/P6/red.txt",
+  "line": 4,
+  "excerpt": "'AssertionError': 37"
+ },
+ {
+  "id": "C-04",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 219,
+  "excerpt": "877 passed in 299.45s"
+ },
+ {
+  "id": "C-05",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 189,
+  "excerpt": "tests still passing: 0"
+ },
+ {
+  "id": "C-06",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 9,
+  "excerpt": "tests still passing: 2"
+ },
+ {
+  "id": "C-07",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 19,
+  "excerpt": "frozen: 5 files; all match"
+ },
+ {
+  "id": "C-08",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 199,
+  "excerpt": "mutants: 541; killed by their case: 541"
+ },
+ {
+  "id": "C-09",
+  "type": "repository",
+  "file": "docs/method/P6/mutants-new.txt",
+  "line": 58,
+  "excerpt": "mutants: 56; killed by their case: 56"
+ },
+ {
+  "id": "C-10",
+  "type": "repository",
+  "file": "docs/method/P6/mutants-new-reasons.txt",
+  "line": 58,
+  "excerpt": "mutants: 56; each at an assertion of its own case: 56"
+ },
+ {
+  "id": "C-11",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 215,
+  "excerpt": "mutants: 12; each at an assertion of its own case: 12"
+ },
+ {
+  "id": "C-12",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 154,
+  "excerpt": "excerpts not occurring once: 10"
+ },
+ {
+  "id": "C-13",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 250,
+  "excerpt": "1559 lines added, 103 deleted"
+ },
+ {
+  "id": "C-14",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 274,
+  "excerpt": "507 lines added; the tests and the mutants list: 1052"
+ },
+ {
+  "id": "C-15",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 29,
+  "excerpt": "tests: 403 before, 481 after"
+ },
+ {
+  "id": "C-16",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 108,
+  "excerpt": "kit, without_word: the tag's places, P7's: 4; with a finding of the kit's types: 0"
+ },
+ {
+  "id": "C-17",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 109,
+  "excerpt": "kit, without_word: the clean set: 26 files; hits: 0"
+ },
+ {
+  "id": "C-18",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 107,
+  "excerpt": "kit, without_word: the planted set's other cases: 5"
+ },
+ {
+  "id": "C-19",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 95,
+  "excerpt": "kit, planted identity trailer, without_word: 4 of 4 as expected"
+ },
+ {
+  "id": "C-20",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 133,
+  "excerpt": "kit, planted private_term message, with_word: 3 of 3 as expected"
+ },
+ {
+  "id": "C-21",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 146,
+  "excerpt": "kit: clean: 250 files"
+ },
+ {
+  "id": "C-22",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 150,
+  "excerpt": "email alone: 0 hits in 0 files"
+ },
+ {
+  "id": "C-23",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 169,
+  "excerpt": "a commit of 10 files: 0.334 s"
+ },
+ {
+  "id": "C-24",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 170,
+  "excerpt": "a commit of 1000 files: 4.516 s"
+ },
+ {
+  "id": "C-25",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 171,
+  "excerpt": "the trap: 2.168 s, exit 3"
+ },
+ {
+  "id": "C-26",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 175,
+  "excerpt": "the installed hook: 0.326 s, exit 0"
+ },
+ {
+  "id": "C-27",
+  "type": "repository",
+  "file": "docs/method/P6/acceptance.txt",
+  "line": 176,
+  "excerpt": "timing: 7 measures; within their limits: 7"
+ },
+ {
+  "id": "C-28",
+  "type": "repository",
+  "file": "docs/method/expectations/P6.md",
+  "line": 49,
+  "excerpt": "91 cases, by a script of these tables: 21 happy, 34 edge, 30 negative and 6 adversarial"
+ }
+]

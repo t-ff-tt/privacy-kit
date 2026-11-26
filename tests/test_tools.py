@@ -1,6 +1,7 @@
 """The two tools every step uses: the check of deleted tests and the mutants' script."""
 import json
 import os
+import pwd
 import py_compile
 import subprocess
 import sys
@@ -191,3 +192,9 @@ def child_project(tmp_path):
 def test_mutants_share_no_state_between_mutants(child_project):  # M1, the expectation of P3; decision 51
     done = tool("mutants.py", "--root", str(child_project), "--list", str(child_project / "mutants.json"), cwd=child_project)
     assert (done.returncode, done.stdout) == (0, "six: killed\nten: killed\nmutants: 2; killed by their case: 2\n")
+
+
+def test_each_copys_suite_runs_in_a_home_of_its_own(tmp_path):  # MU1 of P6's expectation: never the account's home folder
+    env = mutants.environment(str(tmp_path / "cache"), str(tmp_path / "home"))
+    account = pwd.getpwuid(os.getuid()).pw_dir
+    assert (env["HOME"], env["PYTHONPYCACHEPREFIX"], env["HOME"] != account) == (str(tmp_path / "home"), str(tmp_path / "cache"), True)

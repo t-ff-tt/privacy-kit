@@ -16,6 +16,7 @@ import pytest
 from evaluation import digits
 from evaluation.masked import MaskedValue
 from privacy_kit.cli import main
+from repos import ENVIRONMENT, listed
 
 CLEAN = (0, ["kit: clean: 1 file"])
 AT, BACK = "@", "\\"
@@ -379,10 +380,13 @@ def test_the_header_line_itself(here, capsys):  # HD9
     assert one(capsys, text, "t.csv", branch(True)) == CLEAN
 
 
-def test_commit_reads_the_whole_csv(here, capsys):  # HD10
+def test_commit_reads_the_whole_csv(here, capsys, monkeypatch):  # HD10
     g = rng("HD10")
+    for key, value in ENVIRONMENT.items():  # the identity the commit mode checks from P6 (decision 67)
+        monkeypatch.setenv(key, value)
     git = ["git", "-c", "user.name=t", "-c", "user.email=t" + AT + "example.com", "-c", "init.defaultBranch=main"]
     subprocess.run([*git, "init", "-q"], check=True)
+    listed(here)
     Path("t.csv").write_text(f"nome,cpf\n{word(g)},{word(g)}\n")
     subprocess.run([*git, "add", "t.csv"], check=True)
     subprocess.run([*git, "commit", "-q", "-m", "a"], check=True)

@@ -24,14 +24,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def environment(cache, home):
+    """A copy's suite's environment: its bytecode in a fresh, empty folder of its own, never in a __pycache__ beside the
+    code, where a mutant of the same size and the same time of change would run from the unmutated file's bytecode and
+    survive unseen; and a home folder of its own, so that a mutant of the suite's own conftest never runs the kit in the
+    machine's home folder, where the owner's terms list lives (the expectation of P6, O)."""
+    return {**os.environ, "PYTHONPYCACHEPREFIX": cache, "HOME": home}
+
+
 def pytest(copy, *args):
-    # Each run reads and writes bytecode only in a fresh, empty folder of its own, never in a
-    # __pycache__ beside the code: a mutant of the same size and the same time of change would
-    # otherwise run from the unmutated file's bytecode and survive unseen.
-    with tempfile.TemporaryDirectory() as cache:
-        env = {**os.environ, "PYTHONPYCACHEPREFIX": cache}
+    with tempfile.TemporaryDirectory() as cache, tempfile.TemporaryDirectory() as home:
         return subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *args],
-                              cwd=copy, env=env, capture_output=True).returncode
+                              cwd=copy, env=environment(cache, home), capture_output=True).returncode
 
 
 def copy_repository(root, copy):

@@ -53,3 +53,27 @@ def test_the_runner_runs_a_branch():  # RN7, the expectation of P5: the context 
     from test_personal import eleven, rng
     text = MaskedValue("value", f"the one {eleven(rng('RN7'), True, True)} here\n").reveal().encode()
     assert [run([[("n.md", text)]], word_required=word)[0]["outcome"] for word in (False, True)] == ["block", "pass"]
+
+
+# P6: the runner of the places that are not a file (the expectation of P6, J: its RN1 to RN3)
+
+PLACES = ("identity-01", "identity-04", "identity-09", "private_term-01", "private_term-06", "private_term-09", "email-13",
+          "token-15", "cpf-12")  # an author, a committer and a trailer off the list; a term in a content, a message and a path;
+#                                  an e-mail, a token and a CPF in a message
+
+
+def test_each_place_is_read_back_as_the_planted_set_expects():  # RN1 of P6's expectation, a sample of the planted set
+    from evaluation import clean, reader
+    from evaluation.runner import run_places
+    built = [planted.build(case_id) for case_id in PLACES]
+    made = clean.files()
+    clean_case = {"files": [{"path": f["path"], "data": f["data"]} for f in made], "message": None, "author": None,
+                  "committer": None, "tag": None, "terms": None}
+    outcomes = run_places(built + [clean_case])
+    assert ([reader.same(case["expected"]["without_word"], got) for case, got in zip(built, outcomes)], outcomes[-1]) == (
+        [True] * len(PLACES), {"outcome": "pass"})
+
+
+def test_the_runner_always_names_its_terms_list():  # RN2 of P6's expectation: --terms with the case's list, or --no-private-terms
+    from evaluation.runner import kit_flags
+    assert (kit_flags(None), kit_flags("c3.terms")) == (["--no-private-terms"], ["--terms", "c3.terms"])

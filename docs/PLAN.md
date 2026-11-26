@@ -37,7 +37,7 @@ Each rule reads the content, the commit message and the file paths; 2.6 says whi
 |---|---|---|
 | private key | a private-key block: a PEM, OpenSSH or PGP private-key header | — |
 | token | the prefixes that each vendor's own documentation gives ([the record](method/facts-before-reserve.md), 2), plus two the kit adds on its own and the record does not confirm, OpenAI's plain `sk-` and HubSpot's regions other than `na1` (they stay out of the reserve's cases, 4.1), with a body by the kit's own rule, since no vendor but Slack states its length: GitHub's `ghp_`, `gho_`, `ghu_`, `ghs_` and `ghr_`, with 20 or more letters and digits, and `github_pat_`, with 20 or more letters, digits and `_`; Anthropic's `sk-ant-`, OpenAI's `sk-proj-` and the plain `sk-`, with 20 or more letters, digits, `-` and `_`; AWS's `AKIA` and `ASIA`, with 16 capitals and digits; Slack's `xoxb-`, `xoxp-` and `xapp-`, with 10 or more letters, digits and `-`; HubSpot's `pat-`, a region such as `na1` and `-`, with 30 or more hexadecimal digits and `-` | the publishable key, made for the browser; the vendor's documentation marker |
-| password assignment | the keys `senha`, `password`, `passwd`, `pwd`, `token`, `secret`, `api_key`/`apikey`, `client_secret`, `aws_secret_access_key` and `secret_key` (decision 53), with `=` or `:`, and a literal value of 8 characters or more; a literal value is one between quotes, or one without quotes in a configuration file (`.env*`, `.ini`, `.yaml`/`.yml`, `.toml`, `.properties`, `.conf`) | an environment read (`os.environ`, `getenv`, `$VAR`, `${VAR}`); `<...>`; one repeated character; a bare name in code, which is a variable; the documentation markers: `changeme`, `change-me`, the `your-password-here` family ("your", a separator, and password, token, key or secret), a run of x's and a run of asterisks |
+| password assignment | the keys `senha`, `password`, `passwd`, `pwd`, `token`, `secret`, `api_key`/`apikey`, `client_secret`, `aws_secret_access_key` and `secret_key` (decision 53), with `=` or `:`, and a literal value of 8 characters or more; a literal value is one between quotes, or one without quotes in a configuration file (`.env*`, `.ini`, `.yaml`/`.yml`, `.toml`, `.properties`, `.conf`) | an environment read (`os.environ`, `getenv`, `$VAR`, `${VAR}`); a template's expression, `{{ ... }}`, as the whole value (decision 58); `<...>`; one repeated character; a bare name in code, which is a variable; the documentation markers: `changeme`, `change-me`, the `your-password-here` family ("your", a separator, and password, token, key or secret), a run of x's and a run of asterisks |
 | URL with credentials | a URL with a user and a password before its host | the same markers, as the password |
 | `.env` file | a file named `.env` or `.env.<anything>` | `.env.example`, `.env.sample` and `.env.template` |
 
@@ -136,7 +136,7 @@ The push mode, which no step of section 3 held, comes in P7, beside the whole-re
 - `kit install` installs the pre-commit, the commit-msg and the pre-push hooks. It refuses, with a clear message, when a hook already exists or `core.hooksPath` is set, and it never overwrites.
 - The hooks run the pinned installation (a non-editable install of a fixed commit), by the path of its Python, written into the hook: the Python that runs `kit install` itself, so the kit has no default folder, and `kit install` refuses when the kit runs from the repository's own working tree; on this machine, the pinned installation lives in the tools folder, `~/portfolio-tools/privacy-kit/venv/`, made and updated by one script of the session notes, and each session's checks compare each hook's Python path and the pinned commit's sha (decision 48). `.git/hooks` is not versioned, so the path does not leak. A hook that ran the working tree would block the commit of its own fix. The installation is updated by an explicit step, at the end of each closed step. If that Python is gone, the hook blocks with a clear message.
 - `kit status` fails if any of the three hooks is not the kit's.
-- The commits that agents make in worktrees go through the same hooks, which Git keeps in the repository's common folder (validated in P3 by its case I10, `tests/test_install.py::test_the_worktrees_share_the_hooks`; [method/P3/report.md](method/P3/report.md)).
+- The commits that agents make in worktrees go through the same hooks, which Git keeps in the repository's common folder: P3's case I10, `tests/test_install.py::test_the_worktrees_share_the_hooks`, shows that a linked worktree shares the common hooks folder ([method/P3/report.md](method/P3/report.md)); P6's EE1, `tests/test_install.py::test_a_commit_from_a_linked_worktree_runs_the_kit`, shows that a commit made from a linked worktree runs the kit, end to end, as `git commit -a` and `git commit <path>` do (EE2 and EE3; [method/expectations/P6.md](method/expectations/P6.md)).
 - The other repositories: on this machine, the same pinned installation serves them all; each repository's CI installs the kit from its public repository, by a tag (v1.0.0, in P10), checked by the commit's sha. Until the kit opens, no other repository of the portfolio exists.
 
 ### 2.10 The CI
@@ -360,6 +360,7 @@ The reserve's agent returned 19 doubts, each a question about a rule, in words, 
 - a password written without quotes outside a configuration file or a shell script, as in a README or a commit message (decision 53);
 - a password after `=>` with a bare name as its key, as in Perl's hash, which is the form of a one-parameter arrow function (decision 60);
 - a read's default value, as `os.getenv("<KEY>", "<literal>")`, the shell's `${<KEY>:-<literal>}` or a template's default (decision 64);
+- a space between a quoted key and the `]` of an assignment by index, outside decision 64's words (P6's IX10);
 - a branch's name, which leaves the machine at a push (decision 66; its question comes back at P7);
 - a name and an address in free text, which have no reliable pattern;
 - the content of an image, a PDF or a binary: it goes to review, but is not read;
@@ -396,7 +397,7 @@ The reserve's agent returned 19 doubts, each a question about a rule, in words, 
 The three facts that would change an expected result of the blind reserve were checked before R ([the record](method/facts-before-reserve.md)), and are not here.
 
 - that the MEI's CNPJ may point to a person, at its source, before the README says it;
-- how `--author` and `--amend` show to `git var` inside the pre-commit: a test, in P6;
+- how `--author` and `--amend` show to `git var` inside the pre-commit: validated in P6, on Git 2.54.0, by a probe and by its cases ID4 and ID5: the pre-commit sees the `--author` given, the amended commit's author and the one `--reset-author` takes;
 - whether the worktrees share the hooks: validated in P3, by its case I10;
 - whether gitleaks' `--redact` also covers its report file: a script, in P8;
 - the macOS runner's rate, before any macOS runner in the CI.

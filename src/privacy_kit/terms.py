@@ -1,0 +1,72 @@
+"""The owner's private terms (PLAN.md, 2.5; decisions 11, 43 and 66).
+
+The list lives outside every repository, at `~/.config/privacy-kit/private-terms.txt` by `Path.home()`, or in the file a
+flag names. A line that starts with `#`, after its spaces, is a comment; a blank line is skipped; a term is its line with
+the spaces around it stripped, and `word:` before it asks for the whole word. A term matches the text folded as the context
+word's is (`personal.fold`: the accents dropped, the case kept, so NFC and NFD match alike), ignoring case; a `word:` term's
+two ends are checked by `personal.edge` on that folded text, whose case is the original's, so that a camelCase step still ends
+a word (decision 56's function, one source). A term is never printed, nor its length.
+"""
+import re
+from pathlib import Path
+
+from privacy_kit import personal
+from privacy_kit.findings import Hit
+
+TYPE = "private_term"
+SHOWN = "~/.config/privacy-kit/private-terms.txt"
+
+
+def default_path():
+    return Path.home() / ".config" / "privacy-kit" / "private-terms.txt"
+
+
+def parse(data):
+    """The list's terms from its bytes, each as (its folded text, whether it is a whole word); UnicodeDecodeError when the
+    bytes are not UTF-8, which the caller takes as unreadable."""
+    found = []
+    for line in data.decode("utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        whole = line.startswith("word:")
+        term = line[len("word:"):].strip() if whole else line
+        if term:
+            found.append((personal.fold(term)[0], whole))
+    return found
+
+
+class PrivateTerms:
+    """The terms' rule: one hit per match, of the type `private_term`. A class, so that the engine's child receives it by pickle."""
+    type = TYPE
+
+    def __init__(self, terms):
+        self.terms = tuple(terms)
+
+    def __call__(self, text, place, path):
+        folded, origin = personal.fold(text)
+        hits = []
+        for term, whole in self.terms:
+            for m in re.finditer(re.escape(term), folded, re.IGNORECASE):
+                start, end = m.span()
+                if whole and not (personal.edge(folded, start) and personal.edge(folded, end)):
+                    continue
+                hits.append(Hit(start, end, TYPE) if origin is None else Hit(origin[start], origin[end - 1] + 1, TYPE))
+        return hits
+
+
+def load(flag_path, required):
+    """The terms' rule, or why there is none: (the rule or None, a line for the standard error or None, a review line or None)."""
+    path, shown = (Path(flag_path), flag_path) if flag_path is not None else (default_path(), SHOWN)
+    if not path.exists() and not path.is_symlink():
+        if flag_path is None and not required:
+            return None, f"kit: private terms: off: no list at {SHOWN}", None
+        why = "missing, and this repository requires it" if flag_path is None else "missing"
+        return None, None, f"{shown}: review: the private terms list is {why}; write it, one term a line"
+    try:
+        found = parse(path.read_bytes())
+    except (OSError, UnicodeDecodeError):
+        return None, None, f"{shown}: review: the private terms list is unreadable; make it readable"
+    if not found:
+        return None, None, f"{shown}: review: the private terms list is empty; write one term a line"
+    return PrivateTerms(found), None, None

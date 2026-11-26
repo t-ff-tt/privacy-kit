@@ -61,7 +61,8 @@ def test_timing_runs_the_kits_rules(capsys):  # T6, the expectation of P4
     out = capsys.readouterr().out.splitlines()
     assert (code, out[0], out[-1]) == (0, "detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, "
                                           "cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), "
-                                          "and the tests' stall for the trap", "timing: 6 measures; within their limits: 6")
+                                          "the private terms with 25 fake terms, and the tests' stall for the trap",  # P6, H
+                                          "timing: 6 measures; within their limits: 6")
 
 
 def test_timing_takes_a_dense_file(capsys):  # T7, the expectation of P5 (P2's reviewer, R-04)

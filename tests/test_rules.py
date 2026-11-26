@@ -540,3 +540,52 @@ def test_a_key_with_no_footer_spans_its_body(here, capsys):  # PK10
     cut = MaskedValue("private_key", key(HEADERS["rsa"], rng("PK10")).reveal().rsplit("\n", 1)[0])
     except_first(cut.reveal())
     assert scan(capsys, ("k.pem", cut.reveal() + "\n")) == CLEAN
+
+
+# P6: a template's expression as a read (decision 58), and an assignment by index (decision 64)
+
+TEMPLATE = "{{ .Values.x }}"
+
+
+@pytest.mark.parametrize("name, line", [("values.yaml", KEYS[1] + ': "' + TEMPLATE + '"'),
+                                        ("vars.yml", KEYS[4] + ": " + TEMPLATE.replace(" ", ""))],
+                         ids=["quoted", "unquoted with no space"])
+def test_a_templates_expression_passes(here, capsys, name, line):  # TP1, TP2
+    assert scan(capsys, (name, line + "\n")) == CLEAN
+
+
+def test_a_templates_expression_inside_a_longer_value_blocks(here, capsys):  # TP3
+    line = KEYS[1] + ': "' + TEMPLATE + word(rng("TP3"), 8).reveal() + '"'
+    assert scan(capsys, ("values.yaml", line + "\n")) == found("values.yaml:1: password_assignment")
+
+
+def test_a_url_password_that_is_an_expression_passes(here, capsys):  # TP4
+    assert scan(capsys, ("db.yaml", "url: postgres:" + "//user:" + TEMPLATE.replace(" ", "") + "@db.test/x\n")) == CLEAN
+
+
+def indexed(key, value, quote='"', inside="", operator=" = "):
+    return f"config[{quote}{key}{quote}{inside}]{operator}{quote}{value}{quote}"
+
+
+@pytest.mark.parametrize("name, line", [
+    ("app.py", lambda v: indexed(KEYS[1], v)),
+    ("conf.php", lambda v: "$cfg['db_" + KEYS[1] + "'] = '" + v + "';"),
+    ("app.py", lambda v: "os.environ[" + '"' + KEYS[6].upper() + '"' + '] = "' + v + '"'),
+    ("app.py", lambda v: indexed(KEYS[4], v, operator=" \t =  ")),
+    ("app.js", lambda v: "const c = { [" + '"db_' + KEYS[1] + '"' + ']: "' + v + '" };'),
+    ("main.go", lambda v: indexed(KEYS[4], v, operator=" := ")),
+    ("conf.php", lambda v: indexed(KEYS[5], v, operator=" => "))],
+    ids=["a dictionary", "PHP's array", "os.environ", "spaces after ]", "JavaScript's computed key", ":=", "=>"])
+def test_an_assignment_by_index_blocks(here, capsys, name, line):  # IX1, IX2, IX3, IX4, IX9, IX8
+    assert scan(capsys, (name, line(word(rng("IX" + name), 12).reveal()) + "\n")) == found(f"{name}:1: password_assignment")
+
+
+@pytest.mark.parametrize("line", [
+    lambda v: "if " + indexed(KEYS[1], v, operator=" == ") + ":",
+    lambda v: "config[" + '"' + KEYS[1] + '"' + "] = os.environ[" + '"X"' + "]",
+    lambda v: indexed(KEYS[1], "<" + KEYS[1] + ">"),
+    lambda v: "config[" + KEYS[1] + '] = "' + v + '"',
+    lambda v: indexed(KEYS[1], v, inside=" ")],
+    ids=["a comparison", "a read", "a placeholder", "an unquoted key, a variable", "a space before ] (decision 64)"])
+def test_these_forms_by_index_pass(here, capsys, line):  # IX5, IX6, IX7, IX10
+    assert scan(capsys, ("app.py", line(word(rng("IX-pass"), 12).reveal()) + "\n")) == CLEAN

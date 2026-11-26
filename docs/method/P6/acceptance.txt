@@ -1,0 +1,274 @@
+# P6: the acceptance, its first part, from 2026-11-26 01:50:43, by date, on the staged tree 466c0fa05244e92f6ce7ba4ac93cba18ee97d3f5 (git write-tree), the step's files staged by their exact paths
+
+### A1. The suite, with its time: .venv/bin/python -m pytest -q -p no:cacheprovider (every test in a home folder and a current folder of its own: tests/conftest.py)
+.............                                                            [100%]
+877 passed in 295.71s (0:04:55)
+exit: 0
+
+### A2. No test passes with every imported function returning None: .venv/bin/python tools/none_check.py
+functions rewritten: 214; tests run: 877; tests still passing: 2
+tests/test_terms.py::test_the_suite_runs_in_the_tests_own_home
+tests/test_terms.py::test_the_suite_runs_in_the_tests_own_folder
+exit: 1
+
+### A3. The masked value's proof: .venv/bin/python tools/masked_proof.py (it runs pytest, so the conftest holds)
+PASS
+exit: 0
+
+### A4. The freeze, with no re-freeze: .venv/bin/python tools/freeze.py --check, and shasum -a 256 -c evaluation/frozen.sha256
+frozen: 5 files; all match
+exit: 0
+evaluation/clean.py: OK
+evaluation/digits.py: OK
+evaluation/filler.py: OK
+evaluation/masked.py: OK
+evaluation/planted.py: OK
+exit: 0
+
+### A5. The check of deleted tests, from f25cbc8 (P6's start) to 466c0fa05244e92f6ce7ba4ac93cba18ee97d3f5: .venv/bin/python tools/check_tests.py f25cbc8 466c0fa05244e92f6ce7ba4ac93cba18ee97d3f5
+tests: 403 before, 481 after
+changed: tests/test_commit.py::test_before_the_first_commit (assertions 1 -> 1, lines 3 -> 4)
+changed: tests/test_counts.py::test_counts_with_the_kit (assertions 3 -> 3, lines 15 -> 20)
+changed: tests/test_exceptions.py::test_the_commit_mode_reads_the_list_from_the_index (assertions 1 -> 1, lines 10 -> 11)
+changed: tests/test_exceptions.py::test_the_list_itself_is_searched (assertions 1 -> 1, lines 10 -> 11)
+changed: tests/test_install.py::test_a_commit_and_a_push_go_through_the_hooks (assertions 2 -> 2, lines 7 -> 7)
+changed: tests/test_install.py::test_a_privacy_kit_at_the_root_is_not_run (assertions 1 -> 1, lines 5 -> 5)
+changed: tests/test_install.py::test_a_python_path_with_a_space_and_a_quote (assertions 1 -> 1, lines 5 -> 5)
+changed: tests/test_install.py::test_each_hook_says_it_checks_nothing_yet (assertions 1 -> 1, lines 3 -> 3)
+changed: tests/test_install.py::test_pythonpath_is_not_read (assertions 1 -> 1, lines 6 -> 6)
+changed: tests/test_install.py::test_the_entry_point_runs_main_only_as_main (assertions 3 -> 3, lines 11 -> 11)
+changed: tests/test_install.py::test_the_mark_holds_whatever_the_rules (assertions 1 -> 1, lines 7 -> 7)
+changed: tests/test_install.py::test_the_pre_commit_hook_blocks_a_secret (assertions 2 -> 2, lines 7 -> 7)
+changed: tests/test_install.py::test_the_worktrees_share_the_hooks (assertions 3 -> 3, lines 9 -> 9)
+changed: tests/test_personal.py::test_commit_reads_the_whole_csv (assertions 1 -> 1, lines 10 -> 13)
+changed: tests/test_timing.py::test_timing_runs_the_kits_rules (assertions 1 -> 1, lines 6 -> 7)
+exit: 0
+
+### A6. The size, outside docs/, lines added against 75cc3a1 (the expectation's last commit; nothing outside docs/ changed since f25cbc8)
+81	0	evaluation/runner.py
+155	32	src/privacy_kit/cli.py
+35	4	src/privacy_kit/gitindex.py
+80	0	src/privacy_kit/identities.py
+3	1	src/privacy_kit/rules.py
+72	0	src/privacy_kit/terms.py
+21	0	tests/conftest.py
+21	0	tests/repos.py
+3	0	tests/test_commit.py
+20	5	tests/test_counts.py
+12	2	tests/test_exceptions.py
+280	0	tests/test_identities.py
+98	13	tests/test_install.py
+5	1	tests/test_personal.py
+49	0	tests/test_rules.py
+24	0	tests/test_runner.py
+384	0	tests/test_terms.py
+2	1	tests/test_timing.py
+7	0	tests/test_tools.py
+21	9	tools/counts.py
+113	1	tools/mutants.json
+10	6	tools/mutants.py
+50	18	tools/timing.py
+P6, against 75cc3a1: 1546 lines added, 93 deleted, in 23 files; the estimate 1,165 to 1,983; the ceiling 2,974
+
+### A7. The kit on both sets, by the runner of the places that are not a file, in both branches: .venv/bin/python tools/counts.py --kit (its kit lines; each case with its own fake list or --no-private-terms)
+seed: 2026
+the freeze: evaluation/frozen.sha256, sha256 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e; it holds
+planted: 191 cases, 7 near misses; their bytes' sha256 2b6e0e063b872e80f566eae2ff0a8cfb73c6a26db23a3643519f7730ec287360
+clean: 26 files, 288 traps; their bytes' sha256 2d4e7c09f463eb6b7597f507d852120f09d5680982504abe953f7779c3939210
+kit, planted bare_11_digits content, without_word: 13 of 13 as expected
+kit, planted bare_11_digits message, without_word: 1 of 1 as expected
+kit, planted bare_11_digits path, without_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, without_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, without_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, without_word: 1 of 1 as expected
+kit, planted cpf content, without_word: 11 of 11 as expected
+kit, planted cpf message, without_word: 1 of 1 as expected
+kit, planted email content, without_word: 12 of 12 as expected
+kit, planted email message, without_word: 2 of 2 as expected
+kit, planted email path, without_word: 1 of 1 as expected
+kit, planted env_file path, without_word: 10 of 10 as expected
+kit, planted home_path content, without_word: 12 of 12 as expected
+kit, planted home_path message, without_word: 1 of 1 as expected
+kit, planted identity author, without_word: 3 of 3 as expected
+kit, planted identity committer, without_word: 3 of 3 as expected
+kit, planted identity trailer, without_word: 4 of 4 as expected
+kit, planted password_assignment content, without_word: 12 of 12 as expected
+kit, planted phone content, without_word: 13 of 13 as expected
+kit, planted phone message, without_word: 2 of 2 as expected
+kit, planted private_key content, without_word: 16 of 16 as expected
+kit, planted private_term content, without_word: 5 of 5 as expected
+kit, planted private_term message, without_word: 3 of 3 as expected
+kit, planted private_term path, without_word: 3 of 3 as expected
+kit, planted token content, without_word: 14 of 14 as expected
+kit, planted token message, without_word: 2 of 2 as expected
+kit, planted url_credentials content, without_word: 10 of 10 as expected
+kit, planted url_credentials message, without_word: 2 of 2 as expected
+kit, without_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, without_word: the tag's places, P7's: 4; with a finding of the kit's types: 0
+kit, without_word: the clean set: 26 files; hits: 0
+kit, planted bare_11_digits content, with_word: 13 of 13 as expected
+kit, planted bare_11_digits message, with_word: 1 of 1 as expected
+kit, planted bare_11_digits path, with_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, with_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, with_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, with_word: 1 of 1 as expected
+kit, planted cpf content, with_word: 11 of 11 as expected
+kit, planted cpf message, with_word: 1 of 1 as expected
+kit, planted email content, with_word: 12 of 12 as expected
+kit, planted email message, with_word: 2 of 2 as expected
+kit, planted email path, with_word: 1 of 1 as expected
+kit, planted env_file path, with_word: 10 of 10 as expected
+kit, planted home_path content, with_word: 12 of 12 as expected
+kit, planted home_path message, with_word: 1 of 1 as expected
+kit, planted identity author, with_word: 3 of 3 as expected
+kit, planted identity committer, with_word: 3 of 3 as expected
+kit, planted identity trailer, with_word: 4 of 4 as expected
+kit, planted password_assignment content, with_word: 12 of 12 as expected
+kit, planted phone content, with_word: 13 of 13 as expected
+kit, planted phone message, with_word: 2 of 2 as expected
+kit, planted private_key content, with_word: 16 of 16 as expected
+kit, planted private_term content, with_word: 5 of 5 as expected
+kit, planted private_term message, with_word: 3 of 3 as expected
+kit, planted private_term path, with_word: 3 of 3 as expected
+kit, planted token content, with_word: 14 of 14 as expected
+kit, planted token message, with_word: 2 of 2 as expected
+kit, planted url_credentials content, with_word: 10 of 10 as expected
+kit, planted url_credentials message, with_word: 2 of 2 as expected
+kit, with_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, with_word: the tag's places, P7's: 4; with a finding of the kit's types: 0
+kit, with_word: the clean set: 26 files; hits: 0
+exit: 0
+
+### A8. The kit on its own repository, with --no-private-terms: kit scan, with the working tree's code, on every file the index holds (git ls-files)
+kit: private terms: off: --no-private-terms
+kit: clean: 250 files
+exit: 0
+
+### A9. The kit's e-mail rule alone, in process and with no terms, its own code, on every file the repository tracks: file, line and count only
+email alone: 0 hits in 0 files, of the files the repository tracks
+exit: 0
+
+### A10. Every mutant's excerpt once, and no id repeated (excerpts_once.py)
+mutants: 541; ids repeated: 0; excerpts not occurring once: 10
+  mutants-writes-bytecode: 0
+  mutants-prefix-shared: 0
+  mutants-reads-bytecode-beside-source: 0
+  exceptions-working-folder: 0
+  hook-pre-commit-not-yet: 0
+  hook-no-rule-passes: 0
+  runner-exit-unchecked: 2
+  timing-tests-detectors: 0
+  runner-branch-ignored: 2
+  counts-p5-off: 0
+exit: 1
+
+### A11. The limits of 2.3, with the terms' rule and a fake list of 25 terms, every run in a home folder of its own, by a pip-less venv whose .pth points at src/: .venv/bin/python tools/timing.py --python <a venv's python>
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.334 s, exit 0; limit 1 s: within
+a commit of 1000 files: 4.516 s, exit 0; limit 10 s: within
+the trap: 2.168 s, exit 3; limit 5 s: within
+the largest file: 180195 bytes, of 254; limit 1048576 bytes: within
+the slowest search: 0.093 s, in this process; limit 2 s: within
+a dense file: 0.678 s, exit 1, 17000 findings; limit 10 s: within
+the installed hook: 0.326 s, exit 0; limit 1 s: within
+timing: 7 measures; within their limits: 7
+exit: 0
+
+### A12. The 56 new mutants: their verdicts, each in a copy of its own (mutants-new.txt), and each killed at an assertion of its own case (mutants-new-reasons.txt): their last lines
+mutants: 56; killed by their case: 56
+mutants' exit: 0
+mutants: 56; each at an assertion of its own case: 56
+
+# P6: the acceptance's first part ended at 2026-11-26 01:58:05, by date
+
+# P6: the acceptance, its second part, from 2026-11-26 01:59:47, by date, on the staged tree 8c04f68b81b22d6acc32c66a22de58619ece735e (git write-tree)
+
+### B1. The None-check again, after HM1 and HM4 were tied to the kit's code: .venv/bin/python tools/none_check.py
+functions rewritten: 214; tests run: 877; tests still passing: 0
+exit: 0
+
+### B2. Every mutant's excerpt once, after the ten moved (move_mutants.py): excerpts_once.py
+mutants: 541; ids repeated: 0; excerpts not occurring once: 0
+exit: 0
+
+### B3. The whole list of mutants, each in a copy of its own (decision 51), each copy's suite in a home folder of its own: .venv/bin/python tools/mutants.py
+suite-cwd-kept: killed
+mutants-home-kept: killed
+mutants: 541; killed by their case: 541
+exit: 0
+
+### B4. The ten moved mutants, and the two whose case changed (suite-home-kept, HM1; suite-cwd-kept, HM4), each killed at an assertion of its own case? (kill_reasons.py, by id)
+mutants-writes-bytecode: exit 1; tests/test_tools.py:125: AssertionError
+mutants-prefix-shared: exit 1; tests/test_tools.py:125: AssertionError
+mutants-reads-bytecode-beside-source: exit 1; tests/test_tools.py:118: AssertionError
+exceptions-working-folder: exit 1; tests/test_exceptions.py:181: AssertionError
+hook-pre-commit-not-yet: exit 1; tests/test_install.py:420: AssertionError
+hook-no-rule-passes: exit 1; tests/test_install.py:431: AssertionError
+runner-exit-unchecked: exit 1; tests/test_runner.py:49: AssertionError
+timing-tests-detectors: exit 1; tests/test_timing.py:62: AssertionError
+runner-branch-ignored: exit 1; tests/test_runner.py:55: AssertionError
+counts-p5-off: exit 1; tests/test_counts.py:69: AssertionError
+suite-home-kept: exit 1; tests/test_terms.py:359: AssertionError
+suite-cwd-kept: exit 1; tests/test_terms.py:386: AssertionError
+mutants: 12; each at an assertion of its own case: 12
+exit: 0
+
+### B5. The suite on this tree, with its time
+877 passed in 299.45s (0:04:59)
+exit: 0
+
+# P6: the acceptance's second part ended at 2026-11-26 02:21:56, by date
+
+# P6: the acceptance, its third part, from 2026-11-26 02:22:15, by date, on the staged tree 59c51a4274caca126bd2ed907ee1aa636e8ba2f6 (git write-tree): the step's final files
+
+### C1. The size, outside docs/, lines added against 75cc3a1 (the expectation's last commit; nothing outside docs/ changed since f25cbc8), by file
+81	0	evaluation/runner.py
+155	32	src/privacy_kit/cli.py
+35	4	src/privacy_kit/gitindex.py
+80	0	src/privacy_kit/identities.py
+3	1	src/privacy_kit/rules.py
+72	0	src/privacy_kit/terms.py
+21	0	tests/conftest.py
+21	0	tests/repos.py
+3	0	tests/test_commit.py
+20	5	tests/test_counts.py
+12	2	tests/test_exceptions.py
+280	0	tests/test_identities.py
+98	13	tests/test_install.py
+5	1	tests/test_personal.py
+49	0	tests/test_rules.py
+24	0	tests/test_runner.py
+387	0	tests/test_terms.py
+2	1	tests/test_timing.py
+7	0	tests/test_tools.py
+21	9	tools/counts.py
+123	11	tools/mutants.json
+10	6	tools/mutants.py
+50	18	tools/timing.py
+P6, against 75cc3a1: 1559 lines added, 103 deleted, in 23 files; the estimate 1,165 to 1,983; the ceiling 2,974
+
+### C2. The check of deleted tests, from f25cbc8 (P6's start) to 59c51a4274caca126bd2ed907ee1aa636e8ba2f6: .venv/bin/python tools/check_tests.py f25cbc8 59c51a4274caca126bd2ed907ee1aa636e8ba2f6
+tests: 403 before, 481 after
+changed: tests/test_commit.py::test_before_the_first_commit (assertions 1 -> 1, lines 3 -> 4)
+changed: tests/test_counts.py::test_counts_with_the_kit (assertions 3 -> 3, lines 15 -> 20)
+changed: tests/test_exceptions.py::test_the_commit_mode_reads_the_list_from_the_index (assertions 1 -> 1, lines 10 -> 11)
+changed: tests/test_exceptions.py::test_the_list_itself_is_searched (assertions 1 -> 1, lines 10 -> 11)
+changed: tests/test_install.py::test_a_commit_and_a_push_go_through_the_hooks (assertions 2 -> 2, lines 7 -> 7)
+changed: tests/test_install.py::test_a_privacy_kit_at_the_root_is_not_run (assertions 1 -> 1, lines 5 -> 5)
+changed: tests/test_install.py::test_a_python_path_with_a_space_and_a_quote (assertions 1 -> 1, lines 5 -> 5)
+changed: tests/test_install.py::test_each_hook_says_it_checks_nothing_yet (assertions 1 -> 1, lines 3 -> 3)
+changed: tests/test_install.py::test_pythonpath_is_not_read (assertions 1 -> 1, lines 6 -> 6)
+changed: tests/test_install.py::test_the_entry_point_runs_main_only_as_main (assertions 3 -> 3, lines 11 -> 11)
+changed: tests/test_install.py::test_the_mark_holds_whatever_the_rules (assertions 1 -> 1, lines 7 -> 7)
+changed: tests/test_install.py::test_the_pre_commit_hook_blocks_a_secret (assertions 2 -> 2, lines 7 -> 7)
+changed: tests/test_install.py::test_the_worktrees_share_the_hooks (assertions 3 -> 3, lines 9 -> 9)
+changed: tests/test_personal.py::test_commit_reads_the_whole_csv (assertions 1 -> 1, lines 10 -> 13)
+changed: tests/test_timing.py::test_timing_runs_the_kits_rules (assertions 1 -> 1, lines 6 -> 7)
+exit: 0
+
+# P6: the acceptance's third part ended at 2026-11-26 02:22:15, by date
+
+### C3. The size, split by script from C1's lines: the code against the tests and the mutants list (at 02:22, by date)
+the code (src/, evaluation/, the tools but the mutants list): 507 lines added; the tests and the mutants list: 1052; in all 1559; the whole over the code: 3.07

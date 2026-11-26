@@ -12,6 +12,7 @@ import pytest
 from canary import CANARY, STALL, plant, seeded, trap
 from privacy_kit import engine
 from privacy_kit.cli import main
+from repos import ENVIRONMENT, listed
 
 WAY = "to let it pass, add a whole-file exception to .privacy-kit/exceptions.json"
 
@@ -147,8 +148,16 @@ def git(folder, *args):
     subprocess.run(["git", "-C", str(folder), "-c", "init.defaultBranch=main", *args], capture_output=True, check=True)
 
 
-def test_the_list_itself_is_searched(here, capsys):  # X13
+def identified(folder, monkeypatch):
+    """The tests' identity and its list in the index, which the commit mode reads from P6 (decision 67)."""
+    for key, value in ENVIRONMENT.items():
+        monkeypatch.setenv(key, value)
+    listed(folder)
+
+
+def test_the_list_itself_is_searched(here, capsys, monkeypatch):  # X13
     git(here, "init", "-q")
+    identified(here, monkeypatch)
     other = plant(seeded(5))
     text = "[\n" + json.dumps(exception("b.txt", "canary", "0" * 64, f"see {other.reveal()}")) + "\n]\n"
     (here / ".privacy-kit" / "exceptions.json").write_text(text)
@@ -159,8 +168,9 @@ def test_the_list_itself_is_searched(here, capsys):  # X13
                                                                "kit: blocked: 1 finding"])
 
 
-def test_the_commit_mode_reads_the_list_from_the_index(here, capsys):  # X14
+def test_the_commit_mode_reads_the_list_from_the_index(here, capsys, monkeypatch):  # X14
     git(here, "init", "-q")
+    identified(here, monkeypatch)
     value = plant(seeded())
     (here / "a.txt").write_text(f"id {value.reveal()}\n")
     git(here, "add", "a.txt")

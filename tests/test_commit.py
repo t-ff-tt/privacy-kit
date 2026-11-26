@@ -10,6 +10,7 @@ import pytest
 
 from canary import CANARY, plant, seeded
 from privacy_kit.cli import main
+from repos import listed
 
 WAY = "to let it pass, add a whole-file exception to .privacy-kit/exceptions.json"
 IDENTITY = {"GIT_AUTHOR_NAME": "Kit Test", "GIT_AUTHOR_EMAIL": "kit@example.com",
@@ -22,6 +23,7 @@ def repo(tmp_path, monkeypatch):
         monkeypatch.setenv(name, value)
     monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent))
     git(tmp_path, "-c", "init.defaultBranch=main", "init", "-q")
+    listed(tmp_path)  # decision 67: the commit mode reads the identities list from the index
     monkeypatch.chdir(tmp_path)
     return tmp_path
 
@@ -87,6 +89,7 @@ def test_nothing_staged(repo, capsys):  # C4
 
 
 def test_before_the_first_commit(repo, capsys):  # C5
+    git(repo, "update-ref", "-d", "HEAD")  # back to no commit, the identities list still staged (decision 67)
     stage(repo, "a.txt", f"one\n{plant(seeded()).reveal()}\n")
     assert run(capsys) == (1, ["a.txt:2: canary", "kit: blocked: 1 finding"])
 

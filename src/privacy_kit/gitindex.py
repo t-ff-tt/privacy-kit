@@ -13,12 +13,30 @@ class NotARepository(Exception):
     pass
 
 
+class GitError(Exception):
+    """A Git command that failed: its subcommand, never its output, which may hold a path (PLAN.md, 3)."""
+
+
+class GitMissing(Exception):
+    """No `git` to run."""
+
+
+def run(args, data=None):
+    try:
+        return subprocess.run(["git", *args], input=data, capture_output=True)
+    except FileNotFoundError:
+        raise GitMissing from None
+
+
 def git(root, *args, data=None):
-    return subprocess.run(["git", "-C", root, *args], input=data, capture_output=True, check=True).stdout
+    done = run(["-C", root, *args], data)
+    if done.returncode:
+        raise GitError(args[0])
+    return done.stdout
 
 
 def toplevel():
-    done = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True)
+    done = run(["rev-parse", "--show-toplevel"])
     if done.returncode:
         raise NotARepository
     return os.fsdecode(done.stdout.rstrip(b"\n"))
@@ -56,6 +74,19 @@ def blob(root, oid):
 
 
 def indexed(root, path):
-    """A file's bytes as the index holds it, or None when the index has no such file."""
-    done = subprocess.run(["git", "-C", root, "rev-parse", "--verify", "-q", f":{path}"], capture_output=True)
+    """A file's bytes as the index holds it, or None when the index has no such file; a Git that fails otherwise raises."""
+    done = run(["-C", root, "rev-parse", "--verify", "-q", f":{path}"])
+    if done.returncode not in (0, 1):
+        raise GitError("rev-parse")
     return blob(root, done.stdout.strip().decode()) if done.returncode == 0 else None
+
+
+def identity(root, who):
+    """The author's or the committer's identity as Git records it (`git var`), its date dropped."""
+    return git(root, "var", f"GIT_{who.upper()}_IDENT").decode("utf-8", "surrogateescape").rstrip("\n")
+
+
+def parsed_trailers(root, message):
+    """The message's trailers, as Git reads them: one `Key: value` a line."""
+    return git(root, "interpret-trailers", "--parse", data=message.encode("utf-8", "surrogateescape")).decode(
+        "utf-8", "surrogateescape").splitlines()
