@@ -1,6 +1,6 @@
 # Status
 
-*Where we are, the next step and what is waiting for the owner ([AGENTS.md](../AGENTS.md), section 5). Updated on 2026-11-26, from 02:24, by `date`, at the close of P6's first session, after the step's commit `8fd557f` ([method/P6/report.md](method/P6/report.md)).*
+*Where we are, the next step and what is waiting for the owner ([AGENTS.md](../AGENTS.md), section 5). Updated on 2026-11-26, from 02:24, by `date`, at the close of P6's first session, after the step's commit `8fd557f` ([method/P6/report.md](method/P6/report.md)); and at 02:48, by `date`, after the push and the owner's decision 68.*
 
 ## Where we are: P6's code committed; its blind reviewer and its swap next
 
@@ -11,7 +11,7 @@
 
 ## The next step
 
-1. **P6, its second session**, by the expectation's order ([method/expectations/P6.md](method/expectations/P6.md), "The blind reviewer" and "The swap, and its pre-mortem"): the blind reviewer (Fable 5.2, high), its brief listing `src/privacy_kit/rules.py` and `tests/test_rules.py` whole, its return declaring each file it read whole, with the owner's `/usage` before and after it; its fixes, red first, and the step's commit (1) with them; (1a) the dry run with the owner's list; (1b) the way back made ready (`pin.sh`'s `--wheel` and `--back`, rehearsed and proved by sha256); (1c) the owner's ok, with the window below 70%; then (2) to (7), any stop in that stretch running the way back first; then P6's close: the pin, the new session's checks, the checker of both of P6's sessions, the projection of P7 to P10 and the date of that block, which the owner sets (decision 57).
+1. **P6, its second session**, by the expectation's order ([method/expectations/P6.md](method/expectations/P6.md), "The blind reviewer" and "The swap, and its pre-mortem"): the blind reviewer (Fable 5.2, high), on the patch `75cc3a1..8fd557f`, and beside it a code-review tool's pass, only in a private repository apart (decision 68), their findings in one triage brought to the owner in one block, its brief listing `src/privacy_kit/rules.py` and `tests/test_rules.py` whole, its return declaring each file it read whole, with the owner's `/usage` before and after it; its fixes, red first, and the step's commit (1) with them; (1a) the dry run with the owner's list; (1b) the way back made ready (`pin.sh`'s `--wheel` and `--back`, rehearsed and proved by sha256); (1c) the owner's ok, with the window below 70%; then (2) to (7), any stop in that stretch running the way back first; then P6's close: the pin, the new session's checks, the checker of both of P6's sessions, the projection of P7 to P10 and the date of that block, which the owner sets (decision 57).
 2. **The open items**, each with the trigger and the proposed fix:
    - **The push's leak check with `.privacy-kit/identities`** (decision 65): its wrapper is written after (5), rehearsed before the first push that carries the file, the identities file missing or changed stopping it.
    - **The marks' removal** (decision 50): the commit-msg's left at P6; the pre-push's at P7, with the test that the hook then blocks with no rule; P9's freeze checks that none is left.
@@ -29,5 +29,5 @@
 
 ## What is waiting for the owner
 
-- **The push** of the local commits since `015847a`: P6's start (`f25cbc8`), its expectation (`eaa199c`, `64fbe32`, `75cc3a1`), its step (`8fd557f`) and this close, after the leak check of everything it sends and with the owner's ok; then the CI on its last commit.
+- **The push** of decision 68's commit (`a415ad2`) and this status's, after the leak check of everything it sends and with the owner's ok. The push of 02:32 sent `015847a..b439d99`, P6's start to its first session's close, after that check and with the owner's ok, and the CI passed on `b439d99`.
 - **The next session's prompt**, whose draft the owner reads before it goes to the planning folder.
