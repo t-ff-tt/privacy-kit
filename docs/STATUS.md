@@ -31,6 +31,5 @@
 
 ## What is waiting for the owner
 
-- **P7's expectation**, for the owner's reading before its red run, with its two questions: the order of the close's dry run, the manual check beside the kit's one last time; and Python 3.15 measured first by the CI ([method/expectations/P7.md](method/expectations/P7.md), "The questions to the owner").
-- **The push** of this session's commits, after the leak check of everything it sends, with decision 65's wrapper until P7's close, and with the owner's ok. The push of 23:40 of 2026-11-26 sent `51249b3..cb836de`, and the CI passed on `cb836de`.
+- **The push** of this session's commits, `f4c1f86`, `4c927eb`, `226dde6` and the close's, after the leak check of everything it sends, with decision 65's wrapper (P6's pinned pre-push still checks nothing), and with the owner's ok; the CI then runs, for the first time, on Python 3.15 and the whole-repository mode (decision 73: 3.15 measured first by the CI).
 - **The next session's prompt**, whose draft the owner reads before it goes to the planning folder.

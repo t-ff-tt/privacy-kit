@@ -1,0 +1,43 @@
+# P7's first session's close, from 12:58, by date; the step's commit 226dde6
+
+## 1. The owner's /usage: at the opening, 08:49, the 5-hour window at 1%, the week at 11%, Fable at 3%; at about 12:03, the window at 18%, the week at 14%, Fable at 3%
+
+## 2. This session's main transcript, its tokens so far, by type (this_session.py; the points at the next session's opening)
+main transcript, claude-opus-5-5: input 576; write_5m 0; write_1h 762,364; read 135,135,539; output 487,723 (tokens); raw 136,386,202 tokens
+main transcript: 271 assistant messages; unpriced: 0; weighted 42.88 dollars
+agents: 0
+
+## 3. The check of deleted and changed tests against cb836de (tools/check_tests.py; each one in the report's table, with its replacement)
+tests: 512 before, 605 after
+changed: tests/test_counts.py::test_counts_with_the_kit (assertions 3 -> 3, lines 20 -> 21)
+deleted: tests/test_counts.py::test_the_tags_places_are_counted_apart
+changed: tests/test_install.py::test_a_commit_and_a_push_go_through_the_hooks (assertions 2 -> 2, lines 7 -> 7)
+changed: tests/test_install.py::test_a_remote_whose_name_starts_with_a_dash (assertions 1 -> 1, lines 7 -> 7)
+deleted: tests/test_install.py::test_each_hook_says_it_checks_nothing_yet
+changed: tests/test_install.py::test_the_entry_point_runs_main_only_as_main (assertions 3 -> 3, lines 11 -> 11)
+deleted: tests/test_install.py::test_the_mark_holds_whatever_the_rules
+changed: tests/test_lists.py::test_the_message_keeps_its_own_reading (assertions 1 -> 1, lines 10 -> 12)
+changed: tests/test_own_config.py::test_the_kits_own_files_leave_the_configuration_out (assertions 1 -> 1, lines 11 -> 11)
+changed: tests/test_timing.py::test_timing_fails_a_hook_that_fails (assertions 2 -> 2, lines 8 -> 8)
+changed: tests/test_timing.py::test_timing_fails_a_program_that_is_not_the_kit (assertions 2 -> 2, lines 5 -> 5)
+changed: tests/test_timing.py::test_timing_fails_past_a_limit (assertions 2 -> 2, lines 5 -> 5)
+changed: tests/test_timing.py::test_timing_passes_within_its_limits (assertions 2 -> 2, lines 5 -> 5)
+changed: tests/test_timing.py::test_timing_runs_the_kits_rules (assertions 1 -> 1, lines 7 -> 7)
+changed: tests/test_timing.py::test_timing_times_a_hook_by_its_python (assertions 2 -> 2, lines 6 -> 6)
+exit 1
+
+## 4. The e-mail rule alone on every tracked file, the step's new files among them (email-alone-2.out)
+email alone: inside .privacy-kit/identities, the list itself: 5 hits; outside it: 0 hits in 0 files
+exit 0
+
+## 5. Every CI step, once, in a throwaway clone of 226dde6 (tools/ci_steps.py; its step and summary lines only: the whole-repository mode prints the identities list, which is not copied)
+step 1: python -m pip install . "pytest==9.2.0": exit 0
+step 2: kit --version: exit 0
+======================= 1036 passed in 367.88s (0:06:07) =======================
+step 3: python -m pytest --assert=plain --tb=short: exit 0
+functions rewritten: 260; tests run: 1036; tests still passing: 0
+step 4: python tools/none_check.py: exit 0
+kit: clean: 82 commits, 713 files, 0 tags, 3 names
+step 5: kit --no-private-terms repository: exit 0
+ci_steps: 5 steps, all passed
+exit 0
