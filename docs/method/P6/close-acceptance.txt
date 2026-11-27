@@ -1,0 +1,55 @@
+# P6's close: the acceptance on the final tree, from 2026-11-26 22:33:47, by date, at 5667d02, its working tree clean: 1 changed paths
+
+### D1. The kit on its own repository, with --no-private-terms, the working tree's code, on every file the index holds; the repository's config.toml requires the list, and the flag wins
+kit: private terms: off: --no-private-terms
+kit: clean: 282 files
+exit: 0
+
+### D2. The kit's e-mail rule alone, its own code, on every tracked file; the hits inside .privacy-kit/identities, the list itself, counted apart (s2_email_alone.py)
+email alone: inside .privacy-kit/identities, the list itself: 5 hits; outside it: 0 hits in 0 files
+exit: 0
+
+### D3. Decision 65's wrapper, rehearsed on the range the push would send and on two throwaway clones (s2_push_rehearsal.sh, its output as it printed it)
+# decision 65's wrapper, rehearsed, from 2026-11-26 22:27:06, by date
+
+## 1. the range the push would send, origin/main..HEAD, in the kit's repository
+range: origin/main..HEAD; commits: 6; tags in the repository: 0
+### a415ad2: checked: 258 files in the repository, 1 outside it; private terms: 25 (not shown); total: 0; exit 0; author ok; committer ok
+### 489c1f0: checked: 258 files in the repository, 1 outside it; private terms: 25 (not shown); total: 0; exit 0; author ok; committer ok
+### d3cc06d: checked: 263 files in the repository, 1 outside it; private terms: 25 (not shown); total: 0; exit 0; author ok; committer ok
+### b64684d: checked: 271 files in the repository, 1 outside it; private terms: 25 (not shown); total: 0; exit 0; author ok; committer ok
+### 3796f37: .privacy-kit/identities: (5)'s sha256; out of the manual check's copy; total: 0; exit 0; author ok; committer ok
+### 5667d02: .privacy-kit/identities: (5)'s sha256; out of the manual check's copy; total: 0; exit 0; author ok; committer ok
+commits with a hit or a different identity: 0
+exit: 0 (expected 0)
+
+## 2. a throwaway clone, one commit after (5) whose identities file differs: HEAD~1..HEAD
+range: HEAD~1..HEAD; commits: 1; tags in the repository: 0
+### 896bf3d: STOP: .privacy-kit/identities differs from the swap's (5), by its sha256: the owner decides; STOP: .privacy-kit/identities differs from the swap's (5), by its sha256: the owner decides; exit 1; author ok; committer ok
+commits with a hit or a different identity: 1
+exit: 1 (expected: not 0)
+
+## 3. a throwaway clone, one commit after (5) whose identities file is missing: HEAD~1..HEAD
+range: HEAD~1..HEAD; commits: 1; tags in the repository: 0
+### b2b666d: STOP: .privacy-kit/identities is missing from a commit sent after the swap's (5): the owner decides; STOP: .privacy-kit/identities is missing from a commit sent after the swap's (5): the owner decides; exit 1; author ok; committer ok
+commits with a hit or a different identity: 1
+exit: 1 (expected: not 0)
+
+# ended at 2026-11-26 22:27:17, by date
+
+### D4. The whole list of mutants on the final tree, each in a copy of its own, after the owner's /usage (the window at 2%), from 2026-11-26 22:33:54, by date: .venv/bin/python tools/mutants.py
+mutants: 567; killed by their case: 567
+exit: 0
+# ended at 2026-11-26 22:50:40, by date
+
+### D5. The close's mechanical part, before the checker (the session notes' s2_close_checks.py, its output as it printed it)
+docs/DECISIONS.md: 93 relative links, missing 0; decisions cited 48, unknown 0
+docs/PLAN.md: 52 relative links, missing 0; decisions cited 54, unknown 0
+docs/START-HERE.md: 11 relative links, missing 0; decisions cited 0, unknown 0
+docs/STATUS.md: 9 relative links, missing 0; decisions cited 13, unknown 0
+docs/method/P6/report.md: 38 relative links, missing 0; decisions cited 9, unknown 0
+docs/method/P6/review.md: 7 relative links, missing 0; decisions cited 4, unknown 0
+docs/method/briefs/p6-reviewer.md: 4 relative links, missing 0; decisions cited 5, unknown 0
+docs/method/expectations/P6.md: 13 relative links, missing 0; decisions cited 24, unknown 0
+mutants: 485 at P6's start, 567 now, 82 new; new but named in neither the expectation nor the report: 0; cases not defined, of the whole list: 0
+problems: 0

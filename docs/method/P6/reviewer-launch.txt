@@ -41,3 +41,31 @@ by the line: 186,610 tokens; the estimate: 186,610 to 279,915 tokens; the stop, 
 the interpreter given as <python>: the main repository's .venv, with pytest and no kit installed (checked); the tools folder's venv holds the kit at 67a4034
 
 ## The owner's /usage before it, at 18:03: the 5-hour window at 3% (resets 21:49), the week at 6% (resets 2026-12-01 04:59), the Fable week at 0% (resets 2026-12-01 05:00)
+
+## After its return: the checks of the return, by script (the session notes' s2_review_checks.py, its output as it printed it; the task's notice gave 308,561 tokens, 53 tool calls, 1,024.5 s)
+== (1) read whole, against the brief's source 2 and wc -l at 8fd557f
+   src/privacy_kit/rules.py: brief's lines 134; declared 134, read whole True: ok
+   tests/test_rules.py: brief's lines 591; declared 591, read whole True: ok
+   src/privacy_kit/terms.py: brief's lines 72; declared 72, read whole True: ok
+   src/privacy_kit/identities.py: brief's lines 80; declared 80, read whole True: ok
+   tests/conftest.py: brief's lines 21; declared 21, read whole True: ok
+   tests/repos.py: brief's lines 21; declared 21, read whole True: ok
+   tests/test_terms.py: brief's lines 387; declared 387, read whole True: ok
+   tests/test_identities.py: brief's lines 280; declared 280, read whole True: ok
+   src/privacy_kit/cli.py: brief's lines 303; declared 303, read whole True: ok
+   files declared beyond the list: none; the patch's sha256 declared: True
+   (1): all nine read whole, lines equal
+== (2) citations written: 9, types ['repository']
+== (3) the order, by the tool calls' times
+   tool calls: 54; writes of the findings' file: 2, the first at 2026-11-26T21:23:31.069Z
+   calls touching source 7: 3; the first at 2026-11-26T21:23:36.140Z (Bash)
+   (3): the findings written before any read of source 7
+== (4) the tokens
+   models: ['claude-fable-5-2']; assistant messages: 49
+   by type: input 98; write_5m 299,516; write_1h 0; read 8,559,800; output 93,234 (tokens); raw 8,952,648 tokens
+   weighted at Fable 5.2's list prices: 8.44 dollars
+   the context at its end (input, cache written and read, output of its last message): 308,561 tokens
+   the launch's count (the task's notice): 308,561 tokens = 1.10 times the line's top, 279,915; the stop, 419,873: not reached
+   the context at its end: 308,561 tokens = 1.10 times the line's top, 279,915; the stop, 419,873: not reached
+
+## The owner's /usage after it, at 18:35: the 5-hour window at 17%, the week at 8%, the Fable week at 3% (before it, at 18:03: 3%, 6% and 0%)

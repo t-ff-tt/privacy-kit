@@ -1,0 +1,67 @@
+# P6's way back, made ready, (1b), its output written at 20:40:09 (the file's time, by stat): its outputs as they printed them (s2_way_back_prep.sh)
+
+## 1. the way back's values saved (save_way_back.sh)
+the pinned commit saved: 67a40349d41850a5c6cc7d09ba2378e030b89c47
+the declaration saved: 2 lines (hook.provisional-leak-check.event hook.provisional-leak-check.command )
+the provisional script at its place: sha256 6e372f77859ba33f6cdc438900f024e169e66755b78b6eeba8185600372036b2 (the pinned one)
+exit: 0
+
+## 2. 67a4034's wheel built (pin.sh --wheel 67a4034; the network)
+pin: wheel of 67a40349d41850a5c6cc7d09ba2378e030b89c47 built: privacy_kit-0.1.0.dev0-py3-none-any.whl; sha256 212eec260528ca66d45ccbecce577061a56d873100cc44bcec3f27244b35d9c7 (recorded beside it); the venv untouched
+exit: 0
+
+## 3. the way back rehearsed (pin.sh --back 67a4034; no index, no network)
+pin: --back: kit 0.1.0.dev0; the kept wheel, sha256 212eec260528ca66d45ccbecce577061a56d873100cc44bcec3f27244b35d9c7; pinned commit: 67a40349d41850a5c6cc7d09ba2378e030b89c47
+exit: 0
+
+## 4. the wheel's RECORD against the installed files (record_check.py 67a40349d41850a5c6cc7d09ba2378e030b89c47)
+the kept wheel: privacy_kit-0.1.0.dev0-py3-none-any.whl; sha256 matches its record
+the wheel's RECORD: 15 files with a hash; installed and matching: 15; not: 0
+exit: 0
+
+## 5. the old session's checks, as before (session-checks.sh 67a4034... b4382247...)
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+session checks: all pass
+exit: 0
+
+## 6. the manual check's categories and places, from leak_check.sh, against the expectation's (3) (proof_categories.py)
+leak_check.sh: sha256 matches
+   private terms (file:line): content, message
+   private terms in file names: name
+   absolute home paths: content, message
+   private key blocks: content, message
+   token formats: content, message
+   assignments with a value: content, message
+   URLs with credentials: content, message
+   CPF-shaped numbers: content, message
+   CNPJ-shaped numbers: content, message
+   phone-shaped numbers: content, message
+   e-mail addresses outside reserved domains: content, message
+the expectation's (3): the private terms in a content, the message and a name; 9 categories in a content and the message: absolute home paths; private key blocks; token formats; assignments with a value; URLs with credentials; CPF-shaped; CNPJ-shaped; phone-shaped numbers; e-mail addresses outside reserved domains
+compared: the same list
+exit: 0
+
+## 7. the new session's checks, written at session-checks-p6.sh, run dry: they must fail while the provisional hook stands
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: STILL THERE
+provisional hook's declaration: STILL THERE (2 lines)
+configured hooks: 2 lines (NOT EXPECTED)
+leak_check: OK (94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (67a40349d41850a5c6cc7d09ba2378e030b89c47)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+session checks: A CHECK FAILED
+exit: 1 (expected: 1)

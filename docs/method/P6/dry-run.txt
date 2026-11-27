@@ -1,0 +1,57 @@
+# P6's dry run, (1a), its two runs on b64684d, with the owner's list by the default path (decision 65): its outputs as they printed them (the kit prints places and types only)
+
+## The first run, its output written at 20:39:44 (the file's time, by stat)
+the dry run: the commit b64684da76e16a61cb9e22abbd52ad5048e75710
+the clone's identity: the kit's (not printed)
+.privacy-kit/identities: 473 bytes; sha256 749d209acb36ff7c9fc0363e30914b8d8c72c36b234a4d2223aa787757a201e9
+.privacy-kit/config.toml: 120 bytes; sha256 d1704744e056a96b7f453045f09fb265a16ab26344a9a4acd3e9915c94009c8d
+swap-message.txt: 450 bytes; sha256 48e3d00c9bde82b8c1aaab7529166f69e945bbf81d684d3b1c4b8b46b316741a
+the kit that runs: the clone's src/ (P6's code at the commit)
+
+## kit scan, every tracked file and the two, the owner's list by the default path
+tracked files: 271; with the two: 273
+kit: clean: 273 files
+kit scan exit: 0
+
+## kit commit, the two staged, the owner's list by the default path
+kit: clean: 2 files
+kit commit exit: 0
+
+## the message mode, on the planned message of (5)
+kit: clean: the message
+message mode exit: 0
+
+the three files:
+.privacy-kit/identities: 473 bytes; sha256 749d209acb36ff7c9fc0363e30914b8d8c72c36b234a4d2223aa787757a201e9
+.privacy-kit/config.toml: 120 bytes; sha256 d1704744e056a96b7f453045f09fb265a16ab26344a9a4acd3e9915c94009c8d
+swap-message.txt: 450 bytes; sha256 48e3d00c9bde82b8c1aaab7529166f69e945bbf81d684d3b1c4b8b46b316741a
+dry run: all three exit 0
+dry run's exit: 0
+
+## The second run, after the swap's stop at (2), its output written at 20:45:13 (by stat)
+the dry run: the commit b64684da76e16a61cb9e22abbd52ad5048e75710
+the clone's identity: the kit's (not printed)
+.privacy-kit/identities: 473 bytes; sha256 749d209acb36ff7c9fc0363e30914b8d8c72c36b234a4d2223aa787757a201e9
+.privacy-kit/config.toml: 120 bytes; sha256 d1704744e056a96b7f453045f09fb265a16ab26344a9a4acd3e9915c94009c8d
+swap-message.txt: 450 bytes; sha256 48e3d00c9bde82b8c1aaab7529166f69e945bbf81d684d3b1c4b8b46b316741a
+the kit that runs: the clone's src/ (P6's code at the commit)
+
+## kit scan, every tracked file and the two, the owner's list by the default path
+tracked files: 271; with the two: 273
+kit: clean: 273 files
+kit scan exit: 0
+
+## kit commit, the two staged, the owner's list by the default path
+kit: clean: 2 files
+kit commit exit: 0
+
+## the message mode, on the planned message of (5)
+kit: clean: the message
+message mode exit: 0
+
+the three files:
+.privacy-kit/identities: 473 bytes; sha256 749d209acb36ff7c9fc0363e30914b8d8c72c36b234a4d2223aa787757a201e9
+.privacy-kit/config.toml: 120 bytes; sha256 d1704744e056a96b7f453045f09fb265a16ab26344a9a4acd3e9915c94009c8d
+swap-message.txt: 450 bytes; sha256 48e3d00c9bde82b8c1aaab7529166f69e945bbf81d684d3b1c4b8b46b316741a
+dry run: all three exit 0
+dry run's exit: 0

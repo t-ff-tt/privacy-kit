@@ -1,0 +1,46 @@
+# P6's second session's start: the session's checks, the CI, the credential's reach and the previous session's points and tokens
+# Each section is a script's output, as it printed it; recorded at P6's close.
+
+## 1. The session's checks (session-checks.sh, with 67a4034 and the freeze file's sha256), 2026-11-26 17:5x
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook, at its new place: OK (6e372f77859ba33f6cdc438900f024e169e66755b78b6eeba8185600372036b2)
+provisional hook's declaration: OK (commit-msg, the script at its new place)
+leak_check: OK (94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (67a40349d41850a5c6cc7d09ba2378e030b89c47)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+session checks: all pass
+session checks' exit: 0
+
+## 2. The CI's last runs (gh run list): b439d99 completed success 2026-11-26T05:40:59Z (run 45762320732)
+
+## 3. The git and gh credentials, by the owner's four items: gh by GH_TOKEN; gh api on both repositories ok; from docs/ ok; a Haiku 5.5 agent's run ok; git ls-remote on both ok
+
+## 4. Every main transcript of the account, its span (transcript_spans.py), the last three
+2026-11-25 19:01:31 to 2026-11-25 22:11:05  01612b43  assistant lines 488
+2026-11-25 22:12:53 to 2026-11-26 02:55:47  75cb988e  assistant lines 559
+2026-11-26 16:52:55 to 2026-11-26 17:52:41  c93a5b8c  assistant lines 34
+
+## 5. The previous session, P6's first: its points and its tokens by type (s2_previous_session.py)
+== The previous session, by type ==
+  P6's first session, main transcript, claude-opus-5-5: input 556; write_5m 0; write_1h 803,745; read 140,616,886; output 446,423 (tokens); raw 141,867,610 tokens
+  P6's first session, main transcript: 256 assistant messages; with no split of the cache's writing: 0; unpriced: 0; weighted 43.48 dollars
+P6's first session: main transcript raw 141,867,610 tokens, weighted 43.48 dollars; its 0 agents raw 0 tokens, weighted 0.00 dollars; together raw 141,867,610 tokens, weighted 43.48 dollars
+P6's first session: 3 points of the Max week (the Max week at 3% at its opening, 2026-11-25 22:13, and at 6% at this session's opening, 2026-11-26 16:52, by the owner's /usage; no other main transcript of the account between them (s2-transcript-spans.out); the week did not reset)
+== The Max sessions measured whole, dollars a point of the Max week (an estimate: whole-point readings) ==
+P6's first session: main transcript raw 141,867,610 tokens, weighted 43.48 dollars; its 0 agents raw 0 tokens, weighted 0.00 dollars; together raw 141,867,610 tokens, weighted 43.48 dollars
+   P6's first session: 43.48 dollars over 3 Max points = 14.495 dollars a Max point
+P5's second session (P5's close): main transcript raw 104,401,771 tokens, weighted 32.61 dollars; its 2 agents raw 12,936,627 tokens, weighted 5.09 dollars; together raw 117,338,398 tokens, weighted 37.71 dollars
+   P5's second session (P5's close): 37.71 dollars over 3 Max points = 12.569 dollars a Max point
+   together: 81.19 dollars over 6 Max points = 13.532 dollars a Max point

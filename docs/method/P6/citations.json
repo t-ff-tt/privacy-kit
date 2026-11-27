@@ -418,5 +418,250 @@
   "file": "docs/method/expectations/P6.md",
   "line": 360,
   "excerpt": "**F9. Case ignored letter by letter**"
+ },
+ {
+  "id": "C-61",
+  "type": "repository",
+  "file": "docs/method/P6/dry-run.txt",
+  "line": 12,
+  "excerpt": "tracked files: 271; with the two: 273"
+ },
+ {
+  "id": "C-62",
+  "type": "repository",
+  "file": "docs/method/P6/dry-run.txt",
+  "line": 28,
+  "excerpt": "dry run: all three exit 0"
+ },
+ {
+  "id": "C-63",
+  "type": "repository",
+  "file": "docs/method/P6/way-back.txt",
+  "line": 19,
+  "excerpt": "the wheel's RECORD: 15 files with a hash; installed and matching: 15; not: 0"
+ },
+ {
+  "id": "C-64",
+  "type": "repository",
+  "file": "docs/method/P6/way-back.txt",
+  "line": 43,
+  "excerpt": "compared: the same list"
+ },
+ {
+  "id": "C-65",
+  "type": "repository",
+  "file": "docs/method/P6/way-back.txt",
+  "line": 67,
+  "excerpt": "exit: 1 (expected: 1)"
+ },
+ {
+  "id": "C-66",
+  "type": "repository",
+  "file": "docs/method/P6/swap.txt",
+  "line": 3,
+  "excerpt": "## STOP at (2): the working tree is not clean"
+ },
+ {
+  "id": "C-67",
+  "type": "repository",
+  "file": "docs/method/P6/swap.txt",
+  "line": 32,
+  "excerpt": "way back: done; the old session checks pass"
+ },
+ {
+  "id": "C-68",
+  "type": "repository",
+  "file": "docs/method/P6/pin.txt",
+  "line": 4,
+  "excerpt": "pinned commit: b64684da76e16a61cb9e22abbd52ad5048e75710"
+ },
+ {
+  "id": "C-69",
+  "type": "repository",
+  "file": "docs/method/P6/pin.txt",
+  "line": 16,
+  "excerpt": "the installed hook: 0.370 s, exit 0"
+ },
+ {
+  "id": "C-70",
+  "type": "repository",
+  "file": "docs/method/P6/pin.txt",
+  "line": 17,
+  "excerpt": "timing: 7 measures; within their limits: 7"
+ },
+ {
+  "id": "C-71",
+  "type": "repository",
+  "file": "docs/method/P6/swap-proof.txt",
+  "line": 111,
+  "excerpt": "attempts: 24; as expected: 24; not: 0"
+ },
+ {
+  "id": "C-72",
+  "type": "repository",
+  "file": "docs/method/P6/swap.txt",
+  "line": 38,
+  "excerpt": "moved into the notes: sha256 unchanged"
+ },
+ {
+  "id": "C-73",
+  "type": "repository",
+  "file": "docs/method/P6/swap.txt",
+  "line": 39,
+  "excerpt": "the declaration removed: 0 lines left"
+ },
+ {
+  "id": "C-74",
+  "type": "repository",
+  "file": "docs/method/P6/swap.txt",
+  "line": 43,
+  "excerpt": "the three files: their sha256 equal to the dry run's"
+ },
+ {
+  "id": "C-75",
+  "type": "repository",
+  "file": "docs/method/P6/swap.txt",
+  "line": 52,
+  "excerpt": "the commit: 3796f372dc912f2ffc4e9747db7ee930cea5415a"
+ },
+ {
+  "id": "C-76",
+  "type": "repository",
+  "file": "docs/method/P6/swap.txt",
+  "line": 53,
+  "excerpt": "the identities file, committed: sha256 749d209acb36ff7c9fc0363e30914b8d8c72c36b234a4d2223aa787757a201e9"
+ },
+ {
+  "id": "C-77",
+  "type": "repository",
+  "file": "docs/method/P6/close-checks.txt",
+  "line": 35,
+  "excerpt": "pinned commit: OK (b64684da76e16a61cb9e22abbd52ad5048e75710)"
+ },
+ {
+  "id": "C-78",
+  "type": "repository",
+  "file": "docs/method/P6/close-checks.txt",
+  "line": 47,
+  "excerpt": "session checks' exit: 0"
+ },
+ {
+  "id": "C-79",
+  "type": "repository",
+  "file": "docs/method/P6/suite-after-swap.txt",
+  "line": 3,
+  "excerpt": "6 failed, 928 passed"
+ },
+ {
+  "id": "C-80",
+  "type": "repository",
+  "file": "docs/method/P6/suite-after-swap.txt",
+  "line": 9,
+  "excerpt": "941 passed"
+ },
+ {
+  "id": "C-81",
+  "type": "repository",
+  "file": "docs/method/P6/mutants-class.txt",
+  "line": 16,
+  "excerpt": "own-files-config-kept: survived"
+ },
+ {
+  "id": "C-82",
+  "type": "repository",
+  "file": "docs/method/P6/mutants-class.txt",
+  "line": 37,
+  "excerpt": "suite-cwd-kept: not at its own assertion (exit 1)"
+ },
+ {
+  "id": "C-83",
+  "type": "repository",
+  "file": "docs/method/P6/mutants-class.txt",
+  "line": 55,
+  "excerpt": "mutants: 2; each at an assertion of its own case: 2"
+ },
+ {
+  "id": "C-84",
+  "type": "repository",
+  "file": "docs/method/P6/close-acceptance.txt",
+  "line": 5,
+  "excerpt": "kit: clean: 282 files"
+ },
+ {
+  "id": "C-85",
+  "type": "repository",
+  "file": "docs/method/P6/close-acceptance.txt",
+  "line": 9,
+  "excerpt": "outside it: 0 hits in 0 files"
+ },
+ {
+  "id": "C-86",
+  "type": "repository",
+  "file": "docs/method/P6/close-acceptance.txt",
+  "line": 23,
+  "excerpt": "commits with a hit or a different identity: 0"
+ },
+ {
+  "id": "C-87",
+  "type": "repository",
+  "file": "docs/method/P6/reviewer-launch.txt",
+  "line": 68,
+  "excerpt": "308,561 tokens = 1.10 times the line's top, 279,915"
+ },
+ {
+  "id": "C-88",
+  "type": "repository",
+  "file": "docs/method/P6/reviewer-launch.txt",
+  "line": 66,
+  "excerpt": "weighted at Fable 5.2's list prices: 8.44 dollars"
+ },
+ {
+  "id": "C-89",
+  "type": "repository",
+  "file": "docs/method/P6/reviewer-launch.txt",
+  "line": 40,
+  "excerpt": "by the line: 186,610 tokens; the estimate: 186,610 to 279,915 tokens; the stop, 1.5 times the top: 419,873"
+ },
+ {
+  "id": "C-90",
+  "type": "repository",
+  "file": "docs/method/P6/reviewer-launch.txt",
+  "line": 39,
+  "excerpt": "in all: 415,367 bytes"
+ },
+ {
+  "id": "C-91",
+  "type": "repository",
+  "file": "docs/method/P6/session2-start.txt",
+  "line": 37,
+  "excerpt": "raw 141,867,610 tokens"
+ },
+ {
+  "id": "C-92",
+  "type": "repository",
+  "file": "docs/method/P6/session2-start.txt",
+  "line": 38,
+  "excerpt": "weighted 43.48 dollars"
+ },
+ {
+  "id": "C-93",
+  "type": "repository",
+  "file": "docs/method/P6/session2-start.txt",
+  "line": 40,
+  "excerpt": "3 points of the Max week"
+ },
+ {
+  "id": "C-94",
+  "type": "repository",
+  "file": "docs/method/P6/close-acceptance.txt",
+  "line": 41,
+  "excerpt": "mutants: 567; killed by their case: 567"
+ },
+ {
+  "id": "C-95",
+  "type": "repository",
+  "file": "docs/method/P6/close-acceptance.txt",
+  "line": 55,
+  "excerpt": "problems: 0"
  }
 ]

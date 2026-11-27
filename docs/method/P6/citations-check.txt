@@ -1,4 +1,4 @@
-# P6's report's citations, checked by tools/citations.py, at 2026-11-26 20:39:01, by date, after the fixes
+# P6's report's citations, checked by tools/citations.py, at 2026-11-26 22:50:57, by date, at P6's close
 C-01 (repository): ok
 C-02 (repository): ok
 C-03 (repository): ok
@@ -59,5 +59,40 @@ C-57 (repository): ok
 C-58 (repository): ok
 C-59 (repository): ok
 C-60 (repository): ok
-citations: 60; ok: 60; failed: 0
+C-61 (repository): ok
+C-62 (repository): ok
+C-63 (repository): ok
+C-64 (repository): ok
+C-65 (repository): ok
+C-66 (repository): ok
+C-67 (repository): ok
+C-68 (repository): ok
+C-69 (repository): ok
+C-70 (repository): ok
+C-71 (repository): ok
+C-72 (repository): ok
+C-73 (repository): ok
+C-74 (repository): ok
+C-75 (repository): ok
+C-76 (repository): ok
+C-77 (repository): ok
+C-78 (repository): ok
+C-79 (repository): ok
+C-80 (repository): ok
+C-81 (repository): ok
+C-82 (repository): ok
+C-83 (repository): ok
+C-84 (repository): ok
+C-85 (repository): ok
+C-86 (repository): ok
+C-87 (repository): ok
+C-88 (repository): ok
+C-89 (repository): ok
+C-90 (repository): ok
+C-91 (repository): ok
+C-92 (repository): ok
+C-93 (repository): ok
+C-94 (repository): ok
+C-95 (repository): ok
+citations: 95; ok: 95; failed: 0
 exit: 0

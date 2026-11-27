@@ -1,0 +1,20 @@
+# P6: the session checker's launch, from 2026-11-26 22:51:09, by date
+
+## The expected cost, from the bytes its brief lists, before the close records' commit (s2_checker_cost.py; checker_ratio.py's line times the median of the checkers' measured ratios, decision 34, its note of 2026-11-25)
+the brief: 6,853 bytes
+the sessions' log (git log 015847a..HEAD): 9,256 bytes
+the sessions' diff, less the outputs and the mutants' list: 343,620 bytes
+the 26 recorded outputs of P6, less each killed mutant's line and pytest's progress lines: 138,154 bytes
+the reviewer's return, review.json, whole: 22,042 bytes
+in all: 519,925 bytes
+session-p0-checker.md: 123,777 tokens used, against an estimate's top of 91,000 tokens: 1.36 times
+session-p1-checker.md: 88,989 tokens used, against an estimate's top of 88,000 tokens: 1.01 times
+session-p1-generators-checker.md: 165,995 tokens used, against an estimate's top of 107,445 tokens: 1.54 times
+session-p1b-checker.md: 150,966 tokens used, against an estimate's top of 124,049 tokens: 1.22 times
+session-p1c-checker.md: 96,937 tokens used, against an estimate's top of 91,533 tokens: 1.06 times
+session-p2-checker.md: 166,272 tokens used, against an estimate's top of 127,207 tokens: 1.31 times
+session-p3-checker.md: 159,639 tokens used, against an estimate's top of 136,145 tokens: 1.17 times
+session-p4-checker.md: 184,207 tokens used, against an estimate's top of 131,368 tokens: 1.40 times
+session-p5-checker.md: 249,365 tokens used, against an estimate's top of 232,289 tokens: 1.07 times
+checkers: 9; the median of their ratios: 1.217
+a brief of 519,925 bytes: by the line, 217,978 to 222,478 tokens; times the median, 265,276 to 270,752 tokens; the stop rule, 1.5 times that top: 406,128 tokens
