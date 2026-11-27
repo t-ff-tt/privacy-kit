@@ -1,0 +1,37 @@
+[
+ {
+  "id": "S-01",
+  "type": "repository",
+  "file": "docs/method/P6/report.md",
+  "line": 83,
+  "excerpt": "Run against P5's pin before (2), as the proof's own rehearsal, it gave 11 of 24, the messages, the terms and the author passing"
+ },
+ {
+  "id": "S-02",
+  "type": "repository",
+  "file": "docs/method/P6/report.md",
+  "line": 102,
+  "excerpt": "A Haiku 5.5 agent at medium checked the GitHub credential once, 46,404 tokens."
+ },
+ {
+  "id": "S-03",
+  "type": "repository",
+  "file": "docs/STATUS.md",
+  "line": 20,
+  "excerpt": "**The guard of the repository's own `.privacy-kit`** (decision 69, F11)"
+ },
+ {
+  "id": "S-04",
+  "type": "repository",
+  "file": "docs/method/briefs/session-p6-checker.md",
+  "line": 15,
+  "excerpt": "the report's 93 citations"
+ },
+ {
+  "id": "S-05",
+  "type": "repository",
+  "file": "src/privacy_kit/identities.py",
+  "line": 5,
+  "excerpt": "each identity trailer, as `git interpret-trailers --parse` reads the trailers."
+ }
+]

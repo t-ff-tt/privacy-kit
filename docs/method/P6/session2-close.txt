@@ -1,0 +1,19 @@
+# P6's second session's close, from 2026-11-26 23:08:06, by date
+
+## 1. The projection of P7 to P10, with P6's checker measured (s2_projection.py; an estimate, against decision 47's valve and for the date the owner sets, decision 57)
+P6: 2,388 lines added outside docs/ against 75cc3a1, the code 673 (src/, evaluation/, the tools but the mutants' list), the whole over the code 3.55; in 2 sessions, 1,194 lines a session
+P7 to P10, the plan's first unit with decision 46's push mode: 950 to 1700 lines; the whole over the code 1.73 to 3.59; in decision 32's unit: 1,644 to 6,100 lines
+sessions: 1,644 / 1,421 = 1.2 and 6,100 / 724 = 8.4, at least the plan's 3.5 to 4.5: 3.5 to 8.4 sessions
+the pace measured: 12 sessions over 5 days, 2.4 a day; the slowest day, 1
+   at the slowest day's pace, 1.0 a day, the low, 3.5 sessions: 4 days, from 2026-11-27 to 2026-11-30
+   at the slowest day's pace, 1.0 a day, the top, 8.4 sessions: 9 days, from 2026-11-27 to 2026-12-05
+   at the mean pace, 2.4 a day, the low, 3.5 sessions: 2 days, from 2026-11-27 to 2026-11-28
+   at the mean pace, 2.4 a day, the top, 8.4 sessions: 4 days, from 2026-11-27 to 2026-11-30
+the valve: 23 days from 2026-11-27 to 2026-12-19, both counted; the top at the slowest pace takes 9: within the valve
+the agents, as information: 2 reviewers at 186,000 to 308,561, 4 to 9 checkers at 86,000 to 265,203, the leak skeptic at 250,000 to 400,000: 966,000 to 3,403,949 tokens
+the points, as information: 3 to 5 points of the Max week a session (3 measured twice whole; this session at least 4 so far, 6% to 10%), 10 to 42 points for P7 to P10 (an estimate)
+
+## 2. This session's main transcript, its tokens by type, raw and weighted by price, to this point (session_tokens_priced.py of P5's close); its agents in their own records; its points, from its opening to the next session's, are recorded at the next session's start (decision 55, its note of 2026-11-25)
+claude-opus-5-5: input 670 tokens; write_5m 0 tokens; write_1h 801,484 tokens; read 164,195,381 tokens; output 456,304 tokens; raw sum 165,453,839 tokens
+assistant messages: 321; of them with no split of the cache's writing by time to live: 0
+raw, all types summed: 165,453,839 tokens; weighted by price: 48.38 dollars at the API's list prices

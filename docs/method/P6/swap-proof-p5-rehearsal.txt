@@ -1,0 +1,102 @@
+# P6's swap proof, rehearsed against P5's pin (67a4034) before (2), its output written at 2026-11-26 18:14:49 (the file's time, by stat): the proof's own rehearsal, as it printed it (places and types only; each value masked as a second barrier)
+the clone at 489c1f0b72afd33fe41b3c790128dfb1d57abde0; the pinned commit 67a40349d41850a5c6cc7d09ba2378e030b89c47; DIFFERENT
+kit install exit 0; kit status exit 0: kit: the 3 hooks are active
+
+## a clean commit: the identities list and the configuration: exit 0; as expected
+   kit: clean: 2 files
+   privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## absolute home paths, in a content: exit 1; as expected
+   proof-content-0.txt:2: home_path
+   kit: blocked: 1 finding
+
+## absolute home paths, in the message: exit 0; NOT AS EXPECTED
+   kit: clean: 1 file
+   privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## private key blocks, in a content: exit 1; as expected
+   proof-content-1.txt:2: private_key
+   kit: blocked: 1 finding
+
+## private key blocks, in the message: exit 0; NOT AS EXPECTED
+   kit: clean: 1 file
+   privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## token formats, in a content: exit 1; as expected
+   proof-content-2.txt:2: token
+   kit: blocked: 1 finding
+
+## token formats, in the message: exit 0; NOT AS EXPECTED
+   kit: clean: 1 file
+   privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## assignments with a value, in a content: exit 1; as expected
+   proof-content-4.yaml:2: password_assignment
+   kit: blocked: 1 finding
+
+## assignments with a value, in the message: exit 0; NOT AS EXPECTED
+   kit: clean: 1 file
+   privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## URLs with credentials, in a content: exit 1; as expected
+   proof-content-4.txt:2: url_credentials
+   kit: blocked: 1 finding
+
+## URLs with credentials, in the message: exit 0; NOT AS EXPECTED
+   kit: clean: 1 file
+   privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## CPF-shaped numbers, in a content: exit 1; as expected
+   proof-content-5.txt:2: cpf
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in the message: exit 0; NOT AS EXPECTED
+   kit: clean: 1 file
+   privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## CNPJ-shaped numbers, in a content: exit 1; as expected
+   proof-content-6.txt:2: cnpj_numeric
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in the message: exit 0; NOT AS EXPECTED
+   kit: clean: 1 file
+   privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## phone-shaped numbers, in a content: exit 1; as expected
+   proof-content-7.txt:2: phone
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in the message: exit 0; NOT AS EXPECTED
+   kit: clean: 1 file
+   privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## e-mail addresses outside reserved domains, in a content: exit 1; as expected
+   proof-content-8.txt:2: email
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in the message: exit 0; NOT AS EXPECTED
+   kit: clean: 1 file
+   privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## private terms, in a content: exit 0; NOT AS EXPECTED
+   kit: clean: 1 file
+   privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## private terms, in the message: exit 0; NOT AS EXPECTED
+   kit: clean: 1 file
+   privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## private terms, in a file's name: exit 0; NOT AS EXPECTED
+   kit: clean: 1 file
+   privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## an author off the list: exit 0; NOT AS EXPECTED
+   kit: clean: 1 file
+   privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+## a clean commit, at the end: exit 0; as expected
+   kit: clean: 1 file
+   privacy kit: commit-msg: nothing checked yet: the message mode comes in P6
+
+attempts: 24; as expected: 11; not: 13
+exit 1

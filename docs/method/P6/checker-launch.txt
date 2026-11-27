@@ -18,3 +18,17 @@ session-p4-checker.md: 184,207 tokens used, against an estimate's top of 131,368
 session-p5-checker.md: 249,365 tokens used, against an estimate's top of 232,289 tokens: 1.07 times
 checkers: 9; the median of their ratios: 1.217
 a brief of 519,925 bytes: by the line, 217,978 to 222,478 tokens; times the median, 265,276 to 270,752 tokens; the stop rule, 1.5 times that top: 406,128 tokens
+
+## After the close records' commit (50c49f8), recomputed by the same script, at 22:51:25, by date
+the brief: 6,853 bytes
+the sessions' log (git log 015847a..HEAD): 9,900 bytes
+the sessions' diff, less the outputs and the mutants' list: 351,743 bytes
+the 26 recorded outputs of P6, less each killed mutant's line and pytest's progress lines: 139,704 bytes
+the reviewer's return, review.json, whole: 22,042 bytes
+in all: 530,242 bytes
+a brief of 530,242 bytes: by the line, 221,073 to 225,573 tokens; times the median, 269,042 to 274,519 tokens; the stop rule, 1.5 times that top: 411,778 tokens
+
+## The owner's /usage before it: the 5-hour window at 4% (resets 03:00), the week at 10%, the Fable week at 3% (2026-12-01 05:00); the launch at 23:00:07, by date: one agent, Sonnet 5.5, effort high, read only; the brief's sha256 f8b5664edb790f49c7a1df3c72e145afb56379076a592c32137bc49b0901abf5
+
+## Its return, at 23:05 by its own date: its tokens from its transcript (the session notes' s2_agent_tokens.py; the task's notice gave 265,203 tokens, 42 tool calls, 343.3 s)
+models: ['claude-sonnet-5-5']; assistant messages: 41; by type: input 82; cache_write 260,559; read 6,860,028; output 43,180 (tokens); the context at its end: 265,203 tokens

@@ -663,5 +663,40 @@
   "file": "docs/method/P6/close-acceptance.txt",
   "line": 55,
   "excerpt": "problems: 0"
+ },
+ {
+  "id": "C-96",
+  "type": "repository",
+  "file": "docs/method/P6/swap-proof-p5-rehearsal.txt",
+  "line": 101,
+  "excerpt": "attempts: 24; as expected: 11; not: 13"
+ },
+ {
+  "id": "C-97",
+  "type": "repository",
+  "file": "docs/method/P6/session2-start.txt",
+  "line": 49,
+  "excerpt": "the context at its end: 46,404 tokens"
+ },
+ {
+  "id": "C-98",
+  "type": "repository",
+  "file": "docs/method/P6/checker-launch.txt",
+  "line": 34,
+  "excerpt": "the context at its end: 265,203 tokens"
+ },
+ {
+  "id": "C-99",
+  "type": "repository",
+  "file": "docs/method/P6/checker-launch.txt",
+  "line": 29,
+  "excerpt": "times the median, 269,042 to 274,519 tokens"
+ },
+ {
+  "id": "C-100",
+  "type": "repository",
+  "file": "docs/method/P6/checker-launch.txt",
+  "line": 28,
+  "excerpt": "in all: 530,242 bytes"
  }
 ]

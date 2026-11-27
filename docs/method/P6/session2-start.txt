@@ -44,3 +44,6 @@ P6's first session: main transcript raw 141,867,610 tokens, weighted 43.48 dolla
 P5's second session (P5's close): main transcript raw 104,401,771 tokens, weighted 32.61 dollars; its 2 agents raw 12,936,627 tokens, weighted 5.09 dollars; together raw 117,338,398 tokens, weighted 37.71 dollars
    P5's second session (P5's close): 37.71 dollars over 3 Max points = 12.569 dollars a Max point
    together: 81.19 dollars over 6 Max points = 13.532 dollars a Max point
+
+## 6. The credential's agent (a Haiku 5.5 agent, effort medium, passed at its launch), its tokens from its own transcript (the session notes' s2_agent_tokens.py, recorded at P6's close)
+models: ['claude-haiku-5-5']; assistant messages: 2; by type: input 4; cache_write 46,292; read 43,581; output 230 (tokens); the context at its end: 46,404 tokens
