@@ -1,6 +1,6 @@
 # P7's first session's close, from 12:58, by date; the step's commit 226dde6
 
-## 1. The owner's /usage: at the opening, 08:49, the 5-hour window at 1%, the week at 11%, Fable at 3%; at about 12:03, the window at 18%, the week at 14%, Fable at 3%
+## 1. The owner's /usage: at the opening, 08:49, the 5-hour window at 1%, the week at 11%, Fable at 3%; at about 12:03, the window at 18%, the week at 14%, Fable at 3%; at the close, 13:06, by date, before the push, the window at 23%, the week at 14%, Fable at 3% (the week does not go down before its reset on 2026-12-01 at 05:00: from the opening's 11%, this session has taken 3 points so far)
 
 ## 2. This session's main transcript, its tokens so far, by type (this_session.py; the points at the next session's opening)
 main transcript, claude-opus-5-5: input 576; write_5m 0; write_1h 762,364; read 135,135,539; output 487,723 (tokens); raw 136,386,202 tokens
