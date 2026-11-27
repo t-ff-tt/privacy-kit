@@ -211,6 +211,7 @@ The order's reasons: the reserve comes before P0, so that its agent sees no code
 - **P6 and P7:** the runner of the places that are not a file (the message and the trailers, the author, the committer and the terms at P6; the push and the tag at P7), proved by `tools/counts.py --kit` on the planted set, with 0 on the clean set, by the runner P9 will use;
 - **P6 and P7:** a Git error ends the kit with exit 4 and one line with no path, never a traceback with exit 1;
 - **P6, at its start, the owner's question:** an assignment by index and a read's default value (`getenv` with a literal), each caught or on the list of what the kit does not catch (`:=` is caught from P5's reviewer, decision 60); answered at P6's start: the form by index caught, a read's default on the list (decision 64);
+- **P9, before the freeze (decision 78, (b)):** the tests with no red of P0 to P5, checked once by `tools/no_red.py`, each with a mutant of the list that dies at its own assertion, or out, with its reason; their red records hold one line a test only in part, by a script of 2026-11-27: P0 11, P1 9, P1c 1, P1b 12, P2 29, P3 32, P4 13 and P5 0; so each step's tests are judged against its base and its recorded red reasons; P6's records give their list, and P6's check runs at P7 (decision 78, its note); past ten tests with no mutant, the question goes to the owner, with the number and the cost;
 - **before P9:** the runner tells a path finding's file by its position, never by the shown path, with a case of two files in one folder; and one sentence on whether the runner enters P9's freeze and what counts as running the reserve again;
 - **P7 (the CI):** the newest Python and a job on macOS, or the promise shrinks to what was measured;
 - **P10 (the CI):** the macOS job runs the same matrix as Ubuntu, Python 3.13 and 3.15, and the README says macOS only after it passes (decision 73);
@@ -362,7 +363,8 @@ The reserve's agent returned 19 doubts, each a question about a rule, in words, 
 - a password after `=>` with a bare name as its key, as in Perl's hash, which is the form of a one-parameter arrow function (decision 60);
 - a read's default value, as `os.getenv("<KEY>", "<literal>")`, the shell's `${<KEY>:-<literal>}` or a template's default (decision 64);
 - a space between a quoted key and the `]` of an assignment by index, outside decision 64's words (P6's IX10);
-- a branch's name, which leaves the machine at a push (decision 66; its question comes back at P7);
+- a commit's headers other than its author and committer (its signature, its encoding), and the tag object a merge commit embeds (`mergetag`), which the push and whole-repository modes do not search (P7);
+- a shallow repository, whose history is not all there: the push and whole-repository modes refuse it, exit 4, and do not read it in part (P7);
 - a name and an address in free text, which have no reliable pattern;
 - the content of an image, a PDF or a binary: it goes to review, but is not read;
 - the session records: the kit has no session extractor, because no session transcript is published;

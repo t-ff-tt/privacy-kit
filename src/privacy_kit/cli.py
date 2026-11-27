@@ -4,13 +4,16 @@ Three modes: `kit scan <path>...` reads the named files as they are on disk, wit
 of the current folder; `kit commit` reads what the next commit holds, the index's paths and contents, with the index's
 exceptions list, configuration and identities list, and checks the author and the committer (P6); and the message mode,
 `kit hook commit-msg -- <file>`, reads the message Git gives the hook, by every rule, the terms and the identity trailers
-(P6). Every search runs in the engine (2.3), with the kit's rules (`rules.py`) and the owner's private terms (`terms.py`);
-a run with no rule is a configuration error, never a clean result. `kit install` and `kit status` handle the hooks (2.9);
+(P6). From P7, the push mode, `kit hook pre-push -- <remote> <location>`, reads what a push sends, from the lines Git gives the
+hook, and the whole-repository mode, `kit repository`, every ref's history; both by one judgment of the commits, their files,
+messages and identities, the annotated tags and the names, failing closed. Every search runs in the engine (2.3), with the kit's
+rules (`rules.py`) and the owner's private terms (`terms.py`); a run with no rule is a configuration error, never a clean result. `kit install` and `kit status` handle the hooks (2.9);
 `kit hook <name>` is what each hook runs. A Git that fails, or no Git, ends the run with exit 4 and one line, never a path
 nor a traceback (PLAN.md, 3).
 """
 import argparse
 import os
+import re
 import sys
 import tomllib
 from dataclasses import dataclass
@@ -23,13 +26,6 @@ from privacy_kit.findings import BLOCKED, CONFIG, REVIEW, Finding, Lines, conten
 
 RULES = rules.RULES  # the kit's detectors: the secrets, from P4
 
-# What this version does not bring yet, per hook: fixed here, never taken from RULES at run time,
-# so that a list of rules left empty by a failure never lets a hook pass; each mark leaves with the
-# step that brings its mode, and a test that the hook then blocks with no rule comes in (decision 50).
-NOT_YET = {
-    "pre-push": "the push mode comes in P7",
-}
-
 WAY = "to let it pass, add a whole-file exception to .privacy-kit/exceptions.json"
 CONFIGURATION = ".privacy-kit/config.toml"
 GIT_FAILED = "kit: a Git command failed: git {}; check the repository and Git, then run again"
@@ -41,6 +37,11 @@ OFF_FLAG = "kit: private terms: off: --no-private-terms"
 UNEXPECTED = ("kit: {}: stopped by an unexpected error ({}); nothing passed: run it again, and keep the files as they are if "
               "it stays")  # the root (decision 69): the mode and the error's type, never its message
 UNPLACED = "message: review: a trailer Git reads is not one the kit can place; write each trailer as Key: value on a line of its own"
+SHALLOW = "kit: a shallow repository: its history is not all here; fetch it whole (git fetch --unshallow), then run again"
+BAD_LINE = "kit: pre-push: a line Git gave the hook is not four fields of refs and objects; run the push again"
+NAMED = "review: it names a {}, which the kit does not read; point it at a commit"
+PUSH_LINE = re.compile(r"(\S+) ([0-9a-f]{40}|[0-9a-f]{64}) (\S+) ([0-9a-f]{40}|[0-9a-f]{64})")
+PAST = 1000  # the generated history's limit (PLAN.md, 2.3): past it, a push's new refs ask the remote (decision 76)
 
 
 class Stop(Exception):
@@ -199,8 +200,11 @@ def main(argv=None, detectors=None):
     modes.add_parser("commit", help="check what the next commit holds: the index's paths and contents, and its identities")
     modes.add_parser("install", help="install the kit's three hooks in this repository, never over a hook")
     modes.add_parser("status", help="say whether the kit's three hooks are installed and would run")
+    modes.add_parser("repository", help="check the whole repository: every ref's history, each content once, its messages, "
+                                        "identities, tags and names; then print the exceptions and the identities lists")
     hook = modes.add_parser("hook", help="what each of the kit's hooks runs")
     hook.add_argument("name", choices=install.NAMES)
+    hook.add_argument("--read-list", metavar="FILE", help="the push mode: write the ids of the commits and tags it read to FILE")
     hook.add_argument("arguments", nargs="*", help="the hook's own, from Git")
     args = parser.parse_args(argv)
     try:
@@ -222,15 +226,14 @@ def run(args, detectors):
         return install.install()
     if args.mode == "status":
         return install.status()
-    if args.mode == "hook":
-        if args.name in NOT_YET:
-            print(f"privacy kit: {args.name}: nothing checked yet: {NOT_YET[args.name]}", file=sys.stderr)
-            return 0
-        args.mode = "message" if args.name == "commit-msg" else "commit"  # decision 50: each hook's mode
+    if args.mode == "hook":  # each hook's mode; P7 brings the last, the push's (decision 50: no mark is left)
+        args.mode = {"pre-commit": "commit", "commit-msg": "message", "pre-push": "push"}[args.name]
     detectors = RULES if detectors is None else detectors
     if not detectors:
         print("kit: no rule to check with: a run with no rule is never clean", file=sys.stderr)
         return CONFIG
+    if args.mode in ("push", "repository"):
+        return history(args, list(detectors))
     return message(args, list(detectors)) if args.mode == "message" else files(args, list(detectors))
 
 
@@ -283,15 +286,28 @@ def message(args, detectors):
     lines, reviews = ([review], 1) if review else ([], 0)
     text = decode(data)
     if text is None:
-        return summary(lines + ["message: review: binary; write the message as text"], 0, reviews + 1, "the message")
+        return summary(lines + [BINARY], 0, reviews + 1, "the message")
+    with Engine(detectors + ([rule] if rule else [])) as searcher:
+        more, findings, in_review, off_list = judged(text, root, people, searcher)
+    for n in off_list:  # the hint names the line, never the identity
+        print(HINT.format(n), file=sys.stderr)
+    return summary(lines + more, findings, reviews + in_review, "the message")
+
+
+BINARY = "message: review: binary; write the message as text"
+
+
+def judged(text, root, people, searcher):
+    """One judgment of a message, the message mode's, a commit's and a tag's (P7, B): its lines, its findings, its places in
+    review and the lines of its trailers off the list. Every rule and the terms; each identity trailer by the list; a trailer
+    Git reads and the kit cannot place, and a search that fails or passes its limit, to review (decision 69)."""
+    lines, reviews = [], 0
     found, unplaced = identities.trailers(text, gitindex.parsed_trailers(root, text))
     if unplaced:  # a trailer that Git reads and the kit cannot place goes to review, never away (decision 69)
-        lines, reviews = lines + [UNPLACED], reviews + 1
-    with Engine(detectors + ([rule] if rule else [])) as searcher:
-        hits, why = searcher.search(text, "message", "")
+        lines, reviews = [UNPLACED], 1
+    hits, why = searcher.search(text, "message", "")
     if why:
-        return summary(lines + [f"message: review: its search {'passed ' + format(engine.TIMEOUT, 'g') + ' s' if why == 'time' else 'failed'}"],
-                       0, reviews + 1, "the message")
+        return lines + [f"message: review: its search {'passed ' + format(engine.TIMEOUT, 'g') + ' s' if why == 'time' else 'failed'}"], 0, reviews + 1, []
     hits = identities.excepted(hits, [span for _, value, span in found if value in people])
     numbers, grouped = Lines(text), {}
     for hit in hits:
@@ -301,9 +317,179 @@ def message(args, detectors):
         grouped.setdefault(n, set()).add("identity")
     trailer_lines = {n for n, _, _ in found}
     lines += [f"{'trailer' if n in trailer_lines else 'message'}:{n}: {', '.join(sorted(types))}" for n, types in sorted(grouped.items())]
-    for n in off_list:  # the hint names the line, never the identity
-        print(HINT.format(n), file=sys.stderr)
-    return summary(lines, len(grouped), reviews, "the message")
+    return lines, len(grouped), reviews, off_list
+
+
+def short(ref):
+    """A ref's name as it is read and shown: a branch's, a tag's or a remote-tracking ref's after its prefix, any other's after
+    `refs/` (decision 72)."""
+    for prefix in ("refs/heads/", "refs/tags/", "refs/remotes/"):
+        if ref.startswith(prefix):
+            return ref[len(prefix):]
+    return ref[len("refs/"):] if ref.startswith("refs/") else ref
+
+
+def peeled(root, oid, kind, tags):
+    """An object followed through its annotated tags, a tag of a tag included, to what they name: (that object, its type);
+    each tag's bytes kept in `tags`, by its id."""
+    while kind == "tag":
+        data = tags[oid] if oid in tags else gitindex.objects(root, [oid])[oid]
+        tags[oid] = data
+        head, _ = gitindex.headers(data)
+        oid, kind = head.get("object", ""), head.get("type", "")
+    return oid, kind
+
+
+def pushed(root, args, tags):
+    """The push mode's reading (PLAN.md, 2.6 and 2.8; decisions 72 and 76): each line Git gives the hook that is not a deletion,
+    its local object and the name it pushes to; what the remote has comes from the lines alone, each the remote's of that
+    moment, and, past PAST commits for new refs, from the remote asked: never from the remote-tracking refs, which may be stale.
+    The commits' tips and what they leave out, the names, and the refs that name no commit."""
+    updates = []
+    for raw in sys.stdin.buffer.read().decode("utf-8", "surrogateescape").split("\n"):
+        if not raw:
+            continue
+        found = PUSH_LINE.fullmatch(raw)
+        if found is None:
+            raise Stop(BAD_LINE)
+        _, local, remote_ref, remote = found.groups()
+        if not gitindex.zero(local):  # a deletion: nothing leaves, and its name is never read (decision 72, (b))
+            updates.append((local, short(remote_ref), remote))
+    kinds = gitindex.kinds(root, [local for local, _, _ in updates])
+    tips, names, unread = [], [("ref", name) for _, name, _ in updates], []
+    for local, name, _ in updates:
+        oid, kind = peeled(root, local, kinds[local], tags)
+        if kind == "commit":
+            tips.append(oid)
+        else:
+            unread.append((name, kind))
+    sent = gitindex.present(root, [remote for _, _, remote in updates if not gitindex.zero(remote)])
+    if any(gitindex.zero(remote) for _, _, remote in updates) and gitindex.count(root, tips, sent) > PAST:
+        sent += gitindex.present(root, gitindex.remote_objects(root, (args.arguments or [""])[0]))
+    return tips, sent, names, unread
+
+
+def every_ref(root, tags):
+    """The whole-repository mode's reading: every ref and a detached HEAD, every ref's name (decision 72)."""
+    tips, names, unread = [], [], []
+    for oid, kind, name in gitindex.refs(root):
+        shown = short(name) if name is not None else "HEAD"
+        if name is not None:
+            names.append(("ref", shown))
+        oid, kind = peeled(root, oid, kind, tags)
+        if kind == "commit":
+            tips.append(oid)
+        else:
+            unread.append((shown, kind))
+    return tips, [], names, unread
+
+
+def history(args, detectors):
+    """The push and whole-repository modes (P7): the commits that leave, or every ref's, each (path, blob) pair searched once
+    and each blob read once; each commit's message, author and committer; each annotated tag's tagger, message and name; each
+    name; by one engine, with the index's lists. The whole-repository mode prints the exceptions and the identities lists whole
+    (PLAN.md, 2.7). A shallow repository is refused, since its history is not all there."""
+    whole = args.mode == "repository"
+    root = repository("whole-repository" if whole else "push")
+    if gitindex.shallow(root):
+        raise Stop(SHALLOW)
+    tags = {}
+    tips, sent, names, unread = every_ref(root, tags) if whole else pushed(root, args, tags)
+    listed, configuration = gitindex.indexed(root, FILE), gitindex.indexed(root, CONFIGURATION)
+    try:
+        exceptions = load(listed)
+    except Malformed as error:
+        raise Stop(f"kit: {FILE}: {error}") from None
+    named = index(exceptions)
+    required = required_by(configuration)
+    people_data = gitindex.indexed(root, identities.FILE)
+    people = listed_in(people_data)
+    rule, off, review = terms_of(args, required)
+    if off:
+        print(off, file=sys.stderr)
+    walked = gitindex.commits(root, tips, sent)
+    brought, seen = [], set()
+    for commit, path, mode, oid in gitindex.pairs(root, walked):  # each pair once, by the oldest commit that brought it
+        if (path, oid) not in seen:
+            seen.add((path, oid))
+            brought.append((commit, path, mode, oid))
+    blobs = sorted({oid for _, _, mode, oid in brought if mode != gitindex.SUBMODULE})
+    size_of = dict(zip(blobs, gitindex.sizes(root, blobs)))
+    loaded = gitindex.blobs(root, [oid for oid, size in size_of.items() if size is not None and size <= SIZE_LIMIT])
+    held = gitindex.objects(root, walked)
+    names += [("tag", gitindex.headers(data)[0].get("tag", "")) for data in tags.values()]
+    first = {}
+    for role, name in names:  # each name once, by its first role
+        first.setdefault(name, role)
+    distinct = list(first.items())
+    lines, findings, reviews = ([review], 0, 1) if review else ([], 0, 0)
+    shown, said = {}, []
+    with Engine(detectors + ([rule] if rule else [])) as searcher:
+        for name, role in distinct:
+            hits, why = searcher.search(name, "path", name)
+            if why:
+                shown[name] = "[a name not searched]"
+                said.append(f"{role} {shown[name]}: review: its search {'passed ' + format(engine.TIMEOUT, 'g') + ' s' if why == 'time' else 'failed'}; rename it")
+                reviews += 1
+                continue
+            shown[name] = show(redact_path(name, hits))
+            if hits:
+                said.append(f"{role} {shown[name]}: in the name: {', '.join(sorted({hit.type for hit in hits}))}")
+                findings += 1
+        for commit, path, mode, oid in brought:
+            entry = Entry(path, size_of.get(oid), lambda oid=oid: loaded[oid] if oid in loaded else gitindex.blob(root, oid),
+                          content=mode != gitindex.SUBMODULE)
+            out, found, in_review = check(entry, searcher, exceptions, named)
+            lines, findings, reviews = lines + [f"{commit[:12]} {line}" for line in out], findings + found, reviews + in_review
+        for commit in walked:
+            head, data = gitindex.headers(held[commit])
+            out, found, in_review = one_message(data, root, people, searcher)
+            lines, findings, reviews = lines + [f"{commit[:12]} {line}" for line in out], findings + found, reviews + in_review
+            for role in ("author", "committer"):  # never printed: only the role (PLAN.md, 2.4)
+                if identities.undated(head.get(role, "")) not in people:
+                    lines.append(f"{commit[:12]} {role}: identity")
+                    findings += 1
+        for data in tags.values():
+            head, message_data = gitindex.headers(data)
+            where = f"tag {shown.get(head.get('tag', ''), '[a name not searched]')}"
+            out, found, in_review = one_message(message_data, root, people, searcher)
+            lines, findings, reviews = lines + [f"{where}: {line}" for line in out], findings + found, reviews + in_review
+            if identities.undated(head.get("tagger", "")) not in people:
+                lines.append(f"{where}: tagger: identity")
+                findings += 1
+    lines += said + [f"ref {shown.get(name, show(name))}: {NAMED.format(kind)}" for name, kind in unread]
+    reviews += len(unread)
+    if getattr(args, "read_list", None):
+        with open(args.read_list, "w") as handle:
+            handle.write("".join(f"{oid}\n" for oid in walked + list(tags)))
+    if whole:
+        lines += [f"kit: exceptions: {len(exceptions)}"] + [
+            f"kit: exception: {show(e['path'])}: {show(e['type'])}: {e['sha256']}: {show(e['reason'])}" for e in exceptions]
+        order = identities.in_order(people_data)
+        lines += [f"kit: identities: {len(order)}"] + [f"kit: identity: {show(line)}" for line in order]
+    return told(lines, findings, reviews, (len(walked), len(brought), len(tags), len(distinct)))
+
+
+def one_message(data, root, people, searcher):
+    """A commit's or a tag's message, from its object's bytes: its lines, findings and places in review."""
+    text = decode(data)
+    if text is None:
+        return [BINARY], 0, 1
+    return judged(text, root, people, searcher)[:3]
+
+
+def told(lines, findings, reviews, counts):
+    """The push and whole-repository modes' summary, last: what was read when clean; a place in review is a file, a message
+    or a ref."""
+    code = outcome(findings, reviews)
+    if code == BLOCKED:
+        last = f"blocked: {plural(findings, 'finding')}" + (f"; {plural(reviews, 'place')} in review" if reviews else "")
+    elif code == REVIEW:
+        last = f"review: {plural(reviews, 'place')}"
+    else:
+        last = "clean: " + ", ".join(plural(n, word) for n, word in zip(counts, ("commit", "file", "tag", "name")))
+    print("\n".join(lines + [f"kit: {last}"]))
+    return code
 
 
 def summary(lines, findings, reviews, what):

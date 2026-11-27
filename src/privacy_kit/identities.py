@@ -2,7 +2,9 @@
 
 `.privacy-kit/identities` holds one identity a line, `Name <e-mail>`, as Git records it; `#` comment lines and blank lines
 are skipped, and any other line is a configuration error. The commit mode compares the author and the committer, as `git var`
-gives them, with the list; the message mode, each identity trailer, as `git interpret-trailers --parse` reads the trailers.
+gives them, with the list; the message mode, each identity trailer, as `git interpret-trailers --parse --no-divider` reads the
+trailers, as `git log` reads a commit's message (decision 66, its note); the push and whole-repository modes, each commit's
+author and committer and each annotated tag's tagger, as the objects record them (P7).
 The comparison is exact, case included. The list's exact strings pass the e-mail rule and the private terms only inside the
 list's own lines and inside a listed trailer's value (`excepted`). Nothing here prints a name or an e-mail.
 """
@@ -57,6 +59,17 @@ def parse(data):
             raise Malformed(f"line {number} is not Name <e-mail>") from None
         if held is not None:
             found.add(held)
+    return found
+
+
+def in_order(data):
+    """The list's identities, in its own order, each once: what the whole-repository mode prints (PLAN.md, 2.7). The list is
+    one that `parse` has read already."""
+    found = []
+    for line in lists.text(data).split("\n"):
+        held = identity(line)
+        if held is not None and held not in found:
+            found.append(held)
     return found
 
 

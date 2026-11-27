@@ -74,13 +74,16 @@ def run(cases, python=sys.executable, word_required=None):
             else {"outcome": "pass"} for found, reviewed in zip(findings, reviews)]
 
 
-# P6: the runner of the places that are not a file (the expectation of P6, J), the one P9 uses for the blind reserve
+# P6: the runner of the places that are not a file (the expectation of P6, J), the one P9 uses for the blind reserve;
+# from P7, the tag's places too (the expectation of P7, I)
 
 PLACES_RUN = ("import sys; sys.path.insert(0, sys.argv[1]); from privacy_kit import rules; from privacy_kit.cli import main; "
               "word = {'ships': None, 'with': True, 'without': False}[sys.argv[2]]; "
               "sys.exit(main(sys.argv[3:], detectors=None if word is None else rules.build(word)))")
 IDENTITY_LINE = re.compile(r"(author|committer): (identity)")
 MESSAGE_LINE = re.compile(rf"(message|trailer):([1-9][0-9]*): ({TYPES})")
+TAG_LINE = re.compile(rf"tag .+?: (?:tagger: identity|(?:message|trailer):(?P<line>[1-9][0-9]*): (?P<types>{TYPES}))")
+NAME_LINE = re.compile(rf"(?:ref|tag) .+?: in the name: (?P<types>{TYPES})")
 
 
 def kit_flags(terms):
@@ -89,8 +92,9 @@ def kit_flags(terms):
     return ["--no-private-terms"] if terms is None else ["--terms", str(terms)]
 
 
-def kit(python, folder, env, branch, *args):
-    done = subprocess.run([python, "-I", "-c", PLACES_RUN, SRC, branch, *args], cwd=folder, env=env, capture_output=True)
+def kit(python, folder, env, branch, *args, given=None):
+    done = subprocess.run([python, "-I", "-c", PLACES_RUN, SRC, branch, *args], cwd=folder, env=env, capture_output=True,
+                          input=given)
     if done.returncode not in (0, 1, 3):
         raise RunnerError(f"the kit exited {done.returncode}")
     return done.stdout.decode("utf-8", "surrogateescape").split("\n")[:-2]
@@ -149,6 +153,37 @@ def run_places(cases, python=sys.executable, word_required=None):
                 if read is None:
                     raise RunnerError(f"case {n}: a line of the message mode's output was not read")
                 found.append({"types": read.group(3).split(", "), "place": read.group(1), "file": None, "line": int(read.group(2))})
+            if case["tag"] is not None:
+                found += tag_places(python, branch, case, terms, Path(work, f"t{n}"), n)
             outcomes.append({"outcome": "block", "findings": found} if found else {"outcome": "review", "files": reviewed} if reviewed
                             else {"outcome": "pass"})
     return outcomes
+
+
+def tag_places(python, branch, case, terms, folder, n):
+    """A case's tag, by the push mode, as the hook runs it (the expectation of P7, I): `reader.commit` makes the case's commit
+    and its annotated tag (one source); the push mode is given the tag's line and a branch's line whose remote object is the
+    commit, so that the commit counts as sent and the tag alone leaves (decision 76: what the remote has comes from the lines).
+    The tagger's finding goes to the place `tagger`; a message's or a trailer's line to `tag_message`; a name's to `name`,
+    which the reserve's interface does not hold, so it is never dropped and never guessed; any other line stops the run."""
+    from evaluation import reader
+    reader.commit(case, folder)
+    env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+    env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+    rev = lambda name: subprocess.run(["git", "-C", str(folder), "rev-parse", name], env=env, capture_output=True,
+                                      check=True).stdout.decode().strip()
+    commit, name = rev("HEAD"), case["tag"]["name"].reveal()
+    given = (f"refs/heads/main {commit} refs/heads/main {commit}\n"
+             f"refs/tags/{name} {rev('refs/tags/' + name)} refs/tags/{name} {'0' * len(commit)}\n").encode()
+    found = []
+    for line in kit(python, folder, env, branch, *kit_flags(terms), "hook", "pre-push", "--", "origin", "origin", given=given):
+        read = TAG_LINE.fullmatch(line)
+        if read and read.group("types") is None:
+            found.append({"types": ["identity"], "place": "tagger", "file": None, "line": None})
+        elif read:
+            found.append({"types": read.group("types").split(", "), "place": "tag_message", "file": None, "line": int(read.group("line"))})
+        elif NAME_LINE.fullmatch(line):
+            found.append({"types": NAME_LINE.fullmatch(line).group("types").split(", "), "place": "name", "file": None, "line": None})
+        else:
+            raise RunnerError(f"case {n}: a line of the push mode's output was not read")
+    return found

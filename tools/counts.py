@@ -6,8 +6,8 @@ their bytes; and the clean traps by name and place, with the same. Only counts a
 digests, never a value. With --kit (P4), the kit's outcome on both sets, by the runner: each planted
 case of the kit's rules in a content or a path against its expected result, the other cases with no
 finding of those types, and each clean hit by its position, in each branch of the context word (P5); from P6, by the runner
-of the places that are not a file, P9's, the message, the trailers, the author, the committer and the terms too, the tag's
-places counted apart until P7; in P8, gitleaks's.
+of the places that are not a file, P9's, the message, the trailers, the author, the committer and the terms too, and from
+P7 the tag's, its tagger and its message, by the push mode; in P8, gitleaks's.
 Exits 1 when the freeze does not hold, or, with --kit, on a case not as expected or a clean hit in either branch.
 Usage: python tools/counts.py [--seed N] [--kit]
 """
@@ -50,8 +50,8 @@ KIT = ("private_key", "token", "password_assignment", "url_credentials", "env_fi
        "cpf", "bare_11_digits", "cnpj_numeric", "cnpj_alphanumeric", "phone", "email", "home_path",  # and from P5
        "identity", "private_term")  # and from P6
 TYPES = {kind for kind in KIT if kind != "bare_11_digits"}  # the types of their findings: the 11 bare digits' are cpf and phone
-PLACES = {"content", "path", "message", "trailer", "author", "committer"}  # the places the kit reads from P6
-TAG = {"tag_message", "tagger"}  # the tag's places, P7's push mode
+PLACES = {"content", "path", "message", "trailer", "author", "committer",  # the places the kit reads from P6
+          "tagger", "tag_message"}  # and the tag's, by the push mode, from P7
 BRANCHES = ("without_word", "with_word")
 
 
@@ -62,17 +62,12 @@ def plural(count, word):
 def kit_report(built, outcomes, made, clean_outcome, branch="without_word"):
     """The kit's outcomes in one branch of the context word against both sets, as lines of counts and positions, never
     a value; and 1 on a planted case not as expected, a finding of the kit's types in another case, or a clean hit or review."""
-    lines, checked, kept, others, crossed, tagged, tag_crossed = [], Counter(), Counter(), 0, 0, 0, 0
+    lines, checked, kept, others, crossed = [], Counter(), Counter(), 0, 0
     for case, got in zip(built, outcomes):
         expected = case["expected"][branch]
         found = case["expected"]["without_word"].get("findings", [])  # a case's place, which a pass in the word's branch hides
         places = {finding["place"] for finding in found}
-        if places & TAG:
-            tagged += 1
-            if any(kind in TYPES for finding in got.get("findings", []) for kind in finding["types"]):
-                tag_crossed += 1
-                lines.append(f"kit, a finding of the kit's types in a tag's case, {branch}: {case['id']}")
-        elif case["rule"] in KIT and places and places <= PLACES:
+        if case["rule"] in KIT and places and places <= PLACES:
             where = f"{case['rule']} {min(places)}"
             checked[where] += 1
             if reader.same(expected, got):
@@ -86,8 +81,6 @@ def kit_report(built, outcomes, made, clean_outcome, branch="without_word"):
                 lines.append(f"kit, a finding of the kit's types in another case, {branch}: {case['id']}")
     lines += [f"kit, planted {where}, {branch}: {kept[where]} of {checked[where]} as expected" for where in sorted(checked)]
     lines.append(f"kit, {branch}: the planted set's other cases: {others}; with a finding of the kit's types: {crossed}")
-    if tagged:
-        lines.append(f"kit, {branch}: the tag's places, P7's: {tagged}; with a finding of the kit's types: {tag_crossed}")
     hits = clean_outcome.get("findings", [])
     for hit in hits:
         traps = [trap["trap"] for trap in made[hit["file"]]["traps"] if (trap["place"], trap["line"]) == (hit["place"], hit["line"])]
@@ -95,7 +88,7 @@ def kit_report(built, outcomes, made, clean_outcome, branch="without_word"):
                      + (f"on the trap {', '.join(traps)}" if traps else "on no trap"))
     lines += [f"kit, a clean file in review, {branch}: file {index}" for index in clean_outcome.get("files", [])]
     lines.append(f"kit, {branch}: the clean set: {plural(len(made), 'file')}; hits: {len(hits)}")
-    bad = sum(checked.values()) - sum(kept.values()) + crossed + tag_crossed + len(hits) + len(clean_outcome.get("files", []))
+    bad = sum(checked.values()) - sum(kept.values()) + crossed + len(hits) + len(clean_outcome.get("files", []))
     return lines, 1 if bad else 0
 
 

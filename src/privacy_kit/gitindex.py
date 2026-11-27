@@ -1,9 +1,12 @@
 """What the next commit holds, read from the index, never from the working folder (PLAN.md, 2.6).
 
 The paths come as Git's raw bytes (`-z`), relative to the repository's root, decoded with
-`surrogateescape`; the contents come by each entry's blob id, never by path.
+`surrogateescape`; the contents come by each entry's blob id, never by path. From P7, the history too: the commits a set of
+objects reaches, each commit's (path, blob) pairs against its first parent, the objects' bytes, every ref, and what a remote's
+refs name now; each read by one Git command over every object, never one command per object.
 """
 import os
+import re
 import subprocess
 
 SUBMODULE, LINK = "160000", "120000"
@@ -92,3 +95,121 @@ def parsed_trailers(root, message):
     out = git(root, "interpret-trailers", "--parse", "--no-divider", data=message.encode("utf-8", "surrogateescape")).decode(
         "utf-8", "surrogateescape")
     return out.split("\n")[:-1] if out.endswith("\n") else out.split("\n") if out else []
+
+
+# P7: the history's reading, for the push and the whole-repository modes (PLAN.md, 2.6; the expectation of P7, A)
+
+OBJECT = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
+
+
+def zero(oid):
+    """Git's all-zeros object: a ref that does not exist on that side."""
+    return set(oid) == {"0"}
+
+
+def shallow(root):
+    return git(root, "rev-parse", "--is-shallow-repository").strip() == b"true"
+
+
+def kinds(root, oids):
+    """Each object's type; a missing one is a Git error, since the push names it (cat-file)."""
+    if not oids:
+        return {}
+    found = {}
+    for oid, parts in zip(oids, map(bytes.split, git(root, "cat-file", "--batch-check", data=lines(oids)).splitlines())):
+        if len(parts) != 3:
+            raise GitError("cat-file")
+        found[oid] = parts[1].decode()
+    return found
+
+
+def present(root, oids):
+    """The objects among these that this repository has; the others are left out, never an error (decision 76)."""
+    checked = git(root, "cat-file", "--batch-check", data=lines(oids)).splitlines() if oids else []
+    return [oid for oid, parts in zip(oids, map(bytes.split, checked)) if len(parts) == 3]
+
+
+def lines(items):
+    return "".join(f"{item}\n" for item in items).encode()
+
+
+def commits(root, include, exclude):
+    """The commits the objects of `include` reach and those of `exclude` do not, parents before children."""
+    if not include:
+        return []
+    data = lines(include) + lines(f"^{oid}" for oid in exclude)
+    return git(root, "rev-list", "--reverse", "--topo-order", "--stdin", data=data).decode().split()
+
+
+def count(root, include, exclude):
+    if not include:
+        return 0
+    return int(git(root, "rev-list", "--count", "--stdin", data=lines(include) + lines(f"^{oid}" for oid in exclude)))
+
+
+def pairs(root, walked):
+    """Each commit's entries against its first parent, a root commit's against nothing: (commit, path, mode, blob), in the
+    commits' order; the entries it adds, copies, modifies or retypes, a rename read whole under its new name, as the commit
+    mode's filter (PLAN.md, 2.6)."""
+    if not walked:
+        return []
+    out = git(root, "diff-tree", "--stdin", "-r", "-z", "--raw", "--no-renames", "--root", "--diff-merges=first-parent",
+              "--diff-filter=ACMT", data=lines(walked)).split(b"\0")
+    found, commit, at = [], None, 0
+    while at < len(out):
+        token = out[at]
+        if token.startswith(b":"):
+            _, mode, _, oid, _ = token[1:].decode().split(" ")
+            found.append((commit, os.fsdecode(out[at + 1]), mode, oid))
+            at += 2
+            continue
+        if token:
+            commit = token.decode()
+        at += 1
+    return found
+
+
+def objects(root, oids):
+    """Each object's bytes, by `git cat-file --batch`; a missing one is a Git error (cat-file)."""
+    if not oids:
+        return {}
+    out, at, found = git(root, "cat-file", "--batch", data=lines(oids)), 0, {}
+    for oid in oids:
+        end = out.index(b"\n", at)
+        head = out[at:end].split()
+        if len(head) != 3:
+            raise GitError("cat-file")
+        size = int(head[2])
+        found[oid] = out[end + 1:end + 1 + size]
+        at = end + 2 + size
+    return found
+
+
+def headers(data):
+    """An object's headers, each by its first line (a continuation line skipped), and its message's bytes."""
+    head, _, message = data.partition(b"\n\n")
+    found = {}
+    for line in head.split(b"\n"):
+        if line and not line.startswith(b" "):
+            key, _, value = line.partition(b" ")
+            found.setdefault(key.decode("utf-8", "surrogateescape"), value.decode("utf-8", "surrogateescape"))
+    return found, message
+
+
+def refs(root):
+    """Every ref, (its object, the object's type, its full name), and a detached HEAD's commit, with no name."""
+    found = []
+    for line in git(root, "for-each-ref", "--format=%(objectname) %(objecttype) %(refname)").decode(
+            "utf-8", "surrogateescape").splitlines():
+        oid, kind, name = line.split(" ", 2)
+        found.append((oid, kind, name))
+    if run(["-C", root, "symbolic-ref", "-q", "HEAD"]).returncode == 1:  # detached
+        done = run(["-C", root, "rev-parse", "--verify", "-q", "HEAD"])
+        if done.returncode == 0:
+            found.append((done.stdout.decode().strip(), "commit", None))
+    return found
+
+
+def remote_objects(root, remote):
+    """The objects the remote's refs name now, by `git ls-remote` (decision 76); a failure is a Git error (ls-remote)."""
+    return [line.split(b"\t")[0].decode() for line in git(root, "ls-remote", "--", remote).splitlines() if b"\t" in line]

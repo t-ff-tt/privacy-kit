@@ -1,0 +1,137 @@
+# P7's red run: the new and changed tests on the code before P7 (cb836de's tree, the tests of P7's expectation)
+# Built by the session notes from their outputs; every planted value masked by type before any copy (redact_outputs.py)
+
+## 1. The whole suite, the first try
+93 failed, 933 passed, 3 errors in 328.52s (0:05:28)
+exit 1
+Three errors at a fixture's setup and two failures by the test's own setup, not the code's: fast-import's author line after the committer line; git mv into a folder that did not exist (HR3); a clone of a bare repository with no main (PM9). The three fixed in the tests, then:
+
+## 2. The new and changed tests' files, again, each failure by its reason (red_reasons.py over the summary lines)
+AssertionError: 46
+AttributeError: 1
+ModuleNotFoundError: 9
+SystemExit: 40
+  tests/test_ci.py: 11
+  tests/test_counts.py: 2
+  tests/test_history.py: 38
+  tests/test_install.py: 7
+  tests/test_push.py: 31
+  tests/test_runner.py: 3
+  tests/test_timing.py: 4
+total: 96
+
+## 3. The summary lines, as pytest printed them (--tb=no -rfE)
+FAILED tests/test_history.py::test_each_pair_a_history_brought_is_read_once - SystemExit: 2
+FAILED tests/test_history.py::test_a_merge_s_own_file_is_read - SystemExit: 2
+FAILED tests/test_history.py::test_a_renamed_path_is_read_under_its_new_name - SystemExit: 2
+FAILED tests/test_history.py::test_a_file_deleted_later_is_still_read - SystemExit: 2
+FAILED tests/test_history.py::test_a_submodule_s_path_is_read_with_no_content - SystemExit: 2
+FAILED tests/test_history.py::test_a_link_s_target_is_read_as_its_content - SystemExit: 2
+FAILED tests/test_history.py::test_a_missing_tree_is_a_git_error - SystemExit: 2
+FAILED tests/test_history.py::test_a_path_that_is_not_utf8_prints_on_one_line - SystemExit: 2
+FAILED tests/test_history.py::test_one_blob_is_searched_under_each_of_its_paths - SystemExit: 2
+FAILED tests/test_history.py::test_a_latin1_message_is_read - SystemExit: 2
+FAILED tests/test_history.py::test_an_old_message_is_judged - SystemExit: 2
+FAILED tests/test_history.py::test_an_old_trailer_off_the_list_is_found - SystemExit: 2
+FAILED tests/test_history.py::test_a_tag_s_message_is_judged - SystemExit: 2
+FAILED tests/test_history.py::test_a_tag_s_trailer_off_the_list_is_found - SystemExit: 2
+FAILED tests/test_history.py::test_a_term_in_a_tag_s_message_is_found - SystemExit: 2
+FAILED tests/test_history.py::test_an_old_trailer_that_cannot_be_placed_goes_to_review - SystemExit: 2
+FAILED tests/test_history.py::test_a_clean_history_is_clean - SystemExit: 2
+FAILED tests/test_history.py::test_a_value_in_the_first_commit_is_found - SystemExit: 2
+FAILED tests/test_history.py::test_a_branch_not_checked_out_is_read - SystemExit: 2
+FAILED tests/test_history.py::test_a_commit_only_a_tag_reaches_is_read - SystemExit: 2
+FAILED tests/test_history.py::test_an_old_author_off_the_list_is_found - SystemExit: 2
+FAILED tests/test_history.py::test_an_old_committer_off_the_list_is_found - SystemExit: 2
+FAILED tests/test_history.py::test_a_tagger_off_the_list_is_found - SystemExit: 2
+FAILED tests/test_history.py::test_a_shallow_repository_is_refused - SystemExit: 2
+FAILED tests/test_history.py::test_the_exceptions_list_lifts_an_old_hit - SystemExit: 2
+FAILED tests/test_history.py::test_the_identities_list_s_old_versions_keep_its_exception - SystemExit: 2
+FAILED tests/test_history.py::test_the_lists_are_printed_whole - SystemExit: 2
+FAILED tests/test_history.py::test_no_private_terms_wins_over_required - SystemExit: 2
+FAILED tests/test_history.py::test_a_term_in_an_old_path_is_found - SystemExit: 2
+FAILED tests/test_history.py::test_a_ref_that_names_a_blob_goes_to_review - SystemExit: 2
+FAILED tests/test_history.py::test_a_repository_with_no_commit_is_clean - SystemExit: 2
+FAILED tests/test_history.py::test_a_stash_is_read - SystemExit: 2
+FAILED tests/test_history.py::test_no_identities_list_is_a_configuration_error - SystemExit: 2
+FAILED tests/test_history.py::test_a_blob_kept_across_fifty_commits_counts_once - SystemExit: 2
+FAILED tests/test_history.py::test_not_a_repository - SystemExit: 2
+FAILED tests/test_history.py::test_a_detached_head_is_read - SystemExit: 2
+FAILED tests/test_history.py::test_the_trap_in_an_old_commit_ends_in_review - SystemExit: 2
+FAILED tests/test_history.py::test_a_remote_tracking_ref_s_name_is_read - SystemExit: 2
+FAILED tests/test_push.py::test_a_merged_branch_s_commit_is_read - AssertionError
+FAILED tests/test_push.py::test_an_author_off_the_list_is_refused - AssertionError
+FAILED tests/test_push.py::test_a_tagger_off_the_list_is_refused - AssertionError
+FAILED tests/test_push.py::test_a_tag_s_message_with_a_value_is_refused - AssertionError
+FAILED tests/test_push.py::test_a_tag_pushed_alone_takes_its_commit_with_it - AssertionError
+FAILED tests/test_push.py::test_what_the_remote_has_is_not_read_again - AssertionError
+FAILED tests/test_push.py::test_a_stale_remote_tracking_ref_is_not_trusted - AssertionError
+FAILED tests/test_push.py::test_an_update_reads_only_its_new_commit - AssertionError
+FAILED tests/test_push.py::test_a_remote_object_this_repository_lacks_is_no_error - AssertionError
+FAILED tests/test_push.py::test_a_push_of_nothing_new_is_clean - AssertionError
+FAILED tests/test_push.py::test_the_location_and_the_remote_s_name_are_never_printed - AssertionError
+FAILED tests/test_push.py::test_a_failed_search_refuses_the_push - AssertionError
+FAILED tests/test_push.py::test_a_search_past_its_limit_refuses_the_push - AssertionError
+FAILED tests/test_push.py::test_an_unexpected_error_refuses_the_push - AttributeError: <module 'privacy_kit.gitindex' from 'src/privacy_kit/gitindex.py'> has no attribute 'pairs'
+FAILED tests/test_push.py::test_a_local_object_that_is_no_object_is_a_git_error - AssertionError
+FAILED tests/test_push.py::test_a_malformed_line_refuses_the_push - AssertionError
+FAILED tests/test_push.py::test_a_shallow_repository_s_push_is_refused - AssertionError
+FAILED tests/test_push.py::test_a_pushed_tree_goes_to_review - AssertionError
+FAILED tests/test_push.py::test_a_tag_of_a_tag_judges_both_taggers - AssertionError
+FAILED tests/test_push.py::test_a_tag_s_own_name_is_read - AssertionError
+FAILED tests/test_push.py::test_new_refs_names_are_read_at_a_commit_the_remote_has - AssertionError
+FAILED tests/test_push.py::test_new_refs_with_clean_names_pass - AssertionError
+FAILED tests/test_push.py::test_a_deletion_is_never_read - AssertionError
+FAILED tests/test_push.py::test_a_term_in_a_branch_s_name_is_refused - AssertionError
+FAILED tests/test_push.py::test_a_tag_s_name_is_shown_masked - AssertionError
+FAILED tests/test_push.py::test_a_name_is_read_when_no_commit_leaves - AssertionError
+FAILED tests/test_push.py::test_past_1000_commits_the_remote_is_asked - AssertionError
+FAILED tests/test_push.py::test_an_object_the_remote_lists_and_this_repository_lacks_is_left_out - AssertionError
+FAILED tests/test_push.py::test_a_failed_ls_remote_refuses_the_push - AssertionError
+FAILED tests/test_push.py::test_below_1000_commits_the_remote_is_never_asked - AssertionError
+FAILED tests/test_push.py::test_the_read_list_holds_what_the_mode_read - SystemExit: 2
+FAILED tests/test_ci.py::test_the_tests_run_on_the_floor_and_the_newest_python - AssertionError
+FAILED tests/test_ci.py::test_the_checkout_fetches_the_whole_history - AssertionError
+FAILED tests/test_ci.py::test_the_whole_repository_mode_runs_without_the_terms - ModuleNotFoundError: No module named 'ci_steps'
+FAILED tests/test_ci.py::test_the_tool_lists_this_repository_s_steps - ModuleNotFoundError: No module named 'ci_steps'
+FAILED tests/test_ci.py::test_every_job_s_steps_are_read_each_command_once - ModuleNotFoundError: No module named 'ci_steps'
+FAILED tests/test_ci.py::test_a_failing_step_stops_the_tool - ModuleNotFoundError: No module named 'ci_steps'
+FAILED tests/test_ci.py::test_no_run_step_is_never_clean - ModuleNotFoundError: No module named 'ci_steps'
+FAILED tests/test_ci.py::test_a_step_it_cannot_read_stops_it[block] - ModuleNotFoundError: No module named 'ci_steps'
+FAILED tests/test_ci.py::test_a_step_it_cannot_read_stops_it[key] - ModuleNotFoundError: No module named 'ci_steps'
+FAILED tests/test_ci.py::test_a_step_it_cannot_read_stops_it[expression] - ModuleNotFoundError: No module named 'ci_steps'
+FAILED tests/test_ci.py::test_the_steps_run_in_a_clone_of_head - ModuleNotFoundError: No module named 'ci_steps'
+FAILED tests/test_timing.py::test_timing_passes_within_its_limits - AssertionError
+FAILED tests/test_timing.py::test_timing_fails_past_a_limit - AssertionError
+FAILED tests/test_timing.py::test_the_history_s_limit_is_a_limit - SystemExit: 2
+FAILED tests/test_timing.py::test_timing_times_a_hook_by_its_python - AssertionError
+FAILED tests/test_counts.py::test_counts_with_the_kit - AssertionError
+FAILED tests/test_counts.py::test_the_tags_places_are_planted_places - AssertionError
+FAILED tests/test_runner.py::test_a_tagger_off_the_list_is_read_back - AssertionError
+FAILED tests/test_runner.py::test_a_tag_s_message_is_read_back - AssertionError
+FAILED tests/test_runner.py::test_a_tag_s_name_is_read_into_a_place_of_its_own - AssertionError
+FAILED tests/test_install.py::test_the_pre_push_hook_blocks_with_no_rule - AssertionError
+FAILED tests/test_install.py::test_a_commit_and_a_push_go_through_the_hooks - AssertionError
+FAILED tests/test_install.py::test_the_pre_push_hook_refuses_a_commit_made_with_no_verify - AssertionError
+FAILED tests/test_install.py::test_a_remote_whose_name_starts_with_a_dash - AssertionError
+FAILED tests/test_install.py::test_a_malformed_configuration_refuses_the_push - AssertionError
+FAILED tests/test_install.py::test_a_push_from_a_linked_worktree_runs_the_push_mode - AssertionError
+FAILED tests/test_install.py::test_a_dry_run_push_runs_the_push_mode - AssertionError
+96 failed, 60 passed in 199.10s (0:03:19)
+exit 1
+
+## 4. The acceptance's findings, red first: decision 77's cases, OC4 and OC5, on the code before their fix (red-77.out)
+FAILED tests/test_own_config.py::test_a_copy_lists_what_the_commit_will_carry
+FAILED tests/test_own_config.py::test_a_folder_with_neither_git_nor_a_list_stops
+2 failed, 3 passed in 0.18s
+
+## 5. Decision 78's tool, its cases on no code (red-78.out)
+FAILED tests/test_no_red.py::test_new_and_changed_tests_by_body_and_by_constant
+FAILED tests/test_no_red.py::test_the_red_record_s_failures_by_function - Imp...
+FAILED tests/test_no_red.py::test_a_test_with_no_red_and_no_mutant_fails_the_tool
+FAILED tests/test_no_red.py::test_a_red_record_with_no_failure_fails_the_tool
+4 failed in 0.25s
+
+## 6. Decision 78's tool, its NR5 (--head, several red records), on the code before it (red-nr5.out)
+FAILED tests/test_no_red.py::test_a_head_commit_and_several_red_records - Sys...
+1 failed, 4 passed in 0.44s

@@ -10,7 +10,7 @@ import timing  # noqa: E402
 from venvs import make_venv  # noqa: E402
 
 LABELS = ["detectors", "a commit of 2 files", "a commit of 5 files", "the trap", "the largest file", "the slowest search",
-          "a dense file", "timing"]  # the dense file, from P5
+          "a dense file", "a history of 20 commits", "timing"]  # the dense file, from P5; the history, from P7
 
 
 def labels(out):
@@ -20,15 +20,22 @@ def labels(out):
 def test_timing_passes_within_its_limits(capsys):  # T1
     code = timing.main(["--small"])
     out = capsys.readouterr().out.splitlines()
-    assert (code, labels(out), [line.endswith("within") for line in out[1:7]]) == (0, LABELS, [True] * 6)
-    assert out[-1] == "timing: 6 measures; within their limits: 6"
+    assert (code, labels(out), [line.endswith("within") for line in out[1:8]]) == (0, LABELS, [True] * 7)
+    assert out[-1] == "timing: 7 measures; within their limits: 7"  # P7: TH1, the history read clean within its limit
 
 
 def test_timing_fails_past_a_limit(capsys):  # T2
     code = timing.main(["--small", "--limits", "0", "0", "0"])
     out = capsys.readouterr().out.splitlines()
     assert (code, labels(out), [line.endswith("past its limit") for line in out[1:4] + out[6:7]]) == (1, LABELS, [True] * 4)
-    assert out[-1] == "timing: 6 measures; within their limits: 2"
+    assert out[-1] == "timing: 7 measures; within their limits: 3"  # P7: the history's own limit is not among the three
+
+
+def test_the_history_s_limit_is_a_limit(capsys):  # TH3, the expectation of P7
+    code = timing.main(["--small", "--history-limit", "0"])
+    out = capsys.readouterr().out.splitlines()
+    assert (code, out[7].startswith("a history of 20 commits: "), out[7].endswith("past its limit"), out[-1]) == (
+        1, True, True, "timing: 7 measures; within their limits: 6")
 
 
 def test_timing_times_a_hook_by_its_python(tmp_path, capsys):  # T3, the expectation of P3
@@ -36,7 +43,7 @@ def test_timing_times_a_hook_by_its_python(tmp_path, capsys):  # T3, the expecta
     code = timing.main(["--small", "--python", str(python)])
     out = capsys.readouterr().out.splitlines()
     assert (code, labels(out)) == (0, LABELS[:-1] + ["the installed hook", "timing"])
-    assert (", exit 0;" in out[-2], out[-2].endswith("within"), out[-1]) == (True, True, "timing: 7 measures; within their limits: 7")
+    assert (", exit 0;" in out[-2], out[-2].endswith("within"), out[-1]) == (True, True, "timing: 8 measures; within their limits: 8")
 
 
 def test_timing_fails_a_hook_that_fails(tmp_path, capsys):  # T4: a kit's line on its output, so only its exit fails it
@@ -46,14 +53,14 @@ def test_timing_fails_a_hook_that_fails(tmp_path, capsys):  # T4: a kit's line o
     code = timing.main(["--small", "--python", str(blocks)])
     out = capsys.readouterr().out.splitlines()
     assert (code, labels(out)[-2], out[-2].endswith("; the hook did not pass")) == (1, "the installed hook", True)
-    assert out[-1] == "timing: 7 measures; within their limits: 6"
+    assert out[-1] == "timing: 8 measures; within their limits: 7"  # P7: the history's measure among them
 
 
 def test_timing_fails_a_program_that_is_not_the_kit(capsys):  # T5, R-05
     code = timing.main(["--small", "--python", shutil.which("true")])
     out = capsys.readouterr().out.splitlines()
     assert (code, labels(out)[-2], out[-2].endswith("; it did not run the kit")) == (1, "the installed hook", True)
-    assert out[-1] == "timing: 7 measures; within their limits: 6"
+    assert out[-1] == "timing: 8 measures; within their limits: 7"  # P7: the history's measure among them
 
 
 def test_timing_runs_the_kits_rules(capsys):  # T6, the expectation of P4
@@ -62,7 +69,7 @@ def test_timing_runs_the_kits_rules(capsys):  # T6, the expectation of P4
     assert (code, out[0], out[-1]) == (0, "detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, "
                                           "cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), "
                                           "the private terms with 25 fake terms, and the tests' stall for the trap",  # P6, H
-                                          "timing: 6 measures; within their limits: 6")
+                                          "timing: 7 measures; within their limits: 7")  # P7: the history's measure
 
 
 def test_timing_takes_a_dense_file(capsys):  # T7, the expectation of P5 (P2's reviewer, R-04)

@@ -37,8 +37,37 @@ def test_the_kits_own_files_leave_the_configuration_out(tmp_path):  # OC2, on a 
     subprocess.run(["git", "-C", str(repo), "init", "-q"], check=True, capture_output=True)
     copy.mkdir()
     mutants.copy_repository(repo, copy)
-    names = mutants.own_files(repo) + mutants.own_files(loose)
+    names = mutants.own_files(repo) + mutants.own_files(copy)  # P7, decision 77: a copy, not a loose folder, which stops (OC5)
     assert (sorted(names), (copy / ".privacy-kit").exists(), (copy / "a.txt").exists()) == (["a.txt", "a.txt"], False, True)
+
+
+def test_a_copy_lists_what_the_commit_will_carry(tmp_path):  # OC4 (decision 77, with the owner's precision): Git's set, in both
+    #   branches; a loose file in a copy, bytecode the kit run with -I wrote or a stray record, is never the kit's
+    repo, copy = tmp_path / "repo", tmp_path / "copy"
+    (repo / "src" / "m" / "__pycache__").mkdir(parents=True)
+    (repo / "src" / "m" / "m.py").write_text("one = 1\n")
+    (repo / ".gitignore").write_text("__pycache__/\n")
+    (repo / "src" / "m" / "__pycache__" / "m.cpython-313.pyc").write_bytes(b"\x00bytecode")
+    subprocess.run(["git", "-C", str(repo), "init", "-q"], check=True, capture_output=True)
+    subprocess.run(["git", "-C", str(repo), "add", "src/m/m.py"], check=True, capture_output=True)
+    (repo / "notes.txt").write_text("a new file of the step, not added yet\n")
+    copy.mkdir()
+    mutants.copy_repository(repo, copy)
+    (copy / "src" / "m" / "__pycache__").mkdir(parents=True)
+    (copy / "src" / "m" / "__pycache__" / "m.cpython-313.pyc").write_bytes(b"\x00bytecode")
+    (copy / "stray.txt").write_text("a record a run left in the copy\n")
+    expected = [".gitignore", "notes.txt", "src/m/m.py"]
+    assert (sorted(mutants.own_files(repo)), sorted(mutants.own_files(copy))) == (expected, expected)
+
+
+def test_a_folder_with_neither_git_nor_a_list_stops(tmp_path):  # OC5 (decision 77): never a folder listed
+    (tmp_path / "a.txt").write_text("one\n")
+    try:
+        mutants.own_files(tmp_path)
+        stopped = None
+    except mutants.NoSource as error:
+        stopped = str(error)
+    assert stopped == "neither a Git repository nor a copy with its list of the kit's files: nothing is listed"
 
 
 def test_the_guard_judges_a_relative_path_by_the_current_folder(monkeypatch):  # OC3: the owner's question on the guard's form

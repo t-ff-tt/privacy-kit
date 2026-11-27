@@ -109,3 +109,35 @@ def test_run_places_gives_its_flag_to_both_runs():  # RN5 (R-08): a case with no
             "message": MaskedValue("message", f"A subject\n\nsee {t} here\n"), "author": None, "committer": None, "tag": None,
             "terms": None}
     assert run_places([case]) == [{"outcome": "pass"}]
+
+
+# P7: the runner's tag places (the expectation of P7, I), the ones P9 uses for the blind reserve
+
+TAGGED = {"tagger": ("identity-07", "identity-08"), "tag_message": ("cpf-13", "cnpj_numeric-14")}
+
+
+def tagged(place):
+    from evaluation import reader
+    from evaluation.runner import run_places
+    built = [planted.build(case_id) for case_id in TAGGED[place]]
+    return [reader.same(case["expected"]["without_word"], got) for case, got in zip(built, run_places(built))]
+
+
+def test_a_tagger_off_the_list_is_read_back():  # RP1
+    assert tagged("tagger") == [True, True]
+
+
+def test_a_tag_s_message_is_read_back():  # RP2
+    assert tagged("tag_message") == [True, True]
+
+
+def test_a_tag_s_name_is_read_into_a_place_of_its_own():  # RP3: no place of the reserve's interface holds it; never dropped
+    from evaluation import reader
+    from evaluation.runner import run_places
+    value = planted.cpf(random.Random("P7:RP3"))
+    name = f"{value[:3]}.{value[3:6]}.{value[6:9]}-{value[9:]}"
+    case = {"files": [{"path": MaskedValue("path", "a.txt"), "data": MaskedValue("data", b"one\n")}], "message": None,
+            "author": None, "committer": None, "terms": None,
+            "tag": {"name": MaskedValue("tag_name", name), "tagger": MaskedValue("tag_tagger", reader.DEFAULT_IDENTITY),
+                    "message": MaskedValue("tag_message", "A tag\n")}}
+    assert run_places([case]) == [{"outcome": "block", "findings": [{"types": ["cpf"], "place": "name", "file": None, "line": None}]}]

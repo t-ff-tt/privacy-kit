@@ -5,6 +5,7 @@ test's temporary folder (tests/venvs.py), unless it says "in process"; each repo
 own, with an empty global Git configuration and no system one, so that no hook nor setting of the
 user's comes in; and each case checks the whole output, not only the exit code.
 """
+import io
 import os
 import random
 import runpy
@@ -17,9 +18,8 @@ from pathlib import Path
 
 import pytest
 
-from canary import plant, seeded, CANARY
 from evaluation import planted
-from privacy_kit import cli
+from privacy_kit import cli, install
 from repos import listed
 from venvs import SRC, make_venv
 
@@ -27,9 +27,8 @@ NAMES = ("pre-commit", "commit-msg", "pre-push")
 CLEAN_ONE = "kit: clean: 1 file"  # the pre-commit hook runs the commit mode from P4 (decision 50)
 OFF = "kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt"  # the suite's home holds no list (P6)
 CLEAN_COMMIT = [OFF, CLEAN_ONE, OFF, "kit: clean: the message"]  # the pre-commit's, then the commit-msg's, from P6
-NOT_YET = {
-    "pre-push": "privacy kit: pre-push: nothing checked yet: the push mode comes in P7",
-}
+PUSHED = "kit: clean: 2 commits, 2 files, 0 tags, 1 name"  # the push mode's, from P7 (decision 50: the last mark out)
+NO_RULE = "kit: no rule to check with: a run with no rule is never clean"
 EXISTS = "kit: {}: already exists: the kit never overwrites a hook; move it away, then run kit install again"
 HOOKSPATH = "kit: core.hooksPath is set: Git would not run the kit's hooks; unset it, then run kit install again"
 NOT_A_REPO = "kit: not a Git repository: the kit's hooks live in a repository's hooks folder"
@@ -362,10 +361,12 @@ def test_status_fails_on_a_python_that_does_not_import_the_kit(repo, home):  # S
 # kit hook and the entry point
 
 
-@pytest.mark.parametrize("name", ("pre-push",))  # the commit-msg's mark left with P6 (decision 50)
-def test_each_hook_says_it_checks_nothing_yet(name, capsys):  # H1, in process
-    code = cli.main(["hook", name])
-    assert (code, capsys.readouterr()) == (0, ("", NOT_YET[name] + "\n"))
+def test_the_pre_push_hook_blocks_with_no_rule(repo, monkeypatch, capsys):  # PM21, in process (decision 50), H1's place
+    monkeypatch.setattr(cli, "RULES", ())
+    monkeypatch.chdir(repo)
+    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(b"")))
+    code = cli.main(["hook", "pre-push", "--", "origin", "../remote.git"])
+    assert (code, capsys.readouterr()) == (4, ("", NO_RULE + "\n"))
 
 
 def test_a_commit_and_a_push_go_through_the_hooks(repo, python, home):  # H2
@@ -374,16 +375,21 @@ def test_a_commit_and_a_push_go_through_the_hooks(repo, python, home):  # H2
     done = commit(repo)
     pushed = git(repo, "push", "-q", str(home / "remote.git"), "main", check=False)
     assert (done.returncode, done.stderr.splitlines()) == (0, CLEAN_COMMIT)
-    assert (pushed.returncode, pushed.stderr.splitlines()) == (0, [NOT_YET["pre-push"]])
+    assert (pushed.returncode, pushed.stdout.splitlines(), pushed.stderr.splitlines()) == (0, [PUSHED], [OFF])  # P7: PM1;
+    # Git gives a pre-push's standard output to the push's own, not to its standard error, as it does a commit's hooks
 
 
-def test_the_mark_holds_whatever_the_rules(repo, monkeypatch, capsys):  # H3, in process
-    (repo / "a.txt").write_text(f"{plant(seeded()).reveal()}\n")
+def test_the_pre_push_hook_refuses_a_commit_made_with_no_verify(repo, python, home):  # PM2, H3's place
+    installed(python, repo)
+    git(home, "-c", "init.defaultBranch=main", "init", "-q", "--bare", "remote.git")
+    (repo / "a.txt").write_text(f"key {planted.token(random.Random('P7:PM2'), 'ghp_').reveal()}\n")
     git(repo, "add", "a.txt")
-    monkeypatch.setattr(cli, "RULES", (CANARY,))
-    monkeypatch.chdir(repo)
-    code = cli.main(["hook", "pre-push"])
-    assert (code, capsys.readouterr()) == (0, ("", NOT_YET["pre-push"] + "\n"))
+    git(repo, "commit", "-q", "--no-verify", "-m", "one")
+    found = git(repo, "rev-parse", "HEAD").stdout.strip()
+    pushed = git(repo, "push", "-q", str(home / "remote.git"), "main", check=False)
+    remote = git(home / "remote.git", "for-each-ref").stdout
+    assert (pushed.returncode, pushed.stdout.splitlines(), pushed.stderr.splitlines()[:1], remote) == (
+        1, [f"{found[:12]} a.txt:1: token", "kit: blocked: 1 finding"], [OFF], "")
 
 
 def test_an_unknown_hook_is_a_usage_error(repo, python):  # H4
@@ -392,7 +398,7 @@ def test_an_unknown_hook_is_a_usage_error(repo, python):  # H4
 
 
 def test_the_entry_point_runs_main_only_as_main(monkeypatch, capsys):  # H5, in process
-    monkeypatch.setattr(sys, "argv", ["kit", "hook", "pre-push"])
+    monkeypatch.setattr(sys, "argv", ["kit", "--version"])  # P7: the pre-push's mark is gone
     try:  # as the engine's child, started by spawn, imports it
         runpy.run_module("privacy_kit.__main__", run_name="__mp_main__")
         code = None
@@ -401,7 +407,7 @@ def test_the_entry_point_runs_main_only_as_main(monkeypatch, capsys):  # H5, in 
     assert (code, capsys.readouterr()) == (None, ("", ""))
     with pytest.raises(SystemExit) as ended:  # the control: as the main module, it runs main
         runpy.run_module("privacy_kit.__main__", run_name="__main__")
-    assert (ended.value.code, capsys.readouterr()) == (0, ("", NOT_YET["pre-push"] + "\n"))
+    assert (ended.value.code, capsys.readouterr()) == (0, ("kit 0.1.0.dev0\n", ""))
 
 
 def test_a_remote_whose_name_starts_with_a_dash(repo, python, home):  # H6, R-03
@@ -410,7 +416,56 @@ def test_a_remote_whose_name_starts_with_a_dash(repo, python, home):  # H6, R-03
     commit(repo)
     git(repo, "remote", "add", "--", "-dash", str(home / "remote.git"))
     pushed = git(repo, "push", "-q", "--", "-dash", "main", check=False)
-    assert (pushed.returncode, pushed.stderr.splitlines()) == (0, [NOT_YET["pre-push"]])
+    assert (pushed.returncode, pushed.stdout.splitlines(), pushed.stderr.splitlines()) == (0, [PUSHED], [OFF])
+
+
+# P7: the push mode, end to end through the installed hook, failing closed (the expectation of P7, D)
+
+
+def test_a_killed_hook_refuses_the_push(repo, python, home):  # PM19
+    installed(python, repo)
+    git(home, "-c", "init.defaultBranch=main", "init", "-q", "--bare", "remote.git")
+    dying = home / "dying"
+    dying.write_text("#!/bin/sh\nkill -9 $$\n")
+    dying.chmod(0o755)
+    (hooks(repo) / "pre-push").write_text(install.hook_text("pre-push", str(dying)))  # the kit's own text, so it can fail by it
+    pushed = git(repo, "push", "-q", str(home / "remote.git"), "main", check=False)
+    assert (pushed.returncode, git(home / "remote.git", "for-each-ref").stdout) == (1, "")
+
+
+def test_a_malformed_configuration_refuses_the_push(repo, python, home):  # PM20
+    installed(python, repo)
+    git(home, "-c", "init.defaultBranch=main", "init", "-q", "--bare", "remote.git")
+    (repo / ".privacy-kit" / "config.toml").write_text("[[[ not toml\n")
+    git(repo, "add", ".privacy-kit/config.toml")
+    pushed = git(repo, "push", "-q", str(home / "remote.git"), "main", check=False)
+    assert (pushed.returncode, pushed.stderr.splitlines()[:1], git(home / "remote.git", "for-each-ref").stdout) == (
+        1, ["kit: .privacy-kit/config.toml: not TOML"], "")
+
+
+def test_a_push_from_a_linked_worktree_runs_the_push_mode(repo, python, home):  # PM24 (PLAN.md, 3)
+    installed(python, repo)
+    git(home, "-c", "init.defaultBranch=main", "init", "-q", "--bare", "remote.git")
+    git(repo, "worktree", "add", "-q", "-b", "wtb", str(home / "wt"))
+    (home / "wt" / "w.txt").write_text(f"key {planted.token(random.Random('P7:PM24'), 'ghp_').reveal()}\n")
+    git(home / "wt", "add", "w.txt")
+    git(home / "wt", "commit", "-q", "--no-verify", "-m", "one")
+    found = git(home / "wt", "rev-parse", "HEAD").stdout.strip()
+    pushed = git(home / "wt", "push", "-q", str(home / "remote.git"), "wtb", check=False)
+    assert (pushed.returncode, pushed.stdout.splitlines(), pushed.stderr.splitlines()[:1]) == (
+        1, [f"{found[:12]} w.txt:1: token", "kit: blocked: 1 finding"], [OFF])
+
+
+def test_a_dry_run_push_runs_the_push_mode(repo, python, home):  # PM25
+    installed(python, repo)
+    git(home, "-c", "init.defaultBranch=main", "init", "-q", "--bare", "remote.git")
+    (repo / "a.txt").write_text(f"key {planted.token(random.Random('P7:PM25'), 'ghp_').reveal()}\n")
+    git(repo, "add", "a.txt")
+    git(repo, "commit", "-q", "--no-verify", "-m", "one")
+    found = git(repo, "rev-parse", "HEAD").stdout.strip()
+    pushed = git(repo, "push", "-q", "--dry-run", str(home / "remote.git"), "main", check=False)
+    assert (pushed.returncode, pushed.stdout.splitlines(), pushed.stderr.splitlines()[:1], git(home / "remote.git", "for-each-ref").stdout) == (
+        1, [f"{found[:12]} a.txt:1: token", "kit: blocked: 1 finding"], [OFF], "")
 
 
 def test_the_pre_commit_hook_blocks_a_secret(repo, python):  # H7: end to end, the engine's child started by spawn under -I -m

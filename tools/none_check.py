@@ -19,11 +19,12 @@ import sys
 import tempfile
 from pathlib import Path
 
-from mutants import ROOT, copy_repository
+from mutants import ROOT, copy_repository, own_files
 
 
 def under_test(copy):
-    found = [path for folder in ("src", "evaluation", "tools") for path in sorted((copy / folder).rglob("*.py"))]
+    found = [copy / name for name in sorted(own_files(copy))  # the one source of the kit's own files (decision 77)
+             if name.endswith(".py") and name.split("/", 1)[0] in ("src", "evaluation", "tools")]
     return found + [path for path in sorted((copy / "tests").glob("*.py")) if not path.name.startswith(("test_", "conftest"))]
 
 

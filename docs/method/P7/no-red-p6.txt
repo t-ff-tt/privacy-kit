@@ -1,0 +1,9 @@
+no_red: 125 tests new or changed since the base; with no red: 18; with no mutant: 7
+no_red: no mutant names tests/test_commit.py::test_before_the_first_commit
+no_red: no mutant names tests/test_exceptions.py::test_the_list_itself_is_searched
+no_red: no mutant names tests/test_install.py::test_each_hook_says_it_checks_nothing_yet
+no_red: no mutant names tests/test_install.py::test_the_mark_holds_whatever_the_rules
+no_red: no mutant names tests/test_lists.py::test_the_message_keeps_its_own_reading
+no_red: no mutant names tests/test_personal.py::test_commit_reads_the_whole_csv
+no_red: no mutant names tests/test_terms.py::test_the_search_from_every_start_is_linear
+exit 1

@@ -1,0 +1,96 @@
+"""The tests with no red, each proved by a mutant (decision 78; AGENTS.md, 3.2 and 3.4).
+
+A red run proves that a test can fail; with no red, only a mutant that dies at the test's own assertion proves it. This tool
+finds the test functions new or changed since a base commit, by their own body or by a module-level constant of their file
+that they read; takes out those that failed in the step's red record (its `FAILED` and `ERROR` lines, a parametrized test by
+its function); asks the list of mutants for one that names each of the rest; and runs `tools/mutants.py --reasons` on every
+mutant that names them, each of which must die at an assertion of its own case. A test with no mutant, a mutant that dies
+elsewhere, or a red record with no failure fails it, with exit 1. Prints test names and counts, never a value.
+Several red records count as one, an earlier step's ended at its own commit, `--head` (decision 78, (b)).
+Usage: python tools/no_red.py <base commit> <red record>... [--head COMMIT] [--root DIR]
+"""
+import argparse
+import ast
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FAILED = re.compile(r"(?:FAILED|ERROR) (tests/[^\s:]+\.py)::([A-Za-z0-9_]+)")
+
+
+def functions(folder):
+    """Each test function's AST, by (file, name); each module-level constant's, by (file, name); and, by (file, constant),
+    the test functions that read it."""
+    bodies, constants, readers = {}, {}, {}
+    for path in sorted((Path(folder) / "tests").glob("test_*.py")):
+        name = f"tests/{path.name}"
+        for node in ast.parse(path.read_text()).body:
+            if isinstance(node, ast.Assign):
+                for target in node.targets:
+                    if isinstance(target, ast.Name):
+                        constants[(name, target.id)] = ast.dump(node.value)
+            elif isinstance(node, ast.FunctionDef) and node.name.startswith("test_"):
+                bodies[(name, node.name)] = ast.dump(node)
+                for read in {n.id for n in ast.walk(node) if isinstance(n, ast.Name)}:
+                    readers.setdefault((name, read), set()).add(node.name)
+    return bodies, constants, readers
+
+
+def at(root, commit):
+    """The tests' functions, constants and readers as a commit holds them."""
+    with tempfile.TemporaryDirectory() as folder:
+        archive = subprocess.run(["git", "-C", str(root), "archive", commit, "tests"], capture_output=True, check=True).stdout
+        subprocess.run(["tar", "-x", "-C", folder], input=archive, check=True)
+        return functions(folder)
+
+
+def touched(root, base, head=None):
+    """The test functions new or changed from the base to the head (a commit, or the working tree): by their own body, or by a
+    constant of their file they read."""
+    old_bodies, old_constants, _ = at(root, base)
+    bodies, constants, readers = at(root, head) if head else functions(root)
+    found = {key for key, body in bodies.items() if old_bodies.get(key) != body}
+    for (file, constant), value in constants.items():
+        if old_constants.get((file, constant)) != value:
+            found |= {(file, test) for test in readers.get((file, constant), set())}
+    return found
+
+
+def red(record):
+    """The test functions that failed in a red record."""
+    return {(m.group(1), m.group(2)) for m in FAILED.finditer(record)}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="no_red")
+    parser.add_argument("base")
+    parser.add_argument("records", type=Path, nargs="+")
+    parser.add_argument("--head", help="the step's end, when it is not the working tree")
+    parser.add_argument("--root", type=Path, default=ROOT)
+    args = parser.parse_args(argv)
+    failed = set().union(*(red(record.read_text()) for record in args.records))
+    if not failed:
+        print("no_red: the red record lists no failure")
+        return 1
+    changed = touched(args.root, args.base, args.head)
+    no_red = sorted(changed - failed)
+    listed = json.loads((args.root / "tools" / "mutants.json").read_text())
+    naming = {test: [m["id"] for m in listed if tuple(re.sub(r"\[.*\]$", "", m["kills"]).split("::")) == test] for test in no_red}
+    missing = [test for test in no_red if not naming[test]]
+    print(f"no_red: {len(changed)} tests new or changed since the base; with no red: {len(no_red)}; with no mutant: {len(missing)}")
+    if missing:
+        print("\n".join(f"no_red: no mutant names {file}::{test}" for file, test in missing))
+        return 1
+    ids = [mutant for test in no_red for mutant in naming[test]]
+    if not ids:
+        return 0
+    done = subprocess.run([sys.executable, str(args.root / "tools" / "mutants.py"), "--root", str(args.root), "--reasons", "--only", *ids])
+    return done.returncode
+
+
+if __name__ == "__main__":
+    sys.exit(main())

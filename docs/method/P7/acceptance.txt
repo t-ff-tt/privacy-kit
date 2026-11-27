@@ -1,0 +1,173 @@
+# P7's acceptance, its first session, built by the session notes' build_records.sh from their outputs (masked by type)
+
+## 1. The suite, on the step's tree (accept-suite-2.out)
+1036 passed in 377.27s (0:06:17)
+exit 0
+
+## 2. The None-check (accept-none-2.out)
+functions rewritten: 260; tests run: 1036; tests still passing: 0
+exit 0
+
+## 3. The masked value's proof (proof.out)
+exit 0
+
+## 4. The freeze (freeze.out)
+frozen: 5 files; all match
+exit 0
+
+## 5. The tests with no red, P7's (no-red-2.out: tools/no_red.py cb836de docs/method/P7/red.txt)
+main-unguarded: at an assertion of its own case
+timing-hook-exit-ignored: at an assertion of its own case
+timing-hook-output-unchecked: at an assertion of its own case
+timing-tests-detectors: at an assertion of its own case
+terms-own-decode: at an assertion of its own case
+own-files-config-kept: at an assertion of its own case
+hook-ignores-exit: at an assertion of its own case
+message-read-as-a-list: at an assertion of its own case
+mutants: 8; each at an assertion of its own case: 8
+no_red: 109 tests new or changed since the base; with no red: 8; with no mutant: 0
+exit 0
+
+## 6. The tests with no red, P6's, once (decision 78, (b), its note): base 75cc3a1, head cb836de, P6's four red records (no-red-p6.out)
+no_red: 125 tests new or changed since the base; with no red: 18; with no mutant: 7
+no_red: no mutant names tests/test_commit.py::test_before_the_first_commit
+no_red: no mutant names tests/test_exceptions.py::test_the_list_itself_is_searched
+no_red: no mutant names tests/test_install.py::test_each_hook_says_it_checks_nothing_yet
+no_red: no mutant names tests/test_install.py::test_the_mark_holds_whatever_the_rules
+no_red: no mutant names tests/test_lists.py::test_the_message_keeps_its_own_reading
+no_red: no mutant names tests/test_personal.py::test_commit_reads_the_whole_csv
+no_red: no mutant names tests/test_terms.py::test_the_search_from_every_start_is_linear
+exit 1
+Of its seven with no mutant: H1[pre-push] and H3 left in P7 with the pre-push's mark (decision 50); the other five each got a mutant, killed in the whole list below and at its own assertion in section 8.
+
+## 7. The whole list of mutants, the tree still (mutants-all.out)
+mutants: 642; killed by their case: 642
+exit 0
+
+## 8. Why each new and moved mutant dies, by ids, the tree still: 83 of the first runs, NR5's 2, P6's 5 (mutants-reasons-2.out)
+commit-working-folder: at an assertion of its own case
+commit-deleted-read: at an assertion of its own case
+commit-symlink-skipped: at an assertion of its own case
+commit-size-read: at an assertion of its own case
+commit-gitlink-read: at an assertion of its own case
+exceptions-working-folder: at an assertion of its own case
+commit-retyped-skipped: at an assertion of its own case
+hook-pre-commit-not-yet: at an assertion of its own case
+hook-no-rule-passes: at an assertion of its own case
+message-mark-back: at an assertion of its own case
+config-from-disk: at an assertion of its own case
+own-files-config-kept: at an assertion of its own case
+history-root-off: at an assertion of its own case
+history-merge-off: at an assertion of its own case
+history-renames-on: at an assertion of its own case
+history-pair-by-blob: at an assertion of its own case
+history-message-off: at an assertion of its own case
+history-author-off: at an assertion of its own case
+history-committer-off: at an assertion of its own case
+history-latin1-off: at an assertion of its own case
+history-submodule-read: at an assertion of its own case
+history-shallow-allowed: at an assertion of its own case
+push-shallow-allowed: at an assertion of its own case
+repository-head-only: at an assertion of its own case
+repository-tags-off: at an assertion of its own case
+repository-stash-off: at an assertion of its own case
+repository-detached-off: at an assertion of its own case
+repository-exceptions-off: at an assertion of its own case
+repository-identities-exception-off: at an assertion of its own case
+repository-lists-off: at an assertion of its own case
+repository-terms-off: at an assertion of its own case
+repository-blob-passes: at an assertion of its own case
+tag-tagger-off: at an assertion of its own case
+tag-message-off: at an assertion of its own case
+tag-trailers-off: at an assertion of its own case
+tag-nested-first-only: at an assertion of its own case
+message-unplaced-history-off: at an assertion of its own case
+push-reads-nothing: at an assertion of its own case
+push-first-parent-only: at an assertion of its own case
+push-tag-unpeeled: at an assertion of its own case
+push-tracking-excluded: at an assertion of its own case
+push-remote-object-kept: at an assertion of its own case
+push-missing-remote-object: at an assertion of its own case
+push-location-printed: at an assertion of its own case
+push-failed-passes: at an assertion of its own case
+push-time-passes: at an assertion of its own case
+push-error-passes: at an assertion of its own case
+push-git-error-passes: at an assertion of its own case
+push-bad-line-skipped: at an assertion of its own case
+push-mark-back: at an assertion of its own case
+push-tree-passes: at an assertion of its own case
+ls-remote-off: at an assertion of its own case
+ls-remote-missing-error: at an assertion of its own case
+ls-remote-failure-passes: at an assertion of its own case
+ls-remote-always: at an assertion of its own case
+read-list-short: at an assertion of its own case
+name-only-with-commits: at an assertion of its own case
+name-off: at an assertion of its own case
+name-deletion-read: at an assertion of its own case
+name-full-ref: at an assertion of its own case
+name-tag-object-off: at an assertion of its own case
+repository-names-off: at an assertion of its own case
+ci-matrix-newest-off: at an assertion of its own case
+ci-history-off: at an assertion of its own case
+ci-repository-off: at an assertion of its own case
+ci-steps-first-job: at an assertion of its own case
+ci-steps-failure-passes: at an assertion of its own case
+ci-steps-empty-passes: at an assertion of its own case
+ci-steps-unread-skipped: at an assertion of its own case
+ci-steps-working-tree: at an assertion of its own case
+timing-history-limit-off: at an assertion of its own case
+runner-tag-off: at an assertion of its own case
+runner-tag-message-place: at an assertion of its own case
+runner-name-dropped: at an assertion of its own case
+counts-tag-apart: at an assertion of its own case
+hook-ignores-exit: at an assertion of its own case
+own-files-copy-lists-folder: at an assertion of its own case
+own-files-no-source-lists-folder: at an assertion of its own case
+own-files-cached-only: at an assertion of its own case
+no-red-red-ignored: at an assertion of its own case
+no-red-constants-off: at an assertion of its own case
+no-red-missing-passes: at an assertion of its own case
+no-red-empty-red-passes: at an assertion of its own case
+no-red-head-ignored: at an assertion of its own case
+no-red-first-record-only: at an assertion of its own case
+commit-needs-head: at an assertion of its own case
+exceptions-list-unread: at an assertion of its own case
+commit-reads-from-the-second-line: at an assertion of its own case
+terms-search-quadratic: at an assertion of its own case
+message-read-as-a-list: at an assertion of its own case
+mutants: 90; each at an assertion of its own case: 90
+exit 0
+
+## 9. The previews, run while the tree moved, and counted only as previews: the third run (mutants-new.out) and the later ones (mutants-later.out, mutants-reasons.out)
+mutants: 75; killed by their case: 75
+exit 0
+mutants: 7; killed by their case: 7
+exit 0
+mutants: 83; each at an assertion of its own case: 83
+exit 0
+
+## 10. The limits at full size, the measure alone on the machine, a MacBook Air M4 plugged in; the hook by a throwaway venv on the step's code (timing-full.out)
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.358 s, exit 0; limit 1 s: within
+a commit of 1000 files: 4.647 s, exit 0; limit 10 s: within
+the trap: 2.178 s, exit 3; limit 5 s: within
+the largest file: 210741 bytes, of 303; limit 1048576 bytes: within
+the slowest search: 0.110 s, in this process; limit 2 s: within
+a dense file: 0.684 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 32.732 s, exit 0; limit 60 s: within
+the installed hook: 0.363 s, exit 0; limit 1 s: within
+timing: 8 measures; within their limits: 8
+exit 0
+
+## 11. The kit on its own repository's history, --no-private-terms (own-history: its summary and the lists' counts; the identities' lines never copied)
+kit: exceptions: 0
+kit: identities: 5
+kit: clean: 81 commits, 675 files, 0 tags, 3 names
+exit 0
+
+## 12. The e-mail rule alone, on every tracked file (email-alone.out; the step's new files join it at the next session, once tracked)
+email alone: inside .privacy-kit/identities, the list itself: 5 hits; outside it: 0 hits in 0 files
+exit 0
+
+## 13. The size (size.sh against 4c927eb)
+lines added outside docs/: 2057 (the code 694, the tests and the mutants list 1363); the whole over the code: 2.96

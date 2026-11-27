@@ -60,17 +60,18 @@ def test_counts_with_the_kit():  # CT1, the expectation of P4: the kit on both s
     assert done.returncode == 0
     planted_lines = [("bare_11_digits content", 13), ("bare_11_digits message", 1), ("bare_11_digits path", 1),
                      ("cnpj_alphanumeric content", 11), ("cnpj_alphanumeric message", 1), ("cnpj_numeric content", 12),
-                     ("cnpj_numeric message", 1), ("cpf content", 11), ("cpf message", 1), ("email content", 12),
+                     ("cnpj_numeric message", 1), ("cnpj_numeric tag_message", 1), ("cpf content", 11), ("cpf message", 1),
+                     ("cpf tag_message", 1), ("email content", 12),
                      ("email message", 2), ("email path", 1), ("env_file path", 10), ("home_path content", 12),
-                     ("home_path message", 1), ("identity author", 3), ("identity committer", 3), ("identity trailer", 4),
+                     ("home_path message", 1), ("identity author", 3), ("identity committer", 3), ("identity tagger", 2),
+                     ("identity trailer", 4),
                      ("password_assignment content", 12), ("phone content", 13), ("phone message", 2), ("private_key content", 16),
                      ("private_term content", 5), ("private_term message", 3), ("private_term path", 3), ("token content", 14),
-                     ("token message", 2), ("url_credentials content", 10), ("url_credentials message", 2)]  # P6: every place
+                     ("token message", 2), ("url_credentials content", 10), ("url_credentials message", 2)]  # P6: every place; P7: the tag's too
     assert [line for line in done.stdout.splitlines() if line.startswith("kit")] == [  # the expectation of P5: both branches
         line for branch in ("without_word", "with_word") for line in [
             *[f"kit, planted {where}, {branch}: {n} of {n} as expected" for where, n in planted_lines],
             f"kit, {branch}: the planted set's other cases: 5; with a finding of the kit's types: 0",  # P6: the review's five
-            f"kit, {branch}: the tag's places, P7's: 4; with a finding of the kit's types: 0",
             f"kit, {branch}: the clean set: 26 files; hits: 0"]]
     values = [value.reveal() for case_id in planted.cases() for value in planted.build(case_id)["values"]]
     values += [trap["value"].reveal() for f in clean.files() for trap in f["traps"]]
@@ -103,11 +104,11 @@ def test_counts_report_a_miss_in_the_word_branch():  # CT3, the expectation of P
     assert reports[1][0][0] == "kit, not as expected, with_word: bare_11_digits-01"
 
 
-def test_the_tags_places_are_counted_apart():  # RN3 of P6's expectation: the tag's places wait for P7
+def test_the_tags_places_are_planted_places():  # RP4, in process (the expectation of P7, I): RN3 of P6's, its place taken
     sys.path.insert(0, str(ROOT / "tools"))
     import counts as tool
     case = {"id": "identity-07", "rule": "identity", "expected": {"without_word": {"outcome": "block", "findings": [
         {"types": ["identity"], "place": "tagger", "file": None, "line": None}]}}}
     lines, code = tool.kit_report([case], [{"outcome": "pass"}], [], {"outcome": "pass"})
-    assert (code, [line for line in lines if "tag's places" in line or "not as expected" in line]) == (
-        0, ["kit, without_word: the tag's places, P7's: 1; with a finding of the kit's types: 0"])
+    assert (code, [line for line in lines if "tagger" in line or "not as expected" in line]) == (
+        1, ["kit, not as expected, without_word: identity-07", "kit, planted identity tagger, without_word: 0 of 1 as expected"])

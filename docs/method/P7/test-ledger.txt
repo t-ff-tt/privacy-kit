@@ -1,0 +1,48 @@
+tests at cb836de: 941; now: 1029; gone: 3; new: 91; in both, their function changed: 10
+check: 941 - 3 + 91 = 1029 (now 1029)
+gone: tests/test_counts.py::test_the_tags_places_are_counted_apart
+gone: tests/test_install.py::test_each_hook_says_it_checks_nothing_yet[pre-push]
+gone: tests/test_install.py::test_the_mark_holds_whatever_the_rules
+changed: tests/test_counts.py::test_counts_with_the_kit
+changed: tests/test_install.py::test_a_commit_and_a_push_go_through_the_hooks
+changed: tests/test_install.py::test_a_remote_whose_name_starts_with_a_dash
+changed: tests/test_install.py::test_the_entry_point_runs_main_only_as_main
+changed: tests/test_timing.py::test_timing_fails_a_hook_that_fails
+changed: tests/test_timing.py::test_timing_fails_a_program_that_is_not_the_kit
+changed: tests/test_timing.py::test_timing_fails_past_a_limit
+changed: tests/test_timing.py::test_timing_passes_within_its_limits
+changed: tests/test_timing.py::test_timing_runs_the_kits_rules
+changed: tests/test_timing.py::test_timing_times_a_hook_by_its_python
+constant new: tests/test_ci.py::COMMANDS; read by the tests: test_the_tool_lists_this_repository_s_steps
+constant new: tests/test_ci.py::ROOT; read by the tests: none directly
+constant new: tests/test_ci.py::TWO_JOBS; read by the tests: test_every_job_s_steps_are_read_each_command_once
+constant new: tests/test_history.py::GIT_FAILED; read by the tests: test_a_missing_tree_is_a_git_error
+constant new: tests/test_history.py::MISSING; read by the tests: test_no_identities_list_is_a_configuration_error
+constant new: tests/test_history.py::NOT_A_REPO; read by the tests: test_not_a_repository
+constant new: tests/test_history.py::OFF_FLAG; read by the tests: test_no_private_terms_wins_over_required
+constant new: tests/test_history.py::SHALLOW; read by the tests: test_a_shallow_repository_is_refused
+constant new: tests/test_history.py::UNPLACED; read by the tests: test_an_old_trailer_that_cannot_be_placed_goes_to_review
+constant new: tests/test_history.py::WAY; read by the tests: test_the_trap_in_an_old_commit_ends_in_review
+constant gone: tests/test_install.py::NOT_YET; read by the tests: none directly
+constant new: tests/test_install.py::NO_RULE; read by the tests: test_the_pre_push_hook_blocks_with_no_rule
+constant new: tests/test_install.py::PUSHED; read by the tests: test_a_commit_and_a_push_go_through_the_hooks, test_a_remote_whose_name_starts_with_a_dash
+constant changed: tests/test_lists.py::DECODED; read by the tests: test_no_file_is_decoded_outside_the_reader
+constant new: tests/test_push.py::BAD_LINE; read by the tests: test_a_malformed_line_refuses_the_push
+constant new: tests/test_push.py::GIT_FAILED; read by the tests: test_a_failed_ls_remote_refuses_the_push, test_a_local_object_that_is_no_object_is_a_git_error
+constant new: tests/test_push.py::OFF_FLAG; read by the tests: none directly
+constant new: tests/test_push.py::SHALLOW; read by the tests: test_a_shallow_repository_s_push_is_refused
+constant new: tests/test_push.py::UNEXPECTED; read by the tests: test_an_unexpected_error_refuses_the_push
+constant new: tests/test_push.py::WAY; read by the tests: test_a_failed_search_refuses_the_push, test_a_search_past_its_limit_refuses_the_push
+constant new: tests/test_push.py::ZERO; read by the tests: test_a_deletion_is_never_read
+constant new: tests/test_runner.py::TAGGED; read by the tests: none directly
+constant changed: tests/test_timing.py::LABELS; read by the tests: test_timing_fails_past_a_limit, test_timing_passes_within_its_limits, test_timing_times_a_hook_by_its_python
+red failures: 96; ids new since the base: 90; ids that existed at the base: 6
+red, existed at the base: tests/test_counts.py::test_counts_with_the_kit
+red, existed at the base: tests/test_install.py::test_a_commit_and_a_push_go_through_the_hooks
+red, existed at the base: tests/test_install.py::test_a_remote_whose_name_starts_with_a_dash
+red, existed at the base: tests/test_timing.py::test_timing_fails_past_a_limit
+red, existed at the base: tests/test_timing.py::test_timing_passes_within_its_limits
+red, existed at the base: tests/test_timing.py::test_timing_times_a_hook_by_its_python
+new ids that did not fail at the red run: 1
+new, no red: tests/test_install.py::test_a_killed_hook_refuses_the_push
+exit 0

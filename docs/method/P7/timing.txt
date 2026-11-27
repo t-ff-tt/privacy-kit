@@ -1,0 +1,11 @@
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.358 s, exit 0; limit 1 s: within
+a commit of 1000 files: 4.647 s, exit 0; limit 10 s: within
+the trap: 2.178 s, exit 3; limit 5 s: within
+the largest file: 210741 bytes, of 303; limit 1048576 bytes: within
+the slowest search: 0.110 s, in this process; limit 2 s: within
+a dense file: 0.684 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 32.732 s, exit 0; limit 60 s: within
+the installed hook: 0.363 s, exit 0; limit 1 s: within
+timing: 8 measures; within their limits: 8
+exit 0

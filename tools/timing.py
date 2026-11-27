@@ -12,8 +12,10 @@ expectation of P6). Each repository it makes holds an identities list of its own
 --python, it also times the pre-commit hook as the hooks run it, `<python> -I -m privacy_kit hook
 pre-commit`, on the small commit, against that commit's limit, since a hook's start is part of every
 commit; the hook must pass (P3's expectation; P2's reviewer, R-08 c). Prints only times, counts and
-exit codes.
-Usage: python tools/timing.py [--small] [--limits TEN THOUSAND TRAP] [--python PYTHON]
+exit codes. From P7, a generated history of 1,000 commits (20 with --small), made by `git fast-import` from the kit's own files,
+each commit after the first changing five of them, read by `kit repository` within the history's limit (2.3: 60 s), clean, its
+summary counting every commit.
+Usage: python tools/timing.py [--small] [--limits TEN THOUSAND TRAP] [--history-limit SECONDS] [--python PYTHON]
 """
 import argparse
 import os
@@ -34,6 +36,8 @@ from privacy_kit.engine import SIZE_LIMIT, TIMEOUT, decode  # noqa: E402
 
 RUN = ("import sys; sys.path[:0] = {paths!r}; from timing import detectors; "  # one list of detectors, for every measure
        "from privacy_kit.cli import main; sys.exit(main(['--terms', {listing!r}, 'commit'], detectors=list(detectors())))")
+HISTORY_RUN = ("import sys; sys.path[:0] = {paths!r}; from timing import detectors; "
+               "from privacy_kit.cli import main; sys.exit(main(['--terms', {listing!r}, 'repository'], detectors=list(detectors())))")
 NAME, EMAIL = "Kit Timing", "timing@example.com"
 CONSONANTS = "bcdfghjklmnpqrstvwxz"
 
@@ -104,6 +108,34 @@ def commit_time(files):
         return time.monotonic() - start, done.returncode, done.stdout.decode().splitlines()[-1:]
 
 
+def history_time(files, commits):
+    """`kit repository` on a history of `commits` commits made by `git fast-import`: the first holds the kit's own files and an
+    identities list of this tool's identity, and each next one changes five of them; its seconds, its exit code and its
+    summary line."""
+    with tempfile.TemporaryDirectory() as folder:
+        env, repo = environment(folder), str(Path(folder) / "repo")
+        subprocess.run(["git", "-c", "init.defaultBranch=main", "init", "-q", repo], check=True, env=env)
+        who = f"author {NAME} <{EMAIL}> 1700000000 +0000\ncommitter {NAME} <{EMAIL}> 1700000000 +0000\n".encode()
+        listing = f"{NAME} <{EMAIL}>\n".encode()
+        stream = []
+        for n in range(commits):
+            message = f"commit {n}\n".encode()
+            stream.append(b"commit refs/heads/main\nmark :%d\n" % (n + 1) + who + b"data %d\n" % len(message) + message)
+            changed = [(".privacy-kit/identities", listing)] + files if n == 0 else [
+                (files[(5 * n + j) % len(files)][0], files[(5 * n + j) % len(files)][1] + f"\n{n}\n".encode()) for j in range(5)]
+            if n:
+                stream.append(b"from :%d\n" % n)
+            for name, data in changed:
+                stream.append(f"M 100644 inline {name}\ndata {len(data)}\n".encode() + data + b"\n")
+        subprocess.run(["git", "-C", repo, "fast-import", "--quiet"], input=b"".join(stream), check=True, env=env)
+        subprocess.run(["git", "-C", repo, "read-tree", "main"], check=True, env=env)  # the lists are read from the index
+        listing_path = str(Path(env["HOME"]) / ".config" / "privacy-kit" / "private-terms.txt")
+        code = HISTORY_RUN.format(paths=[str(ROOT / "src"), str(ROOT / "tests"), str(ROOT), str(ROOT / "tools")], listing=listing_path)
+        start = time.monotonic()
+        done = subprocess.run([sys.executable, "-c", code], cwd=repo, env=env, capture_output=True)
+        return time.monotonic() - start, done.returncode, done.stdout.decode().splitlines()[-1:]
+
+
 def dense(lines):
     """A file whose every line holds a formatted CPF, a formatted phone and an address, from a seed, by the generators'
     check digits, never the kit's; printed by none of the measures."""
@@ -128,6 +160,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(prog="timing")
     parser.add_argument("--small", action="store_true", help="2 and 5 files, for the tool's own tests")
     parser.add_argument("--limits", nargs=3, type=float, default=(1.0, 10.0, 5.0), metavar=("TEN", "THOUSAND", "TRAP"))
+    parser.add_argument("--history-limit", type=float, default=60.0, metavar="SECONDS",
+                        help="the generated history's limit (2.3)")
     parser.add_argument("--python", help="also time the pre-commit hook run by this Python, as the hooks run it")
     args = parser.parse_args(argv)
     few, many = (2, 5) if args.small else (10, 1000)
@@ -156,6 +190,11 @@ def main(argv=None):
     blocked = last[0].removeprefix("kit: blocked: ").removesuffix(" findings") if last and "review" not in last[0] else ""
     within, line = verdict("a dense file", seconds, args.limits[1], "s", f", exit {code}, {blocked or 'not'} findings")
     results.append((within and code == 1 and blocked.isdigit(), line if code == 1 and blocked.isdigit() else line + "; not blocked, or in review"))
+    commits = 20 if args.small else 1000
+    seconds, code, last = history_time(files, commits)
+    read_all = bool(last) and last[0].startswith(f"kit: clean: {commits} commits, ")  # every commit read, clean
+    within, line = verdict(f"a history of {commits} commits", seconds, args.history_limit, "s", f", exit {code}")
+    results.append((within and read_all, line if read_all else line + "; not every commit read clean"))
     if args.python:
         seconds, code, ran = hook_time(args.python, files[:few])
         within, line = verdict("the installed hook", seconds, args.limits[0], "s", f", exit {code}")

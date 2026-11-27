@@ -111,7 +111,11 @@ def test_crlf_line_ends_are_read_as_line_feeds(here, capsys, which):  # RD2
 # where the kit decodes bytes: the reader of its own text files, the contents' and the message's decoding, and Git's outputs
 DECODED = {("lists", "text", "decode"), ("engine", "decode", "decode"), ("cli", "required_by", "tomllib.loads"),
            ("exceptions", "load", "json.loads"), ("gitindex", "identity", "decode"), ("gitindex", "indexed", "decode"),
-           ("gitindex", "parsed_trailers", "decode"), ("gitindex", "staged", "decode"), ("install", "recorded", "decode")}
+           ("gitindex", "parsed_trailers", "decode"), ("gitindex", "staged", "decode"), ("install", "recorded", "decode"),
+           # P7: Git's outputs and objects, and the lines Git gives the pre-push; no kit's own text file (the expectation of P7, A, D)
+           ("gitindex", "kinds", "decode"), ("gitindex", "commits", "decode"), ("gitindex", "pairs", "decode"),
+           ("gitindex", "headers", "decode"), ("gitindex", "refs", "decode"), ("gitindex", "remote_objects", "decode"),
+           ("cli", "pushed", "decode")}
 
 
 def decoding_sites():
@@ -142,7 +146,9 @@ def test_the_message_keeps_its_own_reading(here, capsys):  # RD4: a byte order m
     git("commit", "-q", "-m", "the identities list")
     value = planted.cpf(random.Random("P6:RD4"))
     shown = f"{value[:3]}.{value[3:6]}.{value[6:9]}-{value[9:]}"
-    Path("msg.txt").write_bytes(BOM + f"A subject\r\n\r\nsee {shown}\r\n\r\nCo-authored-by: {IDENTITY}\r\n".encode())
+    Path("msg.txt").write_bytes(BOM + b"Revis\xe3o\r\n\r\nsee " + shown.encode() + b"\r\n\r\nCo-authored-by: " + IDENTITY.encode() + b"\r\n")
+    # P7 (decision 78, (b)): a byte of Latin-1, which the lists' reader refuses and a content's reading takes, so that a mutant
+    # reading the message as a list dies here
     assert run(capsys, "--no-private-terms", "hook", "commit-msg", "--", "msg.txt") == (1, ["message:3: cpf", "kit: blocked: 1 finding"])
 
 

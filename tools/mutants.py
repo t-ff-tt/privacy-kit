@@ -44,22 +44,35 @@ def pytest(copy, *args):
                               cwd=copy, env=environment(cache, home), capture_output=True).returncode
 
 
+class NoSource(Exception):
+    """A folder that is neither a Git repository nor a copy with its list: its files are never listed (decision 77)."""
+
+
+LISTED = ".kit-files"  # a copy's list of the kit's own files, written by copy_repository, itself no file of the kit's
+
+
 def own_files(root):
-    """The kit's own files, by their names: the repository's files tracked, and untracked but not ignored, but its own
-    `.privacy-kit/`, which no copy and no measure takes (the expectation of P6, F11: one source)."""
+    """The kit's own files, by their names: one set, Git's, the one the step's commit will carry, the files tracked and the
+    new ones that `.gitignore` does not ignore, but the repository's own `.privacy-kit/`, which no copy and no measure takes
+    (the expectation of P6, F11); in a repository, by Git; in a copy, by the list copy_repository wrote from that same set, so
+    that a file a run leaves in the copy is never the kit's; in a folder with neither, nothing, and an error (decision 77)."""
     if (root / ".git").exists():
         names = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
                                capture_output=True, check=True).stdout.decode().split("\0")
-    else:  # a copy that copy_repository made: the kit's own files alone, and no .git
-        names = [path.relative_to(root).as_posix() for path in sorted(root.rglob("*")) if path.is_file()]
-    return [name for name in names if name and not name.startswith(OWN_CONFIG) and (root / name).is_file()]
+    elif (root / LISTED).is_file():
+        names = (root / LISTED).read_text().split("\0")
+    else:
+        raise NoSource("neither a Git repository nor a copy with its list of the kit's files: nothing is listed")
+    return [name for name in names if name and name != LISTED and not name.startswith(OWN_CONFIG) and (root / name).is_file()]
 
 
 def copy_repository(root, copy):
-    """The kit's own files copied into a folder."""
-    for name in own_files(root):
+    """The kit's own files copied into a folder, and their list beside them (decision 77)."""
+    names = own_files(root)
+    for name in names:
         (copy / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(root / name, copy / name)
+    (copy / LISTED).write_text("\0".join(names))
 
 
 def verdict(root, mutant):
