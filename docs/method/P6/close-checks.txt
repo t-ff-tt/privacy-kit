@@ -1,0 +1,47 @@
+# P6's close checks: the new session checks, from 2026-11-26 20:46:01, by date
+
+## 1. Their dry run before (2), against the repository where the provisional hook still stood: it had to fail (the session notes' s2-way-back-prep.out, its section 7, as it printed it)
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: STILL THERE
+provisional hook's declaration: STILL THERE (2 lines)
+configured hooks: 2 lines (NOT EXPECTED)
+leak_check: OK (94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (67a40349d41850a5c6cc7d09ba2378e030b89c47)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+session checks: A CHECK FAILED
+exit: 1 (expected: 1)
+
+## 2. After (6), in the old version's place, with the pinned commit of (2) and the freeze file's sha256, which P6 did not change
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+leak_check: OK (94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (b64684da76e16a61cb9e22abbd52ad5048e75710)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+session checks: all pass
+session checks' exit: 0

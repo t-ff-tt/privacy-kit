@@ -1,0 +1,11 @@
+# P6's swap, (7): the suite once, from 2026-11-26 20:46:10, by date, at 3796f37, the repository's config.toml: 1 line requiring the list
+FAILED tests/test_timing.py::test_timing_runs_the_kits_rules - AssertionError
+6 failed, 928 passed in 313.71s (0:05:13)
+exit: 1
+# ended at 2026-11-26 20:51:24, by date
+
+# (7) again, after its finding's fixes (F10 to F12, the expectation's notes of 20:55, 21:03, 21:04 and 21:44), from 2026-11-26 22:10:02, by date, at 3796f37 with the fixes in the working tree
+.....                                                                    [100%]
+941 passed in 316.47s (0:05:16)
+exit: 0
+# ended at 2026-11-26 22:15:19, by date

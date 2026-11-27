@@ -52,7 +52,7 @@
  {"id": "mutants-writes-bytecode", "kills": "tests/test_tools.py::test_runner_never_reuses_bytecode_between_runs", "file": "tools/mutants.py",
   "old": "\"PYTHONPYCACHEPREFIX\": cache, \"HOME\": home}", "new": "\"HOME\": home}"},
  {"id": "mutants-prefix-shared", "kills": "tests/test_tools.py::test_runner_never_reuses_bytecode_between_runs", "file": "tools/mutants.py",
-  "old": "with tempfile.TemporaryDirectory() as cache, tempfile.TemporaryDirectory() as home:", "new": "for cache, home in [(str(copy) + \"-pycache\", tempfile.mkdtemp())]:"},
+  "old": "with tempfile.TemporaryDirectory() as cache, tempfile.TemporaryDirectory() as home:\n        return subprocess.run([sys.executable, \"-m\", \"pytest\", \"-q\", \"-p\", \"no:cacheprovider\", *args],", "new": "for cache, home in [(str(copy) + \"-pycache\", tempfile.mkdtemp())]:\n        return subprocess.run([sys.executable, \"-m\", \"pytest\", \"-q\", \"-p\", \"no:cacheprovider\", *args],"},
  {"id": "mutants-reads-bytecode-beside-source", "kills": "tests/test_tools.py::test_runner_ignores_bytecode_beside_the_source", "file": "tools/mutants.py",
   "old": "\"PYTHONPYCACHEPREFIX\": cache, \"HOME\": home}", "new": "\"PYTHONDONTWRITEBYTECODE\": \"1\", \"HOME\": home}"},
  {"id": "kit-entry-point-wrong", "kills": "tests/test_cli.py::test_kit_command_points_at_main", "file": "pyproject.toml",
@@ -1122,5 +1122,15 @@
  {"id": "identities-excepted-scan", "kills": "tests/test_rules.py::test_the_identities_exception_is_linear_in_the_lists_length", "file": "src/privacy_kit/identities.py",
   "old": "        if hit.type in EXCEPTED and at >= 0 and hit.end <= covered[at][1]:", "new": "        if hit.type in EXCEPTED and any(start <= hit.start and hit.end <= end for start, end in covered):"},
  {"id": "exceptions-excepted-scan", "kills": "tests/test_rules.py::test_the_exceptions_list_is_linear_in_its_length", "file": "src/privacy_kit/exceptions.py",
-  "old": "    return (path, kind, digest(excerpt.encode(\"utf-8\", \"surrogateescape\"))) in named", "new": "    return any(other == (path, kind, digest(excerpt.encode(\"utf-8\", \"surrogateescape\"))) for other in named)"}
+  "old": "    return (path, kind, digest(excerpt.encode(\"utf-8\", \"surrogateescape\"))) in named", "new": "    return any(other == (path, kind, digest(excerpt.encode(\"utf-8\", \"surrogateescape\"))) for other in named)"},
+ {"id": "own-files-config-kept", "kills": "tests/test_own_config.py::test_the_kits_own_files_leave_the_configuration_out", "file": "tools/mutants.py",
+  "old": "    return [name for name in names if name and not name.startswith(OWN_CONFIG) and (root / name).is_file()]", "new": "    return [name for name in names if name and (root / name).is_file()]"},
+ {"id": "own-config-guard-off", "kills": "tests/test_own_config.py::test_the_guard_refuses_the_repositorys_own_configuration", "file": "tests/conftest.py",
+  "old": "sys.addaudithook(refuse_own_config)\n", "new": ""},
+ {"id": "mutants-unknown-id-dropped", "kills": "tests/test_tools.py::test_a_run_refuses_an_id_not_on_the_list", "file": "tools/mutants.py",
+  "old": "    if unknown:  # a choice never smaller in silence (the expectation of P6, F12)\n        print(\"not on the list: \" + \", \".join(unknown))\n        return 1\n", "new": ""},
+ {"id": "reasons-any-exit", "kills": "tests/test_tools.py::test_reasons_names_a_mutant_its_case_does_not_kill", "file": "tools/mutants.py",
+  "old": "    return OWN_ASSERTION if at_own else", "new": "    return OWN_ASSERTION if True else"},
+ {"id": "own-config-guard-relative-off", "kills": "tests/test_own_config.py::test_the_guard_judges_a_relative_path_by_the_current_folder", "file": "tests/conftest.py",
+  "old": "            name = os.path.join(os.getcwd(), name)  # the current folder at the moment of the read", "new": "            return"}
 ]

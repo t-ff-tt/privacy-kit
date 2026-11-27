@@ -32,7 +32,6 @@ from evaluation import digits  # noqa: E402
 from privacy_kit import cli, terms  # noqa: E402
 from privacy_kit.engine import SIZE_LIMIT, TIMEOUT, decode  # noqa: E402
 
-SKIP = {".git", ".venv", "__pycache__", ".pytest_cache", ".claude", ".DS_Store"}
 RUN = ("import sys; sys.path[:0] = {paths!r}; from timing import detectors; "  # one list of detectors, for every measure
        "from privacy_kit.cli import main; sys.exit(main(['--terms', {listing!r}, 'commit'], detectors=list(detectors())))")
 NAME, EMAIL = "Kit Timing", "timing@example.com"
@@ -60,20 +59,19 @@ def environment(folder):
 
 
 def own_files():
-    """The kit's own files, by path, outside the folders that are not the kit's."""
-    return sorted(path for path in ROOT.rglob("*") if path.is_file() and not any(
-        part in SKIP or part.endswith(".egg-info") for part in path.relative_to(ROOT).parts))
+    """The kit's own files, by path, from the one source the mutants' copy takes too (the expectation of P6, F11), which
+    leaves out the repository's own `.privacy-kit`."""
+    from mutants import own_files as kit_files
+    return sorted(ROOT / name for name in kit_files(ROOT))
 
 
 def staged(folder, files):
     """A new repository in the folder, its identities list committed, with these (name, bytes) staged; the environment its
     runs take, and the fake terms list's path."""
+    from repos import listed  # the tests' one way to build a repository with an identities list (the expectation of P6, F11)
     env, repo = environment(folder), str(Path(folder) / "repo")
     subprocess.run(["git", "-c", "init.defaultBranch=main", "init", "-q", repo], check=True, env=env)
-    (Path(repo) / ".privacy-kit").mkdir()
-    (Path(repo) / ".privacy-kit" / "identities").write_text(f"{NAME} <{EMAIL}>\n")
-    for args in (["add", "-A"], ["-c", "core.hooksPath=/dev/null", "commit", "-q", "--no-verify", "-m", "the identities list"]):
-        subprocess.run(["git", "-C", repo, *args], check=True, env=env, capture_output=True)
+    listed(Path(repo), f"{NAME} <{EMAIL}>")
     folder = repo
     for name, data in files:
         (Path(folder) / name).parent.mkdir(parents=True, exist_ok=True)

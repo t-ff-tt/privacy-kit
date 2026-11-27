@@ -1,0 +1,18 @@
+# P6: the pin, (2) of the swap, from 2026-11-26 20:45:18, by date (decision 48; the home folder and the root shown as <home> and <root>)
+
+## 1. The pin, with b64684da76e16a61cb9e22abbd52ad5048e75710, the commit the dry run ran on (before it, the pinned commit was 67a40349d41850a5c6cc7d09ba2378e030b89c47, P5's)
+pin: kit 0.1.0.dev0; pinned commit: b64684da76e16a61cb9e22abbd52ad5048e75710
+exit: 0
+the commit recorded beside the venv: b64684da76e16a61cb9e22abbd52ad5048e75710
+
+## 2. The pinned Python's hook, timed, with the terms' rule and a fake list of 25 terms: .venv/bin/python tools/timing.py --python <the pinned Python>
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.347 s, exit 0; limit 1 s: within
+a commit of 1000 files: 4.626 s, exit 0; limit 10 s: within
+the trap: 2.174 s, exit 3; limit 5 s: within
+the largest file: 189228 bytes, of 271; limit 1048576 bytes: within
+the slowest search: 0.098 s, in this process; limit 2 s: within
+a dense file: 0.697 s, exit 1, 17000 findings; limit 10 s: within
+the installed hook: 0.370 s, exit 0; limit 1 s: within
+timing: 7 measures; within their limits: 7
+exit: 0

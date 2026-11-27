@@ -383,8 +383,12 @@ def test_the_default_list_follows_the_home_folder(here, capsys, own_home):  # HM
 def test_the_suite_runs_in_the_tests_own_folder(own_folder):  # HM4: never in the repository, whose config.toml requires the list
     from privacy_kit import cli
     root = Path(__file__).resolve().parent.parent
-    assert (Path.cwd() == own_folder, Path.cwd() != root, root not in Path.cwd().parents,
-            cli.required_by(cli.list_on_disk(cli.CONFIGURATION))) == (True, True, True, False)  # the scan mode reads none here
+    try:  # the guard of the repository's own configuration (tests/conftest.py) refuses it, a result like any other here
+        configuration = cli.required_by(cli.list_on_disk(cli.CONFIGURATION))
+    except Exception as error:
+        configuration = type(error).__name__
+    assert (Path.cwd() == own_folder, Path.cwd() != root, root not in Path.cwd().parents, configuration) == (
+        True, True, True, False)  # the scan mode reads none here
 
 
 # the fixes of the blind reviewer's and the review tool's findings (the expectation of P6, its note "The fixes"; decision 69)

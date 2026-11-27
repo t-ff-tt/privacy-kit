@@ -1,0 +1,6 @@
+# P6's (7) finding: its mutant, from 2026-11-26 20:56:26, by date
+timing-reads-own-config: killed
+mutants: 1; killed by their case: 1
+mutants' exit: 0
+mutants: 0; each at an assertion of its own case: 0
+exit: 0

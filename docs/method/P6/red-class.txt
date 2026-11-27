@@ -1,0 +1,35 @@
+# The red run of F11 and F12, from 2026-11-26 21:05:28, by date; HEAD 3796f37; tools/timing.py with F10's SKIP line
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_own_config.py:24: AssertionError
+E   AttributeError: module 'tools.mutants' has no attribute 'own_files'
+<home>/portfolio/privacy-kit/tests/test_own_config.py:31: AttributeError: module 'tools.mutants' has no attribute 'own_files'
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_tools.py:207: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_tools.py:212: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_tools.py:217: AssertionError
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_tools.py:222: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_own_config.py::test_the_guard_refuses_the_repositorys_own_configuration
+FAILED tests/test_own_config.py::test_the_kits_own_files_leave_the_configuration_out
+FAILED tests/test_tools.py::test_reasons_names_a_kill_at_its_own_assertion - ...
+FAILED tests/test_tools.py::test_reasons_refuses_an_id_not_on_the_list - Asse...
+FAILED tests/test_tools.py::test_a_run_refuses_an_id_not_on_the_list - Assert...
+FAILED tests/test_tools.py::test_reasons_names_a_mutant_its_case_does_not_kill
+6 failed in 1.19s
+pytest's exit: 1
+# ended at 2026-11-26 21:05:29, by date
+
+# OC3's red (the owner's question on the guard's form), from 2026-11-26 21:44:59, by date: the guard judging absolute paths alone
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+E   AssertionError
+<home>/portfolio/privacy-kit/tests/test_own_config.py:38: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_own_config.py::test_the_guard_judges_a_relative_path_by_the_current_folder
+1 failed, 2 passed in 0.11s
+pytest's exit: 1

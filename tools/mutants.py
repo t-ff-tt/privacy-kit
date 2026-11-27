@@ -10,11 +10,15 @@ exactly once in its file and, in a .py file, that the mutant compiles; applies i
 its named case: exit 1 is "killed"; exit 0 runs the whole suite, where a failure is "killed
 by another case" (a finding) and none is "survived"; any other exit is an error. Only
 verdicts are printed.
-Usage: python tools/mutants.py [--root DIR] [--list FILE] [--only ID ...]
+With --reasons, each chosen mutant's case, run with line tracebacks in a fresh copy, must exit 1 at an assertion of its own
+test file. The mutants are chosen by their ids alone; an id not on the list, or an empty choice, stops the run with exit 1
+(the expectation of P6, F12).
+Usage: python tools/mutants.py [--root DIR] [--list FILE] [--only ID ...] [--reasons]
 """
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -22,6 +26,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+OWN_CONFIG = ".privacy-kit/"  # the repository's own configuration, with the owner's identity: no file of the kit's (P6, F11)
+OWN_ASSERTION = "at an assertion of its own case"
 
 
 def environment(cache, home):
@@ -38,14 +44,22 @@ def pytest(copy, *args):
                               cwd=copy, env=environment(cache, home), capture_output=True).returncode
 
 
+def own_files(root):
+    """The kit's own files, by their names: the repository's files tracked, and untracked but not ignored, but its own
+    `.privacy-kit/`, which no copy and no measure takes (the expectation of P6, F11: one source)."""
+    if (root / ".git").exists():
+        names = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                               capture_output=True, check=True).stdout.decode().split("\0")
+    else:  # a copy that copy_repository made: the kit's own files alone, and no .git
+        names = [path.relative_to(root).as_posix() for path in sorted(root.rglob("*")) if path.is_file()]
+    return [name for name in names if name and not name.startswith(OWN_CONFIG) and (root / name).is_file()]
+
+
 def copy_repository(root, copy):
-    """The repository's files, tracked and untracked but not ignored, copied into a folder."""
-    names = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
-                           capture_output=True, check=True).stdout.decode().split("\0")
-    for name in names:
-        if name and (root / name).is_file():
-            (copy / name).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(root / name, copy / name)
+    """The kit's own files copied into a folder."""
+    for name in own_files(root):
+        (copy / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(root / name, copy / name)
 
 
 def verdict(root, mutant):
@@ -81,13 +95,40 @@ def judged(copy, mutant):
         target.write_text(text)
 
 
+def reason(root, mutant):
+    """Whether a mutant's case kills it at an assertion of its own test file: in a fresh copy of its own, its case run with
+    line tracebacks (decision 51; the expectation of P6, F12)."""
+    with tempfile.TemporaryDirectory() as folder:
+        copy = Path(folder).resolve()
+        copy_repository(root, copy)
+        target = copy / mutant["file"]
+        text = target.read_text()
+        if text.count(mutant["old"]) != 1:
+            return f"error (its excerpt occurs {text.count(mutant['old'])} times)"
+        target.write_text(text.replace(mutant["old"], mutant["new"]))
+        with tempfile.TemporaryDirectory() as cache, tempfile.TemporaryDirectory() as home:
+            done = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--assert=plain", "--tb=line",
+                                   mutant["kills"]],  # plain: an assertion's line, never its values
+                                  cwd=copy, env=environment(cache, home), capture_output=True, text=True)
+        failing = [line.strip().replace(f"{copy}/", "") for line in done.stdout.splitlines()
+                   if re.fullmatch(r"\S+\.py:\d+: \w+.*", line.strip())]
+    own = mutant["kills"].split("::")[0]
+    at_own = done.returncode == 1 and bool(failing) and all(re.fullmatch(rf"{re.escape(own)}:\d+: AssertionError", line) for line in failing)
+    return OWN_ASSERTION if at_own else f"not at its own assertion (exit {done.returncode})"
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="mutants")
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--list", type=Path)
     parser.add_argument("--only", nargs="+")
+    parser.add_argument("--reasons", action="store_true", help="say whether each chosen mutant dies at an assertion of its own case")
     args = parser.parse_args(argv)
     listed = json.loads((args.list or args.root / "tools" / "mutants.json").read_text())
+    unknown = [name for name in args.only or [] if name not in {m["id"] for m in listed}]
+    if unknown:  # a choice never smaller in silence (the expectation of P6, F12)
+        print("not on the list: " + ", ".join(unknown))
+        return 1
     chosen = [m for m in listed if not args.only or m["id"] in args.only]
     if not chosen:
         print("no mutant to run: an empty list is a failure")
@@ -98,6 +139,12 @@ def main(argv=None):
         if pytest(copy) != 0:
             print("the suite fails unmutated: no mutant can be judged")
             return 1
+        if args.reasons:
+            results = [(m["id"], reason(args.root, m)) for m in chosen]
+            fine = sum(result == OWN_ASSERTION for _, result in results)
+            print("\n".join([f"{name}: {result}" for name, result in results] +
+                            [f"mutants: {len(results)}; each at an assertion of its own case: {fine}"]))
+            return 0 if fine == len(results) else 1
         results = [(m["id"], verdict(args.root, m)) for m in chosen]
     killed = sum(result == "killed" for _, result in results)
     print("\n".join([f"{name}: {result}" for name, result in results] + [f"mutants: {len(results)}; killed by their case: {killed}"]))

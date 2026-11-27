@@ -1,0 +1,112 @@
+# P6: the swap's proof, (3), from 2026-11-26 20:45:30, by date: a throwaway clone, the pinned installation's kit install, a fake home with a fake terms list and the clone's fake identity; values built at run time, never printed
+the clone at b64684da76e16a61cb9e22abbd52ad5048e75710; the pinned commit b64684da76e16a61cb9e22abbd52ad5048e75710; the same
+kit install exit 0; kit status exit 0: kit: the 3 hooks are active
+
+## a clean commit: the identities list and the configuration: exit 0; as expected
+   kit: clean: 2 files
+   kit: clean: the message
+
+## absolute home paths, in a content: exit 1; as expected
+   proof-content-0.txt:2: home_path
+   kit: blocked: 1 finding
+
+## absolute home paths, in the message: exit 1; as expected
+   kit: clean: 1 file
+   message:3: home_path
+   kit: blocked: 1 finding
+
+## private key blocks, in a content: exit 1; as expected
+   proof-content-1.txt:2: private_key
+   kit: blocked: 1 finding
+
+## private key blocks, in the message: exit 1; as expected
+   kit: clean: 1 file
+   message:3: private_key
+   kit: blocked: 1 finding
+
+## token formats, in a content: exit 1; as expected
+   proof-content-2.txt:2: token
+   kit: blocked: 1 finding
+
+## token formats, in the message: exit 1; as expected
+   kit: clean: 1 file
+   message:3: token
+   kit: blocked: 1 finding
+
+## assignments with a value, in a content: exit 1; as expected
+   proof-content-4.yaml:2: password_assignment
+   kit: blocked: 1 finding
+
+## assignments with a value, in the message: exit 1; as expected
+   kit: clean: 1 file
+   message:3: password_assignment
+   kit: blocked: 1 finding
+
+## URLs with credentials, in a content: exit 1; as expected
+   proof-content-4.txt:2: url_credentials
+   kit: blocked: 1 finding
+
+## URLs with credentials, in the message: exit 1; as expected
+   kit: clean: 1 file
+   message:3: url_credentials
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in a content: exit 1; as expected
+   proof-content-5.txt:2: cpf
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in the message: exit 1; as expected
+   kit: clean: 1 file
+   message:3: cpf
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in a content: exit 1; as expected
+   proof-content-6.txt:2: cnpj_numeric
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in the message: exit 1; as expected
+   kit: clean: 1 file
+   message:3: cnpj_numeric
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in a content: exit 1; as expected
+   proof-content-7.txt:2: phone
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in the message: exit 1; as expected
+   kit: clean: 1 file
+   message:3: phone
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in a content: exit 1; as expected
+   proof-content-8.txt:2: email
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in the message: exit 1; as expected
+   kit: clean: 1 file
+   message:3: email
+   kit: blocked: 1 finding
+
+## private terms, in a content: exit 1; as expected
+   proof-content-9.txt:2: private_term
+   kit: blocked: 1 finding
+
+## private terms, in the message: exit 1; as expected
+   kit: clean: 1 file
+   message:3: private_term
+   kit: blocked: 1 finding
+
+## private terms, in a file's name: exit 1; as expected
+   notes-[private_term].txt: in the path: private_term
+   kit: blocked: 1 finding
+
+## an author off the list: exit 1; as expected
+   author: identity
+   kit: blocked: 1 finding
+
+## a clean commit, at the end: exit 0; as expected
+   kit: clean: 1 file
+   kit: clean: the message
+
+attempts: 24; as expected: 24; not: 0
+exit: 0

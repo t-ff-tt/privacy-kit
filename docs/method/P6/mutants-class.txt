@@ -1,0 +1,57 @@
+# P6's (7) finding and its class (F10 to F12): the mutants of the three files they changed, from 2026-11-26 21:46:00, by date
+mutants-error-counts-as-killed: killed
+mutants-writes-bytecode: killed
+mutants-prefix-shared: killed
+mutants-reads-bytecode-beside-source: killed
+mutants-runs-a-broken-mutant: killed
+timing-ignores-limit: killed
+timing-hook-exit-ignored: killed
+mutants-shared-copy: killed
+timing-hook-output-unchecked: killed
+timing-tests-detectors: killed
+timing-dense-off: killed
+suite-home-kept: killed
+suite-cwd-kept: killed
+mutants-home-kept: killed
+own-files-config-kept: survived
+own-config-guard-off: killed
+mutants-unknown-id-dropped: killed
+reasons-any-exit: killed
+own-config-guard-relative-off: killed
+mutants: 19; killed by their case: 18
+mutants' exit: 1
+
+# their kill's reasons, by tools/mutants.py --reasons, from 2026-11-26 21:57:27, by date
+mutants-error-counts-as-killed: at an assertion of its own case
+mutants-writes-bytecode: at an assertion of its own case
+mutants-prefix-shared: at an assertion of its own case
+mutants-reads-bytecode-beside-source: at an assertion of its own case
+mutants-runs-a-broken-mutant: at an assertion of its own case
+timing-ignores-limit: at an assertion of its own case
+timing-hook-exit-ignored: at an assertion of its own case
+mutants-shared-copy: at an assertion of its own case
+timing-hook-output-unchecked: at an assertion of its own case
+timing-tests-detectors: at an assertion of its own case
+timing-dense-off: at an assertion of its own case
+suite-home-kept: at an assertion of its own case
+suite-cwd-kept: not at its own assertion (exit 1)
+mutants-home-kept: at an assertion of its own case
+own-files-config-kept: not at its own assertion (exit 0)
+own-config-guard-off: at an assertion of its own case
+mutants-unknown-id-dropped: at an assertion of its own case
+reasons-any-exit: at an assertion of its own case
+own-config-guard-relative-off: at an assertion of its own case
+mutants: 19; each at an assertion of its own case: 17
+reasons' exit: 1
+# ended at 2026-11-26 22:03:38, by date
+
+# the two, after OC2's second form and HM4's refusal as a result, from 2026-11-26 22:15:29, by date
+suite-cwd-kept: killed
+own-files-config-kept: killed
+mutants: 2; killed by their case: 2
+mutants' exit: 0
+suite-cwd-kept: at an assertion of its own case
+own-files-config-kept: at an assertion of its own case
+mutants: 2; each at an assertion of its own case: 2
+reasons' exit: 0
+# ended at 2026-11-26 22:26:12, by date

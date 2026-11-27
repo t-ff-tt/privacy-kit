@@ -198,3 +198,25 @@ def test_each_copys_suite_runs_in_a_home_of_its_own(tmp_path):  # MU1 of P6's ex
     env = mutants.environment(str(tmp_path / "cache"), str(tmp_path / "home"))
     account = pwd.getpwuid(os.getuid()).pw_dir
     assert (env["HOME"], env["PYTHONPYCACHEPREFIX"], env["HOME"] != account) == (str(tmp_path / "home"), str(tmp_path / "cache"), True)
+
+
+# the kill's reasons, inside the kit (the expectation of P6, its note "The kill's reasons"; F12)
+
+def test_reasons_names_a_kill_at_its_own_assertion(project):  # KR1
+    done = tool("mutants.py", "--root", str(project), "--list", str(project / "mutants.json"), "--reasons", "--only", "killed", cwd=project)
+    assert (done.returncode, done.stdout) == (0, "killed: at an assertion of its own case\nmutants: 1; each at an assertion of its own case: 1\n")
+
+
+def test_reasons_refuses_an_id_not_on_the_list(project):  # KR2
+    done = tool("mutants.py", "--root", str(project), "--list", str(project / "mutants.json"), "--reasons", "--only", "absent-id", cwd=project)
+    assert (done.returncode, done.stdout) == (1, "not on the list: absent-id\n")
+
+
+def test_a_run_refuses_an_id_not_on_the_list(project):  # KR3
+    done = tool("mutants.py", "--root", str(project), "--list", str(project / "mutants.json"), "--only", "killed", "absent-id", cwd=project)
+    assert (done.returncode, done.stdout) == (1, "not on the list: absent-id\n")
+
+
+def test_reasons_names_a_mutant_its_case_does_not_kill(project):  # KR4
+    done = tool("mutants.py", "--root", str(project), "--list", str(project / "mutants.json"), "--reasons", "--only", "survived", cwd=project)
+    assert (done.returncode, done.stdout) == (1, "survived: not at its own assertion (exit 0)\nmutants: 1; each at an assertion of its own case: 0\n")
