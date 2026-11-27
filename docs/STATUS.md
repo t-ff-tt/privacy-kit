@@ -1,8 +1,8 @@
 # Status
 
-*Where we are, the next step and what is waiting for the owner ([AGENTS.md](../AGENTS.md), section 5). Updated on 2026-11-26, from 22:35, by `date`, at P6's close, in its second session, before the session's checker ([method/P6/report.md](method/P6/report.md)); and at 23:16, by `date`, after the checker and decision 71.*
+*Where we are, the next step and what is waiting for the owner ([AGENTS.md](../AGENTS.md), section 5). Updated on 2026-11-26, from 22:35, by `date`, at P6's close, in its second session, before the session's checker ([method/P6/report.md](method/P6/report.md)); and at 23:16, by `date`, after the checker and decision 71. And on 2026-11-27, from 09:35, by `date`, at P7's start.*
 
-## Where we are: P6 done, its close in progress
+## Where we are: P6 closed; P7 started
 
 - **P6's first session** (2026-11-25 and 26): decisions 61 to 67; the expectation ([method/expectations/P6.md](method/expectations/P6.md)), revised twice after the owner's checks; and the step's code (`8fd557f`): the identity check, the private terms, the message mode, the configuration, a Git error as exit 4, the runner of the places that are not a file.
 - **P6's second session** (2026-11-26): the blind reviewer on Fable 5.2 at high and, apart, a review tool's pass in a private repository of its own (decision 68), their findings in one triage ([method/P6/review.md](method/P6/review.md)); the owner's answers, decision 69, with a note under decision 66; the fixes, red first (`b64684d`), among them the roots of two families come back for the third time (an error that escapes a mode; a cost per hit outside the time limit); then the swap, by its expectation's order: the dry run with the owner's list, the way back made ready and rehearsed, a stop at (2) by the swap script's own record, the way back, the dry run again, and (2) to (7): the pin of `b64684d`, the proof in a clone, the provisional hook out, the commit of `.privacy-kit/identities` and `config.toml` through the kit's own hooks (`3796f37`). From then on every commit of this repository goes through the kit's three hooks alone, with the owner's terms list required. (7)'s suite showed the timing tool measuring with the repository's own `.privacy-kit`, the family's second time: its class closed, with the kill's reasons moved inside the kit (`5667d02`).
@@ -10,8 +10,8 @@
 
 ## The next step
 
-1. **P6's close**, in this session: the session's checker of both of P6's sessions, its five points taken ([method/skeptic/session-p6-checker.md](method/skeptic/session-p6-checker.md)); the projection of P7 to P10, 3.5 to 8.4 sessions, and the date of that block, set by the owner: 2026-12-05 (decision 71); the push, after the leak check of everything it sends, with decision 65's wrapper, and the owner's ok.
-2. **P7:** the whole-repository mode, the CI running it without the terms, and the push mode (decision 46); P7 to P10 end by 2026-12-05 (decision 71).
+1. **P6's close**, done on 2026-11-26: its checker's five points taken ([method/skeptic/session-p6-checker.md](method/skeptic/session-p6-checker.md)); the date of the P7 to P10 block, 2026-12-05 (decision 71); the pushes of 23:18 and 23:40, after the leak check with decision 65's wrapper and the owner's ok; the CI green on `cb836de` ([method/P7/start-checks.txt](method/P7/start-checks.txt), 3).
+2. **P7**, started on 2026-11-27: the owner's answers at its start, decisions 72 to 75 (a ref's name read; the CI on Python 3.13 and 3.15, macOS at P10; the review tool's pass; P7 and P8 in two sessions); its start record ([method/P7/start-checks.txt](method/P7/start-checks.txt)); its expectation, before any code ([method/expectations/P7.md](method/expectations/P7.md)); then the red run, the green, the mutants, the acceptance, the blind reviewer and the review tool, and the close, which retires the push's manual check (decision 65). P7 to P10 end by 2026-12-05 (decision 71).
 3. **The open items**, each with the trigger and the proposed fix:
    - **The push's leak check** (decision 65): the manual one, with the wrapper that checks `.privacy-kit/identities` by the sha256 of the swap's (5) and runs the manual check on the rest, rehearsed ([method/P6/close-acceptance.txt](method/P6/close-acceptance.txt), D3), until P7's push mode retires it.
    - **The marks' removal** (decision 50): the pre-push's at P7, with the test that the hook then blocks with no rule; P9's freeze checks that none is left.
@@ -30,5 +30,6 @@
 
 ## What is waiting for the owner
 
-- **The push** of this session's commits, after the leak check of everything it sends and with the owner's ok. The push of 02:32 sent `015847a..b439d99`, and the CI passed on `b439d99`.
+- **P7's expectation**, for the owner's reading before its red run, with its two questions: the order of the close's dry run, the manual check beside the kit's one last time; and Python 3.15 measured first by the CI ([method/expectations/P7.md](method/expectations/P7.md), "The questions to the owner").
+- **The push** of this session's commits, after the leak check of everything it sends, with decision 65's wrapper until P7's close, and with the owner's ok. The push of 23:40 of 2026-11-26 sent `51249b3..cb836de`, and the CI passed on `cb836de`.
 - **The next session's prompt**, whose draft the owner reads before it goes to the planning folder.

@@ -1,0 +1,120 @@
+# P7's start: the session's checks, the previous session's points and tokens, the history probe and the CI's facts
+# Built by the session notes' start_record.sh, from their outputs; written at 2026-11-27 09:36:57 -0300
+
+## 1. The session's checks (session-checks.sh b64684da76e16a61cb9e22abbd52ad5048e75710 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e), run at 08:59
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+leak_check: OK (94171a53e91746aac8d6248973004f2c5c8a5deeec7b97aaae06ebc9b3b8207a)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (b64684da76e16a61cb9e22abbd52ad5048e75710)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+session checks: all pass
+exit 0
+
+## 2. The credential (gh auth status, its token line dropped and the account's name left out; the API and Git on both repositories)
+github.com
+  ✓ Logged in to github.com account <the account> (GH_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+
+  ✓ Logged in to github.com account <the account> (keyring)
+  - Active account: false
+  - Git operations protocol: https
+api privacy-kit: ok
+git ls-remote origin: ok
+api code-review-kit-sandbox: ok
+git ls-remote code-review-kit-sandbox: ok
+
+## 3. The CI's last run
+{"conclusion":"success","createdAt":"2026-11-27T02:40:09Z","displayTitle":"P6's CI finding: two of the guard's tests passed the None-check","headSha":"cb836de81cf5d35ce3b687b6a6d1516706fdb25c","status":"completed"}
+{"conclusion":"success","headSha":"cb836de81cf5d35ce3b687b6a6d1516706fdb25c","jobs":[{"conclusion":"success","name":"tests"}],"status":"completed"}
+
+## 4. The previous session, P6's second: its points and its tokens by type (previous_session.py; the owner's /usage at this session's opening, 08:49: the 5-hour window at 1%, the week at 11%, Fable at 3%)
+== The window: from the previous session's opening, 2026-11-26 16:52, to this session's first timestamp, 2026-11-27 08:46:34 (local, -03) ==
+  2026-11-27 08:46:34 to 2026-11-27 08:58:35  ac45453e  (folder ends ortfolio-privacy-kit)
+  2026-11-26 16:52:55 to 2026-11-27 00:01:48  c93a5b8c  (folder ends ortfolio-privacy-kit)
+  main transcripts meeting the window: 2 (this session's own included)
+== The previous session, by type ==
+  main transcript, claude-opus-5-5: input 786; write_5m 0; write_1h 865,663; read 210,607,472; output 506,871 (tokens); raw 211,980,792 tokens
+  main transcript: 374 assistant messages; with no split of the cache's writing: 0; unpriced messages: 0; weighted 59.19 dollars
+  agent agent-a0f7ff04119e9f17a, claude-fable-5-2: input 98; write_5m 299,516; write_1h 0; read 8,559,800; output 93,234 (tokens); raw 8,952,648 tokens
+  agent agent-a0f7ff04119e9f17a: 49 assistant messages; with no split of the cache's writing: 0; unpriced messages: 0; weighted 8.44 dollars
+  agent agent-a885cb574bf682316, claude-haiku-5-5: input 4; write_5m 46,292; write_1h 0; read 43,581; output 230 (tokens); raw 90,107 tokens
+  agent agent-a885cb574bf682316: 2 assistant messages; with no split of the cache's writing: 0; unpriced messages: 2; weighted 0.00 dollars
+  agent agent-aeb116b999cb721e5, claude-sonnet-5-5: input 82; write_5m 260,559; write_1h 0; read 6,860,028; output 43,180 (tokens); raw 7,163,849 tokens
+  agent agent-aeb116b999cb721e5: 41 assistant messages; with no split of the cache's writing: 0; unpriced messages: 0; weighted 1.77 dollars
+P6's second session: main transcript raw 211,980,792 tokens, weighted 59.19 dollars; its 3 agents raw 16,206,604 tokens, weighted 10.21 dollars (the unpriced messages left out of the dollars); together raw 228,187,396 tokens, weighted 69.39 dollars
+P6's second session: 11 - 6 = 5 points of the Max week (at 6% at its opening, 2026-11-26 16:52, and at 11% at this session's opening, 2026-11-27 08:49, by the owner's /usage; the week resets on 2026-12-01 at 05:00, so it did not reset between them)
+   69.39 dollars over 5 Max points = 13.879 dollars a Max point (an estimate: whole-point readings)
+
+## 5. The history probe: the pinned kit, with --no-private-terms, over every (path, blob) pair of every commit on every ref, every message and every author and committer (history_probe.py)
+commits on every ref: 79; paths: 294; (path, blob) pairs: 666; layers: 51
+layers by exit code: {0: 51, 1: 0, 3: 0, 4: 0}
+finding or review lines: 0
+messages by exit code: {0: 79}
+authors: 79 commits; on the list: 79; off it: 0
+committers: 79 commits; on the list: 79; off it: 0
+tags: 0; annotated: 0
+exit 0
+
+## 6. The CI's facts, fetched on 2026-11-27 from 09:01, by curl; each page's address, its sha256 and its lines, literal
+GitHub's runner pricing: https://docs.github.com/api/article/body?pathname=/en/billing/reference/actions-runner-pricing
+  sha256 dacbbe41870dd15e1fb93a8e1a641d061d19ee82d1778a3d3f4c42cbc811df42
+  GitHub rounds the minutes and partial minutes each job uses up to the nearest whole minute.
+  | Operating system                     | Billing SKU           | Per-minute rate (USD) |
+  | Linux 2-core (x64)                   | `actions_linux`       | $0.006                |
+  | macOS 3-core or 4-core (M1 or Intel) | `actions_macos`       | $0.062                |
+GitHub's billing of Actions: https://docs.github.com/api/article/body?pathname=/en/billing/concepts/product-billing/github-actions
+  sha256 6a4c243c1922768f9c4e449e67cc73a6db35e567363be67f12c1cf6a432ce318
+  * Standard GitHub-hosted runners in public repositories. See [Choosing the runner for a job](/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job#standard-github-hosted-runners-for-public-repositories).
+  | Plan                          | Artifact storage | Included compute usage (per month) | Cache storage (per repository) | Custom image storage |
+  | GitHub Free                   | 500 MB           | $12 USD                            | 10 GB                          | Not applicable       |
+  | GitHub Pro                    | 1 GB             | $18 USD                            | 10 GB                          | Not applicable       |
+  If your account does not have a valid payment method on file, usage is blocked once you consume the included compute usage. Larger runners require a valid payment method.
+  You pay for additional use after the included compute usage is consumed using the payment method set up for your GitHub account. See [Managing your payment and billing information](/en/billing/how-tos/set-up-payment/manage-payment-info).
+  If you have a valid payment method on file, spending may be limited by one or more budgets. Check the budgets set for your account to ensure they are appropriate for your usage needs. See [Setting up budgets to control spending on metered products](/en/billing/how-tos/set-up-budgets).
+PEP 790: https://peps.python.org/pep-0790/
+  sha256 487e8c9db99c6d74905c86ce8e79eb03eb86245917a652aa6efa7b6f42590473
+  3.15.0 final: Friday, 2026-10-09
+  3.15.0 final, so until approximately October 2031.
+setup-python's manifest: https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json
+  sha256 036beb1ca605c3cbc208ef44b9867cff68a9cdc07c9dd711b080ef31a258f363
+  3.15.2: stable; linux x64 files 3; darwin files 4
+  3.15.1: stable; linux x64 files 3; darwin files 4
+  3.15.0: stable; linux x64 files 3; darwin files 4
+
+## 7. The CI's minutes this month, and a push's cost by option (ci_minutes.py at GitHub Free's 12 dollars; ci_minutes_pro.py at the owner's plan's 18, decision 73)
+runs in 2026-11: 15; jobs: 15; billed minutes, each job rounded up: 7 + 6 + 8 + 5 + 2 + 2 + 2 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 = 40 minutes
+this month at the Linux rate: 40 minutes x 0.006 dollars = 0.24 dollars, of the 12 included
+a job's billed minutes: mean 2.7, top 8
+a push, today, one Ubuntu job: 1 x 0.006 + 0 x 0.062 dollars a minute, at the mean to the top minutes: 0.016 to 0.048 dollars (estimate)
+   pushes the 12 included would pay, at the top: 250
+a push, Ubuntu, 3.13 and 3.15: 2 x 0.006 + 0 x 0.062 dollars a minute, at the mean to the top minutes: 0.032 to 0.096 dollars (estimate)
+   pushes the 12 included would pay, at the top: 125
+a push, Ubuntu, 3.13 and 3.15, and one macOS job: 2 x 0.006 + 1 x 0.062 dollars a minute, at the mean to the top minutes: 0.197 to 0.592 dollars (estimate)
+   pushes the 12 included would pay, at the top: 20
+exit 0
+--
+runs in 2026-11: 15; jobs: 15; billed minutes, each job rounded up: 7 + 6 + 8 + 5 + 2 + 2 + 2 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 = 40 minutes
+this month at the Linux rate: 40 minutes x 0.006 dollars = 0.24 dollars, of the 18 included
+a job's billed minutes: mean 2.7, top 8
+a push, today, one Ubuntu job: 1 x 0.006 + 0 x 0.062 dollars a minute, at the mean to the top minutes: 0.016 to 0.048 dollars (estimate)
+   pushes the 18 included would pay, at the top: 375
+a push, Ubuntu, 3.13 and 3.15: 2 x 0.006 + 0 x 0.062 dollars a minute, at the mean to the top minutes: 0.032 to 0.096 dollars (estimate)
+   pushes the 18 included would pay, at the top: 188
+a push, Ubuntu, 3.13 and 3.15, and one macOS job: 2 x 0.006 + 1 x 0.062 dollars a minute, at the mean to the top minutes: 0.197 to 0.592 dollars (estimate)
+   pushes the 18 included would pay, at the top: 30
+exit 0

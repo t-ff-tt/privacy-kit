@@ -116,7 +116,7 @@ The DDDs are the 67 of Anatel's page of local areas: 11–19, 21, 22, 24, 27, 28
 
 The commit mode reads the entries that the commit adds, copies, modifies or retypes, a rename whole under its new name, from the index and never from the working folder; a file the commit does not touch was read when it came in, and the push and whole-repository modes read it again (P2's reviewer, its first doubt; [method/P2/review.md](method/P2/review.md)).
 
-The push mode, which no step of section 3 held, comes in P7, beside the whole-repository mode, which already walks the history; until then, the pre-push hook says the mode is not there yet, and the leak check of everything a push sends, at each close, covers it (decision 46). In the push mode, a tag's name goes through every rule and the terms as a path does, one string; a branch's name stays out (section 6), and its question comes back at P7 (doubt 17; decision 66). Until P7, the leak check of a push stays the manual one, with `.privacy-kit/identities` checked by its sha256 (decision 65).
+The push mode, which no step of section 3 held, comes in P7, beside the whole-repository mode, which already walks the history; until then, the pre-push hook says the mode is not there yet, and the leak check of everything a push sends, at each close, covers it (decision 46). In the push mode, a tag's name goes through every rule and the terms as a path does, one string; a branch's name stays out (section 6), and its question comes back at P7 (doubt 17; decision 66). Until P7, the leak check of a push stays the manual one, with `.privacy-kit/identities` checked by its sha256 (decision 65). *Note of 2026-11-27, at 09:35, by `date` (decision 72): a branch's name is read too, from P7: the name each line of a push sends to, on the remote's side, and in the whole-repository mode every ref's name, each as a path is, one string; a name is read even when no new commit leaves, and a push that only deletes a ref never blocks by that ref's name. Section 6's line leaves in P7's commit, when its tests pass. P7's design is its expectation, [method/expectations/P7.md](method/expectations/P7.md).*
 
 ### 2.7 The exceptions list (decision 13)
 
@@ -141,7 +141,7 @@ The push mode, which no step of section 3 held, comes in P7, beside the whole-re
 
 ### 2.10 The CI
 
-GitHub Actions, on Ubuntu, with Python 3.13: the tests, run with `pytest --assert=plain --tb=short` and without `--showlocals`, and the whole-repository mode, with `--no-private-terms`, on every push. It catches, after the push, what came without the hooks; with the repository public, what it catches is already out. While the repository is private, it draws from the $12 of monthly compute that GitHub Free includes, and on a public repository the standard runners are free (GitHub's page on the billing of Actions, checked on 2026-11-21). No macOS runner while the repository is private (its rate: to be validated); this is revisited when it opens. What stays out: the private terms.
+GitHub Actions, on Ubuntu, with Python 3.13: the tests, run with `pytest --assert=plain --tb=short` and without `--showlocals`, and the whole-repository mode, with `--no-private-terms`, on every push. It catches, after the push, what came without the hooks; with the repository public, what it catches is already out. While the repository is private, it draws from the $12 of monthly compute that GitHub Free includes, and on a public repository the standard runners are free (GitHub's page on the billing of Actions, checked on 2026-11-21). No macOS runner while the repository is private (its rate: to be validated); this is revisited when it opens. What stays out: the private terms. *Note of 2026-11-27, at 09:35, by `date` (decision 73): from P7, the tests run on Python 3.13, the floor, and 3.15, the newest, and the checkout fetches the whole history, which the whole-repository mode needs; a macOS job with the same two joins at P10, when the repository opens, and the README says macOS only after it passes; until then macOS is measured by each step's acceptance on the owner's machine. The macOS rate, checked on 2026-11-27: 0.062 dollars a minute, against 0.006 on Linux 2-core (GitHub's runner pricing page). The owner's GitHub plan includes 18 dollars of compute a month, shared by the account's private repositories, not GitHub Free's 12 this section said.*
 
 ### 2.11 The stack (decision 6)
 
@@ -213,6 +213,7 @@ The order's reasons: the reserve comes before P0, so that its agent sees no code
 - **P6, at its start, the owner's question:** an assignment by index and a read's default value (`getenv` with a literal), each caught or on the list of what the kit does not catch (`:=` is caught from P5's reviewer, decision 60); answered at P6's start: the form by index caught, a read's default on the list (decision 64);
 - **before P9:** the runner tells a path finding's file by its position, never by the shown path, with a case of two files in one folder; and one sentence on whether the runner enters P9's freeze and what counts as running the reserve again;
 - **P7 (the CI):** the newest Python and a job on macOS, or the promise shrinks to what was measured;
+- **P10 (the CI):** the macOS job runs the same matrix as Ubuntu, Python 3.13 and 3.15, and the README says macOS only after it passes (decision 73);
 - **P10:** the script that writes every number of the README, of section 1 and of "How it was made", and the repository's About, from the recorded outputs;
 - **P10:** the script of the clean clone, by the tag, following the README to the letter, with a planted value that must be refused and `kit status` at 0, its output recorded; the README says how many commands it takes;
 - **P10:** the list of what the kit does not catch in one file, which each step adds to, and a test that checks it against the README;
@@ -401,7 +402,7 @@ The three facts that would change an expected result of the blind reserve were c
 - how `--author` and `--amend` show to `git var` inside the pre-commit: validated in P6, on Git 2.54.0, by a probe and by its cases ID4 and ID5: the pre-commit sees the `--author` given, the amended commit's author and the one `--reset-author` takes;
 - whether the worktrees share the hooks: validated in P3, by its case I10;
 - whether gitleaks' `--redact` also covers its report file: a script, in P8;
-- the macOS runner's rate, before any macOS runner in the CI.
+- the macOS runner's rate, before any macOS runner in the CI: checked on 2026-11-27, 0.062 dollars a minute (GitHub's runner pricing page; decision 73).
 
 ## 9. What this plan adds beyond the interview
 
