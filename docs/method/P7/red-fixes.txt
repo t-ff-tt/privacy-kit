@@ -1,0 +1,61 @@
+# P7's fixes' red run (decision 79; the expectation of P7, its note "The fixes"): the new and changed tests on the code before the fixes
+# Built by the session notes from their outputs, every planted shape masked before any read (redact_outputs.py), paths from the root
+
+## 1. The fixes' test files on bb1d670's code (red-fixes.out), at 19:4x, by the notes
+33 failed, 134 passed in 102.88s (0:01:42)
+exit 1
+Each failure by its reason (red_reasons.py):
+AssertionError: 23
+AttributeError: 7
+FileNotFoundError: 3
+  tests/test_ci.py: 6
+  tests/test_git_view.py: 3
+  tests/test_history.py: 5
+  tests/test_identities.py: 1
+  tests/test_no_red.py: 2
+  tests/test_push.py: 15
+  tests/test_timing.py: 1
+total: 33
+FAILED tests/test_git_view.py::test_the_reading_commands_environment_is_an_allowlist - AttributeError: module 'privacy_kit.gitindex' has no attribute 'environment'
+FAILED tests/test_git_view.py::test_the_trailers_are_read_outside_any_repository_with_no_configuration - AttributeError: module 'privacy_kit.gitindex' has no attribute 'outside'
+FAILED tests/test_git_view.py::test_git_s_output_is_cut_at_the_line_feed_by_one_function - AssertionError
+FAILED tests/test_push.py::test_a_replaced_commit_is_read_as_it_is - AssertionError
+FAILED tests/test_push.py::test_a_push_s_own_config_cannot_turn_the_replacements_on - AssertionError
+FAILED tests/test_push.py::test_a_gitlink_hidden_by_gitmodules_is_read - AssertionError
+FAILED tests/test_push.py::test_a_grafts_file_refuses_the_push - AssertionError
+FAILED tests/test_push.py::test_a_grafts_file_named_by_the_environment_is_not_read - AssertionError
+FAILED tests/test_push.py::test_a_push_s_own_trailer_configuration_is_not_read - AssertionError
+FAILED tests/test_push.py::test_a_comment_character_cannot_hide_a_trailer - AssertionError
+FAILED tests/test_push.py::test_a_trailer_s_key_setting_cannot_rename_it - AssertionError
+FAILED tests/test_push.py::test_a_name_with_a_unicode_line_separator_is_read - AssertionError
+FAILED tests/test_push.py::test_past_1000_commits_the_push_s_destination_is_asked - AssertionError
+FAILED tests/test_push.py::test_a_destination_ls_remote_would_rewrite_refuses_the_push - AssertionError
+FAILED tests/test_push.py::test_a_failed_ls_remote_prints_no_destination - AssertionError
+FAILED tests/test_push.py::test_an_identity_taken_off_the_list_is_read_in_a_push - AssertionError
+FAILED tests/test_push.py::test_the_identities_list_of_now_is_the_index_s - AssertionError
+FAILED tests/test_push.py::test_a_typed_local_side_is_read - AssertionError
+FAILED tests/test_history.py::test_a_replaced_commit_is_read_as_it_is - AssertionError
+FAILED tests/test_history.py::test_a_gitlink_hidden_by_gitmodules_is_read - AssertionError
+FAILED tests/test_history.py::test_a_grafts_file_is_refused - AssertionError
+FAILED tests/test_history.py::test_a_name_with_a_unicode_line_separator_is_read - AssertionError
+FAILED tests/test_history.py::test_an_identity_taken_off_the_list_is_read - AssertionError
+FAILED tests/test_identities.py::test_a_commit_s_own_trailer_configuration_is_not_read - AssertionError
+FAILED tests/test_ci.py::test_the_workflow_is_its_expected_text - AttributeError: module 'ci_steps' has no attribute 'check'
+FAILED tests/test_ci.py::test_a_second_workflow_fails_the_check - AttributeError: module 'ci_steps' has no attribute 'WORKFLOW'
+FAILED tests/test_ci.py::test_the_script_runs_the_ci_s_steps_and_stops_at_an_error - FileNotFoundError: [Errno 2] No such file or directory: 'tools/ci.sh'
+FAILED tests/test_ci.py::test_a_failing_script_fails_the_tool - AttributeError: module 'ci_steps' has no attribute 'WORKFLOW'
+FAILED tests/test_ci.py::test_the_script_runs_in_a_clone_of_head - AttributeError: module 'ci_steps' has no attribute 'WORKFLOW'
+FAILED tests/test_ci.py::test_the_script_stops_at_a_failing_command_as_actions_bash_e_does - FileNotFoundError: [Errno 2] No such file or directory: 'tools/ci.sh'
+FAILED tests/test_no_red.py::test_a_red_record_with_no_failure_fails_the_tool - AssertionError
+FAILED tests/test_no_red.py::test_each_red_record_must_list_a_failure - FileNotFoundError: [Errno 2] No such file or directory: '<tmp>
+FAILED tests/test_timing.py::test_the_history_s_summary_is_compared_whole - AttributeError: module 'timing' has no attribute 'read_whole'
+
+## 2. After the owner's two answers (the expectation's amendment of 20:02): VW20 and VW16 on the code before the allowlist by mode; MJ7 and TR4 changed with no red; NR6 and NR4 on bb1d670's code, in a throwaway worktree (red-fixes-2002.out)
+FAILED tests/test_push.py::test_an_inherited_index_file_is_not_read_by_the_push_mode - AssertionError
+FAILED tests/test_git_view.py::test_the_reading_commands_environment_is_an_allowlist - TypeError: environment() got an unexpected keyword argument 'commit'
+2 failed, 2 passed in 2.29s
+exit 1
+FAILED tests/test_no_red.py::test_each_red_record_must_list_a_failure - AssertionError
+FAILED tests/test_no_red.py::test_a_red_record_with_no_failure_fails_the_tool - AssertionError
+2 failed in 0.20s
+exit (NR6 and NR4 on bb1d670's code) 1
