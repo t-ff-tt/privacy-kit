@@ -1,6 +1,6 @@
 # Status
 
-*Where we are, the next step and what is waiting for the owner ([AGENTS.md](../AGENTS.md), section 5). Updated on 2026-11-26, from 22:35, by `date`, at P6's close, in its second session, before the session's checker ([method/P6/report.md](method/P6/report.md)).*
+*Where we are, the next step and what is waiting for the owner ([AGENTS.md](../AGENTS.md), section 5). Updated on 2026-11-26, from 22:35, by `date`, at P6's close, in its second session, before the session's checker ([method/P6/report.md](method/P6/report.md)); and at 23:16, by `date`, after the checker and decision 71.*
 
 ## Where we are: P6 done, its close in progress
 
@@ -10,8 +10,8 @@
 
 ## The next step
 
-1. **P6's close**, in this session: the session's checker of both of P6's sessions (decision 34); the main session's tokens; the projection of P7 to P10 against 2026-12-19 and the date of that block, which the owner sets (decisions 47 and 57); the push, after the leak check of everything it sends, with decision 65's wrapper, and the owner's ok.
-2. **P7:** the whole-repository mode, the CI running it without the terms, and the push mode (decision 46), by the date the owner sets.
+1. **P6's close**, in this session: the session's checker of both of P6's sessions, its five points taken ([method/skeptic/session-p6-checker.md](method/skeptic/session-p6-checker.md)); the projection of P7 to P10, 3.5 to 8.4 sessions, and the date of that block, set by the owner: 2026-12-05 (decision 71); the push, after the leak check of everything it sends, with decision 65's wrapper, and the owner's ok.
+2. **P7:** the whole-repository mode, the CI running it without the terms, and the push mode (decision 46); P7 to P10 end by 2026-12-05 (decision 71).
 3. **The open items**, each with the trigger and the proposed fix:
    - **The push's leak check** (decision 65): the manual one, with the wrapper that checks `.privacy-kit/identities` by the sha256 of the swap's (5) and runs the manual check on the rest, rehearsed ([method/P6/close-acceptance.txt](method/P6/close-acceptance.txt), D3), until P7's push mode retires it.
    - **The marks' removal** (decision 50): the pre-push's at P7, with the test that the hook then blocks with no rule; P9's freeze checks that none is left.
@@ -30,6 +30,5 @@
 
 ## What is waiting for the owner
 
-- **The date of the P7 to P10 block** (decision 57), with the projection, at this close.
 - **The push** of this session's commits, after the leak check of everything it sends and with the owner's ok. The push of 02:32 sent `015847a..b439d99`, and the CI passed on `b439d99`.
 - **The next session's prompt**, whose draft the owner reads before it goes to the planning folder.
