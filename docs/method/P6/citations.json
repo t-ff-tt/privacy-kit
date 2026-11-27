@@ -698,5 +698,19 @@
   "file": "docs/method/P6/checker-launch.txt",
   "line": 28,
   "excerpt": "in all: 530,242 bytes"
+ },
+ {
+  "id": "C-101",
+  "type": "repository",
+  "file": "docs/method/P6/red-ci.txt",
+  "line": 2,
+  "excerpt": "tests run: 941; tests still passing: 2"
+ },
+ {
+  "id": "C-102",
+  "type": "repository",
+  "file": "docs/method/P6/red-ci.txt",
+  "line": 9,
+  "excerpt": "tests run: 941; tests still passing: 0"
  }
 ]

@@ -89,6 +89,8 @@
 
 On the final tree, after all of it, the whole list of mutants: 567 killed by their case, of 567 ([close-acceptance.txt](close-acceptance.txt), D4); the kit on its own repository, with `--no-private-terms`, clean; and the e-mail rule alone, 0 hits outside `.privacy-kit/identities` (D1, D2).
 
+**The CI's finding after the close's push.** The CI's run on `51249b3` failed at its None-check: two of the guard's tests, OC1 and OC3, passed with every function returning None, since they read the repository's own `.privacy-kit` directly and the None-check never rewrites the conftest. The acceptance after (7)'s class had run the suite and the mutants, not the None-check: the orchestrator's miss. The second time of the family of P6's first session's HM1 and HM4, a test of the conftest's own work; fixed the same way, each test also reading through the kit's own reader, so the None-check gives 0 still passing, and the guard's two mutants still die at their cases' assertions ([red-ci.txt](red-ci.txt); the expectation's note of 23:24).
+
 ## What was not done, and why
 
 By the owner's call at about 01:53, the rest of P6 goes to the next session, opened with a clean context: the blind reviewer (Fable 5.2, high; its brief lists `src/privacy_kit/rules.py` and `tests/test_rules.py` whole and declares each file it read whole), its fixes, red first, and the step's commit (1) with them; the way back made ready, `pin.sh`'s `--wheel` and `--back` with their rehearsal; the dry run; the owner's ok; the swap from (2) to (7); the push's check's wrapper; and the close, with the new session's checks. Until then, every commit of this repository still goes through P5's pinned installation and the provisional hook, which this step's code does not change.

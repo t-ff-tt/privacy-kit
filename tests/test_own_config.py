@@ -5,6 +5,7 @@ import os
 import subprocess
 from pathlib import Path
 
+from privacy_kit import cli
 from repos import IDENTITY
 from tools import mutants
 
@@ -23,8 +24,8 @@ def reached(action):
 
 def test_the_guard_refuses_the_repositorys_own_configuration():  # OC1
     assert OWN.is_dir() or not (ROOT / ".git").exists()  # the repository holds it from P6's swap, (5)
-    assert (reached(lambda: (OWN / "config.toml").read_bytes()), reached(lambda: os.listdir(OWN))) == (
-        "OwnConfigReached", "OwnConfigReached")
+    assert (reached(lambda: (OWN / "config.toml").read_bytes()), reached(lambda: os.listdir(OWN)),  # and the kit's own reader, so that
+            reached(lambda: cli.list_on_disk(str(OWN / "config.toml")))) == ("OwnConfigReached",) * 3  # None-check sees it (CI)
 
 
 def test_the_kits_own_files_leave_the_configuration_out(tmp_path):  # OC2, on a repository and a loose folder of its own
@@ -42,5 +43,5 @@ def test_the_kits_own_files_leave_the_configuration_out(tmp_path):  # OC2, on a 
 
 def test_the_guard_judges_a_relative_path_by_the_current_folder(monkeypatch):  # OC3: the owner's question on the guard's form
     monkeypatch.chdir(ROOT)
-    assert (reached(lambda: Path(".privacy-kit/identities").read_bytes()), reached(lambda: os.listdir(".privacy-kit"))) == (
-        "OwnConfigReached", "OwnConfigReached")
+    assert (reached(lambda: Path(".privacy-kit/identities").read_bytes()), reached(lambda: os.listdir(".privacy-kit")),
+            reached(lambda: cli.list_on_disk(".privacy-kit/config.toml"))) == ("OwnConfigReached",) * 3  # the kit's own reader, too
