@@ -1,0 +1,90 @@
+# P7: the blind reviewer's launch, from 2026-11-27 17:59:23, by date (paths outside the repository shown as <scratch>)
+
+## The patch: git diff --binary 4c927eb 226dde6 (the step's commit against the expectation's last commit), into <scratch>/p7.patch
+sha256: fb6ff4160377a31d88475e687f7974b41e04d859f2b1599fd264e66b9a5d9795
+bytes: 279606
+applied to 4c927eb in a throwaway index: tree ca9e34deb62f9a853bae26079c09090a969ce29e; 226dde6's tree ca9e34deb62f9a853bae26079c09090a969ce29e
+nothing changed outside docs/ from 226dde6 to b17ee2c (git diff --stat, empty)
+
+## The worktree: git worktree add --detach <scratch>/p7-review 4c927eb; git apply --check of the patch there
+4c927eb216c648d7e602f300814edf570608cda7
+apply --check: ok
+
+## The brief, revised before the launch, at 17:57, by date (the files of decisions 77 and 78, which came after it was written): five edits by script, each excerpt once, against its sha256
+before: 3bd6efb2d74838d6c06a78554290f55e35cb3ccdbe12591e6220af3281d67a9d
+after: fc71052a721f626f84de570757b13922b8e6c1008bcaf00bcf12f4e690810671; its bytes: 14785
+source 2 gains tools/no_red.py and tests/test_no_red.py (new); source 3 gains tools/mutants.py, tools/none_check.py and tests/test_own_config.py; source 5 gains decisions 77 and 78; what to look for gains its item 9 (the kit's own files and the tests with no red), the old 9 now 10
+
+## The expected cost, from the bytes the brief lists: a script of the orchestrator's (p7b_reviewer_cost.py, P6's s2_reviewer_cost.py adapted)
+the brief: 14,785 bytes
+the patch's code, tests, tools, evaluation and workflow, and PLAN.md, by its hunks: 178,356 bytes
+read whole beside the hunks: the 9 files of source 2: 91,398 bytes
+the expectation, whole: 44,967 bytes
+PLAN.md, 2.3, 2.4, 2.6, 2.7, 2.8, 2.10 and 6: 13,372 bytes
+DECISIONS.md, 50, 65, 66, 69, 70, 72, 73, 76, 77 and 78: 34,688 bytes
+AGENTS.md, 4.3 and 1: 3,101 bytes
+the step's records (source 7): 51,076 bytes
+the report: 13,536 bytes
+in all: 445,279 bytes
+by the line: 195,584 tokens; the estimate: 195,584 to 293,376 tokens; the stop, 1.5 times the top: 440,063
+read whole, its lines at 226dde6: src/privacy_kit/cli.py 504
+read whole, its lines at 226dde6: src/privacy_kit/gitindex.py 215
+read whole, its lines at 226dde6: tests/test_push.py 382
+read whole, its lines at 226dde6: tests/test_history.py 405
+read whole, its lines at 226dde6: tools/ci_steps.py 133
+read whole, its lines at 226dde6: tests/test_ci.py 122
+read whole, its lines at 226dde6: tools/no_red.py 96
+read whole, its lines at 226dde6: tests/test_no_red.py 78
+read whole, its lines at 226dde6: .github/workflows/ci.yml 33
+in dollars, by P6's reviewer's measure (8.44 dollars over 308,561 tokens of context at its end, 27.35 dollars a million): 5.35 to 8.02 dollars (estimate); at P6's 1.10 times its top, 8.85; at the stop, 12.04
+
+## The interpreter given as <python>: the main repository's .venv, with pytest 9.2.0 and no kit installed (checked: the import fails); the tools folder's venv holds the kit at b64684d
+
+## After the owner's reading of the brief, at 18:12, by date (decision 77's code and test, tools/mutants.py, tools/none_check.py and tests/test_own_config.py, moved from source 3 to source 2, read whole: 16,489 bytes at 226dde6), recomputed by the same script (p7b-reviewer-cost-2.out)
+the brief's sha256: 0174e4bbc47b862f8b943d5324ee9edafd1e94fc5e14e602dfe8fa6cc9a40915; its bytes: 14986
+the brief: 14,986 bytes
+read whole beside the hunks: the 12 files of source 2: 107,887 bytes
+in all: 461,969 bytes
+by the line: 200,591 tokens; the estimate: 200,591 to 300,886 tokens; the stop, 1.5 times the top: 451,329
+read whole, its lines at 226dde6, beside the nine above: tools/mutants.py 168; tools/none_check.py 67; tests/test_own_config.py 76
+in dollars, by P6's reviewer's measure: 5.49 to 8.23 dollars (estimate); at P6's 1.10 times its top, 9.07; at the stop, 12.35
+
+## The owner's /usage before it, read at 18:13: the 5-hour window at 3% (resets 22:39), the week at 15% (resets 2026-12-01 04:59), the Fable week at 3% (resets 2026-12-01 04:59); at this session's opening, 17:51, by the screen: 1%, 15% and 3%
+
+## The launch's prompt: the brief at 0174e4bb..., its five placeholders filled by script (<BASE> 4c927eb, <PATCH> and <WORKTREE> in <scratch>, <SHA256> the patch's, <PYTHON> the main repository's .venv), with one line before it: run date first, the ceiling 60 minutes from it, the return the one JSON object
+
+## The agent: one, Fable 5.2, effort high, passed explicitly (decision 61); read only but its worktree and the tests' temporary folders; the kit outside pytest only with --no-private-terms or a fake list; never kit install nor a hook nor a Git setting outside a test's own repository; the ceiling 60 minutes, by date
+
+## After its return: the checks of the return, by script (the session notes' review_checks.py, P6's adapted; its output as it printed it, but for (3), read by its four calls below; the task's notice gave 336,878 tokens, 53 tool calls, 1,357.7 s)
+== (1) read whole, against the brief's source 2 and wc -l at 226dde6
+   src/privacy_kit/cli.py: brief's lines 504; declared 504, read whole True: ok
+   src/privacy_kit/gitindex.py: brief's lines 215; declared 215, read whole True: ok
+   tests/test_push.py: brief's lines 382; declared 382, read whole True: ok
+   tests/test_history.py: brief's lines 405; declared 405, read whole True: ok
+   tools/ci_steps.py: brief's lines 133; declared 133, read whole True: ok
+   tests/test_ci.py: brief's lines 122; declared 122, read whole True: ok
+   tools/no_red.py: brief's lines 96; declared 96, read whole True: ok
+   tests/test_no_red.py: brief's lines 78; declared 78, read whole True: ok
+   tools/mutants.py: brief's lines 168; declared 168, read whole True: ok
+   tools/none_check.py: brief's lines 67; declared 67, read whole True: ok
+   tests/test_own_config.py: brief's lines 76; declared 76, read whole True: ok
+   .github/workflows/ci.yml: brief's lines 33; declared 33, read whole True: ok
+   files declared beyond the list: none; the patch's sha256 declared: True
+   (1): all twelve read whole, lines equal
+== (2) citations written: 17, types ['repository']
+== (3) the order, by the tool calls' times (the script's filter, docs/method/P7/, also caught the launch's record; each call read by its path and its result)
+   the findings' file written at 2026-11-27T21:34:12.834Z (18:34:12 local); the first read of source 7, the report in the worktree, at 21:34:18.616Z
+   one call before it, at 21:14:53.247Z, named docs/method/P7/reviewer-launch.txt in the owner's repository, outside the worktree and not a file of source 7: refused by the permission system, nothing read; the reviewer reported it in its doubts
+   (3): the findings written before any read of source 7
+== (4) the tokens
+   models: ['claude-fable-5-2']; assistant messages: 47
+   by type: input 94; write_5m 325,653; write_1h 0; read 9,740,564; output 120,510 (tokens); raw 10,186,821 tokens
+   weighted at Fable 5.2's list prices: 10.03 dollars
+   the context at its end (input, cache written and read, output of its last message): 336,878 tokens
+   the launch's count (the task's notice): 336,878 tokens = 1.12 times the line's top, 300,886; the stop, 451,329: not reached
+   the context at its end: 336,878 tokens = 1.12 times the line's top, 300,886; the stop, 451,329: not reached
+== (5) the citations: tools/citations.py docs/method/P7/review-citations.json --root <the worktree, its index's tree ca9e34de, 226dde6's>: 17 of 17 ok, exit 0
+== (6) the worktree after it: the 38 files of the patch staged and review-findings.json alone; the main repository: no file of the reviewer's
+== R-01's doubt (a relative location), by a probe of the notes (probe_location.sh): Git resolves a pushed relative path from the repository's root and runs the hook there; the hook received the remote's relative URL as given, and `git -C <root> ls-remote` on it read the same repository
+
+## The owner's /usage after it, read at 18:4x: the 5-hour window at 20% (resets 22:39), the week at 17%, the Fable week at 7% (before it, at 18:13: 3%, 15% and 3%); so the reviewer, with this session's own work between, took the Fable week from 3% to 7%

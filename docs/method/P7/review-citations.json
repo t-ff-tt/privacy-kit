@@ -1,0 +1,121 @@
+[
+ {
+  "id": "R-01",
+  "type": "repository",
+  "file": "src/privacy_kit/cli.py",
+  "line": 368,
+  "excerpt": "sent += gitindex.present(root, gitindex.remote_objects(root, (args.arguments or [\"\"])[0]))"
+ },
+ {
+  "id": "R-02",
+  "type": "repository",
+  "file": "src/privacy_kit/cli.py",
+  "line": 182,
+  "excerpt": "hits = identities.excepted(hits, identities.spans(text))"
+ },
+ {
+  "id": "R-03",
+  "type": "repository",
+  "file": "src/privacy_kit/gitindex.py",
+  "line": 29,
+  "excerpt": "return subprocess.run([\"git\", *args], input=data, capture_output=True)"
+ },
+ {
+  "id": "R-04",
+  "type": "repository",
+  "file": "src/privacy_kit/gitindex.py",
+  "line": 202,
+  "excerpt": "for line in git(root, \"for-each-ref\", \"--format=%(objectname) %(objecttype) %(refname)\").decode("
+ },
+ {
+  "id": "R-05",
+  "type": "repository",
+  "file": "src/privacy_kit/gitindex.py",
+  "line": 206,
+  "excerpt": "if run([\"-C\", root, \"symbolic-ref\", \"-q\", \"HEAD\"]).returncode == 1:  # detached"
+ },
+ {
+  "id": "R-06",
+  "type": "repository",
+  "file": "tests/test_history.py",
+  "line": 162,
+  "excerpt": "def test_a_missing_tree_is_a_git_error(here, capsys):  # HR7"
+ },
+ {
+  "id": "R-07",
+  "type": "repository",
+  "file": "tools/ci_steps.py",
+  "line": 38,
+  "excerpt": "if inside is not None and indent <= inside:  # the steps' block ends"
+ },
+ {
+  "id": "R-08",
+  "type": "repository",
+  "file": "tools/ci_steps.py",
+  "line": 85,
+  "excerpt": "return [path.read_text() for path in sorted((Path(repo) / \".github\" / \"workflows\").glob(\"*.yml\"))]"
+ },
+ {
+  "id": "R-09",
+  "type": "repository",
+  "file": "tools/no_red.py",
+  "line": 36,
+  "excerpt": "elif isinstance(node, ast.FunctionDef) and node.name.startswith(\"test_\"):"
+ },
+ {
+  "id": "R-10",
+  "type": "repository",
+  "file": "tools/no_red.py",
+  "line": 75,
+  "excerpt": "failed = set().union(*(red(record.read_text()) for record in args.records))"
+ },
+ {
+  "id": "R-11",
+  "type": "repository",
+  "file": "src/privacy_kit/cli.py",
+  "line": 454,
+  "excerpt": "where = f\"tag {shown.get(head.get('tag', ''), '[a name not searched]')}\""
+ },
+ {
+  "id": "R-12",
+  "type": "repository",
+  "file": "src/privacy_kit/cli.py",
+  "line": 43,
+  "excerpt": "PUSH_LINE = re.compile(r\"(\\S+) ([0-9a-f]{40}|[0-9a-f]{64}) (\\S+) ([0-9a-f]{40}|[0-9a-f]{64})\")"
+ },
+ {
+  "id": "R-13",
+  "type": "repository",
+  "file": "src/privacy_kit/gitindex.py",
+  "line": 203,
+  "excerpt": "\"utf-8\", \"surrogateescape\").splitlines():"
+ },
+ {
+  "id": "R-14",
+  "type": "repository",
+  "file": ".github/workflows/ci.yml",
+  "line": 6,
+  "excerpt": "on: [push, pull_request]"
+ },
+ {
+  "id": "R-15",
+  "type": "repository",
+  "file": "src/privacy_kit/cli.py",
+  "line": 418,
+  "excerpt": "loaded = gitindex.blobs(root, [oid for oid, size in size_of.items() if size is not None and size <= SIZE_LIMIT])"
+ },
+ {
+  "id": "R-16",
+  "type": "repository",
+  "file": "tools/timing.py",
+  "line": 195,
+  "excerpt": "read_all = bool(last) and last[0].startswith(f\"kit: clean: {commits} commits, \")  # every commit read, clean"
+ },
+ {
+  "id": "R-17",
+  "type": "repository",
+  "file": "tests/test_no_red.py",
+  "line": 1,
+  "excerpt": "the expectation of P7, its note \"The tests with no"
+ }
+]
