@@ -110,12 +110,18 @@ Engine.search = _observed_search()
 '''}
 
 
+KEPT = ("PATH", "TMPDIR", "LANG", "LC_ALL", "LC_CTYPE")  # of the machine's environment, what the suite needs (decision 91)
+
+
 def environment(cache, home):
     """A copy's suite's environment: its bytecode in a fresh, empty folder of its own, never in a __pycache__ beside the
     code, where a mutant of the same size and the same time of change would run from the unmutated file's bytecode and
-    survive unseen; and a home folder of its own, so that a mutant of the suite's own conftest never runs the kit in the
-    machine's home folder, where the owner's terms list lives (the expectation of P6, O)."""
-    return {**os.environ, "PYTHONPYCACHEPREFIX": cache, "HOME": home}
+    survive unseen; a home folder of its own, so that a mutant of the suite's own conftest never runs the kit in the
+    machine's home folder, where the owner's terms list lives (the expectation of P6, O); and, of the machine's environment,
+    only the list above, so that no switch (`CI`, `BUILD_NUMBER`, `PY_COLORS`, `FORCE_COLOR`, `PYTEST_ADDOPTS`) changes the
+    form of the output the instrument reads. One function for the first check, every trial, the unmutated run and the
+    clock's confirmation, so that a variable the suite needs and the list leaves out stops the first check (decision 91)."""
+    return {**{name: os.environ[name] for name in KEPT if name in os.environ}, "PYTHONPYCACHEPREFIX": cache, "HOME": home}
 
 
 def limited(command, cwd, env, limit):

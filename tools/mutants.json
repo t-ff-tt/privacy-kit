@@ -1070,7 +1070,7 @@
  {"id": "suite-cwd-kept", "kills": "tests/test_terms.py::test_the_suite_runs_in_the_tests_own_folder", "file": "tests/conftest.py",
   "old": "    monkeypatch.chdir(folder)\n", "new": ""},
  {"id": "mutants-home-kept", "kills": "tests/test_tools.py::test_each_copys_suite_runs_in_a_home_of_its_own", "file": "tools/mutants.py",
-  "old": "    return {**os.environ, \"PYTHONPYCACHEPREFIX\": cache, \"HOME\": home}", "new": "    return {**os.environ, \"PYTHONPYCACHEPREFIX\": cache}"},
+  "old": "    return {**{name: os.environ[name] for name in KEPT if name in os.environ}, \"PYTHONPYCACHEPREFIX\": cache, \"HOME\": home}", "new": "    return {**{name: os.environ[name] for name in KEPT if name in os.environ}, \"PYTHONPYCACHEPREFIX\": cache, \"HOME\": os.environ[\"HOME\"]}"},
  {"id": "exceptions-term-allowed", "kills": "tests/test_terms.py::test_an_exception_never_lifts_a_term", "file": "src/privacy_kit/exceptions.py",
   "old": "        if item[\"type\"] == TERM:", "new": "        if item[\"type\"] == \"no type\":"},
  {"id": "identity-comment-excepted", "kills": "tests/test_identities.py::test_a_comment_shaped_like_an_identity_is_no_identity", "file": "src/privacy_kit/identities.py",
@@ -1528,5 +1528,15 @@
  {"id": "observer-generic-except", "kills": "tests/test_af_forms.py::test_the_instrument_s_observers_hold_no_generic_except", "file": "tools/mutants.py",
   "old": "    def observed(*args, **kwargs):\n        with Watch():\n            return run(*args, **kwargs)\n", "new": "    def observed(*args, **kwargs):\n        try:\n            return run(*args, **kwargs)\n        except BaseException:\n            raise\n"},
  {"id": "door-note-per-copy", "kills": "tests/test_af_instrument.py::test_a_door_the_unmutated_case_passes_too_is_no_error", "file": "tools/mutants.py",
-  "old": "    note = DOOR_NOTE.format(notes=str(copy / NOTES), door=DOOR).encode()\n", "new": "    note = DOOR_NOTE.format(notes=str(copy / NOTES), door=DOOR + str(copy) + \": \").encode()\n"}
+  "old": "    note = DOOR_NOTE.format(notes=str(copy / NOTES), door=DOOR).encode()\n", "new": "    note = DOOR_NOTE.format(notes=str(copy / NOTES), door=DOOR + str(copy) + \": \").encode()\n"},
+ {"id": "environment-whole", "kills": "tests/test_af_instrument.py::test_the_suite_s_environment_keeps_only_the_list", "file": "tools/mutants.py",
+  "old": "    return {**{name: os.environ[name] for name in KEPT if name in os.environ}, \"PYTHONPYCACHEPREFIX\": cache, \"HOME\": home}", "new": "    return {**os.environ, \"PYTHONPYCACHEPREFIX\": cache, \"HOME\": home}"},
+ {"id": "environment-ci-kept", "kills": "tests/test_af_instrument.py::test_a_switch_of_the_machine_s_environment_changes_no_verdict[ci]", "file": "tools/mutants.py",
+  "old": "KEPT = (\"PATH\", \"TMPDIR\", \"LANG\", \"LC_ALL\", \"LC_CTYPE\")", "new": "KEPT = (\"PATH\", \"TMPDIR\", \"LANG\", \"LC_ALL\", \"LC_CTYPE\", \"CI\")"},
+ {"id": "environment-colors-kept", "kills": "tests/test_af_instrument.py::test_a_switch_of_the_machine_s_environment_changes_no_verdict[py-colors]", "file": "tools/mutants.py",
+  "old": "KEPT = (\"PATH\", \"TMPDIR\", \"LANG\", \"LC_ALL\", \"LC_CTYPE\")", "new": "KEPT = (\"PATH\", \"TMPDIR\", \"LANG\", \"LC_ALL\", \"LC_CTYPE\", \"PY_COLORS\")"},
+ {"id": "first-check-environment-whole", "kills": "tests/test_af_instrument.py::test_a_variable_the_suite_needs_outside_the_list_stops_the_first_check", "file": "tools/mutants.py",
+  "old": "                       environment(cache, home), limit or LIMITS[\"suite\"])[0]", "new": "                       {**os.environ, \"PYTHONPYCACHEPREFIX\": cache, \"HOME\": home}, limit or LIMITS[\"suite\"])[0]"},
+ {"id": "ci-steps-ci-unset", "kills": "tests/test_ci.py::test_the_ci_s_script_runs_with_the_runner_s_switches", "file": "tools/ci_steps.py",
+  "old": "\"PIP_CONFIG_FILE\": os.devnull, \"CI\": \"true\", \"GITHUB_ACTIONS\": \"true\"}", "new": "\"PIP_CONFIG_FILE\": os.devnull, \"GITHUB_ACTIONS\": \"true\"}"}
 ]

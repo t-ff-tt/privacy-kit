@@ -68,3 +68,8 @@ def test_the_script_stops_at_a_failing_command_as_actions_bash_e_does(tmp_path, 
     repo = repository(tmp_path / "r", head + "false; true\necho after-the-failure\n")
     code = tool().main(["--repo", str(repo)])
     assert (code, "after-the-failure" in capfd.readouterr().out) == (1, False)
+
+
+def test_the_ci_s_script_runs_with_the_runner_s_switches():  # EC1 (decision 91): CI and GITHUB_ACTIONS, as Actions sets them
+    env = tool().runner_environment(Path("/v"))
+    assert (env.get("CI"), env.get("GITHUB_ACTIONS")) == ("true", "true")

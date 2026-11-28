@@ -6,6 +6,7 @@ Each case runs tools/mutants.py, as a process, on a stand-in project that has th
 verdict is proved in seconds, with no copy of the kit; every mutant is fabricated for its case, and none holds a value.
 """
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -264,9 +265,10 @@ def kit_project(tmp_path):
     return stand_in(tmp_path / "project", FILES)
 
 
-def mutants(project, *args):
+def mutants(project, *args, env=None):  # env: switches added to the instrument's own environment (decision 91)
     done = subprocess.run([sys.executable, str(ROOT / "tools" / "mutants.py"), "--root", str(project), "--list",
-                           str(project / "mutants.json"), *args], cwd=project, capture_output=True, text=True)
+                           str(project / "mutants.json"), *args], cwd=project, capture_output=True, text=True,
+                          env={**os.environ, **(env or {})})
     return done.returncode, done.stdout.splitlines()
 
 
@@ -432,3 +434,29 @@ def test_a_door_the_unmutated_case_passes_too_is_no_error(kit_project):  # DR3
 def test_a_door_in_a_child_run_from_another_folder_is_an_error(kit_project):  # DR4
     assert mutants(kit_project, "--only", "child-crash") == (1, [
         "child-crash: error (a door made it a value: IndexError at child.<module>)", "mutants: 1; killed by their case: 0"])
+
+
+# decision 91: the environment of every run of the suite, by an allow-list, from one function
+
+@pytest.mark.parametrize("switch, value, name", [("CI", "true", "said-lower"), ("BUILD_NUMBER", "1", "said-lower"),
+                                                 ("PY_COLORS", "1", "ordinary"), ("FORCE_COLOR", "1", "ordinary")],
+                         ids=["ci", "build-number", "py-colors", "force-color"])
+def test_a_switch_of_the_machine_s_environment_changes_no_verdict(kit_project, switch, value, name):  # EN1, EN1b, EN2, EN2b
+    assert mutants(kit_project, "--only", name, env={switch: value}) == (0, [f"{name}: killed", "mutants: 1; killed by their case: 1"])
+
+
+def test_a_variable_the_suite_needs_outside_the_list_stops_the_first_check(tmp_path):  # EN3: at the start, not midway
+    files = {**FILES, "test_kit.py": TESTS + ("\n\ndef test_needs_a_variable():\n"
+                                              "    assert __import__('os').environ.get('KIT_STAND_IN_NEEDED') == '1'\n")}
+    project = stand_in(tmp_path / "project", files)
+    assert mutants(project, "--only", "ordinary", env={"KIT_STAND_IN_NEEDED": "1"}) == (
+        1, ["the suite fails unmutated: no mutant can be judged"])
+
+
+def test_the_suite_s_environment_keeps_only_the_list(monkeypatch):  # EN4
+    from tools import mutants as instrument
+    machine = {"PATH": "/bin", "TMPDIR": "/t", "LANG": "C.UTF-8", "CI": "true", "BUILD_NUMBER": "1", "PY_COLORS": "1",
+               "FORCE_COLOR": "1", "KIT_OTHER": "x"}
+    monkeypatch.setattr(instrument.os, "environ", machine)
+    assert instrument.environment("/c", "/h") == {"PATH": "/bin", "TMPDIR": "/t", "LANG": "C.UTF-8", "PYTHONPYCACHEPREFIX": "/c",
+                                                  "HOME": "/h"}

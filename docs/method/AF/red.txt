@@ -224,3 +224,16 @@ COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -r
 1 failed in 1.36s
 exit 1
 FAILED tests/test_af_instrument.py::test_a_declared_fall_of_a_module_s_class_is_killed - AssertionError
+
+## 10. decision 91's cases on the code before it (18:49:48 to 18:49:54, by `date`, on 1233c9e's code)
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE EN1, EN1b, EN2, EN2b, EN3, EN4 and EC1
+7 failed in 5.48s
+exit 1
+By reason: AssertionError: 6; AttributeError: 1 (EC1, a function the code before lacks: no red, its mutant ci-steps-ci-unset)
+FAILED tests/test_af_instrument.py::test_a_switch_of_the_machine_s_environment_changes_no_verdict[ci] - AssertionError
+FAILED tests/test_af_instrument.py::test_a_switch_of_the_machine_s_environment_changes_no_verdict[build-number] - AssertionError
+FAILED tests/test_af_instrument.py::test_a_switch_of_the_machine_s_environment_changes_no_verdict[py-colors] - AssertionError
+FAILED tests/test_af_instrument.py::test_a_switch_of_the_machine_s_environment_changes_no_verdict[force-color] - AssertionError
+FAILED tests/test_af_instrument.py::test_a_variable_the_suite_needs_outside_the_list_stops_the_first_check - AssertionError
+FAILED tests/test_af_instrument.py::test_the_suite_s_environment_keeps_only_the_list - AssertionError
+FAILED tests/test_ci.py::test_the_ci_s_script_runs_with_the_runner_s_switches - AttributeError: module 'ci_steps' has no attribute 'runner_environment'

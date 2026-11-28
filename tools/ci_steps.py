@@ -67,10 +67,17 @@ def run(clone):
     with tempfile.TemporaryDirectory() as work:
         environment = Path(work) / "venv"
         venv.EnvBuilder(with_pip=True).create(environment)
-        env = {**os.environ, "PATH": f"{environment / 'bin'}{os.pathsep}{os.environ.get('PATH', '')}",
-               "VIRTUAL_ENV": str(environment), "PIP_CONFIG_FILE": os.devnull}
-        env.pop("PYTHONPATH", None)
-        return subprocess.run(["bash", SCRIPT], cwd=clone, env=env).returncode
+        return subprocess.run(["bash", SCRIPT], cwd=clone, env=runner_environment(environment)).returncode
+
+
+def runner_environment(environment):
+    """The script's environment, as on the CI's runner: the throwaway virtual environment first on the PATH, pip's
+    configuration files off, and the runner's own switches, `CI` and `GITHUB_ACTIONS`, which change what the suite's tools
+    print (decision 91)."""
+    env = {**os.environ, "PATH": f"{environment / 'bin'}{os.pathsep}{os.environ.get('PATH', '')}",
+           "VIRTUAL_ENV": str(environment), "PIP_CONFIG_FILE": os.devnull, "CI": "true", "GITHUB_ACTIONS": "true"}
+    env.pop("PYTHONPATH", None)
+    return env
 
 
 def main(argv=None):

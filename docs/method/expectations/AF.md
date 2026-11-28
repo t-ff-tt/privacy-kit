@@ -172,6 +172,20 @@ Each with its axis (H happy, E edge, N negative, A adversarial within the model)
 | CM4 | E | the clean set's outcome a pass with no finding | unchanged: `hits: 0`, exit 0 | the same |
 | CM5 | E | a planted case `not_measured` and one `time` | unchanged: AF's lines | the same, by the one function |
 
+### M. AF's close: the environment of every run, by an allow-list (decision 91)
+
+*Written on 2026-11-28, at 18:47, by `date`, before any red, from decision 91, after the CI on `1233c9e` failed on AL3. Amended at 19:58: EC1 was CS1 before the red, P7's ids being CS; `mutants-home-kept` rewritten to the account's home (no `HOME` at all failed its case by a `KeyError`), judged by the whole list; `-rN` and `--color=no` out, measured as telling nothing apart.*
+
+| # | Axis | The case | Before | After |
+|---|---|---|---|---|
+| EN1 | N | AL3's mutant, run by the instrument with `CI=true` in its own environment | red: `error (a failure pytest reported, not read)` | `killed` |
+| EN1b | N | the same with `BUILD_NUMBER=1` | red: the same error | `killed` |
+| EN2 | N | an ordinary mutant run with `PY_COLORS=1` | red: an error | `killed` |
+| EN2b | N | the same with `FORCE_COLOR=1` | red: an error | `killed` |
+| EN3 | E | a stand-in suite that needs a variable the list leaves out, set in the instrument's environment | red: the mutant judged, `killed` | `the suite fails unmutated: no mutant can be judged`, exit 1, at the first check |
+| EN4 | H | `environment()` given a machine's environment with the path, the temporary folder, the locale and the four switches | red: every variable kept | the path, the temporary folder, the locale, its cache and its home alone |
+| EC1 | N | `tools/ci_steps.py`'s environment for the CI's script | no red: a function the code before lacks | `CI` and `GITHUB_ACTIONS`, both `true` |
+
 The tables' rows, their axes and their `no red:` rows, by a script of this file ([AF/notes-outputs.txt](../AF/notes-outputs.txt), 17, after the red run's amendment, 19, and after the green's and decision 88's, 22); a row may be a family of cases, which the red run counts one by one.
 
 ## The mutants
@@ -276,6 +290,11 @@ Each switches off or swaps one rule and names the case that kills it, each kille
 | `others-unmeasured-read` | the other cases not asked whether they were measured | CM3 |
 | `observer-generic-except` | the run's observer written again with a generic `except` | DR10 |
 | `door-note-per-copy` | a door's note naming its copy, so that the unmutated run's never matches | DR3 |
+| `environment-whole` | the suite's environment the machine's whole again | EN4 |
+| `environment-ci-kept` | `CI` kept in the suite's environment | EN1 |
+| `environment-colors-kept` | `PY_COLORS` kept in the suite's environment | EN2 |
+| `first-check-environment-whole` | the first check run with the machine's whole environment, the trials with the list | EN3 |
+| `ci-steps-ci-unset` | `tools/ci_steps.py` not setting `CI` | EC1 |
 | `reasons-declared-off` | `--reasons` not taking a declared fall (decision 88's fix; named here at the close, 17:53, by the close's check) | AO13 |
 | `capture-read` | a case's captured output shown, its lines read as failure lines (decision 88's fix; named at the close) | AO14 |
 | `failure-class-first-word` | an exception's class read by its module's first word (decision 88's fix; named at the close) | AO15 |
