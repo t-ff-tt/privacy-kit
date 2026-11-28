@@ -56,12 +56,9 @@ def stage(name, text):
 
 
 def run(capsys, *args):
-    """The kit's exit code and its lines; an exception that escapes it, by its class's name, so that a Git error left uncaught
-    dies at the case's assertion (the expectation of P6, G)."""
-    try:
-        code = main(["--no-private-terms", *args])
-    except Exception as error:
-        code = type(error).__name__
+    """The kit's exit code and its lines; an exception that escapes it rises, seen by the mutants' instrument (decision 88;
+    the expectation of P6, G, by main's root handler since decision 69)."""
+    code = main(["--no-private-terms", *args])
     out = capsys.readouterr()
     return code, out.out.splitlines(), [line for line in out.err.splitlines() if "private terms: off" not in line]
 

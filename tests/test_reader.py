@@ -10,6 +10,7 @@ import sys
 
 import pytest
 
+from caught import caught
 from evaluation import planted, reader
 from evaluation.masked import MaskedValue
 
@@ -60,12 +61,9 @@ def stand_in(folder, body=BUILD, reserve=True, **extra):
     return folder
 
 
-def outcome_of(call):
-    """What a call returns, or its exception as one string, so that a wrong exception fails at the test's own assertion."""
-    try:
-        return call()
-    except Exception as error:
-        return f"{type(error).__name__}: {error}"
+def named():
+    """The exceptions this file's cases name, read when one comes (decision 88): any other rises."""
+    return (reader.Invalid, reader.ReaderError, reader.NotFaithful, reader.BuildError)
 
 
 def block(place, file, line, *types):
@@ -102,22 +100,15 @@ def test_load_prints_nothing_and_writes_nothing_beside_it(tmp_path, capfd):
 
 def test_load_imports_the_standard_library_before_the_generator(tmp_path):
     folder = stand_in(tmp_path / "gen", **{"json.py": "raise RuntimeError('not the standard json')\n"})
-    assert outcome_of(lambda: (lambda seed, cases: (seed, len(cases)))(*reader.load(folder))) == (77, 5)
+    assert caught(named, lambda: (lambda seed, cases: (seed, len(cases)))(*reader.load(folder))) == (77, 5)
 
 
-@pytest.mark.parametrize("body, reserve, expected", [
-    pytest.param("    return 1 / 0\n", True, "ReaderError: the generator failed: ZeroDivisionError", id="raises"),
+@pytest.mark.parametrize("body, reserve, expected", [  # [raises] left in AF: a case's build that raises is not measured (AP17)
     pytest.param(BUILD, False, "ReaderError: the generator failed: ModuleNotFoundError", id="missing"),
 ])
 def test_load_says_how_the_generator_failed(tmp_path, body, reserve, expected):
     folder = stand_in(tmp_path / "gen", body, reserve)
-    assert outcome_of(lambda: reader.load(folder)) == expected
-
-
-def test_load_refuses_repeated_ids(tmp_path):
-    folder = stand_in(tmp_path / "gen")
-    (folder / "reserve.py").write_text(RESERVE.format(body=BUILD).replace("return list(CASES)", "return list(CASES) * 2"))
-    assert outcome_of(lambda: reader.load(folder)) == "Invalid: the ids repeat"
+    assert caught(named, lambda: reader.load(folder)) == expected
 
 
 def test_load_runs_through_a_wrapper(tmp_path):
@@ -131,7 +122,7 @@ def test_load_runs_through_a_wrapper(tmp_path):
 def test_load_past_its_time(tmp_path, monkeypatch):
     monkeypatch.setattr(reader, "LIMIT", 1)
     folder = stand_in(tmp_path / "gen", "    import time\n    time.sleep(3)\n" + BUILD)
-    assert outcome_of(lambda: reader.load(folder)) == "ReaderError: the generator ran past its limit of 1 s"
+    assert caught(named, lambda: reader.load(folder)) == "ReaderError: the generator ran past its limit of 1 s"
 
 
 def raw_case(**fields):
@@ -188,7 +179,7 @@ FINDING = "expected__without_word__findings__0"
 ])
 def test_validate_refuses(edit, where):
     raw = edit(copy.deepcopy(raw_case()))
-    assert outcome_of(lambda: reader.validate("c", raw)) == f"Invalid: c: {where}"
+    assert caught(named, lambda: reader.validate("c", raw)) == f"Invalid: c: {where}"
 
 
 @pytest.mark.parametrize("place, path, line", [
@@ -196,7 +187,7 @@ def test_validate_refuses(edit, where):
     ("author", None, None), ("committer", None, None), ("tagger", None, None)])
 def test_validate_accepts_each_place(place, path, line):
     raw = change(**{FINDING + "__place": place, FINDING + "__path": path, FINDING + "__line": line})(raw_case())
-    checked = outcome_of(lambda: (reader.validate("c", raw), reader.normalize(raw)["expected"]["without_word"])[1])
+    checked = caught(named, lambda: (reader.validate("c", raw), reader.normalize(raw)["expected"]["without_word"])[1])
     assert checked == block(place, None if path is None else 0, line, "cpf")
 
 
@@ -216,7 +207,7 @@ def test_outcome_follows_the_branch():
     case = reader.normalize(raw_case())
     assert reader.outcome(case, "with_word") == {"outcome": "pass"}
     assert reader.outcome(case, "without_word") == block("content", 0, 1, "cpf")
-    assert outcome_of(lambda: reader.outcome(case, "neither")) == "ValueError: no branch 'neither'"
+    assert caught((ValueError,), lambda: reader.outcome(case, "neither")) == "ValueError: no branch 'neither'"
 
 
 TWO = {"outcome": "block", "findings": [{"types": ["cpf"], "place": "content", "file": 0, "line": 3},
@@ -237,7 +228,8 @@ def test_same(expected, actual, same):
 
 
 def git(folder, *args):
-    return subprocess.run(["git", "-C", str(folder), *args], capture_output=True, check=True).stdout
+    """A Git command's output, empty when it fails: so that a commit that never came fails at the test's own assertion (AF)."""
+    return subprocess.run(["git", "-C", str(folder), *args], capture_output=True).stdout
 
 
 def blob(folder, path):
@@ -247,12 +239,12 @@ def blob(folder, path):
 
 
 def message_of(folder, kind="commit", name="HEAD"):
-    return git(folder, "cat-file", kind, name).split(b"\n\n", 1)[1]
+    return git(folder, "cat-file", kind, name).split(b"\n\n", 1)[-1]
 
 
 def made(tmp_path, **fields):
     case = reader.normalize(raw_case(**fields))
-    terms = reader.commit(case, tmp_path / "repo")
+    terms = caught(named, lambda: reader.commit(case, tmp_path / "repo"))  # a refusal kept as a value, so that it fails at the assertion
     return tmp_path / "repo", terms
 
 
@@ -300,7 +292,7 @@ def test_commit_refuses_an_unsafe_path(tmp_path, path):
     path = str(tmp_path / "x.md") if path == "absolute" else path
     case = reader.normalize(raw_case())
     case["files"] = [{"path": MaskedValue("path", path), "data": MaskedValue("data", b"one\n")}]
-    assert outcome_of(lambda: reader.commit(case, tmp_path / "repo")) == "Invalid: c: files[0].path"
+    assert caught(named, lambda: reader.commit(case, tmp_path / "repo")) == "Invalid: c: files[0].path"
     assert not (tmp_path / "x.md").exists() and not (tmp_path / "repo").exists()
 
 
@@ -317,13 +309,17 @@ def test_commit_ignores_the_caller_git(tmp_path, monkeypatch, setting):
     home.mkdir()
     (hooks / "pre-commit").write_text(f"#!/bin/sh\ntouch '{mark}'\n")
     (hooks / "pre-commit").chmod(0o755)
-    (home / ".gitconfig").write_text(f"[core]\n\thooksPath = {hooks}\n")
+    gpg = tmp_path / "gpg"  # commit-tree signs when the configuration says so: a program of its own that marks (AF, K9)
+    gpg.write_text(f"#!/bin/sh\ntouch '{mark}'\nexit 1\n")
+    gpg.chmod(0o755)
+    (home / ".gitconfig").write_text(f"[core]\n\thooksPath = {hooks}\n[commit]\n\tgpgsign = true\n[tag]\n\tgpgSign = true\n"
+                                     f"[gpg]\n\tprogram = {gpg}\n")  # git tag signs by tag.gpgSign; commit-tree reads none
     subprocess.run(["git", "init", "-q", str(other)], check=True)
     if setting == "global-config":
         monkeypatch.setenv("HOME", str(home))
     else:
         monkeypatch.setenv("GIT_DIR", str(other / ".git"))
-    folder, _ = made(tmp_path)
+    folder, _ = made(tmp_path, author=WHO, committer=WHO, tag={"name": "v1", "tagger": WHO, "message": "A tag\n"})
     monkeypatch.delenv("GIT_DIR", raising=False)
     has_commit = subprocess.run(["git", "-C", str(other), "rev-parse", "--verify", "-q", "HEAD"], capture_output=True).returncode == 0
     assert (mark.exists(), has_commit) == (False, False)

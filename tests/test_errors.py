@@ -108,10 +108,7 @@ def test_an_unexpected_error_ends_with_one_fixed_line(tmp_path, monkeypatch, cap
         raise ValueError(f"a message holding {term}")
     monkeypatch.setattr(cli, "on_disk", broken)
     Path("a.txt").write_text("one\n")
-    try:
-        code = cli.main(["--no-private-terms", "scan", "a.txt"])
-    except Exception as error:
-        code = type(error).__name__
+    code = cli.main(["--no-private-terms", "scan", "a.txt"])  # a fall that escapes main rises (decision 88)
     out = capsys.readouterr()
     assert (code, out.err.splitlines(), term in out.out + out.err) == (4, [FIXED.format("scan", "ValueError")], False)
 

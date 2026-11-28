@@ -52,6 +52,7 @@ def test_one_child_serves_every_file(here, capsys):  # G1
         assert ([len(hits) for hits in found], searcher.children) == ([1, 1, 1], 1)
 
 
+@pytest.mark.clock
 def test_the_trap_ends_in_review_within_5_s(here, capsys):  # G2, at the real limit
     write(here, "trap.txt", trap())
     start = time.monotonic()

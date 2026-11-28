@@ -29,3 +29,4 @@ where = ["src"]
 addopts = "--assert=plain --tb=short"
 testpaths = ["tests"]
 pythonpath = ["src", "."]
+markers = ["clock: a test that fails by the machine's time; a mutant's death at it counts only when its unmutated case passes right after (decision 88)"]

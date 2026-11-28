@@ -48,11 +48,8 @@ def here(tmp_path, monkeypatch):
 
 def run(capsys, *flags, detectors=None):
     """`kit repository`: its exit code, its standard output's lines and its standard error's, the off line apart; an
-    exception that escapes it, by its class's name."""
-    try:
-        code = main([*(flags or ("--no-private-terms",)), "repository"], detectors=detectors)
-    except Exception as error:
-        code = type(error).__name__
+    exception that escapes it rises, seen by the mutants' instrument (decision 88)."""
+    code = main([*(flags or ("--no-private-terms",)), "repository"], detectors=detectors)
     out = capsys.readouterr()
     return code, out.out.splitlines(), [line for line in out.err.splitlines() if line != OFF_FLAG]
 
@@ -395,6 +392,7 @@ def test_a_detached_head_is_read(here, capsys):  # WR20
     assert run(capsys) == (1, blocked(1, f"{detached[:12]} d.txt:1: token"), [])
 
 
+@pytest.mark.clock
 def test_the_trap_in_an_old_commit_ends_in_review(here, capsys):  # WR21 (2.3)
     made(here)
     old = committed(here, {"trap.txt": trap()})

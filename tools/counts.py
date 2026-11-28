@@ -59,27 +59,41 @@ def plural(count, word):
     return f"{count} {word}{'' if count == 1 else 's'}"
 
 
+CLASSES = ("stopped", "harness time", "incoherent", "unread", "unread path", "time")  # the kit's answers of decision 84
+
+
 def kit_report(built, outcomes, made, clean_outcome, branch="without_word"):
     """The kit's outcomes in one branch of the context word against both sets, as lines of counts and positions, never
     a value; and 1 on a planted case not as expected, a finding of the kit's types in another case, or a clean hit or review."""
     lines, checked, kept, others, crossed = [], Counter(), Counter(), 0, 0
+    total, unmeasured, classes = Counter(), Counter(), {}
     for case, got in zip(built, outcomes):
         expected = case["expected"][branch]
         found = case["expected"]["without_word"].get("findings", [])  # a case's place, which a pass in the word's branch hides
         places = {finding["place"] for finding in found}
         if case["rule"] in KIT and places and places <= PLACES:
             where = f"{case['rule']} {min(places)}"
+            total[where] += 1
+            if got.get("outcome") == "not_measured":  # decided without the kit: counted apart, never a pass or a miss (decision 84)
+                unmeasured[where] += 1
+                lines.append(f"kit, not measured, {branch}: {case['id']}: {got['why']}")
+                continue
             checked[where] += 1
             if reader.same(expected, got):
                 kept[where] += 1
             else:
-                lines.append(f"kit, not as expected, {branch}: {case['id']}")
+                kind = got.get("outcome") if got.get("outcome") in CLASSES else None
+                lines.append(f"kit, not as expected, {branch}: {case['id']}" + (f": {kind}" if kind else ""))
+                if kind:
+                    classes.setdefault(where, Counter())[kind] += 1
         else:
             others += 1
             if any(kind in TYPES for finding in got.get("findings", []) for kind in finding["types"]):
                 crossed += 1
                 lines.append(f"kit, a finding of the kit's types in another case, {branch}: {case['id']}")
-    lines += [f"kit, planted {where}, {branch}: {kept[where]} of {checked[where]} as expected" for where in sorted(checked)]
+    lines += [f"kit, planted {where}, {branch}: {kept[where]} of {checked[where]} as expected"
+              + (f"; of {total[where]} cases, not measured: {unmeasured[where]}" if unmeasured[where] else "")
+              + "".join(f"; {kind}: {n}" for kind, n in sorted(classes.get(where, {}).items())) for where in sorted(total)]
     lines.append(f"kit, {branch}: the planted set's other cases: {others}; with a finding of the kit's types: {crossed}")
     hits = clean_outcome.get("findings", [])
     for hit in hits:
@@ -88,7 +102,8 @@ def kit_report(built, outcomes, made, clean_outcome, branch="without_word"):
                      + (f"on the trap {', '.join(traps)}" if traps else "on no trap"))
     lines += [f"kit, a clean file in review, {branch}: file {index}" for index in clean_outcome.get("files", [])]
     lines.append(f"kit, {branch}: the clean set: {plural(len(made), 'file')}; hits: {len(hits)}")
-    bad = sum(checked.values()) - sum(kept.values()) + crossed + len(hits) + len(clean_outcome.get("files", []))
+    bad = (sum(checked.values()) - sum(kept.values()) + sum(unmeasured.values()) + crossed + len(hits)
+           + len(clean_outcome.get("files", [])))
     return lines, 1 if bad else 0
 
 

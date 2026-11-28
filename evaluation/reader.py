@@ -4,8 +4,10 @@ load() runs a generator of the reserve's interface in a child process, whose out
 checks each case against that interface and turns it into the planted set's form: every value in a
 masked value, every file named by its index. outcome() picks the context word's branch; same()
 compares two outcomes by their pairs of place, file, line and type (PLAN.md, 4.4, its note for P9);
-commit() makes a case's commit and tag, from either set, with Git's verbatim cleanup and none of the
-caller's Git configuration. Nothing here reads the blind reserve until P9.
+build() makes a case's repository by Git's plumbing, with no filter, so that no exclude and no attribute applies, and reads
+back what Git recorded, refused otherwise by its field (decision 82); commit() makes its commit and its tag the same way, from
+either set, with none of the caller's Git configuration. An identity is split by its shape alone, the last " <" and the final
+">", judging no character: Git's read-back decides (decision 85, (2)). Nothing here reads the blind reserve until P9.
 """
 import base64
 import json
@@ -25,7 +27,6 @@ TYPES = {"private_key", "token", "password_assignment", "url_credentials", "env_
 RULES = TYPES | {"bare_11_digits", "review"}
 LINED, UNLINED, FILED = {"content", "message", "trailer", "tag_message"}, {"path", "author", "committer", "tagger"}, {"content", "path"}
 BRANCHES = ("without_word", "with_word")
-IDENTITY = re.compile(r"(\S(?:[^<>\n]*\S)?) <([^<>\s]+)>")
 DEFAULT_IDENTITY, DEFAULT_MESSAGE = "Kasu Tozi <kasu.tozi@example.org>", "Kasu tozi pake sute\n"
 IDENTITIES, DATE = ".privacy-kit/identities", "2026-01-01T00:00:00+00:00"
 STUB = """import base64, json, sys
@@ -46,7 +47,12 @@ with open(out, "w") as handle:
         import reserve
         handle.write(json.dumps({"seed": reserve.SEED}) + "\\n")
         for case_id in reserve.cases():
-            handle.write(json.dumps({"id": case_id, "case": plain(reserve.build(case_id))}) + "\\n")
+            try:
+                built = plain(reserve.build(case_id))
+            except Exception as error:  # one case's build: its id and its class, never its message (decision 84, its note)
+                handle.write(json.dumps({"id": case_id, "error": type(error).__name__}) + "\\n")
+                continue
+            handle.write(json.dumps({"id": case_id, "case": built}) + "\\n")
     except BaseException as error:
         handle.write(json.dumps({"error": type(error).__name__}) + "\\n")
         sys.exit(1)
@@ -61,12 +67,22 @@ class Invalid(Exception):
     """A case that breaks the interface, with the field, never the value."""
 
 
+class NotFaithful(Exception):
+    """Git recorded a case otherwise than it came: the field, never the value (decision 82)."""
+
+
+class BuildError(Exception):
+    """A case's build failed: its step, never the value (decision 84)."""
+
+
 def unbytes(item):
     return base64.b64decode(item["__bytes__"]) if set(item) == {"__bytes__"} else item
 
 
 def load(folder, wrapper=()):
-    """The generator's seed and its cases, checked and in the planted set's form."""
+    """The generator's seed and its cases, checked and in the planted set's form; a case that breaks the interface, its id
+    included, or whose build raised, is {"id", "not_measured": its class}, and the read goes on (decision 84, (2)). A generator
+    that does not run, or writes nothing, stops the read."""
     with tempfile.TemporaryDirectory() as work:
         out, cwd = Path(work) / "cases.jsonl", Path(work) / "cwd"
         cwd.mkdir()
@@ -79,13 +95,24 @@ def load(folder, wrapper=()):
         if done.returncode:
             kind = json.loads(lines[-1]).get("error") if lines else None
             raise ReaderError(f"the generator failed: {kind or f'it exited {done.returncode}'}")
+        if not lines or "seed" not in json.loads(lines[0]):
+            raise ReaderError("the generator wrote nothing")
         seed, cases, seen = json.loads(lines[0])["seed"], [], set()
         for line in lines[1:]:
             item = json.loads(line, object_hook=unbytes)
-            if item["id"] in seen:
-                raise Invalid("the ids repeat")
-            seen.add(item["id"])
-            validate(item["id"], item["case"])
+            case_id = item["id"] if isinstance(item.get("id"), str) else None
+            if case_id is None or case_id in seen:
+                cases.append({"id": case_id, "not_measured": "interface: id"})
+                continue
+            seen.add(case_id)
+            if "error" in item:
+                cases.append({"id": case_id, "not_measured": f"generator: {item['error']}"})
+                continue
+            try:
+                validate(case_id, item["case"])
+            except Invalid as error:
+                cases.append({"id": case_id, "not_measured": f"interface: {str(error).split(': ', 1)[-1]}"})
+                continue
             cases.append(normalize(item["case"]))
     return seed, cases
 
@@ -96,8 +123,14 @@ def safe(path):
     return "" not in parts and ".." not in parts and all(part.casefold() != ".git" for part in parts)
 
 
+def split(text):
+    """An identity's name and e-mail, by its shape alone: the last " <" and the final ">" (decision 85, (2)); or None."""
+    at = text.rfind(" <") if isinstance(text, str) else -1
+    return (text[:at], text[at + 2:-1]) if at >= 1 and text.endswith(">") else None
+
+
 def identity(text):
-    return isinstance(text, str) and IDENTITY.fullmatch(text) is not None
+    return split(text) is not None
 
 
 def finding_holds(finding, paths):
@@ -105,7 +138,7 @@ def finding_holds(finding, paths):
         return False
     types, place, path, line = (finding[key] for key in ("types", "place", "path", "line"))
     return (isinstance(types, list) and len(types) > 0 and all(isinstance(kind, str) and kind in TYPES for kind in types)
-            and types == sorted(set(types)) and place in LINED | UNLINED
+            and types == sorted(set(types)) and isinstance(place, str) and place in LINED | UNLINED
             and (path in paths if place in FILED else path is None)
             and (type(line) is int and line >= 1 if place in LINED else line is None))
 
@@ -117,7 +150,7 @@ def validate(case_id, raw):
             raise Invalid(f"{case_id}: {where}")
     check(isinstance(raw, dict) and set(raw) == KEYS, "its keys are not the interface's")
     check(raw["id"] == case_id, "its id is not its own")
-    check(raw["rule"] in RULES, "rule")
+    check(isinstance(raw["rule"], str) and raw["rule"] in RULES, "rule")  # its type before a set holds it
     check(isinstance(raw["near_miss"], bool), "near_miss")
     check(isinstance(raw["files"], list), "files")
     for n, entry in enumerate(raw["files"]):
@@ -193,42 +226,137 @@ def same(expected, actual):
 
 
 def git(folder, *args, who=None, text=None):
+    """One Git command in a case's repository, none of the caller's configuration, Git's own recomposition of names off: its
+    standard output."""
     env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
     env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_AUTHOR_DATE=DATE, GIT_COMMITTER_DATE=DATE, **(who or {}))
-    subprocess.run(["git", "-C", str(folder), "-c", "core.autocrlf=false", *args], env=env, input=text,
-                   capture_output=True, check=True)
+    return subprocess.run(["git", "-C", str(folder), "-c", "core.autocrlf=false", "-c", "core.precomposeunicode=false", *args],
+                          env=env, input=text, capture_output=True, check=True).stdout
 
 
-def person(text, role):
-    name, email = IDENTITY.fullmatch(text).groups()
+def encoded(text, field):
+    """A case's text as bytes, by one rule, the paths': UTF-8, a byte that was not UTF-8 kept as it came; else the build's
+    error of that field."""
+    try:
+        return text.encode("utf-8", "surrogateescape")
+    except UnicodeEncodeError:
+        raise BuildError(field) from None
+
+
+def person(text, role, field=None):
+    """An identity as Git's environment gives it, split by its shape; a text that cannot reach Git is the build's error."""
+    parts = split(text)
+    if parts is None or any("\0" in part for part in parts):
+        raise BuildError(field or role.lower())
+    for part in parts:
+        encoded(part, field or role.lower())
+    name, email = parts
     return {f"GIT_{role}_NAME": name, f"GIT_{role}_EMAIL": email}
 
 
-def commit(case, folder):
-    """The case's commit, and its tag, in a new repository at folder; the terms file's path beside it, or None."""
+def undated(ident):
+    """An identity Git gives with its date and zone, cut by their position after its last ">"."""
+    text = ident.decode("utf-8", "surrogateescape").rstrip("\n")
+    return text[:text.rindex(">") + 1] if ">" in text else text
+
+
+def compare(wanted, got):
+    """The first field where what Git recorded differs from the case, as NotFaithful: its name, never a value (decision 82)."""
+    if sorted(wanted["paths"]) != sorted(got["paths"]):
+        raise NotFaithful("paths")
+    for n, path in enumerate(wanted["paths"]):
+        if wanted["files"][path] != got["files"].get(path):
+            raise NotFaithful(f"bytes of file {n}")
+    for field in ("author", "committer", "message", "tag name", "tagger", "tag message"):
+        if field in wanted and wanted[field] != got.get(field):
+            raise NotFaithful(field)
+
+
+def build(case, folder):
+    """A case's repository at folder, by Git's plumbing with no filter (decision 82): each file's blob by hash-object, the
+    index by update-index, so that no exclude and no attribute applies; its index and its identities read back and compared
+    with the case. Gives the identities' environment and the wanted record; any failure is BuildError, by its step."""
     folder = Path(folder)
     files = [(entry["path"].reveal(), entry["data"].reveal()) for entry in case["files"]]
     for n, (path, _) in enumerate(files):
         if not safe(path):
-            raise Invalid(f"{case['id']}: files[{n}].path")
-    folder.mkdir(parents=True)
-    git(folder, "init", "-q", "--template=", "-b", "main")
+            raise Invalid(f"{case.get('id', '?')}: files[{n}].path")
     if IDENTITIES not in {path for path, _ in files}:
         files.append((IDENTITIES, (DEFAULT_IDENTITY + "\n").encode()))
-    for path, data in files:
-        (folder / path).parent.mkdir(parents=True, exist_ok=True)
-        (folder / path).write_bytes(data)
+    raws = [encoded(path, "path") for path, _ in files]
     named = {key: DEFAULT_IDENTITY if case[key] is None else case[key].reveal() for key in ("author", "committer")}
-    who = {**person(named["author"], "AUTHOR"), **person(named["committer"], "COMMITTER")}
-    message = DEFAULT_MESSAGE if case["message"] is None else case["message"].reveal()
-    git(folder, "add", "--all")
-    git(folder, "commit", "-q", "--cleanup=verbatim", "-F", "-", who=who, text=message.encode())
-    if case["tag"] is not None:
-        tag = {key: value.reveal() for key, value in case["tag"].items()}
-        git(folder, "tag", "-a", tag["name"], "--cleanup=verbatim", "-F", "-", who=person(tag["tagger"], "COMMITTER"),
-            text=tag["message"].encode())
+    who = {**person(named["author"], "AUTHOR", "author"), **person(named["committer"], "COMMITTER", "committer")}
+    step = "init"
+    try:
+        folder.mkdir(parents=True)
+        git(folder, "init", "-q", "--template=", "-b", "main")
+        for raw, (_, data) in zip(raws, files):
+            step = "file"
+            blob = git(folder, "hash-object", "-w", "--no-filters", "--stdin", text=data).strip()
+            step = "index"
+            git(folder, "update-index", "--add", "--cacheinfo", b"100644," + blob + b"," + raw)
+        step = "read-back"
+        got = {"paths": [], "files": {}}
+        for entry in filter(None, git(folder, "ls-files", "-s", "-z").split(b"\0")):
+            meta, raw = entry.split(b"\t", 1)
+            path = raw.decode("utf-8", "surrogateescape")
+            got["paths"].append(path)
+            got["files"][path] = git(folder, "cat-file", "blob", meta.split()[1].decode())
+        got["author"] = undated(git(folder, "var", "GIT_AUTHOR_IDENT", who=who))
+        got["committer"] = undated(git(folder, "var", "GIT_COMMITTER_IDENT", who=who))
+    except (NotFaithful, BuildError, Invalid):
+        raise
+    except Exception:
+        raise BuildError(step) from None
+    wanted = {"paths": [path for path, _ in files], "files": dict(files), **named}
+    compare(wanted, got)
+    return who, wanted
+
+
+def headers(data):
+    """A commit's or a tag's object: its header lines by their key, and its message's bytes."""
+    head, _, message = data.partition(b"\n\n")
+    return {line.split(b" ", 1)[0].decode(): line.split(b" ", 1)[1] for line in head.split(b"\n") if b" " in line}, message
+
+
+def commit(case, folder):
+    """The case's commit, and its tag, in a new repository at folder, by build(), then `git commit-tree` and the tag with Git's
+    verbatim cleanup; the objects read back and compared with the case (decision 82); the terms file's path beside it, or
+    None."""
+    folder = Path(folder)
+    who, wanted = build(case, folder)
+    message = encoded(DEFAULT_MESSAGE if case["message"] is None else case["message"].reveal(), "message")
+    tag = None if case["tag"] is None else {key: value.reveal() for key, value in case["tag"].items()}
+    tagger = None if tag is None else person(tag["tagger"], "COMMITTER", "tagger")
+    tag_message = None if tag is None else encoded(tag["message"], "tag message")
+    step = "commit"
+    try:
+        tree = git(folder, "write-tree").strip().decode()
+        made = git(folder, "commit-tree", tree, "-F", "-", who=who, text=message).strip().decode()
+        git(folder, "update-ref", "refs/heads/main", made)
+        if tag is not None:
+            step = "tag"
+            git(folder, "tag", "-a", tag["name"], "--cleanup=verbatim", "-F", "-", who=tagger, text=tag_message)
+        step = "read-back"
+        fields, got_message = headers(git(folder, "cat-file", "commit", "HEAD"))
+        got = {**wanted, "author": undated(fields["author"]), "committer": undated(fields["committer"]), "message": got_message}
+        if tag is not None:
+            names = [line.decode("utf-8", "surrogateescape") for line in
+                     git(folder, "for-each-ref", "--format=%(refname)", "refs/tags").split(b"\n") if line]
+            fields, got_tag_message = headers(git(folder, "cat-file", "tag", names[0]) if names else b"")
+            got.update({"tag name": names[0][len("refs/tags/"):] if len(names) == 1 and fields.get("tag", b"").decode(
+                "utf-8", "surrogateescape") == names[0][len("refs/tags/"):] else None,
+                "tagger": undated(fields.get("tagger", b"")), "tag message": got_tag_message})
+    except (NotFaithful, BuildError, Invalid):
+        raise
+    except Exception:
+        raise BuildError(step) from None
+    expected = {**wanted, "message": message}
+    if tag is not None:
+        expected.update({"tag name": tag["name"], "tagger": tag["tagger"], "tag message": tag_message})
+    compare(expected, got)
     if case["terms"] is None:
         return None
     terms = folder.with_name(folder.name + ".terms")
-    terms.write_bytes(case["terms"].reveal().encode())
+    terms.write_bytes(encoded(case["terms"].reveal(), "terms"))
     return terms

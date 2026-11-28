@@ -130,10 +130,7 @@ MALFORMED = {
 def test_a_malformed_list_is_a_configuration_error(here, capsys, text, reason):  # X11
     (here / ".privacy-kit" / "exceptions.json").write_text(text)
     (here / "a.txt").write_text(f"{plant(seeded()).reveal()}\n")
-    try:
-        code = main(["scan", "a.txt"], detectors=[CANARY])
-    except Exception as error:  # a crash is an outcome too, told apart at the assertion
-        code = type(error).__name__
+    code = main(["scan", "a.txt"], detectors=[CANARY])  # a crash rises, seen by the mutants' instrument (decision 88)
     out = capsys.readouterr()
     assert (code, out.out, reason in out.err) == (4, "", True)
 

@@ -1,0 +1,173 @@
+# AF's red run: the new and changed tests on the code before AF (AF's expectation, "The red run"; decision 86's rule)
+# Built by the session notes' red_record.py from the run's output, masked by the notes' mask before any read; paths from the root
+
+## 1. The run, from 08:15:05 to 08:15:44, by `date`, on 5593e98's code, the tree's new tests only
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE tests/test_af_instrument.py tests/test_af_build.py tests/test_af_run.py tests/test_terms.py::test_an_unknown_key_ends_before_any_search
+65 failed, 25 passed in 38.76s
+exit 1
+
+## 2. The failures by reason (by pytest id; 65 lines, 47 test functions)
+AssertionError: 59
+AttributeError: 6
+
+## 3. By file
+tests/test_af_build.py: 21
+tests/test_af_instrument.py: 10
+tests/test_af_run.py: 34
+
+## 4. Each failure, whole
+FAILED tests/test_af_instrument.py::test_a_crash_inside_the_kit_s_run_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_crash_in_the_reader_that_reaches_the_test_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_crash_in_a_kit_module_called_directly_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_failed_search_in_the_engine_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_reasons_names_the_kit_s_stop - AssertionError
+FAILED tests/test_af_instrument.py::test_the_first_check_runs_in_an_observed_copy - AssertionError
+FAILED tests/test_af_instrument.py::test_a_stop_not_declared_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_declared_death_that_does_not_happen_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_run_past_its_limit_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_new_text_that_names_an_undefined_name_is_an_error - AssertionError
+FAILED tests/test_af_build.py::test_a_case_s_own_ignore_file_leaves_nothing_out_of_the_commit - AssertionError
+FAILED tests/test_af_build.py::test_a_case_s_own_ignore_file_leaves_nothing_out_of_the_index - AssertionError
+FAILED tests/test_af_build.py::test_the_home_s_ignore_file_leaves_nothing_out - AssertionError
+FAILED tests/test_af_build.py::test_the_home_s_attributes_change_no_byte - AssertionError
+FAILED tests/test_af_build.py::test_a_case_s_own_attributes_change_no_byte - AssertionError
+FAILED tests/test_af_build.py::test_a_path_in_nfd_is_recorded_as_given_or_refused - AssertionError
+FAILED tests/test_af_build.py::test_a_tag_name_in_nfd_is_recorded_as_given_or_refused - AssertionError
+FAILED tests/test_af_build.py::test_folders_that_differ_in_case_alone_are_recorded_as_given - AssertionError
+FAILED tests/test_af_build.py::test_an_identity_git_records_otherwise_is_refused[author] - AssertionError
+FAILED tests/test_af_build.py::test_an_identity_git_records_otherwise_is_refused[committer] - AssertionError
+FAILED tests/test_af_build.py::test_an_identity_git_records_otherwise_is_refused[tagger] - AssertionError
+FAILED tests/test_af_build.py::test_an_identity_ending_in_a_no_break_space_is_recorded - AssertionError
+FAILED tests/test_af_build.py::test_a_tag_name_git_refuses_is_a_build_error - AssertionError
+FAILED tests/test_af_build.py::test_the_read_back_names_the_field_that_differs[bytes] - AttributeError: module 'evaluation.reader' has no attribute 'compare'
+FAILED tests/test_af_build.py::test_the_read_back_names_the_field_that_differs[paths] - AttributeError: module 'evaluation.reader' has no attribute 'compare'
+FAILED tests/test_af_build.py::test_the_read_back_names_the_field_that_differs[message] - AttributeError: module 'evaluation.reader' has no attribute 'compare'
+FAILED tests/test_af_build.py::test_the_read_back_names_the_field_that_differs[tag-message] - AttributeError: module 'evaluation.reader' has no attribute 'compare'
+FAILED tests/test_af_build.py::test_the_read_back_names_the_field_that_differs[tag-name] - AttributeError: module 'evaluation.reader' has no attribute 'compare'
+FAILED tests/test_af_build.py::test_the_reader_takes_an_identity_by_its_shape - AssertionError
+FAILED tests/test_af_build.py::test_a_rule_that_is_a_list_is_invalid - AssertionError
+FAILED tests/test_af_build.py::test_a_place_that_is_a_list_is_invalid - AssertionError
+FAILED tests/test_af_run.py::test_every_build_comes_before_the_first_kit_call - AssertionError
+FAILED tests/test_af_run.py::test_a_case_that_breaks_the_interface_is_not_measured - AssertionError
+FAILED tests/test_af_run.py::test_a_case_git_records_otherwise_is_not_measured - AssertionError
+FAILED tests/test_af_run.py::test_a_build_that_fails_is_not_measured - AssertionError
+FAILED tests/test_af_run.py::test_any_exception_of_a_build_is_not_measured[surrogate-message] - AssertionError
+FAILED tests/test_af_run.py::test_any_exception_of_a_build_is_not_measured[surrogate-path] - AssertionError
+FAILED tests/test_af_run.py::test_any_exception_of_a_build_is_not_measured[nul-author] - AssertionError
+FAILED tests/test_af_run.py::test_an_id_that_is_no_text_or_repeats_is_not_measured[id-list] - AssertionError
+FAILED tests/test_af_run.py::test_an_id_that_is_no_text_or_repeats_is_not_measured[id-repeated] - AssertionError
+FAILED tests/test_af_run.py::test_a_generator_s_case_that_raises_is_not_measured - AssertionError
+FAILED tests/test_af_run.py::test_an_exit_outside_0_1_3_in_the_message_mode_stops_the_case - AssertionError
+FAILED tests/test_af_run.py::test_an_exit_2_in_the_push_mode_stops_the_case - AssertionError
+FAILED tests/test_af_run.py::test_a_line_read_by_no_shape_is_unread - AssertionError
+FAILED tests/test_af_run.py::test_a_summary_that_disagrees_is_incoherent[nothing] - AssertionError
+FAILED tests/test_af_run.py::test_a_summary_that_disagrees_is_incoherent[clean-exit-1] - AssertionError
+FAILED tests/test_af_run.py::test_a_summary_that_disagrees_is_incoherent[two-for-one] - AssertionError
+FAILED tests/test_af_run.py::test_the_push_mode_s_summary_counts_places - AssertionError
+FAILED tests/test_af_run.py::test_a_review_by_the_engine_is_time[by-time] - AssertionError
+FAILED tests/test_af_run.py::test_a_review_by_the_engine_is_time[by-failure] - AssertionError
+FAILED tests/test_af_run.py::test_a_review_with_no_file_is_read_by_its_reason[path] - AssertionError
+FAILED tests/test_af_run.py::test_a_review_with_no_file_is_read_by_its_reason[name] - AssertionError
+FAILED tests/test_af_run.py::test_a_review_with_no_file_is_read_by_its_reason[message] - AssertionError
+FAILED tests/test_af_run.py::test_a_case_past_the_harness_s_limit_is_harness_time - AssertionError
+FAILED tests/test_af_run.py::test_the_harness_s_limit - AttributeError: module 'evaluation.runner' has no attribute 'CASE_LIMIT'
+FAILED tests/test_af_run.py::test_a_message_s_review_joins_the_case[with-a-finding] - AssertionError
+FAILED tests/test_af_run.py::test_a_message_s_review_joins_the_case[alone] - AssertionError
+FAILED tests/test_af_run.py::test_a_tag_s_review_joins_the_case - AssertionError
+FAILED tests/test_af_run.py::test_a_shown_path_that_matches_none_or_two_is_unread_path[none] - AssertionError
+FAILED tests/test_af_run.py::test_a_shown_path_that_matches_none_or_two_is_unread_path[two] - AssertionError
+FAILED tests/test_af_run.py::test_a_wrapper_that_writes_nothing_stops - AssertionError
+FAILED tests/test_af_run.py::test_the_report_counts_each_class_apart - AssertionError
+FAILED tests/test_af_run.py::test_one_order_decides_between_two_outcomes[stopped-over-block] - AssertionError
+FAILED tests/test_af_run.py::test_one_order_decides_between_two_outcomes[time-over-block] - AssertionError
+FAILED tests/test_af_run.py::test_one_order_decides_between_two_outcomes[incoherent-over-unread] - AssertionError
+
+## 5. decision 88's re-run: the one helper turns into a value only the types a test names, so a red that was an exception made a value shows as that exception (08:54:09 to 08:54:57, by `date`)
+the same command, in a throwaway copy of 5593e98 (git archive) holding AF's tests and tests/caught.py of now
+68 failed, 26 passed in 47.51s
+exit 1
+By reason: AssertionError: 36; evaluation.runner.RunnerError: 14; AttributeError: 12; UnicodeEncodeError: 2; subprocess.CalledProcessError: 1; ValueError: 1; TypeError: 1; IndexError: 1
+FAILED tests/test_af_instrument.py::test_a_crash_inside_the_kit_s_run_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_crash_in_the_reader_that_reaches_the_test_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_crash_in_a_kit_module_called_directly_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_failed_search_in_the_engine_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_reasons_names_the_kit_s_stop - AssertionError
+FAILED tests/test_af_instrument.py::test_the_first_check_runs_in_an_observed_copy - AssertionError
+FAILED tests/test_af_instrument.py::test_a_stop_not_declared_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_declared_death_that_does_not_happen_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_run_past_its_limit_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_new_text_that_names_an_undefined_name_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_an_exception_the_helper_does_not_name_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_death_by_the_clock_that_the_unmutated_case_repeats_is_an_error - AssertionError
+FAILED tests/test_af_build.py::test_a_case_s_own_ignore_file_leaves_nothing_out_of_the_commit - AssertionError
+FAILED tests/test_af_build.py::test_a_case_s_own_ignore_file_leaves_nothing_out_of_the_index - AssertionError
+FAILED tests/test_af_build.py::test_the_home_s_ignore_file_leaves_nothing_out - AssertionError
+FAILED tests/test_af_build.py::test_the_home_s_attributes_change_no_byte - AssertionError
+FAILED tests/test_af_build.py::test_a_case_s_own_attributes_change_no_byte - AssertionError
+FAILED tests/test_af_build.py::test_a_path_in_nfd_is_recorded_as_given_or_refused - AssertionError
+FAILED tests/test_af_build.py::test_a_tag_name_in_nfd_is_recorded_as_given_or_refused - AssertionError
+FAILED tests/test_af_build.py::test_folders_that_differ_in_case_alone_are_recorded_as_given - AssertionError
+FAILED tests/test_af_build.py::test_an_identity_git_records_otherwise_is_refused[author] - AssertionError
+FAILED tests/test_af_build.py::test_an_identity_git_records_otherwise_is_refused[committer] - AssertionError
+FAILED tests/test_af_build.py::test_an_identity_git_records_otherwise_is_refused[tagger] - AssertionError
+FAILED tests/test_af_build.py::test_an_identity_ending_in_a_no_break_space_is_recorded - AttributeError: module 'evaluation.reader' has no attribute 'NotFaithful'
+FAILED tests/test_af_build.py::test_a_tag_name_git_refuses_is_a_build_error - AttributeError: module 'evaluation.reader' has no attribute 'NotFaithful'
+FAILED tests/test_af_build.py::test_the_read_back_names_the_field_that_differs[bytes] - AttributeError: module 'evaluation.reader' has no attribute 'compare'
+FAILED tests/test_af_build.py::test_the_read_back_names_the_field_that_differs[paths] - AttributeError: module 'evaluation.reader' has no attribute 'compare'
+FAILED tests/test_af_build.py::test_the_read_back_names_the_field_that_differs[message] - AttributeError: module 'evaluation.reader' has no attribute 'compare'
+FAILED tests/test_af_build.py::test_the_read_back_names_the_field_that_differs[tag-message] - AttributeError: module 'evaluation.reader' has no attribute 'compare'
+FAILED tests/test_af_build.py::test_the_read_back_names_the_field_that_differs[tag-name] - AttributeError: module 'evaluation.reader' has no attribute 'compare'
+FAILED tests/test_af_build.py::test_the_reader_takes_an_identity_by_its_shape - AttributeError: module 'evaluation.reader' has no attribute 'NotFaithful'
+FAILED tests/test_af_build.py::test_the_reader_refuses_a_text_with_no_address - AttributeError: module 'evaluation.reader' has no attribute 'NotFaithful'
+FAILED tests/test_af_build.py::test_a_rule_that_is_a_list_is_invalid - AttributeError: module 'evaluation.reader' has no attribute 'NotFaithful'
+FAILED tests/test_af_build.py::test_a_place_that_is_a_list_is_invalid - AttributeError: module 'evaluation.reader' has no attribute 'NotFaithful'
+FAILED tests/test_af_run.py::test_every_build_comes_before_the_first_kit_call - AssertionError
+FAILED tests/test_af_run.py::test_a_case_that_breaks_the_interface_is_not_measured - AssertionError
+FAILED tests/test_af_run.py::test_a_case_git_records_otherwise_is_not_measured - AssertionError
+FAILED tests/test_af_run.py::test_a_build_that_fails_is_not_measured - subprocess.CalledProcessError: Command '['git', '-C', '/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/tmpmsgotfwo/t0', '-c', 'core.autocrlf=false', 'tag', '-a', 'v1..2', '--cleanup=verbatim', '-F', '-']' returned non-zero exit status 128.
+FAILED tests/test_af_run.py::test_any_exception_of_a_build_is_not_measured[surrogate-message] - UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 1: surrogates not allowed
+FAILED tests/test_af_run.py::test_any_exception_of_a_build_is_not_measured[surrogate-path] - UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 65: surrogates not allowed
+FAILED tests/test_af_run.py::test_any_exception_of_a_build_is_not_measured[nul-author] - ValueError: embedded null byte
+FAILED tests/test_af_run.py::test_an_id_that_is_no_text_or_repeats_is_not_measured[id-list] - TypeError: unhashable type: 'list'
+FAILED tests/test_af_run.py::test_an_id_that_is_no_text_or_repeats_is_not_measured[id-repeated] - AssertionError
+FAILED tests/test_af_run.py::test_a_generator_s_case_that_raises_is_not_measured - AssertionError
+FAILED tests/test_af_run.py::test_an_exit_outside_0_1_3_in_the_message_mode_stops_the_case - evaluation.runner.RunnerError: the kit exited 4
+FAILED tests/test_af_run.py::test_an_exit_2_in_the_push_mode_stops_the_case - evaluation.runner.RunnerError: the kit exited 2
+FAILED tests/test_af_run.py::test_a_line_read_by_no_shape_is_unread - evaluation.runner.RunnerError: case 0: a line of the kit's output was not read
+FAILED tests/test_af_run.py::test_a_summary_that_disagrees_is_incoherent[nothing] - AssertionError
+FAILED tests/test_af_run.py::test_a_summary_that_disagrees_is_incoherent[clean-exit-1] - AssertionError
+FAILED tests/test_af_run.py::test_a_summary_that_disagrees_is_incoherent[two-for-one] - AssertionError
+FAILED tests/test_af_run.py::test_the_push_mode_s_summary_counts_places - evaluation.runner.RunnerError: case 0: a line of the push mode's output was not read
+FAILED tests/test_af_run.py::test_a_review_by_the_engine_is_time[by-time] - AssertionError
+FAILED tests/test_af_run.py::test_a_review_by_the_engine_is_time[by-failure] - AssertionError
+FAILED tests/test_af_run.py::test_a_review_with_no_file_is_read_by_its_reason[path] - evaluation.runner.RunnerError: case 0: a shown path matches 0 of its files
+FAILED tests/test_af_run.py::test_a_review_with_no_file_is_read_by_its_reason[name] - evaluation.runner.RunnerError: case 0: a line of the push mode's output was not read
+FAILED tests/test_af_run.py::test_a_review_with_no_file_is_read_by_its_reason[message] - evaluation.runner.RunnerError: case 0: a line of the message mode's output was not read
+FAILED tests/test_af_run.py::test_a_case_past_the_harness_s_limit_is_harness_time - AssertionError
+FAILED tests/test_af_run.py::test_the_harness_s_limit - AttributeError: module 'evaluation.runner' has no attribute 'CASE_LIMIT'
+FAILED tests/test_af_run.py::test_a_message_s_review_joins_the_case[with-a-finding] - evaluation.runner.RunnerError: case 0: a line of the message mode's output was not read
+FAILED tests/test_af_run.py::test_a_message_s_review_joins_the_case[alone] - evaluation.runner.RunnerError: case 0: a line of the message mode's output was not read
+FAILED tests/test_af_run.py::test_a_tag_s_review_joins_the_case - evaluation.runner.RunnerError: case 0: a line of the push mode's output was not read
+FAILED tests/test_af_run.py::test_a_shown_path_that_matches_none_or_two_is_unread_path[none] - evaluation.runner.RunnerError: case 0: a shown path matches 0 of its files
+FAILED tests/test_af_run.py::test_a_shown_path_that_matches_none_or_two_is_unread_path[two] - evaluation.runner.RunnerError: case 0: a shown path matches 2 of its files
+FAILED tests/test_af_run.py::test_a_wrapper_that_writes_nothing_stops - IndexError: list index out of range
+FAILED tests/test_af_run.py::test_the_report_counts_each_class_apart - AssertionError
+FAILED tests/test_af_run.py::test_one_order_decides_between_two_outcomes[stopped-over-block] - evaluation.runner.RunnerError: the kit exited 4
+FAILED tests/test_af_run.py::test_one_order_decides_between_two_outcomes[time-over-block] - AssertionError
+FAILED tests/test_af_run.py::test_one_order_decides_between_two_outcomes[incoherent-over-unread] - evaluation.runner.RunnerError: case 0: a line of the kit's output was not read
+
+## 6. decision 88's own tests, on the code before decision 88 (between 08:50:36 and 08:54:09, by the two calls of `date` around it, before decision 88's code)
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE tests/test_af_forms.py and AO11, AO12, AC1, AC2
+10 failed, 2 passed in 7.81s
+exit 1
+By reason: ModuleNotFoundError: 8; AssertionError: 2
+FAILED tests/test_af_forms.py::test_the_suite_s_tests_hold_no_generic_except - ModuleNotFoundError: No module named 'tools.broad_except'
+FAILED tests/test_af_forms.py::test_an_except_of_exception_is_named - ModuleNotFoundError: No module named 'tools.broad_except'
+FAILED tests/test_af_forms.py::test_a_bare_except_is_named - ModuleNotFoundError: No module named 'tools.broad_except'
+FAILED tests/test_af_forms.py::test_a_tuple_that_holds_base_exception_is_named - ModuleNotFoundError: No module named 'tools.broad_except'
+FAILED tests/test_af_forms.py::test_a_named_except_passes - ModuleNotFoundError: No module named 'tools.broad_except'
+FAILED tests/test_af_forms.py::test_the_helper_gives_a_named_exception_as_a_value - ModuleNotFoundError: No module named 'caught'
+FAILED tests/test_af_forms.py::test_the_helper_lets_any_other_exception_rise - ModuleNotFoundError: No module named 'caught'
+FAILED tests/test_af_forms.py::test_the_helper_reads_its_types_only_when_an_exception_comes - ModuleNotFoundError: No module named 'caught'
+FAILED tests/test_af_instrument.py::test_a_declared_fall_is_killed - AssertionError
+FAILED tests/test_af_instrument.py::test_a_death_by_the_clock_that_the_unmutated_case_repeats_is_an_error - AssertionError

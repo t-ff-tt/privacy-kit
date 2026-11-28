@@ -187,6 +187,7 @@ def test_a_c1_line_break_in_a_path_is_escaped(here, capsys):  # S7: U+0085, a li
     assert shown(here, capsys, "a\x85b.txt") == (1, ["a\\x85b.txt:1: canary", "kit: blocked: 1 finding"])
 
 
+@pytest.mark.clock
 def test_a_dense_file_is_grouped_in_time():  # DN1, the expectation of P5 (P2's reviewer, R-04): a file's lines counted once
     text = "".join(f"line {n:06d} of a file\n" for n in range(45_000))
     hits = [Hit(at, at + 1, "line") for at in range(0, len(text), len(text) // 45_000)]

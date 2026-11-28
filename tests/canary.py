@@ -91,3 +91,17 @@ class SlowStart(Detector):
         time.sleep(0.6)
         self.__dict__.update(state)
 
+
+
+class Marks:
+    """A detector that leaves a file of its own when it searches, so that a test tells whether a search happened (AF's CF7). A
+    class, so that the engine's child receives it by pickle; it finds nothing."""
+    type = "marks"
+
+    def __init__(self, path):
+        self.path = path
+
+    def __call__(self, text, *_):
+        with open(self.path, "a"):
+            pass
+        return []

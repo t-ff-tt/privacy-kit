@@ -316,11 +316,15 @@ def test_no_private_terms_wins_over_required(here, capsys):  # PT23
     assert (code, out, err) == (0, [CLEAN], [OFF_FLAG])
 
 
-def test_an_unknown_key_ends_before_any_search(here, capsys):  # CF7 (doubt 18's answer)
+def test_an_unknown_key_ends_before_any_search(here, capsys):  # CF7 (doubt 18's answer); AF: a mark tells a search
+    from canary import Marks
     write(".privacy-kit/config.toml", 'private_terms = "required"\nwhatever = 1\n')
     value = planted.token(random.Random("P6:CF7"), "ghp_")
-    code, out, err = scan(capsys, [("a.txt", f"key {value.reveal()}\n")])
-    assert (code, out, err) == (4, [], ["kit: .privacy-kit/config.toml: a key other than private_terms"])
+    write("a.txt", f"key {value.reveal()}\n")
+    code = main(["scan", "a.txt"], detectors=[Marks(str(here / "searched"))])
+    out = capsys.readouterr()
+    assert (code, out.out, out.err.splitlines(), (here / "searched").exists()) == (
+        4, "", ["kit: .privacy-kit/config.toml: a key other than private_terms"], False)
 
 
 def test_required_with_a_list_present(here, capsys):  # CF1
@@ -383,9 +387,10 @@ def test_the_default_list_follows_the_home_folder(here, capsys, own_home):  # HM
 def test_the_suite_runs_in_the_tests_own_folder(own_folder):  # HM4: never in the repository, whose config.toml requires the list
     from privacy_kit import cli
     root = Path(__file__).resolve().parent.parent
+    from conftest import OwnConfigReached
     try:  # the guard of the repository's own configuration (tests/conftest.py) refuses it, a result like any other here
         configuration = cli.required_by(cli.list_on_disk(cli.CONFIGURATION))
-    except Exception as error:
+    except OwnConfigReached as error:  # the guard's own class alone (decision 88)
         configuration = type(error).__name__
     assert (Path.cwd() == own_folder, Path.cwd() != root, root not in Path.cwd().parents, configuration) == (
         True, True, True, False)  # the scan mode reads none here

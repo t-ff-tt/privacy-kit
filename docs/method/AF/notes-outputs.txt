@@ -1,6 +1,6 @@
 # AF's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-28, by `date`: sections 1 to 7 at 06:27, at AF's start; 1 to 11 at 06:42, with AF's expectation; and 1 to 18 at 07:59, with its revision and its split (decision 87), so that the decisions and the two expectations cite them; the close brings the whole outbox again, these keeping their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-28, by `date`: sections 1 to 7 at 06:27, at AF's start; 1 to 11 at 06:42, with AF's expectation; 1 to 18 at 07:59, with its revision and its split (decision 87); 1 to 34 at 10:25, at AF's acceptance, before its close; and 1 to 35 at 15:05, with the owner's reading of the report; the close brings the whole outbox again, these keeping their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-start-checks.out: step 0: the session checks on the pinned 76a82dd and the freeze b4382247 (session-checks.sh); the start record
 
@@ -452,3 +452,1632 @@ the cases' tables: 43 rows; by section {'D': 9, 'G': 15, 'H': 6, 'I': 10, 'J': 3
 the no red rows (17): AI6, AI7, AS1, AS2, AM1, AR1, AN4, AN5, AK3b, AK4, AK5, AK7, AK8, AK9, AV1 to AV9, AV11, C4
 no red rows named by no mutant: 0
 the mutants' table: 42 rows (the validate family's row counts once)
+
+## 19. af-case-count-af-red.out: AF expectation amended by its red run: its rows by section, axis and the column Before, every no red row named by a mutant (af_case_count_2.py); the expectation
+
+the cases' tables: 60 rows; by section {'A': 17, 'B': 15, 'C': 23, 'D': 2, 'E, F': 3}; by axis {'N': 36, 'E': 18, 'H': 4, 'A': 2}; by the column Before {'red': 42, 'no red': 16, 'unchanged': 2}
+the no red rows (16): AO3, AO4, AO7, AO10, AW2, AW3, KR5, CF7, AB8, AB10, AB11, AP9b, AP13, AP14, AI9b, AT1
+no red rows named by no mutant: 0
+the mutants' table: 66 rows (the validate family's row counts once)
+
+## 20. generic-except.out: decision 88: the generic excepts in tests/, by file, line and function (generic_except.py); decision 88
+
+generic excepts in tests/: 11, in 10 files
+tests/test_af_build.py:37: outcome_of: except Exception
+tests/test_af_build.py:171: test_the_read_back_names_the_field_that_differs: except Exception
+tests/test_af_run.py:65: outcome_of: except Exception
+tests/test_errors.py:113: test_an_unexpected_error_ends_with_one_fixed_line: except Exception
+tests/test_exceptions.py:135: test_a_malformed_list_is_a_configuration_error: except Exception
+tests/test_history.py:54: run: except Exception
+tests/test_identities.py:63: run: except Exception
+tests/test_own_config.py:20: reached: except Exception
+tests/test_push.py:64: push: except Exception
+tests/test_reader.py:67: outcome_of: except Exception
+tests/test_terms.py:392: test_the_suite_runs_in_the_tests_own_folder: except Exception
+
+## 21. size-88.out: decision 88: AF so far and decision 88 part, against AF estimate and ceiling (size_88.py); decision 88
+
+AF so far: 699 lines added to tracked files and 760 in 3 new files: 1459 (by git, outside docs/)
+  decision 88: one helper, the named types as arguments, in place of the three outcome_of, and its cases with a mutant: 25 to 50
+  decision 88: the eleven generic excepts narrowed, or listed with a reason: 15 to 40
+  decision 88: the form check (tools/), its suite test over tests/ and its fabricated cases, with mutants: 60 to 110
+  decision 88: declared extended to a failure line, with a case: 10 to 25
+  decision 88: the clock: a mark on the three tests, the confirmation in the tool, two fabricated cases, a mutant: 45 to 90
+  decision 88: the fabricated case of a reader's mutant raising an exception the helper does not name: 15 to 30
+  decision 88: the instrument's promise written in the tool's docstring: 5 to 15
+  decision 88: the mutants that decision 88's re-run of AF's red turns no red, already in the list: none new (estimate): 0 to 20
+decision 88: 175 to 380 lines (estimate); AF with it: 1634 to 1839; against AF's estimate 1,073 to 1,858 and its ceiling 2,787: within the ceiling
+
+## 22. af-case-count-af-green.out: AF expectation amended at the green and by decision 88: its rows by section, axis and the column Before, every no red row named by a mutant (af_case_count_2.py); the expectation
+
+the cases' tables: 73 rows; by section {'A': 17, 'B': 15, 'C': 24, 'D': 2, 'E, F': 3, 'K': 12}; by axis {'N': 42, 'E': 23, 'H': 6, 'A': 2}; by the column Before {'red': 28, 'no red': 43, 'unchanged': 2}
+the no red rows (43): AO3, AO4, AO7, AO10, AW2, AW3, KR5, CF7, AB8, AB8b, AB9, AB10, AB11, AP4, AP4b, AP5, AP5b, AP6, AP7b, AP8b, AP9b, AP10, AP11, AP12, AP13, AP13b, AP14, AP16b, AI9, AI9b, AE1, AE2, AT1, AX1, AX2, AX3, AX4, AX5, AH1, AH2, AH3, AO11, AC2
+no red rows named by no mutant: 0
+the mutants' table: 78 rows (the validate family's row counts once)
+
+## 23. mutants-all-af.out: AF acceptance: the whole list on AF final tree by the new instrument, 745 mutants, 737 killed by their case, 8 errors named for AF2, from 09:37:10 to 10:01:46 (tools/mutants.py); the report and AF2
+
+Sat Nov 28 09:37:10 -03 2026
+exit-review-wins: killed
+finding-per-type: killed
+finding-per-hit: killed
+line-from-zero: killed
+line-by-splitlines: killed
+path-not-scanned: killed
+content-line-raw-path: killed
+review-line-raw-path: killed
+path-hits-not-merged: killed
+no-rule-is-clean: killed
+invalid-utf8-replaced: killed
+unreadable-skipped: killed
+clean-not-zero: killed
+output-shows-the-line: killed
+masked-repr-shows-value: killed
+masked-is-str: killed
+masked-pickles: killed
+pytest-rewrites-asserts: killed
+pytest-long-tracebacks: killed
+proof-without-control: killed
+check-tests-misses-deleted: killed
+check-tests-misses-weakened: killed
+check-tests-misses-skip: killed
+check-tests-empty-passes: killed
+mutants-error-counts-as-killed: killed
+mutants-writes-bytecode: killed
+mutants-prefix-shared: killed
+mutants-reads-bytecode-beside-source: killed
+kit-entry-point-wrong: error (the case fell by TypeError at tests/test_cli.py)
+none-check-rewrites-nothing: killed
+none-check-ignores-passes: killed
+none-check-empty-passes: killed
+none-check-no-test-passes: killed
+mutants-runs-a-broken-mutant: killed
+cpf-weights-from-left: killed
+cpf-ten-as-one: killed
+cpf-second-without-first: killed
+cnpj-second-first-weights: killed
+cnpj-low-remainder: killed
+cnpj-letters-from-ten: killed
+ddd-drops-one: killed
+phone-nine-from-seven: killed
+datetime-year-floor: killed
+datetime-year-ceiling: killed
+cpf-equal-passes: killed
+phone-shaped-any-third: killed
+edge-free-no-windows: killed
+edge-free-no-runs: killed
+planted-cpf-wrong-digit: killed
+planted-cnpj-wrong-digit: killed
+planted-alnum-lowercase: killed
+planted-plain-value: killed
+planted-line-off-by-one: killed
+planted-word-dropped: killed
+planted-word-everywhere: killed
+planted-bare-glued: killed
+planted-datetime-cnpj: killed
+planted-aws-seventeen: killed
+planted-trailer-case: killed
+planted-body-unchecked: killed
+planted-small-big-file: killed
+planted-identity-listed: killed
+planted-unseeded: killed
+clean-id-valid-digit: killed
+clean-id-phone-shaped: killed
+clean-alnum-valid-digit: killed
+clean-timestamps-no-valid: killed
+clean-noise-unchecked: killed
+clean-container-case: killed
+clean-email-unreserved: killed
+clean-unseeded: killed
+freeze-skips-a-file: killed
+freeze-ignores-a-change: killed
+freeze-missing-passes: killed
+freeze-empty-passes: killed
+counts-skips-a-place: killed
+counts-prints-a-value: killed
+counts-no-freeze: killed
+freeze-ignores-the-list: killed
+citations-empty-list-passes: killed
+citations-exit-ignores-a-fail: killed
+citations-unknown-type-passes: killed
+citations-empty-field-passes: killed
+citations-empty-where-passes: killed
+citations-unconfined: killed
+citations-no-resolve: killed
+repository-anywhere: killed
+repository-window-wide: killed
+repository-squashed: killed
+page-whole-document: killed
+page-beside-main: killed
+page-needs-main: killed
+page-flat-skip: killed
+page-any-type: killed
+page-any-scheme: killed
+page-no-size: killed
+page-whitespace-exact: killed
+record-first-match: killed
+record-unconfined: killed
+number-first-match: killed
+number-ignores-exit: killed
+number-any-tool: killed
+number-any-groups: killed
+number-no-time: killed
+citations-missing-value-passes: error (the case fell by KeyError at tools/citations.py)
+page-no-time: killed
+reader-stdlib-after-folder: killed
+reader-shows-the-generator: killed
+reader-writes-bytecode: killed
+reader-cwd-is-folder: killed
+reader-error-without-class: killed
+reader-repeated-ids-pass: killed
+reader-ignores-wrapper: killed
+reader-no-time: killed
+reader-keys-subset: killed
+reader-id-any: killed
+reader-rule-any: killed
+reader-near-miss-any: killed
+reader-data-any: killed
+reader-validate-skips-paths: killed
+reader-repeat-by-case: killed
+reader-identity-any: killed
+reader-tag-any: killed
+reader-terms-comments-pass: killed
+reader-one-branch-passes: killed
+reader-review-any-path: killed
+reader-empty-findings-pass: killed
+reader-unsorted-types: killed
+reader-type-any: killed
+reader-line-anywhere: killed
+reader-line-from-zero: killed
+reader-line-bool: killed
+reader-finding-path-any: killed
+reader-unmasked-data: killed
+reader-branch-fixed: killed
+reader-same-by-findings: killed
+reader-tag-default-cleanup: killed
+reader-tagger-is-committer: killed
+reader-committer-is-author: killed
+reader-no-default-identities: killed
+reader-default-identities-always: killed
+reader-path-leaves: killed
+reader-path-into-git: killed
+reader-path-into-git-case: killed
+reader-path-empty-part: killed
+reader-terms-inside: killed
+reader-reads-global-config: killed
+reader-keeps-git-dir: killed
+corpus-by-name: killed
+corpus-one-topic: killed
+corpus-any-kind: killed
+corpus-python-at-half: killed
+corpus-any-license: killed
+corpus-stars-any: killed
+corpus-any-date: killed
+corpus-data-topic-passes: killed
+corpus-data-at-tenth: killed
+corpus-words-pass: killed
+corpus-paths-pass: killed
+corpus-size-any: killed
+corpus-truncated-passes: killed
+corpus-band-open-below: killed
+corpus-band-open-above: killed
+corpus-links-are-files: killed
+corpus-past-thirty: killed
+corpus-three-any-size: killed
+corpus-no-filter: killed
+corpus-links-extracted: killed
+corpus-keeps-modes: killed
+corpus-other-archive-passes: killed
+corpus-no-unpack-cap: killed
+corpus-by-the-reserve: killed
+corpus-only-inside: killed
+corpus-merges-into-old: killed
+corpus-check-ignores-change: killed
+corpus-check-empty-passes: killed
+download-any-sha: killed
+download-sha-any-case: killed
+download-failure-unnamed: killed
+corpus-api-page-cap: killed
+engine-child-per-file: killed
+engine-timeout-wide: killed
+engine-timeout-passes: killed
+engine-no-restart: error (the kit stopped: failed search)
+engine-failure-passes: killed
+engine-death-passes: killed
+engine-stalled-path-shown: killed
+engine-path-with-content: killed
+engine-child-left-alive: killed
+size-limit-off: killed
+size-limit-inclusive: killed
+size-ceiling-off: killed
+binary-off: killed
+binary-window-wide: killed
+binary-window-narrow: killed
+review-unread-read: killed
+review-no-way-out: killed
+invalid-utf8-review: killed
+latin1-with-nul: killed
+shown-control-raw: killed
+shown-backslash-raw: killed
+shown-format-raw: killed
+shown-escape-first: killed
+shown-c0-only: killed
+path-name-by-name: killed
+commit-working-folder: killed
+commit-deleted-read: killed
+commit-symlink-skipped: killed
+commit-path-replaced: killed
+commit-size-read: killed
+commit-gitlink-read: killed
+commit-relative: killed
+exception-any-path: killed
+exception-any-type: killed
+exception-any-excerpt: killed
+exception-content-only: killed
+exception-review-any-bytes: killed
+exception-review-lifts-findings: killed
+exceptions-malformed-ignored: killed
+exceptions-unknown-key: killed
+exceptions-short-sha256: killed
+exceptions-working-folder: killed
+timing-ignores-limit: killed
+engine-path-failure-as-time: killed
+engine-child-output-shown: killed
+engine-start-timed: error (the kit stopped: failed search)
+commit-submodules-hidden: killed
+commit-retyped-skipped: killed
+exceptions-deep-crash: killed
+install-overwrites: killed
+install-partial: killed
+install-follows-a-link: killed
+install-hookspath-ignored: killed
+install-hookspath-local-only: killed
+install-inside-allowed: killed
+install-toplevel-only: killed
+hook-python-unquoted: killed
+install-folder-local: error (the kit stopped: NotADirectoryError at _local.mkdir)
+hook-cwd-first: killed
+hook-env-read: killed
+hook-no-python-check: killed
+install-no-chmod: killed
+install-write-truncates: killed
+status-missing-passes: killed
+status-by-header: killed
+status-python-unchecked: error (the kit stopped: FileNotFoundError at subprocess._execute_child)
+status-hookspath-ignored: killed
+status-mode-unchecked: killed
+main-unguarded: killed
+timing-hook-exit-ignored: killed
+mutants-shared-copy: killed
+status-text-compare: killed
+install-probe-off: killed
+status-probe-off: killed
+hook-no-double-dash: killed
+timing-hook-output-unchecked: killed
+install-worktrees-fail-open: killed
+install-written-executable: killed
+key-type-dropped: killed
+key-pgp-block-dropped: killed
+key-without-dashes: killed
+key-case-ignored: killed
+key-needs-footer: killed
+key-footer-blocks: killed
+key-line-start-only: killed
+key-first-only: killed
+key-line-after-header: killed
+token-github-off: killed
+token-github-pat-off: killed
+token-sk-off: killed
+token-aws-off: killed
+token-slack-off: killed
+token-xapp-off: killed
+token-hubspot-off: killed
+token-github-21: killed
+token-github-pat-21: killed
+token-sk-21: killed
+token-aws-open: killed
+token-aws-15: killed
+token-slack-11: killed
+token-hubspot-31: killed
+token-case-ignored: killed
+token-left-edge-off: killed
+token-left-edge-alnum: killed
+token-marker-example-off: killed
+token-marker-example-capitals: killed
+token-marker-run-off: killed
+token-marker-run-7: killed
+password-key-case: killed
+password-key-whole-name: killed
+password-key-at-start: killed
+password-key-quotes-off: killed
+password-secret-key-off: killed
+password-senha-off: killed
+password-aws-key-off: killed
+password-bare-in-code: killed
+password-bare-in-text: killed
+password-shell-off: killed
+password-envrc-off: killed
+password-length-7: killed
+password-length-9: killed
+password-env-read-off: killed
+password-quoted-passes-off: killed
+password-substitution-off: killed
+password-markers-off: killed
+password-marker-inside: killed
+password-angle-off: killed
+password-repeat-off: killed
+password-your-off: killed
+password-x-run-off: killed
+password-name-unbounded: killed
+url-off: killed
+url-empty-user-off: killed
+url-empty-password-counts: killed
+url-markers-off: killed
+url-marker-inside: killed
+url-scheme-unbounded: killed
+env-off: killed
+env-dotted-off: killed
+env-examples-off: killed
+env-case-exact: killed
+env-examples-case-exact: killed
+env-any-part: killed
+env-whole-path: killed
+hook-pre-commit-not-yet: killed
+hook-no-rule-passes: killed
+protocol-path-as-content: killed
+protocol-no-path: killed
+runner-ambiguous-first: killed
+runner-unmatched-skipped: killed
+runner-exit-unchecked: killed
+runner-brackets-literal: killed
+runner-line-dropped: killed
+counts-miss-hidden: killed
+counts-clean-hit-hidden: killed
+timing-tests-detectors: killed
+password-your-ambiguous: killed
+password-your-ambiguous-hostile: killed
+cpf-formatted-off: killed
+cpf-check-off: killed
+cpf-second-off: killed
+cpf-ten-not-zero: killed
+cpf-equal-blocks: killed
+edge-letter-off: killed
+edge-underscore-off: killed
+edge-decimal-before-off: killed
+edge-decimal-after-off: killed
+edge-hyphen: killed
+edge-comma: killed
+edge-dot-letter: killed
+bare-off: killed
+bare-cpf-label-off: killed
+bare-phone-label-off: killed
+bare-phone-ddd-off: killed
+bare-phone-nine-off: killed
+bare-phone-equal-whole: killed
+bare-one-label: killed
+word-ignored: killed
+word-gap-41: killed
+word-gap-39: killed
+word-before-only: killed
+word-camel-off: killed
+word-acronym-off: killed
+word-underscore-joins: killed
+word-digit-joins: killed
+word-edge-inside: killed
+word-fold-off: killed
+word-case-exact: killed
+word-any-line: killed
+word-every-label: killed
+word-cnpj-off: killed
+header-off: killed
+header-semicolon-off: killed
+header-quotes-off: killed
+header-exact-cell: killed
+header-any-column: killed
+header-extension-case: killed
+header-tie-semicolon: killed
+header-any-file: killed
+header-own-line: killed
+cnpj-formatted-off: killed
+cnpj-bare-off: killed
+cnpj-check-off: killed
+cnpj-second-off: killed
+cnpj-remainder-one: killed
+cnpj-equal-blocks: killed
+cnpj-date-off: killed
+cnpj-date-formatted: killed
+cnpj-date-sixty: killed
+cnpj-date-word-off: killed
+cnpj-date-1900: killed
+cnpj-decimal-off: killed
+alnum-formatted-off: killed
+alnum-bare-off: killed
+alnum-check-off: killed
+alnum-value-base36: killed
+alnum-lowercase: killed
+alnum-no-letter: killed
+alnum-edge-capitals: killed
+alnum-word-off: killed
+phone-off: killed
+phone-paren-space: killed
+phone-plus-glued-off: killed
+phone-plus-paren-off: killed
+phone-ddd-hyphen-off: killed
+phone-number-sep: killed
+phone-nine-space-off: killed
+phone-bare-ddd: killed
+phone-ddd-off: killed
+phone-eight-any: killed
+phone-nine-only: killed
+phone-equal-whole: killed
+phone-equal-off: killed
+phone-glued-off: killed
+phone-glued-twelve-off: killed
+phone-glued-nine-any: killed
+phone-glued-ddd-off: killed
+phone-left-edge-off: killed
+phone-right-edge-off: killed
+phone-dots: killed
+email-off: killed
+email-reserved-off: killed
+email-reserved-case: killed
+email-reserved-suffix: killed
+email-reserved-inside: killed
+email-subdomain-off: killed
+email-test-off: killed
+email-url-user: killed
+email-ssh-off: killed
+email-ssh-any-user: killed
+email-ssh-space: killed
+email-mailto-off: killed
+email-dotless: killed
+home-off: killed
+home-start-off: killed
+home-file-url-off: killed
+home-posix-case: killed
+home-windows-case: killed
+home-double-backslash-off: killed
+home-wsl-off: killed
+home-gitbash-off: killed
+home-cygwin-off: killed
+home-list-off: killed
+home-list-case: killed
+home-list-prefix: killed
+home-runner-users-off: killed
+home-windows-names-off: killed
+home-runneradmin-off: killed
+home-percent-name: killed
+home-brace-name: killed
+lines-per-hit: killed
+runner-branch-ignored: killed
+counts-one-branch: killed
+counts-p5-off: killed
+measure-base-all: killed
+measure-unit-findings: killed
+measure-at-one: killed
+measure-path-off: killed
+measure-glued-in-sum: killed
+measure-glued-stop-off: killed
+measure-check-off: killed
+timing-dense-off: killed
+scan-path-as-typed: killed
+email-left-edge-off: killed
+password-actions-off: killed
+password-actions-anywhere: killed
+secrets-rule-dropped: killed
+key-span-header: killed
+key-span-no-body: killed
+measure-glued-at-one: killed
+measure-by-the-reserve: killed
+none-check-stops-at-collection: killed
+email-url-user-past-authority: killed
+password-colon-equals-off: killed
+password-arrow-off: killed
+password-arrow-symbol-off: killed
+password-arrow-anywhere: killed
+context-line-rfind: killed
+header-words-per-value: killed
+line-number-per-hit: killed
+template-read-off: killed
+template-read-anywhere: killed
+index-bracket-off: killed
+index-bracket-spaces-after-off: killed
+index-bracket-spaces-inside: killed
+index-unquoted-key: killed
+terms-fold-off: killed
+terms-case-off: killed
+terms-nfd-off: killed
+terms-word-off: killed
+terms-word-underscore: killed
+terms-edge-lowered: killed
+terms-required-beats-flag: killed
+terms-substring-whole: killed
+terms-comment-strict: killed
+terms-strip-off: killed
+terms-missing-blocks: killed
+terms-required-ignored: killed
+terms-empty-passes: killed
+terms-unreadable-passes: killed
+terms-flag-off-reads: killed
+terms-flag-path-ignored: killed
+terms-literal-regex: killed
+identities-exception-file-off: killed
+identities-exception-whole-file: killed
+identities-exception-trailer-off: killed
+identities-exception-any-line: killed
+identity-author-off: killed
+identity-committer-off: killed
+identity-case-off: killed
+identity-comments-strict: killed
+identity-malformed-skipped: killed
+identity-missing-passes: killed
+identity-from-disk: killed
+identity-trailers-off: killed
+identity-trailer-any-line: killed
+identity-trailer-key-case: killed
+identity-trailer-first-only: killed
+identity-author-read-by-rules: killed
+message-mark-back: killed
+message-no-rule-passes: killed
+message-unquoted-counts: killed
+message-missing-file: killed
+config-unknown-key: killed
+config-other-value: killed
+config-from-disk: killed
+config-after-search: killed
+git-error-traceback: killed
+git-missing-traceback: killed
+git-var-traceback: killed
+runner-terms-dropped: killed
+runner-no-flag: killed
+suite-home-kept: killed
+kit-home-fixed: killed
+suite-cwd-kept: killed
+mutants-home-kept: killed
+exceptions-term-allowed: killed
+identity-comment-excepted: killed
+identity-crlf-kept: killed
+identity-path-spelled: killed
+terms-word-no-overlap: killed
+reader-bom-kept: killed
+reader-crlf-kept: killed
+terms-own-decode: killed
+runner-files-no-flag: killed
+runner-places-commit-no-flag: killed
+runner-places-message-no-flag: killed
+root-handler-off: killed
+root-handler-message: killed
+scan-list-unnamed: killed
+toml-deep-uncaught: killed
+trailers-divider: killed
+trailers-splitlines: killed
+trailers-unplaced-dropped: killed
+trailers-fold-first-line: killed
+identities-excepted-scan: killed
+exceptions-excepted-scan: killed
+own-files-config-kept: killed
+own-config-guard-off: killed
+mutants-unknown-id-dropped: killed
+reasons-any-exit: killed
+own-config-guard-relative-off: killed
+history-root-off: killed
+history-merge-off: killed
+history-renames-on: killed
+history-pair-by-blob: killed
+history-message-off: killed
+history-author-off: killed
+history-committer-off: killed
+history-latin1-off: killed
+history-submodule-read: killed
+history-shallow-allowed: killed
+push-shallow-allowed: killed
+repository-head-only: killed
+repository-tags-off: killed
+repository-stash-off: killed
+repository-detached-off: killed
+repository-exceptions-off: killed
+repository-identities-exception-off: killed
+repository-lists-off: killed
+repository-terms-off: killed
+repository-blob-passes: killed
+tag-tagger-off: killed
+tag-message-off: killed
+tag-trailers-off: killed
+tag-nested-first-only: killed
+message-unplaced-history-off: killed
+push-reads-nothing: killed
+push-first-parent-only: killed
+push-tag-unpeeled: killed
+push-tracking-excluded: killed
+push-remote-object-kept: killed
+push-missing-remote-object: killed
+push-location-printed: killed
+push-failed-passes: killed
+push-time-passes: killed
+push-error-passes: killed
+push-git-error-passes: killed
+push-bad-line-skipped: killed
+push-mark-back: killed
+push-tree-passes: killed
+ls-remote-off: killed
+ls-remote-missing-error: killed
+ls-remote-failure-passes: killed
+ls-remote-always: killed
+read-list-short: killed
+name-only-with-commits: killed
+name-off: killed
+name-deletion-read: killed
+name-full-ref: killed
+name-tag-object-off: killed
+repository-names-off: killed
+ci-matrix-newest-off: killed
+ci-history-off: killed
+ci-repository-off: killed
+ci-steps-failure-passes: killed
+ci-steps-working-tree: killed
+timing-history-limit-off: killed
+runner-tag-off: killed
+runner-tag-message-place: killed
+runner-name-dropped: killed
+counts-tag-apart: killed
+hook-ignores-exit: killed
+own-files-copy-lists-folder: killed
+own-files-no-source-lists-folder: killed
+own-files-cached-only: killed
+no-red-red-ignored: killed
+no-red-constants-off: killed
+no-red-missing-passes: killed
+no-red-empty-red-passes: killed
+no-red-head-ignored: killed
+no-red-first-record-only: killed
+commit-needs-head: error (the kit stopped: GitError at gitindex.git)
+exceptions-list-unread: killed
+commit-reads-from-the-second-line: killed
+terms-search-quadratic: killed
+message-read-as-a-list: error (the kit stopped: UnicodeDecodeError at utf_8_sig.decode)
+view-replace-inherited: killed
+view-index-inherited-in-history: killed
+view-gitlinks-hidden: killed
+view-grafts-read: killed
+view-graft-file-inherited: killed
+view-config-inherited: killed
+trailers-in-repository: killed
+trailers-config-inherited: killed
+git-cut-unicode: killed
+git-outside-run: killed
+ls-remote-by-name: killed
+get-url-unchecked: killed
+git-error-argv: killed
+exempt-any-identity-line: killed
+identities-list-from-head: killed
+exceptions-list-from-head: killed
+exempt-no-identity-line: killed
+ci-trigger-pull-request: killed
+ci-second-workflow-allowed: killed
+ci-script-no-errexit: killed
+red-records-union: killed
+push-line-left-fields: killed
+tag-own-lines-raw: killed
+unread-ref-raw: killed
+history-missing-blob-passes: killed
+timing-history-start-only: killed
+identity-environment-allowlisted: killed
+locating-variables-dropped: killed
+ci-script-set-late: killed
+reasons-exit-only: killed
+observer-off: killed
+verdict-failure-line-off: killed
+verdict-own-file-only: killed
+observer-engine-off: killed
+observer-no-baseline: killed
+observer-always-error: killed
+reasons-observer-off: killed
+first-check-unobserved: killed
+declared-ignored: killed
+stop-unobserved: killed
+declared-may-not-happen: killed
+mutant-no-limit: killed
+sweep-off: killed
+sweep-whole-module: killed
+sweep-no-builtins: killed
+sweep-every-file: killed
+build-add-all: killed
+build-filters: killed
+build-name-dot-stripped: killed
+build-error-raw: killed
+build-commit-cleanup: killed
+readback-bytes-off: killed
+readback-paths-off: killed
+readback-message-off: killed
+readback-tag-message-off: killed
+readback-tag-name-off: killed
+recorded-otherwise-measured: killed
+load-stops-on-invalid: killed
+build-path-encoding: killed
+load-id-type-unchecked: killed
+load-repeat-stops: killed
+reader-failure-ignored: killed
+reader-wrote-nothing: killed
+pairs-new-as-pass: killed
+reader-shape-judges: killed
+reader-shape-any: killed
+reader-rule-unhashable: killed
+reader-place-unhashable: killed
+generator-case-error-stops: killed
+phases-interleaved: killed
+build-failure-stops: killed
+build-message-misnamed: killed
+stopped-first-call-only: killed
+stopped-only-four: killed
+unread-as-pass: killed
+summary-unchecked: killed
+summary-grammar-file-only: killed
+time-as-review: killed
+path-before-reason: killed
+harness-no-limit: killed
+harness-limit-low: killed
+harness-kills-kit-only: killed
+message-review-stops: killed
+tag-review-stops: killed
+unread-path-as-pass: killed
+order-block-over-time: killed
+counts-percent-only: killed
+tag-tagger-against-nothing: killed
+caught-everything: killed
+caught-nothing: killed
+caught-eager: killed
+broad-exception-off: killed
+broad-bare-off: killed
+broad-tuple-off: killed
+broad-every-except: killed
+broad-no-files: killed
+clock-unconfirmed: killed
+clock-always-error: killed
+declared-falls-ignored: killed
+verdict-harness-lines-ignored: killed
+reader-shape-trims-spaces: killed
+build-nul-author: killed
+order-block-over-stopped: killed
+order-unread-over-incoherent: killed
+reasons-declared-off: killed
+warnings-summary-read: killed
+capture-read: killed
+failure-class-first-word: killed
+mutants: 745; killed by their case: 737
+exit 1
+Sat Nov 28 10:01:46 -03 2026
+
+## 24. af-reasons.out: AF green: --reasons on the 78 new and changed mutants, 76 at their own assertion, 2 defects of mine then fixed (tools/mutants.py); the report
+
+Sat Nov 28 08:40:38 -03 2026
+content-line-raw-path: at an assertion of its own case
+mutants-error-counts-as-killed: at an assertion of its own case
+mutants-prefix-shared: at an assertion of its own case
+mutants-runs-a-broken-mutant: at an assertion of its own case
+reader-repeated-ids-pass: at an assertion of its own case
+reader-rule-any: at an assertion of its own case
+reader-unsorted-types: at an assertion of its own case
+reader-tagger-is-committer: at an assertion of its own case
+reader-committer-is-author: at an assertion of its own case
+mutants-shared-copy: at an assertion of its own case
+counts-miss-hidden: at an assertion of its own case
+word-every-label: at an assertion of its own case
+config-after-search: at an assertion of its own case
+runner-terms-dropped: at an assertion of its own case
+runner-places-commit-no-flag: at an assertion of its own case
+runner-places-message-no-flag: at an assertion of its own case
+reasons-any-exit: at an assertion of its own case
+runner-tag-off: at an assertion of its own case
+runner-tag-message-place: at an assertion of its own case
+reasons-exit-only: at an assertion of its own case
+observer-off: at an assertion of its own case
+verdict-failure-line-off: at an assertion of its own case
+verdict-own-file-only: at an assertion of its own case
+observer-engine-off: at an assertion of its own case
+observer-no-baseline: at an assertion of its own case
+observer-always-error: at an assertion of its own case
+reasons-observer-off: at an assertion of its own case
+first-check-unobserved: at an assertion of its own case
+declared-ignored: at an assertion of its own case
+stop-unobserved: at an assertion of its own case
+declared-may-not-happen: at an assertion of its own case
+mutant-no-limit: at an assertion of its own case
+sweep-off: at an assertion of its own case
+sweep-whole-module: at an assertion of its own case
+sweep-no-builtins: at an assertion of its own case
+sweep-every-file: at an assertion of its own case
+build-add-all: at an assertion of its own case
+build-filters: at an assertion of its own case
+build-name-dot-stripped: not at its own assertion (exit 1)
+build-error-raw: at an assertion of its own case
+build-commit-cleanup: at an assertion of its own case
+readback-bytes-off: at an assertion of its own case
+readback-paths-off: at an assertion of its own case
+readback-message-off: at an assertion of its own case
+readback-tag-message-off: at an assertion of its own case
+readback-tag-name-off: at an assertion of its own case
+recorded-otherwise-measured: at an assertion of its own case
+load-stops-on-invalid: error (its new text names an undefined name: error)
+build-path-encoding: at an assertion of its own case
+load-id-type-unchecked: at an assertion of its own case
+load-repeat-stops: at an assertion of its own case
+reader-failure-ignored: at an assertion of its own case
+reader-wrote-nothing: at an assertion of its own case
+pairs-new-as-pass: at an assertion of its own case
+reader-shape-judges: at an assertion of its own case
+reader-shape-any: at an assertion of its own case
+reader-rule-unhashable: at an assertion of its own case
+reader-place-unhashable: at an assertion of its own case
+generator-case-error-stops: at an assertion of its own case
+phases-interleaved: at an assertion of its own case
+build-failure-stops: at an assertion of its own case
+build-message-misnamed: at an assertion of its own case
+stopped-first-call-only: at an assertion of its own case
+stopped-only-four: at an assertion of its own case
+unread-as-pass: at an assertion of its own case
+summary-unchecked: at an assertion of its own case
+summary-grammar-file-only: at an assertion of its own case
+time-as-review: at an assertion of its own case
+path-before-reason: at an assertion of its own case
+harness-no-limit: at an assertion of its own case
+harness-limit-low: at an assertion of its own case
+harness-kills-kit-only: at an assertion of its own case
+message-review-stops: at an assertion of its own case
+tag-review-stops: at an assertion of its own case
+unread-path-as-pass: at an assertion of its own case
+order-block-over-time: at an assertion of its own case
+counts-percent-only: at an assertion of its own case
+tag-tagger-against-nothing: at an assertion of its own case
+mutants: 78; each at an assertion of its own case: 76
+exit 1
+Sat Nov 28 08:50:21 -03 2026
+
+## 25. d88-reasons.out: decision 88: --reasons on the 266 mutants whose case uses the helper, stands in the touched test files or is a clock test, 234 fine, 32 worked through (tools/mutants.py); the report
+
+Sat Nov 28 09:03:44 -03 2026
+reader-stdlib-after-folder: at an assertion of its own case
+reader-shows-the-generator: at an assertion of its own case
+reader-writes-bytecode: at an assertion of its own case
+reader-cwd-is-folder: at an assertion of its own case
+reader-error-without-class: not at its own assertion (exit 4)
+reader-repeated-ids-pass: at an assertion of its own case
+reader-ignores-wrapper: at an assertion of its own case
+reader-no-time: at an assertion of its own case
+reader-keys-subset: at an assertion of its own case
+reader-id-any: at an assertion of its own case
+reader-rule-any: at an assertion of its own case
+reader-near-miss-any: at an assertion of its own case
+reader-data-any: at an assertion of its own case
+reader-validate-skips-paths: at an assertion of its own case
+reader-repeat-by-case: at an assertion of its own case
+reader-identity-any: at an assertion of its own case
+reader-tag-any: at an assertion of its own case
+reader-terms-comments-pass: at an assertion of its own case
+reader-one-branch-passes: not at its own assertion (exit 1)
+reader-review-any-path: at an assertion of its own case
+reader-empty-findings-pass: at an assertion of its own case
+reader-unsorted-types: at an assertion of its own case
+reader-type-any: at an assertion of its own case
+reader-line-anywhere: at an assertion of its own case
+reader-line-from-zero: at an assertion of its own case
+reader-line-bool: at an assertion of its own case
+reader-finding-path-any: at an assertion of its own case
+reader-unmasked-data: at an assertion of its own case
+reader-branch-fixed: at an assertion of its own case
+reader-same-by-findings: at an assertion of its own case
+reader-tag-default-cleanup: at an assertion of its own case
+reader-tagger-is-committer: at an assertion of its own case
+reader-committer-is-author: at an assertion of its own case
+reader-no-default-identities: at an assertion of its own case
+reader-default-identities-always: at an assertion of its own case
+reader-path-leaves: at an assertion of its own case
+reader-path-into-git: at an assertion of its own case
+reader-path-into-git-case: at an assertion of its own case
+reader-path-empty-part: at an assertion of its own case
+reader-terms-inside: at an assertion of its own case
+reader-reads-global-config: not at its own assertion (exit 0)
+reader-keeps-git-dir: at an assertion of its own case
+engine-timeout-wide: at an assertion of its own case
+exception-any-path: at an assertion of its own case
+exception-any-type: at an assertion of its own case
+exception-any-excerpt: at an assertion of its own case
+exception-content-only: at an assertion of its own case
+exception-review-any-bytes: at an assertion of its own case
+exception-review-lifts-findings: at an assertion of its own case
+exceptions-malformed-ignored: at an assertion of its own case
+exceptions-unknown-key: at an assertion of its own case
+exceptions-short-sha256: at an assertion of its own case
+exceptions-working-folder: at an assertion of its own case
+exceptions-deep-crash: not at its own assertion (the kit stopped: RecursionError at decoder.raw_decode)
+lines-per-hit: at an assertion of its own case
+terms-fold-off: at an assertion of its own case
+terms-case-off: at an assertion of its own case
+terms-nfd-off: at an assertion of its own case
+terms-word-off: at an assertion of its own case
+terms-word-underscore: at an assertion of its own case
+terms-edge-lowered: at an assertion of its own case
+terms-required-beats-flag: at an assertion of its own case
+terms-substring-whole: at an assertion of its own case
+terms-comment-strict: at an assertion of its own case
+terms-strip-off: at an assertion of its own case
+terms-missing-blocks: at an assertion of its own case
+terms-required-ignored: at an assertion of its own case
+terms-empty-passes: at an assertion of its own case
+terms-unreadable-passes: at an assertion of its own case
+terms-flag-off-reads: at an assertion of its own case
+terms-flag-path-ignored: at an assertion of its own case
+terms-literal-regex: not at its own assertion (the kit stopped: failed search)
+identities-exception-file-off: at an assertion of its own case
+identities-exception-whole-file: at an assertion of its own case
+identities-exception-trailer-off: at an assertion of its own case
+identities-exception-any-line: at an assertion of its own case
+identity-author-off: at an assertion of its own case
+identity-committer-off: at an assertion of its own case
+identity-case-off: at an assertion of its own case
+identity-comments-strict: not at its own assertion (the kit stopped: Stop at cli.listed_in)
+identity-malformed-skipped: at an assertion of its own case
+identity-missing-passes: at an assertion of its own case
+identity-from-disk: at an assertion of its own case
+identity-trailers-off: at an assertion of its own case
+identity-trailer-any-line: at an assertion of its own case
+identity-trailer-key-case: at an assertion of its own case
+identity-trailer-first-only: at an assertion of its own case
+identity-author-read-by-rules: at an assertion of its own case
+message-mark-back: at an assertion of its own case
+message-unquoted-counts: at an assertion of its own case
+message-missing-file: at an assertion of its own case
+config-unknown-key: at an assertion of its own case
+config-other-value: at an assertion of its own case
+config-from-disk: at an assertion of its own case
+config-after-search: at an assertion of its own case
+git-error-traceback: at an assertion of its own case
+git-missing-traceback: at an assertion of its own case
+git-var-traceback: not at its own assertion (the kit stopped: CalledProcessError at subprocess.run)
+suite-home-kept: at an assertion of its own case
+kit-home-fixed: at an assertion of its own case
+suite-cwd-kept: at an assertion of its own case
+exceptions-term-allowed: at an assertion of its own case
+identity-comment-excepted: at an assertion of its own case
+identity-crlf-kept: at an assertion of its own case
+identity-path-spelled: at an assertion of its own case
+terms-word-no-overlap: at an assertion of its own case
+root-handler-off: not at its own assertion (exit 1)
+root-handler-message: at an assertion of its own case
+scan-list-unnamed: not at its own assertion (the kit stopped: Malformed at cli.list_on_disk)
+toml-deep-uncaught: not at its own assertion (the kit stopped: RecursionError at _parser.skip_comments_and_array_ws)
+trailers-divider: at an assertion of its own case
+trailers-splitlines: at an assertion of its own case
+trailers-unplaced-dropped: at an assertion of its own case
+trailers-fold-first-line: at an assertion of its own case
+own-files-config-kept: at an assertion of its own case
+own-config-guard-off: not at its own assertion (exit 1)
+own-config-guard-relative-off: not at its own assertion (exit 1)
+history-root-off: at an assertion of its own case
+history-merge-off: at an assertion of its own case
+history-renames-on: at an assertion of its own case
+history-pair-by-blob: at an assertion of its own case
+history-message-off: at an assertion of its own case
+history-author-off: at an assertion of its own case
+history-committer-off: at an assertion of its own case
+history-latin1-off: not at its own assertion (the kit stopped: UnicodeDecodeError at cli.one_message)
+history-submodule-read: at an assertion of its own case
+history-shallow-allowed: at an assertion of its own case
+push-shallow-allowed: at an assertion of its own case
+repository-head-only: at an assertion of its own case
+repository-tags-off: at an assertion of its own case
+repository-stash-off: at an assertion of its own case
+repository-detached-off: at an assertion of its own case
+repository-exceptions-off: at an assertion of its own case
+repository-identities-exception-off: at an assertion of its own case
+repository-lists-off: at an assertion of its own case
+repository-terms-off: at an assertion of its own case
+repository-blob-passes: at an assertion of its own case
+tag-tagger-off: at an assertion of its own case
+tag-message-off: at an assertion of its own case
+tag-trailers-off: at an assertion of its own case
+tag-nested-first-only: at an assertion of its own case
+message-unplaced-history-off: at an assertion of its own case
+push-first-parent-only: at an assertion of its own case
+push-tag-unpeeled: at an assertion of its own case
+push-tracking-excluded: at an assertion of its own case
+push-remote-object-kept: at an assertion of its own case
+push-missing-remote-object: not at its own assertion (the kit stopped: GitError at gitindex.git)
+push-location-printed: at an assertion of its own case
+push-failed-passes: at an assertion of its own case
+push-time-passes: at an assertion of its own case
+push-error-passes: at an assertion of its own case
+push-git-error-passes: at an assertion of its own case
+push-bad-line-skipped: at an assertion of its own case
+push-tree-passes: at an assertion of its own case
+ls-remote-off: at an assertion of its own case
+ls-remote-missing-error: not at its own assertion (the kit stopped: GitError at gitindex.git)
+ls-remote-failure-passes: at an assertion of its own case
+ls-remote-always: not at its own assertion (the kit stopped: GitError at gitindex.git)
+read-list-short: at an assertion of its own case
+name-only-with-commits: at an assertion of its own case
+name-off: at an assertion of its own case
+name-deletion-read: not at its own assertion (the kit stopped: GitError at gitindex.kinds)
+name-full-ref: at an assertion of its own case
+name-tag-object-off: at an assertion of its own case
+repository-names-off: at an assertion of its own case
+own-files-copy-lists-folder: at an assertion of its own case
+own-files-no-source-lists-folder: at an assertion of its own case
+own-files-cached-only: at an assertion of its own case
+exceptions-list-unread: at an assertion of its own case
+terms-search-quadratic: at an assertion of its own case
+view-replace-inherited: at an assertion of its own case
+view-index-inherited-in-history: at an assertion of its own case
+view-gitlinks-hidden: at an assertion of its own case
+view-grafts-read: at an assertion of its own case
+view-graft-file-inherited: not at its own assertion (the kit stopped: Stop at cli.history)
+trailers-in-repository: at an assertion of its own case
+trailers-config-inherited: at an assertion of its own case
+git-cut-unicode: not at its own assertion (the kit stopped: ValueError at gitindex.refs)
+ls-remote-by-name: not at its own assertion (the kit stopped: Stop at cli.pushed)
+get-url-unchecked: at an assertion of its own case
+git-error-argv: at an assertion of its own case
+exempt-any-identity-line: at an assertion of its own case
+identities-list-from-head: at an assertion of its own case
+exceptions-list-from-head: at an assertion of its own case
+exempt-no-identity-line: at an assertion of its own case
+push-line-left-fields: not at its own assertion (the kit stopped: Stop at cli.pushed)
+tag-own-lines-raw: at an assertion of its own case
+unread-ref-raw: at an assertion of its own case
+history-missing-blob-passes: at an assertion of its own case
+identity-environment-allowlisted: at an assertion of its own case
+locating-variables-dropped: not at its own assertion (the kit stopped: Stop at cli.repository)
+reasons-exit-only: at an assertion of its own case
+observer-off: at an assertion of its own case
+verdict-failure-line-off: at an assertion of its own case
+verdict-own-file-only: at an assertion of its own case
+observer-engine-off: at an assertion of its own case
+observer-no-baseline: error (its excerpt occurs 0 times)
+observer-always-error: not at its own assertion (exit 0)
+reasons-observer-off: error (its excerpt occurs 0 times)
+first-check-unobserved: at an assertion of its own case
+declared-ignored: at an assertion of its own case
+stop-unobserved: at an assertion of its own case
+declared-may-not-happen: at an assertion of its own case
+mutant-no-limit: at an assertion of its own case
+sweep-off: at an assertion of its own case
+sweep-whole-module: at an assertion of its own case
+sweep-no-builtins: at an assertion of its own case
+sweep-every-file: at an assertion of its own case
+build-add-all: at an assertion of its own case
+build-filters: at an assertion of its own case
+build-name-dot-stripped: at an assertion of its own case
+build-error-raw: not at its own assertion (exit 1)
+build-commit-cleanup: at an assertion of its own case
+readback-bytes-off: at an assertion of its own case
+readback-paths-off: at an assertion of its own case
+readback-message-off: at an assertion of its own case
+readback-tag-message-off: at an assertion of its own case
+readback-tag-name-off: at an assertion of its own case
+recorded-otherwise-measured: at an assertion of its own case
+load-stops-on-invalid: at an assertion of its own case
+build-path-encoding: at an assertion of its own case
+load-id-type-unchecked: not at its own assertion (exit 1)
+load-repeat-stops: at an assertion of its own case
+reader-failure-ignored: at an assertion of its own case
+reader-wrote-nothing: not at its own assertion (exit 1)
+pairs-new-as-pass: at an assertion of its own case
+reader-shape-judges: at an assertion of its own case
+reader-shape-any: at an assertion of its own case
+reader-rule-unhashable: not at its own assertion (exit 1)
+reader-place-unhashable: not at its own assertion (exit 1)
+generator-case-error-stops: at an assertion of its own case
+phases-interleaved: at an assertion of its own case
+build-failure-stops: not at its own assertion (exit 1)
+build-message-misnamed: at an assertion of its own case
+stopped-first-call-only: at an assertion of its own case
+stopped-only-four: at an assertion of its own case
+unread-as-pass: at an assertion of its own case
+summary-unchecked: at an assertion of its own case
+summary-grammar-file-only: at an assertion of its own case
+time-as-review: at an assertion of its own case
+path-before-reason: at an assertion of its own case
+harness-no-limit: at an assertion of its own case
+harness-limit-low: at an assertion of its own case
+harness-kills-kit-only: at an assertion of its own case
+message-review-stops: at an assertion of its own case
+tag-review-stops: at an assertion of its own case
+unread-path-as-pass: at an assertion of its own case
+order-block-over-time: at an assertion of its own case
+counts-percent-only: at an assertion of its own case
+tag-tagger-against-nothing: at an assertion of its own case
+caught-everything: not at its own assertion (exit 1)
+caught-nothing: at an assertion of its own case
+caught-eager: at an assertion of its own case
+broad-exception-off: at an assertion of its own case
+broad-bare-off: at an assertion of its own case
+broad-tuple-off: at an assertion of its own case
+broad-every-except: at an assertion of its own case
+broad-no-files: at an assertion of its own case
+clock-unconfirmed: at an assertion of its own case
+clock-always-error: at an assertion of its own case
+declared-falls-ignored: at an assertion of its own case
+verdict-harness-lines-ignored: at an assertion of its own case
+reader-shape-trims-spaces: at an assertion of its own case
+build-nul-author: at an assertion of its own case
+order-block-over-stopped: at an assertion of its own case
+order-unread-over-incoherent: at an assertion of its own case
+mutants: 266; each at an assertion of its own case: 234
+exit 1
+Sat Nov 28 09:17:32 -03 2026
+
+## 26. declared-probe.out: decision 88: each of 24 mutants, its notes and falls in one trial with no baseline, the source of its declared field (a notes script); the report
+
+{"id": "exceptions-deep-crash", "why": null, "code": 1, "notes": ["RecursionError at decoder.raw_decode", "Stop at cli.files"], "falls": []}
+{"id": "terms-literal-regex", "why": null, "code": 1, "notes": ["failed search"], "falls": []}
+{"id": "identity-comments-strict", "why": null, "code": 1, "notes": ["Stop at cli.listed_in"], "falls": []}
+{"id": "git-var-traceback", "why": null, "code": 1, "notes": ["CalledProcessError at subprocess.run"], "falls": []}
+{"id": "scan-list-unnamed", "why": null, "code": 1, "notes": ["Malformed at cli.list_on_disk"], "falls": []}
+{"id": "toml-deep-uncaught", "why": null, "code": 1, "notes": ["RecursionError at _parser.skip_comments_and_array_ws"], "falls": []}
+{"id": "history-latin1-off", "why": null, "code": 1, "notes": ["UnicodeDecodeError at cli.one_message"], "falls": []}
+{"id": "push-missing-remote-object", "why": null, "code": 1, "notes": ["GitError at gitindex.git"], "falls": []}
+{"id": "ls-remote-missing-error", "why": null, "code": 1, "notes": ["GitError at gitindex.git"], "falls": []}
+{"id": "ls-remote-always", "why": null, "code": 1, "notes": ["GitError at gitindex.git"], "falls": []}
+{"id": "name-deletion-read", "why": null, "code": 1, "notes": ["GitError at gitindex.kinds"], "falls": []}
+{"id": "view-graft-file-inherited", "why": null, "code": 1, "notes": ["Stop at cli.history"], "falls": []}
+{"id": "git-cut-unicode", "why": null, "code": 1, "notes": ["ValueError at gitindex.refs"], "falls": []}
+{"id": "ls-remote-by-name", "why": null, "code": 1, "notes": ["Stop at cli.pushed"], "falls": []}
+{"id": "push-line-left-fields", "why": null, "code": 1, "notes": ["Stop at cli.pushed"], "falls": []}
+{"id": "locating-variables-dropped", "why": null, "code": 1, "notes": ["Stop at cli.repository"], "falls": []}
+{"id": "reader-one-branch-passes", "why": null, "code": 1, "notes": [], "falls": ["KeyError at evaluation/reader.py"]}
+{"id": "root-handler-off", "why": null, "code": 1, "notes": ["ValueError at test_errors.broken"], "falls": ["ValueError at tests/test_errors.py"]}
+{"id": "build-error-raw", "why": null, "code": 1, "notes": [], "falls": ["subprocess at subprocess.py"]}
+{"id": "load-id-type-unchecked", "why": null, "code": 1, "notes": [], "falls": ["TypeError at evaluation/reader.py"]}
+{"id": "reader-wrote-nothing", "why": null, "code": 1, "notes": [], "falls": ["IndexError at evaluation/reader.py"]}
+{"id": "reader-rule-unhashable", "why": null, "code": 1, "notes": [], "falls": ["TypeError at evaluation/reader.py"]}
+{"id": "reader-place-unhashable", "why": null, "code": 1, "notes": [], "falls": ["TypeError at evaluation/reader.py"]}
+{"id": "build-failure-stops", "why": null, "code": 1, "notes": [], "falls": ["evaluation at evaluation/reader.py"]}
+
+## 27. d88b-reasons.out: decision 88: --reasons on 105 mutants after the instrument fixes, 103 fine (96 at their own assertion, 7 at their declared fall), 2 declarations corrected (tools/mutants.py); the report
+
+Sat Nov 28 09:26:18 -03 2026
+mutants-error-counts-as-killed: at an assertion of its own case
+mutants-writes-bytecode: at an assertion of its own case
+mutants-prefix-shared: at an assertion of its own case
+mutants-reads-bytecode-beside-source: at an assertion of its own case
+mutants-runs-a-broken-mutant: at an assertion of its own case
+reader-stdlib-after-folder: at an assertion of its own case
+reader-shows-the-generator: at an assertion of its own case
+reader-writes-bytecode: at an assertion of its own case
+reader-cwd-is-folder: at an assertion of its own case
+reader-error-without-class: at an assertion of its own case
+reader-ignores-wrapper: at an assertion of its own case
+reader-no-time: at an assertion of its own case
+reader-keys-subset: at an assertion of its own case
+reader-id-any: at an assertion of its own case
+reader-rule-any: at an assertion of its own case
+reader-near-miss-any: at an assertion of its own case
+reader-data-any: at an assertion of its own case
+reader-validate-skips-paths: at an assertion of its own case
+reader-repeat-by-case: at an assertion of its own case
+reader-identity-any: at an assertion of its own case
+reader-tag-any: at an assertion of its own case
+reader-terms-comments-pass: at an assertion of its own case
+reader-one-branch-passes: at its declared fall
+reader-review-any-path: at an assertion of its own case
+reader-empty-findings-pass: at an assertion of its own case
+reader-unsorted-types: at an assertion of its own case
+reader-type-any: at an assertion of its own case
+reader-line-anywhere: at an assertion of its own case
+reader-line-from-zero: at an assertion of its own case
+reader-line-bool: at an assertion of its own case
+reader-finding-path-any: at an assertion of its own case
+reader-unmasked-data: at an assertion of its own case
+reader-branch-fixed: at an assertion of its own case
+reader-same-by-findings: at an assertion of its own case
+reader-tag-default-cleanup: at an assertion of its own case
+reader-tagger-is-committer: at an assertion of its own case
+reader-committer-is-author: at an assertion of its own case
+reader-no-default-identities: at an assertion of its own case
+reader-default-identities-always: at an assertion of its own case
+reader-path-leaves: at an assertion of its own case
+reader-path-into-git: at an assertion of its own case
+reader-path-into-git-case: at an assertion of its own case
+reader-path-empty-part: at an assertion of its own case
+reader-terms-inside: at an assertion of its own case
+reader-reads-global-config: at an assertion of its own case
+reader-keeps-git-dir: at an assertion of its own case
+exceptions-deep-crash: not at its own assertion (a declared death did not happen)
+mutants-shared-copy: at an assertion of its own case
+terms-literal-regex: at an assertion of its own case
+identity-comments-strict: at an assertion of its own case
+git-var-traceback: at an assertion of its own case
+mutants-home-kept: at an assertion of its own case
+root-handler-off: not at its own assertion (a declared death did not happen)
+scan-list-unnamed: at an assertion of its own case
+toml-deep-uncaught: at an assertion of its own case
+own-files-config-kept: at an assertion of its own case
+own-config-guard-off: at an assertion of its own case
+mutants-unknown-id-dropped: at an assertion of its own case
+reasons-any-exit: at an assertion of its own case
+own-config-guard-relative-off: at an assertion of its own case
+history-latin1-off: at an assertion of its own case
+push-missing-remote-object: at an assertion of its own case
+ls-remote-missing-error: at an assertion of its own case
+ls-remote-always: at an assertion of its own case
+name-deletion-read: at an assertion of its own case
+own-files-copy-lists-folder: at an assertion of its own case
+own-files-no-source-lists-folder: at an assertion of its own case
+own-files-cached-only: at an assertion of its own case
+view-graft-file-inherited: at an assertion of its own case
+git-cut-unicode: at an assertion of its own case
+ls-remote-by-name: at an assertion of its own case
+push-line-left-fields: at an assertion of its own case
+locating-variables-dropped: at an assertion of its own case
+reasons-exit-only: at an assertion of its own case
+observer-off: at an assertion of its own case
+verdict-failure-line-off: at an assertion of its own case
+verdict-own-file-only: at an assertion of its own case
+observer-engine-off: at an assertion of its own case
+observer-no-baseline: at an assertion of its own case
+observer-always-error: at an assertion of its own case
+reasons-observer-off: at an assertion of its own case
+first-check-unobserved: at an assertion of its own case
+declared-ignored: at an assertion of its own case
+stop-unobserved: at an assertion of its own case
+declared-may-not-happen: at an assertion of its own case
+mutant-no-limit: at an assertion of its own case
+sweep-off: at an assertion of its own case
+sweep-whole-module: at an assertion of its own case
+sweep-no-builtins: at an assertion of its own case
+sweep-every-file: at an assertion of its own case
+build-error-raw: at its declared fall
+load-id-type-unchecked: at its declared fall
+reader-wrote-nothing: at its declared fall
+reader-rule-unhashable: at its declared fall
+reader-place-unhashable: at its declared fall
+build-failure-stops: at its declared fall
+caught-everything: at an assertion of its own case
+clock-unconfirmed: at an assertion of its own case
+clock-always-error: at an assertion of its own case
+declared-falls-ignored: at an assertion of its own case
+verdict-harness-lines-ignored: at an assertion of its own case
+reasons-declared-off: at an assertion of its own case
+warnings-summary-read: at an assertion of its own case
+capture-read: at an assertion of its own case
+failure-class-first-word: at an assertion of its own case
+mutants: 105; each at an assertion of its own case: 103
+exit 1
+Sat Nov 28 09:36:42 -03 2026
+
+## 28. none-check-af.out: AF acceptance: the first None-check, 2 tests still passing, AI9 and AP9b, rewritten (tools/none_check.py); the report
+
+Sat Nov 28 10:02:22 -03 2026
+functions rewritten: 285; tests run: 1168; tests still passing: 2
+tests/test_af_build.py::test_the_reader_takes_an_identity_by_its_shape
+tests/test_af_run.py::test_the_harness_s_limit
+exit 1
+Sat Nov 28 10:02:45 -03 2026
+
+## 29. none-check-af-2.out: AF acceptance: the None-check, 285 functions, 0 of 1168 tests still passing (tools/none_check.py); the report
+
+Sat Nov 28 10:03:35 -03 2026
+functions rewritten: 285; tests run: 1168; tests still passing: 0
+exit 0
+Sat Nov 28 10:03:58 -03 2026
+
+## 30. no-red-af-2.out: AF acceptance: tools/no_red.py over 5593e98 to the tree, 91 tests new or changed, 33 with no red, each with its mutant, 62 mutants fine; the report
+
+Sat Nov 28 10:05:00 -03 2026
+reader-stdlib-after-folder: at an assertion of its own case
+reader-error-without-class: at an assertion of its own case
+reader-repeated-ids-pass: at an assertion of its own case
+reader-no-time: at an assertion of its own case
+reader-keys-subset: at an assertion of its own case
+reader-id-any: at an assertion of its own case
+reader-rule-any: at an assertion of its own case
+reader-near-miss-any: at an assertion of its own case
+reader-data-any: at an assertion of its own case
+reader-validate-skips-paths: at an assertion of its own case
+reader-repeat-by-case: at an assertion of its own case
+reader-identity-any: at an assertion of its own case
+reader-tag-any: at an assertion of its own case
+reader-terms-comments-pass: at an assertion of its own case
+reader-one-branch-passes: at its declared fall
+reader-review-any-path: at an assertion of its own case
+reader-empty-findings-pass: at an assertion of its own case
+reader-unsorted-types: at an assertion of its own case
+reader-type-any: at an assertion of its own case
+reader-line-anywhere: at an assertion of its own case
+reader-line-from-zero: at an assertion of its own case
+reader-line-bool: at an assertion of its own case
+reader-finding-path-any: at an assertion of its own case
+reader-branch-fixed: at an assertion of its own case
+reader-path-leaves: at an assertion of its own case
+reader-path-into-git: at an assertion of its own case
+reader-path-into-git-case: at an assertion of its own case
+reader-path-empty-part: at an assertion of its own case
+reader-reads-global-config: at an assertion of its own case
+reader-keeps-git-dir: at an assertion of its own case
+engine-timeout-wide: at an assertion of its own case
+exceptions-malformed-ignored: at an assertion of its own case
+exceptions-unknown-key: at an assertion of its own case
+exceptions-short-sha256: at an assertion of its own case
+exceptions-deep-crash: at an assertion of its own case
+lines-per-hit: at an assertion of its own case
+config-after-search: at an assertion of its own case
+suite-cwd-kept: at an assertion of its own case
+root-handler-off: at its declared fall
+root-handler-message: at an assertion of its own case
+reasons-exit-only: at an assertion of its own case
+observer-no-baseline: at an assertion of its own case
+observer-always-error: at an assertion of its own case
+declared-ignored: at an assertion of its own case
+sweep-whole-module: at an assertion of its own case
+sweep-no-builtins: at an assertion of its own case
+sweep-every-file: at an assertion of its own case
+build-name-dot-stripped: at an assertion of its own case
+build-commit-cleanup: at an assertion of its own case
+load-id-type-unchecked: at its declared fall
+load-repeat-stops: at an assertion of its own case
+reader-failure-ignored: at an assertion of its own case
+pairs-new-as-pass: at an assertion of its own case
+order-block-over-time: at an assertion of its own case
+tag-tagger-against-nothing: at an assertion of its own case
+clock-always-error: at an assertion of its own case
+reasons-declared-off: at an assertion of its own case
+warnings-summary-read: at an assertion of its own case
+capture-read: at an assertion of its own case
+failure-class-first-word: at an assertion of its own case
+history-review-uncounted: at an assertion of its own case
+reader-unlined-places-refused: at an assertion of its own case
+mutants: 62; each at an assertion of its own case: 62
+no_red: 91 tests new or changed since the base; with no red: 33; with no mutant: 0
+exit 0
+Sat Nov 28 10:14:38 -03 2026
+
+## 31. d87-3-check.out: decision 87 (3): the planted and the clean sets against AF2 two rules, 0 and 0, with two self-checks (d87_3_check.py); the report and P8
+
+planted: 191 cases; where the keys' separators find otherwise: 0; identities and list lines (44 list lines) that Git would record otherwise: 0; the default identity otherwise: 0
+clean: 26 files; where the keys' separators find otherwise: 0
+self-check: a fabricated new spelling differs: True
+self-check: a fabricated identity ending in a quote is otherwise: True
+
+## 32. size-af-final.out: AF acceptance: the size by git outside docs against 5593e98, 1793 lines, within the ceiling (size_af_final.py); the report
+
+  evaluation/reader.py: +161 -33
+  evaluation/runner.py: +158 -87
+  pyproject.toml: +1 -0
+  tests/canary.py: +14 -0
+  tests/test_cli.py: +1 -0
+  tests/test_engine.py: +1 -0
+  tests/test_errors.py: +1 -4
+  tests/test_exceptions.py: +1 -4
+  tests/test_history.py: +3 -5
+  tests/test_identities.py: +3 -6
+  tests/test_own_config.py: +4 -2
+  tests/test_push.py: +2 -5
+  tests/test_reader.py: +22 -26
+  tests/test_terms.py: +9 -4
+  tools/counts.py: +18 -3
+  tools/mutants.json: +202 -44
+  tools/mutants.py: +233 -49
+  tests/caught.py: +12 (new)
+  tests/test_af_build.py: +195 (new)
+  tests/test_af_forms.py: +65 (new)
+  tests/test_af_instrument.py: +311 (new)
+  tests/test_af_run.py: +329 (new)
+  tools/broad_except.py: +47 (new)
+AF: 1793 lines added outside docs/ (834 in tracked files, 959 in 6 new files), 272 deleted; against 1,073 to 1,858 (decision 87), 1,634 to 1,839 with decision 88's part, ceiling 2,787: within the ceiling
+
+## 33. counts-kit-af.out: AF acceptance: tools/counts.py --kit with the new runner, every planted type as expected in both branches, the clean set 0 hits in 26 files; the report
+
+Sat Nov 28 10:14:52 -03 2026
+seed: 2026
+the freeze: evaluation/frozen.sha256, sha256 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e; it holds
+planted: 191 cases, 7 near misses; their bytes' sha256 2b6e0e063b872e80f566eae2ff0a8cfb73c6a26db23a3643519f7730ec287360
+planted bare_11_digits content csv: 2
+planted bare_11_digits content json: 1
+planted bare_11_digits content md: 9
+planted bare_11_digits content py: 1
+planted bare_11_digits message -: 1
+planted bare_11_digits path -: 1
+planted cnpj_alphanumeric content csv: 1
+planted cnpj_alphanumeric content json: 1
+planted cnpj_alphanumeric content md: 6
+planted cnpj_alphanumeric content py: 2
+planted cnpj_alphanumeric content yaml: 1
+planted cnpj_alphanumeric message -: 1
+planted cnpj_numeric content csv: 2
+planted cnpj_numeric content json: 1
+planted cnpj_numeric content md: 6
+planted cnpj_numeric content py: 3
+planted cnpj_numeric message -: 1
+planted cnpj_numeric tag_message -: 1
+planted cpf content csv: 2
+planted cpf content json: 2
+planted cpf content md: 3
+planted cpf content min.js: 1
+planted cpf content py: 2
+planted cpf content yaml: 1
+planted cpf message -: 1
+planted cpf tag_message -: 1
+planted email content csv: 2
+planted email content json: 2
+planted email content md: 4
+planted email content py: 4
+planted email message -: 2
+planted email path -: 1
+planted env_file path -: 10
+planted home_path content md: 4
+planted home_path content py: 3
+planted home_path content yaml: 5
+planted home_path message -: 1
+planted identity author -: 3
+planted identity committer -: 3
+planted identity tagger -: 2
+planted identity trailer -: 4
+planted password_assignment content conf: 1
+planted password_assignment content ini: 2
+planted password_assignment content properties: 1
+planted password_assignment content py: 3
+planted password_assignment content toml: 2
+planted password_assignment content yaml: 2
+planted password_assignment content yml: 1
+planted phone content csv: 2
+planted phone content json: 2
+planted phone content md: 7
+planted phone content py: 2
+planted phone message -: 2
+planted private_key content json: 6
+planted private_key content pem: 5
+planted private_key content yaml: 5
+planted private_term content md: 2
+planted private_term content py: 2
+planted private_term content yaml: 1
+planted private_term message -: 3
+planted private_term path -: 3
+planted review content bin: 3
+planted review content txt: 2
+planted token content json: 2
+planted token content md: 3
+planted token content min.js: 1
+planted token content py: 5
+planted token content yaml: 3
+planted token message -: 2
+planted url_credentials content json: 2
+planted url_credentials content md: 2
+planted url_credentials content py: 3
+planted url_credentials content yaml: 3
+planted url_credentials message -: 2
+clean: 26 files, 288 traps; their bytes' sha256 2d4e7c09f463eb6b7597f507d852120f09d5680982504abe953f7779c3939210
+clean alnum14 content: 18
+clean bare10 content: 3
+clean base64 content: 16
+clean container_home content: 8
+clean date content: 12
+clean env_example path: 3
+clean equal_digits content: 6
+clean git_sha content: 12
+clean hash content: 50
+clean home_placeholder content: 7
+clean id11 content: 30
+clean id14 content: 24
+clean invalid_phone content: 6
+clean marker content: 20
+clean reserved_email content: 7
+clean timestamp14 content: 17
+clean timestamp14 path: 1
+clean timestamp14_valid content: 11
+clean timestamp14_valid path: 1
+clean uuid content: 30
+clean wrong_check_digit content: 6
+kit, planted bare_11_digits content, without_word: 13 of 13 as expected
+kit, planted bare_11_digits message, without_word: 1 of 1 as expected
+kit, planted bare_11_digits path, without_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, without_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, without_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, without_word: 1 of 1 as expected
+kit, planted cpf content, without_word: 11 of 11 as expected
+kit, planted cpf message, without_word: 1 of 1 as expected
+kit, planted cpf tag_message, without_word: 1 of 1 as expected
+kit, planted email content, without_word: 12 of 12 as expected
+kit, planted email message, without_word: 2 of 2 as expected
+kit, planted email path, without_word: 1 of 1 as expected
+kit, planted env_file path, without_word: 10 of 10 as expected
+kit, planted home_path content, without_word: 12 of 12 as expected
+kit, planted home_path message, without_word: 1 of 1 as expected
+kit, planted identity author, without_word: 3 of 3 as expected
+kit, planted identity committer, without_word: 3 of 3 as expected
+kit, planted identity tagger, without_word: 2 of 2 as expected
+kit, planted identity trailer, without_word: 4 of 4 as expected
+kit, planted password_assignment content, without_word: 12 of 12 as expected
+kit, planted phone content, without_word: 13 of 13 as expected
+kit, planted phone message, without_word: 2 of 2 as expected
+kit, planted private_key content, without_word: 16 of 16 as expected
+kit, planted private_term content, without_word: 5 of 5 as expected
+kit, planted private_term message, without_word: 3 of 3 as expected
+kit, planted private_term path, without_word: 3 of 3 as expected
+kit, planted token content, without_word: 14 of 14 as expected
+kit, planted token message, without_word: 2 of 2 as expected
+kit, planted url_credentials content, without_word: 10 of 10 as expected
+kit, planted url_credentials message, without_word: 2 of 2 as expected
+kit, without_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, without_word: the clean set: 26 files; hits: 0
+kit, planted bare_11_digits content, with_word: 13 of 13 as expected
+kit, planted bare_11_digits message, with_word: 1 of 1 as expected
+kit, planted bare_11_digits path, with_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, with_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, with_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, with_word: 1 of 1 as expected
+kit, planted cpf content, with_word: 11 of 11 as expected
+kit, planted cpf message, with_word: 1 of 1 as expected
+kit, planted cpf tag_message, with_word: 1 of 1 as expected
+kit, planted email content, with_word: 12 of 12 as expected
+kit, planted email message, with_word: 2 of 2 as expected
+kit, planted email path, with_word: 1 of 1 as expected
+kit, planted env_file path, with_word: 10 of 10 as expected
+kit, planted home_path content, with_word: 12 of 12 as expected
+kit, planted home_path message, with_word: 1 of 1 as expected
+kit, planted identity author, with_word: 3 of 3 as expected
+kit, planted identity committer, with_word: 3 of 3 as expected
+kit, planted identity tagger, with_word: 2 of 2 as expected
+kit, planted identity trailer, with_word: 4 of 4 as expected
+kit, planted password_assignment content, with_word: 12 of 12 as expected
+kit, planted phone content, with_word: 13 of 13 as expected
+kit, planted phone message, with_word: 2 of 2 as expected
+kit, planted private_key content, with_word: 16 of 16 as expected
+kit, planted private_term content, with_word: 5 of 5 as expected
+kit, planted private_term message, with_word: 3 of 3 as expected
+kit, planted private_term path, with_word: 3 of 3 as expected
+kit, planted token content, with_word: 14 of 14 as expected
+kit, planted token message, with_word: 2 of 2 as expected
+kit, planted url_credentials content, with_word: 10 of 10 as expected
+kit, planted url_credentials message, with_word: 2 of 2 as expected
+kit, with_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, with_word: the clean set: 26 files; hits: 0
+exit 0
+Sat Nov 28 10:17:15 -03 2026
+
+## 34. suite-af-final.out: AF acceptance: the whole suite on the final tree, 1168 passed; the report
+
+.................................................................................................................................................................................................................................................................................................... [ 25%]
+.................................................................................................................................................................................................................................................................................................... [ 50%]
+.................................................................................................................................................................................................................................................................................................... [ 75%]
+.................................................................................................................................................................................................................................................................................................... [100%]
+1168 passed in 463.37s (0:07:43)
+exit 0
+
+## 35. declared-count.out: AF's close, the owner's reading of the report: the mutants that declare their death, 24, 18 of the old list and 6 of AF's, all 24 among the whole list's 737 killed, 8 of them as a fall's form (declared_count.py); the report, decision 88's note of 15:05
+
+list now: 747; on 5593e98's list: 668; verdicts in the run: 745
+killed in the run: 737
+declaring their death: 24
+  old: 18
+    reader-one-branch-passes: verdict killed; declared ['KeyError at evaluation/reader.py']; forms ['fall']
+    exceptions-deep-crash: verdict killed; declared ['RecursionError at decoder.raw_decode']; forms ['note']
+    terms-literal-regex: verdict killed; declared ['failed search']; forms ['note']
+    identity-comments-strict: verdict killed; declared ['Stop at cli.listed_in']; forms ['note']
+    git-var-traceback: verdict killed; declared ['CalledProcessError at subprocess.run']; forms ['note']
+    root-handler-off: verdict killed; declared ['ValueError at tests/test_errors.py']; forms ['fall']
+    scan-list-unnamed: verdict killed; declared ['Malformed at cli.list_on_disk']; forms ['note']
+    toml-deep-uncaught: verdict killed; declared ['RecursionError at _parser.skip_comments_and_array_ws']; forms ['note']
+    history-latin1-off: verdict killed; declared ['UnicodeDecodeError at cli.one_message']; forms ['note']
+    push-missing-remote-object: verdict killed; declared ['GitError at gitindex.git']; forms ['note']
+    ls-remote-missing-error: verdict killed; declared ['GitError at gitindex.git']; forms ['note']
+    ls-remote-always: verdict killed; declared ['GitError at gitindex.git']; forms ['note']
+    name-deletion-read: verdict killed; declared ['GitError at gitindex.kinds']; forms ['note']
+    view-graft-file-inherited: verdict killed; declared ['Stop at cli.history']; forms ['note']
+    git-cut-unicode: verdict killed; declared ['ValueError at gitindex.refs']; forms ['note']
+    ls-remote-by-name: verdict killed; declared ['Stop at cli.pushed']; forms ['note']
+    push-line-left-fields: verdict killed; declared ['Stop at cli.pushed']; forms ['note']
+    locating-variables-dropped: verdict killed; declared ['Stop at cli.repository']; forms ['note']
+  AF's: 6
+    build-error-raw: verdict killed; declared ['CalledProcessError at subprocess.py']; forms ['fall']
+    load-id-type-unchecked: verdict killed; declared ['TypeError at evaluation/reader.py']; forms ['fall']
+    reader-wrote-nothing: verdict killed; declared ['IndexError at evaluation/reader.py']; forms ['fall']
+    reader-rule-unhashable: verdict killed; declared ['TypeError at evaluation/reader.py']; forms ['fall']
+    reader-place-unhashable: verdict killed; declared ['TypeError at evaluation/reader.py']; forms ['fall']
+    build-failure-stops: verdict killed; declared ['BuildError at evaluation/reader.py']; forms ['fall']
+declaring, in the run: 24; of them killed: 24
+declaring with a fall's form: 8: ['reader-one-branch-passes', 'root-handler-off', 'build-error-raw', 'load-id-type-unchecked', 'reader-wrote-nothing', 'reader-rule-unhashable', 'reader-place-unhashable', 'build-failure-stops']
+declaring with notes only: 16
+on the list, not in the run: 2: ['history-review-uncounted', 'reader-unlined-places-refused']; of them declaring: []

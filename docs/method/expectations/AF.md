@@ -56,7 +56,7 @@ Each with its axis (H happy, E edge, N negative, A adversarial within the model)
 | AO7 | E | a fabricated mutant that declares `Stop at cli.<function>`, its case dying by that refusal | no red: `killed` | `killed` |
 | AO8 | N | a fabricated mutant whose case dies by a `Stop` it does not declare | red: `killed` | `error (the kit stopped: Stop at ...)` |
 | AO9 | N | a fabricated mutant that declares a death its case never meets | red: `killed` | `error (a declared death did not happen)` |
-| AO10 | N | a fabricated mutant whose case sleeps past the tool's limit, lowered by its flag, then passes | no red: a flag the code before lacks | `error (past its limit)` |
+| AO10 | N | a fabricated mutant whose case sleeps past the tool's limit, lowered by its flag, then passes | no red: a flag the code before lacks (its red line is an `AssertionError`, since the tool runs as a process and its argparse exits 2 there) | `error (past its limit)` |
 | AW1 | N | a mutant whose new text names a name the module never binds (`content-line-raw-path`'s first text) | red: `killed` | `error (its new text names an undefined name)`, with no run |
 | AW2 | E | new texts that read a builtin, a module's own name, an import, a parameter, a local assigned later, a comprehension's own variable, and `__file__` inside a function (each its own function) | no red: no sweep | no error |
 | AW3 | E | a mutant of a file that is not `.py` | no red: no sweep | not swept |
@@ -71,12 +71,13 @@ Each with its axis (H happy, E edge, N negative, A adversarial within the model)
 | AB2 | N | a fake home whose `.config/git/ignore` names a case's file | red: left out | in |
 | AB3 | N | a fake home whose `.config/git/attributes` sets `text eol=lf` on `*.txt`, a CRLF `.txt` | red: stored with LF | stored with CRLF |
 | AB4 | N | the case's own `.gitattributes` with `* text eol=lf`, a CRLF file | red: stored with LF | stored with CRLF |
-| AB5 | E | a path written in NFD, on this machine's disk | red or no red, by the red run (to be validated) | recorded as given, or refused by the read-back as `paths`; never measured on another path |
-| AB5b | E | a tag's name written in NFD | red or no red, by the red run (to be validated: whether Git recomposes it from its arguments) | recorded as given, or refused as `tag name` |
-| AB6 | E | two paths whose folders differ in case alone (`A/x`, `a/y`), on a case-insensitive disk | red or no red, by the red run (to be validated) | recorded as given |
+| AB5 | E | a path written in NFD, on this machine's disk | red: Git records the name in NFC (decided by the red) | recorded as given, or refused by the read-back as `paths`; never measured on another path |
+| AB5b | E | a tag's name written in NFD | red: Git recomposes it in NFC from its arguments (decided by the red) | recorded as given, or refused as `tag name` |
+| AB6 | E | two paths whose folders differ in case alone (`A/x`, `a/y`), on a case-insensitive disk | red: the disk folds `a/` into `A/` (decided by the red) | recorded as given |
 | AB7 | N | an author's name ending in `"`, a committer's e-mail ending in `'`, a tagger's name ending in `;` (each a case; the class kept in a value) | red: no error | `NotFaithful`, with `author`, `committer`, `tagger` |
-| AB8 | E | a name ending in `Jr.`, and one ending in a no-break space | no red: committed | committed; the read-back passes |
-| AB9 | N | a tag's name Git refuses (two dots; the class kept) | red: `CalledProcessError` | `BuildError`, with `tag` |
+| AB8 | E | a name ending in `Jr.` | no red: committed | committed; the read-back passes |
+| AB8b | E | a name ending in a no-break space | no red: the reader's pattern refuses it, and its `person()` falls by an `AttributeError` (decision 88's re-run of the red) | committed; the read-back passes |
+| AB9 | N | a tag's name Git refuses (two dots; the class kept) | no red: a raw `CalledProcessError`, the helper's names missing (decision 88's re-run of the red) | `BuildError`, with `tag` |
 | AB10 | E | a message with trailing spaces, blank lines and no final line feed | no red: verbatim | verbatim, by `commit-tree`; the read-back passes |
 | AB11 | N | the read-back's comparison given a record that differs from the case by one byte of a file, by a path more, by a byte of the message, by a byte of the tag's message and by the tag's name (each its own id) | no red: a function the code before lacks | `NotFaithful` with `bytes of file 0`, `paths`, `message`, `tag message`, `tag name` |
 | CT1 | H | the planted set's cases through the runner | unchanged: as expected | the same outcomes |
@@ -89,43 +90,61 @@ Each with its axis (H happy, E edge, N negative, A adversarial within the model)
 | AP1 | H | four fabricated cases, a pass, a block, a review by size and one with a tag, through `run_places`, each command recorded | red: builds and kit calls interleaved, the tag built after the commit mode | the same outcomes; every build, `reader.commit` and revision resolved before the first kit call |
 | AP2 | N | a generator of four cases, one breaking the interface by one field (the class kept) | red: `Invalid` stops the read | that case `not_measured`, `interface: <field>`; the other three read |
 | AP3 | N | a case whose author's name ends in `;` | red: measured as written | `not_measured`, `recorded otherwise: author` |
-| AP4 | N | a case whose tag's name Git refuses (the class kept) | red: the run stops | `not_measured`, `build: tag` |
-| AP4b | N | a message holding a lone surrogate, a path holding one, an author holding a NUL, a case whose id is a list, two cases with one id (each its own id; the class kept) | red: `UnicodeEncodeError`, `ValueError`, `TypeError`, `Invalid` stops the read | `not_measured`: `build: message`, `build: path`, `build: author`, `interface: id`, `interface: id` |
-| AP5 | N | a stand-in kit (the runner's `python`) that exits 4 on the message mode alone, the other calls clean | red: the run stops | `stopped`; `same()` false against a pass |
-| AP5b | N | a stand-in kit that exits 2 on the push mode alone, the case with a tag | red: the run stops | `stopped` |
-| AP6 | N | a stand-in kit that prints a crooked line | red: the run stops | `unread` |
+| AP4 | N | a case whose tag's name Git refuses (the class kept) | no red: a raw `CalledProcessError` (decision 88's re-run of the red) | `not_measured`, `build: tag` |
+| AP4b | N | a message holding a lone surrogate, a path holding one, an author holding a NUL, a case whose id is a list, two cases with one id (each its own id; the class kept) | no red: a raw `UnicodeEncodeError`, `ValueError` and `TypeError`; the repeated id's red, an assertion's, in a function of its own (decision 88's re-run of the red); its functions split by rule 15 | `not_measured`: `build: message`, `build: path`, `build: author`, `interface: id`, `interface: id` |
+| AP5 | N | a stand-in kit (the runner's `python`) that exits 4 on the message mode alone, the other calls clean | no red: a raw `RunnerError` (decision 88's re-run of the red) | `stopped`; `same()` false against a pass |
+| AP5b | N | a stand-in kit that exits 2 on the push mode alone, the case with a tag | no red: a raw `RunnerError` (decision 88's re-run of the red) | `stopped` |
+| AP6 | N | a stand-in kit that prints a crooked line | no red: a raw `RunnerError` (decision 88's re-run of the red) | `unread` |
 | AP7 | N | a stand-in kit that exits 0 and prints nothing; one that says `kit: clean` and exits 1; one that says one finding and prints two (each its own id) | red: read as pass, as pass, as two findings | `incoherent` each |
-| AP7b | E | the real kit's push mode on a tag of a blob (`review: ... 1 place`) | red: the run stops | `review`, coherent |
-| AP8 | N | a case holding the trap file (P2); and a stand-in kit giving a path's review by a failed search | red: `review` both | `time` both, not run again |
-| AP8b | N | a stand-in kit giving the reviews with no file: `[a path whose search passed 2 s]`, `ref [a name not searched]`, the message's by time (each its own id) | red: the run stops | `time` each |
-| AP9 | N | a stand-in kit that sleeps past the harness's limit, lowered for the test, then prints a valid clean output, and leaves a sleeping child of its own | red: `pass`, the child alive | `harness time`; no process of its group left; the next case runs |
+| AP7b | E | the kit itself, in the push mode, on a tag whose message holds a NUL (`message: review: binary`, `kit: review: 1 place`; Git keeps the NUL in a tag's message, checked) | no red: a raw `RunnerError` (decision 88's re-run of the red) | `review` with no file, coherent |
+| AP8 | N | a stand-in kit giving a path's review by the search's time, and one by a failed search (each its own id; the trap file of P2 stalls only the tests' own detector, never the kit's rules, so no case of the kit itself reaches it) | red: `review` both | `time` both, not run again |
+| AP8b | N | a stand-in kit giving the reviews with no file: `[a path whose search passed 2 s]`, `ref [a name not searched]`, the message's by time (each its own id) | no red: a raw `RunnerError` (decision 88's re-run of the red) | `time` each |
+| AP9 | N | a stand-in kit that sleeps past the harness's limit, lowered for the test, then prints a valid clean output, and leaves a sleeping child of its own, off the pipe the runner reads (so that the code before does not wait for it) | red: `pass`, the child alive | `harness time`; no process of its group left; the next case runs |
 | AP9b | E | the harness's limit as the runner holds it | no red: a name the code before lacks | 120 s, the case's calls together |
-| AP10 | E | a stand-in kit giving a message's review line, with a finding in the same case, and without (each its own id) | red: the run stops | the finding wins: `block`; alone: `review` with no file |
-| AP11 | E | a stand-in kit giving a tag's review line | red: the run stops | read as a review of the case |
-| AP12 | N | a shown path that matches two of a case's files, and one that matches none (each its own id) | red: the run stops | `unread path` |
+| AP10 | E | a stand-in kit giving a message's review line, with a finding in the same case, and without (each its own id) | no red: a raw `RunnerError` (decision 88's re-run of the red) | the finding wins: `block`; alone: `review` with no file |
+| AP11 | E | a stand-in kit giving a tag's review line | no red: a raw `RunnerError` (decision 88's re-run of the red) | read as a review of the case |
+| AP12 | N | a shown path that matches two of a case's files, and one that matches none (each its own id) | no red: a raw `RunnerError` (decision 88's re-run of the red) | `unread path` |
 | AP13 | N | the generator fails | no red: `ReaderError` | `ReaderError`: a stop |
-| AP13b | N | the generator's wrapper exits 0 with nothing written (the class kept) | red: `IndexError` | `ReaderError`: a stop |
+| AP13b | N | the generator's wrapper exits 0 with nothing written (the class kept) | no red: a raw `IndexError` (decision 88's re-run of the red) | `ReaderError`: a stop |
 | AP14 | E | `same()` of an expected pass against each new outcome | no red: false | false each |
-| AP15 | E | `tools/counts.py --kit`'s report on outcomes made by hand with each class (the class kept) | red: a raw `KeyError` | by type, the measured over the total and each class's count, never a percentage alone |
-| AP16 | E | stand-in kits whose case meets two outcomes: `stopped` and a finding; `time` and a finding; `incoherent` and `unread` (each its own id) | red: the run stops | `stopped`; `time`; `incoherent`: the order |
+| AP15 | E | `tools/counts.py --kit`'s report on outcomes made by hand with each class (the class kept) | red: each class counted as not as expected | by type, the measured over the total and each class's count, never a percentage alone |
+| AP16 | E | a stand-in kit whose case meets `time` and a finding | red: `block` | `time`: the order |
+| AP16b | E | stand-in kits whose case meets `stopped` and a finding, and `incoherent` and `unread` (each its own id; split from AP16 by rule 15) | no red: a raw `RunnerError` (decision 88's re-run of the red) | `stopped`; `incoherent`: the order |
 | AP17 | N | a generator whose `build()` raises on one case of four, the class kept (decision 84, its note of 07:57) | red: `ReaderError` stops the read | that case `not_measured`, `generator: <class>`; the other three read |
 
 ### D. An identity's shape in the reader (decision 85, (2))
 
 | # | Axis | The case | Before | After |
 |---|---|---|---|---|
-| AI9 | E | the reader: an identity with `<x>` inside its name, before the last ` <` (the class kept) | red: `Invalid` | passes `validate` by its shape; the read-back refuses it (AP3's class) |
+| AI9 | E | the reader: an identity with `<x>` inside its name, before the last ` <` (the class kept) | no red: `Invalid`, the helper's names missing (decision 88's re-run of the red) | passes `validate` by its shape; the read-back refuses it (AP3's class) |
 | AI9b | N | the reader: a text with no ` <` | no red: `Invalid` | `Invalid` |
 
 ### E, F. The reader's raw errors, and the clean set's tag
 
 | # | Axis | The case | Before | After |
 |---|---|---|---|---|
-| AE1 | N | a case whose rule is a list (the class kept) | red: `TypeError` | `Invalid: <id>: rule` (in `load`, `not_measured`) |
-| AE2 | N | a finding whose place is a list (the class kept) | red: `TypeError` | `Invalid: <id>: expected.<branch>.findings[<n>]` |
+| AE1 | N | a case whose rule is a list (the class kept) | no red: a raw `TypeError`, the helper's names missing (decision 88's re-run of the red) | `Invalid: <id>: rule` (in `load`, `not_measured`) |
+| AE2 | N | a finding whose place is a list (the class kept) | no red: a raw `TypeError`, the helper's names missing (decision 88's re-run of the red) | `Invalid: <id>: expected.<branch>.findings[<n>]` |
 | AT1 | H | clean cases with a tag: a listed tagger, a clean name, a message of the clean generator's near misses, through `run_places`' push mode | no red: `pass` | `pass` each |
 
-The tables' rows, their axes and their `no red:` rows, by a script of this file ([AF/notes-outputs.txt](../AF/notes-outputs.txt), 17); a row may be a family of cases, which the red run counts one by one.
+### K. Decision 88: the form forbidden, the one helper, the clock
+
+| # | Axis | The case | Before | After |
+|---|---|---|---|---|
+| AX1 | H | the suite's tests/, read by the form check | no red: a module the code before lacks | `broad_except: <n> files read; generic excepts: 0`, exit 0 |
+| AX2 | N | `except Exception` inside a function | no red: a module the code before lacks | named, with its line and its function |
+| AX3 | N | a bare `except` | no red: a module the code before lacks | named |
+| AX4 | N | a tuple that holds `BaseException` | no red: a module the code before lacks | named |
+| AX5 | E | `except ValueError` and `except reader.NotFaithful` | no red: a module the code before lacks | none named |
+| AH1 | H | the helper given an exception it names | no red: a module the code before lacks | its class and message as one string |
+| AH2 | N | an exception the helper does not name | no red: a module the code before lacks | it rises |
+| AH3 | E | the types given as a function, read only when an exception comes | no red: a module the code before lacks | the call's value; the types never read |
+| AO11 | N | a stand-in mutant of the reader that raises an exception its test's helper does not name | no red: `error` already, by the failure line | `error (the case fell by TypeError at evaluation/reader.py)` |
+| AO12 | E | a stand-in mutant that declares the fall it causes | red: `error` | `killed` |
+| AC1 | N | a stand-in mutant at a clock's test whose unmutated case, run again in the same copy, fails too | red: `killed` | `error (the clock)` |
+| AC2 | E | the same, the unmutated case passing again | no red: `killed` | `killed` |
+
+The tables' rows, their axes and their `no red:` rows, by a script of this file ([AF/notes-outputs.txt](../AF/notes-outputs.txt), 17, after the red run's amendment, 19, and after the green's and decision 88's, 22); a row may be a family of cases, which the red run counts one by one.
 
 ## The mutants
 
@@ -154,11 +173,8 @@ Each switches off or swaps one rule and names the case that kills it, each kille
 | `sweep-no-builtins` | the builtins not taken out | AW2 `[builtin]` |
 | `sweep-every-file` | a file that is not `.py` swept too | AW3 |
 | `build-add-all` | the build by `git add --all` | AB1 |
-| `build-home-kept` | the build's Git reads the caller's home | AB2 |
 | `build-filters` | `hash-object` without `--no-filters` | AB3 |
-| `build-case-attributes` | the case's `.gitattributes` applied by a plain add | AB4 |
-| `readback-identity-off` | the identities not read back | AB7 |
-| `readback-python-strip` | the read-back compares texts trimmed by `str.strip()` | AB8 |
+| `build-name-dot-stripped` | the build strips a final dot from a name | AB8 |
 | `build-error-raw` | a failed Git command raised raw | AB9 |
 | `build-commit-cleanup` | the commit made by `git commit` with the default cleanup | AB10 |
 | `readback-bytes-off` | the bytes not compared | AB11 `[bytes]` |
@@ -167,18 +183,17 @@ Each switches off or swaps one rule and names the case that kills it, each kille
 | `readback-tag-message-off` | the tag's message not compared | AB11 `[tag-message]` |
 | `readback-tag-name-off` | the tag's name not compared | AB11 `[tag-name]` |
 | `phases-interleaved` | each case built right before its kit run | AP1 |
-| `tag-built-in-phase-2` | the tag's commit and revisions made in phase 2 | AP1 |
 | `load-stops-on-invalid` | an invalid case stops the read | AP2 |
 | `recorded-otherwise-measured` | a case the read-back refuses measured as written | AP3 |
 | `build-failure-stops` | a build's failure stops the run | AP4 |
-| `build-exception-raw` | only Git's failures turned into `build:` | AP4b `[surrogate-message]` |
+| `build-message-misnamed` | the message's encoding error named another field | AP4b `[surrogate-message]` |
 | `build-path-encoding` | a path turned into bytes by strict UTF-8 | AP4b `[surrogate-path]` |
 | `load-id-type-unchecked` | an id that is no text read on | AP4b `[id-list]` |
 | `load-repeat-stops` | a repeated id stops the read | AP4b `[id-repeated]` |
 | `stopped-first-call-only` | only the commit mode's exit read for `stopped` | AP5 |
 | `stopped-only-four` | only exit 4 is `stopped` | AP5b |
 | `unread-as-pass` | a line read by no shape dropped | AP6 |
-| `summary-unchecked` | the summary line not checked | AP7 `[empty]` |
+| `summary-unchecked` | the summary line not checked | AP7 `[nothing]` |
 | `summary-grammar-file-only` | the summary read with `file` alone, not `place` | AP7b |
 | `time-as-review` | a review by time or failure kept as a review | AP8 |
 | `path-before-reason` | a review line's place matched before its reason | AP8b `[path]` |
@@ -192,13 +207,29 @@ Each switches off or swaps one rule and names the case that kills it, each kille
 | `reader-wrote-nothing` | the empty output read as no case | AP13b |
 | `pairs-new-as-pass` | `pairs()` reads a new outcome as a pass | AP14 `[stopped]` |
 | `counts-percent-only` | the report prints the share alone | AP15 |
-| `order-block-over-time` | `block` wins over `time` | AP16 `[time-and-block]` |
+| `order-block-over-time` | `block` wins over `time` | AP16 |
 | `reader-shape-judges` | the reader's shape refuses a `<` inside a name | AI9 |
 | `reader-shape-any` | the reader's shape takes any text | AI9b |
 | `reader-rule-unhashable` | `rule` checked by membership before its type | AE1 |
 | `reader-place-unhashable` | `place` checked by membership before its type | AE2 |
 | `tag-tagger-against-nothing` | the push mode's tagger compared with an empty list | AT1 |
 | `generator-case-error-stops` | a generator's `build()` that raises on one case stops the whole read | AP17 |
+| `reader-shape-trims-spaces` | the reader's shape refuses a name ending in a space of any kind | AB8b |
+| `build-nul-author` | a NUL in an identity reaches Git's environment | AP4b `[nul-author]` |
+| `order-block-over-stopped` | `block` wins over `stopped` | AP16b `[stopped-over-block]` |
+| `order-unread-over-incoherent` | `unread` wins over `incoherent` | AP16b `[incoherent-over-unread]` |
+| `caught-everything` | the helper catches any exception | AH2 |
+| `caught-nothing` | the helper catches none | AH1 |
+| `caught-eager` | the helper reads its types before the call | AH3 |
+| `broad-exception-off` | `Exception` not named | AX2 |
+| `broad-bare-off` | a bare `except` not named | AX3 |
+| `broad-tuple-off` | a tuple's names not read | AX4 |
+| `broad-every-except` | every `except` named | AX5 |
+| `broad-no-files` | no file of tests/ read | AX1 |
+| `clock-unconfirmed` | a death at a clock's test not confirmed | AC1 |
+| `clock-always-error` | a death at a clock's test always an error | AC2 |
+| `declared-falls-ignored` | a declared fall still an error | AO12 |
+| `verdict-harness-lines-ignored` | a failure line in the harness's files not counted | AO11 |
 
 **The whole list's own findings** (decision 87, (2)): AF's acceptance runs the whole list of mutants on its final tree by the new instrument; AF's new and rewritten mutants are each killed by their case, and each other mutant it marks is named in the report as an item of AF2, with no count of "N of N" until AF2's close.
 
@@ -207,6 +238,11 @@ Each switches off or swaps one rule and names the case that kills it, each kille
 By script, in decision 32's unit, an estimate ([AF/notes-outputs.txt](../AF/notes-outputs.txt), 16): 1,073 to 1,858 lines (the instrument 361 to 646, the build 236 to 401, P9's run 376 to 626, the reader's errors and the clean set's tag 56 to 106, an identity's shape in the reader 24 to 39, a generator's case that raises 20 to 40); 1.5 times the top, 2,787, the ceiling, within decision 82's note's 2,832 (decision 87). Past it, the step stops, and the orchestrator says why.
 
 ## The red run
+
+*Amended on 2026-11-28, at 09:02, by `date`, at the green and by decision 88, before any mutant's whole run: decision 88's re-run of the red, with the one helper that turns into a value only the types a test names, on the code before AF in a throwaway copy of `5593e98` ([AF/red.txt](../AF/red.txt), its section 5), turned to no red every row whose red was an exception made a value (AB8b, AB9, AE1, AE2, AI9, AP4, AP4b, AP5, AP5b, AP6, AP7b, AP8b, AP10, AP11, AP12, AP13b and AP16b), each with its mutant; AP16 and AP4b's ids split by rule 15; decision 88's cases (K) and mutants added. At the green, for the mutants: AB1 to AB4 and AB10 keep reader.commit's refusal in a value, AW3's stand-in mutant names a name, K9 gains signing on with a program that marks, and tests/test_reader.py's helpers no longer raise; build-home-kept and build-case-attributes left (no plumbing mutant reaches the home's ignore nor a case's attributes but build-add-all; AB2 and AB4 keep their red); tag-built-in-phase-2 left (one excerpt cannot move a step between the phases; phases-interleaved kills AP1, its tag case included); readback-identity-off merged into recorded-otherwise-measured; two renamed (build-name-dot-stripped, build-message-misnamed); of the 668, 16 moved to the new code with the same mutation, 3 rewritten, and 2 left: reader-default-cleanup, replaced by build-commit-cleanup, and reader-autocrlf, equivalent under hash-object's --no-filters; L4's [raises] and L5, P1b's, left for AP17 and AP4b, decision 84's note having changed their promise; AP6's stand-in made coherent but for its crooked line.*
+
+*Amended on 2026-11-28, at 08:16, by `date`, by the red run ([AF/red.txt](../AF/red.txt)), before any code: AB5, AB5b and AB6 decided red; AB8 split into AB8, no red, and AB8b, red, so that no parametrized function mixes the two; AP8 by a stand-in on both sides, since the trap file stalls only the tests' own detector; AP7b by a tag's message holding a NUL; AP15's red is an assertion's; AO10's red line is an assertion's, its row still no red; AP9's stand-in child off the runner's pipe, after a first run in which the code before waited for it and so could not tell the kill (that run kept in the session notes). By the owner's note, a red row that fails by anything but its assertion becomes no red, with its mutant: none did; AB11 and AP9b, no red rows, fail by `AttributeError`, the names the code before lacks.*
+
 
 The new and changed tests run on the code before AF, with `COLUMNS=500`, so that pytest cuts no reason; each `red:` row fails at its assertion, recorded whole, by function, in `docs/method/AF/red.txt`; each `no red:` row passes there, or fails for want of a name, and is proved by its mutant at the acceptance. AB5, AB5b and AB6 are decided by the red: a row that does not fail becomes `no red:`, with a mutant, by an amendment.
 

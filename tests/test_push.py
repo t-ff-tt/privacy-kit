@@ -56,13 +56,10 @@ def line(local, remote_object=ZERO, ref="refs/heads/main", remote_ref=None):
 def push(capsys, monkeypatch, *lines, flags=("--no-private-terms",), remote="origin", location="../remote.git",
          detectors=None, read_list=None):
     """The push mode on these lines: its exit code, its standard output's lines and its standard error's, the off line apart;
-    an exception that escapes it, by its class's name."""
+    an exception that escapes it rises, seen by the mutants' instrument (decision 88)."""
     monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO("".join(lines).encode())))
     listing = ["--read-list", str(read_list)] if read_list else []
-    try:
-        code = main([*flags, "hook", "pre-push", *listing, "--", remote, location], detectors=detectors)
-    except Exception as error:
-        code = type(error).__name__
+    code = main([*flags, "hook", "pre-push", *listing, "--", remote, location], detectors=detectors)
     out = capsys.readouterr()
     return code, out.out.splitlines(), [item for item in out.err.splitlines() if item != OFF_FLAG]
 

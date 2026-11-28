@@ -14,10 +14,12 @@ OWN = ROOT / ".privacy-kit"
 
 
 def reached(action):
-    """The class's name of the error the action raised, or None."""
+    """The class's name of the error the action met, the guard's or a missing file's (a mutant's copy holds no .privacy-kit),
+    or None; any other error rises (decision 88)."""
+    from conftest import OwnConfigReached
     try:
         action()
-    except Exception as error:
+    except (OwnConfigReached, FileNotFoundError) as error:
         return type(error).__name__
     return None
 

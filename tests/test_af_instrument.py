@@ -1,0 +1,311 @@
+"""The mutants' instrument (AF's expectation, A; the triage's 1.1): a mutant counts as killed only when its case fails at its
+own test's assertions and nothing died on the way that the unmutated run does not die of, beyond what the mutant declares.
+
+Each case runs tools/mutants.py, as a process, on a stand-in project that has the kit's shape where the observer looks
+(`src/privacy_kit/cli.py` with a `run`, `src/privacy_kit/engine.py` with an `Engine.search`) and a stand-in reader, so that each
+verdict is proved in seconds, with no copy of the kit; every mutant is fabricated for its case, and none holds a value.
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+GIT = ["git", "-c", "user.name=Kit Test", "-c", "user.email=kit@example.invalid", "-c", "commit.gpgsign=false",
+       "-c", "core.hooksPath=/dev/null"]
+CLI = '''"""A stand-in kit's command."""
+import os
+
+
+class Stop(Exception):
+    """A refusal the kit means."""
+
+
+FIXED = "kit: stopped by an unexpected error ({})"
+
+
+def where():
+    return os.path.dirname(__file__)
+
+
+def run(args):
+    if args == ["stop"]:
+        raise Stop("kit: a refusal")
+    if args == ["boom"]:
+        raise RuntimeError("the kit's own")
+    return 1 if args == ["x"] else 0
+
+
+def main(argv):
+    try:
+        return run(argv)
+    except Stop:
+        return 4
+    except Exception as error:
+        print(FIXED.format(type(error).__name__))
+        return 4
+'''
+ENGINE = '''class Engine:
+    def rule(self, text):
+        return ["hit"] if "x" in text else []
+
+    def search(self, text):
+        try:
+            return self.rule(text), None
+        except Exception:
+            return None, "failed"
+'''
+TESTS = '''import json
+import time
+from pathlib import Path
+
+import pytest
+
+from evaluation.reader import validate
+from privacy_kit.cli import main, where
+from privacy_kit.engine import Engine
+from privacy_kit.personal import label
+from privacy_kit.slow import work
+
+
+def caught(types, call):
+    try:
+        return call()
+    except types as error:
+        return f"{type(error).__name__}: {error}"
+
+
+def test_validate_named():
+    assert caught((KeyError,), lambda: validate(1)) is True
+
+
+@pytest.mark.clock
+def test_in_time():
+    start = time.monotonic()
+    work()
+    assert time.monotonic() - start < 0.5
+
+
+def test_x_blocks():
+    assert main(["x"]) == 1
+
+
+def test_a_refusal_is_four():
+    assert main(["stop"]) == 4
+
+
+def test_the_unexpected_line(capsys):
+    assert (main(["boom"]), capsys.readouterr().out) == (4, "kit: stopped by an unexpected error (RuntimeError)\\n")
+
+
+def test_the_engine_finds():
+    assert Engine().search("x") == (["hit"], None)
+
+
+def test_a_label():
+    assert label("a") == "A"
+
+
+def test_a_label_by_raise():
+    if label("b") != "B":
+        raise RuntimeError("the label is not B")
+
+
+def test_validate():
+    assert validate(1) is True
+
+
+def test_the_data():
+    assert json.loads((Path(__file__).parent / "data.json").read_text())["n"] == 1
+
+
+def test_where():
+    assert where()
+'''
+FILES = {"conftest.py": ("import sys\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).parent / 'src'))\n\n\n"
+                         "def pytest_configure(config):\n    config.addinivalue_line('markers', 'clock: a test of the time')\n"),
+         "src/privacy_kit/__init__.py": "", "src/privacy_kit/cli.py": CLI, "src/privacy_kit/engine.py": ENGINE,
+         "src/privacy_kit/personal.py": "def label(text):\n    return text.upper()\n",
+         "evaluation/__init__.py": "", "evaluation/reader.py": "def validate(value):\n    return value > 0\n",
+         "src/privacy_kit/slow.py": ("import os\nimport time\n\nSLOW = os.path.join(os.path.dirname(__file__), 'slow')\n\n\n"
+                                     "def work():\n    time.sleep(1.0 if os.path.exists(SLOW) else 0.0)\n    return True\n"),
+         "data.json": '{"n": 1}\n', "test_kit.py": TESTS}
+X = 'return 1 if args == ["x"] else 0'
+MUTANTS = {  # id: (its case, its file, old, new, declared)
+    "crash-in-run": ("test_x_blocks", "src/privacy_kit/cli.py", X, 'return (1 if args == ["x"] else 0) + None', None),
+    "crash-in-engine": ("test_the_engine_finds", "src/privacy_kit/engine.py", 'if "x" in text else', 'if "x" in text.gone else',
+                        None),
+    "reader-raises": ("test_validate", "evaluation/reader.py", "value > 0", "value > None", None),
+    "personal-raises": ("test_a_label", "src/privacy_kit/personal.py", "text.upper()", "text.upper(1)", None),
+    "fixed-line": ("test_the_unexpected_line", "src/privacy_kit/cli.py", "kit: stopped by an unexpected error ({})",
+                   "kit: stopped ({})", None),
+    "ordinary": ("test_a_refusal_is_four", "src/privacy_kit/cli.py", "    except Stop:\n        return 4",
+                 "    except Stop:\n        return 5", None),
+    "declared-stop": ("test_x_blocks", "src/privacy_kit/cli.py", 'if args == ["stop"]:', 'if args in (["stop"], ["x"]):',
+                      ["Stop at cli.run"]),
+    "undeclared-stop": ("test_x_blocks", "src/privacy_kit/cli.py", 'if args == ["stop"]:', 'if args in (["stop"], ["x"]):', None),
+    "declared-absent": ("test_x_blocks", "src/privacy_kit/cli.py", X, 'return 2 if args == ["x"] else 0', ["Stop at cli.run"]),
+    "slow": ("test_a_label", "src/privacy_kit/personal.py", "    return text.upper()",
+             "    __import__('time').sleep(4)\n    return text.upper()", None),
+    "undefined-name": ("test_x_blocks", "src/privacy_kit/cli.py", X, 'return undefined_flag if args == ["x"] else 0', None),
+    "builtin": ("test_x_blocks", "src/privacy_kit/cli.py", X, 'return len("ab") if args == ["x"] else 0', None),
+    "module-name": ("test_x_blocks", "src/privacy_kit/cli.py", X, 'return len(FIXED[:2]) if args == ["x"] else 0', None),
+    "import": ("test_x_blocks", "src/privacy_kit/cli.py", X, 'return len(os.sep) + 1 if args == ["x"] else 0', None),
+    "parameter": ("test_x_blocks", "src/privacy_kit/cli.py", X, 'return len(args) + 1 if args == ["x"] else 0', None),
+    "local-later": ("test_x_blocks", "src/privacy_kit/cli.py", "    " + X, '    value = 2\n    return value if args == ["x"] else 0',
+                    None),
+    "comprehension": ("test_x_blocks", "src/privacy_kit/cli.py", X, 'return sum(n for n in (1, 1)) if args == ["x"] else 0', None),
+    "file-in-function": ("test_x_blocks", "src/privacy_kit/cli.py", X, 'return 2 if args == ["x"] else 0', None),
+    "json-mutant": ("test_the_data", "data.json", '"n": 1', '"n": null', None),  # a name, so that a sweep of it would flag one
+    "label-lower": ("test_a_label_by_raise", "src/privacy_kit/personal.py", "text.upper()", "text.lower()", None),
+    "reader-raises-unnamed": ("test_validate_named", "evaluation/reader.py", "value > 0", "value > None", None),
+    "declared-fall": ("test_validate", "evaluation/reader.py", "value > 0", "value > None", ["TypeError at evaluation/reader.py"]),
+    "makes-slow": ("test_in_time", "src/privacy_kit/slow.py", "    time.sleep(1.0 if os.path.exists(SLOW) else 0.0)\n",
+                   "    open(SLOW, 'w').close()\n    time.sleep(1.0)\n", None),
+    "slow-once": ("test_in_time", "src/privacy_kit/slow.py", "    time.sleep(1.0 if os.path.exists(SLOW) else 0.0)\n",
+                  "    time.sleep(1.0)\n", None),
+    "warns": ("test_a_label", "src/privacy_kit/personal.py", "    return text.upper()\n",
+              "    __import__('warnings').warn('a warning of the mutant alone')\n    return text.lower()\n", None),
+    "raises-qualified": ("test_validate", "evaluation/reader.py", "value > 0", "__import__('subprocess').run(['false'], check=True)",
+                         ["CalledProcessError at subprocess.py"]),
+}
+
+
+def stand_in(folder, files):
+    subprocess.run([*GIT, "init", "-q", str(folder)], check=True)
+    for name, text in files.items():
+        (folder / name).parent.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_text(text)
+    listed = []
+    for name, (case, file, old, new, declared) in MUTANTS.items():
+        entry = {"id": name, "kills": f"test_kit.py::{case}", "file": file, "old": old, "new": new}
+        listed.append({**entry, "declared": declared} if declared else entry)
+    (folder / "mutants.json").write_text(json.dumps(listed))
+    return folder
+
+
+@pytest.fixture
+def kit_project(tmp_path):
+    return stand_in(tmp_path / "project", FILES)
+
+
+def mutants(project, *args):
+    done = subprocess.run([sys.executable, str(ROOT / "tools" / "mutants.py"), "--root", str(project), "--list",
+                           str(project / "mutants.json"), *args], cwd=project, capture_output=True, text=True)
+    return done.returncode, done.stdout.splitlines()
+
+
+def test_a_crash_inside_the_kit_s_run_is_an_error(kit_project):  # AO1
+    assert mutants(kit_project, "--only", "crash-in-run") == (1, [
+        "crash-in-run: error (the kit stopped: TypeError at cli.run)", "mutants: 1; killed by their case: 0"])
+
+
+def test_a_crash_in_the_reader_that_reaches_the_test_is_an_error(kit_project):  # AO1b
+    assert mutants(kit_project, "--only", "reader-raises") == (1, [
+        "reader-raises: error (the case fell by TypeError at evaluation/reader.py)", "mutants: 1; killed by their case: 0"])
+
+
+def test_a_crash_in_a_kit_module_called_directly_is_an_error(kit_project):  # AO1c
+    assert mutants(kit_project, "--only", "personal-raises") == (1, [
+        "personal-raises: error (the case fell by TypeError at src/privacy_kit/personal.py)",
+        "mutants: 1; killed by their case: 0"])
+
+
+def test_a_failed_search_in_the_engine_is_an_error(kit_project):  # AO2
+    assert mutants(kit_project, "--only", "crash-in-engine") == (1, [
+        "crash-in-engine: error (the kit stopped: failed search)", "mutants: 1; killed by their case: 0"])
+
+
+def test_a_note_the_unmutated_run_has_too_is_no_error(kit_project):  # AO3
+    assert mutants(kit_project, "--only", "fixed-line") == (0, ["fixed-line: killed", "mutants: 1; killed by their case: 1"])
+
+
+def test_an_ordinary_mutant_is_killed(kit_project):  # AO4
+    assert mutants(kit_project, "--only", "ordinary") == (0, ["ordinary: killed", "mutants: 1; killed by their case: 1"])
+
+
+def test_reasons_names_the_kit_s_stop(kit_project):  # AO5
+    assert mutants(kit_project, "--reasons", "--only", "crash-in-run") == (1, [
+        "crash-in-run: not at its own assertion (the kit stopped: TypeError at cli.run)",
+        "mutants: 1; each at an assertion of its own case: 0"])
+
+
+def test_the_first_check_runs_in_an_observed_copy(tmp_path):  # AO6
+    files = {**FILES, "test_kit.py": TESTS + ("\n\ndef test_nothing_appended():\n"
+                                              "    assert (Path(__file__).parent / 'src/privacy_kit/cli.py').read_text().endswith"
+                                              "('        return 4\\n')\n")}
+    project = stand_in(tmp_path / "project", files)
+    assert mutants(project, "--only", "ordinary") == (1, ["the suite fails unmutated: no mutant can be judged"])
+
+
+def test_a_declared_stop_that_happens_is_killed(kit_project):  # AO7
+    assert mutants(kit_project, "--only", "declared-stop") == (0, ["declared-stop: killed", "mutants: 1; killed by their case: 1"])
+
+
+def test_a_stop_not_declared_is_an_error(kit_project):  # AO8
+    assert mutants(kit_project, "--only", "undeclared-stop") == (1, [
+        "undeclared-stop: error (the kit stopped: Stop at cli.run)", "mutants: 1; killed by their case: 0"])
+
+
+def test_a_declared_death_that_does_not_happen_is_an_error(kit_project):  # AO9
+    assert mutants(kit_project, "--only", "declared-absent") == (1, [
+        "declared-absent: error (a declared death did not happen)", "mutants: 1; killed by their case: 0"])
+
+
+def test_a_run_past_its_limit_is_an_error(kit_project):  # AO10
+    assert mutants(kit_project, "--case-limit", "2", "--only", "slow") == (1, [
+        "slow: error (past its limit)", "mutants: 1; killed by their case: 0"])
+
+
+def test_a_new_text_that_names_an_undefined_name_is_an_error(kit_project):  # AW1
+    assert mutants(kit_project, "--only", "undefined-name") == (1, [
+        "undefined-name: error (its new text names an undefined name: undefined_flag)", "mutants: 1; killed by their case: 0"])
+
+
+@pytest.mark.parametrize("name", ["builtin", "module-name", "import", "parameter", "local-later", "comprehension",
+                                  "file-in-function"])
+def test_a_new_text_that_names_a_bound_name_is_no_error(kit_project, name):  # AW2
+    assert mutants(kit_project, "--only", name) == (0, [f"{name}: killed", "mutants: 1; killed by their case: 1"])
+
+
+def test_a_mutant_of_a_file_that_is_not_python_is_not_swept(kit_project):  # AW3
+    assert mutants(kit_project, "--only", "json-mutant") == (0, ["json-mutant: killed", "mutants: 1; killed by their case: 1"])
+
+
+def test_reasons_names_a_failure_at_a_line_that_is_no_assertion(kit_project):  # KR5
+    assert mutants(kit_project, "--reasons", "--only", "label-lower") == (1, [
+        "label-lower: not at its own assertion (exit 1)", "mutants: 1; each at an assertion of its own case: 0"])
+
+
+# decision 88: an exception the test does not name, a declared fall, and the clock confirmed
+
+def test_an_exception_the_helper_does_not_name_is_an_error(kit_project):  # AO11
+    assert mutants(kit_project, "--only", "reader-raises-unnamed") == (1, [
+        "reader-raises-unnamed: error (the case fell by TypeError at evaluation/reader.py)", "mutants: 1; killed by their case: 0"])
+
+
+def test_a_declared_fall_is_killed(kit_project):  # AO12
+    assert mutants(kit_project, "--only", "declared-fall") == (0, ["declared-fall: killed", "mutants: 1; killed by their case: 1"])
+
+
+def test_a_death_by_the_clock_that_the_unmutated_case_repeats_is_an_error(kit_project):  # AC1
+    assert mutants(kit_project, "--only", "makes-slow") == (1, ["makes-slow: error (the clock)", "mutants: 1; killed by their case: 0"])
+
+
+def test_a_death_by_the_clock_that_the_unmutated_case_does_not_repeat_is_killed(kit_project):  # AC2
+    assert mutants(kit_project, "--only", "slow-once") == (0, ["slow-once: killed", "mutants: 1; killed by their case: 1"])
+
+
+def test_reasons_takes_a_declared_fall(kit_project):  # AO13
+    assert mutants(kit_project, "--reasons", "--only", "declared-fall") == (0, [
+        "declared-fall: at its declared fall", "mutants: 1; each at an assertion of its own case: 1"])
+
+
+def test_a_warning_line_is_no_failure_line(kit_project):  # AO14: a mutant whose case warns, killed at its assertion
+    assert mutants(kit_project, "--only", "warns") == (0, ["warns: killed", "mutants: 1; killed by their case: 1"])
+
+
+def test_a_declared_fall_of_a_module_s_class_is_killed(kit_project):  # AO15: the class read whole, past its module's name
+    assert mutants(kit_project, "--only", "raises-qualified") == (0, ["raises-qualified: killed", "mutants: 1; killed by their case: 1"])
