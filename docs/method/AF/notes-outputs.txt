@@ -1,6 +1,6 @@
 # AF's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-28, by `date`: sections 1 to 7 at 06:27, at AF's start, and 1 to 11 at 06:42, with AF's expectation, so that decisions 82 to 86 and the expectation cite them; the close brings the whole outbox again, these keeping their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-28, by `date`: sections 1 to 7 at 06:27, at AF's start; 1 to 11 at 06:42, with AF's expectation; and 1 to 18 at 07:59, with its revision and its split (decision 87), so that the decisions and the two expectations cite them; the close brings the whole outbox again, these keeping their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-start-checks.out: step 0: the session checks on the pinned 76a82dd and the freeze b4382247 (session-checks.sh); the start record
 
@@ -261,3 +261,194 @@ question 5, B instead of A (the list's line kept, a README line): a + b + c + d 
 
 the cases' tables: 76 rows; by section {'A': 11, 'B': 13, 'C': 15, 'D': 9, 'E, F': 4, 'G': 6, 'H': 6, 'I': 9, 'J': 3}; by axis {'N': 43, 'E': 23, 'H': 7, 'A': 3}
 the mutants' table: 57 rows (the row of the validate family counts once)
+
+## 12. generic-red-recount.out: decision 86 recounted by tools/no_red.py's own touched() over P7's and P6's ranges, a line with no reason or a cut one counted as no red, red-ci.txt with no line (generic_red_recount.py); decision 86's note and the expectation's revision
+
+P7 (cb836de..76a82dd; records red.txt, red-fixes.txt): a record with no line: none
+  the records' lines by reason: {'assertion': 75, 'no reason': 5, 'cut': 2, 'other': 61}; functions with a line 136, with a line by AssertionError 74, only by another reason, a cut one or none 62
+  tests new or changed: 142; with no red by decision 86: 70; of those a mutant names 54 (39 had a generic red: their mutants meet --reasons for the first time); none names 16
+    no mutant: tests/test_git_view.py::test_the_trailers_are_read_outside_any_repository_with_no_configuration
+    no mutant: tests/test_history.py::test_a_blob_kept_across_fifty_commits_counts_once
+    no mutant: tests/test_history.py::test_a_clean_history_is_clean
+    no mutant: tests/test_history.py::test_a_file_deleted_later_is_still_read
+    no mutant: tests/test_history.py::test_a_link_s_target_is_read_as_its_content
+    no mutant: tests/test_history.py::test_a_missing_tree_is_a_git_error
+    no mutant: tests/test_history.py::test_a_path_that_is_not_utf8_prints_on_one_line
+    no mutant: tests/test_history.py::test_a_repository_with_no_commit_is_clean
+    no mutant: tests/test_history.py::test_a_term_in_a_tag_s_message_is_found
+    no mutant: tests/test_history.py::test_an_old_trailer_off_the_list_is_found
+    no mutant: tests/test_history.py::test_each_pair_a_history_brought_is_read_once
+    no mutant: tests/test_history.py::test_no_identities_list_is_a_configuration_error
+    no mutant: tests/test_history.py::test_no_private_terms_wins_over_required
+    no mutant: tests/test_history.py::test_not_a_repository
+    no mutant: tests/test_history.py::test_the_trap_in_an_old_commit_ends_in_review
+    no mutant: tests/test_no_red.py::test_the_red_record_s_failures_by_function
+P6 (75cc3a1..cb836de; records red.txt, red-fixes.txt, red-class.txt, red-ci.txt): a record with no line: red-ci.txt
+  the records' lines by reason: {'assertion': 1, 'no reason': 88, 'cut': 49, 'other': 14}; functions with a line 107, with a line by AssertionError 1, only by another reason, a cut one or none 106
+  tests new or changed: 125; with no red by decision 86: 124; of those a mutant names 87 (71 had a generic red: their mutants meet --reasons for the first time); none names 37
+    no mutant: tests/test_counts.py::test_the_tags_places_are_counted_apart
+    no mutant: tests/test_errors.py::test_a_malformed_file_never_ends_in_a_traceback
+    no mutant: tests/test_identities.py::test_a_clean_message_passes
+    no mutant: tests/test_identities.py::test_a_latin_1_message_is_read
+    no mutant: tests/test_identities.py::test_a_list_line_git_would_write_otherwise_never_matches
+    no mutant: tests/test_identities.py::test_a_listed_author_and_committer_pass
+    no mutant: tests/test_identities.py::test_a_listed_trailer_after_a_line_of_hyphens_passes
+    no mutant: tests/test_identities.py::test_an_exception_never_lifts_a_term_in_the_commit_mode
+    no mutant: tests/test_identities.py::test_claudes_four_pairs_pass_as_trailers
+    no mutant: tests/test_identities.py::test_lines_count_at_newlines_only
+    no mutant: tests/test_identities.py::test_the_commit_that_adds_a_models_pair_passes
+    no mutant: tests/test_identities.py::test_the_scan_mode_reads_no_identity
+    no mutant: tests/test_identities.py::test_the_sessions_attribution_trailer_passes
+    no mutant: tests/test_install.py::test_a_commit_and_a_push_go_through_the_hooks
+    no mutant: tests/test_install.py::test_a_commit_from_a_linked_worktree_runs_the_kit
+    no mutant: tests/test_install.py::test_a_repository_with_no_identities_list_is_refused
+    no mutant: tests/test_install.py::test_an_amend_keeps_its_author_and_a_reset_takes_the_listed_one
+    no mutant: tests/test_install.py::test_an_author_flag_off_the_list_is_refused
+    no mutant: tests/test_install.py::test_commit_all_reads_the_change_not_staged
+    no mutant: tests/test_install.py::test_commit_of_a_path_reads_that_path_only
+    no mutant: tests/test_install.py::test_each_hook_says_it_checks_nothing_yet
+    no mutant: tests/test_install.py::test_the_mark_holds_whatever_the_rules
+    no mutant: tests/test_lists.py::test_crlf_line_ends_are_read_as_line_feeds
+    no mutant: tests/test_rules.py::test_a_url_password_that_is_an_expression_passes
+    no mutant: tests/test_terms.py::test_a_run_with_no_flag_finds_no_list_in_the_suite
+    no mutant: tests/test_terms.py::test_a_term_in_a_content_blocks
+    no mutant: tests/test_terms.py::test_a_term_in_a_path_blocks
+    no mutant: tests/test_terms.py::test_a_term_in_the_message_blocks
+    no mutant: tests/test_terms.py::test_a_term_is_never_printed
+    no mutant: tests/test_terms.py::test_nfc_and_nfd_match_in_the_message
+    no mutant: tests/test_terms.py::test_no_configuration_leaves_the_list_optional
+    no mutant: tests/test_terms.py::test_required_with_a_list_present
+    no mutant: tests/test_terms.py::test_the_terms_rule_ends_at_the_engines_size
+    no mutant: tests/test_terms.py::test_the_terms_rule_ends_on_hostile_lines
+    no mutant: tests/test_terms.py::test_the_terms_rule_is_linear_in_its_hits
+    no mutant: tests/test_tools.py::test_reasons_names_a_kill_at_its_own_assertion
+    no mutant: tests/test_tools.py::test_reasons_refuses_an_id_not_on_the_list
+
+## 13. af-case-count-2.out: AF revised expectation: its rows by section, axis and the column Before, its no red rows each named by a mutant, its mutants rows (af_case_count_2.py); the expectation
+
+the cases' tables: 101 rows; by section {'A': 17, 'B': 14, 'C': 22, 'D': 11, 'E, F': 3, 'G': 15, 'H': 6, 'I': 10, 'J': 3}; by axis {'N': 63, 'E': 28, 'H': 7, 'A': 3}; by the column Before {'red': 55, 'no red': 33, 'unchanged': 13}
+the no red rows (33): AO3, AO4, AO7, AO10, AW2, AW3, KR5, CF7, AB8, AB10, AB11, AP9b, AP13, AP14, AI6, AI7, AI9b, AT1, AS1, AS2, AM1, AR1, AN4, AN5, AK3b, AK4, AK5, AK7, AK8, AK9, AV1 to AV9, AV11, C4
+no red rows named by no mutant: 0
+the mutants' table: 107 rows (the validate family's row counts once)
+
+## 14. size-estimate-3.out: AF revised expectation: the size by item with the fifteen swaps, in decision 32 unit, an estimate, and 1.5 times the top (size_estimate_3.py); the expectation, decision 82 and the PLAN row
+
+A. the mutants' instrument: 361 to 646 lines (estimate)
+    the observer (run and search wrappers), the first check observed, the per-run limit: code: 55 to 110
+    the verdict's failure line read, the notes by class and place, the field declared: code: 45 to 90
+    the sweep by the new text's difference: code: 25 to 50
+    their tests (AO1 to AO10, AW1 to AW3, KR5, CF7): 190 to 350
+    the two mutants rewritten, config-after-search rewritten (list lines): 6 to 6
+    the item's mutants, about 20: 40 to 40
+B. the cases' build and its read-back: 236 to 401 lines (estimate)
+    the build, the encoding rule, the read-back with the tag's name: code: 70 to 125
+    its tests (AB1 to AB11, AB5b): 140 to 250
+    its mutants, about 13: 26 to 26
+C. P9's run (decision 84, with the swaps): 376 to 626 lines (estimate)
+    two phases, the outcomes and their order, the reason first, the summary's grammar, the group killed: code: 120 to 220
+    its tests, with stand-in kits (AP1 to AP16): 200 to 350
+    its mutants, about 28: 56 to 56
+D. the identity (decision 85, with the swaps): 153 to 268 lines (estimate)
+    recorded(), the refusal, undated and the trailer's trim by Git's rule; the reader's shape: code: 25 to 50
+    its tests (AI1 to AI9b, the table from Git): 100 to 190
+    its mutants, about 14: 28 to 28
+E, F. the reader's raw errors, the clean set's tag: 56 to 106 lines (estimate)
+    code: 10 to 20
+    tests (AE1, AE2, AT1): 40 to 80
+    mutants, 3: 6 to 6
+G. the product's missing proofs: 122 to 242 lines (estimate)
+    the leak's and the whole-repository mode's mutants, 11: 22 to 22
+    tests that a mutant may need, AS1, AS2, AM1, AR1: 90 to 210
+    their mutants, 5: 10 to 10
+H. the generic red (decision 86, recounted): 166 to 431 lines (estimate)
+    tools/no_red.py's rule: code: 10 to 25
+    its tests (AN1 to AN5): 40 to 80
+    its mutants, 5: 10 to 10
+    the one-time check: a mutant for each of the 53 tests: 106 to 106
+    tests rewritten where such a mutant survives (estimate): 0 to 150
+    the 110 tests' mutants that die elsewhere under --reasons, rewritten (estimate): 0 to 60
+I. the keys' separators: 73 to 123 lines (estimate)
+    code: 3 to 8
+    tests (AK1 to AK9, AK3b): 50 to 95
+    mutants, 10: 20 to 20
+J. the triage's 3.1 on the reader and the runner: 82 to 132 lines (estimate)
+    validate's cases, the date, C4: 60 to 110
+    their mutants, 11: 22 to 22
+the 668's own findings: rewritten or declared (estimate): 0 to 80 lines (estimate)
+    list lines: 0 to 80
+the whole: 1625 to 3055 lines (estimate); 1.5 times the top: 4582; against the expectation's first version, 928 to 1,888 and 2,832
+
+## 15. size-split.out: question (d): the size of AF split in two (before P8 and before P9 freeze) and of decision 86 part for P6, from size_estimate_3 ITEMS (size_split.py); the answer's decision and the PLAN rows
+
+A. the mutants' instrument: 361 to 646 lines (estimate)
+    the observer (run and search wrappers), the first check observed, the per-run limit: code: 55 to 110
+    the verdict's failure line read, the notes by class and place, the field declared: code: 45 to 90
+    the sweep by the new text's difference: code: 25 to 50
+    their tests (AO1 to AO10, AW1 to AW3, KR5, CF7): 190 to 350
+    the two mutants rewritten, config-after-search rewritten (list lines): 6 to 6
+    the item's mutants, about 20: 40 to 40
+B. the cases' build and its read-back: 236 to 401 lines (estimate)
+    the build, the encoding rule, the read-back with the tag's name: code: 70 to 125
+    its tests (AB1 to AB11, AB5b): 140 to 250
+    its mutants, about 13: 26 to 26
+C. P9's run (decision 84, with the swaps): 376 to 626 lines (estimate)
+    two phases, the outcomes and their order, the reason first, the summary's grammar, the group killed: code: 120 to 220
+    its tests, with stand-in kits (AP1 to AP16): 200 to 350
+    its mutants, about 28: 56 to 56
+D. the identity (decision 85, with the swaps): 153 to 268 lines (estimate)
+    recorded(), the refusal, undated and the trailer's trim by Git's rule; the reader's shape: code: 25 to 50
+    its tests (AI1 to AI9b, the table from Git): 100 to 190
+    its mutants, about 14: 28 to 28
+E, F. the reader's raw errors, the clean set's tag: 56 to 106 lines (estimate)
+    code: 10 to 20
+    tests (AE1, AE2, AT1): 40 to 80
+    mutants, 3: 6 to 6
+G. the product's missing proofs: 122 to 242 lines (estimate)
+    the leak's and the whole-repository mode's mutants, 11: 22 to 22
+    tests that a mutant may need, AS1, AS2, AM1, AR1: 90 to 210
+    their mutants, 5: 10 to 10
+H. the generic red (decision 86, recounted): 166 to 431 lines (estimate)
+    tools/no_red.py's rule: code: 10 to 25
+    its tests (AN1 to AN5): 40 to 80
+    its mutants, 5: 10 to 10
+    the one-time check: a mutant for each of the 53 tests: 106 to 106
+    tests rewritten where such a mutant survives (estimate): 0 to 150
+    the 110 tests' mutants that die elsewhere under --reasons, rewritten (estimate): 0 to 60
+I. the keys' separators: 73 to 123 lines (estimate)
+    code: 3 to 8
+    tests (AK1 to AK9, AK3b): 50 to 95
+    mutants, 10: 20 to 20
+J. the triage's 3.1 on the reader and the runner: 82 to 132 lines (estimate)
+    validate's cases, the date, C4: 60 to 110
+    their mutants, 11: 22 to 22
+the 668's own findings: rewritten or declared (estimate): 0 to 80 lines (estimate)
+    list lines: 0 to 80
+the whole: 1625 to 3055 lines (estimate); 1.5 times the top: 4582; against the expectation's first version, 928 to 1,888 and 2,832
+the parts: {'A': (361, 646), 'B': (236, 401), 'C': (376, 626), 'D': (153, 268), 'E, F': (56, 106), 'G': (122, 242), 'H': (166, 431), 'I': (73, 123), 'J': (82, 132), '668': (0, 80), 'D-reader': (24, 39), 'D-kit': (129, 229)}
+one step, all: A + B + C + D + E, F + G + H + I + J + 668 = 1625 to 3055 lines (estimate); 1.5 times the top 4582; top within 1,888: no
+split, AF (before P8: the instrument, the build, P9's run, the reader): A + B + C + E, F + D-reader = 1053 to 1818 lines (estimate); 1.5 times the top 2727; top within 1,888: yes
+split, AF2 (after P8, before P9's freeze: the kit's identity, the keys, the product's proofs, the generic red, 3.1, the 668's): D-kit + G + H + I + J + 668 = 572 to 1237 lines (estimate); 1.5 times the top 1855; top within 1,888: yes
+decision 86's part for P6 (37 of the 53 tests, 71 of the 110 reasons, a share of H's parts): 74 to 218 lines (estimate)
+split, AF2 with P6's range moved to P9: D-kit + G + H-without-P6 + I + J + 668 = 498 to 1019 lines (estimate); 1.5 times the top 1528; top within 1,888: yes
+
+## 16. size-af-af2.out: the owner's answers (a) to (d): AF's and AF2's sizes, (b) in AF, no_red's rule against AF's top of 1,888 (size_af_af2.py); decision 87, the PLAN rows and the two expectations
+
+the parts: {'A': (361, 646), 'B': (236, 401), 'C': (376, 626), 'E, F': (56, 106), 'D-reader': (24, 39), 'b': (20, 40), 'H-rule': (60, 115), 'H-once': (106, 316), 'D-kit': (129, 229), 'G': (122, 242), 'I': (73, 123), 'J': (82, 132), '668': (0, 80)}
+AF without no_red's rule: A + B + C + E, F + D-reader + b = 1073 to 1858; the slack to 1,888: 30
+no_red's rule (H's tool, its tests, its mutants): 60 to 115; fits AF's top of 1,888: no
+AF: A + B + C + E, F + D-reader + b = 1073 to 1858 lines (estimate); 1.5 times the top: 2787
+AF2: D-kit + G + I + J + 668 + H-once + H-rule = 572 to 1237 lines (estimate); 1.5 times the top: 1855
+
+## 17. af-case-count-af.out: AF expectation after the split (decision 87): its rows by section, axis and the column Before, its no red rows each named by a mutant, its mutants rows (af_case_count_2.py); the expectation
+
+the cases' tables: 59 rows; by section {'A': 17, 'B': 14, 'C': 23, 'D': 2, 'E, F': 3}; by axis {'N': 36, 'E': 17, 'H': 4, 'A': 2}; by the column Before {'red': 41, 'no red': 16, 'unchanged': 2}
+the no red rows (16): AO3, AO4, AO7, AO10, AW2, AW3, KR5, CF7, AB8, AB10, AB11, AP9b, AP13, AP14, AI9b, AT1
+no red rows named by no mutant: 0
+the mutants' table: 66 rows (the validate family's row counts once)
+
+## 18. af-case-count-af2.out: AF2 expectation, drafted at the split (decision 87): the same count (af_case_count_2.py); AF2 expectation
+
+the cases' tables: 43 rows; by section {'D': 9, 'G': 15, 'H': 6, 'I': 10, 'J': 3}; by axis {'N': 28, 'E': 11, 'H': 3, 'A': 1}; by the column Before {'red': 15, 'no red': 17, 'unchanged': 11}
+the no red rows (17): AI6, AI7, AS1, AS2, AM1, AR1, AN4, AN5, AK3b, AK4, AK5, AK7, AK8, AK9, AV1 to AV9, AV11, C4
+no red rows named by no mutant: 0
+the mutants' table: 42 rows (the validate family's row counts once)

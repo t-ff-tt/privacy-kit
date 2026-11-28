@@ -11,9 +11,10 @@
 
 ## The next step
 
-1. **AF** (decisions 82 to 86): the red run, the green, the acceptance and the close of [method/expectations/AF.md](method/expectations/AF.md), 928 to 1,888 lines (estimate), its ceiling 2,832.
+1. **AF** (decisions 82 to 87): the red run, the green, the acceptance and the close of [method/expectations/AF.md](method/expectations/AF.md), 1,073 to 1,858 lines (estimate), its ceiling 2,787; before P8, decision 87, (3)'s check of the two sets.
 2. **P8:** the baseline, gitleaks v8.30.1, on the generated sets (PLAN.md, 2.12; decision 15), with the owner's ok for its binary; the numbers its records write come through the outbox (decision 80), and its checker tells whether the class is closed. P7 to P10 ended by 2026-12-05 (decision 71); with AF the date yields some days, the new one from the projection at AF's close (decision 82).
-3. **The open items**, each with the trigger and the proposed fix:
+3. **AF2** (decision 87): after P8, before P9's freeze, [method/expectations/AF2.md](method/expectations/AF2.md), 572 to 1,237 lines (estimate), its ceiling 1,855.
+4. **The open items**, each with the trigger and the proposed fix:
    - **The marks' removal** (decision 50): done at P7, the pre-push's mark out, PM21 its test that the hook blocks with no rule; P9's freeze checks that none is left.
    - **A checker's estimate** (decision 34, its note of 2026-11-25): the line by the bytes its brief lists times the median of the checkers' measured ratios; the blind reviewer's stays the line, which P6's reviewer, the first on Fable 5.2, passed at 1.10 times its top, and P7's at 1.12 (decision 34, its note of 2026-11-28); P7's session checker used 0.97 times its own ([method/P7/checker-launch.txt](method/P7/checker-launch.txt)).
    - **The pin at each close** (decision 48): P7's is its close's (2), `76a82dd` ([method/P7/notes-outputs.txt](method/P7/notes-outputs.txt), 16); the kit's code has not changed since.

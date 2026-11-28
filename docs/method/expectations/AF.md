@@ -1,39 +1,41 @@
-# AF: the audit's fixes
+# AF: the audit's fixes, before P8
 
-**The price of the worst case without this piece** ([AGENTS.md](../../../AGENTS.md), 1; decision 45): without AF, the README's count of mutants killed holds mutants that only crashed the kit, a proof false by construction; P9's single blind run builds each case by `git add --all`, which on this machine leaves out in silence a path the home's ignore file names and lets a case's own attributes rewrite its bytes, so a case would be measured on files it does not hold, once, with no second reading; a tag's review line or a raw error stops that run midway; a line of `.privacy-kit/identities` that Git records otherwise blocks its author with no word of why; and a key written `api-key` passes. AF's ceiling, 2,832 lines and 2 sessions (below), is spent before P8 measures with the runner and before P9 freezes the code.
+**The price of the worst case without this piece** ([AGENTS.md](../../../AGENTS.md), 1; decision 45): without AF, the README's count of mutants killed holds mutants that only crashed the kit or its harness, a proof false by construction; P9's single blind run builds each case by `git add --all`, which on this machine leaves out in silence a path the home's ignore file names and lets a case's own attributes rewrite its bytes, so a case would be measured on files it does not hold, once, with no second reading; a tag's review line or a raw error stops that run midway; a line of `.privacy-kit/identities` that Git records otherwise blocks its author with no word of why; and a key written `api-key` passes. AF's ceiling (below) is spent before P8 measures with the runner and before P9 freezes the code.
 
-*Written on 2026-11-28, from 06:37, by `date`, before any of its code ([AGENTS.md](../../../AGENTS.md), 3.1). The step is the row AF of [PLAN.md](../../PLAN.md), 3 (decision 82): the audit's triage's section 6 whole, with the owner's answers at AF's start, decisions 82 to 86. The start record is [AF/notes-outputs.txt](../AF/notes-outputs.txt), sections 1 to 4 and 7 (the session's checks, the credential, the previous session's points and tokens, the CI's last run), and the numbers this expectation cites are its sections 5 to 10.*
+*Written on 2026-11-28, from 06:37, by `date`, before any of its code ([AGENTS.md](../../../AGENTS.md), 3.1); the first version is `f68084e`. The step is the row AF of [PLAN.md](../../PLAN.md), 3 (decision 82): the audit's triage's section 6 whole, with the owner's answers at AF's start, decisions 82 to 86. The start record is [AF/notes-outputs.txt](../AF/notes-outputs.txt), sections 1 to 4 and 7 (the session's checks, the credential, the previous session's points and tokens, the CI's last run); the numbers this expectation cites are its other sections.*
+
+*Revised on 2026-11-28, from 07:29, by `date`, before any code and before the red run, after the owner's reading with an independent check (three readers and a skeptic, each point checked in the code at `f68084e`), with its fifteen swaps: the observer reads also a crash that reaches the test, and Stop, by where it was born, with a death a mutant declares (A); the sweep by the new text's difference; the first check of the suite in an observed copy; a limit per run in the mutants' tool and the harness's group killed; the tests with no red listed by a script from the column "Before"; decision 86 recounted by `tools/no_red.py`'s own `touched()`; every exception of a case's build not measured; a mutant for each class of decision 84, with the calls one by one and a tag built in phase 1; the outcomes' order and the review lines read by their reason first; Git's trimming alone in the kit's identity reading; the read-back's message, tag message and tag name; the outcomes' mutant that is not equivalent; and no parametrized function that mixes ids with and without a red.*
+
+*Split on 2026-11-28, at 07:57, by `date`, by decision 87, before any code: this file holds AF's part, what P8's measure and P9's harness need; the rest of the revised expectation, every row moved whole by its id, is AF2's, [AF2.md](AF2.md), after P8 and before P9's freeze. The owner's answers (a) to (c) are decision 86's and 84's notes of this time and decision 87.*
 
 ## What changes, and why
 
-- **A. The mutants' instrument** (`tools/mutants.py`, `tools/mutants.json`; the triage's 1.1). A mutant counts as killed only when its case fails and the kit did not stop by an unexpected error on the way. Two ways tell it: before a mutant runs, its new text is swept for a name the module does not define (the two found, `content-line-raw-path` and `word-every-label`, are of that shape); and, while it runs, an observer appended to the throwaway copy's `src/privacy_kit/cli.py` and `src/privacy_kit/engine.py` notes every error that escapes a mode (the root handler's, decision 69, Git's included) and every search that fails in the engine's child. A note in the mutated run that the unmutated run of the same case does not make turns "killed" into "error". The two mutants are rewritten to their intent; `config-after-search` is rewritten so that it changes the order alone, and CF7 is given the mark that tells a search happened; KR5 is added.
-- **B. The cases' build** (`evaluation/reader.py`, `evaluation/runner.py`; the triage's 1.2; decision 82, (b)): one function builds a case's repository for both: each file by `git hash-object -w --no-filters`, the index by `git update-index --add --cacheinfo`, so that no exclude and no attribute, the user's or the case's own, applies; then, for the reader, the commit by `git write-tree` and `git commit-tree`, and the tag as today; and, after every build, the read-back of what Git recorded (the index's or the tree's paths and bytes, the author and the committer as `git var` gives them, the commit's and the tag's objects), compared byte by byte with the case, refused otherwise with the reader's error, naming the field and never the value.
-- **C. P9's run** (`evaluation/runner.py`, `evaluation/reader.py`; decision 84): `run_places` in two phases, chained: every case built and read back first; then the kit on each built case. A case decided without the kit is "not measured", with its class; what depends on the kit's output is an outcome of its own, which `same()` never equals to an expected one. The reader's `load` refuses a case by its field and reads on.
-- **D. The identity** (`src/privacy_kit/identities.py`, `evaluation/reader.py`; decision 85): the kit reads a list's line by the last ` <` and the final `>`, and refuses, exit 4, a line whose name or e-mail Git would record otherwise, by one function that follows Git byte by byte; the reader splits an identity by the same shape, judging no character.
+- **A. The mutants' instrument** (`tools/mutants.py`, `tools/mutants.json`; the triage's 1.1). A mutant counts as killed only when its case fails at one of its test's assertions and nothing died on the way that the unmutated run does not die of, beyond what the mutant declares. Three ways tell it. Before a mutant runs, its new text is swept for a name it adds that the module does not bind. While it runs: an observer appended to the throwaway copy's `src/privacy_kit/cli.py` and `src/privacy_kit/engine.py` notes each error that escapes a mode, `Stop` included, by its class and the module and function where it was raised, never its message, and each search that fails in the engine's child; and the case's own failure line, read with `--tb=line` as `--reasons` already reads it, must be an assertion of its test (an `AssertionError`, or pytest's `Failed`). A note or a failure line that the unmutated run of the same case does not give, and that the mutant does not declare in a new field of the list, `declared`, turns "killed" into "error"; a declared death that does not happen is an error too. Each pytest run of the tool has a limit, past which the mutant is an error, never killed. The two mutants found are rewritten to their intent; `config-after-search` is rewritten so that it changes the order alone, and CF7 is given the mark that tells a search happened; KR5 is added.
+- **B. The cases' build** (`evaluation/reader.py`, `evaluation/runner.py`; the triage's 1.2; decision 82, (b)): one function builds a case's repository for both: each file by `git hash-object -w --no-filters`, the index by `git update-index --add --cacheinfo`, so that no exclude and no attribute, the user's or the case's own, applies; then, for the reader, the commit by `git write-tree` and `git commit-tree`, and the tag; and, after every build, the read-back of what Git recorded (the index's or the tree's paths and bytes, the author and the committer as `git var` gives them, the commit's and the tag's objects, the tag's name in its object and its ref), compared byte by byte with the case, refused otherwise with the reader's error, naming the field and never the value. Every text of a case is turned into bytes by one rule, the paths': UTF-8, with a byte that was not UTF-8 kept as it came (`surrogateescape`); a text that does not turn is a build's error of its field.
+- **C. P9's run** (`evaluation/runner.py`, `evaluation/reader.py`; decision 84): `run_places` in two phases, chained: every case built and read back first, its tag included; then the kit on each built case. A case decided without the kit is "not measured", with its class; what depends on the kit's output is an outcome of its own, which `same()` never equals to an expected one; when a case meets several, one order decides. The reader's `load` refuses a case by its field, its id included, and reads on. A generator's `build()` that raises on one case makes that case "not measured", `generator: <class>`, and the read goes on (decision 84, its note of 07:57).
+- **D. An identity's shape in the reader** (`evaluation/reader.py`; decision 85, (2)): the reader splits an identity by the last ` <` and the final `>` alone, judging no character; the read-back against Git decides (B). The kit's own reading of a list's line is AF2's.
 - **E. The reader's raw errors** (the triage's 2.1): a generator's wrapper that exits 0 with nothing written, and an unhashable rule or place, become the reader's own errors.
-- **F. The clean set's zero for the push and the tag** (the triage's 2.1, P7-6): clean cases with a tag, through the runner's push mode, and PLAN.md, 3's sentence narrowed to what the clean set holds.
-- **G. The product's missing proofs** (the triage's 2.2): the leak's mutants (PT16, PT1 to PT3, ID4, ID5, G13); the span of the password and of the URL; the message mode with the required list missing; the whole-repository mode's pairs read once (`src/privacy_kit/cli.py`, line 431), with a case that brings one pair twice.
-- **H. The generic red** (`tools/no_red.py`; decision 86): a red line proves its test only when its reason is `AssertionError`, whole; then, once, P7's and P6's tests with only a generic red, each with a mutant at its own assertion or out with its reason.
-- **I. The keys' separators** (`src/privacy_kit/rules.py`; decision 83).
-- **J. The triage's 3.1 on the reader and the runner**: `validate`'s rules with no case; the commit's fixed date; `same()`'s C4, rewritten so that it can fail by its own rule; and the reasons why `--template=` and `GIT_CONFIG_NOSYSTEM` keep no mutant.
+- **F. The clean set's zero for the push and the tag** (the triage's 2.1, P7-6): clean cases with a tag, through the runner's push mode; and PLAN.md, 3's sentence narrowed to the places the clean set holds, the tag's by these cases.
+
+AF2's, by decision 87: the kit's reading of an identity, the product's missing proofs, the generic red's rule and its one-time check, the keys' separators, the triage's 3.1 on the reader and the runner, and the whole list's own findings ([AF2.md](AF2.md)).
 
 What does not change: the frozen files of `evaluation/` (`clean.py`, `digits.py`, `filler.py`, `masked.py`, `planted.py`; their sha256 file), the engine's search and its limits, the exit codes, the exceptions list's format, the installer's hook text, the CI's workflow, the reserve (unread), and the files' runner, `run`, which stays as it is and out of P9 (decision 84, (1)).
 
 ## The piece and its model
 
-- **What it promises:** a mutant counted killed only when its case fails by what it checks; a case of the blind reserve measured only on what Git recorded, byte for byte the case, its build and its reading by one rule; P9's run whole, its not measured cases counted apart and its kit's answers never out of the score (decision 84); a list's line the kit can never match refused, with its line's number; the compound keys caught in every separator (decision 83).
-- **What it protects against:** a proof false by construction (a crash counted as a kill; a red that proves only that a subcommand was missing); a silent error of the harness in the single blind run; an author blocked with no word of why; a key written with a hyphen or a dot, leaked.
-- **What stays out:** P9's own script, its sentinel case and its harness's sha256 (P9, by decision 84's rule); P9's pre-flight's measures of the reserve's generator; the files' runner; Git's other levers on a case's build beyond the ones measured (the red decides each one this expectation names); a mutant's death through a configuration error the kit means (`Stop`), which is the rule's own answer.
+- **What it promises:** a mutant counted killed only when its case fails at its own assertions, by no death the unmutated run does not have and the mutant does not declare; a case of the blind reserve measured only on what Git recorded, byte for byte the case, its build and its reading by one rule; P9's run whole, its not measured cases counted apart and its kit's answers never out of the score (decision 84).
+- **What it protects against:** a proof false by construction (a crash counted as a kill); a silent error of the harness in the single blind run.
+- **What stays out:** P9's own script, its sentinel case and its harness's sha256 (P9, by decision 84's rule); P9's pre-flight's measures of the reserve's generator; the files' runner; a tool of the method run by a test as a process of its own (`tools/citations.py`, `tools/ci_steps.py`), whose death the observer does not see and whose failure line is the test's own: its mutants keep the reading of today, and the citations' mutant that dies in a `KeyError` (the triage's 3.1) goes to the cleanup before P9's freeze; Git's other levers on a case's build beyond the ones measured. And AF2's parts (decision 87).
 
 ### The design, where the plan leaves room
 
-- **The observer.** `tools/mutants.py` appends, to the copy's `src/privacy_kit/cli.py`, a wrapper of `run` that writes the class of any error but `Stop` to `.mutant-observed`, at the copy's root, found from the file's own place, and re-raises it; and, to `src/privacy_kit/engine.py`, a wrapper of `Engine.search` that writes `failed` when a search fails. Appended after the mutant is applied, it never meets a mutant's excerpt; it lives only in the copy, and the copy's file is no file of the kit's (`own_files` reads the copy's list). A mutated run whose case exits 1 and leaves a note that the unmutated run of the same case, observed the same way, does not leave, is "error (the kit stopped by an unexpected error: <class>)"; `--reasons` says "not at its own assertion" for it. The unmutated run is made only when the mutated one leaves a note.
-- **The sweep.** Before a `.py` mutant runs: its mutated module's symbol table; a name read in a function's scope as a global that the module does not bind and the builtins do not hold is "error (its new text names an undefined name)", with no run.
-- **The build.** `reader.build(case, folder)`: a new repository (`git init -q --template= -b main`, the caller's `GIT_*` dropped, the global configuration nulled, the system's off, as today); each file's blob by `git hash-object -w --no-filters --stdin`, the index by `git update-index --add --cacheinfo 100644,<blob>,<path>`; the identities list's default line as today; then the read-back: `git ls-files -s -z` gives exactly the case's paths, each blob's bytes (`git cat-file blob`) the case's bytes, and `git var GIT_AUTHOR_IDENT` and `GIT_COMMITTER_IDENT`, with the case's identity in the environment, the case's pair. `reader.commit` builds, then `git write-tree`, `git commit-tree -F -` with the fixed date and `git update-ref`, then the tag by `git tag -a --cleanup=verbatim -F -` as today; and reads back the commit's object (its author's and committer's pairs, its message's bytes) and the tag's (its tagger's pair, its message's bytes). A difference is `reader.NotFaithful("<field>")`: the field (`paths`, `bytes of file <n>`, `author`, `committer`, `message`, `tagger`, `tag message`), never a value. A Git command that fails in a build is `reader.BuildError("<step>")`. `run_places` takes the build and runs the kit on its index, as today.
-- **The outcomes of the places' run.** Phase 1 gives each case its build or `{"outcome": "not_measured", "why": <class>}`, the classes `interface: <field>`, `recorded otherwise: <field>` and `build: <step>`; phase 2 runs the kit on the built ones only. Each of the case's calls (the commit mode, the message mode and, for a tag, the push mode) is read: an exit outside 0, 1 and 3 in any is `{"outcome": "stopped"}` for the whole case; a line the runner does not read, `{"outcome": "unread"}`; a shown path that matches no file or two, `{"outcome": "unread path"}` (until the item before P9 finds a file by its position); a summary line that disagrees with the exit code or with the lines read (`kit: clean` with any finding, `kit: blocked: <n> findings` against another count, no summary at all), `{"outcome": "incoherent"}`; a review by the engine's time or failure, `{"outcome": "time"}`; the case's calls past 120 s together, `{"outcome": "harness time"}`. A message's or a tag's review joins the case's review with no file, a finding winning over it (2.4). `same()` is false for every outcome but `pass`, `review` and `block`.
-- **The identity.** The kit's `identities.recorded(name_or_email)`: the text with Git's stripped characters taken off its two ends (each character up to the space, and `,`, `:`, `;`, `<`, `>`, `"`, `\` and `'`) and `<`, `>` and the line feed taken out of its middle; a line is an identity when it ends in `>`, holds ` <`, its name and e-mail are each non-empty and each equal to its `recorded` form; else `line <n> is not as Git records it: <the rule>`, exit 4. The reader's `identity` and `person` split by the last ` <` and the final `>` alone.
-- **The keys.** `KEYS` keeps its words; the compound ones are written with a separator class, `[-_.]?`, between their words (`api`, `key`; `secret`, `key`; `aws`, `secret`, `access`, `key`; `client`, `secret`); the rest of the pattern stays.
-- **The generic red.** `tools/no_red.py` reads a red line's reason after ` - `; only `AssertionError`, whole, makes a red; the red records from AF on are written with a line wide enough that pytest cuts no reason (`COLUMNS=500`).
+- **The observer.** `tools/mutants.py` appends, to the copy's `src/privacy_kit/cli.py`, a wrapper of `run` that writes, for any exception that escapes it, `Stop` included, a note `<class> at <module>.<function>`, the function where it was raised, read from its traceback's last frame, never its message, to `.mutant-observed` at the copy's root, found from the file's own place, and re-raises it; and, to `src/privacy_kit/engine.py`, a wrapper of `Engine.search` that writes `failed search` when a search fails. Appended after the mutant is applied and after the sweep, it never meets a mutant's excerpt; it lives only in the copy, and the copy's file is no file of the kit's (`own_files` reads the copy's list). The tool's first check, that the suite passes unmutated, runs in a copy with the observer, the same form as every run it judges.
+- **The verdict.** A mutant's case runs with `--assert=plain --tb=line`; its failure lines are read as `--reasons` reads them. With exit 1, the mutant is "killed" when every failure line is an `AssertionError` or pytest's `Failed` of its own test file, and the notes and the failure lines that the unmutated run of the same case does not give (made only when the mutated one gives any) are exactly the ones the mutant declares; else "error (<what>)": "the kit stopped: `<note>`", "the case fell by `<class>` at `<file>`", "a declared death did not happen". The list's new field, `declared`, holds the notes a mutant's intended death leaves (a mutant whose purpose is the error that escapes, the search that fails, or a refusal by `Stop`, as `git-var-traceback`, `toml-deep-uncaught`, `exceptions-deep-crash`, `scan-list-unnamed`, `engine-no-restart` and the identity's `identity-crud-*`); a mutant with no field declares none. `--reasons` gives the same judgement. Each pytest run of the tool has a limit (300 s a case, 1,800 s the whole suite), and a run past it is "error (past its limit)".
+- **The sweep.** Before the observer is appended: the names read as globals in the mutated module's functions that the module does not bind and the builtins do not hold, minus the same names of the unmutated module; a name left is "error (its new text names an undefined name: <name>)", with no run. So `__file__` read in a function, which the module does not bind by its symbol table, stays out unless the new text adds it.
+- **The build.** `reader.build(case, folder)`: a new repository (`git init -q --template= -b main`, the caller's `GIT_*` dropped, the global configuration nulled, the system's off, as today); every text turned into bytes by the paths' rule; each file's blob by `git hash-object -w --no-filters --stdin`, the index by `git update-index --add --cacheinfo 100644,<blob>,<path>`; the identities list's default line as today; then the read-back: `git ls-files -s -z` gives exactly the case's paths, each blob's bytes (`git cat-file blob`) the case's bytes, and `git var GIT_AUTHOR_IDENT` and `GIT_COMMITTER_IDENT`, with the case's identity in the environment, the case's pair. `reader.commit` builds, then `git write-tree`, `git commit-tree -F -` with the fixed date and `git update-ref`, then the tag by `git tag -a --cleanup=verbatim -F -`; and reads back the commit's object (its author's and committer's pairs, its message's bytes) and the tag's (its tagger's pair, its message's bytes, its `tag` header) and the ref `refs/tags/<name>`. A difference is `reader.NotFaithful("<field>")`: the field (`paths`, `bytes of file <n>`, `author`, `committer`, `message`, `tagger`, `tag message`, `tag name`), never a value. Any other exception of a build is `reader.BuildError("<step>")`. `run_places` takes the build and runs the kit on its index, as today.
+- **The outcomes of the places' run.** Phase 1 gives each case its build, its tag's commit and its revisions resolved, or `{"outcome": "not_measured", "why": <class>}`, the classes `interface: <field>`, `generator: <class>`, `recorded otherwise: <field>` and `build: <step>`; phase 2 runs the kit on the built ones only, each case's calls (the commit mode, the message mode and, for a tag, the push mode) within 120 s together, its process group killed past it. Each call's output is read line by line, a review line by its reason first (a path's or a name's review by the engine's time or failure, `[a path whose ...]`, `ref [a name not searched]`, the message's, is "time" whatever its place), then its place. A case's outcome is the first that holds, in this order: `stopped` (an exit outside 0, 1 and 3 in any call), `harness time`, `incoherent` (a summary line that disagrees with the exit code or the lines read, by the grammar of `summary()` and `told()` in `cli.py`: `clean`, `blocked: <n> finding(s)`, `; <n> file(s)` or `place(s)` `in review`, `review: <n> file(s)` or `place(s)`; or no summary), `unread` (a line read by no shape), `unread path` (a shown path that matches no file of the case or two), `time`, `block`, `review` (a message's or a tag's review joins it with no file), `pass`. Between `block` and `time`, `time` wins: a file not searched may hide a finding, and the published number is never better than the kit. `same()` is false for every outcome but `pass`, `review` and `block`.
+- **The identity, in the reader.** The reader's `identity` and `person` split by the last ` <` and the final `>` alone, judging no character; whether an empty name or e-mail stays refused follows what `git var` records (AF2's AI4, to be validated).
+- **The tests with no red.** A case's column "Before" opens with `red:` (it fails at its assertion on the code before), `no red:` (it passes on the code before, or it reads a name the code before lacks) or `unchanged:` (an existing test, not changed by AF); a script lists every `no red:` row, each named by a mutant of the table below. Where the code before raises on purpose, the test keeps the exception's class in a value and checks it in one assertion, as X11 does (`tests/test_exceptions.py`, lines 133 to 138), so its red is an assertion's; a name the code before lacks is read at the call, as `tests/test_ci.py`'s `tool()` reads its module, never imported at the file's top, so that one missing name never breaks the collection; and such a test stays `no red:`, with its mutant.
 
 ## The cases
 
@@ -43,128 +45,91 @@ Each with its axis (H happy, E edge, N negative, A adversarial within the model)
 
 | # | Axis | The case | Before | After |
 |---|---|---|---|---|
-| AO1 | N | a fabricated mutant of the kit whose new text raises at run time inside the commit mode (a call given one argument too many), its case a test that expects exit 1 | `killed` | `error (the kit stopped by an unexpected error: TypeError)` |
-| AO2 | N | a fabricated mutant of a rule whose body raises inside the engine's child, its case a test that expects a finding | `killed` | `error (the kit stopped by an unexpected error: failed)` |
-| AO3 | E | a fabricated mutant of the root handler's fixed line, its case TB2, whose unmutated run itself ends in the root handler (decision 69) | `killed` | `killed`: the note is the unmutated run's too |
-| AO4 | H | an ordinary mutant of the list (`exit-review-wins`) | `killed` | `killed`, nothing noted |
-| AO5 | N | `--reasons` on AO1's mutant | `at an assertion of its own case` | `not at its own assertion (the kit stopped by an unexpected error)`, exit 1 |
-| AO6 | A | the unmutated named case in a copy with the observer: its outcome the same; the observer's file in no list of the kit's files | no observer | passes; `own_files` never lists it |
-| AW1 | N | a mutant whose new text names a name the module never binds (`content-line-raw-path`'s first text) | `killed` | `error (its new text names an undefined name)`, with no run |
-| AW2 | E | new texts that name a builtin, a module's own name, an import, a parameter, a local assigned later and a comprehension's own variable | no sweep | no error |
-| AW3 | E | a mutant of a file that is not `.py` | no sweep | not swept |
-| KR5 | N | `--reasons` on a mutant whose case exits 1 at a line of its own file that is no assertion (an error raised in the test) | `not at its own assertion (exit 1)` | the same: the change with no red, proved by `reasons-exit-only` |
-| CF7 | N | changed: an unknown key in `config.toml`; a detector given to `main` leaves a mark when it searches: no mark, exit 4, the configuration's line | passes, with no mark asserted | passes: the change with no red, proved by the rewritten `config-after-search` |
+| AO1 | N | a fabricated mutant of the kit whose new text raises at run time inside the commit mode (a call given one argument too many), its case a test that expects exit 1 | red: `killed` | `error (the kit stopped: TypeError at cli.<function>)` |
+| AO1b | N | a fabricated mutant of `evaluation/reader.py` that raises inside `validate`, its case a reader test | red: `killed` | `error (the case fell by <class> at evaluation/reader.py)` |
+| AO1c | N | a fabricated mutant of a kit module a test calls directly (a function of `personal.py`) that raises | red: `killed` | `error (the case fell by <class> at src/privacy_kit/personal.py)` |
+| AO2 | N | a fabricated mutant of a rule whose body raises inside the engine's child, its case a test that expects a finding | red: `killed` | `error (the kit stopped: failed search)` |
+| AO3 | E | a fabricated mutant of the root handler's fixed line, its case TB2, whose unmutated run itself ends in the root handler (decision 69) | no red: `killed` | `killed`: the note is the unmutated run's too |
+| AO4 | H | an ordinary mutant of the list (`exit-review-wins`) | no red: `killed` | `killed`, nothing noted |
+| AO5 | N | `--reasons` on AO1's mutant | red: `at an assertion of its own case` | `not at its own assertion (the kit stopped: ...)`, exit 1 |
+| AO6 | A | a fabricated project whose `src/privacy_kit/cli.py` holds a `run`, and whose one test fails when that file holds anything appended | red: the first check passes, every mutant `killed` | `the suite fails unmutated`, exit 1: the first check runs observed |
+| AO7 | E | a fabricated mutant that declares `Stop at cli.<function>`, its case dying by that refusal | no red: `killed` | `killed` |
+| AO8 | N | a fabricated mutant whose case dies by a `Stop` it does not declare | red: `killed` | `error (the kit stopped: Stop at ...)` |
+| AO9 | N | a fabricated mutant that declares a death its case never meets | red: `killed` | `error (a declared death did not happen)` |
+| AO10 | N | a fabricated mutant whose case sleeps past the tool's limit, lowered by its flag, then passes | no red: a flag the code before lacks | `error (past its limit)` |
+| AW1 | N | a mutant whose new text names a name the module never binds (`content-line-raw-path`'s first text) | red: `killed` | `error (its new text names an undefined name)`, with no run |
+| AW2 | E | new texts that read a builtin, a module's own name, an import, a parameter, a local assigned later, a comprehension's own variable, and `__file__` inside a function (each its own function) | no red: no sweep | no error |
+| AW3 | E | a mutant of a file that is not `.py` | no red: no sweep | not swept |
+| KR5 | N | `--reasons` on a mutant whose case exits 1 at a line of its own file that is no assertion (an error raised in the test) | no red: `not at its own assertion (exit 1)` | the same |
+| CF7 | N | changed: an unknown key in `config.toml`; a detector given to `main` leaves a mark when it searches: no mark, exit 4, the configuration's line | no red: passes | passes |
 
 ### B. The cases' build (one function, the reader's and the runner's)
 
 | # | Axis | The case | Before | After |
 |---|---|---|---|---|
-| AB1 | N | a case whose own `.gitignore` names one of its files: committed by `reader.commit`, staged by `run_places` | the file left out of the tree and of the index | in both, its bytes the case's |
-| AB2 | N | a fake home whose `.config/git/ignore` names a case's file | left out | in |
-| AB3 | N | a fake home whose `.config/git/attributes` sets `text eol=lf` on `*.txt`, a CRLF `.txt` | stored with LF | stored with CRLF |
-| AB4 | N | the case's own `.gitattributes` with `* text eol=lf`, a CRLF file | stored with LF | stored with CRLF |
-| AB5 | E | a path written in NFD, on this machine's disk | as Git's `add` finds it (to be validated by the red) | recorded as given, or refused by the read-back as `paths`; never measured on another path |
-| AB6 | E | two paths whose folders differ in case alone (`A/x`, `a/y`), on a case-insensitive disk | as the disk folds them (to be validated by the red) | recorded as given |
-| AB7 | N | an author's name ending in `"`, a committer's e-mail ending in `'`, a tagger's name ending in `;` (each a case) | committed as Git records it, measured as the case | `NotFaithful("author")`, `("committer")`, `("tagger")` |
-| AB8 | E | a name ending in `Jr.`, and one ending in a no-break space | committed | committed; the read-back passes (no false refusal) |
-| AB9 | N | a tag's name Git refuses (two dots) | a raw `CalledProcessError` | `BuildError("tag")` |
-| AB10 | E | a message with trailing spaces, blank lines and no final line feed | verbatim, by `--cleanup=verbatim` | verbatim, by `commit-tree`; the read-back passes |
-| AB11 | N | the read-back's comparison given a recorded tree whose bytes differ from the case's by one, and one with a path more | no read-back | `NotFaithful("bytes of file 0")`, `NotFaithful("paths")` |
-| AB12 | H | the planted set's cases through the runner (CT1) | as expected | the same outcomes, unchanged |
-| AB13 | A | the caller's `GIT_*` and a global configuration with a hook and signing (K9) | the commit untouched by them | the same, by the build |
+| AB1 | N | a case whose own `.gitignore` names one of its files: committed by `reader.commit`, staged by `run_places` | red: left out of the tree and of the index | in both, its bytes the case's |
+| AB2 | N | a fake home whose `.config/git/ignore` names a case's file | red: left out | in |
+| AB3 | N | a fake home whose `.config/git/attributes` sets `text eol=lf` on `*.txt`, a CRLF `.txt` | red: stored with LF | stored with CRLF |
+| AB4 | N | the case's own `.gitattributes` with `* text eol=lf`, a CRLF file | red: stored with LF | stored with CRLF |
+| AB5 | E | a path written in NFD, on this machine's disk | red or no red, by the red run (to be validated) | recorded as given, or refused by the read-back as `paths`; never measured on another path |
+| AB5b | E | a tag's name written in NFD | red or no red, by the red run (to be validated: whether Git recomposes it from its arguments) | recorded as given, or refused as `tag name` |
+| AB6 | E | two paths whose folders differ in case alone (`A/x`, `a/y`), on a case-insensitive disk | red or no red, by the red run (to be validated) | recorded as given |
+| AB7 | N | an author's name ending in `"`, a committer's e-mail ending in `'`, a tagger's name ending in `;` (each a case; the class kept in a value) | red: no error | `NotFaithful`, with `author`, `committer`, `tagger` |
+| AB8 | E | a name ending in `Jr.`, and one ending in a no-break space | no red: committed | committed; the read-back passes |
+| AB9 | N | a tag's name Git refuses (two dots; the class kept) | red: `CalledProcessError` | `BuildError`, with `tag` |
+| AB10 | E | a message with trailing spaces, blank lines and no final line feed | no red: verbatim | verbatim, by `commit-tree`; the read-back passes |
+| AB11 | N | the read-back's comparison given a record that differs from the case by one byte of a file, by a path more, by a byte of the message, by a byte of the tag's message and by the tag's name (each its own id) | no red: a function the code before lacks | `NotFaithful` with `bytes of file 0`, `paths`, `message`, `tag message`, `tag name` |
+| CT1 | H | the planted set's cases through the runner | unchanged: as expected | the same outcomes |
+| K9 | A | the caller's `GIT_*` and a global configuration with a hook (the test as written) | unchanged: the commit untouched | the same, by the build |
 
 ### C. P9's run (decision 84)
 
 | # | Axis | The case | Before | After |
 |---|---|---|---|---|
-| AP1 | H | three fabricated cases, a pass, a block and a review by size, through `run_places` | outcomes as expected | the same; every build done before the first kit call (the order of calls, recorded) |
-| AP2 | N | a generator of four cases, one breaking the interface by one field | `Invalid` stops the read | that case `not_measured`, `interface: <field>`; the other three read |
-| AP3 | N | a case whose author's name ends in `;` | measured as written | `not_measured`, `recorded otherwise: author` |
-| AP4 | N | a case whose tag's name Git refuses | the run stops | `not_measured`, `build: tag` |
-| AP5 | N | a case whose identities list the kit refuses (exit 4), its message clean | the run stops (`RunnerError`) | `stopped`, for the whole case; `same()` false against a pass |
-| AP6 | N | a stand-in kit (the runner's `python`) that prints a crooked line | the run stops | `unread` |
-| AP7 | N | a stand-in kit that exits 0 and prints nothing; one that says `kit: clean` and exits 1; one that says one finding and prints two | read as pass, or the run stops | `incoherent` each |
-| AP8 | N | a case holding the trap file (P2) | `review` | `time`, not run again |
-| AP9 | N | a stand-in kit that sleeps past the harness's limit, lowered for the test | the run hangs | `harness time`; the next case runs |
-| AP10 | E | a stand-in kit giving a message's review line, with a finding in the same case, and without | the run stops | the finding wins: `block`; alone: `review` with no file |
-| AP11 | E | a stand-in kit giving a tag's review line | the run stops | read as a review of the case (as AP10) |
-| AP12 | N | a shown path that matches two of a case's files | the run stops | `unread path` |
-| AP13 | N | the generator fails, or its wrapper exits 0 with nothing written | `ReaderError`; a raw `IndexError` | `ReaderError` each: a stop, nothing of the cases returned |
-| AP14 | E | `same()` against each new outcome, an expected pass included | no such outcome | false each |
-| AP15 | E | `tools/counts.py --kit`'s report on outcomes made by hand with each class | no class | by type, the measured over the total and each class's count, never a percentage alone |
+| AP1 | H | four fabricated cases, a pass, a block, a review by size and one with a tag, through `run_places`, each command recorded | red: builds and kit calls interleaved, the tag built after the commit mode | the same outcomes; every build, `reader.commit` and revision resolved before the first kit call |
+| AP2 | N | a generator of four cases, one breaking the interface by one field (the class kept) | red: `Invalid` stops the read | that case `not_measured`, `interface: <field>`; the other three read |
+| AP3 | N | a case whose author's name ends in `;` | red: measured as written | `not_measured`, `recorded otherwise: author` |
+| AP4 | N | a case whose tag's name Git refuses (the class kept) | red: the run stops | `not_measured`, `build: tag` |
+| AP4b | N | a message holding a lone surrogate, a path holding one, an author holding a NUL, a case whose id is a list, two cases with one id (each its own id; the class kept) | red: `UnicodeEncodeError`, `ValueError`, `TypeError`, `Invalid` stops the read | `not_measured`: `build: message`, `build: path`, `build: author`, `interface: id`, `interface: id` |
+| AP5 | N | a stand-in kit (the runner's `python`) that exits 4 on the message mode alone, the other calls clean | red: the run stops | `stopped`; `same()` false against a pass |
+| AP5b | N | a stand-in kit that exits 2 on the push mode alone, the case with a tag | red: the run stops | `stopped` |
+| AP6 | N | a stand-in kit that prints a crooked line | red: the run stops | `unread` |
+| AP7 | N | a stand-in kit that exits 0 and prints nothing; one that says `kit: clean` and exits 1; one that says one finding and prints two (each its own id) | red: read as pass, as pass, as two findings | `incoherent` each |
+| AP7b | E | the real kit's push mode on a tag of a blob (`review: ... 1 place`) | red: the run stops | `review`, coherent |
+| AP8 | N | a case holding the trap file (P2); and a stand-in kit giving a path's review by a failed search | red: `review` both | `time` both, not run again |
+| AP8b | N | a stand-in kit giving the reviews with no file: `[a path whose search passed 2 s]`, `ref [a name not searched]`, the message's by time (each its own id) | red: the run stops | `time` each |
+| AP9 | N | a stand-in kit that sleeps past the harness's limit, lowered for the test, then prints a valid clean output, and leaves a sleeping child of its own | red: `pass`, the child alive | `harness time`; no process of its group left; the next case runs |
+| AP9b | E | the harness's limit as the runner holds it | no red: a name the code before lacks | 120 s, the case's calls together |
+| AP10 | E | a stand-in kit giving a message's review line, with a finding in the same case, and without (each its own id) | red: the run stops | the finding wins: `block`; alone: `review` with no file |
+| AP11 | E | a stand-in kit giving a tag's review line | red: the run stops | read as a review of the case |
+| AP12 | N | a shown path that matches two of a case's files, and one that matches none (each its own id) | red: the run stops | `unread path` |
+| AP13 | N | the generator fails | no red: `ReaderError` | `ReaderError`: a stop |
+| AP13b | N | the generator's wrapper exits 0 with nothing written (the class kept) | red: `IndexError` | `ReaderError`: a stop |
+| AP14 | E | `same()` of an expected pass against each new outcome | no red: false | false each |
+| AP15 | E | `tools/counts.py --kit`'s report on outcomes made by hand with each class (the class kept) | red: a raw `KeyError` | by type, the measured over the total and each class's count, never a percentage alone |
+| AP16 | E | stand-in kits whose case meets two outcomes: `stopped` and a finding; `time` and a finding; `incoherent` and `unread` (each its own id) | red: the run stops | `stopped`; `time`; `incoherent`: the order |
+| AP17 | N | a generator whose `build()` raises on one case of four, the class kept (decision 84, its note of 07:57) | red: `ReaderError` stops the read | that case `not_measured`, `generator: <class>`; the other three read |
 
-### D. The identity (decision 85)
+### D. An identity's shape in the reader (decision 85, (2))
 
 | # | Axis | The case | Before | After |
 |---|---|---|---|---|
-| AI1 | N | a list's line whose name ends in each character Git strips (the space, the tab, `<`, `>`, `"`, `'`, `,`, `:`, `;`, `\`) | accepted, never matching | exit 4, `line <n> is not as Git records it` |
-| AI2 | N | a list's line whose e-mail ends in `"`, `'`, `,`, `:`, `;` or `\` | accepted | exit 4 |
-| AI3 | N | two spaces before the `<` | accepted | exit 4 |
-| AI4 | E | the table from Git: each ASCII character from 1 to 127 but the line feed, at a name's start, end and middle and at an e-mail's: the kit's verdict against whether `git var GIT_AUTHOR_IDENT` records the text unchanged | disagrees on the stripped signs | agrees on every one |
-| AI5 | E | a name ending in a no-break space | refused (`\S`) | accepted, as Git records it |
-| AI6 | E | a name ending in `Jr.` | accepted | accepted |
-| AI7 | H | this repository's kind of list: the owner's shape and Claude's four pairs | accepted | accepted |
-| AI8 | N | a refused line holding a planted e-mail | no refusal | the line's number printed, the e-mail and the name never |
-| AI9 | E | the reader: an identity with `<x>` inside its name, before the last ` <`; and a text with no ` <` | `Invalid` for the first | the first passes `validate` by its shape and is refused by the read-back (AP3's class); the second `Invalid` |
+| AI9 | E | the reader: an identity with `<x>` inside its name, before the last ` <` (the class kept) | red: `Invalid` | passes `validate` by its shape; the read-back refuses it (AP3's class) |
+| AI9b | N | the reader: a text with no ` <` | no red: `Invalid` | `Invalid` |
 
 ### E, F. The reader's raw errors, and the clean set's tag
 
 | # | Axis | The case | Before | After |
 |---|---|---|---|---|
-| AE1 | N | a case whose rule is a list | `TypeError` | `Invalid: <id>: rule` (in `load`, `not_measured`) |
-| AE2 | N | a finding whose place is a list | `TypeError` | `Invalid: <id>: expected.<branch>.findings[<n>]` |
-| AT1 | H | clean cases with a tag: a listed tagger, a clean name, a message of the clean generator's near misses, through `run_places`' push mode | no case | `pass` each |
-| AT2 | E | PLAN.md, 3's sentence on the clean set's zero, narrowed to the places that set holds | says the push and the tag | says the files, the message, the author and the committer; the tag's places by AT1 |
+| AE1 | N | a case whose rule is a list (the class kept) | red: `TypeError` | `Invalid: <id>: rule` (in `load`, `not_measured`) |
+| AE2 | N | a finding whose place is a list (the class kept) | red: `TypeError` | `Invalid: <id>: expected.<branch>.findings[<n>]` |
+| AT1 | H | clean cases with a tag: a listed tagger, a clean name, a message of the clean generator's near misses, through `run_places`' push mode | no red: `pass` | `pass` each |
 
-### G. The product's missing proofs
-
-| # | Axis | The case | Before | After |
-|---|---|---|---|---|
-| PT16, PT1, PT2, PT3, ID4, ID5, G13 | N | unchanged; each named by a mutant of its own (below) | no mutant | each killed at its own assertion |
-| AS1 | N | an exception by the sha256 of a quoted password's value alone lifts it; one by the sha256 of the key, the sign and the value does not | no case | lifted; not lifted |
-| AS2 | N | the same for a URL's password | no case | the same |
-| AM1 | N | the commit-msg hook with `private_terms = "required"` and no list, in a fake home | no case | review, exit 3, the line naming the missing list |
-| AR1 | N | a history where two branches each add the same file, with a planted value, at the same path | one finding | one finding, once: the case that tells the set of pairs (`cli.py`, line 431) |
-| WR17, WR12, WR18, HR1 | N | unchanged; each named by a mutant of its own | the generic red | each killed at its own assertion |
-
-### H. The generic red (decision 86)
-
-| # | Axis | The case | Before | After |
-|---|---|---|---|---|
-| AN1 | N | a red record whose test failed with `SystemExit: 2`, no mutant naming it | counted a red: passes | no red; the tool fails, naming the test |
-| AN2 | N | a reason cut by pytest (`A...`) | a red | no red |
-| AN3 | N | `ModuleNotFoundError`, `ImportError`, `AttributeError`, `FileNotFoundError` | a red | no red, each |
-| AN4 | H | `AssertionError`, whole | a red | a red |
-| AN5 | E | a parametrized test, one parameter by `AssertionError`, another by `SystemExit` | a red | a red: the function is proved by the one |
-| AN6 | E | the one-time check over P7's range (`cb836de` to `76a82dd`, its two red records) and P6's (`75cc3a1` to `cb836de`, its four) | not run | every test it lists has a mutant that dies at its own assertion, or leaves with its reason; [AF/notes-outputs.txt](../AF/notes-outputs.txt), 8 and 9, give 23 and at most 20 |
-
-### I. The keys' separators (decision 83)
-
-| # | Axis | The case | Before | After |
-|---|---|---|---|---|
-| AK1 | N | each new spelling (`api-key`, `x-api-key`, `X-API-Key`, `api.key`, `secret-key`, `secretKey`, `secret.key`, `aws-secret-access-key`, `awsSecretAccessKey`, `aws.secret.access.key`), a quoted literal in a `.py` | clean ([AF/notes-outputs.txt](../AF/notes-outputs.txt), 5) | one finding each, on its line |
-| AK2 | N | the same, an unquoted literal in a `.yaml` | clean | one finding each |
-| AK3 | E | a command line's `--api-key=` and a literal in a `.sh`; and `--api-key`, a space and the literal | clean both | a finding; clean (PLAN.md, 6) |
-| AK4 | E | `api-key-id`, `secret-keys` and `api_key_id` with a literal | clean | clean: never only at a name's start |
-| AK5 | E | an environment read and a marker as the value of the new spellings | clean | clean |
-| AK6 | E | the translation label: a translation YAML whose `api-key` holds a quoted sentence of 8 characters or more | clean | a finding: the known false alarm, pinned, its line to decision 81's list |
-| AK7 | E | `Authorization: Bearer` and a token's shape outside the six vendors' | clean | clean (PLAN.md, 6) |
-| AK8 | A | PF3's hostile lines run again with the new pattern, and a line of a thousand separators between `api` and `key` | within the engine's limit | within it |
-| AK9 | H | the keys caught before (`api_key`, `apikey`, `apiKey`, `client-secret`) | a finding each | the same |
-
-### J. The triage's 3.1 on the reader and the runner
-
-| # | Axis | The case | Before | After |
-|---|---|---|---|---|
-| AV1 to AV9 | N | `validate` refuses: a message that is no string; files that are no list; a tag whose value is no string; a review with no path; a pass with an extra key; an unknown outcome; a finding with an extra key; empty types; an unknown place | refused, with no case of its own | refused, each by its field, each with its mutant |
-| AV11 | N | the commit's author and committer dates read back | no case | the fixed date, both |
-| C4 | N | rewritten: a pass against a review of no file, so that only the outcome differs | a block against a review of the same file, which differs by its pairs too | not the same; `reader-same-ignores-outcome` dies at it |
-
-The tables' rows and their axes, by a script of this file ([AF/notes-outputs.txt](../AF/notes-outputs.txt), 11); some rows are a family of cases (AV1 to AV9, AI4's table, AK1's spellings), which the red run counts one by one.
+The tables' rows, their axes and their `no red:` rows, by a script of this file ([AF/notes-outputs.txt](../AF/notes-outputs.txt), 17); a row may be a family of cases, which the red run counts one by one.
 
 ## The mutants
 
-Each switches off or swaps one rule and names the case that kills it, each killed at an assertion of its own case, the observer's note none.
+Each switches off or swaps one rule and names the case that kills it, each killed at an assertion of its own case, its declared death, if any, said; every `no red:` row is named by one.
 
 | Mutant | What it does | Killed by |
 |---|---|---|
@@ -173,79 +138,86 @@ Each switches off or swaps one rule and names the case that kills it, each kille
 | `config-after-search` | rewritten: the configuration's error held until after the search, its value kept | CF7 |
 | `reasons-exit-only` | `--reasons` takes any exit 1 of the case | KR5 |
 | `observer-off` | the copy gets no observer | AO1 |
+| `verdict-failure-line-off` | the case's failure line not read | AO1b |
+| `verdict-own-file-only` | a failure line in the kit's own file read as the case's | AO1c |
 | `observer-engine-off` | the engine's wrapper not appended | AO2 |
 | `observer-no-baseline` | a note counts with no unmutated run | AO3 |
+| `observer-always-error` | any note, the unmutated run's too, is an error | AO4 |
 | `reasons-observer-off` | `--reasons` ignores the note | AO5 |
+| `first-check-unobserved` | the first check of the suite in a copy with no observer | AO6 |
+| `declared-ignored` | the field `declared` not read | AO7 |
+| `stop-unobserved` | the run's wrapper lets `Stop` through unnoted | AO8 |
+| `declared-may-not-happen` | a declared death that does not happen passes | AO9 |
+| `mutant-no-limit` | the tool's runs have no limit | AO10 |
 | `sweep-off` | no sweep | AW1 |
-| `sweep-no-builtins` | the builtins not taken out | AW2 |
+| `sweep-whole-module` | the sweep over the whole module, not the new text's difference | AW2 `[file-in-function]` |
+| `sweep-no-builtins` | the builtins not taken out | AW2 `[builtin]` |
+| `sweep-every-file` | a file that is not `.py` swept too | AW3 |
 | `build-add-all` | the build by `git add --all` | AB1 |
+| `build-home-kept` | the build's Git reads the caller's home | AB2 |
 | `build-filters` | `hash-object` without `--no-filters` | AB3 |
+| `build-case-attributes` | the case's `.gitattributes` applied by a plain add | AB4 |
 | `readback-identity-off` | the identities not read back | AB7 |
-| `readback-bytes-off` | the bytes not compared | AB11 |
-| `readback-paths-off` | the paths not compared | AB11 |
+| `readback-python-strip` | the read-back compares texts trimmed by `str.strip()` | AB8 |
 | `build-error-raw` | a failed Git command raised raw | AB9 |
+| `build-commit-cleanup` | the commit made by `git commit` with the default cleanup | AB10 |
+| `readback-bytes-off` | the bytes not compared | AB11 `[bytes]` |
+| `readback-paths-off` | the paths not compared | AB11 `[paths]` |
+| `readback-message-off` | the message not compared | AB11 `[message]` |
+| `readback-tag-message-off` | the tag's message not compared | AB11 `[tag-message]` |
+| `readback-tag-name-off` | the tag's name not compared | AB11 `[tag-name]` |
 | `phases-interleaved` | each case built right before its kit run | AP1 |
+| `tag-built-in-phase-2` | the tag's commit and revisions made in phase 2 | AP1 |
 | `load-stops-on-invalid` | an invalid case stops the read | AP2 |
-| `stopped-as-pass` | an exit 4 read as no line | AP5 |
-| `summary-unchecked` | the summary line not checked | AP7 |
-| `time-as-review` | a review by time kept as a review | AP8 |
+| `recorded-otherwise-measured` | a case the read-back refuses measured as written | AP3 |
+| `build-failure-stops` | a build's failure stops the run | AP4 |
+| `build-exception-raw` | only Git's failures turned into `build:` | AP4b `[surrogate-message]` |
+| `build-path-encoding` | a path turned into bytes by strict UTF-8 | AP4b `[surrogate-path]` |
+| `load-id-type-unchecked` | an id that is no text read on | AP4b `[id-list]` |
+| `load-repeat-stops` | a repeated id stops the read | AP4b `[id-repeated]` |
+| `stopped-first-call-only` | only the commit mode's exit read for `stopped` | AP5 |
+| `stopped-only-four` | only exit 4 is `stopped` | AP5b |
+| `unread-as-pass` | a line read by no shape dropped | AP6 |
+| `summary-unchecked` | the summary line not checked | AP7 `[empty]` |
+| `summary-grammar-file-only` | the summary read with `file` alone, not `place` | AP7b |
+| `time-as-review` | a review by time or failure kept as a review | AP8 |
+| `path-before-reason` | a review line's place matched before its reason | AP8b `[path]` |
 | `harness-no-limit` | no limit on a case's calls | AP9 |
-| `message-review-stops` | a message's review line stops the run | AP10 |
-| `same-new-outcomes` | `same()` compares the new outcomes by their pairs | AP14 |
+| `harness-limit-low` | the limit 60 s | AP9b |
+| `harness-kills-kit-only` | past the limit, the kit's process alone killed | AP9 |
+| `message-review-stops` | a message's review line stops the run | AP10 `[alone]` |
+| `tag-review-stops` | a tag's review line stops the run | AP11 |
+| `unread-path-as-pass` | a path matching none or two dropped | AP12 `[none]` |
+| `reader-failure-ignored` | a failed generator read as no case | AP13 |
+| `reader-wrote-nothing` | the empty output read as no case | AP13b |
+| `pairs-new-as-pass` | `pairs()` reads a new outcome as a pass | AP14 `[stopped]` |
 | `counts-percent-only` | the report prints the share alone | AP15 |
-| `identity-ends-unchecked` | the list's line not compared with its `recorded` form | AI1 |
-| `identity-email-unchecked` | the e-mail not compared | AI2 |
-| `identity-spaces-allowed` | the spaces before the `<` taken | AI3 |
-| `identity-crud-dot` | `.` counted among the stripped characters | AI6 |
-| `identity-crud-nbsp` | a no-break space counted among them | AI5 |
+| `order-block-over-time` | `block` wins over `time` | AP16 `[time-and-block]` |
 | `reader-shape-judges` | the reader's shape refuses a `<` inside a name | AI9 |
+| `reader-shape-any` | the reader's shape takes any text | AI9b |
 | `reader-rule-unhashable` | `rule` checked by membership before its type | AE1 |
-| `reader-wrote-nothing` | the empty output read as no case | AP13 |
+| `reader-place-unhashable` | `place` checked by membership before its type | AE2 |
 | `tag-tagger-against-nothing` | the push mode's tagger compared with an empty list | AT1 |
-| `redact-keeps-hit` | a path's hit printed before its bracket (`findings.py`, line 76) | PT16 |
-| `terms-content-off` | the terms' rule gives no hit in a content | PT1 |
-| `terms-path-off` | no hit in a path | PT2 |
-| `terms-message-off` | the message mode's engine without the terms' rule | PT3 |
-| `hook-drops-author-name` | the hook drops Git's author's name (`install.py`, line 26) | ID4 |
-| `hook-drops-author-email` | the hook drops Git's author's e-mail | ID5 |
-| `child-stdout-shown` | the engine's child keeps its standard output | G13 |
-| `password-span-whole` | the password's hit spans the key, the sign and the value | AS1 |
-| `url-span-whole` | the URL's hit spans the whole URL | AS2 |
-| `message-required-off` | the message mode reads the list as not required | AM1 |
-| `history-pairs-twice` | the set of pairs taken out (`cli.py`, line 431) | AR1 |
-| `repository-identities-optional` | no identities list read as an empty one | WR17 |
-| `repository-required-wins` | the whole-repository mode's flag loses to `required` | WR12 |
-| `repository-files-by-pair` | the summary counts files by pair | WR18 |
-| `history-summary-pairs` | the summary counts the pairs brought otherwise | HR1 |
-| `no-red-any-reason` | any reason makes a red | AN1 |
-| `no-red-cut-reason` | a cut reason makes a red | AN2 |
-| `keys-hyphen-off` | the separator class without `-` | AK1 `[api-key]` |
-| `keys-dot-off` | without `.` | AK1 `[api.key]` |
-| `keys-joined-off` | the separator required | AK1 `[secretKey]` |
-| `keys-aws-separators-off` | `aws_secret_access_key` with `_` alone | AK1 `[aws-secret-access-key]` |
-| `validate-*` (nine) | each of AV1 to AV9's checks switched off | AV1 to AV9 |
-| `reader-date-off` | the fixed date not given | AV11 |
+| `generator-case-error-stops` | a generator's `build()` that raises on one case stops the whole read | AP17 |
 
-And decision 86's: each test of P7's range and of P6's that the one-time check lists (AN6; 23 and at most 20) gets a mutant named after its test, switching off what that test checks, written into this table by an amendment before the red run, with its time; a test that cannot have one leaves, with its reason, in the report.
-
-The mutants that the sweep and the observer find in the list (the 668 run again on the final tree): each rewritten to its intent, the count and the names in the report.
+**The whole list's own findings** (decision 87, (2)): AF's acceptance runs the whole list of mutants on its final tree by the new instrument; AF's new and rewritten mutants are each killed by their case, and each other mutant it marks is named in the report as an item of AF2, with no count of "N of N" until AF2's close.
 
 ## The size, piece by piece
 
-By script, in decision 32's unit, an estimate ([AF/notes-outputs.txt](../AF/notes-outputs.txt), 10): 928 to 1,888 lines (the pieces A 174 to 364, B 160 to 286, C and E 85 to 176 and 86 to 160, D 64 to 118, G 127 to 321, I 47 to 96, J 99 to 181, H 86 to 186); 1.5 times the top, 2,832, the ceiling. Decision 82 said 842 to 1,702 and 2,553 before decision 86's part; the rise is that answer's, not a second one (a note under decision 82). Past 1.5 times the top, the step stops, and the orchestrator says why.
+By script, in decision 32's unit, an estimate ([AF/notes-outputs.txt](../AF/notes-outputs.txt), 16): 1,073 to 1,858 lines (the instrument 361 to 646, the build 236 to 401, P9's run 376 to 626, the reader's errors and the clean set's tag 56 to 106, an identity's shape in the reader 24 to 39, a generator's case that raises 20 to 40); 1.5 times the top, 2,787, the ceiling, within decision 82's note's 2,832 (decision 87). Past it, the step stops, and the orchestrator says why.
 
 ## The red run
 
-The new and changed tests run on the code before AF, with `COLUMNS=500`, so that pytest cuts no reason; each fails for its reason, recorded whole, by function, in `docs/method/AF/red.txt`; the tests with no red (KR5, CF7, AK4, AK5, AK7, AK9, AI6, AI7, AB8, AB12, AB13 and the cases decision 86 names) are listed, each proved by its mutant at the acceptance.
+The new and changed tests run on the code before AF, with `COLUMNS=500`, so that pytest cuts no reason; each `red:` row fails at its assertion, recorded whole, by function, in `docs/method/AF/red.txt`; each `no red:` row passes there, or fails for want of a name, and is proved by its mutant at the acceptance. AB5, AB5b and AB6 are decided by the red: a row that does not fail becomes `no red:`, with a mutant, by an amendment.
 
 ## The acceptance
 
-With the tree still during each run that copies it: the suite green; the None-check, 0; the whole list of mutants on the final tree by the new instrument, each killed by its case, a death by the kit's stop counted apart, and the 668's sweep's and observer's findings in the report; the reasons of the new and changed mutants, each at an assertion of its own case; `tools/no_red.py` on AF's range by decision 86's rule, and its one-time run over P7's and P6's; `tools/check_tests.py` over AF's range (the deleted and the changed tests, each with its replacement); `tools/counts.py --kit`, the planted set's outcomes unchanged and the clean set's zero with AT1; `tools/ci_steps.py`, the CI's one script in a throwaway clone of `HEAD`; and the step's size by `git diff --numstat` outside `docs/`.
+With the tree still during each run that copies it: the suite green; the None-check, 0; the whole list of mutants on the final tree by the new instrument, AF's new and rewritten mutants each killed by their case, every other mutant it marks named for AF2 (decision 87, (2)); the reasons of AF's new and changed mutants, each at an assertion of its own case; `tools/no_red.py` on AF's range by its rule of today (decision 78), the new rule running over AF's range in AF2's acceptance (decision 87, (1)); `tools/check_tests.py` over AF's range; `tools/counts.py --kit`, the planted set's outcomes unchanged and AT1 clean; `tools/ci_steps.py`, the CI's one script in a throwaway clone of `HEAD`; the step's size by `git diff --numstat` outside `docs/`; and, before P8, the script of decision 87, (3), on the planted and the clean sets, its output into the outbox.
 
 ## The close (the prompt's step 3)
 
-In this order, each heavy run alone on the machine: one pass of the code-review tool at effort high, once, on AF's diff alone (its code and its tests against AF's start commit, the records apart), with no automatic fix, its findings in one triage, what lies within the model fixed red first and the rest to the list, no second round; the whole list of mutants on the final tree, `tools/no_red.py` and `tools/ci_steps.py`; the triage's records (its 3.2); PLAN.md's lines that P10 inherits (its 2.3); P9's pre-flight's rules (its 2.1); its 3.3 and 2.4, in P10; the rest of its 3.1, each in a cleanup before P9's freeze or with its reason; its 3.4, from AF on; the outbox brought whole and the phrase detector; the session's checker (Sonnet 5.5, high), with the owner's `/usage` before, decision 34's narrow brief and its estimate by the bytes' line; its findings to the owner in one block, before the push; the pin, since the kit's code changed (decision 48), with the timing of the pinned hooks; and the push through the kit's pre-push, with the owner's ok, the CI followed to its end.
+In this order, each heavy run alone on the machine: one pass of the code-review tool at effort high, once, on AF's diff alone (its code and its tests against AF's start commit, the records apart), with no automatic fix, its findings in one triage, what lies within the model fixed red first and the rest to the list, no second round; the whole list of mutants on the final tree, `tools/no_red.py` and `tools/ci_steps.py`; the triage's records (its 3.2); PLAN.md's lines that P10 inherits (its 2.3); P9's pre-flight's rules (its 2.1); P8's line in PLAN.md, 3, citing decision 84's rule for gitleaks (its (5)); the triage's 3.3 and 2.4, in P10; the rest of its 3.1 (its items on the reader and the runner being AF2's), each in a cleanup before P9's freeze or with its reason; its 3.4, from AF on; the outbox brought whole and the phrase detector; the session's checker (Sonnet 5.5, high), with the owner's `/usage` before, decision 34's narrow brief and its estimate by the bytes' line; its findings to the owner in one block, before the push; the pin, since the kit's code changed (decision 48), with the timing of the pinned hooks; and the push through the kit's pre-push, with the owner's ok, the CI followed to its end.
 
 ## What the report checks, number by number
 
-The cases by axis, the red's failures by reason, the suite's count, the None-check, the mutants (the new, the rewritten, the 668's findings, the whole list's count), the tests with no red and their mutants, decision 86's one-time check by step, the size against 928 to 1,888 and 2,832, and each finding of the code-review pass and of the checker, with what was done.
+The cases by axis, the red's failures by reason, the suite's count, the None-check, AF's mutants (the new, the rewritten, the declared), each other mutant the new instrument marks, by name, for AF2, the tests with no red and their mutants, the size against its estimate and its ceiling, decision 87, (3)'s check, and each finding of the code-review pass and of the checker, with what was done.
