@@ -1062,7 +1062,7 @@
  {"id": "git-missing-traceback", "kills": "tests/test_identities.py::test_no_git_is_exit_4", "file": "src/privacy_kit/cli.py",
   "old": "    except gitindex.GitMissing:", "new": "    except ZeroDivisionError:"},
  {"id": "git-var-traceback", "kills": "tests/test_identities.py::test_a_git_var_that_fails_is_exit_4", "file": "src/privacy_kit/gitindex.py",
-  "old": "    return git(root, \"var\", f\"GIT_{who.upper()}_IDENT\").decode(", "new": "    return subprocess.run([\"git\", \"-C\", root, \"var\", f\"GIT_{who.upper()}_IDENT\"], capture_output=True, check=True).stdout.decode("},
+  "old": "    return git(root, \"var\", f\"GIT_{who.upper()}_IDENT\", inherit=True).decode(", "new": "    return subprocess.run([\"git\", \"-C\", root, \"var\", f\"GIT_{who.upper()}_IDENT\"], capture_output=True, check=True).stdout.decode("},
  {"id": "runner-terms-dropped", "kills": "tests/test_runner.py::test_each_place_is_read_back_as_the_planted_set_expects", "file": "evaluation/runner.py",
   "old": "            if case[\"terms\"] is not None:", "new": "            if False:"},
  {"id": "runner-no-flag", "kills": "tests/test_runner.py::test_the_runner_always_names_its_terms_list", "file": "evaluation/runner.py",
@@ -1328,5 +1328,11 @@
  {"id": "history-missing-blob-passes", "kills": "tests/test_history.py::test_a_missing_blob_of_the_history_goes_to_review", "file": "src/privacy_kit/cli.py",
   "old": "        for commit, path, mode, oid in brought:\n", "new": "        for commit, path, mode, oid in [b for b in brought if b[2] == gitindex.SUBMODULE or size_of.get(b[3]) is not None]:\n"},
  {"id": "timing-history-start-only", "kills": "tests/test_timing.py::test_the_history_s_summary_is_compared_whole", "file": "tools/timing.py",
-  "old": "    return bool(last) and last[0] == history_summary(files, commits)\n", "new": "    return bool(last) and last[0].startswith(f\"kit: clean: {commits} commits, \")\n"}
+  "old": "    return bool(last) and last[0] == history_summary(files, commits)\n", "new": "    return bool(last) and last[0].startswith(f\"kit: clean: {commits} commits, \")\n"},
+ {"id": "identity-environment-allowlisted", "kills": "tests/test_identities.py::test_a_commit_s_own_git_c_identity_is_the_committer_s", "file": "src/privacy_kit/gitindex.py",
+  "old": "    return git(root, \"var\", f\"GIT_{who.upper()}_IDENT\", inherit=True).decode(", "new": "    return git(root, \"var\", f\"GIT_{who.upper()}_IDENT\").decode("},
+ {"id": "locating-variables-dropped", "kills": "tests/test_identities.py::test_a_git_dir_apart_from_its_work_tree_is_read", "file": "src/privacy_kit/gitindex.py",
+  "old": "    kept = SYSTEM + LOCATE + (COMMIT if commit else ())", "new": "    kept = SYSTEM + (COMMIT if commit else ())"},
+ {"id": "ci-script-set-late", "kills": "tests/test_ci.py::test_the_script_runs_the_ci_s_steps_and_stops_at_an_error", "file": "tools/ci.sh",
+  "old": "set -euo pipefail\npython -m pip install . \"pytest==9.2.0\"\n", "new": "python -m pip install . \"pytest==9.2.0\"\nset -euo pipefail\n"}
 ]

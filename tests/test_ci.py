@@ -1,13 +1,13 @@
-"""The CI's workflow and the tool that runs its steps before each push (decision 73; the expectation of P7, F and G).
+"""The CI and the tool that runs it before each push (decisions 73 and 79; the expectation of P7, F and G, and its note "The
+fixes", D): the workflow, on push alone, runs one command step, `bash tools/ci.sh`, on each Python of its matrix; the tool
+checks that the workflow is its expected text, alone in its folder, and runs the same script in a throwaway clone of HEAD. So
+no step of the CI is left out of the acceptance, nor run otherwise, by construction.
 
-The workflow's cases read this repository's own `.github/workflows/ci.yml` (a mutant's copy reads its own); the tool's
-read workflows written at run time, in repositories of the test's own, with no hook and no signing.
+The workflow's and the script's cases read this repository's own files (a mutant's copy reads its own); the tool's runs build
+repositories of the test's own, with no hook and no signing.
 """
-import subprocess
 import sys
 from pathlib import Path
-
-import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -24,99 +24,47 @@ COMMANDS = ['python -m pip install . "pytest==9.2.0"', "kit --version", "python 
             "python tools/none_check.py", "kit --no-private-terms repository"]
 
 
-def workflow():
-    """The repository's workflow, read by the tool's own reader, so that a case is the tool's too (the None-check)."""
-    texts = tool().workflows(ROOT)
-    return texts[0] if len(texts) == 1 else None
+def test_the_workflow_is_its_expected_text():  # CI1
+    text = (ROOT / ".github" / "workflows" / "ci.yml").read_text()
+    assert (tool().check(ROOT), text == tool().WORKFLOW) == ([], True)
 
 
-def test_the_tests_run_on_the_floor_and_the_newest_python():  # CI1
-    text = workflow()
-    assert ('python-version: ["3.13", "3.15"]' in text, "fail-fast: false" in text,
-            "python-version: ${{ matrix.python-version }}" in text) == (True, True, True)
-
-
-def test_the_checkout_fetches_the_whole_history():  # CI2
-    assert "fetch-depth: 0" in workflow()
-
-
-def test_the_whole_repository_mode_runs_without_the_terms():  # CI3
-    assert tool().steps(workflow())[-2:] == ["python tools/none_check.py", "kit --no-private-terms repository"]
-
-
-def test_the_tool_lists_this_repository_s_steps(capsys):  # CS1
-    code = tool().main(["--list"])
-    assert (code, capsys.readouterr().out.splitlines()) == (
-        0, [f"step {n}: {command}" for n, command in enumerate(COMMANDS, 1)] + ["ci_steps: 5 steps"])
-
-
-TWO_JOBS = """name: tests
-on: [push]
-jobs:
-  first:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v1
-        with:
-          fetch-depth: 0
-      - name: One
-        run: echo one
-      - run: echo shared
-  second:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ["3.13", "3.15"]
-    steps:
-      - uses: actions/setup-python@v1
-        with:
-          python-version: ${{ matrix.python-version }}
-      - run: echo shared
-      - name: Two
-        run: echo two
-"""
-
-
-def test_every_job_s_steps_are_read_each_command_once():  # CS2
-    assert tool().steps(TWO_JOBS) == ["echo one", "echo shared", "echo two"]
-
-
-def repository(folder, *commands):
-    """A repository of the test's own whose workflow runs these commands, one job."""
-    text = "jobs:\n  only:\n    runs-on: ubuntu-latest\n    steps:\n" + "".join(f"      - run: {c}\n" for c in commands)
-    made(folder, {".github/workflows/ci.yml": text})
+def repository(folder, script, extra=None):
+    """A repository of the test's own: the expected workflow, this script as tools/ci.sh, and any extra files."""
+    made(folder, {".github/workflows/ci.yml": tool().WORKFLOW, "tools/ci.sh": script, **(extra or {})})
     return folder
 
 
-def test_a_failing_step_stops_the_tool(tmp_path, capsys):  # CS3
-    repo = repository(tmp_path / "r", "true", "false", "touch after.txt")
+def test_a_second_workflow_fails_the_check(tmp_path, capsys):  # CI2
+    repo = repository(tmp_path / "r", "true\n", {".github/workflows/other.yaml": "on: [push]\n"})
+    code = tool().main(["--check", "--repo", str(repo)])
+    assert (tool().check(repo), code, capsys.readouterr().out.splitlines()[-1]) == (
+        ["ci_steps: a workflow beside ci.yml: other.yaml"], 1, "ci_steps: a workflow beside ci.yml: other.yaml")
+
+
+def test_the_script_runs_the_ci_s_steps_and_stops_at_an_error():  # CI3
+    text = (ROOT / "tools" / "ci.sh").read_text()
+    first = [line for line in text.splitlines() if line.strip() and not line.startswith("#")][0]  # before any command (21:04)
+    assert (tool().commands(text), first) == (COMMANDS, "set -euo pipefail")
+
+
+def test_a_failing_script_fails_the_tool(tmp_path, capfd):  # CS3
+    repo = repository(tmp_path / "r", "exit 3\n")
     code = tool().main(["--repo", str(repo)])
-    out = capsys.readouterr().out.splitlines()
-    assert (code, [line for line in out if line.startswith("step")], out[-1]) == (
-        1, ["step 1: true: exit 0", "step 2: false: exit 1"], "ci_steps: step 2 failed: false")
+    assert (code, capfd.readouterr().out.splitlines()[-1]) == (1, "ci_steps: tools/ci.sh failed: exit 3")
 
 
-def test_no_run_step_is_never_clean(tmp_path, capsys):  # CS4
-    repo = tmp_path / "r"
-    made(repo, {".github/workflows/ci.yml": "jobs:\n  only:\n    steps:\n      - uses: actions/checkout@v1\n"})
-    assert (tool().main(["--list", "--repo", str(repo)]), capsys.readouterr().out.splitlines()) == (
-        1, ["ci_steps: no run step in the workflows"])
-
-
-@pytest.mark.parametrize("step, why", [
-    ("      - run: |\n          echo one\n", "a block run"),
-    ("      - run: echo one\n        env:\n          A: b\n", "a key it does not know: env"),
-    ("      - run: echo ${{ matrix.python-version }}\n", "an expression in a command"),
-], ids=["block", "key", "expression"])
-def test_a_step_it_cannot_read_stops_it(step, why):  # CS5
-    text = "jobs:\n  only:\n    steps:\n      - run: echo zero\n" + step
-    with pytest.raises(tool().Unread) as raised:
-        tool().steps(text)
-    assert str(raised.value) == f"job only, step 2: {why}"
-
-
-def test_the_steps_run_in_a_clone_of_head(tmp_path, capsys):  # CS6
-    repo = repository(tmp_path / "r", "test ! -e loose.txt")
-    (repo / "loose.txt").write_text("left uncommitted\n")
+def test_the_script_runs_in_a_clone_of_head(tmp_path, capfd):  # CS6
+    repo = repository(tmp_path / "r", "echo committed\n")
+    (repo / "tools" / "ci.sh").write_text("exit 1\n")  # changed in the working tree, never committed
     code = tool().main(["--repo", str(repo)])
-    assert (code, capsys.readouterr().out.splitlines()[-1]) == (0, "ci_steps: 1 step, all passed")
+    out = capfd.readouterr().out.splitlines()
+    assert (code, "committed" in out, out[-1]) == (0, True, "ci_steps: tools/ci.sh passed")
+
+
+def test_the_script_stops_at_a_failing_command_as_actions_bash_e_does(tmp_path, capfd):  # CS7
+    text = (ROOT / "tools" / "ci.sh").read_text()
+    head = "".join(line + "\n" for line in text.splitlines() if not tool().commands(line))  # its own lines but the commands
+    repo = repository(tmp_path / "r", head + "false; true\necho after-the-failure\n")
+    code = tool().main(["--repo", str(repo)])
+    assert (code, "after-the-failure" in capfd.readouterr().out) == (1, False)

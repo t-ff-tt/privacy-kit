@@ -72,10 +72,12 @@ def main(argv=None):
     parser.add_argument("--head", help="the step's end, when it is not the working tree")
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args(argv)
-    failed = set().union(*(red(record.read_text()) for record in args.records))
-    if not failed:
-        print("no_red: the red record lists no failure")
+    reds = [(record, red(record.read_text())) for record in args.records]
+    empty = [record.name for record, found in reds if not found]  # each record, never their union alone (decision 79)
+    if empty:
+        print("\n".join(f"no_red: a red record lists no failure: {name}" for name in empty))
         return 1
+    failed = set().union(*(found for _, found in reds))
     changed = touched(args.root, args.base, args.head)
     no_red = sorted(changed - failed)
     listed = json.loads((args.root / "tools" / "mutants.json").read_text())

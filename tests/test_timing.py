@@ -80,3 +80,10 @@ def test_timing_takes_a_dense_file(capsys):  # T7, the expectation of P5 (P2's r
         line = [line for line in capsys.readouterr().out.splitlines() if line.startswith("a dense file: ")]
         runs.append(dense.fullmatch(line[0]).group(2) if len(line) == 1 and dense.fullmatch(line[0]) else line)
     assert runs == ["within", "past its limit"]
+
+
+def test_the_history_s_summary_is_compared_whole():  # TH4 (decision 79; the reviewer's R-16)
+    files = [(f"f{n}.txt", b"x") for n in range(6)]
+    right = [f"kit: clean: 3 commits, {6 + 1 + 5 * 2} files, 0 tags, 1 name"]  # the first commit's files and the list, then five a commit
+    wrong = ["kit: clean: 3 commits, 999 files, 0 tags, 1 name"]
+    assert (timing.read_whole(right, files, 3), timing.read_whole(wrong, files, 3)) == (True, False)

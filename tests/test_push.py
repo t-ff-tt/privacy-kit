@@ -6,7 +6,9 @@ Each case makes a repository of its own, with no hook and no signing (tests/repo
 the case gives a fake list; each checks the exit code and every line of the standard output, each finding named by the first
 12 digits of the commit that brought it. Every planted value is built at run time from a seeded generator, and none is printed.
 """
+import hashlib
 import io
+import json
 import os
 import random
 import subprocess
@@ -18,7 +20,7 @@ from canary import STALL, raises, trap
 from evaluation import planted
 from privacy_kit import cli
 from privacy_kit.cli import main
-from repos import ENVIRONMENT, FILE, IDENTITY, committed, git, head, made
+from repos import ENVIRONMENT, FILE, IDENTITY, committed, git, head, made, write
 
 ZERO = "0" * 40
 OFF_FLAG = "kit: private terms: off: --no-private-terms"
@@ -28,6 +30,11 @@ BAD_LINE = "kit: pre-push: a line Git gave the hook is not four fields of refs a
 UNEXPECTED = ("kit: push: stopped by an unexpected error (RuntimeError); nothing passed: run it again, and keep the files as they "
               "are if it stays")
 WAY = "to let it pass, add a whole-file exception to .privacy-kit/exceptions.json"
+# decision 79
+GRAFTS = "kit: a grafts file: Git's walk of this repository is not the history a push sends; take .git/info/grafts out, then run again"
+REWRITTEN = ("kit: pre-push: Git's configuration rewrites the push's destination for git ls-remote (url.<base>.insteadOf); push "
+             "without that setting, then run again")
+OTHER = "Other One <other@example.org>"  # a co-author off the list, of a reserved domain, so that only the identity check reads it
 
 
 @pytest.fixture
@@ -380,3 +387,192 @@ def test_the_read_list_holds_what_the_mode_read(here, capsys, monkeypatch, tmp_p
     result = push(capsys, monkeypatch, line(tip, sent), line(tag, ref="refs/tags/v1"), read_list=listing)
     expected = git(here, "rev-list", "--reverse", "--topo-order", tip, f"^{sent}").decode().split() + [tag]
     assert (result, listing.read_text().split()) == ((0, clean(2, 2, 1, 2), []), expected)
+
+
+# The fixes of decision 79 (the expectation of P7, its note "The fixes")
+
+
+def fake_terms(folder, seed):
+    """A fake terms list of one term, drawn from letters at run time; the term and the list's path."""
+    rng = random.Random(f"P7:{seed}")
+    term = "".join(rng.choice("bcdfghjklmnpqrstvwxz") for _ in range(8))
+    path = folder.parent / "terms.txt"
+    path.write_text(term + "\n")
+    return term, path
+
+
+def replaced(here, seed):
+    """A commit adding k.txt with a planted token on its second line, replaced locally by a clean commit of the same parent;
+    the replaced commit's id."""
+    made(here)
+    leaked = committed(here, {"k.txt": f"a line\n{token(seed)}\n"})
+    clean_one = git(here, "commit-tree", head(here, "HEAD~1^{tree}"), "-p", "HEAD~1", "-m", "A commit").decode().strip()
+    git(here, "replace", leaked, clean_one)
+    return leaked
+
+
+def test_a_replaced_commit_is_read_as_it_is(here, capsys, monkeypatch):  # VW1
+    leaked = replaced(here, "VW1")
+    assert push(capsys, monkeypatch, line(leaked)) == (1, blocked(f"{leaked[:12]} k.txt:2: token"), [])
+
+
+def test_a_push_s_own_config_cannot_turn_the_replacements_on(here, capsys, monkeypatch):  # VW3
+    leaked = replaced(here, "VW3")
+    monkeypatch.setenv("GIT_CONFIG_PARAMETERS", "'core.usereplacerefs'='true'")
+    assert push(capsys, monkeypatch, line(leaked)) == (1, blocked(f"{leaked[:12]} k.txt:2: token"), [])
+
+
+def hidden_gitlink(here, seed):
+    """A gitlink whose path holds a fake term, and a .gitmodules with ignore = all in the working tree alone; the commit
+    that brought it and the terms list."""
+    first = made(here)
+    term, terms = fake_terms(here, seed)
+    git(here, "update-index", "--add", "--cacheinfo", f"160000,{first},vendor-{term}")
+    linked = committed(here, {})
+    (here / ".gitmodules").write_text(f'[submodule "v"]\n\tpath = vendor-{term}\n\turl = ./nowhere\n\tignore = all\n')
+    return linked, terms
+
+
+def test_a_gitlink_hidden_by_gitmodules_is_read(here, capsys, monkeypatch):  # VW4
+    linked, terms = hidden_gitlink(here, "VW4")
+    assert push(capsys, monkeypatch, line(linked), flags=("--terms", str(terms))) == (
+        1, blocked(f"{linked[:12]} vendor-[private_term]: in the path: private_term"), [])
+
+
+def grafted(here, seed):
+    """A commit with a planted token, which a later commit removes; a graft that makes the tip's parent the first commit, so
+    that Git's walk leaves the token's commit out: (the token's commit, the tip, the graft's line)."""
+    first = made(here)
+    hidden = committed(here, {"k.txt": f"key {token(seed)}\n"})
+    tip = committed(here, {"k.txt": None})
+    return hidden, tip, f"{tip} {first}\n"
+
+
+def test_a_grafts_file_refuses_the_push(here, capsys, monkeypatch):  # VW6
+    hidden, tip, graft = grafted(here, "VW6")
+    (here / ".git" / "info").mkdir(exist_ok=True)
+    (here / ".git" / "info" / "grafts").write_text(graft)
+    assert push(capsys, monkeypatch, line(tip)) == (4, [], [GRAFTS])
+
+
+def test_a_grafts_file_named_by_the_environment_is_not_read(here, capsys, monkeypatch, tmp_path):  # VW8
+    hidden, tip, graft = grafted(here, "VW8")
+    (tmp_path / "grafts").write_text(graft)
+    monkeypatch.setenv("GIT_GRAFT_FILE", str(tmp_path / "grafts"))
+    assert push(capsys, monkeypatch, line(tip)) == (1, blocked(f"{hidden[:12]} k.txt:1: token"), [])
+
+
+def co_authored(here):
+    made(here)
+    return committed(here, {"a.txt": "one\n"}, message=f"A subject\n\nA body.\n\nCo-authored-by: {OTHER}\n")
+
+
+def test_a_push_s_own_trailer_configuration_is_not_read(here, capsys, monkeypatch):  # VW9
+    found = co_authored(here)
+    monkeypatch.setenv("GIT_CONFIG_PARAMETERS", "'trailer.separators'='#'")
+    assert push(capsys, monkeypatch, line(found)) == (1, blocked(f"{found[:12]} trailer:5: identity"), [])
+
+
+def test_a_comment_character_cannot_hide_a_trailer(here, capsys, monkeypatch):  # VW10
+    found = co_authored(here)
+    git(here, "config", "core.commentChar", "C")
+    assert push(capsys, monkeypatch, line(found)) == (1, blocked(f"{found[:12]} trailer:5: identity"), [])
+
+
+def test_a_trailer_s_key_setting_cannot_rename_it(here, capsys, monkeypatch):  # VW11
+    found = co_authored(here)
+    git(here, "config", "trailer.co-authored-by.key", "Helped-by")
+    assert push(capsys, monkeypatch, line(found)) == (1, blocked(f"{found[:12]} trailer:5: identity"), [])
+
+
+def test_a_name_with_a_unicode_line_separator_is_read(here, capsys, monkeypatch):  # VW14
+    first = made(here)
+    assert push(capsys, monkeypatch, line(first, ref="refs/heads/a\u2028b")) == (0, clean(1, 1, 0, 1), [])
+
+
+def test_past_1000_commits_the_push_s_destination_is_asked(tmp_path, capsys, monkeypatch, long_history):  # RM1
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    work, fetched, new = long_clone(tmp_path, long_history)
+    leaked = committed(work, {"k.txt": f"key {token('RM1')}\n"})
+    tip = committed(work, {"k.txt": None})
+    git(work, "push", "-q", "origin", "new")  # the fetch side holds it all
+    destination = bare(tmp_path / "push.git")
+    git(work, "config", "remote.origin.pushurl", str(destination))
+    assert push(capsys, monkeypatch, line(tip, ref="refs/heads/new"), location=str(destination)) == (
+        1, blocked(f"{leaked[:12]} k.txt:1: token"), [])
+
+
+def test_a_destination_ls_remote_would_rewrite_refuses_the_push(tmp_path, capsys, monkeypatch, long_history):  # RM2
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    work, fetched, new = long_clone(tmp_path, long_history)
+    destination = bare(tmp_path / "push.git")
+    git(work, "config", f"url.{fetched}.insteadOf", str(destination))
+    code, out, err = push(capsys, monkeypatch, line(new, ref="refs/heads/new"), location=str(destination))
+    assert (code, out, err, str(destination) in "\n".join(out + err)) == (4, [], [REWRITTEN], False)
+
+
+def test_a_failed_ls_remote_prints_no_destination(tmp_path, capsys, monkeypatch, long_history):  # RM3
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    work, remote, new = long_clone(tmp_path, long_history)
+    term, terms = fake_terms(work, "RM3")
+    gone = str(tmp_path / f"gone-{term}-{cpf('RM3')}.git")
+    code, out, err = push(capsys, monkeypatch, line(new, ref="refs/heads/new"), flags=("--terms", str(terms)), location=gone)
+    shown = "\n".join(out + err)
+    assert (code, out, err, gone in shown, term in shown, cpf("RM3") in shown) == (
+        4, [], [GIT_FAILED.format("ls-remote")], False, False, False)
+
+
+def test_an_identity_taken_off_the_list_is_read_in_a_push(here, capsys, monkeypatch):  # EX2
+    first = made(here, identities=(IDENTITY, outside("EX2")))
+    tip = committed(here, {FILE: f"{IDENTITY}\n"})
+    assert push(capsys, monkeypatch, line(tip)) == (1, blocked(f"{first[:12]} {FILE}:2: email"), [])
+
+
+def test_the_identities_list_of_now_is_the_index_s(here, capsys, monkeypatch):  # EX3
+    tip = made(here, identities=(IDENTITY, outside("EX3")))
+    write(here, {FILE: f"{IDENTITY}\n"})  # staged, not committed
+    assert push(capsys, monkeypatch, line(tip)) == (1, blocked(f"{tip[:12]} {FILE}:2: email"), [])
+
+
+def test_the_exceptions_list_of_now_is_the_index_s(here, capsys, monkeypatch):  # EX4
+    made(here)
+    value = token("EX4")
+    leaked = committed(here, {"a.txt": f"key {value}\n"})
+    exception = {"path": "a.txt", "type": "token", "sha256": hashlib.sha256(value.encode()).hexdigest(), "reason": "a test's"}
+    tip = committed(here, {"a.txt": None, ".privacy-kit/exceptions.json": json.dumps([exception])})
+    write(here, {".privacy-kit/exceptions.json": "[]"})  # staged, not committed
+    assert push(capsys, monkeypatch, line(tip)) == (1, blocked(f"{leaked[:12]} a.txt:1: token"), [])
+
+
+def test_a_typed_local_side_is_read(here, capsys, monkeypatch):  # PL1 (R-12)
+    first = made(here)
+    typed = line(first, ref="refs/heads/x").replace("refs/heads/x ", "HEAD@{1 minute ago} ", 1)
+    assert push(capsys, monkeypatch, typed) == (0, clean(1, 1, 0, 1), [])
+
+
+def test_a_tag_s_own_lines_show_its_name_masked(here, capsys, monkeypatch):  # TG1 (R-11)
+    made(here)
+    name = cpf("TG1")
+    git(here, "tag", "-a", name, "-m", "a tag", env=person(outside("TG1"), "COMMITTER"))
+    code, out, err = push(capsys, monkeypatch, line(head(here, f"refs/tags/{name}"), ref=f"refs/tags/{name}"))
+    assert (code, out, err, name in "\n".join(out + err)) == (
+        1, blocked("tag [cpf]: tagger: identity", "ref [cpf]: in the name: cpf"), [], False)
+
+
+def test_a_review_line_shows_a_ref_s_name_masked(here, capsys, monkeypatch):  # TG2 (R-11)
+    made(here)
+    name = cpf("TG2")
+    code, out, err = push(capsys, monkeypatch, line(head(here, "HEAD^{tree}"), ref=f"refs/tags/{name}"))
+    assert (code, out, err, name in "\n".join(out + err)) == (1, [
+        "ref [cpf]: in the name: cpf", "ref [cpf]: review: it names a tree, which the kit does not read; point it at a commit",
+        "kit: blocked: 1 finding; 1 place in review"], [], False)
+
+
+def test_an_inherited_index_file_is_not_read_by_the_push_mode(here, capsys, monkeypatch, tmp_path):  # VW20
+    first = made(here)
+    other = {"GIT_INDEX_FILE": str(tmp_path / "other-index")}  # another index, whose identities list leaves the tests' identity out
+    listing = git(here, "hash-object", "-w", "--stdin", data=b"Some One <some@example.org>\n").decode().strip()
+    git(here, "read-tree", "HEAD", env=other)
+    git(here, "update-index", "--cacheinfo", f"100644,{listing},{FILE}", env=other)
+    monkeypatch.setenv("GIT_INDEX_FILE", other["GIT_INDEX_FILE"])
+    assert push(capsys, monkeypatch, line(first)) == (0, clean(1, 1, 0, 1), [])

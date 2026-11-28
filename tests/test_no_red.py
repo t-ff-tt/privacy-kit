@@ -58,7 +58,7 @@ def test_a_red_record_with_no_failure_fails_the_tool(tmp_path, capsys):  # NR4: 
     base = repository(tmp_path, BEFORE, AFTER)
     (tmp_path / "red.txt").write_text("1 passed\n")
     code = tool().main([base, str(tmp_path / "red.txt"), "--root", str(tmp_path)])
-    assert (code, capsys.readouterr().out.splitlines()) == (1, ["no_red: the red record lists no failure"])
+    assert (code, capsys.readouterr().out.splitlines()) == (1, ["no_red: a red record lists no failure: red.txt"])  # decision 79
 
 
 def test_a_head_commit_and_several_red_records(tmp_path, capsys):  # NR5 (decision 78, (b), the owner's correction): an earlier
@@ -76,3 +76,13 @@ def test_a_head_commit_and_several_red_records(tmp_path, capsys):  # NR5 (decisi
     assert (code, capsys.readouterr().out.splitlines()) == (1, [
         "no_red: 3 tests new or changed since the base; with no red: 1; with no mutant: 1",
         "no_red: no mutant names tests/test_a.py::test_reads"])
+
+
+def test_each_red_record_must_list_a_failure(tmp_path, capsys):  # NR6 (decision 79; the reviewer's R-10)
+    base = repository(tmp_path, BEFORE, AFTER)
+    (tmp_path / "red.txt").write_text("FAILED tests/test_a.py::test_changed - AssertionError\n")
+    (tmp_path / "red-empty.txt").write_text("1 passed\n")
+    (tmp_path / "tools").mkdir()
+    (tmp_path / "tools" / "mutants.json").write_text("[]")  # so that a mutant past the empty record dies at the assertion
+    code = tool().main([base, str(tmp_path / "red.txt"), str(tmp_path / "red-empty.txt"), "--root", str(tmp_path)])
+    assert (code, capsys.readouterr().out.splitlines()) == (1, ["no_red: a red record lists no failure: red-empty.txt"])

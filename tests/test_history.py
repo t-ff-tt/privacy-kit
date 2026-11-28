@@ -11,13 +11,14 @@ import hashlib
 import json
 import os
 import random
+import subprocess
 import time
 
 import pytest
 
 from canary import STALL, trap
 from evaluation import planted
-from privacy_kit import cli
+from privacy_kit import cli, gitindex
 from privacy_kit.cli import main
 from repos import ENVIRONMENT, FILE, IDENTITY, committed, git, head, made, write
 
@@ -29,6 +30,7 @@ MISSING = ("kit: .privacy-kit/identities: missing: write one identity a line, Na
 NOT_A_REPO = "kit: not a Git repository: the whole-repository mode reads the index"
 WAY = "to let it pass, add a whole-file exception to .privacy-kit/exceptions.json"
 UNPLACED = "message: review: a trailer Git reads is not one the kit can place; write each trailer as Key: value on a line of its own"
+GRAFTS = "kit: a grafts file: Git's walk of this repository is not the history a push sends; take .git/info/grafts out, then run again"  # decision 79
 
 
 @pytest.fixture
@@ -226,10 +228,18 @@ def test_a_term_in_a_tag_s_message_is_found(here, capsys):  # MJ6 (doubt 15)
     assert run(capsys, "--terms", str(terms)) == (1, blocked(1, "tag v1: message:1: private_term"), [])
 
 
-def test_an_old_trailer_that_cannot_be_placed_goes_to_review(here, capsys):  # MJ7 (decision 69)
+def test_an_old_trailer_that_cannot_be_placed_goes_to_review(here, capsys, monkeypatch):  # MJ7 (decision 69)
+    # decision 79: no configuration reaches the trailers' reading, so the command's output is given in process, a trailer
+    # the message does not hold as Git writes it, as a Git of another version that read it otherwise would give it
     made(here)
-    git(here, "config", "trailer.separators", ":=")
     old = committed(here, {"a.txt": "one\n"}, message="A subject\n\nCo-authored-by=Else Where <else@example.com>\n")
+    real = gitindex.run
+
+    def answered(args, data=None, inherit=False, trailers=False):  # the command's output alone, for that message alone
+        if args[:1] == ["interpret-trailers"] and b"Co-authored-by=" in data:
+            return subprocess.CompletedProcess(args, 0, b"Co-authored-by: Else Where <else@example.com>\n", b"")
+        return real(args, data, inherit, trailers)
+    monkeypatch.setattr(gitindex, "run", answered)
     assert run(capsys) == (3, reviewed(1, f"{old[:12]} {UNPLACED}"), [])
 
 
@@ -403,3 +413,62 @@ def test_a_remote_tracking_ref_s_name_is_read(here, capsys):  # RF6 (decision 72
     first = made(here)
     git(here, "update-ref", f"refs/remotes/origin/{cpf('RF6')}", first)
     assert run(capsys) == (1, blocked(1, "ref origin/[cpf]: in the name: cpf"), [])
+
+
+# The fixes of decision 79 (the expectation of P7, its note "The fixes")
+
+
+def test_a_replaced_commit_is_read_as_it_is(here, capsys, monkeypatch):  # VW2
+    for role in ("AUTHOR", "COMMITTER"):  # fixed dates, so that the replace ref's name, read as every ref's, is the same each run
+        monkeypatch.setenv(f"GIT_{role}_DATE", "1700000000 +0000")
+    made(here)
+    leaked = committed(here, {"k.txt": f"a line\n{token('VW2')}\n"})
+    clean_one = git(here, "commit-tree", head(here, "HEAD~1^{tree}"), "-p", "HEAD~1", "-m", "A commit").decode().strip()
+    git(here, "replace", leaked, clean_one)
+    assert run(capsys) == (1, blocked(1, f"{leaked[:12]} k.txt:2: token"), [])
+
+
+def test_a_gitlink_hidden_by_gitmodules_is_read(here, capsys):  # VW5
+    first = made(here)
+    term, terms = fake_terms(here, "VW5")
+    git(here, "update-index", "--add", "--cacheinfo", f"160000,{first},vendor-{term}")
+    linked = committed(here, {})
+    (here / ".gitmodules").write_text(f'[submodule "v"]\n\tpath = vendor-{term}\n\turl = ./nowhere\n\tignore = all\n')
+    assert run(capsys, "--terms", str(terms)) == (1, blocked(1, f"{linked[:12]} vendor-[private_term]: in the path: private_term"), [])
+
+
+def test_a_grafts_file_is_refused(here, capsys):  # VW7
+    first = made(here)
+    committed(here, {"k.txt": f"key {token('VW7')}\n"})
+    tip = committed(here, {"k.txt": None})
+    (here / ".git" / "info").mkdir(exist_ok=True)
+    (here / ".git" / "info" / "grafts").write_text(f"{tip} {first}\n")
+    assert run(capsys) == (4, [], [GRAFTS])
+
+
+def test_a_name_with_a_unicode_line_separator_is_read(here, capsys):  # VW13
+    made(here)
+    git(here, "branch", "a\u2028b")
+    assert run(capsys) == (0, clean(1, 1, 0, 2), [])
+
+
+def test_an_identity_taken_off_the_list_is_read(here, capsys):  # EX1
+    first = made(here, identities=(IDENTITY, outside("EX1")))
+    committed(here, {FILE: f"{IDENTITY}\n"})
+    assert run(capsys) == (1, blocked(1, f"{first[:12]} {FILE}:2: email"), [])
+
+
+def test_an_identity_on_the_list_of_now_stays_exempt_in_old_versions(here, capsys):  # EX5
+    kept = outside("EX5")
+    made(here, identities=(IDENTITY, kept))
+    committed(here, {FILE: f"{kept}\n{IDENTITY}\n"})
+    assert run(capsys) == (0, clean(2, 2, 0, 1, identities=(kept, IDENTITY)), [])
+
+
+def test_a_missing_blob_of_the_history_goes_to_review(here, capsys):  # MB1 (R-06)
+    made(here)
+    old = committed(here, {"only.txt": "a blob of its own\n"})
+    committed(here, {"only.txt": None})
+    blob = head(here, f"{old}:only.txt")
+    os.remove(here / ".git" / "objects" / blob[:2] / blob[2:])
+    assert run(capsys) == (3, reviewed(1, f"{old[:12]} only.txt: review: unreadable; make it readable, or leave it out"), [])

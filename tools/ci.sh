@@ -1,0 +1,12 @@
+#!/bin/bash
+# The CI's one script (PLAN.md, 2.10; decisions 73 and 79): the workflow's one command step runs it on each Python of its
+# matrix, and the acceptance runs it before each push, in a throwaway clone of HEAD (tools/ci_steps.py); so no step of the CI
+# is left out of the acceptance, nor run otherwise. It stops at its first failing command, a pipe's included, as Actions'
+# own `bash -e` would. The tests run with plain assertions and short tracebacks, and no --showlocals, so that no planted
+# value reaches the log; the whole-repository mode runs without the private terms, which the CI does not have.
+set -euo pipefail
+python -m pip install . "pytest==9.2.0"
+kit --version
+python -m pytest --assert=plain --tb=short
+python tools/none_check.py
+kit --no-private-terms repository

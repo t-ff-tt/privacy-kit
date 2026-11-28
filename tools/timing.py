@@ -136,6 +136,17 @@ def history_time(files, commits):
         return time.monotonic() - start, done.returncode, done.stdout.decode().splitlines()[-1:]
 
 
+def history_summary(files, commits):
+    """The summary `kit repository` gives the generated history when it reads it whole and clean (the reviewer's R-16):
+    every commit; the first commit's files and the identities list, then five a commit, each content new; no tag; one name."""
+    return f"kit: clean: {commits} commits, {len(files) + 1 + 5 * (commits - 1)} files, 0 tags, 1 name"
+
+
+def read_whole(last, files, commits):
+    """Whether the history's run ended with that summary, whole (decision 79)."""
+    return bool(last) and last[0] == history_summary(files, commits)
+
+
 def dense(lines):
     """A file whose every line holds a formatted CPF, a formatted phone and an address, from a seed, by the generators'
     check digits, never the kit's; printed by none of the measures."""
@@ -192,7 +203,7 @@ def main(argv=None):
     results.append((within and code == 1 and blocked.isdigit(), line if code == 1 and blocked.isdigit() else line + "; not blocked, or in review"))
     commits = 20 if args.small else 1000
     seconds, code, last = history_time(files, commits)
-    read_all = bool(last) and last[0].startswith(f"kit: clean: {commits} commits, ")  # every commit read, clean
+    read_all = read_whole(last, files, commits)  # every commit and every content read, clean
     within, line = verdict(f"a history of {commits} commits", seconds, args.history_limit, "s", f", exit {code}")
     results.append((within and read_all, line if read_all else line + "; not every commit read clean"))
     if args.python:

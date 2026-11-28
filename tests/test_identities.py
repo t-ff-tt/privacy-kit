@@ -14,6 +14,7 @@ from pathlib import Path
 import pytest
 
 from evaluation import planted
+from privacy_kit import gitindex
 from privacy_kit.cli import main
 from repos import ENVIRONMENT, IDENTITY, listed
 
@@ -355,9 +356,17 @@ def test_two_identities_in_a_trailer_by_any_separator(repo, capsys, separator): 
     assert message(capsys, f"A subject\n\nCo-authored-by: {IDENTITY}{separator}{ELSE}\n")[:2] == (1, found("trailer:3: identity"))
 
 
-def test_a_trailer_that_cannot_be_placed_goes_to_review(repo, capsys):  # TR4 (the tool's third; the reviewer's fourth doubt)
+def test_a_trailer_that_cannot_be_placed_goes_to_review(repo, capsys, monkeypatch):  # TR4 (the tool's third; the reviewer's fourth doubt)
+    # decision 79: no configuration reaches the trailers' reading, so the command's output is given in process, a trailer
+    # the message does not hold as Git writes it, as a Git of another version that read it otherwise would give it
     listed(repo)
-    git("config", "trailer.separators", ":=")
+    real = gitindex.run
+
+    def answered(args, data=None, inherit=False, trailers=False):  # the command's output alone
+        if args[:1] == ["interpret-trailers"]:
+            return subprocess.CompletedProcess(args, 0, f"Co-authored-by: {ELSE}\n".encode(), b"")
+        return real(args, data, inherit, trailers)
+    monkeypatch.setattr(gitindex, "run", answered)
     assert message(capsys, f"A subject\n\nCo-authored-by={ELSE}\n")[:2] == (3, [UNPLACED, "kit: review: 1 file"])
 
 
@@ -366,3 +375,39 @@ def test_a_folded_trailer_is_read_whole(repo, capsys):  # TR5 (the tool's fifth)
     listed(repo, IDENTITY, other)
     assert (message(capsys, f"A subject\n\nCo-authored-by:\n {other}\n"), message(capsys, f"A subject\n\nCo-authored-by:\n {ELSE}\n")) == (
         (0, [MESSAGE_CLEAN], []), (1, found("trailer:3: identity"), [HINT_LINE.format(3)]))
+
+
+def test_a_commit_s_own_trailer_configuration_is_not_read(repo, capsys, monkeypatch):  # VW12 (decision 79)
+    listed(repo)
+    monkeypatch.setenv("GIT_CONFIG_PARAMETERS", "'trailer.separators'='#'")
+    code, out, err = message(capsys, "A subject\n\nA body.\n\nCo-authored-by: Other One <other@example.org>\n")
+    assert (code, out) == (1, found("trailer:5: identity"))
+
+
+def test_a_commit_s_own_git_c_identity_is_the_committer_s(repo, capsys, monkeypatch):  # CR1 (decision 79, its note of 21:04)
+    listed(repo)
+    git("config", "user.name", "Kit Test")
+    git("config", "user.email", "kit@example.com")  # the repository's own identity, on the list
+    other = "other" + "@" + "example.org"  # as Git gives a pre-commit hook a commit's own `git -c user.email=<other>`: the author's
+    monkeypatch.setenv("GIT_AUTHOR_EMAIL", other)  # variables set to it, the committer's not, the setting in GIT_CONFIG_PARAMETERS
+    monkeypatch.delenv("GIT_COMMITTER_NAME")
+    monkeypatch.delenv("GIT_COMMITTER_EMAIL")
+    stage("a.txt", "one\n")
+    monkeypatch.setenv("GIT_CONFIG_PARAMETERS", f"'user.email'='{other}'")
+    assert run(capsys, "commit")[:2] == (1, found("author: identity", "committer: identity"))
+
+
+def test_a_git_dir_apart_from_its_work_tree_is_read(tmp_path, capsys, monkeypatch):  # CR2 (decision 79, its note of 21:04)
+    for key, value in ENVIRONMENT.items():
+        monkeypatch.setenv(key, value)
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path))
+    apart, tree = tmp_path / "apart.git", tmp_path / "tree"
+    tree.mkdir()
+    monkeypatch.setenv("GIT_DIR", str(apart))  # as Git names a git dir apart to its hooks
+    monkeypatch.setenv("GIT_WORK_TREE", str(tree))
+    monkeypatch.chdir(tree)
+    git("-c", "init.defaultBranch=main", "init", "-q")
+    listed(tree)
+    value = planted.token(random.Random("P7:CR2"), "ghp_").reveal()
+    stage("k.txt", f"key {value}\n")
+    assert run(capsys, "commit")[:2] == (1, found("k.txt:1: token"))

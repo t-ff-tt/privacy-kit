@@ -39,8 +39,11 @@ UNEXPECTED = ("kit: {}: stopped by an unexpected error ({}); nothing passed: run
 UNPLACED = "message: review: a trailer Git reads is not one the kit can place; write each trailer as Key: value on a line of its own"
 SHALLOW = "kit: a shallow repository: its history is not all here; fetch it whole (git fetch --unshallow), then run again"
 BAD_LINE = "kit: pre-push: a line Git gave the hook is not four fields of refs and objects; run the push again"
+GRAFTS = "kit: a grafts file: Git's walk of this repository is not the history a push sends; take .git/info/grafts out, then run again"
+REWRITTEN = ("kit: pre-push: Git's configuration rewrites the push's destination for git ls-remote (url.<base>.insteadOf); push "
+             "without that setting, then run again")  # decision 79: the destination itself is never printed
 NAMED = "review: it names a {}, which the kit does not read; point it at a commit"
-PUSH_LINE = re.compile(r"(\S+) ([0-9a-f]{40}|[0-9a-f]{64}) (\S+) ([0-9a-f]{40}|[0-9a-f]{64})")
+PUSH_LINE = re.compile(r"(.*) ([0-9a-f]{40}|[0-9a-f]{64}) ([^ ]+) ([0-9a-f]{40}|[0-9a-f]{64})")  # read from the right (decision 79)
 PAST = 1000  # the generated history's limit (PLAN.md, 2.3): past it, a push's new refs ask the remote (decision 76)
 
 
@@ -163,13 +166,23 @@ def content_of(entry, searcher):
     return text, hits, why
 
 
-def check(entry, searcher, exceptions, named):
-    """One file's output lines, its number of findings, and 1 if it went to review; `named` is the exceptions' index."""
+def lifted(path, text, hits, named, own=False, people=None):
+    """The hits left once the exceptions of now lift theirs, by one function in every mode (decision 79): the exceptions list's,
+    the index's, by path, type and excerpt; and, in the identities list's own text (`own`), its lines whose identity is on the
+    list of now, the index's (`people`), every well-formed line in the scan mode, which has no index (decision 66)."""
+    if own:
+        hits = identities.excepted(hits, identities.spans(text, people))
+    return [hit for hit in hits if not excepted(named, path, hit.type, text[hit.start:hit.end])]
+
+
+def check(entry, searcher, exceptions, named, people=None):
+    """One file's output lines, its number of findings, and 1 if it went to review; `named` is the exceptions' index, `people`
+    the identities list of now."""
     hits, why = searcher.search(entry.path, "path", entry.path)
     if why:  # a path not searched is never printed
         what = f"search passed {engine.TIMEOUT:g} s" if why == "time" else "search failed"
         return [f"[a path whose {what}]: review: its path's {what}; rename it"], 0, 1
-    hits = [hit for hit in hits if not excepted(named, entry.path, hit.type, entry.path[hit.start:hit.end])]
+    hits = lifted(entry.path, entry.path, hits, named)
     shown = show(redact_path(entry.path, hits))
     found = [Finding("path", shown, None, tuple(sorted({hit.type for hit in hits})))] if hits else []
     if entry.content:
@@ -178,9 +191,7 @@ def check(entry, searcher, exceptions, named):
             text, hits, why = "", [], None  # a whole-file exception: the file passes unread
         if why:
             return [str(f) for f in found] + [review_line(shown, why)], len(found), 1
-        if identities.is_list(entry.path):  # the list's own lines pass the e-mail rule and the terms (decision 66)
-            hits = identities.excepted(hits, identities.spans(text))
-        found += content_findings(shown, text, [hit for hit in hits if not excepted(named, entry.path, hit.type, text[hit.start:hit.end])])
+        found += content_findings(shown, text, lifted(entry.path, text, hits, named, identities.is_list(entry.path), people))
     return [str(f) for f in found], len(found), 0
 
 
@@ -228,6 +239,7 @@ def run(args, detectors):
         return install.status()
     if args.mode == "hook":  # each hook's mode; P7 brings the last, the push's (decision 50: no mark is left)
         args.mode = {"pre-commit": "commit", "commit-msg": "message", "pre-push": "push"}[args.name]
+    gitindex.KEPT[0] = args.mode in ("commit", "message")  # the commit's own variables, in its modes alone (decision 79)
     detectors = RULES if detectors is None else detectors
     if not detectors:
         print("kit: no rule to check with: a run with no rule is never clean", file=sys.stderr)
@@ -260,7 +272,7 @@ def files(args, detectors):
     lines, findings, reviews = ([review], 0, 1) if review else ([], 0, 0)
     with Engine(detectors + ([rule] if rule else [])) as searcher:
         for entry in entries:
-            out, found, review_ = check(entry, searcher, exceptions, named)
+            out, found, review_ = check(entry, searcher, exceptions, named, people)
             lines, findings, reviews = lines + out, findings + found, reviews + review_
     for role, ident in who:  # never printed: only the role (PLAN.md, 2.4)
         if ident not in people:
@@ -346,7 +358,8 @@ def pushed(root, args, tags):
     moment, and, past PAST commits for new refs, from the remote asked: never from the remote-tracking refs, which may be stale.
     The commits' tips and what they leave out, the names, and the refs that name no commit."""
     updates = []
-    for raw in sys.stdin.buffer.read().decode("utf-8", "surrogateescape").split("\n"):
+    for raw in gitindex.lines_of(sys.stdin.buffer.read()):
+        raw = raw.decode("utf-8", "surrogateescape")
         if not raw:
             continue
         found = PUSH_LINE.fullmatch(raw)
@@ -365,7 +378,10 @@ def pushed(root, args, tags):
             unread.append((name, kind))
     sent = gitindex.present(root, [remote for _, _, remote in updates if not gitindex.zero(remote)])
     if any(gitindex.zero(remote) for _, _, remote in updates) and gitindex.count(root, tips, sent) > PAST:
-        sent += gitindex.present(root, gitindex.remote_objects(root, (args.arguments or [""])[0]))
+        try:  # the push's destination, the hook's second argument, which Git gives after its own rewriting (decision 79)
+            sent += gitindex.present(root, gitindex.remote_objects(root, (args.arguments or [""])[-1]))
+        except gitindex.Rewritten:
+            raise Stop(REWRITTEN) from None
     return tips, sent, names, unread
 
 
@@ -393,6 +409,8 @@ def history(args, detectors):
     root = repository("whole-repository" if whole else "push")
     if gitindex.shallow(root):
         raise Stop(SHALLOW)
+    if gitindex.grafted(root):
+        raise Stop(GRAFTS)
     tags = {}
     tips, sent, names, unread = every_ref(root, tags) if whole else pushed(root, args, tags)
     listed, configuration = gitindex.indexed(root, FILE), gitindex.indexed(root, CONFIGURATION)
@@ -439,7 +457,7 @@ def history(args, detectors):
         for commit, path, mode, oid in brought:
             entry = Entry(path, size_of.get(oid), lambda oid=oid: loaded[oid] if oid in loaded else gitindex.blob(root, oid),
                           content=mode != gitindex.SUBMODULE)
-            out, found, in_review = check(entry, searcher, exceptions, named)
+            out, found, in_review = check(entry, searcher, exceptions, named, people)
             lines, findings, reviews = lines + [f"{commit[:12]} {line}" for line in out], findings + found, reviews + in_review
         for commit in walked:
             head, data = gitindex.headers(held[commit])

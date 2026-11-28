@@ -73,15 +73,16 @@ def in_order(data):
     return found
 
 
-def spans(text):
-    """Where the well-formed identity lines of the list's own text stand: the spans its exception covers."""
+def spans(text, people=None):
+    """Where the well-formed identity lines of the list's own text stand whose identity is on the list of now (`people`; every
+    one, when there is no list of now): the spans its exception covers (decision 79)."""
     found, at = [], 0
     for line in text.split("\n"):
         try:
             held = identity(line)
         except ValueError:
             held = None
-        if held is not None:
+        if held is not None and (people is None or held in people):
             found.append((at, at + len(held)))
         at += len(line) + 1
     return found
