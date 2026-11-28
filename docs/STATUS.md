@@ -33,5 +33,5 @@
 
 ## What is waiting for the owner
 
-- **AF's close:** `tools/check_tests.py` and `tools/ci_steps.py` on the step's commit; the code-review pass at high, its triage in one block with the owner's finding (a fall inside a frozen module of Python, `<frozen os>`, is no failure line the instrument reads, so the verdict counts it killed; one red and one whole list for both) and the session's checker (Sonnet 5.5, high), each an agent the owner frees, with the owner's `/usage` before; the pin, the timing and the push with the owner's ok.
+- **AF's close:** the block of decision 89 done and accepted, uncommitted (its report's section, "AF's close"): the whole list, 765 mutants, 756 killed by their case, the 8 errors named for AF2 before and one survivor, AF2's item 18, the tree still by its sha256; waiting for the owner: the block's commit, the session's checker (Sonnet 5.5, high) with the owner's `/usage` before, the pin, the timing and the push with the owner's ok. `2613985` holds AF's code and acceptance.
 - **The next session's prompt** (P8, then AF2), whose draft the owner reads before it goes to the planning folder.

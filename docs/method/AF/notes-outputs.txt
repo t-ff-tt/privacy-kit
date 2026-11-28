@@ -1,6 +1,6 @@
 # AF's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-28, by `date`: sections 1 to 7 at 06:27, at AF's start; 1 to 11 at 06:42, with AF's expectation; 1 to 18 at 07:59, with its revision and its split (decision 87); 1 to 34 at 10:25, at AF's acceptance, before its close; and 1 to 35 at 15:05, with the owner's reading of the report; the close brings the whole outbox again, these keeping their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-28, by `date`: sections 1 to 7 at 06:27, at AF's start; 1 to 11 at 06:42, with AF's expectation; 1 to 18 at 07:59, with its revision and its split (decision 87); 1 to 34 at 10:25, at AF's acceptance, before its close; 1 to 35 at 15:05, with the owner's reading of the report; and 1 to 55 at 17:34, with the close's block (decision 89); the close brings the whole outbox again, these keeping their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-start-checks.out: step 0: the session checks on the pinned 76a82dd and the freeze b4382247 (session-checks.sh); the start record
 
@@ -2081,3 +2081,1340 @@ declaring, in the run: 24; of them killed: 24
 declaring with a fall's form: 8: ['reader-one-branch-passes', 'root-handler-off', 'build-error-raw', 'load-id-type-unchecked', 'reader-wrote-nothing', 'reader-rule-unhashable', 'reader-place-unhashable', 'build-failure-stops']
 declaring with notes only: 16
 on the list, not in the run: 2: ['history-review-uncounted', 'reader-unlined-places-refused']; of them declaring: []
+
+## 36. check-tests-af.out: AF's close: tools/check_tests.py from 5593e98 to the step's commit 2613985, 637 tests before and 712 after, one deleted (test_load_refuses_repeated_ids, P1b's L5, replaced by AP4b in AF's expectation, its amendment of 09:02), exit 1 for it; the report, decision 89
+
+tests: 637 before, 712 after
+changed: tests/test_cli.py::test_a_dense_file_is_grouped_in_time (assertions 1 -> 1, lines 8 -> 8)
+changed: tests/test_engine.py::test_the_trap_ends_in_review_within_5_s (assertions 2 -> 2, lines 7 -> 7)
+changed: tests/test_errors.py::test_an_unexpected_error_ends_with_one_fixed_line (assertions 1 -> 1, lines 14 -> 11)
+changed: tests/test_exceptions.py::test_a_malformed_list_is_a_configuration_error (assertions 1 -> 1, lines 9 -> 6)
+changed: tests/test_history.py::test_the_trap_in_an_old_commit_ends_in_review (assertions 2 -> 2, lines 9 -> 9)
+changed: tests/test_reader.py::test_commit_ignores_the_caller_git (assertions 2 -> 2, lines 18 -> 22)
+changed: tests/test_reader.py::test_commit_refuses_an_unsafe_path (assertions 2 -> 2, lines 6 -> 6)
+changed: tests/test_reader.py::test_load_imports_the_standard_library_before_the_generator (assertions 1 -> 1, lines 3 -> 3)
+changed: tests/test_reader.py::test_load_past_its_time (assertions 1 -> 1, lines 4 -> 4)
+deleted: tests/test_reader.py::test_load_refuses_repeated_ids
+changed: tests/test_reader.py::test_load_says_how_the_generator_failed (assertions 1 -> 1, lines 3 -> 3)
+changed: tests/test_reader.py::test_outcome_follows_the_branch (assertions 3 -> 3, lines 5 -> 5)
+changed: tests/test_reader.py::test_validate_accepts_each_place (assertions 1 -> 1, lines 4 -> 4)
+changed: tests/test_reader.py::test_validate_refuses (assertions 1 -> 1, lines 3 -> 3)
+changed: tests/test_terms.py::test_an_unknown_key_ends_before_any_search (assertions 1 -> 1, lines 5 -> 9)
+changed: tests/test_terms.py::test_the_suite_runs_in_the_tests_own_folder (assertions 1 -> 1, lines 9 -> 10)
+exit 1
+
+## 37. ci-steps-af-kept.out: AF's close: tools/ci_steps.py on 2613985 (the CI's one script in a throwaway clone), 15:07:40 to 15:16:17, 1,168 passed, exit 0; the identities' lines and pytest's progress lines left out; the report
+
+Sat Nov 28 15:07:40 -03 2026
+ci_steps: the workflow is the expected one, alone in its folder
+Processing ./.
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pytest==9.2.0
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest==9.2.0)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest==9.2.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest==9.2.0)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Building wheels for collected packages: privacy-kit
+  Building wheel for privacy-kit (pyproject.toml): started
+  Building wheel for privacy-kit (pyproject.toml): finished with status 'done'
+  Created wheel for privacy-kit: filename=privacy_kit-0.1.0.dev0-py3-none-any.whl size=37363 sha256=8406c5db8a23c93a87020ad120a4b2fc4a2fad5544b4505d82327001433be50c
+  Stored in directory: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/pip-ephem-wheel-cache-lsxcfbak/wheels/78/f2/8f/e3d6733e99a621d56ef11efc98354a8018c3d1f084e1bb8773
+Successfully built privacy-kit
+Installing collected packages: pygments, privacy-kit, pluggy, packaging, iniconfig, pytest
+
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 privacy-kit-0.1.0.dev0 pygments-2.21.0 pytest-9.2.0
+
+[notice] A new release of pip is available: 26.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+kit 0.1.0.dev0
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/tmp8vs3kjv4/clone
+configfile: pyproject.toml
+testpaths: tests
+collected 1168 items
+
+tests/test_af_build.py ........................                          [  2%]
+tests/test_af_forms.py ........                                          [  2%]
+tests/test_af_instrument.py .............................                [  5%]
+tests/test_af_run.py ...........................................         [  8%]
+tests/test_ci.py ......                                                  [  9%]
+tests/test_citations.py ................................................ [ 13%]
+tests/test_clean.py ......                                               [ 14%]
+tests/test_cli.py ..........................                             [ 17%]
+tests/test_commit.py ...................                                 [ 18%]
+tests/test_corpus.py ................................................... [ 23%]
+tests/test_counts.py ........                                            [ 23%]
+tests/test_digits.py ........                                            [ 24%]
+tests/test_engine.py ......................                              [ 26%]
+tests/test_errors.py ......................                              [ 28%]
+tests/test_exceptions.py .....................                           [ 30%]
+tests/test_freeze.py ......                                              [ 30%]
+tests/test_git_view.py ....                                              [ 31%]
+tests/test_history.py .............................................      [ 34%]
+tests/test_identities.py ............................................... [ 38%]
+tests/test_install.py ..............................................     [ 43%]
+tests/test_lists.py ...........                                          [ 44%]
+tests/test_masked.py ....                                                [ 44%]
+tests/test_no_red.py ......                                              [ 44%]
+tests/test_own_config.py .....                                           [ 45%]
+tests/test_personal.py ................................................. [ 49%]
+tests/test_planted.py ...........                                        [ 63%]
+tests/test_proof.py ..                                                   [ 63%]
+tests/test_push.py ..................................................    [ 68%]
+tests/test_reader.py ................................................... [ 72%]
+tests/test_rules.py .................................................... [ 77%]
+tests/test_runner.py ..............                                      [ 92%]
+tests/test_terms.py .................................................... [ 96%]
+tests/test_timing.py .........                                           [ 98%]
+tests/test_tools.py .....................                                [100%]
+
+======================= 1168 passed in 480.85s (0:08:00) =======================
+functions rewritten: 285; tests run: 1168; tests still passing: 0
+kit: private terms: off: --no-private-terms
+kit: exceptions: 0
+kit: identities: 5
+kit: clean: 96 commits, 827 files, 0 tags, 3 names
+ci_steps: tools/ci.sh passed
+exit 0
+Sat Nov 28 15:16:17 -03 2026
+
+## 38. code-review-af.json: AF's close: the code-review pass's return, word for word, eight points (three marked important); decision 89, the report
+
+[
+  {"file": "tools/counts.py", "line": 98, "severity": "important", "summary": "`counts.py --kit` can report a clean set that was never actually checked as clean (\"hits: 0\") and exit 0. This happens when the clean case's outcome is not_measured, stopped, incoherent, harness time, time or unread: `hits = clean_outcome.get(\"findings\", [])` and `clean_outcome.get(\"files\", [])` both come back empty, so `bad` stays 0. The `else` branch (line 90, the \"other\" planted cases) has the same hole: such an outcome counts as a case with no crossed finding. Before this change, `run_places` raised RunnerError on any unread line, so the run stopped. Fix: in `kit_report`, count a clean outcome or an other-case outcome that is not pass/review/block as bad and print its class.", "failure_scenario": "The kit crashes on the clean case: Python exits 1 with empty stdout, so the outcome is {\"outcome\": \"incoherent\"}. Or a clean path fails `safe()`, so the outcome is not_measured. kit_report prints \"the clean set: 26 files; hits: 0\" and returns 0, which reads as zero false alarms."},
+  {"file": "tools/mutants.py", "line": 277, "severity": "important", "summary": "`verdict()` counts a mutant as killed when its case exits 1 even if no failure line was parsed. `judgement()` only flags stray failures and notes, so an empty `failures` list passes, while `reason()` requires `bool(failures)`. `FAILURE` (line 52) needs a path matching `\\S+\\.py`, so a crash line from a file whose path has a space, or any crash line in another shape, is silently dropped. Fix: in `verdict`, treat `code == 1 and not failures` as an error, as `reason` does, and loosen the path part of the regex (for example `(.+?\\.py)`).", "failure_scenario": "A mutant makes a test crash with TypeError inside a module under a directory with a space (for example a venv under a folder like \"Application Support\"). The --tb=line crash line does not match FAILURE, failures is [], there are no notes, and the verdict is \"killed\" even though the test never reached its own assertion."},
+  {"file": "evaluation/reader.py", "line": 309, "severity": "important", "summary": "The mutant instrument still misses crashes inside the evaluation harness. `reader.build` and `reader.commit` (line 352) wrap their steps in `except Exception: raise BuildError(step)`, and `runner.prepared` (runner.py:158) turns any Exception into `{\"outcome\": \"not_measured\"}`. The observer only watches `cli.run` and `Engine.search`, and `tools/broad_except.py` only scans `tests/*.py` (line 39, not recursive). Yet mutants.json has 68 mutants on evaluation/reader.py and 33 on evaluation/runner.py. Fix: catch only the expected classes there (CalledProcessError, OSError, UnicodeError), or extend broad_except and the observer to evaluation/.", "failure_scenario": "A reader.py mutant changes `meta.split()[1]` into `meta.split()[3]`. That raises IndexError inside build's try, which becomes BuildError(\"read-back\"), then a not_measured value. The test fails at its own assertion on that value and the mutant counts as \"killed\" by a crash, the case decision 88 set out to refuse."},
+  {"file": "evaluation/runner.py", "line": 95, "severity": "nit", "summary": "A case with an output line the runner cannot read is almost never reported as \"unread\". The skipped line adds nothing to `findings` or `reviews`, while the kit's summary counted it, so `coherent()` fails, and \"incoherent\" comes before \"unread\" in ORDER. The per-class counts in counts.py therefore blame the kit's summary rather than the runner's parser. Fix: put \"unread\" before \"incoherent\" in ORDER, or skip the coherence check when an unread line was seen. Check this against decision 84's intended order.", "failure_scenario": "The kit prints a new finding line that no runner regex matches, then \"kit: blocked: 1 finding\" with exit 1. The runner reads 0 findings, so the case is reported as \"incoherent\", not \"unread\"."},
+  {"file": "evaluation/reader.py", "line": 114, "severity": "nit", "summary": "The \"why\" of an interface refusal can name the wrong field. It is cut at the first \": \" of `Invalid(f\"{case_id}: {where}\")`, so a case id that contains \": \" leaves part of the id in it. runner.py:157 has the same `split(': ', 1)[-1]`. Fix: use `rsplit(': ', 1)[-1]`, or give Invalid the field as its own attribute.", "failure_scenario": "A reserve case with id \"a: b\" and a bad rule gives the why \"interface: b: rule\", not \"interface: rule\", so the count by class splits."},
+  {"file": "tools/mutants.py", "line": 228, "severity": "nit", "summary": "`clock()` misses some tests marked `clock`, so their deaths skip the confirmation decision 88 requires. It only matches a top-level `def` whose name equals everything after the first \"::\", and a decorator that is a bare `ast.Attribute`. So `path::Class::test`, or `@pytest.mark.clock(...)` written as a call, is never seen. Fix: take the last \"::\" segment, and also accept an `ast.Call` whose `func` is the `clock` attribute.", "failure_scenario": "A mutant whose `kills` is \"tests/test_x.py::TestT::test_slow\", where test_slow is marked clock, dies by the machine's slowness. `clock()` returns False and the verdict is \"killed\" with no rerun."},
+  {"file": "tools/mutants.py", "line": 337, "severity": "nit", "summary": "If the unmutated suite runs past `--suite-limit`, the tool says the suite fails, not that it timed out. `pytest()` returns None on timeout, `None != 0` is true, and main prints \"the suite fails unmutated\". Fix: test for None first and print that the run passed its limit.", "failure_scenario": "`--suite-limit 60` on a suite that takes 90 s prints \"the suite fails unmutated: no mutant can be judged\", which sends the reader looking for a test failure that is not there."},
+  {"file": "evaluation/runner.py", "line": 112, "severity": "nit", "summary": "The timeout path can crash instead of returning None. It calls `os.killpg(child.pid, SIGKILL)` with no guard, and if the child and its group exit between TimeoutExpired and the kill, killpg raises ProcessLookupError. In runner.kit that ends the whole run_places; tools/mutants.py:113 (`limited`) has the same race. Fix: wrap killpg in `try/except ProcessLookupError: pass` before `communicate()`.", "failure_scenario": "A kit call finishes just as its limit ends. killpg raises ProcessLookupError, which escapes `answered`, and the P9 run stops with a traceback instead of a \"harness time\" outcome."}
+]
+
+## 39. af-code-review-cost.out: AF's close: the code-review pass's expected cost, said before it ran (af_code_review_cost.py, an estimate): 174,622 to 523,865 tokens, 2.02 to 6.07 dollars; the report
+
+AF's diff, its code and tests: 122,155 bytes; the 22 files it touches, whole: 253,251 bytes; in all 375,406 bytes
+one agent by the line: 174,622 tokens; one to three agents: 174,622 to 523,865 tokens (estimate)
+in dollars, by P7's pass as measured: 2.02 to 6.07 dollars (estimate)
+files: evaluation/reader.py, evaluation/runner.py, pyproject.toml, tests/canary.py, tests/caught.py, tests/test_af_build.py, tests/test_af_forms.py, tests/test_af_instrument.py, tests/test_af_run.py, tests/test_cli.py, tests/test_engine.py, tests/test_errors.py, tests/test_exceptions.py, tests/test_history.py, tests/test_identities.py, tests/test_own_config.py, tests/test_push.py, tests/test_reader.py, tests/test_terms.py, tools/broad_except.py, tools/counts.py, tools/mutants.py
+
+## 40. af-code-review-tokens.out: AF's close: the code-review pass's measured cost (af_code_review_tokens.py, by p7-scripts/previous_session.py's measure): one agent, Opus 5.5, its context at its end 136,785 tokens, 1.81 dollars; the report
+
+agents' transcripts in this session: 1
+agent-ac15475ff52afc59b, claude-opus-5-5: input 50; write_5m 136,783; write_1h 0; read 2,313,592; output 32,970 (tokens)
+  messages 25; unpriced 0; with no split of the cache's writing 0; weighted 1.81 dollars
+  the context at its end: 136,785 tokens; against the estimate 174,622 to 523,865 (af-code-review-cost.out)
+
+## 41. door-probe.out: AF's close: the harness's doors measured before the owner's triage (door_probe.py): 141 mutants of evaluation/, 140 killed in the whole list, 7 of them killed through a door the unmutated case does not pass; decision 89
+
+Sat Nov 28 15:24:19 -03 2026
+mutants of evaluation/: 141; killed in the whole list: 140
+killed with a door the unmutated case does not pass: 7
+  reader-path-leaves: exit 1; door: CalledProcessError at subprocess.run; declared []
+  reader-path-into-git: exit 1; door: CalledProcessError at subprocess.run; declared []
+  reader-path-into-git-case: exit 1; door: CalledProcessError at subprocess.run; declared []
+  reader-path-empty-part: exit 1; door: CalledProcessError at subprocess.run; declared []
+  reader-reads-global-config: exit 1; door: CalledProcessError at subprocess.run; declared []
+  build-path-encoding: exit 1; door: UnicodeEncodeError at reader.build; declared []
+  build-nul-author: exit 1; door: ValueError at subprocess._execute_child; declared []
+door not patched (the mutant touches it): 1
+  build-error-raw: evaluation/reader.py: its door occurs 1 times
+exit 0
+Sat Nov 28 15:26:28 -03 2026
+
+## 42. frozen-probe.out: AF's close: how pytest reports each kind of failure under the trial's options, in a throwaway folder (python 3.13.13, pytest 9.2.0): a frozen module's crash line, a fixture's error with no crash line, a continuation line; decision 89
+
+pytest's reports under the trial's options (-q -p no:cacheprovider -p no:warnings --show-capture=no --assert=plain --tb=line), the kit's venv; the probe's file, tests/test_probe.py, in a throwaway folder <P>
+python 3.13.13 pytest 9.2.0
+=== test_frozen_keyerror
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   KeyError: 'NO_SUCH_VARIABLE_FOR_THE_PROBE'
+<frozen os>:717: KeyError: 'NO_SUCH_VARIABLE_FOR_THE_PROBE'
+=========================== short test summary info ============================
+FAILED tests/test_probe.py::test_frozen_keyerror - KeyError: 'NO_SUCH_VARIABL...
+1 failed in 0.00s
+=== test_frozen_typeerror
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   TypeError: expected str, bytes or os.PathLike object, not NoneType
+<frozen posixpath>:77: TypeError: expected str, bytes or os.PathLike object, not NoneType
+=========================== short test summary info ============================
+FAILED tests/test_probe.py::test_frozen_typeerror - TypeError: expected str, ...
+1 failed in 0.00s
+=== test_own_assert
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   AssertionError
+<P>/tests/test_probe.py:19: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_probe.py::test_own_assert - AssertionError
+1 failed in 0.00s
+=== test_multiline
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   AssertionError: first line
+    second.py:3: Fake
+<P>/tests/test_probe.py:23: AssertionError: first line
+=========================== short test summary info ============================
+FAILED tests/test_probe.py::test_multiline - AssertionError: first line
+1 failed in 0.00s
+=== test_two
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+E   AssertionError
+<P>/tests/test_probe.py:28: AssertionError
+E   AssertionError
+<P>/tests/test_probe.py:28: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_probe.py::test_two[1] - AssertionError
+FAILED tests/test_probe.py::test_two[2] - AssertionError
+2 failed in 0.00s
+=== test_setup_error
+E                                                                        [100%]
+==================================== ERRORS ====================================
+______________________ ERROR at setup of test_setup_error ______________________
+E   KeyError: 'in setup'
+=========================== short test summary info ============================
+ERROR tests/test_probe.py::test_setup_error - KeyError: 'in setup'
+1 error in 0.00s
+=== test_fail
+F                                                                        [100%]
+=================================== FAILURES ===================================
+E   Failed: by pytest.fail
+<P>/tests/test_probe.py:36: Failed: by pytest.fail
+=========================== short test summary info ============================
+FAILED tests/test_probe.py::test_fail - Failed: by pytest.fail
+1 failed in 0.00s
+
+## 43. size-block.out: AF's close: the block's size by part, an estimate (size_block.py): 317 to 523 lines, AF with it 2,110 to 2,316 against its ceiling of 2,787; decision 89, AF's expectation, its section L
+
+the allow-list in one function (tools/mutants.py): 20 to 35 lines
+its cases: frozen, a fixture's error, a continuation line, two failures read, --reasons: 60 to 100 lines
+the observer of evaluation's doors (tools/mutants.py): 30 to 50 lines
+the form check over the list's folders (tools/broad_except.py): 15 to 30 lines
+the generator's child in a file of its own (evaluation/), and reader.py's call: 30 to 40 lines
+their cases: a door noted, declared, in the baseline, in a child; the form in tools/, src/, the list's folders: 90 to 150 lines
+counts.py: one function for whether a case was measured: 10 to 20 lines
+its cases: the clean set not measured, a class, another case, a clean pass: 40 to 70 lines
+the mutants' list: about 12 new, two lines each: 22 to 28 lines
+the block: 317 to 523 lines (estimate); 1.5 times its top: 784 lines
+AF with it: 2,110 to 2,316 lines, against its ceiling of 2,787
+
+## 44. killpg-probe.out: AF's close: the code-review pass's point 8 measured (killpg_probe.py): on macOS, killpg on a group whose leader alone is left, ended but not reaped, gives PermissionError; after reaping, ProcessLookupError; the race at the limit's edge, 200 trials; decision 89, AF2's items
+
+Darwin 27.2.0; python 3.13.13
+a leader alone, ended, not reaped: PermissionError, errno 1
+after it is reaped: ProcessLookupError, errno 3
+the race at the limit's edge: 200 trials; killpg raised: 0
+
+## 45. d89-door-reasons.out: AF's close, decision 89: the 7 mutants whose kill passes a door of evaluation/, each run once by the new instrument (--reasons), the door each declares; AF2's expectation, the report
+
+16:05:38
+reader-path-leaves: not at its own assertion (a door made it a value: CalledProcessError at subprocess.run)
+reader-path-into-git: not at its own assertion (a door made it a value: CalledProcessError at subprocess.run)
+reader-path-into-git-case: not at its own assertion (a door made it a value: CalledProcessError at subprocess.run)
+reader-path-empty-part: not at its own assertion (a door made it a value: CalledProcessError at subprocess.run)
+reader-reads-global-config: not at its own assertion (a door made it a value: CalledProcessError at subprocess.run)
+build-path-encoding: not at its own assertion (a door made it a value: UnicodeEncodeError at reader.build)
+build-nul-author: not at its own assertion (a door made it a value: ValueError at subprocess._execute_child)
+mutants: 7; each at an assertion of its own case: 0
+exit 1
+16:13:55
+
+## 46. suite-89.out: AF's close, decision 89: the whole suite on the block's code, 1,185 passed; the report
+
+16:14:20
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 30%]
+........................................................................ [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 54%]
+........................................................................ [ 60%]
+........................................................................ [ 66%]
+........................................................................ [ 72%]
+........................................................................ [ 78%]
+........................................................................ [ 85%]
+........................................................................ [ 91%]
+........................................................................ [ 97%]
+.................................                                        [100%]
+1185 passed in 485.43s (0:08:05)
+exit 0
+16:22:26
+
+## 47. d89-reasons.out: AF's close, decision 89: the block's 34 mutants (17 new, 10 moved or rewritten, 7 declaring a door) by --reasons, 34 at their own case's assertion; the report
+
+16:22:35
+mutants-error-counts-as-killed: at an assertion of its own case
+reader-stdlib-after-folder: at an assertion of its own case
+reader-writes-bytecode: at an assertion of its own case
+reader-path-leaves: at an assertion of its own case
+reader-path-into-git: at an assertion of its own case
+reader-path-into-git-case: at an assertion of its own case
+reader-path-empty-part: at an assertion of its own case
+reader-reads-global-config: at an assertion of its own case
+mutants-shared-copy: at an assertion of its own case
+counts-miss-hidden: at an assertion of its own case
+reasons-observer-off: at an assertion of its own case
+stop-unobserved: at an assertion of its own case
+build-path-encoding: at an assertion of its own case
+generator-case-error-stops: at an assertion of its own case
+broad-no-files: at an assertion of its own case
+build-nul-author: at an assertion of its own case
+reasons-declared-off: at an assertion of its own case
+unread-killed: at an assertion of its own case
+fixture-error-unread: at an assertion of its own case
+crash-line-stripped: at an assertion of its own case
+one-failure-assumed: at an assertion of its own case
+reason-unread-ignored: at an assertion of its own case
+nothing-reported-read: at an assertion of its own case
+doors-unobserved: at an assertion of its own case
+door-note-unnamed: at an assertion of its own case
+door-notes-relative: at an assertion of its own case
+form-folders-fixed: at an assertion of its own case
+form-src-every-door: at an assertion of its own case
+form-observed-refused: at an assertion of its own case
+form-tests-only: at an assertion of its own case
+clean-unmeasured-read: at an assertion of its own case
+unmeasured-why-dropped: at an assertion of its own case
+others-unmeasured-read: at an assertion of its own case
+observer-generic-except: at an assertion of its own case
+mutants: 34; each at an assertion of its own case: 34
+exit 0
+16:31:40
+
+## 48. none-check-89.out: AF's close, decision 89: the None-check on the block's code, 288 functions rewritten, 1,185 tests run, 0 passing; the report
+
+16:32:02
+functions rewritten: 288; tests run: 1185; tests still passing: 0
+exit 0
+16:32:27
+
+## 49. no-red-89.out: AF's close, decision 89: tools/no_red.py from 2613985 with docs/method/AF/red.txt, 19 tests new or changed, 3 with no red, each with its mutant at its own assertion; the report
+
+16:33:36
+one-failure-assumed: at an assertion of its own case
+form-observed-refused: at an assertion of its own case
+door-note-per-copy: at an assertion of its own case
+mutants: 3; each at an assertion of its own case: 3
+no_red: 19 tests new or changed since the base; with no red: 3; with no mutant: 0
+exit 0
+16:41:54
+
+## 50. counts-kit-89.out: AF's close, decision 89, the owner's precision: tools/counts.py --kit again after the fix, the same lines as AF's acceptance, the clean set 26 files and 0 hits in both branches, now measured; the report
+
+16:42:03
+seed: 2026
+the freeze: evaluation/frozen.sha256, sha256 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e; it holds
+planted: 191 cases, 7 near misses; their bytes' sha256 2b6e0e063b872e80f566eae2ff0a8cfb73c6a26db23a3643519f7730ec287360
+planted bare_11_digits content csv: 2
+planted bare_11_digits content json: 1
+planted bare_11_digits content md: 9
+planted bare_11_digits content py: 1
+planted bare_11_digits message -: 1
+planted bare_11_digits path -: 1
+planted cnpj_alphanumeric content csv: 1
+planted cnpj_alphanumeric content json: 1
+planted cnpj_alphanumeric content md: 6
+planted cnpj_alphanumeric content py: 2
+planted cnpj_alphanumeric content yaml: 1
+planted cnpj_alphanumeric message -: 1
+planted cnpj_numeric content csv: 2
+planted cnpj_numeric content json: 1
+planted cnpj_numeric content md: 6
+planted cnpj_numeric content py: 3
+planted cnpj_numeric message -: 1
+planted cnpj_numeric tag_message -: 1
+planted cpf content csv: 2
+planted cpf content json: 2
+planted cpf content md: 3
+planted cpf content min.js: 1
+planted cpf content py: 2
+planted cpf content yaml: 1
+planted cpf message -: 1
+planted cpf tag_message -: 1
+planted email content csv: 2
+planted email content json: 2
+planted email content md: 4
+planted email content py: 4
+planted email message -: 2
+planted email path -: 1
+planted env_file path -: 10
+planted home_path content md: 4
+planted home_path content py: 3
+planted home_path content yaml: 5
+planted home_path message -: 1
+planted identity author -: 3
+planted identity committer -: 3
+planted identity tagger -: 2
+planted identity trailer -: 4
+planted password_assignment content conf: 1
+planted password_assignment content ini: 2
+planted password_assignment content properties: 1
+planted password_assignment content py: 3
+planted password_assignment content toml: 2
+planted password_assignment content yaml: 2
+planted password_assignment content yml: 1
+planted phone content csv: 2
+planted phone content json: 2
+planted phone content md: 7
+planted phone content py: 2
+planted phone message -: 2
+planted private_key content json: 6
+planted private_key content pem: 5
+planted private_key content yaml: 5
+planted private_term content md: 2
+planted private_term content py: 2
+planted private_term content yaml: 1
+planted private_term message -: 3
+planted private_term path -: 3
+planted review content bin: 3
+planted review content txt: 2
+planted token content json: 2
+planted token content md: 3
+planted token content min.js: 1
+planted token content py: 5
+planted token content yaml: 3
+planted token message -: 2
+planted url_credentials content json: 2
+planted url_credentials content md: 2
+planted url_credentials content py: 3
+planted url_credentials content yaml: 3
+planted url_credentials message -: 2
+clean: 26 files, 288 traps; their bytes' sha256 2d4e7c09f463eb6b7597f507d852120f09d5680982504abe953f7779c3939210
+clean alnum14 content: 18
+clean bare10 content: 3
+clean base64 content: 16
+clean container_home content: 8
+clean date content: 12
+clean env_example path: 3
+clean equal_digits content: 6
+clean git_sha content: 12
+clean hash content: 50
+clean home_placeholder content: 7
+clean id11 content: 30
+clean id14 content: 24
+clean invalid_phone content: 6
+clean marker content: 20
+clean reserved_email content: 7
+clean timestamp14 content: 17
+clean timestamp14 path: 1
+clean timestamp14_valid content: 11
+clean timestamp14_valid path: 1
+clean uuid content: 30
+clean wrong_check_digit content: 6
+kit, planted bare_11_digits content, without_word: 13 of 13 as expected
+kit, planted bare_11_digits message, without_word: 1 of 1 as expected
+kit, planted bare_11_digits path, without_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, without_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, without_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, without_word: 1 of 1 as expected
+kit, planted cpf content, without_word: 11 of 11 as expected
+kit, planted cpf message, without_word: 1 of 1 as expected
+kit, planted cpf tag_message, without_word: 1 of 1 as expected
+kit, planted email content, without_word: 12 of 12 as expected
+kit, planted email message, without_word: 2 of 2 as expected
+kit, planted email path, without_word: 1 of 1 as expected
+kit, planted env_file path, without_word: 10 of 10 as expected
+kit, planted home_path content, without_word: 12 of 12 as expected
+kit, planted home_path message, without_word: 1 of 1 as expected
+kit, planted identity author, without_word: 3 of 3 as expected
+kit, planted identity committer, without_word: 3 of 3 as expected
+kit, planted identity tagger, without_word: 2 of 2 as expected
+kit, planted identity trailer, without_word: 4 of 4 as expected
+kit, planted password_assignment content, without_word: 12 of 12 as expected
+kit, planted phone content, without_word: 13 of 13 as expected
+kit, planted phone message, without_word: 2 of 2 as expected
+kit, planted private_key content, without_word: 16 of 16 as expected
+kit, planted private_term content, without_word: 5 of 5 as expected
+kit, planted private_term message, without_word: 3 of 3 as expected
+kit, planted private_term path, without_word: 3 of 3 as expected
+kit, planted token content, without_word: 14 of 14 as expected
+kit, planted token message, without_word: 2 of 2 as expected
+kit, planted url_credentials content, without_word: 10 of 10 as expected
+kit, planted url_credentials message, without_word: 2 of 2 as expected
+kit, without_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, without_word: the clean set: 26 files; hits: 0
+kit, planted bare_11_digits content, with_word: 13 of 13 as expected
+kit, planted bare_11_digits message, with_word: 1 of 1 as expected
+kit, planted bare_11_digits path, with_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, with_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, with_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, with_word: 1 of 1 as expected
+kit, planted cpf content, with_word: 11 of 11 as expected
+kit, planted cpf message, with_word: 1 of 1 as expected
+kit, planted cpf tag_message, with_word: 1 of 1 as expected
+kit, planted email content, with_word: 12 of 12 as expected
+kit, planted email message, with_word: 2 of 2 as expected
+kit, planted email path, with_word: 1 of 1 as expected
+kit, planted env_file path, with_word: 10 of 10 as expected
+kit, planted home_path content, with_word: 12 of 12 as expected
+kit, planted home_path message, with_word: 1 of 1 as expected
+kit, planted identity author, with_word: 3 of 3 as expected
+kit, planted identity committer, with_word: 3 of 3 as expected
+kit, planted identity tagger, with_word: 2 of 2 as expected
+kit, planted identity trailer, with_word: 4 of 4 as expected
+kit, planted password_assignment content, with_word: 12 of 12 as expected
+kit, planted phone content, with_word: 13 of 13 as expected
+kit, planted phone message, with_word: 2 of 2 as expected
+kit, planted private_key content, with_word: 16 of 16 as expected
+kit, planted private_term content, with_word: 5 of 5 as expected
+kit, planted private_term message, with_word: 3 of 3 as expected
+kit, planted private_term path, with_word: 3 of 3 as expected
+kit, planted token content, with_word: 14 of 14 as expected
+kit, planted token message, with_word: 2 of 2 as expected
+kit, planted url_credentials content, with_word: 10 of 10 as expected
+kit, planted url_credentials message, with_word: 2 of 2 as expected
+kit, with_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, with_word: the clean set: 26 files; hits: 0
+exit 0
+16:44:30
+
+## 51. size-89.out: AF's close, decision 89: the block's size by git, 405 lines added outside docs/ against 2613985 (estimate 317 to 523), AF's 2,133 against 5593e98 (ceiling 2,787); the report
+
+  evaluation/reader.py: +2 -29
+  tests/test_af_forms.py: +50 -2
+  tests/test_af_instrument.py: +124 -1
+  tests/test_af_run.py: +24 -0
+  tools/broad_except.py: +22 -9
+  tools/counts.py: +28 -14
+  tools/mutants.json: +55 -19
+  tools/mutants.py: +68 -26
+  evaluation/generator_child.py: +32 (new)
+the block: 405 lines added outside docs/ (373 in tracked files, 32 in 1 new files), 100 deleted; against its estimate of 317 to 523 (1.5 times its top, 784): within it
+AF with it: 2133 lines added outside docs/ (2101 in tracked files, 32 in 1 new files), 307 deleted; ceiling 2,787: within the ceiling
+
+## 52. tree-compare.out: AF's close, the owner's condition: the tree still during the whole list, the sha256 of 86 files (the kit's outside docs/, and corpus-measure.txt) before and after, the same; decision 89's note, the report
+
+tree before: 86 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 0942735c74f2a9cab137e417003d1856dc4fd4abe7e1c20e0451cf43a21c9c1c
+tree after: 86 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 0942735c74f2a9cab137e417003d1856dc4fd4abe7e1c20e0451cf43a21c9c1c
+cmp of the two lists, path and sha256 of each file: the same
+
+## 53. mutants-all-89.out: AF's close, decision 89: the whole list on the final tree, 16:55:02 to 17:30:59, 765 mutants, 756 killed by their case, the 8 errors named for AF2 before and warnings-summary-read survived; the report, AF2's expectation
+
+Sat Nov 28 16:55:02 -03 2026
+exit-review-wins: killed
+finding-per-type: killed
+finding-per-hit: killed
+line-from-zero: killed
+line-by-splitlines: killed
+path-not-scanned: killed
+content-line-raw-path: killed
+review-line-raw-path: killed
+path-hits-not-merged: killed
+no-rule-is-clean: killed
+invalid-utf8-replaced: killed
+unreadable-skipped: killed
+clean-not-zero: killed
+output-shows-the-line: killed
+masked-repr-shows-value: killed
+masked-is-str: killed
+masked-pickles: killed
+pytest-rewrites-asserts: killed
+pytest-long-tracebacks: killed
+proof-without-control: killed
+check-tests-misses-deleted: killed
+check-tests-misses-weakened: killed
+check-tests-misses-skip: killed
+check-tests-empty-passes: killed
+mutants-error-counts-as-killed: killed
+mutants-writes-bytecode: killed
+mutants-prefix-shared: killed
+mutants-reads-bytecode-beside-source: killed
+kit-entry-point-wrong: error (the case fell by TypeError at tests/test_cli.py)
+none-check-rewrites-nothing: killed
+none-check-ignores-passes: killed
+none-check-empty-passes: killed
+none-check-no-test-passes: killed
+mutants-runs-a-broken-mutant: killed
+cpf-weights-from-left: killed
+cpf-ten-as-one: killed
+cpf-second-without-first: killed
+cnpj-second-first-weights: killed
+cnpj-low-remainder: killed
+cnpj-letters-from-ten: killed
+ddd-drops-one: killed
+phone-nine-from-seven: killed
+datetime-year-floor: killed
+datetime-year-ceiling: killed
+cpf-equal-passes: killed
+phone-shaped-any-third: killed
+edge-free-no-windows: killed
+edge-free-no-runs: killed
+planted-cpf-wrong-digit: killed
+planted-cnpj-wrong-digit: killed
+planted-alnum-lowercase: killed
+planted-plain-value: killed
+planted-line-off-by-one: killed
+planted-word-dropped: killed
+planted-word-everywhere: killed
+planted-bare-glued: killed
+planted-datetime-cnpj: killed
+planted-aws-seventeen: killed
+planted-trailer-case: killed
+planted-body-unchecked: killed
+planted-small-big-file: killed
+planted-identity-listed: killed
+planted-unseeded: killed
+clean-id-valid-digit: killed
+clean-id-phone-shaped: killed
+clean-alnum-valid-digit: killed
+clean-timestamps-no-valid: killed
+clean-noise-unchecked: killed
+clean-container-case: killed
+clean-email-unreserved: killed
+clean-unseeded: killed
+freeze-skips-a-file: killed
+freeze-ignores-a-change: killed
+freeze-missing-passes: killed
+freeze-empty-passes: killed
+counts-skips-a-place: killed
+counts-prints-a-value: killed
+counts-no-freeze: killed
+freeze-ignores-the-list: killed
+citations-empty-list-passes: killed
+citations-exit-ignores-a-fail: killed
+citations-unknown-type-passes: killed
+citations-empty-field-passes: killed
+citations-empty-where-passes: killed
+citations-unconfined: killed
+citations-no-resolve: killed
+repository-anywhere: killed
+repository-window-wide: killed
+repository-squashed: killed
+page-whole-document: killed
+page-beside-main: killed
+page-needs-main: killed
+page-flat-skip: killed
+page-any-type: killed
+page-any-scheme: killed
+page-no-size: killed
+page-whitespace-exact: killed
+record-first-match: killed
+record-unconfined: killed
+number-first-match: killed
+number-ignores-exit: killed
+number-any-tool: killed
+number-any-groups: killed
+number-no-time: killed
+citations-missing-value-passes: error (the case fell by KeyError at tools/citations.py)
+page-no-time: killed
+reader-stdlib-after-folder: killed
+reader-shows-the-generator: killed
+reader-writes-bytecode: killed
+reader-cwd-is-folder: killed
+reader-error-without-class: killed
+reader-repeated-ids-pass: killed
+reader-ignores-wrapper: killed
+reader-no-time: killed
+reader-keys-subset: killed
+reader-id-any: killed
+reader-rule-any: killed
+reader-near-miss-any: killed
+reader-data-any: killed
+reader-validate-skips-paths: killed
+reader-repeat-by-case: killed
+reader-identity-any: killed
+reader-tag-any: killed
+reader-terms-comments-pass: killed
+reader-one-branch-passes: killed
+reader-review-any-path: killed
+reader-empty-findings-pass: killed
+reader-unsorted-types: killed
+reader-type-any: killed
+reader-line-anywhere: killed
+reader-line-from-zero: killed
+reader-line-bool: killed
+reader-finding-path-any: killed
+reader-unmasked-data: killed
+reader-branch-fixed: killed
+reader-same-by-findings: killed
+reader-tag-default-cleanup: killed
+reader-tagger-is-committer: killed
+reader-committer-is-author: killed
+reader-no-default-identities: killed
+reader-default-identities-always: killed
+reader-path-leaves: killed
+reader-path-into-git: killed
+reader-path-into-git-case: killed
+reader-path-empty-part: killed
+reader-terms-inside: killed
+reader-reads-global-config: killed
+reader-keeps-git-dir: killed
+corpus-by-name: killed
+corpus-one-topic: killed
+corpus-any-kind: killed
+corpus-python-at-half: killed
+corpus-any-license: killed
+corpus-stars-any: killed
+corpus-any-date: killed
+corpus-data-topic-passes: killed
+corpus-data-at-tenth: killed
+corpus-words-pass: killed
+corpus-paths-pass: killed
+corpus-size-any: killed
+corpus-truncated-passes: killed
+corpus-band-open-below: killed
+corpus-band-open-above: killed
+corpus-links-are-files: killed
+corpus-past-thirty: killed
+corpus-three-any-size: killed
+corpus-no-filter: killed
+corpus-links-extracted: killed
+corpus-keeps-modes: killed
+corpus-other-archive-passes: killed
+corpus-no-unpack-cap: killed
+corpus-by-the-reserve: killed
+corpus-only-inside: killed
+corpus-merges-into-old: killed
+corpus-check-ignores-change: killed
+corpus-check-empty-passes: killed
+download-any-sha: killed
+download-sha-any-case: killed
+download-failure-unnamed: killed
+corpus-api-page-cap: killed
+engine-child-per-file: killed
+engine-timeout-wide: killed
+engine-timeout-passes: killed
+engine-no-restart: error (the kit stopped: failed search)
+engine-failure-passes: killed
+engine-death-passes: killed
+engine-stalled-path-shown: killed
+engine-path-with-content: killed
+engine-child-left-alive: killed
+size-limit-off: killed
+size-limit-inclusive: killed
+size-ceiling-off: killed
+binary-off: killed
+binary-window-wide: killed
+binary-window-narrow: killed
+review-unread-read: killed
+review-no-way-out: killed
+invalid-utf8-review: killed
+latin1-with-nul: killed
+shown-control-raw: killed
+shown-backslash-raw: killed
+shown-format-raw: killed
+shown-escape-first: killed
+shown-c0-only: killed
+path-name-by-name: killed
+commit-working-folder: killed
+commit-deleted-read: killed
+commit-symlink-skipped: killed
+commit-path-replaced: killed
+commit-size-read: killed
+commit-gitlink-read: killed
+commit-relative: killed
+exception-any-path: killed
+exception-any-type: killed
+exception-any-excerpt: killed
+exception-content-only: killed
+exception-review-any-bytes: killed
+exception-review-lifts-findings: killed
+exceptions-malformed-ignored: killed
+exceptions-unknown-key: killed
+exceptions-short-sha256: killed
+exceptions-working-folder: killed
+timing-ignores-limit: killed
+engine-path-failure-as-time: killed
+engine-child-output-shown: killed
+engine-start-timed: error (the kit stopped: failed search)
+commit-submodules-hidden: killed
+commit-retyped-skipped: killed
+exceptions-deep-crash: killed
+install-overwrites: killed
+install-partial: killed
+install-follows-a-link: killed
+install-hookspath-ignored: killed
+install-hookspath-local-only: killed
+install-inside-allowed: killed
+install-toplevel-only: killed
+hook-python-unquoted: killed
+install-folder-local: error (the kit stopped: NotADirectoryError at _local.mkdir)
+hook-cwd-first: killed
+hook-env-read: killed
+hook-no-python-check: killed
+install-no-chmod: killed
+install-write-truncates: killed
+status-missing-passes: killed
+status-by-header: killed
+status-python-unchecked: error (the kit stopped: FileNotFoundError at subprocess._execute_child)
+status-hookspath-ignored: killed
+status-mode-unchecked: killed
+main-unguarded: killed
+timing-hook-exit-ignored: killed
+mutants-shared-copy: killed
+status-text-compare: killed
+install-probe-off: killed
+status-probe-off: killed
+hook-no-double-dash: killed
+timing-hook-output-unchecked: killed
+install-worktrees-fail-open: killed
+install-written-executable: killed
+key-type-dropped: killed
+key-pgp-block-dropped: killed
+key-without-dashes: killed
+key-case-ignored: killed
+key-needs-footer: killed
+key-footer-blocks: killed
+key-line-start-only: killed
+key-first-only: killed
+key-line-after-header: killed
+token-github-off: killed
+token-github-pat-off: killed
+token-sk-off: killed
+token-aws-off: killed
+token-slack-off: killed
+token-xapp-off: killed
+token-hubspot-off: killed
+token-github-21: killed
+token-github-pat-21: killed
+token-sk-21: killed
+token-aws-open: killed
+token-aws-15: killed
+token-slack-11: killed
+token-hubspot-31: killed
+token-case-ignored: killed
+token-left-edge-off: killed
+token-left-edge-alnum: killed
+token-marker-example-off: killed
+token-marker-example-capitals: killed
+token-marker-run-off: killed
+token-marker-run-7: killed
+password-key-case: killed
+password-key-whole-name: killed
+password-key-at-start: killed
+password-key-quotes-off: killed
+password-secret-key-off: killed
+password-senha-off: killed
+password-aws-key-off: killed
+password-bare-in-code: killed
+password-bare-in-text: killed
+password-shell-off: killed
+password-envrc-off: killed
+password-length-7: killed
+password-length-9: killed
+password-env-read-off: killed
+password-quoted-passes-off: killed
+password-substitution-off: killed
+password-markers-off: killed
+password-marker-inside: killed
+password-angle-off: killed
+password-repeat-off: killed
+password-your-off: killed
+password-x-run-off: killed
+password-name-unbounded: killed
+url-off: killed
+url-empty-user-off: killed
+url-empty-password-counts: killed
+url-markers-off: killed
+url-marker-inside: killed
+url-scheme-unbounded: killed
+env-off: killed
+env-dotted-off: killed
+env-examples-off: killed
+env-case-exact: killed
+env-examples-case-exact: killed
+env-any-part: killed
+env-whole-path: killed
+hook-pre-commit-not-yet: killed
+hook-no-rule-passes: killed
+protocol-path-as-content: killed
+protocol-no-path: killed
+runner-ambiguous-first: killed
+runner-unmatched-skipped: killed
+runner-exit-unchecked: killed
+runner-brackets-literal: killed
+runner-line-dropped: killed
+counts-miss-hidden: killed
+counts-clean-hit-hidden: killed
+timing-tests-detectors: killed
+password-your-ambiguous: killed
+password-your-ambiguous-hostile: killed
+cpf-formatted-off: killed
+cpf-check-off: killed
+cpf-second-off: killed
+cpf-ten-not-zero: killed
+cpf-equal-blocks: killed
+edge-letter-off: killed
+edge-underscore-off: killed
+edge-decimal-before-off: killed
+edge-decimal-after-off: killed
+edge-hyphen: killed
+edge-comma: killed
+edge-dot-letter: killed
+bare-off: killed
+bare-cpf-label-off: killed
+bare-phone-label-off: killed
+bare-phone-ddd-off: killed
+bare-phone-nine-off: killed
+bare-phone-equal-whole: killed
+bare-one-label: killed
+word-ignored: killed
+word-gap-41: killed
+word-gap-39: killed
+word-before-only: killed
+word-camel-off: killed
+word-acronym-off: killed
+word-underscore-joins: killed
+word-digit-joins: killed
+word-edge-inside: killed
+word-fold-off: killed
+word-case-exact: killed
+word-any-line: killed
+word-every-label: killed
+word-cnpj-off: killed
+header-off: killed
+header-semicolon-off: killed
+header-quotes-off: killed
+header-exact-cell: killed
+header-any-column: killed
+header-extension-case: killed
+header-tie-semicolon: killed
+header-any-file: killed
+header-own-line: killed
+cnpj-formatted-off: killed
+cnpj-bare-off: killed
+cnpj-check-off: killed
+cnpj-second-off: killed
+cnpj-remainder-one: killed
+cnpj-equal-blocks: killed
+cnpj-date-off: killed
+cnpj-date-formatted: killed
+cnpj-date-sixty: killed
+cnpj-date-word-off: killed
+cnpj-date-1900: killed
+cnpj-decimal-off: killed
+alnum-formatted-off: killed
+alnum-bare-off: killed
+alnum-check-off: killed
+alnum-value-base36: killed
+alnum-lowercase: killed
+alnum-no-letter: killed
+alnum-edge-capitals: killed
+alnum-word-off: killed
+phone-off: killed
+phone-paren-space: killed
+phone-plus-glued-off: killed
+phone-plus-paren-off: killed
+phone-ddd-hyphen-off: killed
+phone-number-sep: killed
+phone-nine-space-off: killed
+phone-bare-ddd: killed
+phone-ddd-off: killed
+phone-eight-any: killed
+phone-nine-only: killed
+phone-equal-whole: killed
+phone-equal-off: killed
+phone-glued-off: killed
+phone-glued-twelve-off: killed
+phone-glued-nine-any: killed
+phone-glued-ddd-off: killed
+phone-left-edge-off: killed
+phone-right-edge-off: killed
+phone-dots: killed
+email-off: killed
+email-reserved-off: killed
+email-reserved-case: killed
+email-reserved-suffix: killed
+email-reserved-inside: killed
+email-subdomain-off: killed
+email-test-off: killed
+email-url-user: killed
+email-ssh-off: killed
+email-ssh-any-user: killed
+email-ssh-space: killed
+email-mailto-off: killed
+email-dotless: killed
+home-off: killed
+home-start-off: killed
+home-file-url-off: killed
+home-posix-case: killed
+home-windows-case: killed
+home-double-backslash-off: killed
+home-wsl-off: killed
+home-gitbash-off: killed
+home-cygwin-off: killed
+home-list-off: killed
+home-list-case: killed
+home-list-prefix: killed
+home-runner-users-off: killed
+home-windows-names-off: killed
+home-runneradmin-off: killed
+home-percent-name: killed
+home-brace-name: killed
+lines-per-hit: killed
+runner-branch-ignored: killed
+counts-one-branch: killed
+counts-p5-off: killed
+measure-base-all: killed
+measure-unit-findings: killed
+measure-at-one: killed
+measure-path-off: killed
+measure-glued-in-sum: killed
+measure-glued-stop-off: killed
+measure-check-off: killed
+timing-dense-off: killed
+scan-path-as-typed: killed
+email-left-edge-off: killed
+password-actions-off: killed
+password-actions-anywhere: killed
+secrets-rule-dropped: killed
+key-span-header: killed
+key-span-no-body: killed
+measure-glued-at-one: killed
+measure-by-the-reserve: killed
+none-check-stops-at-collection: killed
+email-url-user-past-authority: killed
+password-colon-equals-off: killed
+password-arrow-off: killed
+password-arrow-symbol-off: killed
+password-arrow-anywhere: killed
+context-line-rfind: killed
+header-words-per-value: killed
+line-number-per-hit: killed
+template-read-off: killed
+template-read-anywhere: killed
+index-bracket-off: killed
+index-bracket-spaces-after-off: killed
+index-bracket-spaces-inside: killed
+index-unquoted-key: killed
+terms-fold-off: killed
+terms-case-off: killed
+terms-nfd-off: killed
+terms-word-off: killed
+terms-word-underscore: killed
+terms-edge-lowered: killed
+terms-required-beats-flag: killed
+terms-substring-whole: killed
+terms-comment-strict: killed
+terms-strip-off: killed
+terms-missing-blocks: killed
+terms-required-ignored: killed
+terms-empty-passes: killed
+terms-unreadable-passes: killed
+terms-flag-off-reads: killed
+terms-flag-path-ignored: killed
+terms-literal-regex: killed
+identities-exception-file-off: killed
+identities-exception-whole-file: killed
+identities-exception-trailer-off: killed
+identities-exception-any-line: killed
+identity-author-off: killed
+identity-committer-off: killed
+identity-case-off: killed
+identity-comments-strict: killed
+identity-malformed-skipped: killed
+identity-missing-passes: killed
+identity-from-disk: killed
+identity-trailers-off: killed
+identity-trailer-any-line: killed
+identity-trailer-key-case: killed
+identity-trailer-first-only: killed
+identity-author-read-by-rules: killed
+message-mark-back: killed
+message-no-rule-passes: killed
+message-unquoted-counts: killed
+message-missing-file: killed
+config-unknown-key: killed
+config-other-value: killed
+config-from-disk: killed
+config-after-search: killed
+git-error-traceback: killed
+git-missing-traceback: killed
+git-var-traceback: killed
+runner-terms-dropped: killed
+runner-no-flag: killed
+suite-home-kept: killed
+kit-home-fixed: killed
+suite-cwd-kept: killed
+mutants-home-kept: killed
+exceptions-term-allowed: killed
+identity-comment-excepted: killed
+identity-crlf-kept: killed
+identity-path-spelled: killed
+terms-word-no-overlap: killed
+reader-bom-kept: killed
+reader-crlf-kept: killed
+terms-own-decode: killed
+runner-files-no-flag: killed
+runner-places-commit-no-flag: killed
+runner-places-message-no-flag: killed
+root-handler-off: killed
+root-handler-message: killed
+scan-list-unnamed: killed
+toml-deep-uncaught: killed
+trailers-divider: killed
+trailers-splitlines: killed
+trailers-unplaced-dropped: killed
+trailers-fold-first-line: killed
+identities-excepted-scan: killed
+exceptions-excepted-scan: killed
+own-files-config-kept: killed
+own-config-guard-off: killed
+mutants-unknown-id-dropped: killed
+reasons-any-exit: killed
+own-config-guard-relative-off: killed
+history-root-off: killed
+history-merge-off: killed
+history-renames-on: killed
+history-pair-by-blob: killed
+history-message-off: killed
+history-author-off: killed
+history-committer-off: killed
+history-latin1-off: killed
+history-submodule-read: killed
+history-shallow-allowed: killed
+push-shallow-allowed: killed
+repository-head-only: killed
+repository-tags-off: killed
+repository-stash-off: killed
+repository-detached-off: killed
+repository-exceptions-off: killed
+repository-identities-exception-off: killed
+repository-lists-off: killed
+repository-terms-off: killed
+repository-blob-passes: killed
+tag-tagger-off: killed
+tag-message-off: killed
+tag-trailers-off: killed
+tag-nested-first-only: killed
+message-unplaced-history-off: killed
+push-reads-nothing: killed
+push-first-parent-only: killed
+push-tag-unpeeled: killed
+push-tracking-excluded: killed
+push-remote-object-kept: killed
+push-missing-remote-object: killed
+push-location-printed: killed
+push-failed-passes: killed
+push-time-passes: killed
+push-error-passes: killed
+push-git-error-passes: killed
+push-bad-line-skipped: killed
+push-mark-back: killed
+push-tree-passes: killed
+ls-remote-off: killed
+ls-remote-missing-error: killed
+ls-remote-failure-passes: killed
+ls-remote-always: killed
+read-list-short: killed
+name-only-with-commits: killed
+name-off: killed
+name-deletion-read: killed
+name-full-ref: killed
+name-tag-object-off: killed
+repository-names-off: killed
+ci-matrix-newest-off: killed
+ci-history-off: killed
+ci-repository-off: killed
+ci-steps-failure-passes: killed
+ci-steps-working-tree: killed
+timing-history-limit-off: killed
+runner-tag-off: killed
+runner-tag-message-place: killed
+runner-name-dropped: killed
+counts-tag-apart: killed
+hook-ignores-exit: killed
+own-files-copy-lists-folder: killed
+own-files-no-source-lists-folder: killed
+own-files-cached-only: killed
+no-red-red-ignored: killed
+no-red-constants-off: killed
+no-red-missing-passes: killed
+no-red-empty-red-passes: killed
+no-red-head-ignored: killed
+no-red-first-record-only: killed
+commit-needs-head: error (the kit stopped: GitError at gitindex.git)
+exceptions-list-unread: killed
+commit-reads-from-the-second-line: killed
+terms-search-quadratic: killed
+message-read-as-a-list: error (the kit stopped: UnicodeDecodeError at utf_8_sig.decode)
+view-replace-inherited: killed
+view-index-inherited-in-history: killed
+view-gitlinks-hidden: killed
+view-grafts-read: killed
+view-graft-file-inherited: killed
+view-config-inherited: killed
+trailers-in-repository: killed
+trailers-config-inherited: killed
+git-cut-unicode: killed
+git-outside-run: killed
+ls-remote-by-name: killed
+get-url-unchecked: killed
+git-error-argv: killed
+exempt-any-identity-line: killed
+identities-list-from-head: killed
+exceptions-list-from-head: killed
+exempt-no-identity-line: killed
+ci-trigger-pull-request: killed
+ci-second-workflow-allowed: killed
+ci-script-no-errexit: killed
+red-records-union: killed
+push-line-left-fields: killed
+tag-own-lines-raw: killed
+unread-ref-raw: killed
+history-missing-blob-passes: killed
+timing-history-start-only: killed
+identity-environment-allowlisted: killed
+locating-variables-dropped: killed
+ci-script-set-late: killed
+reasons-exit-only: killed
+observer-off: killed
+verdict-failure-line-off: killed
+verdict-own-file-only: killed
+observer-engine-off: killed
+observer-no-baseline: killed
+observer-always-error: killed
+reasons-observer-off: killed
+first-check-unobserved: killed
+declared-ignored: killed
+stop-unobserved: killed
+declared-may-not-happen: killed
+mutant-no-limit: killed
+sweep-off: killed
+sweep-whole-module: killed
+sweep-no-builtins: killed
+sweep-every-file: killed
+build-add-all: killed
+build-filters: killed
+build-name-dot-stripped: killed
+build-error-raw: killed
+build-commit-cleanup: killed
+readback-bytes-off: killed
+readback-paths-off: killed
+readback-message-off: killed
+readback-tag-message-off: killed
+readback-tag-name-off: killed
+recorded-otherwise-measured: killed
+load-stops-on-invalid: killed
+build-path-encoding: killed
+load-id-type-unchecked: killed
+load-repeat-stops: killed
+reader-failure-ignored: killed
+reader-wrote-nothing: killed
+pairs-new-as-pass: killed
+reader-shape-judges: killed
+reader-shape-any: killed
+reader-rule-unhashable: killed
+reader-place-unhashable: killed
+generator-case-error-stops: killed
+phases-interleaved: killed
+build-failure-stops: killed
+build-message-misnamed: killed
+stopped-first-call-only: killed
+stopped-only-four: killed
+unread-as-pass: killed
+summary-unchecked: killed
+summary-grammar-file-only: killed
+time-as-review: killed
+path-before-reason: killed
+harness-no-limit: killed
+harness-limit-low: killed
+harness-kills-kit-only: killed
+message-review-stops: killed
+tag-review-stops: killed
+unread-path-as-pass: killed
+order-block-over-time: killed
+counts-percent-only: killed
+tag-tagger-against-nothing: killed
+caught-everything: killed
+caught-nothing: killed
+caught-eager: killed
+broad-exception-off: killed
+broad-bare-off: killed
+broad-tuple-off: killed
+broad-every-except: killed
+broad-no-files: killed
+clock-unconfirmed: killed
+clock-always-error: killed
+declared-falls-ignored: killed
+verdict-harness-lines-ignored: killed
+reader-shape-trims-spaces: killed
+build-nul-author: killed
+order-block-over-stopped: killed
+order-unread-over-incoherent: killed
+reasons-declared-off: killed
+warnings-summary-read: survived
+capture-read: killed
+failure-class-first-word: killed
+history-review-uncounted: killed
+reader-unlined-places-refused: killed
+unread-killed: killed
+fixture-error-unread: killed
+crash-line-stripped: killed
+one-failure-assumed: killed
+reason-unread-ignored: killed
+nothing-reported-read: killed
+doors-unobserved: killed
+door-note-unnamed: killed
+door-notes-relative: killed
+form-folders-fixed: killed
+form-src-every-door: killed
+form-observed-refused: killed
+form-tests-only: killed
+clean-unmeasured-read: killed
+unmeasured-why-dropped: killed
+others-unmeasured-read: killed
+observer-generic-except: killed
+door-note-per-copy: killed
+mutants: 765; killed by their case: 756
+exit 1
+Sat Nov 28 17:30:59 -03 2026
+
+## 54. red-88b-kept.out: AF, decision 88: AO13 and AO14 red at their assertion before their fix, paths from the root (brought at AF's close); red.txt, its section 9
+
+FF                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           [100%]
+===================================================================================================================================================================================================================================================== FAILURES =====================================================================================================================================================================================================================================================
+________________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_reasons_takes_a_declared_fall ________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+tests/test_af_instrument.py:299: in test_reasons_takes_a_declared_fall
+    assert mutants(kit_project, "--reasons", "--only", "declared-fall") == (0, [
+E   AssertionError
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_warning_line_is_no_failure_line ______________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+tests/test_af_instrument.py:304: in test_a_warning_line_is_no_failure_line
+    assert mutants(kit_project, "--only", "warns") == (0, ["warns: killed", "mutants: 1; killed by their case: 1"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+============================================================================================================================================================================================================================================= short test summary info ==============================================================================================================================================================================================================================================
+FAILED tests/test_af_instrument.py::test_reasons_takes_a_declared_fall - AssertionError
+FAILED tests/test_af_instrument.py::test_a_warning_line_is_no_failure_line - AssertionError
+2 failed in 2.70s
+exit 1
+
+## 55. red-88c-kept.out: AF, decision 88: AO15 red at its assertion before its fix, paths from the root (brought at AF's close); red.txt, its section 9
+
+F                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            [100%]
+===================================================================================================================================================================================================================================================== FAILURES =====================================================================================================================================================================================================================================================
+________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_declared_fall_of_a_module_s_class_is_killed ________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+tests/test_af_instrument.py:311: in test_a_declared_fall_of_a_module_s_class_is_killed
+    assert mutants(kit_project, "--only", "raises-qualified") == (0, ["raises-qualified: killed", "mutants: 1; killed by their case: 1"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+============================================================================================================================================================================================================================================= short test summary info ==============================================================================================================================================================================================================================================
+FAILED tests/test_af_instrument.py::test_a_declared_fall_of_a_module_s_class_is_killed - AssertionError
+1 failed in 1.36s
+exit 1

@@ -327,3 +327,27 @@ def test_clean_cases_with_a_tag_pass():  # AT1
     made = [f for f in clean.files() if f["path"].reveal().endswith((".md", ".txt"))][:3]
     cases = [placed(tag={**TAG, "name": f"v1.0.{n}", "message": f["data"].reveal().decode()}) for n, f in enumerate(made)]
     assert (len(cases), places(cases)) == (3, [{"outcome": "pass"}] * 3)
+
+
+# decision 89: one function says whether a case was measured, for the planted cases, the other cases and the clean set
+
+def counts_tool():
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+    import counts
+    return counts
+
+
+def test_a_clean_set_not_measured_is_named_and_fails():  # CM1: its 0 only when it was measured
+    lines, code = counts_tool().kit_report([], [], [], {"outcome": "incoherent"})
+    assert (lines[-1], code) == ("kit, without_word: the clean set: 0 files; not measured: incoherent", 1)
+
+
+def test_a_clean_set_not_built_is_named_with_its_why():  # CM2
+    lines, code = counts_tool().kit_report([], [], [], {"outcome": "not_measured", "why": "build: index"})
+    assert (lines[-1], code) == ("kit, without_word: the clean set: 0 files; not measured: build: index", 1)
+
+
+def test_another_case_not_measured_is_named_and_fails():  # CM3
+    case = {"id": "bare_11_digits-02", "rule": "bare_11_digits", "expected": {"without_word": {"outcome": "pass"}}}
+    lines, code = counts_tool().kit_report([case], [{"outcome": "stopped"}], [], {"outcome": "pass"})
+    assert (lines[0], code) == ("kit, another case not measured, without_word: bare_11_digits-02: stopped", 1)

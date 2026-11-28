@@ -171,3 +171,56 @@ FAILED tests/test_af_forms.py::test_the_helper_lets_any_other_exception_rise - M
 FAILED tests/test_af_forms.py::test_the_helper_reads_its_types_only_when_an_exception_comes - ModuleNotFoundError: No module named 'caught'
 FAILED tests/test_af_instrument.py::test_a_declared_fall_is_killed - AssertionError
 FAILED tests/test_af_instrument.py::test_a_death_by_the_clock_that_the_unmutated_case_repeats_is_an_error - AssertionError
+
+## 7. decision 89's block: its new and changed tests on the code before the block (15:45:43 to 15:45:54, by `date`, on 2613985's code)
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE AL1 to AL6, DR1 to DR8 (DR8 is AX1, changed), CM1 to CM3
+14 failed, 3 passed in 10.65s
+exit 1
+By reason: AssertionError: 14
+FAILED tests/test_af_instrument.py::test_a_fall_inside_a_frozen_module_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_fixture_s_error_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_message_s_second_line_is_no_failure_line - AssertionError
+FAILED tests/test_af_instrument.py::test_reasons_names_a_failure_not_read - AssertionError
+FAILED tests/test_af_instrument.py::test_an_exit_of_one_with_nothing_reported_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_an_exception_a_door_makes_a_value_is_an_error - AssertionError
+FAILED tests/test_af_instrument.py::test_a_declared_door_is_killed - AssertionError
+FAILED tests/test_af_instrument.py::test_a_door_in_a_child_run_from_another_folder_is_an_error - AssertionError
+FAILED tests/test_af_forms.py::test_the_suite_s_tests_hold_no_generic_except - AssertionError
+FAILED tests/test_af_forms.py::test_a_generic_except_in_tools_is_named - AssertionError
+FAILED tests/test_af_forms.py::test_a_generic_except_in_the_kit_outside_its_two_doors_is_named - AssertionError
+FAILED tests/test_af_run.py::test_a_clean_set_not_measured_is_named_and_fails - AssertionError
+FAILED tests/test_af_run.py::test_a_clean_set_not_built_is_named_with_its_why - AssertionError
+FAILED tests/test_af_run.py::test_another_case_not_measured_is_named_and_fails - AssertionError
+Passed, as the expectation's section L says: AL4, DR3, DR7 (each `no red:` or `unchanged:`, with its mutant)
+Each new mutant's verdict on the code before, read by the instrument on the stand-in project (the right reason of each red):
+  (0, ['frozen: killed', 'mutants: 1; killed by their case: 1'])
+  (0, ['fixture-raises: killed', 'mutants: 1; killed by their case: 1'])
+  (1, ['said-lower: error (the case fell by Fake at second.py)', 'mutants: 1; killed by their case: 0'])
+  (0, ['labels-lower: killed', 'mutants: 1; killed by their case: 1'])
+  (0, ['exit-one: killed', 'mutants: 1; killed by their case: 1'])
+  (0, ['door-crash: killed', 'mutants: 1; killed by their case: 1'])
+  (1, ['door-crash-declared: error (a declared death did not happen)', 'mutants: 1; killed by their case: 0'])
+  (0, ['door-baseline: killed', 'mutants: 1; killed by their case: 1'])
+  (0, ['child-crash: killed', 'mutants: 1; killed by their case: 1'])
+  (1, ['frozen: not at its own assertion (exit 1)', 'mutants: 1; each at an assertion of its own case: 0'])
+
+## 8. DR10, added at the block's green: its test on the code before the observer's rewrite (16:04:13, by `date`)
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE DR10
+1 failed in 0.01s
+exit 1
+By reason: AssertionError: 1
+FAILED tests/test_af_forms.py::test_the_instrument_s_observers_hold_no_generic_except - AssertionError
+The form check's reading of the observers on the code before: {'src/privacy_kit/cli.py': [(12, 'observed')], 'src/privacy_kit/engine.py': []}
+
+## 9. AO13, AO14 and AO15, decision 88's three fixes of the instrument, each red before its fix (the runs' outputs, brought at AF's close: the report cited this record for them, and they were only in the session notes)
+AO13 and AO14, the run's output written at 09:20:46 (its file's time of change, read before the mask rewrote it):
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE AO13 and AO14
+2 failed in 2.70s
+exit 1
+FAILED tests/test_af_instrument.py::test_reasons_takes_a_declared_fall - AssertionError
+FAILED tests/test_af_instrument.py::test_a_warning_line_is_no_failure_line - AssertionError
+AO15, the run's output written at 09:24:12 (its file's time of change, read before the mask rewrote it):
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE AO15
+1 failed in 1.36s
+exit 1
+FAILED tests/test_af_instrument.py::test_a_declared_fall_of_a_module_s_class_is_killed - AssertionError

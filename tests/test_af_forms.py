@@ -1,6 +1,7 @@
 """Decision 88: the form the mutants' instrument forbids in tests/ (AX1 to AX5) and the one helper that turns an exception into a
 value, only the types a test names (AH1 to AH3). Both names are read at the call, so that a name the code lacks fails there."""
 import importlib
+import json
 from pathlib import Path
 
 import pytest
@@ -16,10 +17,16 @@ def helper():
     return importlib.import_module("caught").caught
 
 
-def test_the_suite_s_tests_hold_no_generic_except(capsys):  # AX1
+def listed_folders(root):
+    """The folders of the Python files the mutants' list targets, read here from the list itself."""
+    return sorted({str(Path(m["file"]).parent) for m in json.loads((root / "tools" / "mutants.json").read_text())
+                   if m["file"].endswith(".py")})
+
+
+def test_the_suite_s_tests_hold_no_generic_except(capsys):  # AX1; DR8 (decision 89): every folder the list targets
     code = form().main(["--root", str(ROOT)])
     out = capsys.readouterr().out.splitlines()
-    files = len(list((ROOT / "tests").glob("*.py")))
+    files = sum(len(list((ROOT / folder).glob("*.py"))) for folder in listed_folders(ROOT))
     assert (code, out) == (0, [f"broad_except: {files} files read; generic excepts: 0"])
 
 
@@ -63,3 +70,44 @@ def test_the_helper_reads_its_types_only_when_an_exception_comes():  # AH3
     except AttributeError:
         got = "read before"
     assert got == 5
+
+
+# decision 89: the form check reads every folder the mutants' list targets; a generic except passes only at a watched door
+
+GENERIC = "def {}():\n    try:\n        pass\n    except Exception:\n        pass\n"
+
+
+def project(root, files, targets):
+    for name, text in files.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(text)
+    (root / "tools").mkdir(exist_ok=True)
+    (root / "tools" / "mutants.json").write_text(json.dumps(
+        [{"id": f"m{n}", "kills": "t", "file": name, "old": "a", "new": "b"} for n, name in enumerate(targets)]))
+    return root
+
+
+def test_a_generic_except_in_tools_is_named(tmp_path, capsys):  # DR5: tools/, which the list targets
+    root = project(tmp_path, {"tools/x.py": GENERIC.format("f")}, ["tools/x.py"])
+    assert (form().main(["--root", str(root)]), capsys.readouterr().out.splitlines()) == (
+        1, ["tools/x.py:4: f: a generic except", "broad_except: 1 files read; generic excepts: 1"])
+
+
+def test_a_generic_except_in_the_kit_outside_its_two_doors_is_named(tmp_path, capsys):  # DR6
+    root = project(tmp_path, {"src/privacy_kit/cli.py": GENERIC.format("main"), "src/privacy_kit/other.py": GENERIC.format("g")},
+                   ["src/privacy_kit/cli.py"])
+    assert (form().main(["--root", str(root)]), capsys.readouterr().out.splitlines()) == (
+        1, ["src/privacy_kit/other.py:4: g: a generic except", "broad_except: 2 files read; generic excepts: 1"])
+
+
+def test_the_kit_s_two_doors_and_evaluation_s_are_not_named(tmp_path, capsys):  # DR7: each watched by the observer
+    root = project(tmp_path, {"src/privacy_kit/cli.py": GENERIC.format("main"), "src/privacy_kit/engine.py": GENERIC.format("serve"),
+                              "evaluation/x.py": GENERIC.format("h")}, ["src/privacy_kit/cli.py", "evaluation/x.py"])
+    code = form().main(["--root", str(root)])
+    named = [line for line in capsys.readouterr().out.splitlines() if line.endswith("a generic except")]
+    assert (code, named) == (0, [])
+
+
+def test_the_instrument_s_observers_hold_no_generic_except():  # DR10: a copy's code, the observers appended, passes the check
+    observers = importlib.import_module("tools.mutants").OBSERVERS
+    assert {name: form().broad(text) for name, text in observers.items()} == {name: [] for name in observers}

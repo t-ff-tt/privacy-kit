@@ -63,6 +63,7 @@ from pathlib import Path
 
 import pytest
 
+from evaluation.harness import from_child, measured
 from evaluation.reader import validate
 from privacy_kit.cli import main, where
 from privacy_kit.engine import Engine
@@ -123,6 +124,64 @@ def test_the_data():
 
 def test_where():
     assert where()
+
+
+@pytest.fixture
+def labelled():
+    return label("c")
+
+
+def test_a_label_in_a_fixture(labelled):
+    assert labelled == "C"
+
+
+def test_a_label_said():
+    assert label("d") == "D", "the label\\nsecond.py:3: Fake"
+
+
+@pytest.mark.parametrize("text", ["e", "f"])
+def test_labels(text):
+    assert label(text) == text.upper()
+
+
+def test_measured():
+    assert measured("3") == {"outcome": "pass", "n": 3}
+
+
+def test_unmeasured():
+    assert measured("x") == {"outcome": "not_measured"}
+
+
+def test_from_child():
+    assert from_child("4") == "8"
+'''
+HARNESS = '''"""A stand-in harness: a door that turns any exception into a value, and a child run as a process from another folder."""
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+CHILD = str(Path(__file__).with_name("child.py"))
+
+
+def measured(value):
+    try:
+        return {"outcome": "pass", "n": int(value)}
+    except Exception:
+        return {"outcome": "not_measured"}
+
+
+def from_child(value):
+    done = subprocess.run([sys.executable, "-I", "-B", CHILD, value], capture_output=True, text=True,
+                          cwd=tempfile.gettempdir())
+    return done.stdout.strip()
+'''
+CHILD = '''import sys
+
+try:
+    print(int(sys.argv[1]) * 2)
+except Exception:
+    print("unmeasured")
 '''
 FILES = {"conftest.py": ("import sys\nfrom pathlib import Path\n\nsys.path.insert(0, str(Path(__file__).parent / 'src'))\n\n\n"
                          "def pytest_configure(config):\n    config.addinivalue_line('markers', 'clock: a test of the time')\n"),
@@ -131,7 +190,8 @@ FILES = {"conftest.py": ("import sys\nfrom pathlib import Path\n\nsys.path.inser
          "evaluation/__init__.py": "", "evaluation/reader.py": "def validate(value):\n    return value > 0\n",
          "src/privacy_kit/slow.py": ("import os\nimport time\n\nSLOW = os.path.join(os.path.dirname(__file__), 'slow')\n\n\n"
                                      "def work():\n    time.sleep(1.0 if os.path.exists(SLOW) else 0.0)\n    return True\n"),
-         "data.json": '{"n": 1}\n', "test_kit.py": TESTS}
+         "data.json": '{"n": 1}\n', "test_kit.py": TESTS,
+         "evaluation/harness.py": HARNESS, "evaluation/child.py": CHILD}
 X = 'return 1 if args == ["x"] else 0'
 MUTANTS = {  # id: (its case, its file, old, new, declared)
     "crash-in-run": ("test_x_blocks", "src/privacy_kit/cli.py", X, 'return (1 if args == ["x"] else 0) + None', None),
@@ -170,6 +230,19 @@ MUTANTS = {  # id: (its case, its file, old, new, declared)
               "    __import__('warnings').warn('a warning of the mutant alone')\n    return text.lower()\n", None),
     "raises-qualified": ("test_validate", "evaluation/reader.py", "value > 0", "__import__('subprocess').run(['false'], check=True)",
                          ["CalledProcessError at subprocess.py"]),
+    "frozen": ("test_a_label", "src/privacy_kit/personal.py", "text.upper()", "__import__('os').environ['KIT_STAND_IN_NO_SUCH_NAME']",
+               None),
+    "fixture-raises": ("test_a_label_in_a_fixture", "src/privacy_kit/personal.py", "text.upper()", "text.upper(1)", None),
+    "said-lower": ("test_a_label_said", "src/privacy_kit/personal.py", "text.upper()", "text.lower()", None),
+    "labels-lower": ("test_labels", "src/privacy_kit/personal.py", "text.upper()", "text.lower()", None),
+    "exit-one": ("test_x_blocks", "conftest.py", "def pytest_configure(config):",
+                 "def pytest_sessionfinish(session, exitstatus):\n    session.exitstatus = 1\n\n\ndef pytest_configure(config):", None),
+    "door-crash": ("test_measured", "evaluation/harness.py", '"n": int(value)}', '"n": int(value[5])}', None),
+    "door-crash-declared": ("test_measured", "evaluation/harness.py", '"n": int(value)}', '"n": int(value[5])}',
+                            ["door: IndexError at harness.measured"]),
+    "door-baseline": ("test_unmeasured", "evaluation/harness.py", 'return {"outcome": "not_measured"}',
+                      'return {"outcome": "unmeasured"}', None),
+    "child-crash": ("test_from_child", "evaluation/child.py", "int(sys.argv[1]) * 2", "int(sys.argv[2]) * 2", None),
 }
 
 
@@ -309,3 +382,53 @@ def test_a_warning_line_is_no_failure_line(kit_project):  # AO14: a mutant whose
 
 def test_a_declared_fall_of_a_module_s_class_is_killed(kit_project):  # AO15: the class read whole, past its module's name
     assert mutants(kit_project, "--only", "raises-qualified") == (0, ["raises-qualified: killed", "mutants: 1; killed by their case: 1"])
+
+
+# decision 89: every failure pytest reports read, by one function; the doors of evaluation/ watched
+
+def test_a_fall_inside_a_frozen_module_is_an_error(kit_project):  # AL1
+    assert mutants(kit_project, "--only", "frozen") == (1, [
+        "frozen: error (a failure pytest reported, not read)", "mutants: 1; killed by their case: 0"])
+
+
+def test_a_fixture_s_error_is_an_error(kit_project):  # AL2: pytest's "1 error", with no crash line
+    assert mutants(kit_project, "--only", "fixture-raises") == (1, [
+        "fixture-raises: error (a failure pytest reported, not read)", "mutants: 1; killed by their case: 0"])
+
+
+def test_a_message_s_second_line_is_no_failure_line(kit_project):  # AL3: a crash line is read at a line's start
+    assert mutants(kit_project, "--only", "said-lower") == (0, ["said-lower: killed", "mutants: 1; killed by their case: 1"])
+
+
+def test_two_failures_each_read_are_killed(kit_project):  # AL4: one function of two parametrized ids
+    assert mutants(kit_project, "--only", "labels-lower") == (0, ["labels-lower: killed", "mutants: 1; killed by their case: 1"])
+
+
+def test_reasons_names_a_failure_not_read(kit_project):  # AL5: the same function for --reasons
+    assert mutants(kit_project, "--reasons", "--only", "frozen") == (1, [
+        "frozen: not at its own assertion (a failure pytest reported, not read)",
+        "mutants: 1; each at an assertion of its own case: 0"])
+
+
+def test_an_exit_of_one_with_nothing_reported_is_an_error(kit_project):  # AL6
+    assert mutants(kit_project, "--only", "exit-one") == (1, [
+        "exit-one: error (exit 1 with no failure reported)", "mutants: 1; killed by their case: 0"])
+
+
+def test_an_exception_a_door_makes_a_value_is_an_error(kit_project):  # DR1
+    assert mutants(kit_project, "--only", "door-crash") == (1, [
+        "door-crash: error (a door made it a value: IndexError at harness.measured)", "mutants: 1; killed by their case: 0"])
+
+
+def test_a_declared_door_is_killed(kit_project):  # DR2
+    assert mutants(kit_project, "--only", "door-crash-declared") == (0, [
+        "door-crash-declared: killed", "mutants: 1; killed by their case: 1"])
+
+
+def test_a_door_the_unmutated_case_passes_too_is_no_error(kit_project):  # DR3
+    assert mutants(kit_project, "--only", "door-baseline") == (0, ["door-baseline: killed", "mutants: 1; killed by their case: 1"])
+
+
+def test_a_door_in_a_child_run_from_another_folder_is_an_error(kit_project):  # DR4
+    assert mutants(kit_project, "--only", "child-crash") == (1, [
+        "child-crash: error (a door made it a value: IndexError at child.<module>)", "mutants: 1; killed by their case: 0"])

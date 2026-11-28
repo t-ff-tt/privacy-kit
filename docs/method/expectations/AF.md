@@ -144,6 +144,34 @@ Each with its axis (H happy, E edge, N negative, A adversarial within the model)
 | AC1 | N | a stand-in mutant at a clock's test whose unmutated case, run again in the same copy, fails too | red: `killed` | `error (the clock)` |
 | AC2 | E | the same, the unmutated case passing again | no red: `killed` | `killed` |
 
+### L. AF's close: every failure read, the doors watched by form, each case asked whether it was measured (decision 89)
+
+*Written on 2026-11-28, at 15:39, by `date`, before any red of the block, from decision 89; its one red and its one whole list cover every row below.*
+
+| # | Axis | The case | Before | After |
+|---|---|---|---|---|
+| AL1 | N | a stand-in mutant whose case falls inside a frozen module (`os.environ` of a name no environment holds) | red: `killed` | `error (a failure pytest reported, not read)` |
+| AL2 | N | a stand-in mutant that makes its case's fixture raise (pytest's "1 error", with no crash line) | red: `killed` | the same error |
+| AL3 | E | a stand-in mutant whose case fails at its own assertion, its message's second line shaped as a crash line | red: `error (the case fell by Fake at second.py)` | `killed` |
+| AL4 | H | a stand-in mutant whose case is one function of two parametrized ids, both failing at their own assertion | no red: `killed` | `killed` |
+| AL6 | N | a stand-in mutant of the conftest that sets the session's exit status to 1, every test passing (nothing reported) | red: `killed` | `error (exit 1 with no failure reported)` |
+| AL5 | N | `--reasons` on AL1's mutant | red: `not at its own assertion (exit 1)` | `not at its own assertion (a failure pytest reported, not read)` |
+| DR1 | N | a stand-in mutant of a stand-in harness module whose generic `except` turns the `IndexError` it causes into a value, its case failing at its own assertion | red: `killed` | an error naming the door's note, `door: IndexError at harness.measured` |
+| DR2 | E | the same mutant, declaring that note | red: `error (a declared death did not happen)`, no observer to note it | `killed` |
+| DR3 | E | a stand-in mutant whose case's unmutated run passes the same door, killed at its own assertion | no red: `killed` (a new test; `tools/no_red.py` asked for its mutant at the acceptance) | `killed` |
+| DR4 | N | a stand-in mutant of a harness file run as a process, from another folder, whose generic `except` turns its `IndexError` into a value | red: `killed` | an error naming the door's note |
+| DR5 | N | the form check on a root whose list targets `tools/`, a generic `except` there | red: not read, `tests/` alone | named |
+| DR6 | N | a generic `except` in `src/privacy_kit/` outside the kit's two doors | red: not read | named |
+| DR7 | E | the kit's two doors, and a generic `except` of `evaluation/` | no red: not read, none named | none named |
+| DR8 | H | the repository itself, every folder its list targets | red: `tests/`'s files alone read | the list's folders' files read; generic excepts: 0 |
+| DR9 | E | the generator's child in a file of its own: `load()` | unchanged: the reader's load tests | the same |
+| DR10 | N | the observers the instrument appends to a copy, read by the form check (added at the green, 16:04: the first check of the list found the run's observer, appended to a copy's `cli.py`, holding a generic `except` that re-raises, which the form check now reads in `src/`) | red: one named, `observed` | none named: a context that lets the exception go on |
+| CM1 | N | `kit_report` with the clean set's outcome `incoherent` | red: `hits: 0`, exit 0 | the clean set named not measured, `incoherent`, exit 1 |
+| CM2 | N | the clean set's outcome `not_measured`, with its why | red: `hits: 0`, exit 0 | named with its why, exit 1 |
+| CM3 | N | another case's outcome `stopped` | red: no line, exit 0 | named, exit 1 |
+| CM4 | E | the clean set's outcome a pass with no finding | unchanged: `hits: 0`, exit 0 | the same |
+| CM5 | E | a planted case `not_measured` and one `time` | unchanged: AF's lines | the same, by the one function |
+
 The tables' rows, their axes and their `no red:` rows, by a script of this file ([AF/notes-outputs.txt](../AF/notes-outputs.txt), 17, after the red run's amendment, 19, and after the green's and decision 88's, 22); a row may be a family of cases, which the red run counts one by one.
 
 ## The mutants
@@ -230,6 +258,24 @@ Each switches off or swaps one rule and names the case that kills it, each kille
 | `clock-always-error` | a death at a clock's test always an error | AC2 |
 | `declared-falls-ignored` | a declared fall still an error | AO12 |
 | `verdict-harness-lines-ignored` | a failure line in the harness's files not counted | AO11 |
+| `unread-killed` | every failure reported read: the check off | AL1 |
+| `fixture-error-unread` | pytest's errors not counted | AL2 |
+| `crash-line-stripped` | a crash line read after its left is stripped | AL3 |
+| `one-failure-assumed` | exactly one crash line taken as all read | AL4 |
+| `reason-unread-ignored` | `reason` not naming the unread failure | AL5 |
+| `nothing-reported-read` | an exit 1 with nothing reported taken as read | AL6 |
+| `doors-unobserved` | the observer of `evaluation/`'s doors not applied | DR1 |
+| `door-note-unnamed` | a door's note written without its prefix | DR2 |
+| `door-notes-relative` | a door's notes written beside the current folder | DR4 |
+| `form-folders-fixed` | the folders read fixed, `tools/` left out | DR5 |
+| `form-src-every-door` | every generic `except` of `src/` allowed | DR6 |
+| `form-observed-refused` | `evaluation/`'s generic excepts named | DR7 |
+| `form-tests-only` | the form check reads `tests/` alone | DR8 |
+| `clean-unmeasured-read` | the clean set not asked whether it was measured | CM1 |
+| `unmeasured-why-dropped` | a case not measured named without its why | CM2 |
+| `others-unmeasured-read` | the other cases not asked whether they were measured | CM3 |
+| `observer-generic-except` | the run's observer written again with a generic `except` | DR10 |
+| `door-note-per-copy` | a door's note naming its copy, so that the unmutated run's never matches | DR3 |
 
 **The whole list's own findings** (decision 87, (2)): AF's acceptance runs the whole list of mutants on its final tree by the new instrument; AF's new and rewritten mutants are each killed by their case, and each other mutant it marks is named in the report as an item of AF2, with no count of "N of N" until AF2's close.
 

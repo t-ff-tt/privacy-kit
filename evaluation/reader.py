@@ -29,34 +29,7 @@ LINED, UNLINED, FILED = {"content", "message", "trailer", "tag_message"}, {"path
 BRANCHES = ("without_word", "with_word")
 DEFAULT_IDENTITY, DEFAULT_MESSAGE = "Kasu Tozi <kasu.tozi@example.org>", "Kasu tozi pake sute\n"
 IDENTITIES, DATE = ".privacy-kit/identities", "2026-01-01T00:00:00+00:00"
-STUB = """import base64, json, sys
-folder, out = sys.argv[1], sys.argv[2]
-
-
-def plain(value):
-    if isinstance(value, bytes):
-        return {"__bytes__": base64.b64encode(value).decode()}
-    if isinstance(value, dict):
-        return {key: plain(item) for key, item in value.items()}
-    return [plain(item) for item in value] if isinstance(value, (list, tuple)) else value
-
-
-with open(out, "w") as handle:
-    try:
-        sys.path.insert(0, folder)
-        import reserve
-        handle.write(json.dumps({"seed": reserve.SEED}) + "\\n")
-        for case_id in reserve.cases():
-            try:
-                built = plain(reserve.build(case_id))
-            except Exception as error:  # one case's build: its id and its class, never its message (decision 84, its note)
-                handle.write(json.dumps({"id": case_id, "error": type(error).__name__}) + "\\n")
-                continue
-            handle.write(json.dumps({"id": case_id, "case": built}) + "\\n")
-    except BaseException as error:
-        handle.write(json.dumps({"error": type(error).__name__}) + "\\n")
-        sys.exit(1)
-"""
+CHILD = Path(__file__).with_name("generator_child.py")  # the generator's child, a file of its own (decision 89)
 
 
 class ReaderError(Exception):
@@ -86,7 +59,7 @@ def load(folder, wrapper=()):
     with tempfile.TemporaryDirectory() as work:
         out, cwd = Path(work) / "cases.jsonl", Path(work) / "cwd"
         cwd.mkdir()
-        command = [*wrapper, sys.executable, "-I", "-B", "-c", STUB, str(Path(folder).resolve()), str(out)]
+        command = [*wrapper, sys.executable, "-I", "-B", str(CHILD), str(Path(folder).resolve()), str(out)]
         try:
             done = subprocess.run(command, cwd=cwd, capture_output=True, timeout=LIMIT)
         except subprocess.TimeoutExpired:

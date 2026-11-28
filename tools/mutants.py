@@ -43,6 +43,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from tools.broad_except import OBSERVED, handlers  # noqa: E402  the form check's own finding of a door (decision 89)
+
 OWN_CONFIG = ".privacy-kit/"  # the repository's own configuration, with the owner's identity: no file of the kit's (P6, F11)
 OWN_ASSERTION = "at an assertion of its own case"
 DECLARED_FALL = "at its declared fall"  # a fall the mutant declares, its purpose (decision 88)
@@ -50,24 +53,38 @@ NOTES = ".mutant-observed"  # the observer's notes, at a copy's root; no file of
 LIMITS = {"case": 300.0, "suite": 1800.0}  # seconds for one pytest run of a case, and of the whole suite
 ASSERTIONS = ("AssertionError", "Failed")  # a test's own assertion, or pytest.fail
 FAILURE = re.compile(r"(\S+\.py):\d+: ([\w.]+).*")  # a line traceback's line: its file, then its class, by its module
+REPORTED = re.compile(r"(\d+) (failed|errors?)\b")  # pytest's summary line: the failures and the errors it reports
+DOOR = "door: "  # a note of an exception that a door of an observed folder turned into a value (decision 89)
+DOOR_NOTE = ('(lambda error, tb=__import__("traceback"), path=__import__("pathlib").Path: open({notes!r}, "a").write('
+             '{door!r} + type(error).__name__ + " at " + (path(tb.extract_tb(error.__traceback__)[-1].filename).stem + "." + '
+             'tb.extract_tb(error.__traceback__)[-1].name if error.__traceback__ else "?") + "\\n"))(__import__("sys").exc_info()[1])')
+COMPOUND = (ast.If, ast.For, ast.AsyncFor, ast.While, ast.With, ast.AsyncWith, ast.Try, ast.TryStar, ast.Match,
+            ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)  # a statement no note can be joined to by a semicolon
 OBSERVERS = {  # appended to a throwaway copy alone, after the mutant: the kit never holds them
     "src/privacy_kit/cli.py": '''
 
 
-# Appended by tools/mutants.py to this throwaway copy alone (AF): the observer of every exception that escapes a mode.
+# Appended by tools/mutants.py to this throwaway copy alone (AF): the observer of every exception that escapes a mode, by a
+# context that lets it go on, so that the copy holds no generic except of its own (decision 89).
 def _observed_run(run=run):
     import pathlib as _pathlib
     import traceback as _traceback
 
+    class Watch:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, kind, error, trace):
+            if error is not None:
+                frames = _traceback.extract_tb(trace)
+                where = f"{_pathlib.Path(frames[-1].filename).stem}.{frames[-1].name}" if frames else "?"
+                with open(_pathlib.Path(__file__).resolve().parents[2] / ".mutant-observed", "a") as handle:
+                    handle.write(f"{type(error).__name__} at {where}\\n")
+            return False
+
     def observed(*args, **kwargs):
-        try:
+        with Watch():
             return run(*args, **kwargs)
-        except BaseException as error:
-            frames = _traceback.extract_tb(error.__traceback__)
-            where = f"{_pathlib.Path(frames[-1].filename).stem}.{frames[-1].name}" if frames else "?"
-            with open(_pathlib.Path(__file__).resolve().parents[2] / ".mutant-observed", "a") as handle:
-                handle.write(f"{type(error).__name__} at {where}\\n")
-            raise
     return observed
 
 
@@ -123,11 +140,25 @@ def pytest(copy, *args, limit=None):
 
 
 def observe(copy):
-    """The observer appended to a copy's kit files, where they exist."""
+    """The observer appended to a copy's kit files, where they exist; and, at each generic `except` of an observed folder,
+    found by the form check's own function, a note of the exception it handles, by its class and where it was raised, written
+    to the copy's notes by their whole path, so that a child run from another folder notes it too (decision 89)."""
     for name, text in OBSERVERS.items():
         if (copy / name).is_file():
             with open(copy / name, "a") as handle:
                 handle.write(text)
+    note = DOOR_NOTE.format(notes=str(copy / NOTES), door=DOOR).encode()
+    for folder in OBSERVED:
+        for path in sorted((copy / folder).glob("*.py")):
+            lines = path.read_bytes().split(b"\n")
+            firsts = [handler.body[0] for handler, _ in handlers(path.read_text())]
+            for first in sorted(firsts, key=lambda node: (node.lineno, node.col_offset), reverse=True):
+                row, col = first.lineno - 1, first.col_offset
+                if isinstance(first, COMPOUND):
+                    lines.insert(row, lines[row][:col] + note)
+                else:
+                    lines[row] = lines[row][:col] + note + b"; " + lines[row][col:]
+            path.write_bytes(b"\n".join(lines))
 
 
 def unbound(source, name):
@@ -146,15 +177,17 @@ def unbound(source, name):
 
 def trial(copy, case, limit):
     """A case's run in an observed copy, with line tracebacks: its exit code (None past its limit), its failure lines as
-    (file, class), and the observer's notes."""
+    (file, class), each read at a line's start, the observer's notes, and the failures and the errors pytest reports."""
     with tempfile.TemporaryDirectory() as cache, tempfile.TemporaryDirectory() as home:
         code, out = limited([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-p", "no:warnings", "--show-capture=no",
                              "--assert=plain", "--tb=line", case], copy, environment(cache, home), limit)  # a warning and a
 #                            case's own output are no fall: only the failure lines are read
-    failures = [(where(m.group(1), copy), m.group(2).rsplit(".", 1)[-1]) for m in  # the class, past its module's name
-                (FAILURE.fullmatch(line.strip()) for line in out.splitlines()) if m]
+    lines = out.splitlines()
+    failures = [(where(m.group(1), copy), m.group(2).rsplit(".", 1)[-1]) for m in  # the class, past its module's name; at a
+                (FAILURE.fullmatch(line.rstrip()) for line in lines) if m]  # line's start, so a message's next line is none
+    told = {kind.rstrip("s"): int(n) for n, kind in REPORTED.findall(lines[-1] if lines else "")}
     notes = set((copy / NOTES).read_text().splitlines()) if (copy / NOTES).exists() else set()
-    return code, failures, notes
+    return code, failures, notes, (told.get("failed", 0), told.get("error", 0))
 
 
 def where(path, copy):
@@ -171,21 +204,29 @@ def unmutated(root, case, limit):
         return trial(copy, case, limit)
 
 
-def judgement(root, mutant, code, failures, notes, limit):
-    """Why a case's exit 1 is no kill, or None: a failure line that is no assertion of its own test file, or a note, that the
-    unmutated run does not give and the mutant does not declare; or a declared death that did not happen."""
+def judgement(root, mutant, code, failures, notes, reported, limit):
+    """Why a case's exit 1 is no kill, or None, the one rule for every reading of a run, the verdict's and --reasons' (decision
+    89): pytest reported no failure, or one it reported was not read (an error, or a crash line in no file's form); a failure
+    line that is no assertion of its own test file, or a note, that the unmutated run does not give and the mutant does not
+    declare; or a declared death that did not happen."""
+    failed, errors = reported
+    if not failed + errors:
+        return "exit 1 with no failure reported"
+    if errors or failed != len(failures):
+        return "a failure pytest reported, not read"
     own = mutant["kills"].split("::")[0]
     stray = [f for f in failures if not (f[0] == own and f[1] in ASSERTIONS)]
     declared = set(mutant.get("declared") or [])
     if stray or notes:
-        _, base_failures, base_notes = unmutated(root, mutant["kills"], limit)
+        _, base_failures, base_notes, _ = unmutated(root, mutant["kills"], limit)
         new = [f for f in stray if f not in base_failures]
         undeclared = [f for f in new if f"{f[1]} at {f[0]}" not in declared]
         if undeclared:
             return f"the case fell by {undeclared[0][1]} at {undeclared[0][0]}"
         notes = (notes - base_notes) | {f"{f[1]} at {f[0]}" for f in new}  # a declared fall counts as its note (decision 88)
     if notes - declared:
-        return f"the kit stopped: {sorted(notes - declared)[0]}"
+        note = sorted(notes - declared)[0]
+        return f"a door made it a value: {note[len(DOOR):]}" if note.startswith(DOOR) else f"the kit stopped: {note}"
     if declared - notes:
         return "a declared death did not happen"
     return None
@@ -271,11 +312,11 @@ def verdict(root, mutant, limits=LIMITS):
         why = mutated_copy(root, mutant, copy)
         if why:
             return f"error ({why})"
-        code, failures, notes = trial(copy, mutant["kills"], limits["case"])
+        code, failures, notes, reported = trial(copy, mutant["kills"], limits["case"])
         if code is None:
             return "error (past its limit)"
         if code == 1:
-            why = judgement(root, mutant, code, failures, notes, limits["case"])
+            why = judgement(root, mutant, code, failures, notes, reported, limits["case"])
             if why:
                 return f"error ({why})"
             return "killed" if not clock(copy, mutant["kills"]) or confirmed(root, copy, mutant, limits["case"]) else "error (the clock)"
@@ -295,17 +336,18 @@ def reason(root, mutant, limits=LIMITS):
         why = mutated_copy(root, mutant, copy)
         if why:
             return f"error ({why})"
-        code, failures, notes = trial(copy, mutant["kills"], limits["case"])
+        code, failures, notes, reported = trial(copy, mutant["kills"], limits["case"])
         if code is None:
             return "not at its own assertion (past its limit)"
         own = mutant["kills"].split("::")[0]
-        at_own = code == 1 and bool(failures) and all(f[0] == own and f[1] in ASSERTIONS for f in failures)
-        why = judgement(root, mutant, code, failures, notes, limits["case"]) if code == 1 else None
-        if at_own and not why and clock(copy, mutant["kills"]) and not confirmed(root, copy, mutant, limits["case"]):
+        why = judgement(root, mutant, code, failures, notes, reported, limits["case"]) if code == 1 else None
+        at_own = code == 1 and not why and all(f[0] == own and f[1] in ASSERTIONS for f in failures)  # judged as the verdict
+        if at_own and clock(copy, mutant["kills"]) and not confirmed(root, copy, mutant, limits["case"]):
             why = "the clock"
-    if why and why.startswith(("the kit stopped", "a declared death", "the clock")):
+    if why and why.startswith(("the kit stopped", "a door made", "a declared death", "the clock", "a failure pytest",
+                               "exit 1 with")):
         return f"not at its own assertion ({why})"
-    if code == 1 and failures and not why and not at_own:  # its falls, each declared (decision 88)
+    if code == 1 and not why and not at_own:  # its falls, each declared (decision 88), every failure read (decision 89)
         return DECLARED_FALL
     return OWN_ASSERTION if at_own and not why else f"not at its own assertion (exit {code})"
 
