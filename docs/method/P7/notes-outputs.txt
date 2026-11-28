@@ -1,0 +1,155 @@
+# P7's outputs from the session notes: the numbers its records cite (decision 80)
+
+*Brought on 2026-11-28, at 02:15, by `date`, at P7's close, after the session's checker (decision 80 starts with this close; from P8 the outbox comes in before the checker). From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+
+## 1. g6-count.out: the tests a change reaches through the helpers of tests/, P7's range, cb836de to 226dde6 (g6_count.py); decision 78's note of 2026-11-27, 19:25, and PLAN.md, 6
+
+helpers changed (module-level functions, classes and constants of tests/ that are not tests): 60
+tests a change reaches, through their body, a constant or a helper, followed: 109
+tests no_red.py's own rule sees: 109; reached and not seen: 0; of those, with no red: 0
+
+## 2. g6-count-p6.out: the same, P6's range, 75cc3a1 to cb836de, with the tests no_red.py's own rule does not see (g6_count.py); decision 78's note of 19:25, PLAN.md, 3 (P9's item) and 6
+
+helpers changed (module-level functions, classes and constants of tests/ that are not tests): 97
+tests a change reaches, through their body, a constant or a helper, followed: 170
+tests no_red.py's own rule sees: 125; reached and not seen: 45; of those, with no red: 45
+   tests/test_commit.py::test_a_clean_index_passes
+   tests/test_commit.py::test_a_deleted_file_is_not_read
+   tests/test_commit.py::test_a_newline_in_a_path_from_git
+   tests/test_commit.py::test_a_path_byte_that_is_not_utf8
+   tests/test_commit.py::test_a_renamed_file_is_read_under_its_new_name
+   tests/test_commit.py::test_a_retyped_file_is_read
+   tests/test_commit.py::test_a_staged_binary_file_is_review
+   tests/test_commit.py::test_a_staged_file_over_the_limit_is_review
+   tests/test_commit.py::test_a_staged_value_blocks
+   tests/test_commit.py::test_a_submodule_hidden_by_the_configuration_is_read
+   tests/test_commit.py::test_a_submodules_path_is_read_not_its_content
+   tests/test_commit.py::test_a_symbolic_links_target_is_read
+   tests/test_commit.py::test_from_a_subfolder
+   tests/test_commit.py::test_nothing_staged
+   tests/test_commit.py::test_only_the_index_is_read
+   tests/test_commit.py::test_review_blocks_the_commit
+   tests/test_commit.py::test_the_index_not_the_working_folder
+   tests/test_install.py::test_a_dangling_link_counts_as_a_hook
+   tests/test_install.py::test_a_failed_worktree_list_is_refused
+   tests/test_install.py::test_a_failed_write_leaves_no_runnable_hook
+   tests/test_install.py::test_a_gone_python_blocks
+   tests/test_install.py::test_a_hook_that_appears_while_installing_is_not_overwritten
+   tests/test_install.py::test_a_kit_inside_another_worktree_is_refused
+   tests/test_install.py::test_a_kit_inside_the_repository_is_refused
+   tests/test_install.py::test_a_python_that_does_not_import_this_kit_is_refused
+   tests/test_install.py::test_an_existing_hook_is_never_overwritten
+   tests/test_install.py::test_an_unknown_hook_is_a_usage_error
+   tests/test_install.py::test_core_hookspath_in_the_global_configuration_is_refused
+   tests/test_install.py::test_core_hookspath_is_refused
+   tests/test_install.py::test_install_writes_the_three_hooks
+   tests/test_install.py::test_status_fails_on_a_changed_hook
+   tests/test_install.py::test_status_fails_on_a_gone_python
+   tests/test_install.py::test_status_fails_on_a_hook_not_executable
+   tests/test_install.py::test_status_fails_on_a_hook_with_crlf
+   tests/test_install.py::test_status_fails_on_a_missing_hook
+   tests/test_install.py::test_status_fails_on_a_python_that_does_not_import_the_kit
+   tests/test_install.py::test_status_fails_under_core_hookspath
+   tests/test_install.py::test_status_passes_with_the_three_installed
+   tests/test_install.py::test_the_hooks_are_executable_whatever_the_umask
+   tests/test_install.py::test_the_pre_commit_hook_blocks_with_no_rule
+   tests/test_tools.py::test_check_tests_fails_with_no_test
+   tests/test_tools.py::test_check_tests_names_a_deleted_test
+   tests/test_tools.py::test_check_tests_names_a_new_skip
+   tests/test_tools.py::test_check_tests_names_a_weakened_test
+   tests/test_tools.py::test_check_tests_passes_an_unchanged_range
+
+## 3. red-records-count.out: the FAILED or ERROR lines of each step's red record, P0 to P6, the first session's command run again at this close on the repository's own records; PLAN.md, 3 (P9's item)
+
+P0: FAILED/ERROR lines 11; lines 91
+P1: FAILED/ERROR lines 9; lines 29
+P1c: FAILED/ERROR lines 1; lines 13
+P1b: FAILED/ERROR lines 12; lines 48
+P2: FAILED/ERROR lines 29; lines 78
+P3: FAILED/ERROR lines 32; lines 70
+P4: FAILED/ERROR lines 13; lines 52
+P5: FAILED/ERROR lines 0; lines 99
+P6: FAILED/ERROR lines 110; lines 673
+
+## 4. run-ids-read.out: this repository's CI run ids, read by the kit's phone rule in the branch it ships, counts only (run_ids_read.py); STATUS.md's open item on the known false alarms, and decision 81
+
+runs: 15; of 11 digits: 15; read as a phone by the shipped branch: 2
+
+## 5. run-id-branch.out: one run id's shape, built at run time, in both branches of the bare 11 digits' rule (run_id_branch.py); STATUS.md's open item on the known false alarms, and decision 81
+
+shipped branch: WORD_REQUIRED = False
+the branch without the context word: 1 hits: [('bare_11_digits', 'phone')]
+the branch with the context word: 0 hits: none
+
+## 6. code-review-cost.out: the code-review pass's expected cost, said before it ran (code_review_cost.py); decision 79's note of 19:58 and the report
+
+the fix's diff: 61,409 bytes; the 15 files it touches, whole, the mutants' list apart: 154,026 bytes; in all 215,435
+one agent by the line: 126,630 tokens; one to three agents: 126,630 to 379,892 tokens (estimate)
+in dollars: 2.26 to 6.79 (estimate)
+
+## 7. code-review-tokens.out: the code-review pass's tokens, from its transcript, weighted at Opus 5.5's list prices; decision 79's note of 21:04, review.md and the report
+
+code-review agent, claude-opus-5-5: input 36; write_5m 125,822; write_1h 0; read 1,520,467; output 27,812 (tokens); raw 1,674,137
+messages 18; unpriced 0; weighted 1.49 dollars
+the context at its end: 128,632 tokens; against the estimate 126,630 to 379,892
+
+## 8. unplaced-sweep.out: the shapes of a message tried for the branch of a trailer Git reads and the kit cannot place, Git 2.54 with no configuration (unplaced_sweep.py); decision 79's note of 20:02 and the expectation's amendment of 20:02
+
+shapes tried: 12000; the branch reached: 0
+
+## 9. none-check.out: the step's first None-check, before CI1 and CI2 were tied to the kit's code (tools/none_check.py); the report
+
+functions rewritten: 255; tests run: 1029; tests still passing: 2
+tests/test_ci.py::test_the_tests_run_on_the_floor_and_the_newest_python
+tests/test_ci.py::test_the_checkout_fetches_the_whole_history
+exit 1
+
+## 10. p7-case-count.out: the expectation's cases and mutants, from its own tables (p7_case_count.py); the expectation
+
+cases: 92: H 13, E 36, N 40, A 3; repeated ids: none
+mutants: 63; repeated names: none; killing cases not in the tables: none
+cases no mutant names: 29
+exit 0
+
+## 11. p7-size-estimate.out: the expectation's size, piece by piece, in decision 32's unit (p7_size_estimate.py); the expectation
+
+A. the history's reading: the commits, their (path, blob) pairs, their objects and the tags (gitindex.py): code 90 to 150, tests and lists 120 to 200; together 210 to 350 lines
+B. one judgment of a message, for the message mode, a commit's and a tag's (cli.py): code 20 to 40, tests and lists 30 to 60; together 50 to 100 lines
+C. the whole-repository mode, kit repository (2.6, 2.7): code 40 to 70, tests and lists 100 to 160; together 140 to 230 lines
+D. the push mode, kit hook pre-push, failing closed; the pre-push's mark out (decision 50): code 50 to 90, tests and lists 150 to 250; together 200 to 340 lines
+E. a ref's name (decision 72): code 10 to 25, tests and lists 30 to 55; together 40 to 80 lines
+F. the CI: 3.13 and 3.15, the whole history, the whole-repository mode without the terms (decision 73): code 8 to 15, tests and lists 0 to 10; together 8 to 25 lines
+G. tools/ci_steps.py: the acceptance runs every job's steps, once (decision 73, (b)): code 30 to 60, tests and lists 40 to 80; together 70 to 140 lines
+H. the generated history's limit: tools/timing.py (2.3): code 30 to 60, tests and lists 15 to 35; together 45 to 95 lines
+I. the runner's tag places and tools/counts.py (PLAN.md, 3): code 40 to 80, tests and lists 25 to 50; together 65 to 130 lines
+J. the mutants' list, tools/mutants.json (about 45 to 60 mutants): code 0 to 0, tests and lists 270 to 360; together 270 to 360 lines
+K. the pre-push's tests of the mark, changed (test_install.py): code 0 to 0, tests and lists 10 to 25; together 10 to 25 lines
+L. identities.py's docstring (the session checker's S-05): code 1 to 3, tests and lists 0 to 0; together 1 to 3 lines
+M. past 1,000 commits, git ls-remote; the read list (decision 76): code 25 to 45, tests and lists 45 to 65; together 70 to 110 lines
+the code: 344 to 638 lines; the whole: 1179 to 1988 lines; the whole over the code, at the top: 3.12
+the ceiling, 1.5 times the top: 2,982 lines
+beside it, the plan's range: 400 to 700 lines times 1.73 to 3.59: 692 to 2,513 lines
+exit 0
+
+## 12. fix-size-2.out: the fixes' size, after the owner's answers (fix_size_2.py); the expectation's note on the fixes
+
+A. one way to call Git: the reading commands' environment by an allowlist, GIT_NO_REPLACE_OBJECTS=1, the gitlinks always listed, a grafts file refused, the trailers read outside any repository with no configuration, Git's lines cut at LF and NUL alone (T2, T3/R-03, T7/R-13, the trailers), a case per lever, the guard: 190 to 290 lines
+B. what the remote has, from the push's own location, its --get-url check, its error path unprinted (T1/R-01): 60 to 95 lines
+C. every exception of the history modes by the lists of now, one function, a case per type (R-02): 50 to 80 lines
+D. the CI inverted: one script the workflow and the acceptance both run, the workflow compared whole, its folder holding it alone, on push alone (T5, T8, R-07, R-08, T4/R-14): 90 to 150 lines
+E. no_red: each red record must list a failure (R-10); the limit in decision 78's words (no lines): 20 to 35 lines
+F. the pre-push's line read from the right (R-12): 20 to 35 lines
+G. the tag's own lines masked (R-11), the missing blob (R-06): 40 to 65 lines
+H. the timing's whole summary (R-16), scaffolding: 15 to 25 lines (the cut order: 1)
+the fixes: 485 to 775 lines (estimate); the step measured 2057; with them 2542 to 2832, against the expectation's top 1988 and ceiling 2982: within the ceiling at the top, by 150 lines
+the first estimate, 515 to 805, held the four questions' recommended options: E as (a) 110 to 160, C 35 to 55, the trailers inside A, F 5 to 20
+
+## 13. fixes-case-count.out: the fixes' cases and mutants, at each commit that changed their table and with each amendment (fixes_case_count.py, at this close); the expectation's note on the fixes and its amendments
+
+bb1d670: the table: cases 40: H 4, E 11, N 22, A 3; mutants 25
+68caa9e: the table: cases 39: H 4, E 10, N 22, A 3; mutants 25
+7ae9e3e: the table: cases 39: H 4, E 10, N 22, A 3; mutants 25
+HEAD: the table: cases 39: H 4, E 10, N 22, A 3; mutants 25
+Amended at 19:34, by `date`, before the: new cases none, new mutants none; with the table: cases 39: H 4, E 10, N 22, A 3; mutants 25
+Amended at 20:02, by `date`, after the : new cases ['VW20'], new mutants ['view-index-inherited-in-history']; with the table: cases 40: H 4, E 11, N 22, A 3; mutants 26
+Amended at 21:04, by `date`, after the : new cases ['CR1', 'CR2'], new mutants ['identity-environment-allowlisted', 'locating-variables-dropped', 'ci-script-set-late']; with the table: cases 42: H 4, E 12, N 23, A 3; mutants 29

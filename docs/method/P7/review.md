@@ -36,7 +36,7 @@ The orchestrator reproduced T1, T2, T3 and T7 with the step's code, a fake home 
 
 ## The code-review pass on the fixes
 
-*Added on 2026-11-27, at 22:14, by `date` (decision 79, its notes of 19:58 and 21:04).* Once, at effort high, on the fixes' diff alone, their code and their tests (the working tree against `28e3eea`, 15 files), after the whole list of mutants, the None-check and `tools/no_red.py`, with no automatic fix; one agent, its context 128,632 tokens at its end, 1.49 dollars. Its eight points, in the orchestrator's words (C, numbered in its order):
+*Added on 2026-11-27, at 22:14, by `date` (decision 79, its notes of 19:58 and 21:04).* Once, at effort high, on the fixes' diff alone, their code and their tests (the working tree against `28e3eea`, 15 files; decision 79's note of 19:58 planned `bb1d670`, and the mutants' list was committed ahead, in `28e3eea`, at the owner's word, so that the pass read the fixes' code and tests alone), after the whole list of mutants, the None-check and `tools/no_red.py`, with no automatic fix; one agent, its context 128,632 tokens at its end, 1.49 dollars ([notes-outputs.txt](notes-outputs.txt), 7). Its eight points, in the orchestrator's words (C, numbered in its order):
 
 | # | What | The owner's answer (decision 79, its note of 21:04) |
 |---|---|---|

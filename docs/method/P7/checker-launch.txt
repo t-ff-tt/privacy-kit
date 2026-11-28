@@ -1,0 +1,36 @@
+# P7: the session checker's launch, from 2026-11-27 22:17:36, by date
+
+## The expected cost, from the bytes its brief lists, after the close records' commit (5a8ef1b) (checker_cost_p7.py, P6's s2_checker_cost.py adapted; checker_ratio.py's line times the median of the checkers' measured ratios, decision 34, its note of 2026-11-25)
+the brief: 6,690 bytes
+the sessions' log (git log cb836de..HEAD): 9,239 bytes
+the sessions' diff, less the outputs and the mutants' list: 345,396 bytes
+the 20 recorded outputs of P7, less each killed mutant's line and pytest's progress lines: 65,588 bytes
+the reviewer's return, review.json, whole: 27,563 bytes
+in all: 454,476 bytes
+session-p0-checker.md: 123,777 tokens used, against an estimate's top of 91,000 tokens: 1.36 times
+session-p1-checker.md: 88,989 tokens used, against an estimate's top of 88,000 tokens: 1.01 times
+session-p1-generators-checker.md: 165,995 tokens used, against an estimate's top of 107,445 tokens: 1.54 times
+session-p1b-checker.md: 150,966 tokens used, against an estimate's top of 124,049 tokens: 1.22 times
+session-p1c-checker.md: 96,937 tokens used, against an estimate's top of 91,533 tokens: 1.06 times
+session-p2-checker.md: 166,272 tokens used, against an estimate's top of 127,207 tokens: 1.31 times
+session-p3-checker.md: 159,639 tokens used, against an estimate's top of 136,145 tokens: 1.17 times
+session-p4-checker.md: 184,207 tokens used, against an estimate's top of 131,368 tokens: 1.40 times
+session-p5-checker.md: 249,365 tokens used, against an estimate's top of 232,289 tokens: 1.07 times
+session-p6-checker.md: 265,203 tokens used, against an estimate's top of 274,519 tokens: 0.97 times
+checkers: 10; the median of their ratios: 1.195
+a brief of 454,476 bytes: by the line, 198,343 to 202,843 tokens; times the median, 236,975 to 242,352 tokens; the stop rule, 1.5 times that top: 363,528 tokens
+in dollars, by P6s checker (1.77 dollars over 265,203 tokens, Sonnet 5.5): 1.58 to 1.62 dollars (estimate)
+
+## The brief: docs/method/briefs/session-p7-checker.md, sha256 7cf6d606bb6078428060464cb8a1049d6a1bd93e94ec403fb9439adc436e63be, 6690 bytes
+
+## The agent: one, Sonnet 5.5, effort high, passed explicitly; read only; the ceiling 40 minutes, by date
+
+## Its return: the launch's notice and its own transcript, by the session notes' checker_checks.py, written at 00:07:37 by its output file's time (the agent ran from 23:55:22 to 00:02:59, by its calls' times, UTC in the output)
+models: ['claude-sonnet-5-5']; assistant messages: 50; tool calls: 51, by name: Bash 50, SubagentHandback 1
+the first call at 2026-11-28T02:55:22.393Z, the last at 2026-11-28T03:02:59.887Z (UTC)
+by type: input 100; write_5m 225,619; write_1h 0; read 7,182,566; output 59,523 (tokens); raw 7,467,808 tokens
+weighted at Sonnet 5.5's list prices: 1.88 dollars (the estimate: 1.58 to 1.62)
+the launch's count (the task's notice): 234,385 tokens = 0.97 times the estimate's top, 242,352; the stop, 363,528: not reached
+the context at its end: 234,385 tokens = 0.97 times the estimate's top, 242,352; the stop, 363,528: not reached
+outside the brief's list: python3 in 9 calls (read-only json loads, scans and sums); files written, all in the session's scratchpad: full.diff, scan.py, scan2.py; a write in the repository: 0
+the return: one JSON object, 10 findings and 6 doubts, word for word in docs/method/skeptic/session-p7-checker.json but one name (that record says which); its 10 citations: 10 of 10 ok by tools/citations.py (docs/method/skeptic/session-p7-checker-citations.json); each excerpt its findings replace: once in its file

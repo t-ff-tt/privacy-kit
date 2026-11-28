@@ -1,0 +1,72 @@
+[
+ {
+  "type": "repository",
+  "file": "docs/STATUS.md",
+  "line": 31,
+  "excerpt": "records twice, each found by elimination",
+  "id": "S-01"
+ },
+ {
+  "type": "repository",
+  "file": "docs/method/expectations/P7.md",
+  "line": 478,
+  "excerpt": "15 new and 1 moved ([P7/acceptance.txt](../P7/acceptance.txt), 9)",
+  "id": "S-02"
+ },
+ {
+  "type": "repository",
+  "file": "docs/method/P7/review.md",
+  "line": 39,
+  "excerpt": "the working tree against `28e3eea`, 15 files",
+  "id": "S-03"
+ },
+ {
+  "type": "repository",
+  "file": "docs/PLAN.md",
+  "line": 218,
+  "excerpt": "- **P7 (the CI):** the newest Python and a job on macOS, or the promise shrinks to what was measured;",
+  "id": "S-04"
+ },
+ {
+  "type": "repository",
+  "file": "docs/PLAN.md",
+  "line": 197,
+  "excerpt": "one with P8 if it fits 11 points of the week (decision 46)",
+  "id": "S-05"
+ },
+ {
+  "type": "repository",
+  "file": "docs/STATUS.md",
+  "line": 20,
+  "excerpt": "the kit's code has not changed since",
+  "id": "S-06"
+ },
+ {
+  "type": "repository",
+  "file": "docs/method/P7/report.md",
+  "line": 93,
+  "excerpt": "the whole list on the final tree, `3027f02`, the tree still",
+  "id": "S-07"
+ },
+ {
+  "type": "repository",
+  "file": "docs/DECISIONS.md",
+  "line": 590,
+  "excerpt": "P6's range 45 of 170 reached, all with no red",
+  "id": "S-08"
+ },
+ {
+  "type": "repository",
+  "file": "docs/PLAN.md",
+  "line": 216,
+  "excerpt": "P0 11, P1 9, P1c 1, P1b 12, P2 29, P3 32, P4 13 and P5 0",
+  "id": "S-09"
+ },
+ {
+  "type": "repository",
+  "file": "docs/method/P7/report.md",
+  "line": 9,
+  "excerpt": "each red first: 2 and 4 failed",
+  "id": "S-10"
+ }
+]
