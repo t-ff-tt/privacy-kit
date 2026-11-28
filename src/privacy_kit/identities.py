@@ -3,7 +3,7 @@
 `.privacy-kit/identities` holds one identity a line, `Name <e-mail>`, as Git records it; `#` comment lines and blank lines
 are skipped, and any other line is a configuration error. The commit mode compares the author and the committer, as `git var`
 gives them, with the list; the message mode, each identity trailer, as `git interpret-trailers --parse --no-divider` reads the
-trailers, as `git log` reads a commit's message (decision 66, its note); the push and whole-repository modes, each commit's
+trailers, as Git reads them with no configuration at all (decision 69, its note; decision 79); the push and whole-repository modes, each commit's
 author and committer and each annotated tag's tagger, as the objects record them (P7).
 The comparison is exact, case included. The list's exact strings pass the e-mail rule and the private terms only inside the
 list's own lines and inside a listed trailer's value (`excepted`). Nothing here prints a name or an e-mail.

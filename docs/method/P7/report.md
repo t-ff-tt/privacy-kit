@@ -70,7 +70,7 @@
 - **`name-full-ref`** dies at RF1, whose shown name tells it, not at RF2; **`message-unplaced-history-off`** is an old message's review not counted.
 - **The runner's tag places:** a remote-tracking ref no longer counts as sent (decision 76), so the runner gives the push mode a branch's line whose remote object is the commit, and the tag alone leaves.
 - **The remote's objects** of all the lines are taken out together, each the remote's of that moment; the summary counts places in review, not files.
-- **Decisions 77 and 78**, from the acceptance, and their tests (OC4, OC5, NR1 to NR4) and mutants: 27 lines past the top.
+- **Decisions 77 and 78**, from the acceptance, and their tests (OC4, OC5, NR1 to NR5) and mutants: the step's 2,057 lines, 69 past the top of 1,988 ([acceptance.txt](acceptance.txt), 13). *Corrected at P7's close (the reviewer's point after the report): this line said 27, which no output gave; what each decision brought is the expectation's note "The tests with no red".*
 
 ## What was not done, and why
 
@@ -79,3 +79,42 @@ By this session's plan, the blind reviewer (Fable 5.2, high; its brief is [brief
 ## The cost
 
 No agent ran in this session so far. The session's points and tokens are recorded at its close and at the next session's start (decision 55, its note of 2026-11-25).
+
+## The second session: the blind reviewer, the review tool, the code-review pass, the triage and the fixes
+
+*Written on 2026-11-27, from 22:14, by `date`, before the close's checker. The session opened at 17:49, by its transcript. Its records: the reviewer's launch and the checks of its return, [reviewer-launch.txt](reviewer-launch.txt); its return, [review.json](review.json), and its citations, [review-citations.json](review-citations.json); the one triage of the three passes, [review.md](review.md); the owner's answers, decision 79 and its notes, and notes under decisions 69, 73, 76 and 78; the fixes' cases and mutants, the expectation's note "The fixes of the blind reviewer's and the review tool's findings (decision 79)" and its amendments of 19:34, 20:02 and 21:04; their red, [red-fixes.txt](red-fixes.txt); their acceptance, [acceptance-fixes.txt](acceptance-fixes.txt), with the whole list on the final tree, [mutants-all-final.txt](mutants-all-final.txt), the reasons of the new and changed, [mutants-reasons-final.txt](mutants-reasons-final.txt), the tests with no red, [no-red-final.txt](no-red-final.txt), and the tests' ledger, [test-ledger-final.txt](test-ledger-final.txt). The report's numbers, of both sessions, are citations in [citations.json](citations.json), each `ok` by `tools/citations.py` ([citations-check.txt](citations-check.txt)), at 22:17, by `date`.*
+
+### Against the fixes' note, number by number
+
+| What the note said | What happened | The source |
+|---|---|---|
+| the red: the new and changed cases fail for the right reason before their code | 33 failed, 134 passed: the 32 cases with red and NR4; after the owner's two answers, VW20 and VW16 failed, NR6 and NR4 on `bb1d670`'s code; after the code-review pass, CR1, CR2 and VW16; each at its case's assertion, or for want of the function or the file the fix brings | [red-fixes.txt](red-fixes.txt) |
+| the suite green | 1,066 passed | [acceptance-fixes.txt](acceptance-fixes.txt), 1 |
+| each new mutant killed at an assertion of its own case; the moved ones the same mutation | the list at 668: 29 new, 22 changed and 3 out against `bb1d670`'s; the whole list on the final tree, `3027f02`, the tree still: 668 of 668 killed by their case; the 51 new and changed: 51 of 51 at an assertion of their own case | [acceptance-fixes.txt](acceptance-fixes.txt), 2 and 3 |
+| no test passes with every imported function returning None | 0 of 1,066 | [acceptance-fixes.txt](acceptance-fixes.txt), 4 |
+| every new or changed test with no red has its mutant (decision 78) | 142 tests new or changed since `cb836de`; 15 with no red; 15 of 15 at an assertion of their own case | [acceptance-fixes.txt](acceptance-fixes.txt), 5 |
+| the CI's one script, as the CI runs it (decision 79) | in a throwaway clone of `HEAD`: the workflow the expected one, alone; 1,066 passed; the None-check 0; the whole-repository mode clean, 89 commits | [acceptance-fixes.txt](acceptance-fixes.txt), 6 |
+| 485 to 775 lines (estimate), then the amendments; the step within its ceiling of 2,982 | the fixes, 759 lines against `bb1d670`; the step, 2,566 against `4c927eb` | [acceptance-fixes.txt](acceptance-fixes.txt), 12 |
+| the deleted and changed tests | against `cb836de`: 3 gone, P7's first session's, each replaced in this report's table; 13 changed, TR4 this session's | [acceptance-fixes.txt](acceptance-fixes.txt), 9 and 13 |
+
+### What the three passes found, and what the owner decided
+
+The blind reviewer found 17 points, 3 of them blocking by its reading; the review tool, 9, six of them the reviewer's own; the code-review pass on the fixes alone, 8, two of them regressions of the fixes. The owner decided the one triage (decision 79 and its notes): one way to run Git with the view pinned to the objects as they are; the push's own destination asked; every exception of the history modes by the lists of now; the CI inverted to one script; decision 78's limit said; and, after the code-review pass, the allowlist's criterion written. What went to the list is in [review.md](review.md) and PLAN.md, 6.
+
+### What changed from the note, and why
+
+- **RM4 left** before its red (the amendment of 19:34): it had no red and no mutant of its own; LR1 already gives the destination as the second argument.
+- **The allowlist by mode** (the owner's answer, 20:02): the commit's variables stay in the commit and message modes; VW20, an inherited index in the push mode.
+- **MJ7 and TR4** gave an unplaced trailer by the repository's `trailer.separators`, which no reading sees from decision 79; they give the command's output at `gitindex.run` now, and the branch stays against a Git that reads otherwise (the owner's answer, 20:02).
+- **The code-review pass's two regressions** (the note of 21:04): a commit's own `git -c` identity and a git dir apart; CR1 and CR2, and the criterion of what enters the environment; CI3 pins the script's first line.
+
+### What the cycle caught
+
+- **The stop before the red was not taken:** the orchestrator recorded decision 79 and ran the red without showing the owner its text; the owner asked for it afterwards, and the decision was checked against the owner's answers and notes, item by item.
+- **The kit's own hooks refused a term of the owner's list** in the triage's records, on a label given to the review tool's points; found by elimination, the labels changed, the term never named: the third such refusal in this repository's records.
+- **A time typed from memory** in an amendment, the clock in the same call saying otherwise; and a script that kept its earlier versions by a relative name, at the repository's root, never committed: both corrected, the script now keeping them beside itself.
+- **A suite launched outside the background mode,** which ran, watched by a process of its own.
+
+### The cost
+
+The blind reviewer: 336,878 tokens, 1.12 times its line's top of 300,886, 10.03 dollars at Fable 5.2's list prices ([reviewer-launch.txt](reviewer-launch.txt)). The code-review pass: one agent, its context 128,632 tokens at its end, against 126,630 to 379,892 computed, 1.49 dollars (decision 79, its notes of 19:58 and 21:04). The close's checker: its launch record. The sessions' points and tokens are recorded at the next session's start (decision 55, its note of 2026-11-25).

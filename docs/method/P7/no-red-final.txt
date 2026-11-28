@@ -1,0 +1,19 @@
+main-unguarded: at an assertion of its own case
+timing-hook-exit-ignored: at an assertion of its own case
+timing-hook-output-unchecked: at an assertion of its own case
+timing-tests-detectors: at an assertion of its own case
+terms-own-decode: at an assertion of its own case
+trailers-unplaced-dropped: at an assertion of its own case
+own-files-config-kept: at an assertion of its own case
+hook-ignores-exit: at an assertion of its own case
+message-read-as-a-list: at an assertion of its own case
+git-outside-run: at an assertion of its own case
+exceptions-list-from-head: at an assertion of its own case
+exempt-no-identity-line: at an assertion of its own case
+tag-own-lines-raw: at an assertion of its own case
+unread-ref-raw: at an assertion of its own case
+history-missing-blob-passes: at an assertion of its own case
+mutants: 15; each at an assertion of its own case: 15
+no_red: 142 tests new or changed since the base; with no red: 15; with no mutant: 0
+exit 0 at 22:05:45
+tree after: 0 changed paths; HEAD 3027f02

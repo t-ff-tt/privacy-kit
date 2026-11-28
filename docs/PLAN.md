@@ -221,6 +221,7 @@ The order's reasons: the reserve comes before P0, so that its agent sees no code
 - **P10:** the script that writes every number of the README, of section 1 and of "How it was made", and the repository's About, from the recorded outputs;
 - **P10:** the script of the clean clone, by the tag, following the README to the letter, with a planted value that must be refused and `kit status` at 0, its output recorded; the README says how many commands it takes;
 - **P10:** the list of what the kit does not catch in one file, which each step adds to, and a test that checks it against the README;
+- **P10 (the owner's item from the GTM Talks notes; P7's close):** the README's limits section says what the blocking tests exercise, that the barrier stands at the commit and at the push, and that no guarantee is universal; and, should the kit ever carry a guard for an agent's tool, the gaps that tool's own documentation admits;
 - **P10:** the README's headline, its Portuguese summary, the `pyproject`'s description and `kit --help` say only what runs;
 - **P10:** the claims about third parties, checked: WhatsApp's number forms and GitHub's runners' paths, with the README's sentences and their sources, are in `fontes-conferidas-25-11.md`, in the owner's planning folder (decision 56, its note of 2026-11-25);
 - **P10, the list of what the kit does not catch:** to decide, Meta's per-business user id (`user_id`, `US.` and digits), which WhatsApp's API now sends and which identifies a person (the same file);

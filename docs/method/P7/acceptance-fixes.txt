@@ -1,0 +1,98 @@
+# P7's acceptance of its fixes, its second session (decision 79), built by the session notes' build_records_p7b.sh from their outputs (masked by type)
+
+## 1. The suite, on the fixes' tree (green-suite-fixes-3.out)
+1066 passed in 390.18s (0:06:30)
+exit 0
+
+## 2. The whole list of mutants on the final tree, 3027f02, the tree still (mutants-all-final.out; whole: mutants-all-final.txt)
+start 21:30:51 at 3027f02
+mutants: 668; killed by their case: 668
+exit 0 at 21:51:18
+
+## 3. Why each new and changed mutant of the fixes dies, by its 51 ids against bb1d670's list, the tree still (mutants-reasons-final.out; whole: mutants-reasons-final.txt)
+mutants: 51; each at an assertion of its own case: 51
+exit 0 at 21:58:30
+
+## 4. The None-check (none-check-final.out)
+functions rewritten: 265; tests run: 1066; tests still passing: 0
+exit 0 at 21:58:51
+
+## 5. The tests with no red: tools/no_red.py cb836de docs/method/P7/red.txt docs/method/P7/red-fixes.txt (no-red-final.out)
+main-unguarded: at an assertion of its own case
+timing-hook-exit-ignored: at an assertion of its own case
+timing-hook-output-unchecked: at an assertion of its own case
+timing-tests-detectors: at an assertion of its own case
+terms-own-decode: at an assertion of its own case
+trailers-unplaced-dropped: at an assertion of its own case
+own-files-config-kept: at an assertion of its own case
+hook-ignores-exit: at an assertion of its own case
+message-read-as-a-list: at an assertion of its own case
+git-outside-run: at an assertion of its own case
+exceptions-list-from-head: at an assertion of its own case
+exempt-no-identity-line: at an assertion of its own case
+tag-own-lines-raw: at an assertion of its own case
+unread-ref-raw: at an assertion of its own case
+history-missing-blob-passes: at an assertion of its own case
+mutants: 15; each at an assertion of its own case: 15
+no_red: 142 tests new or changed since the base; with no red: 15; with no mutant: 0
+exit 0 at 22:05:45
+tree after: 0 changed paths; HEAD 3027f02
+
+## 6. The CI's one script in a throwaway clone of HEAD, by tools/ci_steps.py (ci-steps-final.out; its counts, the identities' lines never copied)
+start 22:05:59 at 3027f02
+ci_steps: the workflow is the expected one, alone in its folder
+======================= 1066 passed in 383.01s (0:06:23) =======================
+functions rewritten: 265; tests run: 1066; tests still passing: 0
+kit: exceptions: 0
+kit: identities: 5
+kit: clean: 89 commits, 747 files, 0 tags, 3 names
+ci_steps: tools/ci.sh passed
+exit 0 at 22:12:54
+
+## 7. The freeze (freeze-final.out)
+frozen: 5 files; all match
+exit 0
+
+## 8. The masked value's proof (proof-final.out)
+PASS
+exit 0
+
+## 9. The check of deleted and changed tests, against cb836de; exit 1 is the human stop: the three gone are P7's first session's, each replaced in its report; the changed one of this session is TR4 (the expectation's amendment of 20:02) (check-tests-final.out)
+tests: 512 before, 637 after
+changed: tests/test_counts.py::test_counts_with_the_kit (assertions 3 -> 3, lines 20 -> 21)
+deleted: tests/test_counts.py::test_the_tags_places_are_counted_apart
+changed: tests/test_identities.py::test_a_trailer_that_cannot_be_placed_goes_to_review (assertions 1 -> 1, lines 4 -> 12)
+changed: tests/test_install.py::test_a_commit_and_a_push_go_through_the_hooks (assertions 2 -> 2, lines 7 -> 7)
+changed: tests/test_install.py::test_a_remote_whose_name_starts_with_a_dash (assertions 1 -> 1, lines 7 -> 7)
+deleted: tests/test_install.py::test_each_hook_says_it_checks_nothing_yet
+changed: tests/test_install.py::test_the_entry_point_runs_main_only_as_main (assertions 3 -> 3, lines 11 -> 11)
+deleted: tests/test_install.py::test_the_mark_holds_whatever_the_rules
+changed: tests/test_lists.py::test_the_message_keeps_its_own_reading (assertions 1 -> 1, lines 10 -> 12)
+changed: tests/test_own_config.py::test_the_kits_own_files_leave_the_configuration_out (assertions 1 -> 1, lines 11 -> 11)
+changed: tests/test_timing.py::test_timing_fails_a_hook_that_fails (assertions 2 -> 2, lines 8 -> 8)
+changed: tests/test_timing.py::test_timing_fails_a_program_that_is_not_the_kit (assertions 2 -> 2, lines 5 -> 5)
+changed: tests/test_timing.py::test_timing_fails_past_a_limit (assertions 2 -> 2, lines 5 -> 5)
+changed: tests/test_timing.py::test_timing_passes_within_its_limits (assertions 2 -> 2, lines 5 -> 5)
+changed: tests/test_timing.py::test_timing_runs_the_kits_rules (assertions 1 -> 1, lines 7 -> 7)
+changed: tests/test_timing.py::test_timing_times_a_hook_by_its_python (assertions 2 -> 2, lines 6 -> 6)
+exit 1
+
+## 10. The e-mail rule alone, on every tracked file (email-alone-final.out)
+email alone: inside .privacy-kit/identities, the list itself: 5 hits; outside it: 0 hits in 0 files
+exit 0
+
+## 11. The kit on its own repository's history, --no-private-terms, the working tree's code (its summary and the lists' counts; the identities' lines never copied)
+kit: exceptions: 0
+kit: identities: 5
+kit: clean: 89 commits, 747 files, 0 tags, 3 names
+exit 0
+
+## 12. The size: the step against 4c927eb, and the fixes alone against bb1d670 (size_final.sh)
+== against 4c927eb
+lines added outside docs/: 2566 (the code 789, the tests and the mutants list 1777); the whole over the code: 3.25
+== against bb1d670
+lines added outside docs/: 759 (the code 226, the tests and the mutants list 533); the whole over the code: 3.36
+
+## 13. The tests' ledger on the final tree, against cb836de (test-ledger-final.out; whole: test-ledger-final.txt)
+tests at cb836de: 941; now: 1066; gone: 3; new: 128; in both, their function changed: 13
+check: 941 - 3 + 128 = 1066 (now 1066)

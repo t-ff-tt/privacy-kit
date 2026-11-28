@@ -33,3 +33,20 @@ The orchestrator reproduced T1, T2, T3 and T7 with the step's code, a fake home 
 **The reviewer's doubts:** R-03's severity (it blocks: a commit leaves unread within the promise's words, and the class closes in one place); R-02's reading of WR10 (the owner's: fixed); R-01's word of the expectation (the owner's: the destination) and a relative location (a probe: Git resolves it from the repository's root and runs the hook there, as `git -C <root> ls-remote` does); R-14's claim, to be validated, moot with the trigger on `push` alone; Python 3.15 and the actions' pins, which the CI measures; its call outside its worktree, refused; long lines read cut at 1,500 to 2,600 characters in decisions 66 and 69.
 
 **The stop** (the owner, decision 79): the red cases and the mutants, and the close's checker; no new pass of the reviewer nor of the review tool.
+
+## The code-review pass on the fixes
+
+*Added on 2026-11-27, at 22:14, by `date` (decision 79, its notes of 19:58 and 21:04).* Once, at effort high, on the fixes' diff alone, their code and their tests (the working tree against `28e3eea`, 15 files), after the whole list of mutants, the None-check and `tools/no_red.py`, with no automatic fix; one agent, its context 128,632 tokens at its end, 1.49 dollars. Its eight points, in the orchestrator's words (C, numbered in its order):
+
+| # | What | The owner's answer (decision 79, its note of 21:04) |
+|---|---|---|
+| C1 | a commit's own `git -c user.email=...` sets the committer Git records, and Git gives a pre-commit hook the author alone; the commit mode, reading `git var` with no `git -c`, passed an off-list committer (reproduced with real hooks) | fixed, red first: `git var` inherits the environment whole (CR1) |
+| C2 | a git dir apart from its work tree, which Git names to the hook by `GIT_DIR` and `GIT_WORK_TREE`, ended in exit 4, or in another repository (reproduced) | fixed, red first: the criterion, what locates the repository, its objects and its configuration, and who commits, enters; what changes what is read stays out (CR2, VW16) |
+| C3 | a `safe.directory` set in `GIT_CONFIG_GLOBAL` or `XDG_CONFIG_HOME` went unseen; it fails closed | fixed with C2, by the criterion |
+| C4 | a destination equal to a remote's name, which `--get-url` resolves, is refused rightly, but its line names `insteadOf` alone | to the list: the line's wording |
+| C5 | the mode's flag kept as module state, set by the kit's entry alone | to the list |
+| C6 | CI3 did not pin `set -euo pipefail` before the script's commands | fixed, red first: its first line pinned, a mutant that moves it |
+| C7 | the workflow written twice, in `ci.yml` and in `tools/ci_steps.py` | the intended pin, the workflow compared whole with its expected text (the owner's note 3 of the triage) |
+| C8 | `parsed_trailers`' repository argument unused | to the list |
+
+There is no second round of that tool nor of any other reviewer (decision 79, its note of 19:58).

@@ -1,0 +1,205 @@
+[
+ {
+  "id": "C-01",
+  "type": "repository",
+  "file": "docs/method/P7/red.txt",
+  "line": 120,
+  "excerpt": "96 failed"
+ },
+ {
+  "id": "C-02",
+  "type": "repository",
+  "file": "docs/method/P7/red.txt",
+  "line": 10,
+  "excerpt": "AssertionError: 46"
+ },
+ {
+  "id": "C-03",
+  "type": "repository",
+  "file": "docs/method/P7/red.txt",
+  "line": 12,
+  "excerpt": "ModuleNotFoundError: 9"
+ },
+ {
+  "id": "C-04",
+  "type": "repository",
+  "file": "docs/method/P7/acceptance.txt",
+  "line": 4,
+  "excerpt": "1036 passed"
+ },
+ {
+  "id": "C-05",
+  "type": "repository",
+  "file": "docs/method/P7/acceptance.txt",
+  "line": 8,
+  "excerpt": "tests still passing: 0"
+ },
+ {
+  "id": "C-06",
+  "type": "repository",
+  "file": "docs/method/P7/no-red.txt",
+  "line": 10,
+  "excerpt": "no_red: 109 tests new or changed since the base; with no red: 8; with no mutant: 0"
+ },
+ {
+  "id": "C-07",
+  "type": "repository",
+  "file": "docs/method/P7/no-red.txt",
+  "line": 9,
+  "excerpt": "mutants: 8; each at an assertion of its own case: 8"
+ },
+ {
+  "id": "C-08",
+  "type": "repository",
+  "file": "docs/method/P7/no-red-p6.txt",
+  "line": 1,
+  "excerpt": "no_red: 125 tests new or changed since the base; with no red: 18; with no mutant: 7"
+ },
+ {
+  "id": "C-09",
+  "type": "repository",
+  "file": "docs/method/P7/mutants-all.txt",
+  "line": 643,
+  "excerpt": "mutants: 642; killed by their case: 642"
+ },
+ {
+  "id": "C-10",
+  "type": "repository",
+  "file": "docs/method/P7/mutants-reasons.txt",
+  "line": 91,
+  "excerpt": "mutants: 90; each at an assertion of its own case: 90"
+ },
+ {
+  "id": "C-11",
+  "type": "repository",
+  "file": "docs/method/P7/acceptance.txt",
+  "line": 15,
+  "excerpt": "frozen: 5 files; all match"
+ },
+ {
+  "id": "C-12",
+  "type": "repository",
+  "file": "docs/method/P7/acceptance.txt",
+  "line": 173,
+  "excerpt": "lines added outside docs/: 2057"
+ },
+ {
+  "id": "C-13",
+  "type": "repository",
+  "file": "docs/method/P7/acceptance.txt",
+  "line": 165,
+  "excerpt": "kit: clean: 81 commits, 675 files, 0 tags, 3 names"
+ },
+ {
+  "id": "C-14",
+  "type": "repository",
+  "file": "docs/method/P7/timing.txt",
+  "line": 8,
+  "excerpt": "32.732"
+ },
+ {
+  "id": "C-15",
+  "type": "repository",
+  "file": "docs/method/P7/test-ledger.txt",
+  "line": 1,
+  "excerpt": "tests at cb836de: 941"
+ },
+ {
+  "id": "C-16",
+  "type": "repository",
+  "file": "docs/method/P7/red-fixes.txt",
+  "line": 5,
+  "excerpt": "33 failed, 134 passed"
+ },
+ {
+  "id": "C-17",
+  "type": "repository",
+  "file": "docs/method/P7/acceptance-fixes.txt",
+  "line": 4,
+  "excerpt": "1066 passed in 390.18s"
+ },
+ {
+  "id": "C-18",
+  "type": "repository",
+  "file": "docs/method/P7/acceptance-fixes.txt",
+  "line": 9,
+  "excerpt": "mutants: 668; killed by their case: 668"
+ },
+ {
+  "id": "C-19",
+  "type": "repository",
+  "file": "docs/method/P7/acceptance-fixes.txt",
+  "line": 13,
+  "excerpt": "mutants: 51; each at an assertion of its own case: 51"
+ },
+ {
+  "id": "C-20",
+  "type": "repository",
+  "file": "docs/method/P7/none-check-final.txt",
+  "line": 1,
+  "excerpt": "functions rewritten: 265; tests run: 1066; tests still passing: 0"
+ },
+ {
+  "id": "C-21",
+  "type": "repository",
+  "file": "docs/method/P7/acceptance-fixes.txt",
+  "line": 37,
+  "excerpt": "no_red: 142 tests new or changed since the base; with no red: 15; with no mutant: 0"
+ },
+ {
+  "id": "C-22",
+  "type": "repository",
+  "file": "docs/method/P7/acceptance-fixes.txt",
+  "line": 36,
+  "excerpt": "mutants: 15; each at an assertion of its own case: 15"
+ },
+ {
+  "id": "C-23",
+  "type": "repository",
+  "file": "docs/method/P7/acceptance-fixes.txt",
+  "line": 49,
+  "excerpt": "ci_steps: tools/ci.sh passed"
+ },
+ {
+  "id": "C-24",
+  "type": "repository",
+  "file": "docs/method/P7/acceptance-fixes.txt",
+  "line": 92,
+  "excerpt": "lines added outside docs/: 2566"
+ },
+ {
+  "id": "C-25",
+  "type": "repository",
+  "file": "docs/method/P7/acceptance-fixes.txt",
+  "line": 94,
+  "excerpt": "lines added outside docs/: 759"
+ },
+ {
+  "id": "C-26",
+  "type": "repository",
+  "file": "docs/method/P7/acceptance-fixes.txt",
+  "line": 97,
+  "excerpt": "tests at cb836de: 941; now: 1066; gone: 3; new: 128; in both, their function changed: 13"
+ },
+ {
+  "id": "C-27",
+  "type": "repository",
+  "file": "docs/method/P7/reviewer-launch.txt",
+  "line": 84,
+  "excerpt": "the launch's count (the task's notice): 336,878 tokens = 1.12 times the line's top, 300,886"
+ },
+ {
+  "id": "C-28",
+  "type": "repository",
+  "file": "docs/method/P7/reviewer-launch.txt",
+  "line": 82,
+  "excerpt": "weighted at Fable 5.2's list prices: 10.03 dollars"
+ },
+ {
+  "id": "C-29",
+  "type": "repository",
+  "file": "docs/DECISIONS.md",
+  "line": 605,
+  "excerpt": "The pass (one agent, its context 128,632 tokens at its end, 1.49 dollars)"
+ }
+]
