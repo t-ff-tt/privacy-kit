@@ -1,6 +1,6 @@
 # P7's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-28, at 02:15, by `date`, at P7's close, after the session's checker (decision 80 starts with this close; from P8 the outbox comes in before the checker). From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-28, by `date`, at P7's close: sections 1 to 13 at 02:15, after the session's checker, and 14 to 22 at 02:55, after the close's push and its CI (decision 80 starts with this close; from P8 the outbox comes in before the checker). From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. g6-count.out: the tests a change reaches through the helpers of tests/, P7's range, cb836de to 226dde6 (g6_count.py); decision 78's note of 2026-11-27, 19:25, and PLAN.md, 6
 
@@ -153,3 +153,299 @@ HEAD: the table: cases 39: H 4, E 10, N 22, A 3; mutants 25
 Amended at 19:34, by `date`, before the: new cases none, new mutants none; with the table: cases 39: H 4, E 10, N 22, A 3; mutants 25
 Amended at 20:02, by `date`, after the : new cases ['VW20'], new mutants ['view-index-inherited-in-history']; with the table: cases 40: H 4, E 11, N 22, A 3; mutants 26
 Amended at 21:04, by `date`, after the : new cases ['CR1', 'CR2'], new mutants ['identity-environment-allowlisted', 'locating-variables-dropped', 'ci-script-set-late']; with the table: cases 42: H 4, E 12, N 23, A 3; mutants 29
+
+## 14. acceptance-close.out: the acceptance on the close's commit, 76a82dd, before its push: tools/ci_steps.py (the CI's one script in a throwaway clone) and tools/no_red.py, the identities' lines and pytest's progress lines left out; the report, its close
+
+Sat Nov 28 02:21:25 -03 2026
+76a82dd3c5b37bb6144dbf16e50922119cce0064
+ci_steps: the workflow is the expected one, alone in its folder
+Processing ./.
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pytest==9.2.0
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest==9.2.0)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest==9.2.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest==9.2.0)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Building wheels for collected packages: privacy-kit
+  Building wheel for privacy-kit (pyproject.toml): started
+  Building wheel for privacy-kit (pyproject.toml): finished with status 'done'
+  Created wheel for privacy-kit: filename=privacy_kit-0.1.0.dev0-py3-none-any.whl size=37363 sha256=80f2d37e41e7b63a2c889f8c7949ac77eaa185cc8866b969de711bd451501a2d
+  Stored in directory: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/pip-ephem-wheel-cache-t7oczclc/wheels/0b/a9/90/f65814baa42bb6d9c0835ee88643bc3a13df4364456130a21b
+Successfully built privacy-kit
+Installing collected packages: pygments, privacy-kit, pluggy, packaging, iniconfig, pytest
+
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 privacy-kit-0.1.0.dev0 pygments-2.21.0 pytest-9.2.0
+
+[notice] A new release of pip is available: 26.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+kit 0.1.0.dev0
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/tmpha8xijo_/clone
+configfile: pyproject.toml
+testpaths: tests
+collected 1066 items
+
+
+======================= 1066 passed in 393.36s (0:06:33) =======================
+functions rewritten: 265; tests run: 1066; tests still passing: 0
+kit: private terms: off: --no-private-terms
+kit: exceptions: 0
+kit: identities: 5
+kit: clean: 91 commits, 775 files, 0 tags, 3 names
+ci_steps: tools/ci.sh passed
+ci_steps exit 0
+Sat Nov 28 02:28:31 -03 2026
+main-unguarded: at an assertion of its own case
+timing-hook-exit-ignored: at an assertion of its own case
+timing-hook-output-unchecked: at an assertion of its own case
+timing-tests-detectors: at an assertion of its own case
+terms-own-decode: at an assertion of its own case
+trailers-unplaced-dropped: at an assertion of its own case
+own-files-config-kept: at an assertion of its own case
+hook-ignores-exit: at an assertion of its own case
+message-read-as-a-list: at an assertion of its own case
+git-outside-run: at an assertion of its own case
+exceptions-list-from-head: at an assertion of its own case
+exempt-no-identity-line: at an assertion of its own case
+tag-own-lines-raw: at an assertion of its own case
+unread-ref-raw: at an assertion of its own case
+history-missing-blob-passes: at an assertion of its own case
+mutants: 15; each at an assertion of its own case: 15
+no_red: 142 tests new or changed since the base; with no red: 15; with no mutant: 0
+no_red exit 0
+Sat Nov 28 02:35:30 -03 2026
+
+## 15. pin-wheel-b64684d.out: (2), before the pin: the wheel of P6's pinned commit, b64684d, kept for the way back (pin.sh --wheel); the report, its close
+
+Sat Nov 28 02:40:26 -03 2026
+pin: wheel of b64684da76e16a61cb9e22abbd52ad5048e75710 built: privacy_kit-0.1.0.dev0-py3-none-any.whl; sha256 0cadb2a18508657cc4fc4bd33168140f661d8ad48e3b4b16b228e1a1638b190b (recorded beside it); the venv untouched
+wheel exit 0
+Sat Nov 28 02:40:27 -03 2026
+
+## 16. pin-close.out: (2), the pin of 76a82dd, its sha compared with the acceptance's commit before (pin.sh); the report, its close, and STATUS.md
+
+Sat Nov 28 02:40:32 -03 2026
+before: b64684da76e16a61cb9e22abbd52ad5048e75710
+pin: kit 0.1.0.dev0; pinned commit: 76a82dd3c5b37bb6144dbf16e50922119cce0064
+pin exit 0
+the commit recorded beside the venv: 76a82dd3c5b37bb6144dbf16e50922119cce0064
+Sat Nov 28 02:40:33 -03 2026
+
+## 17. timing-pin.out: (2), the pinned Python's hooks timed with the terms' rule and a fake list of 25 terms (tools/timing.py --python); the report, its close, and STATUS.md
+
+Sat Nov 28 02:40:37 -03 2026
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.373 s, exit 0; limit 1 s: within
+a commit of 1000 files: 4.521 s, exit 0; limit 10 s: within
+the trap: 2.165 s, exit 3; limit 5 s: within
+the largest file: 233282 bytes, of 333; limit 1048576 bytes: within
+the slowest search: 0.121 s, in this process; limit 2 s: within
+a dense file: 0.667 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 31.962 s, exit 0; limit 60 s: within
+the installed hook: 0.446 s, exit 0; limit 1 s: within
+timing: 8 measures; within their limits: 8
+timing exit 0
+Sat Nov 28 02:41:22 -03 2026
+
+## 18. proof-close.out: (3), the proof in a throwaway clone with a bare remote, through the pinned installation's kit install, a fake home and a fake terms list (push_proof.py); the report, its close
+
+Sat Nov 28 02:41:35 -03 2026
+the clone at 76a82dd3c5b3; the pinned commit 76a82dd3c5b3; the same; the Python: the pinned one
+the remote seeded with the clone's history, before any hook: exit 0
+kit install exit 0; kit status exit 0: kit: the 3 hooks are active
+the categories, by their whole names: leak_check.sh's 10 in a content and the message and 1 in a file's name; this script's 10, and the file's name: the same
+
+## a clean push: exit 0; as expected
+   kit: clean: 1 commit, 1 file, 0 tags, 1 name
+
+## absolute home paths, in a content: exit 1; as expected
+   2b91b7e10afe proof-content-0.txt:2: home_path
+   kit: blocked: 1 finding
+
+## absolute home paths, in the message: exit 1; as expected
+   f7f207451142 message:3: home_path
+   kit: blocked: 1 finding
+
+## private key blocks, in a content: exit 1; as expected
+   ced67d347aa7 proof-content-1.txt:2: private_key
+   kit: blocked: 1 finding
+
+## private key blocks, in the message: exit 1; as expected
+   c7a5f4542ccf message:3: private_key
+   kit: blocked: 1 finding
+
+## token formats, in a content: exit 1; as expected
+   78e0dae65cfd proof-content-2.txt:2: token
+   kit: blocked: 1 finding
+
+## token formats, in the message: exit 1; as expected
+   281736544c17 message:3: token
+   kit: blocked: 1 finding
+
+## assignments with a value, in a content: exit 1; as expected
+   3182808d611a proof-content-4.yaml:2: password_assignment
+   kit: blocked: 1 finding
+
+## assignments with a value, in the message: exit 1; as expected
+   bd6baf0b7463 message:3: password_assignment
+   kit: blocked: 1 finding
+
+## URLs with credentials, in a content: exit 1; as expected
+   04ac9c8bb629 proof-content-4.txt:2: url_credentials
+   kit: blocked: 1 finding
+
+## URLs with credentials, in the message: exit 1; as expected
+   05a87811879f message:3: url_credentials
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in a content: exit 1; as expected
+   c291128de702 proof-content-5.txt:2: cpf
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in the message: exit 1; as expected
+   201010cde865 message:3: cpf
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in a content: exit 1; as expected
+   56e3c5ad340a proof-content-6.txt:2: cnpj_numeric
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in the message: exit 1; as expected
+   b227d9b36f2c message:3: cnpj_numeric
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in a content: exit 1; as expected
+   e38224f29067 proof-content-7.txt:2: phone
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in the message: exit 1; as expected
+   993d2214991f message:3: phone
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in a content: exit 1; as expected
+   6ef577b993a9 proof-content-8.txt:2: email
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in the message: exit 1; as expected
+   8c640bcaabc1 message:3: email
+   kit: blocked: 1 finding
+
+## private terms, in a content: exit 1; as expected
+   0b85fe4cc007 proof-content-9.txt:2: private_term
+   kit: blocked: 1 finding
+
+## private terms, in the message: exit 1; as expected
+   f8ab07173717 message:3: private_term
+   kit: blocked: 1 finding
+
+## private terms, in a file's name: exit 1; as expected
+   a82843f2a1b6 notes-[private_term].txt: in the path: private_term
+   kit: blocked: 1 finding
+
+## an author off the list: exit 1; as expected
+   3d5aebc88ae1 author: identity
+   kit: blocked: 1 finding
+
+## a tagger off the list: exit 1; as expected
+   tag proof-tagged: tagger: identity
+   kit: blocked: 1 finding
+
+## a branch's name: exit 1; as expected
+   ref proof-[cpf]: in the name: cpf
+   kit: blocked: 1 finding
+
+## a tag's name: exit 1; as expected
+   ref proof-[cpf]: in the name: cpf
+   kit: blocked: 1 finding
+
+## a deletion of a ref whose name holds a value (made with the hooks off): exit 0; as expected
+   kit: clean: 0 commits, 0 files, 0 tags, 0 names
+
+## a clean push, at the end: exit 0; as expected
+   kit: clean: 1 commit, 1 file, 0 tags, 1 name
+
+the remote's refs at the end: 1 (refs/heads/main)
+attempts: 28; as expected: 28; not: 0
+proof exit 0
+Sat Nov 28 02:42:03 -03 2026
+
+## 19. dry-run-close.out: (4), the dry run of the close's push, both checks side by side and their commits compared by their ids (dry_run.sh, compare_reads.py), its second run, after the script's fix; decision 65, its note, and the report, its close
+
+# the dry run (real), from 2026-11-28 02:42:47, by date: HEAD 76a82dd3c5b3; the remote's main b17ee2cd5781; commits in the range by git rev-list: 7
+## (a) git push --dry-run origin main, through the installed pre-push: exit 0
+   kit: clean: 7 commits, 59 files, 0 tags, 1 name
+## (b) the hook command, --read-list, on the line refs/heads/main <HEAD> refs/heads/main <the remote's main>: exit 0
+   kit: clean: 7 commits, 59 files, 0 tags, 1 name
+## (c) the manual check, with decision 65's wrapper, over the same range: exit 0
+   range: b17ee2cd57819c17ea158ff151bf74f265fdcc33..76a82dd3c5b37bb6144dbf16e50922119cce0064; commits: 7; tags in the repository: 0
+   ### bb1d670: .privacy-kit/identities: (5)'s sha256; out of the manual check's copy; total: 0; exit 0; author ok; committer ok
+   ### 68caa9e: .privacy-kit/identities: (5)'s sha256; out of the manual check's copy; total: 0; exit 0; author ok; committer ok
+   ### 28e3eea: .privacy-kit/identities: (5)'s sha256; out of the manual check's copy; total: 0; exit 0; author ok; committer ok
+   ### 7ae9e3e: .privacy-kit/identities: (5)'s sha256; out of the manual check's copy; total: 0; exit 0; author ok; committer ok
+   ### 3027f02: .privacy-kit/identities: (5)'s sha256; out of the manual check's copy; total: 0; exit 0; author ok; committer ok
+   ### 5a8ef1b: .privacy-kit/identities: (5)'s sha256; out of the manual check's copy; total: 0; exit 0; author ok; committer ok
+   ### 76a82dd: .privacy-kit/identities: (5)'s sha256; out of the manual check's copy; total: 0; exit 0; author ok; committer ok
+   commits with a hit or a different identity: 0
+## (d) the commits each read
+   the kit's read list: 7 ids: 7 commits, 0 tags, 0 other
+   the manual check's ### lines: 7; expanded to commits: 7
+   the same commits: 7; only the kit's: 0; only the manual check's: 0
+   the same list: 7 commits, their count and their ids equal
+exits: (a) 0; (b) 0; (c) 0; (d) 0
+
+## 20. push-close-filtered.out: (5), the push, after the owner's ok, through the kit's pre-push alone, the lines naming the remote left out; decision 65, its note, and the report, its close
+
+Sat Nov 28 02:45:10 -03 2026
+kit: clean: 7 commits, 59 files, 0 tags, 1 name
+   b17ee2c..76a82dd  main -> main
+push exit 0
+Sat Nov 28 02:45:13 -03 2026
+76a82dd3c5b37bb6144dbf16e50922119cce0064
+
+## 21. session-checks-close.out: (6), the session's checks in their new version, without leak_check.sh's line, on the new pin (session-checks.sh); decision 65, its note, and STATUS.md
+
+Sat Nov 28 02:45:55 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (76a82dd3c5b37bb6144dbf16e50922119cce0064)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+session checks: all pass
+exit 0
+
+## 22. ci-close.out: (5), the CI's run on 76a82dd, followed to its end by gh's --json fields, the run's id never printed (ci_follow.sh); decision 65, its note, the report, its close, and STATUS.md
+
+Sat Nov 28 02:45:32 -03 2026
+{"conclusion":"success","event":"push","head":"76a82dd","jobs":[{"conclusion":"success","name":"tests (3.15)","steps":["Set up job: success","Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success","Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success","The CI's one script, which the acceptance runs too (decision 79): success","Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success","Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success","Complete job: success"]},{"conclusion":"success","name":"tests (3.13)","steps":["Set up job: success","Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success","Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success","The CI's one script, which the acceptance runs too (decision 79): success","Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success","Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success","Complete job: success"]}],"status":"completed"}
+the run: success
+follow exit 0
+Sat Nov 28 02:55:36 -03 2026

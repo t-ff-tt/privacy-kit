@@ -118,3 +118,19 @@ The blind reviewer found 17 points, 3 of them blocking by its reading; the revie
 ### The cost
 
 The blind reviewer: 336,878 tokens, 1.12 times its line's top of 300,886, 10.03 dollars at Fable 5.2's list prices ([reviewer-launch.txt](reviewer-launch.txt)). The code-review pass: one agent, its context 128,632 tokens at its end, against 126,630 to 379,892 computed, 1.49 dollars (decision 79, its notes of 19:58 and 21:04; [notes-outputs.txt](notes-outputs.txt), 6 and 7). The close's checker: 234,385 tokens, 0.97 times its estimate's top of 242,352, 1.88 dollars at Sonnet 5.5's list prices, ten findings and six doubts ([checker-launch.txt](checker-launch.txt); [its record](../skeptic/session-p7-checker.md)). The sessions' points and tokens are recorded at the next session's start (decision 55, its note of 2026-11-25).
+
+## The close (2026-11-28)
+
+*Added on 2026-11-28, at 02:57, by `date`. Every number below is in [notes-outputs.txt](notes-outputs.txt), the section named in the last column.*
+
+| What the expectation's close asks | What happened | Section |
+|---|---|---|
+| the acceptance before the push, on the close's commit | `76a82dd`: `tools/ci_steps.py`, the workflow the expected one, alone in its folder; 1066 passed; the None-check, 0 of 1066 still passing, 265 functions rewritten; `kit repository` clean, 91 commits, 775 files; `tools/no_red.py`, 142 tests new or changed, 15 with no red, 0 with no mutant | 14 |
+| (2) the pin, its sha compared before | the wheel of `b64684d` kept first, for the way back; then `76a82dd` pinned, the commit recorded beside the venv | 15, 16 |
+| (2) the pinned hooks timed, a fake list of 25 terms | 8 measures, 8 within their limits: a commit of 1000 files 4.521 s against 10; the trap 2.165 s against 5; a history of 1000 commits 31.962 s against 60; the installed hook 0.446 s against 1 | 17 |
+| (3) the proof in a throwaway clone with a bare remote | 28 attempts, 28 as expected: a clean push; each category of the manual check in a content and in a message; the fake term in a content, a message and a file's name; an author and a tagger off the list, a branch's and a tag's name, each refused by its type at its place; a deletion passes; a clean push at the end | 18 |
+| (4) the dry run, both checks, their commits compared | the pinned pre-push's dry run and the hook command, with the owner's list, each clean, 7 commits, 59 files; the manual check with decision 65's wrapper, 7 commits, 0 hits, author and committer right in each; the commits each read, 7 and 7, their ids equal | 19 |
+| (5) the owner's ok, the push through the kit's pre-push, the CI followed to its end | the push of 02:45, `b17ee2c..76a82dd`, clean by the kit's pre-push alone; the CI's run on `76a82dd`, on push: both jobs, 3.13 and 3.15, every step a success | 20, 22 |
+| (6) decision 65 closed, the session's checks without the manual check | decision 65's note; the session's checks in a new version, all pass on the new pin, the old version kept in the session notes | 21 |
+
+**What the close caught:** the dry run's script, of the session notes, passed an empty list of flags under `set -u`, which bash 3.2 refuses; its first run stopped before the hook command, its two other checks clean; the script fixed, the dry run ran again whole, and its first output stays in the session notes.

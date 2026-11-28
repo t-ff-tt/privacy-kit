@@ -199,7 +199,91 @@
   "id": "C-29",
   "type": "repository",
   "file": "docs/DECISIONS.md",
-  "line": 608,
+  "line": 609,
   "excerpt": "The pass (one agent, its context 128,632 tokens at its end, 1.49 dollars)"
+ },
+ {
+  "id": "C-30",
+  "type": "repository",
+  "file": "docs/method/P7/notes-outputs.txt",
+  "line": 205,
+  "excerpt": "1066 passed"
+ },
+ {
+  "id": "C-31",
+  "type": "repository",
+  "file": "docs/method/P7/notes-outputs.txt",
+  "line": 206,
+  "excerpt": "tests run: 1066; tests still passing: 0"
+ },
+ {
+  "id": "C-32",
+  "type": "repository",
+  "file": "docs/method/P7/notes-outputs.txt",
+  "line": 210,
+  "excerpt": "kit: clean: 91 commits, 775 files"
+ },
+ {
+  "id": "C-33",
+  "type": "repository",
+  "file": "docs/method/P7/notes-outputs.txt",
+  "line": 230,
+  "excerpt": "no_red: 142 tests new or changed since the base; with no red: 15; with no mutant: 0"
+ },
+ {
+  "id": "C-34",
+  "type": "repository",
+  "file": "docs/method/P7/notes-outputs.txt",
+  "line": 245,
+  "excerpt": "pinned commit: 76a82dd3c5b37bb6144dbf16e50922119cce0064"
+ },
+ {
+  "id": "C-35",
+  "type": "repository",
+  "file": "docs/method/P7/notes-outputs.txt",
+  "line": 262,
+  "excerpt": "timing: 8 measures; within their limits: 8"
+ },
+ {
+  "id": "C-36",
+  "type": "repository",
+  "file": "docs/method/P7/notes-outputs.txt",
+  "line": 260,
+  "excerpt": "a history of 1000 commits: 31.962 s, exit 0; limit 60 s: within"
+ },
+ {
+  "id": "C-37",
+  "type": "repository",
+  "file": "docs/method/P7/notes-outputs.txt",
+  "line": 384,
+  "excerpt": "attempts: 28; as expected: 28; not: 0"
+ },
+ {
+  "id": "C-38",
+  "type": "repository",
+  "file": "docs/method/P7/notes-outputs.txt",
+  "line": 409,
+  "excerpt": "the same list: 7 commits, their count and their ids equal"
+ },
+ {
+  "id": "C-39",
+  "type": "repository",
+  "file": "docs/method/P7/notes-outputs.txt",
+  "line": 415,
+  "excerpt": "kit: clean: 7 commits, 59 files, 0 tags, 1 name"
+ },
+ {
+  "id": "C-40",
+  "type": "repository",
+  "file": "docs/method/P7/notes-outputs.txt",
+  "line": 442,
+  "excerpt": "session checks: all pass"
+ },
+ {
+  "id": "C-41",
+  "type": "repository",
+  "file": "docs/method/P7/notes-outputs.txt",
+  "line": 449,
+  "excerpt": "the run: success"
  }
 ]
