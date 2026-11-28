@@ -1,0 +1,33 @@
+# AF: the session checker's launch, from 2026-11-28 17:54:22, by date
+
+## The expected cost, from the bytes its brief lists, on the working tree after 018479e (the session notes' af_checker_cost.py, P7's checker_cost_p7.py adapted: checker_ratio.py's line times the median of the checkers' measured ratios, decision 34, its note of 2026-11-25; the brief, a new file, counted in the diff's part too, an estimate's upper side)
+the brief: 6,648 bytes
+the session's log (git log 551bfb6..HEAD): 6,224 bytes
+the session's diff to the working tree, less the outputs and the mutants' list: 304,701 bytes
+AF's recorded outputs (notes-outputs.txt, red.txt), less each killed mutant's line and pytest's progress lines: 128,339 bytes
+in all: 445,912 bytes
+checkers: 11; the median of their ratios: 1.173
+a brief of 445,912 bytes: by the line, 195,774 to 200,274 tokens; times the median, 229,557 to 234,834 tokens; the stop rule, 1.5 times that top: 352,251 tokens
+in dollars, by P7s checker as measured (1.88 dollars over 234,385 tokens, Sonnet 5.5): 1.84 to 1.88 dollars (estimate); the stop: 2.83
+session-p0-checker.md: 123,777 tokens used, against an estimate's top of 91,000 tokens: 1.36 times
+session-p1-checker.md: 88,989 tokens used, against an estimate's top of 88,000 tokens: 1.01 times
+session-p1-generators-checker.md: 165,995 tokens used, against an estimate's top of 107,445 tokens: 1.54 times
+session-p1b-checker.md: 150,966 tokens used, against an estimate's top of 124,049 tokens: 1.22 times
+session-p1c-checker.md: 96,937 tokens used, against an estimate's top of 91,533 tokens: 1.06 times
+session-p2-checker.md: 166,272 tokens used, against an estimate's top of 127,207 tokens: 1.31 times
+session-p3-checker.md: 159,639 tokens used, against an estimate's top of 136,145 tokens: 1.17 times
+session-p4-checker.md: 184,207 tokens used, against an estimate's top of 131,368 tokens: 1.40 times
+session-p5-checker.md: 249,365 tokens used, against an estimate's top of 232,289 tokens: 1.07 times
+session-p6-checker.md: 265,203 tokens used, against an estimate's top of 274,519 tokens: 0.97 times
+session-p7-checker.md: 234,385 tokens used, against an estimate's top of 242,352 tokens: 0.97 times
+
+## The brief: docs/method/briefs/session-af-checker.md, sha256 32c0c662d900a87b206993c3fc54d423c3b456550cb6394ae769479b07b906ea, 6648 bytes; every path and section it cites checked by the session notes' brief_paths.py: 0 problems
+
+## The agent: one, Sonnet 5.5, effort high, passed explicitly; read only; the ceiling 40 minutes, by date
+
+## Its return: from its own transcript, by the session notes' checker_return.py (P7's), read at 18:06 by date; the agent ran from 17:54:22 for 266 s, by the task's notice
+calls: 51, by name: Bash 49, Read 1, SubagentHandback 1; every Bash call a read (git log, git diff, git show, sed, grep, awk, tail); the Read, its own long output, saved by the harness outside the repository; a write in the repository: 0
+by type, at Sonnet 5.5's list prices: input 100; write_5m 192,518; write_1h 0; read 6,557,572; output 29,935 (tokens); 1.44 dollars (the estimate: 1.84 to 1.88) (notes-outputs, 61)
+the task's notice: 195,881 tokens = 0.83 times the estimate's top, 234,834; the stop, 352,251: not reached
+the context at its end: 192,520 tokens = 0.82 times the estimate's top
+the return: one JSON object, 3 findings and 7 doubts, in docs/method/skeptic/session-af-checker.json; its 3 citations: 3 of 3 ok by tools/citations.py on the tree it read, before the fixes (notes-outputs, 60)

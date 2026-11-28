@@ -1,0 +1,71 @@
+{
+ "checked": [
+  "git log 551bfb6..HEAD (4 commits) and the stat of the whole diff against 551bfb6",
+  "docs/DECISIONS.md decisions 82 to 89 and the notes under 68, 82, 84, 86, 88, 89 (diff, read in full)",
+  "docs/GLOSSARY.md, docs/PLAN.md, docs/START-HERE.md, docs/STATUS.md (diffs, in full)",
+  "docs/method/AF/report.md (whole), docs/method/expectations/AF.md (intro, design, section A rows, section L, red run, acceptance, close) and AF2.md (intro, size, From AF's close, mutants)",
+  "docs/method/AF/notes-outputs.txt, sections 1 to 57 (headings, and the body of 4 to 6, 8 to 10, 12 to 20, 21, 23 tail, 25 to 36, 38 to 53, 56, 57) and docs/method/AF/red.txt (filtered), docs/method/AF/checker-launch.txt",
+  "tools/mutants.py (whole), tools/broad_except.py, tools/counts.py (diff), tests/caught.py, tests/canary.py, evaluation/generator_child.py, evaluation/runner.py (whole), evaluation/reader.py (build, commit, load, split, same, pairs by grep and sed), pyproject.toml, the clock marks in tests, tools/mutants.json (counts by grep, 156 at 2613985 verified, 31 declared of which 7 door)",
+  "the leak read: grep of the added lines of the whole diff and of notes-outputs.txt, red.txt and checker-launch.txt for absolute paths with a user name, account names, tokens, e-mails, career terms, the reserve; none found (the one '@' in section 38 is the decorator @pytest.mark.clock; the account is masked as <the account>)",
+  "numbers confirmed against outputs: decisions 82 (842 to 1,702, 2,553), 82 note (928 to 1,888, 2,832), 83 (22 spellings, 11 not matching, 47 to 96), 84 (86 to 160, 120 s), 85 (64 to 118), 86 (132/58/23 split, 136/62, 142/70/54/39/16, 125/124/87/71/37), 87 (1,625 to 3,055; 1,073 to 1,858, 2,787; 572 to 1,237, 1,855; slack 30; rule 60 to 115; 53 and 110), 88 (11 handlers in 10 files, 1,459, 175 to 380, 1,634 to 1,839, 24 declared, 8 as a fall's form, 7 of the reading and build), 89 (140 of 141, 7 doors, 317 to 523, 2,110 to 2,316, 156 tools mutants, nine items 9 to 17, item 18, 34 block mutants = 17+10+7); report rows (65/25, 59/6, 68/26, 10/2, 14/3, 1,168, 285, 91/33/62, 191/44/26, 1,793 = 834+959, 745/737/8, 78/76, 266/234/32, 105/103, 1,185, 288, 19/3, 405, 2,133, 765/756/8/1, 668 to 747 and 765, 86 files) and PLAN rows for AF and AF2"
+ ],
+ "findings": [
+  {
+   "id": "S-01",
+   "severity": "medium",
+   "file": "docs/DECISIONS.md",
+   "text_excerpt": "one helper, `caught(call, *types)`, gives",
+   "source": "tests/caught.py, line 5",
+   "source_excerpt": "def caught(types, call):",
+   "problem": "Decision 88 says what the code does: the one helper is `caught(call, *types)`, the call first and the types as the rest of the arguments. The code in the diff has the opposite order and a different shape: `caught(types, call)`, where `types` is a tuple or a function that gives one, and every test calls it that way (for example `caught((KeyError,), lambda: 1 / 0)` in tests/test_af_forms.py, line 60; `caught(named, lambda: reader.commit(...))` in tests/test_af_build.py, line 70). A record that says the code does what it does not.",
+   "new_text": "one helper, `caught(types, call)`, gives",
+   "citation": {
+    "type": "repository",
+    "file": "docs/DECISIONS.md",
+    "line": 676,
+    "excerpt": "one helper, `caught(call, *types)`, gives what a call returns"
+   }
+  },
+  {
+   "id": "S-02",
+   "severity": "medium",
+   "file": "docs/STATUS.md",
+   "text_excerpt": "Nothing of it is committed yet.",
+   "source": "docs/STATUS.md, line 36 (same file) and git log 551bfb6..HEAD (2613985)",
+   "source_excerpt": "`2613985` holds AF's code and acceptance.",
+   "problem": "STATUS.md contradicts itself and the git log. Line 10 still says AF's code and acceptance are not committed, while line 36 (the close's addition) and the log say `2613985` holds them. The same file's heading (line 5) says 'AF, the audit's fixes, started', its next step 1 (line 15) lists AF's 'red run, the green, the acceptance and the close' as still to do, and its italic header ends at 'AF's acceptance, before its close' at 10:25, although the same file also carries the close's block of decision 89 (waiting section). The status was not redone with the close, against AGENTS.md 11.6 ('the start page redone together with the status'). Its numbers (1,168 passed, 745 and 737, 1,793 lines) are the acceptance's, true at 10:25, but the file does not say they were superseded by the block's (1,185; 765 and 756; 2,133).",
+   "new_text": "Committed as `2613985`; the close's block of decision 89 is the working tree's, uncommitted.",
+   "citation": {
+    "type": "repository",
+    "file": "docs/STATUS.md",
+    "line": 10,
+    "excerpt": "Nothing of it is committed yet."
+   }
+  },
+  {
+   "id": "S-03",
+   "severity": "low",
+   "file": "docs/START-HERE.md",
+   "text_excerpt": "AF, the audit's fixes before P8 (decisions 82 to 87;",
+   "source": "docs/DECISIONS.md, decisions 88 and 89; git log 551bfb6..HEAD",
+   "source_excerpt": "88. **The mutants' instrument forbids by form what turns a fall into a value",
+   "problem": "The start page names AF as the next step with decisions 82 to 87, while decisions 88 and 89 belong to AF and AF's code and acceptance are committed (2613985, 018479e). The page was not redone with the status at the close. It does not block: nothing in it is false, but it is stale next to the records of the same commits.",
+   "new_text": "AF, the audit's fixes before P8 (decisions 82 to 89;",
+   "citation": {
+    "type": "repository",
+    "file": "docs/START-HERE.md",
+    "line": 6,
+    "excerpt": "AF, the audit's fixes before P8 (decisions 82 to 87;"
+   }
+  }
+ ],
+ "doubts": [
+  "Decision 88, item (6), 'then the whole list of 725' (docs/DECISIONS.md line 676): no recorded output gives 725. It is derivable (668 at AF's start, minus the 2 left, plus the 59 of AF, as the report's list line says), but it is a number with no output behind it; to be validated by the owner or by a script.",
+  "docs/method/AF/report.md, the cost paragraph (line 66): the /usage readings 'the 5-hour window at 22% and the week at 28%, and after 16:44 the window at 9% and the week at 31%' are in no recorded output. They are the owner's own screen readings (the same kind that section 3 of the outputs quotes), so they are 'to be validated' against the owner's /usage, not against code.",
+  "Decision 82 (line 626) says the audit ran 'from 03:33 to 04:18'. Outputs section 3 shows the session that holds the audit spanning 03:30:29 to 04:18:52 (transcript span), and section 4 says its main transcript had 0 assistant messages before 03:31. 03:33 may be the audit's first action, but no output gives it; to be validated. The audit's own counts (215 promises, 214 read again, 171 proved, two high findings, about twenty medium) come from the owner's planning folder and are outside the outputs; not checkable here.",
+  "Decision 89's note of 17:33 (three agents of the owner's, 'a copy of 16:15 equal to the live code by cmp at 16:44') and decision 68's note (the owner checked the return for links, paths and names) rest on the owner's own checks, with no output in the file; not checkable here. I did confirm that section 38 holds one '@' (the decorator @pytest.mark.clock) and no home path.",
+  "docs/method/expectations/AF.md, 'The design', the observer: it says the wrapper 'writes ... a note ... and re-raises it'. The code now uses a context manager whose __exit__ returns False (the DR10 rewrite, which the report and decision 89's block describe). The behavior is the same, but the expectation's design text was not amended for DR10, only row DR10 was added; low, wording.",
+  "Decision 89, (2): '156 mutants target it, with no generic except today' is true at 2613985 (13 tools files, 156 entries by grep of the list at that commit), but the working-tree list has 174 mutants whose file is under tools/ after the block's 18 new ones. Not a defect, since the decision dates the 156 to its time; noted only so nobody recounts the current list against it.",
+  "evaluation/runner.py `prepared`: `except reader.Invalid` returns `str(error).split(': ', 1)[-1]`, the code-review pass's nit 5 (an id holding ': '), which decision 89 sends to AF2 (item 5). The record and the code agree; listed only so it is not read as a finding of this pass."
+ ]
+}

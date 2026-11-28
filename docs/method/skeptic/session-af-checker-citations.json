@@ -1,0 +1,20 @@
+[
+ {
+  "type": "repository",
+  "file": "docs/DECISIONS.md",
+  "line": 676,
+  "excerpt": "one helper, `caught(call, *types)`, gives what a call returns"
+ },
+ {
+  "type": "repository",
+  "file": "docs/STATUS.md",
+  "line": 10,
+  "excerpt": "Nothing of it is committed yet."
+ },
+ {
+  "type": "repository",
+  "file": "docs/START-HERE.md",
+  "line": 6,
+  "excerpt": "AF, the audit's fixes before P8 (decisions 82 to 87;"
+ }
+]

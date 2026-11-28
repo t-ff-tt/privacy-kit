@@ -1,6 +1,6 @@
 # AF's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-28, by `date`: sections 1 to 7 at 06:27, at AF's start; 1 to 11 at 06:42, with AF's expectation; 1 to 18 at 07:59, with its revision and its split (decision 87); 1 to 34 at 10:25, at AF's acceptance, before its close; 1 to 35 at 15:05, with the owner's reading of the report; and 1 to 55 at 17:34, with the close's block (decision 89); the close brings the whole outbox again, these keeping their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-28, by `date`: sections 1 to 7 at 06:27, at AF's start; 1 to 11 at 06:42, with AF's expectation; 1 to 18 at 07:59, with its revision and its split (decision 87); 1 to 34 at 10:25, at AF's acceptance, before its close; 1 to 35 at 15:05, with the owner's reading of the report; 1 to 55 at 17:34, with the close's block (decision 89); 1 to 57 at 17:53, with the close's mechanical checks; and 1 to 62 at 18:10, with the session's checker and the projection; the close brings the whole outbox again, these keeping their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-start-checks.out: step 0: the session checks on the pinned 76a82dd and the freeze b4382247 (session-checks.sh); the start record
 
@@ -3418,3 +3418,71 @@ E   AssertionError
 FAILED tests/test_af_instrument.py::test_a_declared_fall_of_a_module_s_class_is_killed - AssertionError
 1 failed in 1.36s
 exit 1
+
+## 56. af-close-checks.out: AF's close, the mechanical part before the checker (af_close_checks.py, P6's adapted): the changed records' relative links and decisions cited all exist; 99 new mutants, each named in AF's expectation or report (5 named at 17:53 by it); every mutant's case defined; the checker's brief
+
+docs/DECISIONS.md: 143 relative links, missing 0; decisions cited 69, unknown 0
+docs/GLOSSARY.md: 7 relative links, missing 0; decisions cited 21, unknown 0
+docs/PLAN.md: 55 relative links, missing 0; decisions cited 68, unknown 0
+docs/START-HERE.md: 15 relative links, missing 0; decisions cited 3, unknown 0
+docs/STATUS.md: 24 relative links, missing 0; decisions cited 22, unknown 0
+docs/method/AF/report.md: 4 relative links, missing 0; decisions cited 6, unknown 0
+docs/method/expectations/AF.md: 10 relative links, missing 0; decisions cited 13, unknown 0
+docs/method/expectations/AF2.md: 9 relative links, missing 0; decisions cited 12, unknown 0
+mutants: 668 at AF's start, 765 now, 99 new; new but named in neither the expectation nor the report: 0; cases not defined, of the whole list: 0
+problems: 0
+checks exit 0
+
+## 57. af-phrases-read.out: AF's close: the phrase detector (close-checks/phrases.py, partial) from 551bfb6, ten sentences, each read; the checker's brief
+
+docs/DECISIONS.md:630: - The size (by script, an estimate, in decision 32's unit;
+docs/DECISIONS.md:663: - The size (an estimate, not by script): about 86 lines of the mutants' list for up to 43 tests, and up to about 100 lines of tests where a mutant survives;
+docs/DECISIONS.md:670: by script it does not (AF's slack 30 lines, the rule 60 to 115;
+docs/DECISIONS.md:670: (3) That P8's table does not change is checked by a script before P8, on both sets, the planted and the clean: no case with a new spelling of a key followed by a literal value, and no identity line the new rule would ref
+docs/PLAN.md:202: before P8, the planted and the clean sets checked by script against the new keys and the identity rule (decision 87, (3)) | 1,073 to 1,858 lines (estimate);
+docs/PLAN.md:231: - **P10 (decision 81):** the README's list of known false alarms, in one file: each with its shape, its rate by a script of the repository, what the measures do not cover and its way out as a ready command;
+docs/method/AF/report.md:33: and, caught at the close, this row's citation of AO13 to AO15's reds, which lived in the session notes alone (red.txt, 9).
+docs/method/AF/report.md:58: and the report's citation of AO13 to AO15's reds, which lived in the session notes alone, brought into red.txt, 9.
+docs/method/expectations/AF.md:290: AP9's stand-in child off the runner's pipe, after a first run in which the code before waited for it and so could not tell the kill (that run kept in the session notes).
+docs/method/expectations/AF2.md:5: *Drafted on 2026-11-28, at 07:57, by `date`, by decision 87, before any code: every row moved whole, by its id, from AF's revised expectation (its revision of 07:29, before the split, kept in the session notes;
+phrases: 10 sentences with a number, a script's or the notes' phrase, and no file cited (a partial detector)
+phrases exit 1
+Read one by one by the orchestrator at 17:53: DECISIONS.md 630 cites its section (6) in the same sentence; 663 says it is an estimate, not by script; 670 cites its section (16), and its other sentence describes a check before P8; PLAN.md 202 and 231 describe checks to come; report.md 33 and 58, AF.md 290 and AF2.md 5 say where a run or a version is kept, with no number. None changed.
+
+## 58. list-725.out: AF's close, the session checker's first doubt: the whole list's sizes by the report's list line, 725 at decision 88's time, 745 when it ran, 747 at the acceptance; decision 88's note of 18:05
+
+at decision 88: 668 - 2 + 59 = 725; when the whole list ran: + 16 + 4 = 745; at the acceptance: + 2 = 747
+
+## 59. af-projection.out: AF's close: the projection decision 82 asks for (af_projection.py, P6's s2_projection.py's method): what remains, P8, AF2 and its items, P9 and P10, 3.5 to 4.4 sessions; at the slowest day's pace, 2026-12-02 to 2026-12-03, against decision 71's 2026-12-05; STATUS, decision 82's note
+
+P6: 2,388 lines added outside docs/ (75cc3a1..51249b3), the code 673; the whole over the code 3.55; in 2 sessions, 1,194 lines a session
+P7: 2,566 lines added outside docs/ (cb836de..76a82dd), the code 789; the whole over the code 3.25; in 2 sessions, 1,283 lines a session
+AF: 2,133 lines added outside docs/ (551bfb6..018479e), the code 719; the whole over the code 2.97; in 1 session, 2,133 lines a session
+what remains: P8, P9 and P10, 550 to 1000 lines in the plan's first unit, times the whole over the code 2.97 to 3.55; AF2, 572 to 1,237 (decision 87), and its items from AF's close, 150 to 450 (an estimate): 2,354 to 5,235 lines in decision 32's unit
+sessions: 2,354 / 2,133 = 1.1 and 5,235 / 1,194 = 4.4, at least the plan's 3.5 to 4.0: 3.5 to 4.4 sessions
+the pace measured: 15 sessions over 7 days, 2.1 a day; the slowest day, 1 (P6's record to 2026-11-26; then P7's two sessions and AF's one, the audit's not counted)
+   at the slowest day's pace, 1.0 a day, the low, 3.5 sessions: 4 days, from 2026-11-29 to 2026-12-02
+   at the slowest day's pace, 1.0 a day, the top, 4.4 sessions: 5 days, from 2026-11-29 to 2026-12-03
+   at the mean pace, 2.1 a day, the low, 3.5 sessions: 2 days, from 2026-11-29 to 2026-11-30
+   at the mean pace, 2.1 a day, the top, 4.4 sessions: 3 days, from 2026-11-29 to 2026-12-01
+
+## 60. checker-citations-af.out: AF's close: the session checker's three citations by tools/citations.py, on the tree it read, before the fixes: 3 of 3 ok; its record
+
+#1 (repository): ok
+#2 (repository): ok
+#3 (repository): ok
+citations: 3; ok: 3; failed: 0
+
+## 61. af-agents-tokens.out: AF's close: the session's two agents measured by p7-scripts/previous_session.py's measure: the code-review pass (Opus 5.5, 1.81 dollars) and the session checker (Sonnet 5.5, 1.44 dollars, its context at its end 192,520 tokens); the checker's launch record
+
+agents' transcripts in this session: 2
+agent-ac15475ff52afc59b, claude-opus-5-5: input 50; write_5m 136,783; write_1h 0; read 2,313,592; output 32,970 (tokens)
+  messages 25; unpriced 0; with no split of the cache's writing 0; weighted 1.81 dollars
+  the context at its end: 136,785 tokens; against the estimate 174,622 to 523,865 (af-code-review-cost.out)
+agent-acdc75c3a11b62bac, claude-sonnet-5-5: input 100; write_5m 192,518; write_1h 0; read 6,557,572; output 29,935 (tokens)
+  messages 50; unpriced 0; with no split of the cache's writing 0; weighted 1.44 dollars
+  the context at its end: 192,520 tokens; against the estimate 174,622 to 523,865 (af-code-review-cost.out)
+
+## 62. af-projection-2.out: AF's close, the owner's check of the projection: AF counted as two sessions, 1,066.5 lines each, the top 4.9 sessions, still to 2026-12-03; decision 82's note of 18:10
+
+AF as two sessions: 1,066.5 lines a session; the top 5,235 / 1,066.5 = 4.9 sessions; 5 days from 2026-11-29 to 2026-12-03

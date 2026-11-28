@@ -59,8 +59,8 @@ What the block's cycle caught: the whole list's first check stopped on the run's
 
 ## What was not done, and why
 
-- The close's rest waits for the owner: the commit of the block, the session's checker (an agent, with the owner's `/usage` before), the pin, the timing and the push. `tools/check_tests.py` and `tools/ci_steps.py` ran on `2613985` (notes-outputs, 36 and 37).
+- The close's last part waits for the owner: the pin of the close's commit, the timing, the proof, the dry run, and the push through the kit's pre-push with the owner's ok. `tools/check_tests.py` and `tools/ci_steps.py` ran on `2613985` (notes-outputs, 36 and 37); the session's checker ran on the working tree after `018479e` ([skeptic/session-af-checker.md](../skeptic/session-af-checker.md)).
 
 ## The cost
 
-The session's points and tokens are recorded at the next session's start (decision 55, its note of 2026-11-25); the owner's `/usage` at 08:46 gave the 5-hour window at 22% and the week at 28%, and after 16:44 the window at 9% and the week at 31%. The code-review pass: 1.81 dollars (notes-outputs, 40).
+The session's points and tokens are recorded at the next session's start (decision 55, its note of 2026-11-25); the owner's `/usage` at 08:46 gave the 5-hour window at 22% and the week at 28%, and after 16:44 the window at 9% and the week at 31%. The code-review pass: 1.81 dollars; the session's checker: 1.44 dollars, 0.83 of its estimate's top (notes-outputs, 61; [checker-launch.txt](checker-launch.txt)).
