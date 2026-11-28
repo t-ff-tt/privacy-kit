@@ -1,0 +1,263 @@
+# AF's outputs from the session notes: the numbers its records cite (decision 80)
+
+*Brought on 2026-11-28, by `date`: sections 1 to 7 at 06:27, at AF's start, and 1 to 11 at 06:42, with AF's expectation, so that decisions 82 to 86 and the expectation cite them; the close brings the whole outbox again, these keeping their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+
+## 1. session-start-checks.out: step 0: the session checks on the pinned 76a82dd and the freeze b4382247 (session-checks.sh); the start record
+
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (76a82dd3c5b37bb6144dbf16e50922119cce0064)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+session checks: all pass
+exit 0
+
+## 2. credential.out: step 0: the credential, the account named <the account> (gh auth status, gh api, git ls-remote); the start record
+
+github.com
+  ✓ Logged in to github.com account <the account> (GH_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+
+  ✓ Logged in to github.com account <the account> (keyring)
+  - Active account: false
+  - Git operations protocol: https
+gh auth status exit 0
+api privacy-kit: ok
+git ls-remote origin: ok
+
+## 3. previous-session-p7b.out: step 0: P7 second session, 6 Max points and 4 of Fable, tokens by type, raw and weighted, the main transcript and its 3 agents (previous_session_p7b_close.py); the start record, decision 55 information
+
+== The window: from the previous session's opening, 2026-11-27 17:49, to the owner's /usage before the audit, 2026-11-28 03:31 (local, -03) ==
+  2026-11-28 03:30:29 to 2026-11-28 04:18:52  054807d2  (folder ends privacy-kit-fecho-p7)
+  2026-11-27 17:49:01 to 2026-11-28 03:28:10  ddf479e8  (folder ends ortfolio-privacy-kit)
+  main transcripts meeting the window: 2
+== The previous session, by type ==
+  main transcript's span: 2026-11-27 17:49:01 to 2026-11-28 03:28:10
+  main transcript, claude-opus-5-5: input 1,046; write_5m 0; write_1h 1,342,726; read 198,897,884; output 626,751 (tokens); raw 200,868,407 tokens
+  main transcript: 493 assistant messages; with no split of the cache's writing: 0; unpriced messages: 0; weighted 63.06 dollars
+  agent agent-af1ae1d9… (agentType general-purpose, model claude-opus-5-5), claude-opus-5-5: input 36; write_5m 125,822; write_1h 0; read 1,520,467; output 27,812 (tokens); raw 1,674,137 tokens
+  agent agent-af1ae1d9… (agentType general-purpose, model claude-opus-5-5): 18 assistant messages; with no split of the cache's writing: 0; unpriced messages: 0; weighted 1.49 dollars
+  agent agent-af202d6e… (agentType general-purpose, model fable, effort high, description P7 blind reviewer (Fable, high)), claude-fable-5-2: input 94; write_5m 325,653; write_1h 0; read 9,740,564; output 120,510 (tokens); raw 10,186,821 tokens
+  agent agent-af202d6e… (agentType general-purpose, model fable, effort high, description P7 blind reviewer (Fable, high)): 47 assistant messages; with no split of the cache's writing: 0; unpriced messages: 0; weighted 10.03 dollars
+  agent agent-afaf0f28… (agentType general-purpose, model sonnet, effort high, description P7 session checker), claude-sonnet-5-5: input 100; write_5m 225,619; write_1h 0; read 7,182,566; output 59,523 (tokens); raw 7,467,808 tokens
+  agent agent-afaf0f28… (agentType general-purpose, model sonnet, effort high, description P7 session checker): 50 assistant messages; with no split of the cache's writing: 0; unpriced messages: 0; weighted 1.88 dollars
+P7's second session: main transcript raw 200,868,407 tokens, weighted 63.06 dollars; its 3 agents raw 19,328,766 tokens, weighted 13.39 dollars; together raw 220,197,173 tokens, weighted 76.45 dollars
+P7's second session: 21 - 15 = 6 points of the Max week (at 15% at its opening, 2026-11-27 17:51, and at 21% at 2026-11-28 03:31, before the audit, by the owner's /usage; the week resets on 2026-12-01 at 05:00, so it did not reset between them)
+P7's second session, the Fable week: 7 - 3 = 4 points (at 3% at 17:51 and at 7% at 03:31, by the owner's /usage; already 7% at 18:44, after the blind reviewer on Fable 5.2)
+   the rows rounded to the cent: the agents' sum 13.40 and the whole's 76.46 dollars, against the totals above, 13.39 and 76.45, which come from the unrounded values: summing the rounded column by hand gives a cent more or less
+   76.45 dollars over 6 Max points = 12.742 dollars a Max point (an estimate: whole-point readings)
+
+## 4. audit-before-usage.out: step 0: the audit spent nothing before the 03:31 /usage, so the 6 points are P7s alone (audit_before_usage.py); the start record
+
+the audit's main transcript before 03:31: 0 assistant messages; raw 0 tokens; weighted at most 0.00 dollars (its cache writes priced at the 1-hour rate, the dearer)
+the audit's main transcript before 03:32: 0 assistant messages; raw 0 tokens; weighted at most 0.00 dollars (its cache writes priced at the 1-hour rate, the dearer)
+the audit's main transcript: 33 assistant messages in all
+
+## 5. key-forms-today.out: step 1: the password rule at HEAD on 22 key spellings, which match (key_forms_today.py); decision 83 and the expectation
+
+api_key                  quoted in .py: yes  bare in .yaml: yes
+apikey                   quoted in .py: yes  bare in .yaml: yes
+apiKey                   quoted in .py: yes  bare in .yaml: yes
+api-key                  quoted in .py: no   bare in .yaml: no
+x-api-key                quoted in .py: no   bare in .yaml: no
+X-API-Key                quoted in .py: no   bare in .yaml: no
+api.key                  quoted in .py: no   bare in .yaml: no
+--api-key                quoted in .py: no   bare in .yaml: no
+secret_key               quoted in .py: yes  bare in .yaml: yes
+secret-key               quoted in .py: no   bare in .yaml: no
+secretKey                quoted in .py: no   bare in .yaml: no
+secret.key               quoted in .py: no   bare in .yaml: no
+client_secret            quoted in .py: yes  bare in .yaml: yes
+client-secret            quoted in .py: yes  bare in .yaml: yes
+clientSecret             quoted in .py: yes  bare in .yaml: yes
+aws_secret_access_key    quoted in .py: yes  bare in .yaml: yes
+aws-secret-access-key    quoted in .py: no   bare in .yaml: no
+awsSecretAccessKey       quoted in .py: no   bare in .yaml: no
+aws.secret.access.key    quoted in .py: no   bare in .yaml: no
+api-key-id               quoted in .py: no   bare in .yaml: no
+api_key_id               quoted in .py: no   bare in .yaml: no
+password_hash            quoted in .py: no   bare in .yaml: no
+
+## 6. size-estimate.out: step 1: the size by item and by option, in decision 32 unit, an estimate (size_estimate.py); decision 82 and the expectation
+
+a. 1.1, the mutants' instrument: 174 to 364 lines (estimate)
+    the two mutants that crash the kit, rewritten (list lines): 4 to 4
+    tools/mutants.py: a death by the kit's unexpected error counted as error, by an observer in the throwaway copy: 40 to 80
+    its tests: 60 to 120
+    the sweep: a new text naming an undefined name refused before it runs: 20 to 40
+    its tests: 30 to 60
+    KR5, a reason cut to 'exit 1' fails: 15 to 30
+    config-after-search set to the order CF7 promises (its case or its mutant): 5 to 30
+b. 1.2, the cases' commit (plumbing, no filter, then the read-back), one function for the reader and the runner: 160 to 286 lines (estimate)
+    the function, used by reader.commit and runner.run_places: 50 to 90
+    its tests: the case's .gitignore, the home's ignore and attributes, the case's .gitattributes, identity, tag, path: 100 to 180
+    its mutants (5 to 8): 10 to 16
+c. 2.1, the reader and the runner: 85 to 176 lines (estimate)
+    the identity's ends: the reader's early error: 5 to 10
+    the raw errors (IndexError, TypeError) as the reader's error: 10 to 20
+    their tests: 30 to 60
+    the clean case with a tag, counted apart (or the sentence narrowed): 30 to 70
+    their mutants (5 to 8): 10 to 16
+c'. the identities list's line that Git records otherwise, refused (question 5's option A): 64 to 118 lines (estimate)
+    the kit's function and the refusal, exit 4, the line's number: 10 to 20
+    the test against Git itself: each ASCII character at the ends and in the middle, by git var: 50 to 90
+    its mutants (2 to 4): 4 to 8
+d. 2.2, the product's missing proofs: 127 to 321 lines (estimate)
+    the leak's mutants (PT16, PT1 to PT3, ID4, ID5, G13: about 7): 14 to 14
+    tests that a leak mutant may need: 0 to 40
+    the span of the password and the URL: tests and mutants: 34 to 64
+    the message mode with the required list: a test and a mutant: 22 to 37
+    the whole-repository mode (WR17, WR12, WR18, HR1, cli.py 431): mutants and the tests a survivor needs: 10 to 82
+    tools/no_red.py: the red of a missing subcommand apart, code, tests and a mutant: 47 to 84
+e. the key written with a hyphen (question 3's option A: the class): 47 to 96 lines (estimate)
+    the rule's keys: 3 to 8
+    its tests: 40 to 80
+    its mutants (2 to 4): 4 to 8
+f. 3.1's items on the reader, the runner and the leak: 99 to 181 lines (estimate)
+    validate's rules with no case (message, files, tag, review, pass, outcome, a finding's keys, empty types, place): 60 to 110
+    their mutants (9 to 15): 18 to 30
+    the commit's fixed date; --template= and GIT_CONFIG_NOSYSTEM; same()'s C4 rewritten: 21 to 41
+g. P9's stop (question 4's option A): two phases, a case not measured counted apart: 86 to 160 lines (estimate)
+    the runner and the reader: build and read back every case first; a case not measured as its own outcome: 30 to 60
+    its tests, with fabricated cases: 50 to 90
+    its mutants (3 to 5): 6 to 10
+question 2, A (section 6 as the prompt lists it: a to g, with c'): a + b + c + c' + d + e + f + g = 842 to 1702 lines (estimate)
+question 2, B (the cut: f to the cleanup before P9's freeze): a + b + c + c' + d + e + g = 743 to 1521 lines (estimate)
+question 4, B instead of A (the run stops whole; the rule written, no code for the two phases): a + b + c + c' + d + e + f = 756 to 1542 lines (estimate)
+question 5, B instead of A (the list's line kept, a README line): a + b + c + d + e + f + g = 778 to 1584 lines (estimate)
+
+## 7. ci-last-run.out: step 0: the CI last run, 551bfb6, both jobs and every step a success (gh run list and gh run view --json); the start record
+
+the last runs, by gh run list --json (no run id):
+  {"conclusion": "success", "createdAt": "2026-11-28T06:14:25Z", "displayTitle": "The glossary: the outbox and the known false alarm", "event": "push", "headSha": "551bfb6457d12bd51596fa546ac574c719d1b50d", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-11-28T05:45:14Z", "displayTitle": "P7's close: the session checker's findings, and decisions 80 and 81", "event": "push", "headSha": "76a82dd3c5b37bb6144dbf16e50922119cce0064", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-11-27T16:06:40Z", "displayTitle": "P7's first session's close: the owner's /usage before the push", "event": "push", "headSha": "b17ee2cd57819c17ea158ff151bf74f265fdcc33", "status": "completed"}
+the last run, by gh run view --json: 551bfb6457d12bd51596fa546ac574c719d1b50d completed success
+  job tests (3.13) success ; steps 7 ; not a success: none
+  job tests (3.15) success ; steps 7 ; not a success: none
+
+## 8. generic-red-p7.out: AF, before its expectation: P7 tests whose red was only generic (not an AssertionError), and those no mutant names: 23 (generic_red_p7.py); decision 86 and the expectation
+
+P7's red records: 132 test functions failed; by an AssertionError at least once: 74; only by another reason: 58
+  the other reasons: {'SystemExit': 40, 'AttributeError': 7, 'ModuleNotFoundError': 7, 'Imp...': 1, 'Sys...': 1, 'FileNotFoundError': 2}
+  of those 58, named by no mutant: 23
+    tests/test_ci.py::test_a_failing_step_stops_the_tool  (ModuleNotFoundError)
+    tests/test_ci.py::test_a_step_it_cannot_read_stops_it  (ModuleNotFoundError)
+    tests/test_ci.py::test_every_job_s_steps_are_read_each_command_once  (ModuleNotFoundError)
+    tests/test_ci.py::test_no_run_step_is_never_clean  (ModuleNotFoundError)
+    tests/test_ci.py::test_the_steps_run_in_a_clone_of_head  (ModuleNotFoundError)
+    tests/test_ci.py::test_the_tool_lists_this_repository_s_steps  (ModuleNotFoundError)
+    tests/test_ci.py::test_the_whole_repository_mode_runs_without_the_terms  (ModuleNotFoundError)
+    tests/test_git_view.py::test_the_trailers_are_read_outside_any_repository_with_no_configuration  (AttributeError)
+    tests/test_history.py::test_a_blob_kept_across_fifty_commits_counts_once  (SystemExit)
+    tests/test_history.py::test_a_clean_history_is_clean  (SystemExit)
+    tests/test_history.py::test_a_file_deleted_later_is_still_read  (SystemExit)
+    tests/test_history.py::test_a_link_s_target_is_read_as_its_content  (SystemExit)
+    tests/test_history.py::test_a_missing_tree_is_a_git_error  (SystemExit)
+    tests/test_history.py::test_a_path_that_is_not_utf8_prints_on_one_line  (SystemExit)
+    tests/test_history.py::test_a_repository_with_no_commit_is_clean  (SystemExit)
+    tests/test_history.py::test_a_term_in_a_tag_s_message_is_found  (SystemExit)
+    tests/test_history.py::test_an_old_trailer_off_the_list_is_found  (SystemExit)
+    tests/test_history.py::test_each_pair_a_history_brought_is_read_once  (SystemExit)
+    tests/test_history.py::test_no_identities_list_is_a_configuration_error  (SystemExit)
+    tests/test_history.py::test_no_private_terms_wins_over_required  (SystemExit)
+    tests/test_history.py::test_not_a_repository  (SystemExit)
+    tests/test_history.py::test_the_trap_in_an_old_commit_ends_in_review  (SystemExit)
+    tests/test_no_red.py::test_the_red_record_s_failures_by_function  (Imp...)
+
+## 9. generic-red-p6.out: AF, before its expectation: the same over P6 red records, whose reasons pytest cut, so a ceiling: 20 (generic_red.py); decision 86 and the expectation
+
+the step's red records: 57 test functions failed; by an AssertionError at least once: 1; only by another reason: 56
+  the other reasons: {'Asserti...': 1, 'Sy...': 4, 'Sys...': 1, 'S...': 3, '...': 5, 'SystemExit': 14, 'Syste...': 2, 'SystemE...': 2, 'SystemEx...': 1, 'System...': 2, 'A...': 4, 'AssertionE...': 2, 'Ass...': 2, 'Asse...': 5, 'As...': 2, 'Assertio...': 1, 'Im...': 1, 'SystemExi...': 1, 'Syst...': 1, 'Impor...': 1, 'Assert...': 2}
+  of those 56, named by no mutant: 20
+    tests/test_counts.py::test_the_tags_places_are_counted_apart  (Asserti...)
+    tests/test_identities.py::test_a_clean_message_passes  (SystemExit)
+    tests/test_identities.py::test_a_latin_1_message_is_read  (SystemExit)
+    tests/test_identities.py::test_a_listed_author_and_committer_pass  (Sy...)
+    tests/test_identities.py::test_claudes_four_pairs_pass_as_trailers  (S...)
+    tests/test_identities.py::test_lines_count_at_newlines_only  (SystemEx...)
+    tests/test_identities.py::test_the_scan_mode_reads_no_identity  (Syste...)
+    tests/test_install.py::test_an_author_flag_off_the_list_is_refused  (A...)
+    tests/test_install.py::test_commit_all_reads_the_change_not_staged  (A...)
+    tests/test_install.py::test_commit_of_a_path_reads_that_path_only  (As...)
+    tests/test_terms.py::test_a_term_in_a_content_blocks  (SystemExit)
+    tests/test_terms.py::test_a_term_in_a_path_blocks  (SystemExit)
+    tests/test_terms.py::test_a_term_in_the_message_blocks  (SystemExit)
+    tests/test_terms.py::test_a_term_is_never_printed  (SystemExit)
+    tests/test_terms.py::test_nfc_and_nfd_match_in_the_message  (SystemExi...)
+    tests/test_terms.py::test_required_with_a_list_present  (SystemExit)
+    tests/test_terms.py::test_the_terms_rule_ends_on_hostile_lines  (Sy...)
+    tests/test_terms.py::test_the_terms_rule_is_linear_in_its_hits  (Impor...)
+    tests/test_tools.py::test_reasons_names_a_kill_at_its_own_assertion  (...)
+    tests/test_tools.py::test_reasons_refuses_an_id_not_on_the_list  (Asse...)
+
+## 10. size-estimate-2.out: AF's expectation: the size by item with decision 86's part (h), in decision 32's unit, an estimate, and 1.5 times the top (size_estimate_2.py); the expectation and decision 82's note
+
+a. 1.1, the mutants' instrument: 174 to 364 lines (estimate)
+    the two mutants that crash the kit, rewritten (list lines): 4 to 4
+    tools/mutants.py: a death by the kit's unexpected error counted as error, by an observer in the throwaway copy: 40 to 80
+    its tests: 60 to 120
+    the sweep: a new text naming an undefined name refused before it runs: 20 to 40
+    its tests: 30 to 60
+    KR5, a reason cut to 'exit 1' fails: 15 to 30
+    config-after-search set to the order CF7 promises (its case or its mutant): 5 to 30
+b. 1.2, the cases' commit (plumbing, no filter, then the read-back), one function for the reader and the runner: 160 to 286 lines (estimate)
+    the function, used by reader.commit and runner.run_places: 50 to 90
+    its tests: the case's .gitignore, the home's ignore and attributes, the case's .gitattributes, identity, tag, path: 100 to 180
+    its mutants (5 to 8): 10 to 16
+c. 2.1, the reader and the runner: 85 to 176 lines (estimate)
+    the identity's ends: the reader's early error: 5 to 10
+    the raw errors (IndexError, TypeError) as the reader's error: 10 to 20
+    their tests: 30 to 60
+    the clean case with a tag, counted apart (or the sentence narrowed): 30 to 70
+    their mutants (5 to 8): 10 to 16
+c'. the identities list's line that Git records otherwise, refused (question 5's option A): 64 to 118 lines (estimate)
+    the kit's function and the refusal, exit 4, the line's number: 10 to 20
+    the test against Git itself: each ASCII character at the ends and in the middle, by git var: 50 to 90
+    its mutants (2 to 4): 4 to 8
+d. 2.2, the product's missing proofs: 127 to 321 lines (estimate)
+    the leak's mutants (PT16, PT1 to PT3, ID4, ID5, G13: about 7): 14 to 14
+    tests that a leak mutant may need: 0 to 40
+    the span of the password and the URL: tests and mutants: 34 to 64
+    the message mode with the required list: a test and a mutant: 22 to 37
+    the whole-repository mode (WR17, WR12, WR18, HR1, cli.py 431): mutants and the tests a survivor needs: 10 to 82
+    tools/no_red.py: the red of a missing subcommand apart, code, tests and a mutant: 47 to 84
+e. the key written with a hyphen (question 3's option A: the class): 47 to 96 lines (estimate)
+    the rule's keys: 3 to 8
+    its tests: 40 to 80
+    its mutants (2 to 4): 4 to 8
+f. 3.1's items on the reader, the runner and the leak: 99 to 181 lines (estimate)
+    validate's rules with no case (message, files, tag, review, pass, outcome, a finding's keys, empty types, place): 60 to 110
+    their mutants (9 to 15): 18 to 30
+    the commit's fixed date; --template= and GIT_CONFIG_NOSYSTEM; same()'s C4 rewritten: 21 to 41
+g. P9's stop (question 4's option A): two phases, a case not measured counted apart: 86 to 160 lines (estimate)
+    the runner and the reader: build and read back every case first; a case not measured as its own outcome: 30 to 60
+    its tests, with fabricated cases: 50 to 90
+    its mutants (3 to 5): 6 to 10
+h. decision 86: P7's 23 and P6's up to 20 tests with only a generic red, each with a mutant at its own assertion: 86 to 186 lines (estimate)
+    the mutants' list, two lines each, up to 43: 86 to 86
+    tests where a mutant survives, rewritten or added (an estimate): 0 to 100
+the owner's answers, all six (a to h, with c'): a + b + c + c' + d + e + f + g + h = 928 to 1888 lines (estimate); 1.5 times the top: 2832
+question 2, A (section 6 as the prompt lists it: a to g, with c'): a + b + c + c' + d + e + f + g = 842 to 1702 lines (estimate); 1.5 times the top: 2553
+question 2, B (the cut: f to the cleanup before P9's freeze): a + b + c + c' + d + e + g = 743 to 1521 lines (estimate); 1.5 times the top: 2281
+question 4, B instead of A (the run stops whole; the rule written, no code for the two phases): a + b + c + c' + d + e + f = 756 to 1542 lines (estimate); 1.5 times the top: 2313
+question 5, B instead of A (the list's line kept, a README line): a + b + c + d + e + f + g = 778 to 1584 lines (estimate); 1.5 times the top: 2376
+
+## 11. af-case-count.out: AF's expectation: its cases' rows by section and axis, and its mutants' rows (af_case_count.py); the expectation
+
+the cases' tables: 76 rows; by section {'A': 11, 'B': 13, 'C': 15, 'D': 9, 'E, F': 4, 'G': 6, 'H': 6, 'I': 9, 'J': 3}; by axis {'N': 43, 'E': 23, 'H': 7, 'A': 3}
+the mutants' table: 57 rows (the row of the validate family counts once)
