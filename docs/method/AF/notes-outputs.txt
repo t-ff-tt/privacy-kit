@@ -1,6 +1,6 @@
 # AF's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-28, by `date`: sections 1 to 7 at 06:27, at AF's start; 1 to 11 at 06:42, with AF's expectation; 1 to 18 at 07:59, with its revision and its split (decision 87); 1 to 34 at 10:25, at AF's acceptance, before its close; 1 to 35 at 15:05, with the owner's reading of the report; 1 to 55 at 17:34, with the close's block (decision 89); 1 to 57 at 17:53, with the close's mechanical checks; 1 to 62 at 18:10, with the session's checker and the projection; and 1 to 79 at 19:58, with the push, the CI and decision 91; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-28, by `date`: sections 1 to 7 at 06:27, at AF's start; 1 to 11 at 06:42, with AF's expectation; 1 to 18 at 07:59, with its revision and its split (decision 87); 1 to 34 at 10:25, at AF's acceptance, before its close; 1 to 35 at 15:05, with the owner's reading of the report; 1 to 55 at 17:34, with the close's block (decision 89); 1 to 57 at 17:53, with the close's mechanical checks; 1 to 62 at 18:10, with the session's checker and the projection; 1 to 79 at 19:58, with the push, the CI and decision 91; and 1 to 82 at 22:51, at AF2's start, with the records' second push and its CI; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-start-checks.out: step 0: the session checks on the pinned 76a82dd and the freeze b4382247 (session-checks.sh); the start record
 
@@ -4582,3 +4582,110 @@ Sat Nov 28 19:58:12 -03 2026
   tools/mutants.py: +9 -3
 decision 91: 67 lines added outside docs/ (67 in tracked files, 0 in 0 new files), 11 deleted (against 1233c9e); no estimate of its own (decision 91's option gave 60 to 120, an estimate)
 AF with it: 2197 lines added outside docs/ (2197 in tracked files, 0 in 0 new files), 315 deleted; ceiling 2,787: within the ceiling
+
+## 80. push-2-af.out: AF's close: the records' second push, 20:09, 1233c9e..107b46d, through the kit's pre-push, clean; brought at AF2's start
+
+Sat Nov 28 20:09:26 -03 2026
+kit: clean: 1 commit, 15 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   1233c9e..107b46d  main -> main
+push exit 0
+Sat Nov 28 20:09:29 -03 2026
+
+## 81. ci-steps-91-kept.out: AF's close: tools/ci_steps.py on 107b46d with the runner's switches (decision 91), 1,192 passed, ci.sh passed; the identities' lines and pytest's progress lines left out; brought at AF2's start
+
+Sat Nov 28 20:00:26 -03 2026
+ci_steps: the workflow is the expected one, alone in its folder
+Processing ./.
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pytest==9.2.0
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest==9.2.0)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest==9.2.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest==9.2.0)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Building wheels for collected packages: privacy-kit
+  Building wheel for privacy-kit (pyproject.toml): started
+  Building wheel for privacy-kit (pyproject.toml): finished with status 'done'
+  Created wheel for privacy-kit: filename=privacy_kit-0.1.0.dev0-py3-none-any.whl size=37363 sha256=66ea560ee8400e65edcc091f1ff859b6c2b8e0ad4d9addbb87959746117f5291
+  Stored in directory: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/pip-ephem-wheel-cache-ncoez1uq/wheels/2c/65/c1/0998c6103579c413ec35aaca2fdf813028c9e2e59683bdf4bf
+Successfully built privacy-kit
+Installing collected packages: pygments, privacy-kit, pluggy, packaging, iniconfig, pytest
+
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 privacy-kit-0.1.0.dev0 pygments-2.21.0 pytest-9.2.0
+
+[notice] A new release of pip is available: 26.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+kit 0.1.0.dev0
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/tmp6b9w040i/clone
+configfile: pyproject.toml
+testpaths: tests
+collected 1192 items
+
+tests/test_af_build.py ........................                          [  2%]
+tests/test_af_forms.py ............                                      [  3%]
+tests/test_af_instrument.py ............................................ [  6%]
+tests/test_af_run.py ..............................................      [ 10%]
+tests/test_ci.py .......                                                 [ 11%]
+tests/test_citations.py ................................................ [ 15%]
+tests/test_clean.py ......                                               [ 16%]
+tests/test_cli.py ..........................                             [ 18%]
+tests/test_commit.py ...................                                 [ 20%]
+tests/test_corpus.py ................................................... [ 24%]
+tests/test_counts.py ........                                            [ 25%]
+tests/test_digits.py ........                                            [ 26%]
+tests/test_engine.py ......................                              [ 28%]
+tests/test_errors.py ......................                              [ 29%]
+tests/test_exceptions.py .....................                           [ 31%]
+tests/test_freeze.py ......                                              [ 32%]
+tests/test_git_view.py ....                                              [ 32%]
+tests/test_history.py .............................................      [ 36%]
+tests/test_identities.py ............................................... [ 40%]
+tests/test_install.py ..............................................     [ 44%]
+tests/test_lists.py ...........                                          [ 45%]
+tests/test_masked.py ....                                                [ 45%]
+tests/test_no_red.py ......                                              [ 46%]
+tests/test_own_config.py .....                                           [ 46%]
+tests/test_personal.py ................................................. [ 50%]
+tests/test_planted.py ...........                                        [ 64%]
+tests/test_proof.py ..                                                   [ 64%]
+tests/test_push.py ..................................................    [ 68%]
+tests/test_reader.py ................................................... [ 72%]
+tests/test_rules.py .................................................... [ 77%]
+tests/test_runner.py ..............                                      [ 92%]
+tests/test_terms.py .................................................... [ 96%]
+tests/test_timing.py .........                                           [ 98%]
+tests/test_tools.py .....................                                [100%]
+
+======================= 1192 passed in 490.54s (0:08:10) =======================
+functions rewritten: 289; tests run: 1192; tests still passing: 0
+kit: private terms: off: --no-private-terms
+kit: exceptions: 0
+kit: identities: 5
+kit: clean: 99 commits, 871 files, 0 tags, 3 names
+ci_steps: tools/ci.sh passed
+exit 0
+Sat Nov 28 20:09:16 -03 2026
+
+## 82. ci-run-2-af.out: AF's close: the CI on 107b46d, the records' second push, both jobs green, 7 of 7 steps each; brought at AF2's start
+
+run: success on 107b46d7b055
+job tests (3.15): success; steps: success 7
+job tests (3.13): success; steps: success 7
+Sat Nov 28 20:20:57 -03 2026
