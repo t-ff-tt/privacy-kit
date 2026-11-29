@@ -218,7 +218,7 @@ TWO = {"outcome": "block", "findings": [{"types": ["cpf"], "place": "content", "
     pytest.param(block("content", 0, 3, "cpf", "phone"), TWO, True, id="grouping"),
     pytest.param(block("content", 0, 3, "cpf", "phone"), block("content", 0, 4, "cpf", "phone"), False, id="other-line"),
     pytest.param(block("content", 0, 3, "cpf", "phone"), block("content", 0, 3, "cpf"), False, id="a-type-missing"),
-    pytest.param(block("content", 0, 3, "cpf"), {"outcome": "review", "files": [0]}, False, id="other-outcome"),
+    pytest.param({"outcome": "pass"}, {"outcome": "review", "files": []}, False, id="other-outcome"),  # C4, rewritten in AF2: the outcome alone differs
     pytest.param({"outcome": "review", "files": [0]}, {"outcome": "review", "files": [1]}, False, id="review-files"),
     pytest.param(block("content", 0, 3, "cpf"), {"outcome": "block", "findings": block("content", 0, 3, "cpf")["findings"] + [
         {"types": ["email"], "place": "content", "file": 0, "line": 5}]}, False, id="one-more-finding"),

@@ -1,0 +1,21 @@
+# AF2: the launch of the agent that designs the one-time check's mutants (decision 86), from 2026-11-28 23:46:46, by date
+
+## The brief
+docs/method/briefs/af2-mutants.md, 8,190 bytes, sha256 2bee9e64bf52ff511e11bd26076788480626a33d17f1160849eedb58917535b0, with the owner's two swaps at the launch (each of the 39 a mutant of its own, `existing` as information only; the 39 run again on the final tree before the whole list); its paths, its sections and its 39 tests checked at its base, 6707d31, by the session notes' mutants_brief_check.py: 0 problems (notes-outputs, 9)
+
+## The expected cost, from the bytes its brief lists (the session notes' mutants_agent_cost.py: checker_ratio.py's line times the median of the checkers' measured ratios, decision 34, its note of 2026-11-25; the dollars at AF's code-review pass's rate, the same model)
+the bytes the brief lists: 330,508
+checkers: 12; the median of their ratios: 1.123
+by the line, 161,152 to 165,652 tokens; times the median, 180,980 to 186,034 tokens; the stop rule, 1.5 times that top: 279,051 tokens
+in dollars: 2.39 to 2.46 dollars (estimate); the stop, 3.69
+
+## The agent: one, Opus 5.5, effort high, passed explicitly; read only, in a throwaway worktree of 6707d31 outside the repository; the ceiling 45 minutes, by date
+The owner's /usage before the launch: the 5-hour window at 10% (it resets at 00:49), the week (all models) at 34%, the Fable week at 10%.
+
+## Its return: from its own transcript, by the session notes' designer_return.py, read at 00:05 by date; it ran from 23:46:46 for 1,070 s, by the task's notice
+calls: 43, by name: Bash 39, Read 3, the hand-back 1; the shell commands by their leading program: cd 37, grep 1, printf 1; five held a `>`, each inside Python's code (a comparison, a regular expression), and the worktree it read was clean after it (git status, ignored files included): a write, 0 (notes-outputs, 12)
+by type, at Opus 5.5's list prices: input 86; write_5m 291,760; write_1h 0; read 6,498,084; output 109,183 (tokens); 4.94 dollars, against the estimate's 2.39 to 2.46 and its stop's 3.69 (notes-outputs, 12)
+the task's notice: 305,452 tokens = 1.64 times the estimate's top, 186,034; the stop, 279,051: passed, by 26,401 tokens
+the context at its end: 291,762 tokens = 1.57 times the estimate's top
+why it passed: the estimate is the session checkers' line by the bytes a brief lists, and this agent did more than read: it checked each of its 39 excerpts and compiled each mutated text in memory, 38 programs whose outputs came back into its context, and it wrote 109,183 output tokens, where AF's checker wrote 29,935; the line had never been measured on such an agent, and it ended at its one pass, its return whole
+the return: one JSON list, 39 entries, each with a mutant: 2 declare a fall, 14 name an existing mutant as information only, 14 carry a doubt; checked on the working tree by check_designs.py before entering the list: each excerpt once, each mutated text compiling and naming nothing new, each id new, each case collected, 0 problems (notes-outputs, 11 and 13)

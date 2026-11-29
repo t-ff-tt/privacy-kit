@@ -1,0 +1,119 @@
+# AF2's red run: the new and changed tests on the code before AF2 (AF2's expectation, "The red run"; decision 86's rule)
+# Built by the session notes' red_record.py from the runs' outputs, masked by the notes' mask before any read; paths from the root
+
+## 1. The run, from Sun Nov 29 00:07:05 -03 2026 to Sun Nov 29 00:07:46 -03 2026, by `date`, on 6707d31's code (src/, tools/ and evaluation/ as 107b46d's), in a throwaway worktree
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE tests/test_af2_identity.py tests/test_af2_keys.py tests/test_af2_product.py tests/test_af2_harness.py tests/test_af2_red.py tests/test_af2_instrument.py tests/test_reader.py
+81 failed, 103 passed in 40.87s
+exit 1
+
+### The failures by reason (81 lines, 38 test functions)
+AssertionError: 81
+
+### By file
+tests/test_af2_harness.py: 7
+tests/test_af2_identity.py: 29
+tests/test_af2_instrument.py: 15
+tests/test_af2_keys.py: 22
+tests/test_af2_product.py: 1
+tests/test_af2_red.py: 7
+
+### Each failure, whole
+FAILED tests/test_af2_identity.py::test_a_name_ending_in_a_sign_git_strips_is_refused[U+0020] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_ending_in_a_sign_git_strips_is_refused[U+0009] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_ending_in_a_sign_git_strips_is_refused[U+003C] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_ending_in_a_sign_git_strips_is_refused[U+003E] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_ending_in_a_sign_git_strips_is_refused[U+0022] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_ending_in_a_sign_git_strips_is_refused[U+0027] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_ending_in_a_sign_git_strips_is_refused[U+002C] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_ending_in_a_sign_git_strips_is_refused[U+003A] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_ending_in_a_sign_git_strips_is_refused[U+003B] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_ending_in_a_sign_git_strips_is_refused[U+005C] - AssertionError
+FAILED tests/test_af2_identity.py::test_an_e_mail_ending_in_a_sign_git_strips_is_refused[U+0022] - AssertionError
+FAILED tests/test_af2_identity.py::test_an_e_mail_ending_in_a_sign_git_strips_is_refused[U+0027] - AssertionError
+FAILED tests/test_af2_identity.py::test_an_e_mail_ending_in_a_sign_git_strips_is_refused[U+002C] - AssertionError
+FAILED tests/test_af2_identity.py::test_an_e_mail_ending_in_a_sign_git_strips_is_refused[U+003A] - AssertionError
+FAILED tests/test_af2_identity.py::test_an_e_mail_ending_in_a_sign_git_strips_is_refused[U+003B] - AssertionError
+FAILED tests/test_af2_identity.py::test_an_e_mail_ending_in_a_sign_git_strips_is_refused[U+005C] - AssertionError
+FAILED tests/test_af2_identity.py::test_two_spaces_before_the_bracket_are_refused - AssertionError
+FAILED tests/test_af2_identity.py::test_the_kit_agrees_with_git_on_every_ascii_character - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_ending_in_a_no_break_space_is_read_as_git_records_it - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_the_commit_mode[no-break space] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_the_commit_mode[ideographic space] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_the_commit_mode[next line] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_as_a_trailer[no-break space] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_as_a_trailer[ideographic space] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_as_a_trailer[next line] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_the_push_mode[no-break space] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_the_push_mode[ideographic space] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_the_push_mode[next line] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_refused_line_prints_its_number_alone - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_quoted_in_code[api-key] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_quoted_in_code[x-api-key] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_quoted_in_code[X-API-Key] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_quoted_in_code[api.key] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_quoted_in_code[secret-key] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_quoted_in_code[secretKey] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_quoted_in_code[secret.key] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_quoted_in_code[aws-secret-access-key] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_quoted_in_code[awsSecretAccessKey] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_quoted_in_code[aws.secret.access.key] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_unquoted_in_a_configuration_file[api-key] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_unquoted_in_a_configuration_file[x-api-key] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_unquoted_in_a_configuration_file[X-API-Key] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_unquoted_in_a_configuration_file[api.key] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_unquoted_in_a_configuration_file[secret-key] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_unquoted_in_a_configuration_file[secretKey] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_unquoted_in_a_configuration_file[secret.key] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_unquoted_in_a_configuration_file[aws-secret-access-key] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_unquoted_in_a_configuration_file[awsSecretAccessKey] - AssertionError
+FAILED tests/test_af2_keys.py::test_each_new_spelling_unquoted_in_a_configuration_file[aws.secret.access.key] - AssertionError
+FAILED tests/test_af2_keys.py::test_a_command_line_flag_with_its_sign - AssertionError
+FAILED tests/test_af2_keys.py::test_a_translated_sentence_is_the_known_false_alarm - AssertionError
+FAILED tests/test_af2_product.py::test_the_message_mode_requires_the_list_the_repository_requires - AssertionError
+FAILED tests/test_af2_harness.py::test_the_commit_s_dates_are_the_fixed_one - AssertionError
+FAILED tests/test_af2_harness.py::test_the_reader_s_why_is_its_field_for_an_id_holding_a_colon - AssertionError
+FAILED tests/test_af2_harness.py::test_the_runner_s_why_is_its_field_for_an_id_holding_a_colon - AssertionError
+FAILED tests/test_af2_harness.py::test_an_outcome_the_runner_never_gives_is_named - AssertionError
+FAILED tests/test_af2_harness.py::test_a_result_with_no_outcome_is_named - AssertionError
+FAILED tests/test_af2_harness.py::test_the_files_run_refuses_an_exit_1_with_no_output - AssertionError
+FAILED tests/test_af2_harness.py::test_the_files_run_refuses_an_exit_1_that_says_clean - AssertionError
+FAILED tests/test_af2_red.py::test_a_missing_subcommand_s_exit_is_no_red - AssertionError
+FAILED tests/test_af2_red.py::test_a_reason_pytest_cut_is_no_red - AssertionError
+FAILED tests/test_af2_red.py::test_a_failure_line_with_no_reason_is_no_red - AssertionError
+FAILED tests/test_af2_red.py::test_another_class_is_no_red[ModuleNotFoundError] - AssertionError
+FAILED tests/test_af2_red.py::test_another_class_is_no_red[ImportError] - AssertionError
+FAILED tests/test_af2_red.py::test_another_class_is_no_red[AttributeError] - AssertionError
+FAILED tests/test_af2_red.py::test_another_class_is_no_red[FileNotFoundError] - AssertionError
+FAILED tests/test_af2_instrument.py::test_a_clock_s_test_in_a_class_is_confirmed - AssertionError
+FAILED tests/test_af2_instrument.py::test_a_clock_s_mark_written_as_a_call_is_confirmed - AssertionError
+FAILED tests/test_af2_instrument.py::test_the_unmutated_suite_past_its_limit_is_said_as_such - AssertionError
+FAILED tests/test_af2_instrument.py::test_the_runner_s_call_past_its_limit_survives_the_group_s_end[PermissionError] - AssertionError
+FAILED tests/test_af2_instrument.py::test_the_runner_s_call_past_its_limit_survives_the_group_s_end[ProcessLookupError] - AssertionError
+FAILED tests/test_af2_instrument.py::test_the_instrument_s_run_past_its_limit_survives_the_group_s_end[PermissionError] - AssertionError
+FAILED tests/test_af2_instrument.py::test_the_instrument_s_run_past_its_limit_survives_the_group_s_end[ProcessLookupError] - AssertionError
+FAILED tests/test_af2_instrument.py::test_the_root_edited_during_the_run_reaches_no_copy - AssertionError
+FAILED tests/test_af2_instrument.py::test_each_verdict_is_written_as_it_comes - AssertionError
+FAILED tests/test_af2_instrument.py::test_reasons_confirms_the_clock_at_a_declared_fall - AssertionError
+FAILED tests/test_af2_instrument.py::test_a_case_that_fails_alone_unmutated_kills_nothing - AssertionError
+FAILED tests/test_af2_instrument.py::test_reasons_says_the_case_fails_alone_unmutated - AssertionError
+FAILED tests/test_af2_instrument.py::test_a_door_one_folder_down_is_watched - AssertionError
+FAILED tests/test_af2_instrument.py::test_a_second_generic_except_in_a_door_s_function_is_named - AssertionError
+FAILED tests/test_af2_instrument.py::test_tests_are_read_when_the_list_targets_none_of_them - AssertionError
+
+## 2. The run, from Sun Nov 29 00:09:28 -03 2026 to Sun Nov 29 00:09:30 -03 2026, by `date`, on 6707d31's code (src/, tools/ and evaluation/ as 107b46d's), in a throwaway worktree
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE tests/test_af2_harness.py::test_the_commit_s_dates_are_the_fixed_one tests/test_af2_product.py::test_the_message_mode_requires_the_list_the_repository_requires tests/test_af2_instrument.py::test_a_child_s_door_is_noted_beside_its_own_traceback_and_pathlib
+1 failed, 2 passed in 2.26s
+exit 1
+
+### The failures by reason (1 lines, 1 test functions)
+AssertionError: 1
+
+### By file
+tests/test_af2_instrument.py: 1
+
+### Each failure, whole
+FAILED tests/test_af2_instrument.py::test_a_child_s_door_is_noted_beside_its_own_traceback_and_pathlib - AssertionError
+
+## 3. The expectation's rows against the runs, by the ids the tests' comments carry (red_record.py)
+no red, as expected: 33; red, as expected: 36; unchanged, not run: 11
+no mismatch
