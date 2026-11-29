@@ -1,6 +1,6 @@
 # P8's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-29, by `date`: sections 1 to 6 at 19:10, at P8's start; and 1 to 10 at 19:56, with decisions 99 to 103 and gitleaks' binary; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-29, by `date`: sections 1 to 6 at 19:10, at P8's start; 1 to 10 at 19:56, with decisions 99 to 103 and gitleaks' binary; and 1 to 13 at 20:06, with the expectation's size, projection and planted folders; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. previous-session-af2.out: step 0: AF2's session, its points (the Max week 33% to 39%, 6 points; the Fable week 10% to 10%, 0) and its tokens by type, raw and weighted, its main transcript and its three agents (previous_session_af2.py); the main transcripts meeting the window: AF2's and this session's first minutes; AF2's report, its cost; STATUS
 
@@ -267,3 +267,70 @@ tests: 47 files, 9,836 lines
 tools: 14 files, 3,764 lines
 the kit outside docs/: 94 files, 17,530 lines
 Sun Nov 29 19:50:49 -03 2026
+
+## 11. size-p8.out: P8's expectation: its size by piece (size_p8.py), A to F 605 to 1,226 lines (estimate), H 34 to 84 more, the plan's row 200 to 300 in its first unit, 1.5 times the top 1,839, with H 1,965; the expectation, decision 104
+
+Sun Nov 29 20:00:08 -03 2026
+A (the runner's item: a finding's file by its position; decision 102, (1)): 71 to 146 lines
+    code: evaluation/runner.py, one function for run and run_places: 15 to 40
+    tests: two files in one folder, two paths that print alike, a file with no line between, run and run_places: 50 to 100
+    mutants, 3: 6 to 6
+B (P5's R-06 and its class: the URL's password to its authority's last @): 48 to 104 lines
+    code: src/privacy_kit/rules.py, URL: 2 to 8
+    tests: an @ in the password, at its 2nd character and inside; in the query; in the fragment; a hostile line in time: 40 to 90
+    mutants, 3: 6 to 6
+C (the corpus measure's second run: R-07, R-08 and the secrets by a class of path; decision 100): 73 to 158 lines
+    code: personal.py GLUED (R-07), tools/corpus.py measure (R-08) and secrets by class: 20 to 50
+    tests: an E.164 number, a word branch's failed search, each class and its edges: 45 to 100
+    mutants, 4: 8 to 8
+D (the gitleaks side: evaluation/gitleaks.py, its configuration, tools/counts.py --gitleaks): 323 to 618 lines
+    code: the run, its flags, the report read back, the criterion, the places it does not read: 120 to 230
+    configuration: evaluation/gitleaks.toml, the default extended: 3 to 8
+    code: tools/counts.py, the gitleaks and the both-together lines: 30 to 70
+    tests: a fake gitleaks written at run time, the four axes of the criterion and of the places: 150 to 290
+    mutants, 10: 20 to 20
+E (the report checked to carry no value; PLAN.md, 8): 56 to 126 lines
+    code: each value and each run of 8 of its characters, in every field, Match included: 20 to 50
+    tests: a report holding a value, a part of one, in Match, none: 30 to 70
+    mutants, 3: 6 to 6
+F (the same kit by code: each table's sha256 of what it measured; decision 102, (4)): 34 to 74 lines
+    code: 15 to 35
+    tests: 15 to 35
+    mutants, 2: 4 to 4
+the pieces A to F: 605 to 1,226 lines (estimate)
+H (P7's C4, C5 and C8, only if the count fits; decision 102, (2)): 34 to 84 lines
+    code: 10 to 30
+    tests: C4 red first; C5 and C8 pinned: 20 to 50
+    mutants, 2: 4 to 4
+with H: 639 to 1,310 lines (estimate)
+the plan's row, its first unit: 200 to 300 lines; the top, 1,226, passes it by 926
+the ceiling, 1.5 times the top of A to F: 1,839 lines; with H's top: 1,965
+
+## 12. p8-projection-expectation.out: P8's expectation: the projection of P8 to P10 (p8_projection.py, AF2's method): 2.5 to 5.0 sessions (5.1 with H), the top on 2026-12-04 at the slowest day's pace, before 2026-12-05; the expectation, decision 104
+
+Sun Nov 29 20:00:42 -03 2026
+P6: 2,388 lines added outside docs/ (75cc3a1..51249b3), the code 673; the whole over the code 3.55; 1,194 lines a session
+P7: 2,566 lines added outside docs/ (cb836de..76a82dd), the code 789; the whole over the code 3.25; 1,283 lines a session
+AF: 2,133 lines added outside docs/ (551bfb6..018479e), the code 719; the whole over the code 2.97; 2,133 lines a session
+AF2: 1,662 lines added outside docs/ (107b46d..70cc6a0), the code 244; the whole over the code 6.81; 1,662 lines a session
+P9: the plan's 150 to 300 lines times 2.97 to 6.81: 445 to 2,043 lines
+P10: the plan's 200 to 400 lines times 2.97 to 6.81: 593 to 2,725 lines
+the pace, as AF2's projection measured it: 16 sessions over 7 days, 2.3 a day; the slowest day, 1
+P8 A to F, 605 to 1,226 lines: P8 0.5 to 1.0; P9 1.0 to 1.7; P10 1.0 to 2.3; P8 to P10, 2.5 to 5.0 sessions
+   at the slowest day's pace, 1.0 a day, the low, 2.5 sessions: 3 days, from 2026-11-29 to 2026-12-01
+   at the slowest day's pace, 1.0 a day, the top, 5.0 sessions: 6 days, from 2026-11-29 to 2026-12-04
+   at the mean pace, 2.3 a day, the low, 2.5 sessions: 2 days, from 2026-11-29 to 2026-11-30
+   at the mean pace, 2.3 a day, the top, 5.0 sessions: 3 days, from 2026-11-29 to 2026-12-01
+P8 with H, 639 to 1,310 lines: P8 0.5 to 1.1; P9 1.0 to 1.7; P10 1.0 to 2.3; P8 to P10, 2.5 to 5.1 sessions
+   at the slowest day's pace, 1.0 a day, the low, 2.5 sessions: 3 days, from 2026-11-29 to 2026-12-01
+   at the slowest day's pace, 1.0 a day, the top, 5.1 sessions: 6 days, from 2026-11-29 to 2026-12-04
+   at the mean pace, 2.3 a day, the low, 2.5 sessions: 2 days, from 2026-11-29 to 2026-11-30
+   at the mean pace, 2.3 a day, the top, 5.1 sessions: 3 days, from 2026-11-29 to 2026-12-01
+against decision 71's date, 2026-12-05
+
+## 13. planted-folders.out: P8's expectation, D-1: the planted set's 191 cases, 25 with two files, none with two files in one folder; the cases with a path finding by rule; the clean set's 26 files as one case, 2 folders holding more than one; the expectation
+
+Sun Nov 29 20:04:58 -03 2026
+planted cases: 191; files per case: {1: 166, 2: 25}; with more than one file: 25; with two files in one folder: 0
+cases with a path finding expected, by rule: {'bare_11_digits': 1, 'email': 1, 'env_file': 10, 'private_term': 3}
+clean files: 26, one case; folders holding more than one: 2
