@@ -15,10 +15,10 @@ import re
 from privacy_kit import lists
 
 FILE = ".privacy-kit/identities"
-LINE = re.compile(r"\S(?:[^<>\n]*\S)? +<[^<>\s]+>")
 TRAILER = re.compile(r"([A-Za-z0-9-]+)[ \t]*:[ \t]*(.*)")
 KEYS = {"signed-off-by", "co-authored-by"}
-DATED = re.compile(r"(.*) [0-9]+ [+-][0-9]{4}")
+STRIPPED = set(",:;<>\"\\'")  # Git strips these at a name's and an e-mail's ends, with every character up to the space
+TRIMMED = " \t\r\n"  # what Git trims of a trailer's value, its ASCII white space alone
 EXCEPTED = {"email", "private_term"}
 MISSING = ("kit: .privacy-kit/identities: missing: write one identity a line, Name <e-mail>, as Git records it; "
            "git var GIT_AUTHOR_IDENT shows yours")
@@ -26,6 +26,22 @@ MISSING = ("kit: .privacy-kit/identities: missing: write one identity a line, Na
 
 class Malformed(Exception):
     """A line of the list that is not an identity: its number, never its text."""
+
+
+def stripped(c):
+    """Whether Git strips a character at a name's or an e-mail's ends (its `crud`): up to the space, and the signs above."""
+    return ord(c) <= 32 or c in STRIPPED
+
+
+def recorded(text):
+    """The text as Git records a name or an e-mail (decision 85): what it strips taken off both ends, and `<`, `>` and the
+    line feed taken out of its middle, byte by byte as Git's own rule, a non-ASCII character kept."""
+    start, end = 0, len(text)
+    while start < end and stripped(text[start]):
+        start += 1
+    while end > start and stripped(text[end - 1]):
+        end -= 1
+    return "".join(c for c in text[start:end] if c not in "<>\n")
 
 
 def is_list(path):
@@ -40,8 +56,12 @@ def identity(line):
     line = line[:-1] if line.endswith("\r") else line
     if not line.strip() or line.lstrip().startswith("#"):
         return None
-    if not LINE.fullmatch(line):
-        raise ValueError
+    name, between, rest = line.rpartition(" <")
+    if not between or not rest.endswith(">"):
+        raise ValueError("shape")
+    email = rest[:-1]
+    if not name or recorded(name) != name or recorded(email) != email:
+        raise ValueError("recorded")  # Git would record it otherwise, so it never matches (decision 85)
     return line
 
 
@@ -55,8 +75,9 @@ def parse(data):
     for number, line in enumerate(text.split("\n"), 1):
         try:
             held = identity(line)
-        except ValueError:
-            raise Malformed(f"line {number} is not Name <e-mail>") from None
+        except ValueError as error:
+            raise Malformed(f"line {number} is not Name <e-mail>" if error.args == ("shape",)
+                            else f"line {number} is not as Git records it") from None
         if held is not None:
             found.add(held)
     return found
@@ -103,9 +124,11 @@ def excepted(hits, covered):
 
 
 def undated(ident):
-    """An identity as `git var` gives it, its date and zone dropped."""
-    found = DATED.fullmatch(ident.strip())
-    return found.group(1) if found else ident.strip()
+    """An identity as `git var` or an object gives it, its date and zone dropped by their position, after the last `>`
+    (decision 85): never by Python's own white space, which would take a name's no-break space."""
+    ident = ident.rstrip("\n")
+    end = ident.rfind(">")
+    return ident[:end + 1] if end >= 0 else ident
 
 
 def trailers(message, parsed):
@@ -119,10 +142,10 @@ def trailers(message, parsed):
         at += len(line) + 1
     found, unplaced, last = [], 0, len(lines)
     for item in reversed([TRAILER.fullmatch(line) for line in parsed if TRAILER.fullmatch(line)]):
-        key, value = item.group(1).lower(), item.group(2).strip()
+        key, value = item.group(1).lower(), item.group(2).strip(TRIMMED)
         for n in range(last - 1, -1, -1):
             line = TRAILER.fullmatch(lines[n])
-            if line and line.group(1).lower() == key and value.startswith(line.group(2).strip()):
+            if line and line.group(1).lower() == key and value.startswith(line.group(2).strip(TRIMMED)):
                 last = n
                 if key in KEYS:
                     begin = starts[n] + line.start(2)

@@ -36,10 +36,10 @@ def test_new_and_changed_tests_by_body_and_by_constant(tmp_path):  # NR1
                                                       ("tests/test_a.py", "test_reads")]
 
 
-def test_the_red_record_s_failures_by_function():  # NR2
+def test_the_red_record_s_failures_by_function():  # NR2, under decision 86's rule since AF2: an exit proves no red
     record = ("FAILED tests/test_a.py::test_changed - AssertionError\nERROR tests/test_a.py::test_new[one] - SystemExit\n"
-              "a line of something else\n")
-    assert sorted(tool().red(record)) == [("tests/test_a.py", "test_changed"), ("tests/test_a.py", "test_new")]
+              "FAILED tests/test_a.py::test_each[two] - AssertionError\na line of something else\n")
+    assert sorted(tool().red(record)) == [("tests/test_a.py", "test_changed"), ("tests/test_a.py", "test_each")]
 
 
 def test_a_test_with_no_red_and_no_mutant_fails_the_tool(tmp_path, capsys):  # NR3

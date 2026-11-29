@@ -1,6 +1,6 @@
 # AF2's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-28 and 29, by `date`: sections 1 to 5 at 22:55, at AF2's start; 1 to 8 at 23:20, with decisions 93 and 94 and the expectation read again; and 1 to 13 at 00:10 on the 29th, with decision 86's designer and the red; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-28 and 29, by `date`: sections 1 to 5 at 22:55, at AF2's start; 1 to 8 at 23:20, with decisions 93 and 94 and the expectation read again; 1 to 13 at 00:10 on the 29th, with decision 86's designer and the red; and 1 to 14 at 00:43, with the green; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-start-checks.out: step 0: the session checks on the pinned 1233c9e and the freeze b4382247 (session-checks.sh), all pass; the start record
 
@@ -334,3 +334,13 @@ entries with a mutant: 39; with none_because: 0; declaring a fall: 2; naming an 
 
 no problem
 entries 39; collected cases 39 of 39; problems 0
+
+## 14. suite-green-1.out: the green: the whole suite on the green tree, 1,318 passed, 00:32:39 to 00:42:10; the expectation's amendment of 00:42, the report
+
+Sun Nov 29 00:32:39 -03 2026
+............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................ [ 37%]
+............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................ [ 74%]
+..............................................................................................................................................................................................................................................................................................................................................                                                                                                                                                               [100%]
+1318 passed in 570.88s (0:09:30)
+exit 0
+Sun Nov 29 00:42:10 -03 2026

@@ -128,12 +128,6 @@ def test_the_list_is_read_from_the_index(repo, capsys):  # ID10
     assert run(capsys, "commit")[:2] == (0, ["kit: clean: 1 file"])
 
 
-def test_a_list_line_git_would_write_otherwise_never_matches(repo, capsys):  # ID16
-    listed(repo, IDENTITY.replace(" <", "  <"))
-    stage("a.txt", "one\n")
-    assert run(capsys, "commit")[:2] == (1, found("author: identity", "committer: identity"))
-
-
 def test_the_scan_mode_reads_no_identity(repo, capsys):  # ID18
     Path("a.txt").write_text("one\n")
     assert run(capsys, "scan", "a.txt") == (0, ["kit: clean: 1 file"], [])

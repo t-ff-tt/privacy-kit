@@ -14,14 +14,46 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BROAD = {"Exception", "BaseException"}
-DOORS = {("src/privacy_kit/cli.py", "main"): "the kit's root handler: the observer of `run` notes what reaches it",
-         ("src/privacy_kit/engine.py", "serve"): "the engine's failed search: the observer of `search` notes it"}
-OBSERVED = ("evaluation",)  # the folders whose every generic `except` the observer of tools/mutants.py notes (decision 89)
+DOORS = {("src/privacy_kit/cli.py", "main"): "run",  # the kit's root handler: the observer of `run` notes what reaches it
+         ("src/privacy_kit/engine.py", "serve"): "detect"}  # the engine's failed search: the observer of `search` notes it
+OBSERVED = ("evaluation",)  # the folders whose every generic `except`, at any depth, the observer of tools/mutants.py notes (decision 89)
+FOLDERS = ("tests", "src/privacy_kit", "tools", "evaluation")  # read by rule; the list's folders only add (AF2's item 15)
 
 
 def broad(source):
     """Each generic `except` of a module's source, as (its line, the function that holds it, or "<module>")."""
     return [(handler.lineno, function) for handler, function in handlers(source)]
+
+
+def calls(node, name):
+    """Whether a node's code calls a function of this name, by a name or as an attribute."""
+    return any(isinstance(n, ast.Call) and (getattr(n.func, "id", None) == name or getattr(n.func, "attr", None) == name)
+               for n in ast.walk(node))
+
+
+def watched(root):
+    """The handlers the instrument watches, as {(the file's name from the root, the handler's line)}: one function for the form
+    check and the observer (AF2's item 14). At each door of the kit, the one generic `except` whose `try` calls what the door's
+    observer wraps, never its whole function; in an observed folder, every generic `except` of every `.py`, at any depth."""
+    found = set()
+    for folder in OBSERVED:
+        for path in sorted((root / folder).rglob("*.py")):
+            found |= {(path.relative_to(root).as_posix(), handler.lineno) for handler, _ in handlers(path.read_text(encoding="utf-8"))}
+    for (name, function), call in DOORS.items():
+        if (root / name).is_file():
+            for node in ast.walk(ast.parse((root / name).read_text(encoding="utf-8"))):
+                if isinstance(node, ast.FunctionDef) and node.name == function:
+                    for tried in (n for n in ast.walk(node) if isinstance(n, ast.Try)):
+                        if any(calls(statement, call) for statement in tried.body):
+                            found |= {(name, h.lineno) for h in tried.handlers if generic(h)}
+    return found
+
+
+def generic(handler):
+    """Whether an `except` names no type, `Exception` or `BaseException`, alone or in a tuple."""
+    named = set() if handler.type is None else {n.id for n in ast.walk(handler.type) if isinstance(n, ast.Name)} | {
+        n.attr for n in ast.walk(handler.type) if isinstance(n, ast.Attribute)}
+    return handler.type is None or bool(BROAD & named)
 
 
 def handlers(source):
@@ -31,11 +63,8 @@ def handlers(source):
     def visit(node, function):
         for child in ast.iter_child_nodes(node):
             name = child.name if isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)) else function
-            if isinstance(child, ast.ExceptHandler):
-                named = set() if child.type is None else {n.id for n in ast.walk(child.type) if isinstance(n, ast.Name)} | {
-                    n.attr for n in ast.walk(child.type) if isinstance(n, ast.Attribute)}
-                if child.type is None or BROAD & named:
-                    found.append((child, function))
+            if isinstance(child, ast.ExceptHandler) and generic(child):
+                found.append((child, function))
             visit(child, name)
 
     visit(ast.parse(source), "<module>")
@@ -47,11 +76,13 @@ def main(argv=None):
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args(argv)
     listed = json.loads((args.root / "tools" / "mutants.json").read_text(encoding="utf-8"))
-    folders = sorted({str(Path(m["file"]).parent) for m in listed if m["file"].endswith(".py")})
-    files = sorted(path for folder in folders for path in (args.root / folder).glob("*.py"))
+    folders = sorted(set(FOLDERS) | {str(Path(m["file"]).parent) for m in listed if m["file"].endswith(".py")})
+    files = sorted({path for folder in folders
+                    for path in ((args.root / folder).rglob("*.py") if folder in OBSERVED else (args.root / folder).glob("*.py"))})
+    allowed = watched(args.root)
     lines = [f"{name}:{line}: {function}: a generic except" for path in files
              for name in [path.relative_to(args.root).as_posix()] for line, function in broad(path.read_text(encoding="utf-8"))
-             if (name, function) not in DOORS and not name.startswith(tuple(f"{folder}/" for folder in OBSERVED))]
+             if (name, line) not in allowed]
     print("\n".join(lines + [f"broad_except: {len(files)} files read; generic excepts: {len(lines)}"]))
     return 1 if lines else 0
 

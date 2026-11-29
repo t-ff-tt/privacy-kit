@@ -27,7 +27,8 @@ TOKENS = tuple(re.compile(EDGE + pattern) for pattern in (  # each vendor's pref
 TOKEN_MARKER = re.compile(r"(?i:example)|(.)\1{7}")  # a documentation marker, anywhere in the body
 KEYS = ("senha", "password", "passwd", "pwd", "token", "secret", "api_key", "apikey", "client_secret", "aws_secret_access_key",
         "secret_key")
-ASSIGNMENT = re.compile(r"(?<![\w.-])(?P<symbol>(?<=:))?(?P<kq>[\"']?)[\w.-]*?(?i:" + "|".join(KEYS) + r")(?P=kq)(?P<quoted_key>(?<=[\"']))?"
+SEPARATOR = "[-_.]?"  # between a compound key's words: `_`, `-`, `.` or nothing, once (decision 83)
+ASSIGNMENT = re.compile(r"(?<![\w.-])(?P<symbol>(?<=:))?(?P<kq>[\"']?)[\w.-]*?(?i:" + "|".join(key.replace("_", SEPARATOR) for key in KEYS) + r")(?P=kq)(?P<quoted_key>(?<=[\"']))?"
                         r"(?(quoted_key)\]?)"  # a key between quotes, then a ] right after it: an assignment by index (decision 64)
                         r"[ \t]*(?::=|[:=](?![=>])|(?(quoted_key)=>|(?(symbol)=>|(?!))))[ \t]*"  # => only after a quoted key or a symbol (decision 60)
                         r"(?:(?P<vq>[\"'])(?P<quoted>(?:(?!(?P=vq))[^\n])*)(?P=vq)|(?P<bare>[^\s\"']+))")

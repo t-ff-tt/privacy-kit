@@ -59,7 +59,9 @@ def run(cases, python=sys.executable, word_required=None):
     if done.returncode not in (0, 1, 3):
         raise RunnerError(f"the kit exited {done.returncode}")
     findings, reviews = [[] for _ in cases], [[] for _ in cases]
-    for line in done.stdout.decode("utf-8", "surrogateescape").split("\n")[:-2]:
+    lines = done.stdout.decode("utf-8", "surrogateescape").split("\n")
+    summary = lines[-2] if len(lines) >= 2 else None
+    for line in lines[:-2]:
         read = REVIEW.fullmatch(line) or FINDING.fullmatch(line)
         where = CASE.fullmatch(read.group("shown")) if read else None
         if where is None or int(where.group(1)) >= len(cases):
@@ -72,6 +74,8 @@ def run(cases, python=sys.executable, word_required=None):
             line_number = int(read.group("line")) if read.group("line") else None
             findings[n].append({"types": read.group("types").split(", "), "place": "content" if line_number else "path",
                                 "file": index, "line": line_number})
+    if not coherent(done.returncode, summary, sum(map(len, findings)), sum(map(len, reviews))):
+        raise RunnerError(INCOHERENT)  # an exit with no coherent summary is never pass, as in the places' run (AF2's item 16)
     return [{"outcome": "block", "findings": found} if found else {"outcome": "review", "files": reviewed} if reviewed
             else {"outcome": "pass"} for found, reviewed in zip(findings, reviews)]
 
@@ -93,6 +97,8 @@ SUMMARY = re.compile(r"kit: (?:clean: .+|blocked: (?P<found>[0-9]+) findings?(?:
 CASE_LIMIT = 120  # seconds for a case's kit calls together (decision 84): its three calls, each at most 2.3's 10 s plus the
 #                   engine child's start limit of 10 s, 60 s, twice
 ORDER = ("stopped", "harness time", "incoherent", "unread", "unread path", "time", "block", "review", "pass")  # decision 84
+MEASURED = ("block", "review", "pass")  # the kit's answers that are measured; every other outcome is named (AF2's item 13)
+INCOHERENT = "the kit's summary does not agree with its exit and its lines"
 
 
 def kit_flags(terms):
@@ -109,7 +115,10 @@ def kit(python, folder, env, branch, *args, given=None, limit=None):
     try:
         out, _ = child.communicate(given, timeout=limit)
     except subprocess.TimeoutExpired:
-        os.killpg(child.pid, signal.SIGKILL)
+        try:
+            os.killpg(child.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):  # the group already ended, its leader alone left, not reaped (macOS; AF2's item 8)
+            pass
         child.communicate()
         return None
     return child.returncode, out.decode("utf-8", "surrogateescape").split("\n")[:-1]
@@ -154,7 +163,7 @@ def prepared(n, case, work):
     except reader.BuildError as error:
         return {"outcome": "not_measured", "why": f"build: {error}"}
     except reader.Invalid as error:
-        return {"outcome": "not_measured", "why": f"interface: {str(error).split(': ', 1)[-1]}"}
+        return {"outcome": "not_measured", "why": f"interface: {error.field}"}
     except Exception:
         return {"outcome": "not_measured", "why": f"build: {step}"}
     return {"folder": folder, "env": env, "message": message, "terms": terms, "tag": tag,

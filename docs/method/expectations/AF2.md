@@ -181,6 +181,8 @@ The tables' rows, their axes and their `no red:` rows, by a script of this file 
 
 *Amended at 00:09, by `date`, at the red: DB1's first form put the shadowing modules beside the stand-in child, which runs with `-I` and so never has its own folder on its path; it passed on the code before. Its row now follows the generator's child, which puts its folder first on its path. And two `no red:` rows failed on the code before by my values, not by the code: AV11 reads the dates as Unix time (`%at %ct`), Git 2.54.0 writing a UTC date as `Z` in its strict ISO form; AM1's summary is `kit: review: 1 file`. Each runs again in the red's second record.*
 
+*Amended at 00:42, by `date`, at the green, the whole suite passing (1,318): four mutants of section G changed, each because its first form could not die at its case: a hook that drops the author's name alone leaves ID4's outsider off the list by its e-mail, so `hook-drops-author` drops both, and ID5 gets `author-read-as-committer`; counting files by commit gives WR18 51 against 51, so `repository-files-by-path`, and HR1's `history-summary-pairs` counts the files as the commits, 3 against 5. Four tests changed after the red, each run again on the code before (`docs/method/AF2/red.txt`, its runs 3 to 5): AK7 reads a headers' dict, its value quoted, since `authorization` among the keys cannot reach the command line's `Bearer`, 6 characters; AV6 and AV9 each carry the fields that leave its own check the only one that refuses; NR2 under section H's rule. `tests/test_identities.py::test_a_list_line_git_would_write_otherwise_never_matches` (ID16) deleted, its replacement AI1 to AI3. DR6's and DR7's fixtures (`tests/test_af_forms.py`): a door's `try` calls what its observer wraps (item 14). `reader-same-ignores-outcome` is new: the list held no such mutant. And 18 older mutants whose excerpts the green moved (of `tools/mutants.py`, `tools/broad_except.py`, `src/privacy_kit/identities.py`, `src/privacy_kit/rules.py` and `evaluation/runner.py`), each rewritten to the same mutation on the new code, the whole list's excerpts checked by script.*
+
 *The order of the work (decision 92): the red of every row at once; then the green item by item, in the inner order: G, D, I; J; 5, 13, 16; H's rule; K and 18; the instrument's items; each closed by its rows before the next; past the ceiling, the scope changes from that order's end.*
 
 ## The mutants
@@ -202,8 +204,8 @@ Each switches off or swaps one rule and names the case that kills it, each kille
 | `terms-content-off` | the terms' rule gives no hit in a content | PT1 |
 | `terms-path-off` | no hit in a path | PT2 |
 | `terms-message-off` | the message mode's engine without the terms' rule | PT3 |
-| `hook-drops-author-name` | the hook drops Git's author's name (`install.py`, line 26) | ID4 |
-| `hook-drops-author-email` | the hook drops Git's author's e-mail | ID5 |
+| `hook-drops-author` | the hook drops Git's author's name and e-mail (`install.py`, its `exec` line) | ID4 |
+| `author-read-as-committer` | the commit mode reads the committer's identity for the author's | ID5 |
 | `child-stdout-shown` | the engine's child keeps its standard output | G13 |
 | `password-span-whole` | the password's hit spans the key, the sign and the value | AS1 |
 | `url-span-whole` | the URL's hit spans the whole URL | AS2 |
@@ -211,8 +213,8 @@ Each switches off or swaps one rule and names the case that kills it, each kille
 | `history-pairs-twice` | the set of pairs taken out (`cli.py`, line 431) | AR1 |
 | `repository-identities-optional` | no identities list read as an empty one | WR17 |
 | `repository-required-wins` | the whole-repository mode's flag loses to `required` | WR12 |
-| `repository-files-by-pair` | the summary counts files by pair | WR18 |
-| `history-summary-pairs` | the summary counts the pairs brought otherwise | HR1 |
+| `repository-files-by-path` | the summary counts files by path | WR18 |
+| `history-summary-pairs` | the summary counts the files as the commits | HR1 |
 | `no-red-any-reason` | any reason makes a red | AN1 |
 | `no-red-cut-reason` | a cut reason makes a red | AN2 |
 | `no-red-no-reason` | a line with no reason makes a red | AN2b |

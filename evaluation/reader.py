@@ -37,7 +37,12 @@ class ReaderError(Exception):
 
 
 class Invalid(Exception):
-    """A case that breaks the interface, with the field, never the value."""
+    """A case that breaks the interface, with the field, never the value; the field is its own attribute, so that a why is never
+    cut from the message, where an id may hold ": " (AF2's item 5)."""
+
+    def __init__(self, case_id, field):
+        super().__init__(f"{case_id}: {field}")
+        self.field = field
 
 
 class NotFaithful(Exception):
@@ -84,7 +89,7 @@ def load(folder, wrapper=()):
             try:
                 validate(case_id, item["case"])
             except Invalid as error:
-                cases.append({"id": case_id, "not_measured": f"interface: {str(error).split(': ', 1)[-1]}"})
+                cases.append({"id": case_id, "not_measured": f"interface: {error.field}"})
                 continue
             cases.append(normalize(item["case"]))
     return seed, cases
@@ -120,7 +125,7 @@ def validate(case_id, raw):
     """The brief's interface, key by key; Invalid names the field that breaks it."""
     def check(holds, where):
         if not holds:
-            raise Invalid(f"{case_id}: {where}")
+            raise Invalid(case_id, where)
     check(isinstance(raw, dict) and set(raw) == KEYS, "its keys are not the interface's")
     check(raw["id"] == case_id, "its id is not its own")
     check(isinstance(raw["rule"], str) and raw["rule"] in RULES, "rule")  # its type before a set holds it
@@ -253,7 +258,7 @@ def build(case, folder):
     files = [(entry["path"].reveal(), entry["data"].reveal()) for entry in case["files"]]
     for n, (path, _) in enumerate(files):
         if not safe(path):
-            raise Invalid(f"{case.get('id', '?')}: files[{n}].path")
+            raise Invalid(case.get("id", "?"), f"files[{n}].path")
     if IDENTITIES not in {path for path, _ in files}:
         files.append((IDENTITIES, (DEFAULT_IDENTITY + "\n").encode()))
     raws = [encoded(path, "path") for path, _ in files]

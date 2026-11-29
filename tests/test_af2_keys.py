@@ -93,9 +93,9 @@ def test_a_translated_sentence_is_the_known_false_alarm(here, capsys):  # AK6: p
     assert scan(capsys, "locales/en.yaml", f"{spelled(NEW, 'api-key')}: {chr(34)}{sentence}{chr(34)}\n") == found("locales/en.yaml")
 
 
-def test_an_authorization_header_s_token_passes(here, capsys):  # AK7: PLAN.md, 6
-    header = "Author" + "ization: Bearer "
-    assert scan(capsys, "call.sh", f"curl -H {chr(39)}{header}{value('AK7', 32).reveal()}{chr(39)} host.test\n") == CLEAN
+def test_an_authorization_header_s_token_passes(here, capsys):  # AK7: PLAN.md, 6, a headers' dict, its token quoted
+    q, key = chr(34), "Author" + "ization"
+    assert scan(capsys, "call.py", f"headers = {{{q}{key}{q}: {q}Bearer {value('AK7', 32).reveal()}{q}}}\n") == CLEAN
 
 
 HOSTILE = {"underscore": "_", "hyphen": "-", "dot": ".", "x": "x", "asterisk": "*", "space": " "}

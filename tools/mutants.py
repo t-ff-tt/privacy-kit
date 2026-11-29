@@ -44,7 +44,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from tools.broad_except import OBSERVED, handlers  # noqa: E402  the form check's own finding of a door (decision 89)
+from tools.broad_except import OBSERVED, handlers, watched  # noqa: E402  the form check's own finding of a door (decision 89)
 
 OWN_CONFIG = ".privacy-kit/"  # the repository's own configuration, with the owner's identity: no file of the kit's (P6, F11)
 OWN_ASSERTION = "at an assertion of its own case"
@@ -55,9 +55,12 @@ ASSERTIONS = ("AssertionError", "Failed")  # a test's own assertion, or pytest.f
 FAILURE = re.compile(r"(\S+\.py):\d+: ([\w.]+).*")  # a line traceback's line: its file, then its class, by its module
 REPORTED = re.compile(r"(\d+) (failed|errors?)\b")  # pytest's summary line: the failures and the errors it reports
 DOOR = "door: "  # a note of an exception that a door of an observed folder turned into a value (decision 89)
-DOOR_NOTE = ('(lambda error, tb=__import__("traceback"), path=__import__("pathlib").Path: open({notes!r}, "a").write('
-             '{door!r} + type(error).__name__ + " at " + (path(tb.extract_tb(error.__traceback__)[-1].filename).stem + "." + '
-             'tb.extract_tb(error.__traceback__)[-1].name if error.__traceback__ else "?") + "\\n"))(__import__("sys").exc_info()[1])')
+DOOR_NOTE = ('(lambda error, box=[None]: (box.__setitem__(0, error.__traceback__), [box.__setitem__(0, box[0].tb_next) for _ in '
+             'iter(lambda: box[0] is not None and box[0].tb_next is not None, False)], open({notes!r}, "a").write({door!r} + '
+             'type(error).__name__ + " at " + (box[0].tb_frame.f_code.co_filename.rsplit("/", 1)[-1].removesuffix(".py") + "." + '
+             'box[0].tb_frame.f_code.co_name if box[0] is not None else "?") + "\\n")))(__import__("sys").exc_info()[1])')
+# The note walks the traceback with builtins alone, so that a child that puts its own folder first on its path never imports
+# that folder's traceback or pathlib (AF2's item 17).
 COMPOUND = (ast.If, ast.For, ast.AsyncFor, ast.While, ast.With, ast.AsyncWith, ast.Try, ast.TryStar, ast.Match,
             ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)  # a statement no note can be joined to by a semicolon
 OBSERVERS = {  # appended to a throwaway copy alone, after the mutant: the kit never holds them
@@ -133,7 +136,10 @@ def limited(command, cwd, env, limit):
         out, _ = child.communicate(timeout=limit)
         return child.returncode, out
     except subprocess.TimeoutExpired:
-        os.killpg(child.pid, signal.SIGKILL)
+        try:
+            os.killpg(child.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):  # the group already ended, its leader alone left, not reaped (macOS; AF2's item 8)
+            pass
         child.communicate()
         return None, ""
 
@@ -154,17 +160,21 @@ def observe(copy):
             with open(copy / name, "a") as handle:
                 handle.write(text)
     note = DOOR_NOTE.format(notes=str(copy / NOTES), door=DOOR).encode()
-    for folder in OBSERVED:
-        for path in sorted((copy / folder).glob("*.py")):
-            lines = path.read_bytes().split(b"\n")
-            firsts = [handler.body[0] for handler, _ in handlers(path.read_text())]
-            for first in sorted(firsts, key=lambda node: (node.lineno, node.col_offset), reverse=True):
-                row, col = first.lineno - 1, first.col_offset
-                if isinstance(first, COMPOUND):
-                    lines.insert(row, lines[row][:col] + note)
-                else:
-                    lines[row] = lines[row][:col] + note + b"; " + lines[row][col:]
-            path.write_bytes(b"\n".join(lines))
+    marked = {}
+    for name, line in watched(copy):  # the form check's own return, one function (AF2's item 14)
+        if name.startswith(tuple(f"{folder}/" for folder in OBSERVED)):
+            marked.setdefault(name, set()).add(line)
+    for name, rows in sorted(marked.items()):
+        path = copy / name
+        lines = path.read_bytes().split(b"\n")
+        firsts = [handler.body[0] for handler, _ in handlers(path.read_text()) if handler.lineno in rows]
+        for first in sorted(firsts, key=lambda node: (node.lineno, node.col_offset), reverse=True):
+            row, col = first.lineno - 1, first.col_offset
+            if isinstance(first, COMPOUND):
+                lines.insert(row, lines[row][:col] + note)
+            else:
+                lines[row] = lines[row][:col] + note + b"; " + lines[row][col:]
+        path.write_bytes(b"\n".join(lines))
 
 
 def unbound(source, name):
@@ -201,20 +211,28 @@ def where(path, copy):
     return path.replace(f"{copy}/", "") if path.startswith(f"{copy}/") else Path(path).name
 
 
+BASELINES = {}  # each case's run alone, with no mutant, once a run of the instrument (AF2's item 12)
+
+
 def unmutated(root, case, limit):
-    """The same case's run in an observed copy with no mutant: the baseline of its notes and its failure lines."""
-    with tempfile.TemporaryDirectory() as folder:
-        copy = Path(folder).resolve()
-        copy_repository(root, copy)
-        observe(copy)
-        return trial(copy, case, limit)
+    """The same case's run alone in an observed copy with no mutant: the baseline of its exit, its notes and its failure lines;
+    one run for each case, kept for the run."""
+    if (root, case) not in BASELINES:
+        with tempfile.TemporaryDirectory() as folder:
+            copy = Path(folder).resolve()
+            copy_repository(root, copy)
+            observe(copy)
+            BASELINES[root, case] = trial(copy, case, limit)
+    return BASELINES[root, case]
 
 
-def judgement(root, mutant, code, failures, notes, reported, limit):
+def judgement(root, mutant, code, failures, notes, reported, limit, copy):
     """Why a case's exit 1 is no kill, or None, the one rule for every reading of a run, the verdict's and --reasons' (decision
-    89): pytest reported no failure, or one it reported was not read (an error, or a crash line in no file's form); a failure
-    line that is no assertion of its own test file, or a note, that the unmutated run does not give and the mutant does not
-    declare; or a declared death that did not happen."""
+    89): pytest reported no failure, or one it reported was not read (an error, or a crash line in no file's form); the same
+    case, alone and with no mutant, does not pass (AF2's item 12); a failure line that is no assertion of its own test file, or
+    a note, that the unmutated run does not give and the mutant does not declare; a declared death that did not happen; or, at a
+    clock's test, the unmutated case not passing right after, in the same copy (decision 88; inside this one rule, AF2's
+    item 11)."""
     failed, errors = reported
     if not failed + errors:
         return "exit 1 with no failure reported"
@@ -223,8 +241,10 @@ def judgement(root, mutant, code, failures, notes, reported, limit):
     own = mutant["kills"].split("::")[0]
     stray = [f for f in failures if not (f[0] == own and f[1] in ASSERTIONS)]
     declared = set(mutant.get("declared") or [])
+    base_code, base_failures, base_notes, _ = unmutated(root, mutant["kills"], limit)
+    if base_code != 0:
+        return "its case fails unmutated, alone"
     if stray or notes:
-        _, base_failures, base_notes, _ = unmutated(root, mutant["kills"], limit)
         new = [f for f in stray if f not in base_failures]
         undeclared = [f for f in new if f"{f[1]} at {f[0]}" not in declared]
         if undeclared:
@@ -235,6 +255,8 @@ def judgement(root, mutant, code, failures, notes, reported, limit):
         return f"a door made it a value: {note[len(DOOR):]}" if note.startswith(DOOR) else f"the kit stopped: {note}"
     if declared - notes:
         return "a declared death did not happen"
+    if clock(root, mutant["kills"]) and not confirmed(root, copy, mutant, limit):
+        return "the clock"
     return None
 
 
@@ -260,6 +282,12 @@ def own_files(root):
     return [name for name in names if name and name != LISTED and not name.startswith(OWN_CONFIG) and (root / name).is_file()]
 
 
+def still_copy(root, still):
+    """The run's still tree (AF2's item 9): the kit's own files copied once, at the start, from the root; every copy of the run
+    is taken from it, so that an edit of the root while the run goes on reaches none."""
+    copy_repository(root, still)
+
+
 def copy_repository(root, copy):
     """The kit's own files copied into a folder, and their list beside them (decision 77)."""
     names = own_files(root)
@@ -269,16 +297,23 @@ def copy_repository(root, copy):
     (copy / LISTED).write_text("\0".join(names))
 
 
-def clock(copy, case):
-    """Whether a case's test is marked `clock` (decision 88): a test that fails by the machine's time."""
-    path, _, name = case.partition("::")
-    name = name.split("[")[0]
-    try:
-        tree = ast.parse((copy / path).read_text())
-    except (OSError, SyntaxError):
-        return False
-    return any(isinstance(node, ast.FunctionDef) and node.name == name and any(
-        isinstance(d, ast.Attribute) and d.attr == "clock" for d in node.decorator_list) for node in ast.walk(tree))
+CLOCKED = {}  # each root's tests marked `clock`, by pytest's own collection, read once (AF2's item 6)
+
+
+def clocked(root):
+    """The ids of the tests marked `clock` (decision 88) in a root, as pytest's own collection selects them, `-m clock`: one
+    source, so that a test in a class and a mark written as a call are read as pytest reads them."""
+    if root not in CLOCKED:
+        with tempfile.TemporaryDirectory() as cache, tempfile.TemporaryDirectory() as home:
+            _, out = limited([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--collect-only", "-m", "clock"], root,
+                             environment(cache, home), LIMITS["suite"])
+        CLOCKED[root] = {line.strip() for line in (out or "").splitlines() if "::" in line}
+    return CLOCKED[root]
+
+
+def clock(root, case):
+    """Whether a case is a test that fails by the machine's time: its id, or its parameters' ids, among the clock's."""
+    return any(found == case or found.startswith((case + "[", case + "::")) for found in clocked(root))
 
 
 def confirmed(root, copy, mutant, limit):
@@ -322,10 +357,8 @@ def verdict(root, mutant, limits=LIMITS):
         if code is None:
             return "error (past its limit)"
         if code == 1:
-            why = judgement(root, mutant, code, failures, notes, reported, limits["case"])
-            if why:
-                return f"error ({why})"
-            return "killed" if not clock(copy, mutant["kills"]) or confirmed(root, copy, mutant, limits["case"]) else "error (the clock)"
+            why = judgement(root, mutant, code, failures, notes, reported, limits["case"], copy)
+            return f"error ({why})" if why else "killed"
         if code != 0:
             return f"error (its case exited {code})"
         suite = pytest(copy, limit=limits["suite"])
@@ -346,12 +379,10 @@ def reason(root, mutant, limits=LIMITS):
         if code is None:
             return "not at its own assertion (past its limit)"
         own = mutant["kills"].split("::")[0]
-        why = judgement(root, mutant, code, failures, notes, reported, limits["case"]) if code == 1 else None
+        why = judgement(root, mutant, code, failures, notes, reported, limits["case"], copy) if code == 1 else None
         at_own = code == 1 and not why and all(f[0] == own and f[1] in ASSERTIONS for f in failures)  # judged as the verdict
-        if at_own and clock(copy, mutant["kills"]) and not confirmed(root, copy, mutant, limits["case"]):
-            why = "the clock"
     if why and why.startswith(("the kit stopped", "a door made", "a declared death", "the clock", "a failure pytest",
-                               "exit 1 with")):
+                               "exit 1 with", "its case fails")):
         return f"not at its own assertion ({why})"
     if code == 1 and not why and not at_own:  # its falls, each declared (decision 88), every failure read (decision 89)
         return DECLARED_FALL
@@ -377,22 +408,31 @@ def main(argv=None):
     if not chosen:
         print("no mutant to run: an empty list is a failure")
         return 1
-    with tempfile.TemporaryDirectory() as folder:
+    with tempfile.TemporaryDirectory() as still_folder, tempfile.TemporaryDirectory() as folder:
+        still = Path(still_folder).resolve()
+        still_copy(args.root, still)  # the tree still by construction: every copy, baseline and confirmation from it (AF2's item 9)
         copy = Path(folder)
-        copy_repository(args.root, copy)
+        copy_repository(still, copy)
         observe(copy)  # the first check runs observed, the same form as every run it judges
-        if pytest(copy, limit=limits["suite"]) != 0:
+        first = pytest(copy, limit=limits["suite"])
+        if first is None:
+            print("the suite ran past its limit unmutated: no mutant can be judged")
+            return 1
+        if first != 0:
             print("the suite fails unmutated: no mutant can be judged")
             return 1
-        if args.reasons:
-            results = [(m["id"], reason(args.root, m, limits)) for m in chosen]
-            fine = sum(result in (OWN_ASSERTION, DECLARED_FALL) for _, result in results)
-            print("\n".join([f"{name}: {result}" for name, result in results] +
-                            [f"mutants: {len(results)}; each at an assertion of its own case: {fine}"]))
-            return 0 if fine == len(results) else 1
-        results = [(m["id"], verdict(args.root, m, limits)) for m in chosen]
-    killed = sum(result == "killed" for _, result in results)
-    print("\n".join([f"{name}: {result}" for name, result in results] + [f"mutants: {len(results)}; killed by their case: {killed}"]))
+        judge = reason if args.reasons else verdict
+        results = []
+        for m in chosen:  # each verdict written as it comes, so that a run stopped midway keeps what it judged (AF2's item 9)
+            result = judge(still, m, limits)
+            results.append(result)
+            print(f"{m['id']}: {result}", flush=True)
+    if args.reasons:
+        fine = sum(result in (OWN_ASSERTION, DECLARED_FALL) for result in results)
+        print(f"mutants: {len(results)}; each at an assertion of its own case: {fine}")
+        return 0 if fine == len(results) else 1
+    killed = sum(result == "killed" for result in results)
+    print(f"mutants: {len(results)}; killed by their case: {killed}")
     return 0 if killed == len(results) else 1
 
 

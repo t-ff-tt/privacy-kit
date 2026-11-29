@@ -29,10 +29,12 @@ def named():
     pytest.param(change(tag={"name": "v1", "tagger": WHO, "message": 1}), "tag", id="AV3-tag-value-no-string"),
     pytest.param(change(expected__with_word={"outcome": "review", "paths": []}), "expected.with_word", id="AV4-review-no-path"),
     pytest.param(change(expected__with_word={"outcome": "pass", "paths": ["a.md"]}), "expected.with_word", id="AV5-pass-extra-key"),
-    pytest.param(change(expected__with_word={"outcome": "stop"}), "expected.with_word", id="AV6-unknown-outcome"),
+    pytest.param(change(expected__with_word={"outcome": "stop", "findings": [
+        {"types": ["cpf"], "place": "content", "path": "a.md", "line": 1}]}), "expected.with_word", id="AV6-unknown-outcome"),
     pytest.param(change(**{FINDING + "__note": "x"}), "expected.without_word.findings[0]", id="AV7-finding-extra-key"),
     pytest.param(change(**{FINDING + "__types": []}), "expected.without_word.findings[0]", id="AV8-empty-types"),
-    pytest.param(change(**{FINDING + "__place": "body"}), "expected.without_word.findings[0]", id="AV9-unknown-place"),
+    pytest.param(change(**{FINDING + "__place": "body", FINDING + "__path": None, FINDING + "__line": None}),
+                 "expected.without_word.findings[0]", id="AV9-unknown-place"),
 ])
 def test_validate_refuses_each_field_with_no_case_before(edit, where):  # AV1 to AV9
     raw = edit(copy.deepcopy(raw_case()))

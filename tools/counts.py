@@ -59,15 +59,17 @@ def plural(count, word):
     return f"{count} {word}{'' if count == 1 else 's'}"
 
 
-CLASSES = ("stopped", "harness time", "incoherent", "unread", "unread path", "time")  # the kit's answers of decision 84
-
-
 def unmeasured(got):
     """Why a case's outcome was not measured, or None: one rule for the planted cases, the other cases and the clean set
-    (decision 89): an outcome decided without the kit, with its why, or one of the kit's answers of decision 84, by its class."""
-    if got.get("outcome") == "not_measured":
+    (decision 89): an outcome decided without the kit, with its why; measured, only the runner's own three, read from it (AF2's
+    item 13); any other outcome, or none, named."""
+    from evaluation.runner import MEASURED
+    outcome = got.get("outcome")
+    if outcome == "not_measured":
         return got["why"]
-    return got.get("outcome") if got.get("outcome") in CLASSES else None
+    if outcome is None:
+        return "no outcome"
+    return None if outcome in MEASURED else outcome
 
 
 def kit_report(built, outcomes, made, clean_outcome, branch="without_word"):

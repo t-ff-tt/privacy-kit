@@ -117,3 +117,21 @@ FAILED tests/test_af2_instrument.py::test_a_child_s_door_is_noted_beside_its_own
 ## 3. The expectation's rows against the runs, by the ids the tests' comments carry (red_record.py)
 no red, as expected: 33; red, as expected: 36; unchanged, not run: 11
 no mismatch
+
+## 4. The runs after the red, each a test changed at the green, on the same code before (the expectation's amendment of 00:42)
+
+### Run 3: AK7 rewritten at I's green (a headers' dict, its value quoted), from Sun Nov 29 00:19:01 -03 2026 to Sun Nov 29 00:19:01 -03 2026, by `date`
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE tests/test_af2_keys.py::test_an_authorization_header_s_token_passes
+1 passed in 0.17s
+exit 0
+
+### Run 4: AV6 and AV9 rewritten at J's green, from Sun Nov 29 00:23:41 -03 2026 to Sun Nov 29 00:23:41 -03 2026, by `date`
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE tests/test_af2_harness.py::test_validate_refuses_each_field_with_no_case_before[AV6-unknown-outcome] tests/test_af2_harness.py::test_validate_refuses_each_field_with_no_case_before[AV9-unknown-place]
+2 passed in 0.09s
+exit 0
+
+### Run 5: NR2 under section H's rule, from Sun Nov 29 00:25:08 -03 2026 to Sun Nov 29 00:25:09 -03 2026, by `date`
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE tests/test_no_red.py::test_the_red_record_s_failures_by_function
+1 failed in 0.11s
+exit 1
+FAILED tests/test_no_red.py::test_the_red_record_s_failures_by_function - AssertionError

@@ -19,7 +19,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FAILED = re.compile(r"(?:FAILED|ERROR) (tests/[^\s:]+\.py)::([A-Za-z0-9_]+)")
+FAILED = re.compile(r"^(?:FAILED|ERROR) (tests/[^\s:]+\.py)::([A-Za-z0-9_]+)(?:\[[^\]]*\])?(?: - (?P<reason>.*))?$", re.M)
+ASSERTION = re.compile(r"AssertionError(?::.*)?")  # the class whole: no other class, and no reason pytest cut, is a red (decision 86)
 
 
 def functions(folder):
@@ -61,8 +62,11 @@ def touched(root, base, head=None):
 
 
 def red(record):
-    """The test functions that failed in a red record."""
-    return {(m.group(1), m.group(2)) for m in FAILED.finditer(record)}
+    """The test functions that failed at their assertion in a red record: a line whose reason is `AssertionError`, whole; a
+    line with no reason, a cut one or another class proves nothing (decision 86), its test then needing a mutant. A
+    parametrized test counts by its function (decision 78)."""
+    return {(m.group(1), m.group(2)) for m in FAILED.finditer(record)
+            if m.group("reason") is not None and ASSERTION.fullmatch(m.group("reason").rstrip())}
 
 
 def main(argv=None):

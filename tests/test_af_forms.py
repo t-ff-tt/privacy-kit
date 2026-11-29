@@ -75,6 +75,7 @@ def test_the_helper_reads_its_types_only_when_an_exception_comes():  # AH3
 # decision 89: the form check reads every folder the mutants' list targets; a generic except passes only at a watched door
 
 GENERIC = "def {}():\n    try:\n        pass\n    except Exception:\n        pass\n"
+DOOR = "def {}():\n    try:\n        {}()\n    except Exception:\n        pass\n"  # a door's try calls what its observer wraps (AF2's item 14)
 
 
 def project(root, files, targets):
@@ -94,14 +95,14 @@ def test_a_generic_except_in_tools_is_named(tmp_path, capsys):  # DR5: tools/, w
 
 
 def test_a_generic_except_in_the_kit_outside_its_two_doors_is_named(tmp_path, capsys):  # DR6
-    root = project(tmp_path, {"src/privacy_kit/cli.py": GENERIC.format("main"), "src/privacy_kit/other.py": GENERIC.format("g")},
+    root = project(tmp_path, {"src/privacy_kit/cli.py": DOOR.format("main", "run"), "src/privacy_kit/other.py": GENERIC.format("g")},
                    ["src/privacy_kit/cli.py"])
     assert (form().main(["--root", str(root)]), capsys.readouterr().out.splitlines()) == (
         1, ["src/privacy_kit/other.py:4: g: a generic except", "broad_except: 2 files read; generic excepts: 1"])
 
 
 def test_the_kit_s_two_doors_and_evaluation_s_are_not_named(tmp_path, capsys):  # DR7: each watched by the observer
-    root = project(tmp_path, {"src/privacy_kit/cli.py": GENERIC.format("main"), "src/privacy_kit/engine.py": GENERIC.format("serve"),
+    root = project(tmp_path, {"src/privacy_kit/cli.py": DOOR.format("main", "run"), "src/privacy_kit/engine.py": DOOR.format("serve", "detect"),
                               "evaluation/x.py": GENERIC.format("h")}, ["src/privacy_kit/cli.py", "evaluation/x.py"])
     code = form().main(["--root", str(root)])
     named = [line for line in capsys.readouterr().out.splitlines() if line.endswith("a generic except")]
