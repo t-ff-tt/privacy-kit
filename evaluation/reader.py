@@ -41,8 +41,11 @@ class Invalid(Exception):
     cut from the message, where an id may hold ": " (AF2's item 5)."""
 
     def __init__(self, case_id, field):
-        super().__init__(f"{case_id}: {field}")
-        self.field = field
+        super().__init__(case_id, field)  # both kept, so that copy and pickle rebuild it (decision 96)
+        self.case_id, self.field = case_id, field
+
+    def __str__(self):
+        return f"{self.case_id}: {self.field}"
 
 
 class NotFaithful(Exception):

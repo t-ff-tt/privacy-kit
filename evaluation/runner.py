@@ -94,6 +94,7 @@ TIME = re.compile(r".*: review: its (?:path's )?search (?:passed [0-9.]+ s|faile
 OTHER_REVIEW = re.compile(r"(?:message|tag .+?|ref .+?): review: .*")  # a review of no file: a message's, a tag's, a name's
 SUMMARY = re.compile(r"kit: (?:clean: .+|blocked: (?P<found>[0-9]+) findings?(?:; (?P<also>[0-9]+) (?:files?|places?) in review)?"
                      r"|review: (?P<reviewed>[0-9]+) (?:files?|places?))")  # summary() and told(), in src/privacy_kit/cli.py
+GRACE = 2.0  # seconds a call past its limit waits for its pipe once its group is ended, or its child killed (decision 96)
 CASE_LIMIT = 120  # seconds for a case's kit calls together (decision 84): its three calls, each at most 2.3's 10 s plus the
 #                   engine child's start limit of 10 s, 60 s, twice
 ORDER = ("stopped", "harness time", "incoherent", "unread", "unread path", "time", "block", "review", "pass")  # decision 84
@@ -118,8 +119,11 @@ def kit(python, folder, env, branch, *args, given=None, limit=None):
         try:
             os.killpg(child.pid, signal.SIGKILL)
         except (ProcessLookupError, PermissionError):  # the group already ended, its leader alone left, not reaped (macOS; AF2's item 8)
+            child.kill()
+        try:
+            child.communicate(timeout=GRACE)
+        except subprocess.TimeoutExpired:  # a process outside the group still holds the pipe: given up (decision 96)
             pass
-        child.communicate()
         return None
     return child.returncode, out.decode("utf-8", "surrogateescape").split("\n")[:-1]
 

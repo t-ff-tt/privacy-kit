@@ -51,6 +51,7 @@ OWN_ASSERTION = "at an assertion of its own case"
 DECLARED_FALL = "at its declared fall"  # a fall the mutant declares, its purpose (decision 88)
 NOTES = ".mutant-observed"  # the observer's notes, at a copy's root; no file of the kit's, since a copy lists its own
 LIMITS = {"case": 300.0, "suite": 1800.0}  # seconds for one pytest run of a case, and of the whole suite
+GRACE = 2.0  # seconds a run past its limit waits for its pipe once its group is ended, or its child killed (decision 96)
 ASSERTIONS = ("AssertionError", "Failed")  # a test's own assertion, or pytest.fail
 FAILURE = re.compile(r"(\S+\.py):\d+: ([\w.]+).*")  # a line traceback's line: its file, then its class, by its module
 REPORTED = re.compile(r"(\d+) (failed|errors?)\b")  # pytest's summary line: the failures and the errors it reports
@@ -139,8 +140,11 @@ def limited(command, cwd, env, limit):
         try:
             os.killpg(child.pid, signal.SIGKILL)
         except (ProcessLookupError, PermissionError):  # the group already ended, its leader alone left, not reaped (macOS; AF2's item 8)
+            child.kill()
+        try:
+            child.communicate(timeout=GRACE)
+        except subprocess.TimeoutExpired:  # a process outside the group still holds the pipe: given up (decision 96)
             pass
-        child.communicate()
         return None, ""
 
 
@@ -242,6 +246,8 @@ def judgement(root, mutant, code, failures, notes, reported, limit, copy):
     stray = [f for f in failures if not (f[0] == own and f[1] in ASSERTIONS)]
     declared = set(mutant.get("declared") or [])
     base_code, base_failures, base_notes, _ = unmutated(root, mutant["kills"], limit)
+    if base_code is None:
+        return "its unmutated case passed its limit"
     if base_code != 0:
         return "its case fails unmutated, alone"
     if stray or notes:
@@ -300,20 +306,22 @@ def copy_repository(root, copy):
 CLOCKED = {}  # each root's tests marked `clock`, by pytest's own collection, read once (AF2's item 6)
 
 
-def clocked(root):
+def clocked(root, limit=LIMITS["suite"]):
     """The ids of the tests marked `clock` (decision 88) in a root, as pytest's own collection selects them, `-m clock`: one
-    source, so that a test in a class and a mark written as a call are read as pytest reads them."""
+    source, so that a test in a class and a mark written as a call are read as pytest reads them; None when the collection did
+    not end well (its exit neither 0 nor 5, none selected), so that the run stops rather than read no test as a clock's
+    (decision 96)."""
     if root not in CLOCKED:
         with tempfile.TemporaryDirectory() as cache, tempfile.TemporaryDirectory() as home:
-            _, out = limited([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--collect-only", "-m", "clock"], root,
-                             environment(cache, home), LIMITS["suite"])
-        CLOCKED[root] = {line.strip() for line in (out or "").splitlines() if "::" in line}
+            code, out = limited([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--collect-only", "-m", "clock"],
+                                root, environment(cache, home), limit)
+        CLOCKED[root] = {line.strip() for line in out.splitlines() if "::" in line} if code in (0, 5) else None
     return CLOCKED[root]
 
 
 def clock(root, case):
     """Whether a case is a test that fails by the machine's time: its id, or its parameters' ids, among the clock's."""
-    return any(found == case or found.startswith((case + "[", case + "::")) for found in clocked(root))
+    return any(found == case or found.startswith((case + "[", case + "::")) for found in clocked(root) or ())
 
 
 def confirmed(root, copy, mutant, limit):
@@ -382,7 +390,7 @@ def reason(root, mutant, limits=LIMITS):
         why = judgement(root, mutant, code, failures, notes, reported, limits["case"], copy) if code == 1 else None
         at_own = code == 1 and not why and all(f[0] == own and f[1] in ASSERTIONS for f in failures)  # judged as the verdict
     if why and why.startswith(("the kit stopped", "a door made", "a declared death", "the clock", "a failure pytest",
-                               "exit 1 with", "its case fails")):
+                               "exit 1 with", "its case fails", "its unmutated case")):
         return f"not at its own assertion ({why})"
     if code == 1 and not why and not at_own:  # its falls, each declared (decision 88), every failure read (decision 89)
         return DECLARED_FALL
@@ -420,6 +428,9 @@ def main(argv=None):
             return 1
         if first != 0:
             print("the suite fails unmutated: no mutant can be judged")
+            return 1
+        if clocked(still, limits["suite"]) is None:  # read once, at the start, by the run's own limit (decision 96)
+            print("the clock's tests could not be read: no mutant can be judged")
             return 1
         judge = reason if args.reasons else verdict
         results = []

@@ -26,9 +26,16 @@ def broad(source):
 
 
 def calls(node, name):
-    """Whether a node's code calls a function of this name, by a name or as an attribute."""
-    return any(isinstance(n, ast.Call) and (getattr(n.func, "id", None) == name or getattr(n.func, "attr", None) == name)
-               for n in ast.walk(node))
+    """Whether a node's code calls a function of this name by its bare name, as the door's observer wraps it, never as an
+    attribute (`subprocess.run`) and never inside a nested function or lambda, which may never run (decision 96)."""
+    nested = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)
+    todo = [] if isinstance(node, nested) else [node]
+    while todo:
+        n = todo.pop()
+        if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == name:
+            return True
+        todo += [c for c in ast.iter_child_nodes(n) if not isinstance(c, nested)]
+    return False
 
 
 def watched(root):

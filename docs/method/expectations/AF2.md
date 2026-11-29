@@ -187,6 +187,38 @@ The tables' rows, their axes and their `no red:` rows, by a script of this file 
 
 *Amended at 01:03, by `date`, after a preview of AF2's 141 new and changed mutants by `--reasons` (00:45 to 01:00; a preview, the tree having changed during it by the cases of decision 95): 135 at their own assertion or their declared fall, six otherwise, each answered at its cause. AR1's two commits were one object (the same tree, parent, message and second), so their messages now differ; AI5b's commit mode listed `Kit Test` too, which the name with its space taken off matched, so it lists its own form alone; the install cases had no configured identity, so `git var` failed where the leak of decision 95 needs it to fall back, and ID4, AU1 and AU2 configure the listed one, as a user's own; the printing detector of G13 (`tests/canary.py`) flushes, so that an output left unmuted shows before the child ends; `repository-identities-optional` is rewritten on the list's bytes, where the first form fell later, at `in_order`; and `identity-crud-nbsp` declares the refusal its rule causes, `Stop at cli.listed_in`. Each changed case run again on the code before (`docs/method/AF2/red.txt`, run 8); then all of AF2's mutants by `--reasons` again, with the tree still.*
 
+### N. AF2's close: the code-review pass's seven points and the worktrees (decision 96)
+
+*Written at 03:03, by `date`, before any red of the block, from decision 96; its one red and the second, last whole list cover every row below, and any error the first whole list shows joins them (decision 96, (1)).*
+
+| # | Axis | The case | Before | After |
+|---|---|---|---|---|
+| BK1 | N | a stand-in whose `-m clock` collection fails (its conftest refuses that selection), a slow mutant at a clock's test | red: `killed`, no test read as a clock's | the run stops at its start: `the clock's tests could not be read: no mutant can be judged`, exit 1 |
+| BK3 | N | the form check on a stand-in `cli.py` whose `main` holds a generic `except` around `subprocess.run(...)` | red: not named | named |
+| BK4 | N | the same around a nested function that calls `run`, never called | red: not named | named |
+| BK5 | N | a red record's `ERROR` line by `AssertionError` (a fixture's) | red: a red | no red |
+| BK6 | N | `tools/mutants.limited` past its limit, the group's end raising and leaving a grandchild that holds the pipe | red: it waits for the grandchild, which is gone when it returns | `(None, "")`, the grandchild still alive when it returns; the grandchild then ended by its group in the test's `finally`, and checked gone |
+| BK7 | N | the runner's `kit`, the same | red: it waits, the grandchild gone | `None`, the grandchild alive when it returns, then ended and checked gone |
+| BK8 | N | a stand-in case whose unmutated run alone passes `--case-limit`, its mutant failing fast | red: `error (its case fails unmutated, alone)` | `error (its unmutated case passed its limit)` |
+| BK9 | N | a list's line whose name starts with a no-break space and `#` | red: read as a comment, the identity refused | read as the identity, as Git records it |
+| BK10 | N | a folded trailer whose continuation line holds a space and a no-break space | red: its span ends at that line | its span takes the line, as Git folds it |
+| BK11 | N | `reader.Invalid` copied and pickled | red: `TypeError` | the same message and field |
+
+| Mutant | What it does | Killed by |
+|---|---|---|
+| `clock-collection-unread` | the clock's collection's exit not read | BK1 |
+| `door-call-by-attribute` | a door's call counted by an attribute's name too | BK3 |
+| `door-call-nested` | a door's call counted inside a nested function | BK4 |
+| `no-red-error-lines` | an `ERROR` line counted as a red | BK5 |
+| `limited-no-grace` | `limited` waits for the pipe with no limit after the group's end fails | BK6 |
+| `runner-kit-no-grace` | the runner's `kit` the same | BK7 |
+| `baseline-limit-as-failure` | a baseline past its limit read as a failure | BK8 |
+| `identity-comment-unicode` | a comment found after Python's white space | BK9 |
+| `trailer-blank-unicode` | a continuation line blank by Python's white space | BK10 |
+| `invalid-one-argument` | `Invalid` built on one formatted argument | BK11 |
+
+*Amended at 04:04, by `date`, at the block's green: BK6 and BK7 checked first a time's ceiling, which the None-check found passing for a function giving None (BK7) and which a slow runner would turn red; on the owner's precisions, each now checks the call's result, the grandchild that holds the pipe still alive when the call returns, and ends that grandchild in its own `finally`, by its group with the real `killpg`, checking it gone, so that no process holds a pipe between cases, in the CI or in the whole list's copies. Each form's red on `3f485a5`'s code is in `docs/method/AF2/red.txt`, section 5. The block moved nine older mutants, each rewritten to the same mutation on its code (`identity-comments-strict`, `trailers-fold-first-line`, `reasons-observer-off`, `harness-kills-kit-only`, `clock-by-syntax`, `clock-never`, `clock-always`, `runner-killpg-raw`, `mutants-killpg-raw`).*
+
 *The order of the work (decision 92): the red of every row at once; then the green item by item, in the inner order: G, D, I; J; 5, 13, 16; H's rule; K and 18; the instrument's items; each closed by its rows before the next; past the ceiling, the scope changes from that order's end.*
 
 ## The mutants

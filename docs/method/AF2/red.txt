@@ -155,3 +155,39 @@ exit 1
 FAILED tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_the_commit_mode[no-break space] - AssertionError
 FAILED tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_the_commit_mode[ideographic space] - AssertionError
 FAILED tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_the_commit_mode[next line] - AssertionError
+
+## 5. The close's block's red (decision 96; the expectation's section N), on 3f485a5's code, in a throwaway worktree
+from Sun Nov 29 03:04:06 -03 2026 to Sun Nov 29 03:04:33 -03 2026, by `date`
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE tests/test_af2_block.py
+10 failed in 26.78s
+exit 1
+FAILED tests/test_af2_block.py::test_a_clock_s_collection_that_fails_stops_the_run - AssertionError
+FAILED tests/test_af2_block.py::test_a_door_s_call_by_an_attribute_is_no_door - AssertionError
+FAILED tests/test_af2_block.py::test_a_door_s_call_in_a_nested_function_is_no_door - AssertionError
+FAILED tests/test_af2_block.py::test_an_error_line_by_assertion_is_no_red - AssertionError
+FAILED tests/test_af2_block.py::test_the_instrument_s_run_gives_up_the_pipe_after_its_grace - AssertionError
+FAILED tests/test_af2_block.py::test_the_runner_s_call_gives_up_the_pipe_after_its_grace - AssertionError
+FAILED tests/test_af2_block.py::test_a_baseline_past_its_limit_is_named_as_such - AssertionError
+FAILED tests/test_af2_block.py::test_a_name_starting_with_a_no_break_space_and_a_hash_is_no_comment - AssertionError
+FAILED tests/test_af2_block.py::test_a_continuation_line_of_a_space_and_a_no_break_space_is_in_the_span - AssertionError
+FAILED tests/test_af2_block.py::test_an_invalid_is_rebuilt_by_copy_and_pickle - AssertionError
+
+section N's rows against the run: 10 rows, each red by AssertionError: 10
+no mismatch
+
+### The block's run 2: BK7 with a time's floor and ceiling, replaced, from Sun Nov 29 03:29:43 -03 2026 to Sun Nov 29 03:29:51 -03 2026, by `date`
+1 failed in 8.09s
+exit 1
+FAILED tests/test_af2_block.py::test_the_runner_s_call_gives_up_the_pipe_after_its_grace - AssertionError
+
+### The block's run 3: BK6 and BK7 by their result, replaced, from Sun Nov 29 03:40:40 -03 2026 to Sun Nov 29 03:41:04 -03 2026, by `date`
+2 failed in 24.14s
+exit 1
+FAILED tests/test_af2_block.py::test_the_instrument_s_run_gives_up_the_pipe_after_its_grace - AssertionError
+FAILED tests/test_af2_block.py::test_the_runner_s_call_gives_up_the_pipe_after_its_grace - AssertionError
+
+### The block's run 4: BK6 and BK7 by their result, the holder ended in their finally: the form kept, from Sun Nov 29 03:42:54 -03 2026 to Sun Nov 29 03:43:19 -03 2026, by `date`
+2 failed in 25.04s
+exit 1
+FAILED tests/test_af2_block.py::test_the_instrument_s_run_gives_up_the_pipe_after_its_grace - AssertionError
+FAILED tests/test_af2_block.py::test_the_runner_s_call_gives_up_the_pipe_after_its_grace - AssertionError

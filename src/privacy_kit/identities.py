@@ -54,7 +54,7 @@ def identity(line):
     exception (decision 69), so that a comment shaped like an identity is neither. A line's trailing carriage return is no
     part of it. ValueError for any other line."""
     line = line[:-1] if line.endswith("\r") else line
-    if not line.strip() or line.lstrip().startswith("#"):
+    if not line.strip(TRIMMED) or line.lstrip(TRIMMED).startswith("#"):  # Git's white space alone, never a name's no-break space (decision 96)
         return None
     name, between, rest = line.rpartition(" <")
     if not between or not rest.endswith(">"):
@@ -149,11 +149,11 @@ def trailers(message, parsed):
                 last = n
                 if key in KEYS:
                     begin = starts[n] + line.start(2)
-                    end = begin + len(line.group(2).rstrip())
+                    end = begin + len(line.group(2).rstrip(TRIMMED))
                     for k in range(n + 1, len(lines)):  # a folded trailer's continuation lines start with a space or a tab
-                        if lines[k][:1] not in (" ", "\t") or not lines[k].strip():
+                        if lines[k][:1] not in (" ", "\t") or not lines[k].strip(TRIMMED):
                             break
-                        end = starts[k] + len(lines[k].rstrip())
+                        end = starts[k] + len(lines[k].rstrip(TRIMMED))
                     found.append((n + 1, value, (begin, end)))
                 break
         else:
