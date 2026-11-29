@@ -1,6 +1,6 @@
 # AF2's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-28 and 29, by `date`: sections 1 to 5 at 22:55, at AF2's start; 1 to 8 at 23:20, with decisions 93 and 94 and the expectation read again; 1 to 13 at 00:10 on the 29th, with decision 86's designer and the red; 1 to 14 at 00:43, with the green; 1 to 23 at 01:57, with the acceptance's first part; 1 to 37 at 04:05, with the acceptance's whole list, the code-review pass and the close's block; 1 to 48 at 05:32, with the close's records before its checker; and 1 to 55 at 16:52, with the checker and the close's last checks; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-28 and 29, by `date`: sections 1 to 5 at 22:55, at AF2's start; 1 to 8 at 23:20, with decisions 93 and 94 and the expectation read again; 1 to 13 at 00:10 on the 29th, with decision 86's designer and the red; 1 to 14 at 00:43, with the green; 1 to 23 at 01:57, with the acceptance's first part; 1 to 37 at 04:05, with the acceptance's whole list, the code-review pass and the close's block; 1 to 48 at 05:32, with the close's records before its checker; 1 to 55 at 16:52, with the checker and the close's last checks; and 1 to 68 at 17:20, with the pin, the proof, the push and the CI; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-start-checks.out: step 0: the session checks on the pinned 1233c9e and the freeze b4382247 (session-checks.sh), all pass; the start record
 
@@ -3514,3 +3514,273 @@ docs/method/expectations/AF2.md:186: And 18 older mutants whose excerpts the gre
 phrases: 4 sentences with a number, a script's or the notes' phrase, and no file cited (a partial detector)
 phrases exit 1
 Read by the orchestrator at 16:52: the same four sentences as at 05:32 (section 48), each read then; the records written since (the checker's record, the report's checker section, the status and the start page after it, the launch record's return) add none. None asks a change.
+
+## 56. pin-wheel-1233c9e.out: the close: the wheel of the pin before, 1233c9e, kept in the tools folder with its sha256 (pin.sh --wheel), wheel exit 0; the report
+
+Sun Nov 29 16:53:37 -03 2026
+pin: wheel of 1233c9e81d0614a6446c99c81f20613b8c63cb45 built: privacy_kit-0.1.0.dev0-py3-none-any.whl; sha256 812a3366c80b75b714a65e9ce547ba29c7e4a16534c4aa323f7f137b5f9cd0bb (recorded beside it); the venv untouched
+wheel exit 0
+Sun Nov 29 16:53:38 -03 2026
+
+## 57. pin-close-af2.out: the close: the pin of 3e9efdf, the close's records' commit, before 1233c9e, pin exit 0, the commit recorded beside the venv (pin.sh); the report, STATUS
+
+Sun Nov 29 16:53:38 -03 2026
+before: 1233c9e81d0614a6446c99c81f20613b8c63cb45
+pin: kit 0.1.0.dev0; pinned commit: 3e9efdf65574144fe3fc127e21e233251bd2b93d
+pin exit 0
+the commit recorded beside the venv: 3e9efdf65574144fe3fc127e21e233251bd2b93d
+
+## 58. power-af2.out: the close: the machine's power during the timing, on the battery at 99%, discharging, by pmset at the script's start and after it; the report, STATUS
+
+Sun Nov 29 16:55:29 -03 2026
+Now drawing from 'Battery Power'
+ -InternalBattery-0 (id=23593059)	99%; discharging; 5:52 remaining present: true
+the reading at pin_close.sh's start, at 16:53, before the timing, as its own output printed it: Now drawing from 'Battery Power', the internal battery at 99%, discharging
+
+## 59. timing-pin-af2.out: the close: tools/timing.py through the pinned Python, 8 measures within their limits, the history of 1,000 commits 38.422 s against 60 s, on the battery; the report, STATUS
+
+Sun Nov 29 16:53:39 -03 2026
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.409 s, exit 0; limit 1 s: within
+a commit of 1000 files: 5.378 s, exit 0; limit 10 s: within
+the trap: 2.171 s, exit 3; limit 5 s: within
+the largest file: 291901 bytes, of 367; limit 1048576 bytes: within
+the slowest search: 0.152 s, in this process; limit 2 s: within
+a dense file: 0.676 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 38.422 s, exit 0; limit 60 s: within
+the installed hook: 0.426 s, exit 0; limit 1 s: within
+timing: 8 measures; within their limits: 8
+timing exit 0
+Sun Nov 29 16:54:32 -03 2026
+
+## 60. proof-close-af2.out: the close: the proof in a throwaway clone at 3e9efdf through the pinned Python (p7-scripts/push_proof.py), 28 attempts, 28 as expected; the report, STATUS
+
+Sun Nov 29 16:54:32 -03 2026
+the clone at 3e9efdf65574; the pinned commit 3e9efdf65574; the same; the Python: the pinned one
+the remote seeded with the clone's history, before any hook: exit 0
+kit install exit 0; kit status exit 0: kit: the 3 hooks are active
+the categories, by their whole names: leak_check.sh's 10 in a content and the message and 1 in a file's name; this script's 10, and the file's name: the same
+
+## a clean push: exit 0; as expected
+   kit: clean: 1 commit, 1 file, 0 tags, 1 name
+
+## absolute home paths, in a content: exit 1; as expected
+   b6723ac6ca25 proof-content-0.txt:2: home_path
+   kit: blocked: 1 finding
+
+## absolute home paths, in the message: exit 1; as expected
+   7033aa785fcc message:3: home_path
+   kit: blocked: 1 finding
+
+## private key blocks, in a content: exit 1; as expected
+   f3aa8f8c5c46 proof-content-1.txt:2: private_key
+   kit: blocked: 1 finding
+
+## private key blocks, in the message: exit 1; as expected
+   bc35650b8be8 message:3: private_key
+   kit: blocked: 1 finding
+
+## token formats, in a content: exit 1; as expected
+   28c3573518e9 proof-content-2.txt:2: token
+   kit: blocked: 1 finding
+
+## token formats, in the message: exit 1; as expected
+   cebc89816053 message:3: token
+   kit: blocked: 1 finding
+
+## assignments with a value, in a content: exit 1; as expected
+   773bb929cb4c proof-content-4.yaml:2: password_assignment
+   kit: blocked: 1 finding
+
+## assignments with a value, in the message: exit 1; as expected
+   d2e2201af6ca message:3: password_assignment
+   kit: blocked: 1 finding
+
+## URLs with credentials, in a content: exit 1; as expected
+   67d27cb4b72e proof-content-4.txt:2: url_credentials
+   kit: blocked: 1 finding
+
+## URLs with credentials, in the message: exit 1; as expected
+   51f0cb3666b5 message:3: url_credentials
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in a content: exit 1; as expected
+   3aba8523ee23 proof-content-5.txt:2: cpf
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in the message: exit 1; as expected
+   3ac748c0d7bd message:3: cpf
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in a content: exit 1; as expected
+   50e324cafe6e proof-content-6.txt:2: cnpj_numeric
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in the message: exit 1; as expected
+   0596226a1d30 message:3: cnpj_numeric
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in a content: exit 1; as expected
+   273f91273bf8 proof-content-7.txt:2: phone
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in the message: exit 1; as expected
+   d024b4f5c943 message:3: phone
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in a content: exit 1; as expected
+   d82cc598164f proof-content-8.txt:2: email
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in the message: exit 1; as expected
+   d5dabf0a8b5b message:3: email
+   kit: blocked: 1 finding
+
+## private terms, in a content: exit 1; as expected
+   2737bf642066 proof-content-9.txt:2: private_term
+   kit: blocked: 1 finding
+
+## private terms, in the message: exit 1; as expected
+   819e9666a4b7 message:3: private_term
+   kit: blocked: 1 finding
+
+## private terms, in a file's name: exit 1; as expected
+   487afa63c6a4 notes-[private_term].txt: in the path: private_term
+   kit: blocked: 1 finding
+
+## an author off the list: exit 1; as expected
+   f084a98269f9 author: identity
+   kit: blocked: 1 finding
+
+## a tagger off the list: exit 1; as expected
+   tag proof-tagged: tagger: identity
+   kit: blocked: 1 finding
+
+## a branch's name: exit 1; as expected
+   ref proof-[cpf]: in the name: cpf
+   kit: blocked: 1 finding
+
+## a tag's name: exit 1; as expected
+   ref proof-[cpf]: in the name: cpf
+   kit: blocked: 1 finding
+
+## a deletion of a ref whose name holds a value (made with the hooks off): exit 0; as expected
+   kit: clean: 0 commits, 0 files, 0 tags, 0 names
+
+## a clean push, at the end: exit 0; as expected
+   kit: clean: 1 commit, 1 file, 0 tags, 1 name
+
+the remote's refs at the end: 1 (refs/heads/main)
+attempts: 28; as expected: 28; not: 0
+proof exit 0
+Sun Nov 29 16:55:12 -03 2026
+
+## 61. session-checks-close-af2.out: the close: the session checks with the new pin, 3e9efdf, and the freeze b4382247: all pass (session-checks.sh); the report, STATUS, the next session's prompt
+
+Sun Nov 29 16:55:12 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (3e9efdf65574144fe3fc127e21e233251bd2b93d)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+session checks: all pass
+checks exit 0
+
+## 62. dry-run-af2.out: the close: the first dry run, by push_close.sh before the owner's fix, through the kit's pre-push: clean, 7 commits, 73 files, 0 tags, 1 name, 107b46d..3e9efdf; the report
+
+Sun Nov 29 16:55:41 -03 2026
+kit: clean: 7 commits, 73 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   107b46d..3e9efdf  main -> main
+dry-run exit 0
+Sun Nov 29 16:55:44 -03 2026
+
+## 63. push-close-fix.out: the close: push_close.sh fixed by the owner's three edits before the push (/bin/bash 3.2's set -u broke on --push's empty array, git push not run and the script exiting 0): its sha256 before and after, the after equal to the owner's tested copy; the report
+
+Sun Nov 29 17:03:57 -03 2026
+push_close.sh before the owner's fix: 7d0480937d22cf828d5f0625df7ac0c220df836b96ddbb8e2c967c6352fb831c
+push_close.sh after it: 5d432a9f9f4c262de59ce998a9f48f18044abb91af8b312b9920094fabeab944; the owner's tested copy: 5d432a9f9f4c262de59ce998a9f48f18044abb91af8b312b9920094fabeab944
+/bin/bash: GNU bash, version 3.2.57(1)-release (arm64-apple-darwin26)
+the diff, lines changed or added: 5
+
+## 64. dry-run-af2-2.out: the close: the dry run again, by the fixed push_close.sh: clean, 7 commits, 73 files, 0 tags, 1 name, 107b46d..3e9efdf, the script's exit 0; the report
+
+Sun Nov 29 17:03:08 -03 2026
+kit: clean: 7 commits, 73 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   107b46d..3e9efdf  main -> main
+dry-run exit 0
+Sun Nov 29 17:03:10 -03 2026
+
+## 65. push-af2.out: the close: the push of 17:03, 107b46d..3e9efdf, through the kit's pre-push alone, clean, 7 commits, 73 files, 0 tags, 1 name, push exit 0, the remote's address never written; the report, STATUS
+
+Sun Nov 29 17:03:19 -03 2026
+kit: clean: 7 commits, 73 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   107b46d..3e9efdf  main -> main
+push exit 0
+Sun Nov 29 17:03:22 -03 2026
+
+## 66. ci-af2.out: the close: the CI on 3e9efdf, by gh run view --json with no run id (ci_view.py): push, completed, success; both jobs, 3.13 and 3.15, 7 of 7 steps each; the report, STATUS
+
+Sun Nov 29 17:18:53 -03 2026
+the run of 3e9efdf65574144fe3fc127e21e233251bd2b93d, by gh run view --json (no run id): push, completed, success
+job tests (3.15): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+job tests (3.13): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+ci_view exit 0
+
+## 67. af2-close-checks-push.out: the close, after the push and the CI: the mechanical checks on the records again (af2_close_checks.py): problems 0; the report
+
+Sun Nov 29 17:19:50 -03 2026
+docs/DECISIONS.md: 157 relative links, missing 0; decisions cited 74, unknown 0
+docs/GLOSSARY.md: 7 relative links, missing 0; decisions cited 22, unknown 0
+docs/PLAN.md: 55 relative links, missing 0; decisions cited 70, unknown 0
+docs/START-HERE.md: 11 relative links, missing 0; decisions cited 3, unknown 0
+docs/STATUS.md: 28 relative links, missing 0; decisions cited 25, unknown 0
+docs/method/AF/report.md: 7 relative links, missing 0; decisions cited 8, unknown 0
+docs/method/AF2/report.md: 6 relative links, missing 0; decisions cited 10, unknown 0
+docs/method/briefs/af2-mutants.md: 6 relative links, missing 0; decisions cited 3, unknown 0
+docs/method/briefs/session-af2-checker.md: 3 relative links, missing 0; decisions cited 8, unknown 0
+docs/method/expectations/AF2.md: 17 relative links, missing 0; decisions cited 19, unknown 0
+docs/method/skeptic/session-af2-checker.md: 9 relative links, missing 0; decisions cited 6, unknown 0
+mutants: 770 at AF2's start, 896 now, 126 new; new but named in neither the expectation nor the report: 0; cases not defined, of the whole list: 0
+problems: 0
+checks exit 0
+
+## 68. af2-phrases-push.out: the close, after the push and the CI: the phrase detector again, the same four sentences, none new; the report
+
+Sun Nov 29 17:19:50 -03 2026
+docs/DECISIONS.md:733: (3) between the block's green and the second whole list, with the tree still: the whole suite, the None-check, `--reasons` on the block's new mutants and on the older ones it moves (the whole list's excerpts and the form
+docs/DECISIONS.md:734: - The size: 108 to 219 lines (estimate, by script);
+docs/STATUS.md:32: (At AF's close this record lost the words `git push`, brought back at AF2's start: the edit's text went through the shell inside a `python3 -I -c` command, between double quotes, and the shell ran `git push` as a command
+docs/method/expectations/AF2.md:186: And 18 older mutants whose excerpts the green moved (of `tools/mutants.py`, `tools/broad_except.py`, `src/privacy_kit/identities.py`, `src/privacy_kit/rules.py` and `evaluation/runner.py`), each rewritten to the same mut
+phrases: 4 sentences with a number, a script's or the notes' phrase, and no file cited (a partial detector)
+phrases exit 1
+Read by the orchestrator at 17:19: the same four sentences as at 05:32 and 16:52 (sections 48 and 55), STATUS.md's now at line 32 after the next step's first item left; none new, none asking a change.
