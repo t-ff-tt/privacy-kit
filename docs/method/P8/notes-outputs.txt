@@ -1,6 +1,6 @@
 # P8's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-29, by `date`: sections 1 to 6 at 19:10, at P8's start; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-29, by `date`: sections 1 to 6 at 19:10, at P8's start; and 1 to 10 at 19:56, with decisions 99 to 103 and gitleaks' binary; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. previous-session-af2.out: step 0: AF2's session, its points (the Max week 33% to 39%, 6 points; the Fable week 10% to 10%, 0) and its tokens by type, raw and weighted, its main transcript and its three agents (previous_session_af2.py); the main transcripts meeting the window: AF2's and this session's first minutes; AF2's report, its cost; STATUS
 
@@ -109,3 +109,161 @@ af2-scripts: 5d432a9f9f4c262de59ce998a9f48f18044abb91af8b312b9920094fabeab944
 p8-scripts:  5d432a9f9f4c262de59ce998a9f48f18044abb91af8b312b9920094fabeab944
 expected:    5d432a9f9f4c262de59ce998a9f48f18044abb91af8b312b9920094fabeab944
 the copy: equal (OK)
+
+## 7. gitleaks-download.out: decision 99: gitleaks v8.30.1's download by curl with no credential, the commands before the network, the checksums file's sha256 and the archive's line equal to the owner's two, the archive's sha256 equal to its line, its three members by name and type, the binary alone written, its sha256 ba52fb1b..., gitleaks version 8.30.1; decision 15's note, STATUS
+
+Sun Nov 29 19:49:26 -03 2026
+the commands, before the network (the download folder written <down>):
+  curl -q --proto =https --proto-redir =https -f -L -sS -o <down>/gitleaks_8.30.1_checksums.txt https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_checksums.txt
+  curl -q --proto =https --proto-redir =https -f -L -sS -o <down>/gitleaks_8.30.1_darwin_arm64.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_darwin_arm64.tar.gz
+curl gitleaks_8.30.1_checksums.txt: exit 0
+curl gitleaks_8.30.1_darwin_arm64.tar.gz: exit 0
+sha256 of gitleaks_8.30.1_checksums.txt: 061476c21adaf5441516f96f185c1a4706a83cd6329b9b38762271b3d4a52fae; the owner's: 061476c21adaf5441516f96f185c1a4706a83cd6329b9b38762271b3d4a52fae; equal
+lines of gitleaks_8.30.1_checksums.txt: 10; lines for gitleaks_8.30.1_darwin_arm64.tar.gz: 1
+sha256 of gitleaks_8.30.1_darwin_arm64.tar.gz: b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5; its line: b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5; equal
+  member: 'LICENSE', file, 1069 bytes, mode 0o644
+  member: 'README.md', file, 29998 bytes, mode 0o644
+  member: 'gitleaks', file, 21324882 bytes, mode 0o755
+written in the tools folder's gitleaks/: ['gitleaks']; a regular file: True; executable: True
+sha256 of the extracted binary: ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f
+gitleaks version: exit 0; stdout '8.30.1'; stderr ''
+fetch_gitleaks: every step passed
+fetch exit 0
+Sun Nov 29 19:49:28 -03 2026
+
+## 8. session-checks-gitleaks.out: decision 99, (5): the session checks with gitleaks' line, all pass; a copy with the binary missing and one with its sha256 changed, each exit 1; decision 15's note
+
+Sun Nov 29 19:50:06 -03 2026
+== the new session checks, real ==
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (3e9efdf65574144fe3fc127e21e233251bd2b93d)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+checks exit 0
+== a copy whose binary path is missing ==
+gitleaks: MISSING (no regular file at the tools folder's gitleaks/gitleaks)
+session checks: A CHECK FAILED
+checks exit 1
+== a copy whose expected sha256 differs in its first digit ==
+gitleaks: MISMATCH (got ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f, expected 0a52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: A CHECK FAILED
+checks exit 1
+
+## 9. gitleaks-help.out: P8's expectation: gitleaks --help and gitleaks dir --help, run from an empty folder with no GITLEAKS_ variable: --redact as uint[=100], the config's order, -i's default '.', --max-archive-depth 0, --max-decode-depth 5, --follow-symlinks; P8's expectation
+
+Sun Nov 29 19:50:16 -03 2026
+== gitleaks --help (run from an empty folder, no GITLEAKS_ variable) ==
+Gitleaks scans code, past or present, for secrets
+
+Usage:
+  gitleaks [command]
+
+Available Commands:
+  completion  Generate the autocompletion script for the specified shell
+  dir         scan directories or files for secrets
+  git         scan git repositories for secrets
+  help        Help about any command
+  stdin       detect secrets from stdin
+  version     display gitleaks version
+
+Flags:
+  -b, --baseline-path string          path to baseline with issues that can be ignored
+  -c, --config string                 config file path
+                                      order of precedence:
+                                      1. --config/-c
+                                      2. env var GITLEAKS_CONFIG
+                                      3. env var GITLEAKS_CONFIG_TOML with the file content
+                                      4. (target path)/.gitleaks.toml
+                                      If none of the four options are used, then gitleaks will use the default config
+      --diagnostics string            enable diagnostics (http OR comma-separated list: cpu,mem,trace). cpu=CPU prof, mem=memory prof, trace=exec tracing, http=serve via net/http/pprof
+      --diagnostics-dir string        directory to store diagnostics output files when not using http mode (defaults to current directory)
+      --enable-rule strings           only enable specific rules by id
+      --exit-code int                 exit code when leaks have been encountered (default 1)
+  -i, --gitleaks-ignore-path string   path to .gitleaksignore file or folder containing one (default ".")
+  -h, --help                          help for gitleaks
+      --ignore-gitleaks-allow         ignore gitleaks:allow comments
+  -l, --log-level string              log level (trace, debug, info, warn, error, fatal) (default "info")
+      --max-archive-depth int         allow scanning into nested archives up to this depth (default "0", no archive traversal is done)
+      --max-decode-depth int          allow recursive decoding up to this depth (default 5)
+      --max-target-megabytes int      files larger than this will be skipped
+      --no-banner                     suppress banner
+      --no-color                      turn off color for verbose output
+      --redact uint[=100]             redact secrets from logs and stdout. To redact only parts of the secret just apply a percent value from 0..100. For example --redact=20 (default 100%)
+  -f, --report-format string          output format (json, csv, junit, sarif, template)
+  -r, --report-path string            report file (use "-" for stdout)
+      --report-template string        template file used to generate the report (implies --report-format=template)
+      --timeout int                   set a timeout for gitleaks commands in seconds (default "0", no timeout is set)
+  -v, --verbose                       show verbose output from scan
+      --version                       version for gitleaks
+
+Use "gitleaks [command] --help" for more information about a command.
+exit 0
+== gitleaks dir --help ==
+scan directories or files for secrets
+
+Usage:
+  gitleaks dir [flags] [path]
+
+Aliases:
+  dir, file, directory
+
+Flags:
+      --follow-symlinks   scan files that are symlinks to other files
+  -h, --help              help for dir
+
+Global Flags:
+  -b, --baseline-path string          path to baseline with issues that can be ignored
+  -c, --config string                 config file path
+                                      order of precedence:
+                                      1. --config/-c
+                                      2. env var GITLEAKS_CONFIG
+                                      3. env var GITLEAKS_CONFIG_TOML with the file content
+                                      4. (target path)/.gitleaks.toml
+                                      If none of the four options are used, then gitleaks will use the default config
+      --diagnostics string            enable diagnostics (http OR comma-separated list: cpu,mem,trace). cpu=CPU prof, mem=memory prof, trace=exec tracing, http=serve via net/http/pprof
+      --diagnostics-dir string        directory to store diagnostics output files when not using http mode (defaults to current directory)
+      --enable-rule strings           only enable specific rules by id
+      --exit-code int                 exit code when leaks have been encountered (default 1)
+  -i, --gitleaks-ignore-path string   path to .gitleaksignore file or folder containing one (default ".")
+      --ignore-gitleaks-allow         ignore gitleaks:allow comments
+  -l, --log-level string              log level (trace, debug, info, warn, error, fatal) (default "info")
+      --max-archive-depth int         allow scanning into nested archives up to this depth (default "0", no archive traversal is done)
+      --max-decode-depth int          allow recursive decoding up to this depth (default 5)
+      --max-target-megabytes int      files larger than this will be skipped
+      --no-banner                     suppress banner
+      --no-color                      turn off color for verbose output
+      --redact uint[=100]             redact secrets from logs and stdout. To redact only parts of the secret just apply a percent value from 0..100. For example --redact=20 (default 100%)
+  -f, --report-format string          output format (json, csv, junit, sarif, template)
+  -r, --report-path string            report file (use "-" for stdout)
+      --report-template string        template file used to generate the report (implies --report-format=template)
+      --timeout int                   set a timeout for gitleaks commands in seconds (default "0", no timeout is set)
+  -v, --verbose                       show verbose output from scan
+exit 0
+
+## 10. kit-size-whole.out: the whole kit outside docs/, by folder, files and lines (git ls-files): src/ 1,893 lines, evaluation/ 1,436, the whole 17,530; the question on decision 74 pass
+
+(root): 6 files, 566 lines
+.github: 1 files, 25 lines
+.privacy-kit: 2 files, 10 lines
+evaluation: 11 files, 1,436 lines
+src: 13 files, 1,893 lines
+tests: 47 files, 9,836 lines
+tools: 14 files, 3,764 lines
+the kit outside docs/: 94 files, 17,530 lines
+Sun Nov 29 19:50:49 -03 2026
