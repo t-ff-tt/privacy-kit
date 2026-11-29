@@ -4,6 +4,8 @@
 
 *Drafted on 2026-11-28, at 07:57, by `date`, by decision 87, before any code: every row moved whole, by its id, from AF's revised expectation (its revision of 07:29, before the split, kept in the session notes; its first version is `f68084e`); read again at AF2's start, after AF and before P8 (decision 90), before its red run, with the whole list's findings AF's acceptance names.*
 
+*Read again at AF2's start, on 2026-11-28 at 23:20, by `date`, before any code (decision 92): the items from AF's close given their cases and their mutants below, in decision 92's inner order; section K given decision 93's eight, and item 18 decision 94's case; decision 86's one-time check split into the ten tests section G holds and the 43 its next amendment names; the size made again by script, with its ceiling; and three of the split's leftovers that said AF where AF2 is meant (this paragraph's axis line, the red run's base and its record).*
+
 ## What changes, and why
 
 - **D. The kit's reading of an identity** (`src/privacy_kit/identities.py`; decision 85): a list's line read by the last ` <` and the final `>`, and refused, exit 4, when its name or e-mail Git would record otherwise, by one function that follows Git byte by byte; the date of `git var`'s identity cut by its position, and a trailer's value trimmed of what Git trims alone, never by Python's `str.strip()`.
@@ -30,7 +32,7 @@ What does not change: the frozen files of `evaluation/` (`clean.py`, `digits.py`
 
 ## The cases
 
-Each with its axis (H happy, E edge, N negative, A adversarial within the model) and its result before AF's code and after it. Every value is built at run time, by the planted generator's own functions or by letters at run time; no key's spelling and no value is written whole in a test's text.
+Each with its axis (H happy, E edge, N negative, A adversarial within the model) and its result before AF2's code and after it. Every value is built at run time, by the planted generator's own functions or by letters at run time; no key's spelling and no value is written whole in a test's text.
 
 ### D. The kit's reading of an identity (decision 85)
 
@@ -110,6 +112,73 @@ The tables' rows, their axes and their `no red:` rows, by a script of this file 
 
 *Note of 2026-11-28, at 18:51, by `date` (decision 92): the ceiling rises once, at AF2's start, with every item sized by script; past 1.5 times the new top, the scope changes, by the inner order: the product (G, D, I), the runner's proofs (J), the three items of measure (5, 13, 16), the rule of the red (H), the count of "N of N" (K and item 18), and the instrument's items last.*
 
+### 5, 13 and 16. The three items of measure (decision 92's second place)
+
+*Written at AF2's start, 23:20, by `date`.* Item 5: `Invalid` carries its field, and the reader's `load` and the runner's `prepared` give `interface: <field>` from it, never from the message cut at its first `: `. Item 13: measured is an outcome in the runner's own three, `block`, `review` and `pass`, read from `evaluation/runner.py` (one source, beside `ORDER`), and any other outcome, or none, leaves named. Item 16: the files' `run` reads the kit's summary line by the runner's `coherent()`, the function `run_places` already uses, and an exit with no coherent summary is refused, never `pass`.
+
+| # | Axis | The case | Before | After |
+|---|---|---|---|---|
+| AY1 | N | the reader's `load`: a case whose id holds `: ` and whose message is no string | red: `interface: ` and the id's tail | `interface: message`, by the error's field |
+| AY2 | N | the runner's `prepared`: a case whose id holds `: ` and whose first path the build refuses | red: the id's tail | `interface: files[0].path` |
+| CU1 | N | `counts.unmeasured` on an outcome the runner never gives | red: `None`, counted as measured | named by its outcome |
+| CU2 | N | `counts.unmeasured` on a result with no outcome | red: `None` | named, `no outcome` |
+| CU3 | E | each class of the runner's `ORDER` but its three measured | no red: named | named, read from the runner |
+| CU4 | H | `block`, `review` and `pass` | no red: `None` | `None`, the runner's three |
+| RX1 | N | the files' `run` with a stand-in kit that exits 1 and prints nothing | red: every case `pass` | refused, `RunnerError`: the kit's output incoherent |
+| RX2 | N | the same, its summary line saying clean | red: `pass` | refused |
+| RX3 | E | `run_places` with the same stand-in kit | no red: `incoherent` | `incoherent`, by the same function |
+
+### K. The whole list's own findings (decision 93)
+
+*Written at AF2's start, 23:20, by `date`.* AF's last whole list's eight errors ([AF/notes-outputs.txt](../AF/notes-outputs.txt), 78), each with its case unchanged; each checked by `--only` with `--reasons` before the whole list (decision 94, (3)), its verdict `killed`, at its own assertion or at its declared fall.
+
+| Mutant | Its case | AF's whole list | Now |
+|---|---|---|---|
+| `kit-entry-point-wrong` | `tests/test_cli.py::test_kit_command_points_at_main` | error: `TypeError at tests/test_cli.py` | rewritten: `kit = "sys:exit"`; killed at its assertion |
+| `install-folder-local` | `tests/test_install.py::test_the_worktrees_share_the_hooks` | error: `NotADirectoryError at _local.mkdir` | rewritten: the hooks' folder by `--git-dir`; killed at its first assertion |
+| `citations-missing-value-passes` | `tests/test_citations.py::test_record_without_its_value` | error: `KeyError at tools/citations.py` | declares `KeyError at tools/citations.py` |
+| `engine-no-restart` | `tests/test_engine.py::test_the_file_after_the_trap_is_searched` | error: `failed search` | declares `failed search` |
+| `engine-start-timed` | `tests/test_engine.py::test_the_childs_start_is_not_timed` | error: `failed search` | declares `failed search` |
+| `status-python-unchecked` | `tests/test_install.py::test_status_fails_on_a_gone_python` | error: `FileNotFoundError at subprocess._execute_child` | declares it |
+| `commit-needs-head` | `tests/test_commit.py::test_before_the_first_commit` | error: `GitError at gitindex.git` | declares it |
+| `message-read-as-a-list` | `tests/test_lists.py::test_the_message_keeps_its_own_reading` | error: `UnicodeDecodeError at utf_8_sig.decode` | declares it |
+
+### 18. The warnings' test-name line (decision 94)
+
+*Written at AF2's start, 23:20, by `date`.* `-p no:warnings` stays in the trial; `warnings-summary-read`'s case moves from AO14, which stays as it is, to WN1.
+
+| # | Axis | The case | Before | After |
+|---|---|---|---|---|
+| WN1 | N | a stand-in case parametrized with the id `a.py:1: X`, which warns and fails at its assertion, its stand-in mutant judged by the instrument | no red: `killed`, the guard in | `killed`; with `warnings-summary-read`, `error (a failure pytest reported, not read)` |
+
+### The instrument's items: 6, 7, 8, 9, 11, 12, 14, 15 and 17 (decision 92's last place)
+
+*Written at AF2's start, 23:20, by `date`.* Item 6: a test is a clock's when pytest's own collection selects it by `-m clock`, read once from the still copy, so that a test in a class and a mark written as a call count. Item 7: the unmutated suite past its limit is said as such. Item 8: the group's end, in the runner's `kit` and in `limited`, takes `ProcessLookupError` and `PermissionError` (named, not generic) and goes on to reap the child. Item 9: the instrument copies the root once, at its start, into a still copy, the root of the first check, of every mutant's copy, of the baselines and of the clock's confirmations, and prints each verdict as it comes. Item 11: the clock's confirmation goes into the one function, so that `verdict` and `--reasons` only translate what it returns, a declared fall at a clock's test confirmed too. Item 12: a death counts only when the same case, alone and with no mutant, passes in the still copy; its run cached by case for the run (the list holds 718 distinct cases for 770 mutants: about one more run of a case per death, an estimate of 25 to 35 more minutes for a whole list, measured at the acceptance). Item 14: one function of `tools/broad_except.py` returns the watched handlers, each a handler and not a whole function (a door holds one generic `except`), every `.py` of an observed folder at any depth; the form check and the observer read its return. Item 15: the form check reads `tests/`, `src/`, `tools/` and `evaluation/` by rule, and the list's folders only add. Item 17: the door's note finds the raising frame by walking `__traceback__` with builtins alone, so that a child run from a folder that holds a `traceback.py` or a `pathlib.py` still notes its door.
+
+| # | Axis | The case | Before | After |
+|---|---|---|---|---|
+| CK1 | N | a stand-in clock's test inside a class, its mutant dying while the unmutated case is slow right after | red: `killed`, no confirmation | `error (the clock)` |
+| CK2 | N | a stand-in clock's test whose mark is written as a call, `@pytest.mark.clock()` | red: `killed` | `error (the clock)` |
+| CK3 | E | a stand-in test with no mark, slow the same way, its mutant dying at its assertion | no red: `killed`, no confirmation | the same |
+| SL1 | N | the stand-in with a `--suite-limit` its unmutated suite cannot meet | red: `the suite fails unmutated: no mutant can be judged` | `the suite ran past its limit unmutated: no mutant can be judged`, exit 1 |
+| KG1 | N | the runner's `kit` past its limit, the group's end raising `PermissionError` (macOS: a leader alone left, ended and not reaped) | red: the error rises | `None`, past its limit |
+| KG2 | N | `tools/mutants.limited`, the same | red: the error rises | `(None, "")` |
+| KG3 | E | both with `ProcessLookupError`, the group gone | red: the error rises | as KG1 and KG2 |
+| TS1 | N | a stand-in list of two mutants, the root's file edited after the first verdict so that the second's excerpt is gone | red: the second `error (its excerpt occurs 0 times)` | the second judged on the start's tree, `killed` |
+| TS2 | N | the run stopped after its first verdict | red: no verdict printed | the first verdict printed |
+| TS3 | E | the still copy: the kit's files alone, a file the root's `.gitignore` ignores left out | no red: left out | the same |
+| CC1 | N | `--reasons` on a stand-in mutant at a clock's test that declares its fall, the unmutated case slow right after | red: `at its declared fall` | `not at its own assertion (the clock)` |
+| CC2 | E | the verdict on the same mutant | no red: `error (the clock)` | the same, by the one function |
+| UB1 | N | a stand-in case that passes in the suite and fails alone (it needs a state an earlier test sets), its mutant changing nothing it reads | red: `killed` | `error (its case fails unmutated, alone)` |
+| UB2 | N | `--reasons` on the same | red: `at an assertion of its own case` | `not at its own assertion (its case fails unmutated, alone)` |
+| UB3 | H | an ordinary stand-in mutant | no red: `killed` | the same, its baseline run once |
+| WH1 | N | a stand-in door one folder down in `evaluation/`, turning its `IndexError` into a value | red: `killed`, the observer walking the top folder alone | an error naming the door's note |
+| WH2 | N | a second generic `except` in a stand-in `main` of the kit's `cli.py`, outside the call of `run` | red: not named, the whole function a door | named |
+| FR1 | N | the form check on a root whose list targets no file of `tests/`, a generic `except` there | red: not read | named |
+| DB1 | N | the stand-in child, run from its folder, which holds a `traceback.py` and a `pathlib.py` of its own, its door turning an `IndexError` into a value | red: `killed`, the note not written | an error naming the door's note |
+
+*The order of the work (decision 92): the red of every row at once; then the green item by item, in the inner order: G, D, I; J; 5, 13, 16; H's rule; K and 18; the instrument's items; each closed by its rows before the next; past the ceiling, the scope changes from that order's end.*
+
 ## The mutants
 
 Each switches off or swaps one rule and names the case that kills it, each killed at an assertion of its own case, its declared death, if any, said; every `no red:` row is named by one.
@@ -158,8 +227,38 @@ Each switches off or swaps one rule and names the case that kills it, each kille
 | `validate-*` (nine) | each of AV1 to AV9's checks switched off | AV1 to AV9 |
 | `reader-date-off` | the fixed date not given | AV11 |
 | `reader-same-ignores-outcome` | the outcome not compared (P1b's, now killed by the rewritten case) | C4 |
+| `reader-why-by-message` | the reader's why cut from the message at its first `: ` | AY1 |
+| `runner-why-by-message` | the runner's, the same | AY2 |
+| `counts-measured-open` | measured is any outcome off a list of the bad classes | CU1 |
+| `counts-time-measured` | `time` counted as measured | CU3 |
+| `counts-review-unmeasured` | `review` taken out of the runner's three | CU4 |
+| `run-coherence-off` | the files' run reads no summary | RX1 |
+| `coherent-one-without-summary` | an exit 1 with no summary is coherent | RX3 |
+| `kit-entry-point-wrong`, `install-folder-local` | rewritten (decision 93): section K | their cases |
+| six of section K | each declaring its fall (decision 93) | their cases |
+| `warnings-summary-read` | its case moved (decision 94) | WN1 |
+| `clock-by-syntax` | the mark read from the test file's syntax tree, as before | CK1 |
+| `clock-never` | no test is a clock's | CK2 |
+| `clock-always` | every test is a clock's | CK3 |
+| `suite-limit-said-failing` | the unmutated suite past its limit said as failing | SL1 |
+| `runner-killpg-raw` | the runner's `kit` lets the group's end raise | KG1 |
+| `mutants-killpg-raw` | `limited` lets it raise | KG2 |
+| `still-copy-off` | every copy taken from the root itself | TS1 |
+| `verdicts-at-the-end` | the verdicts printed at the run's end | TS2 |
+| `still-copy-everything` | the still copy takes every file of the root, the ignored ones too | TS3 |
+| `reasons-clock-skips-falls` | `--reasons` confirms the clock at its own assertion alone | CC1 |
+| `verdict-clock-off` | the verdict does not confirm | CC2 |
+| `baseline-exit-ignored` | the baseline's exit not read | UB1 |
+| `baseline-only-on-stray` | the baseline run only on a stray line or a note | UB2 |
+| `baseline-inverted` | a death counts only when the baseline fails | UB3 |
+| `watched-top-level-only` | the observed folders' handlers at their top level alone | WH1 |
+| `door-whole-function` | a door is its whole function | WH2 |
+| `folders-by-list-alone` | the form check reads the list's folders alone | FR1 |
+| `door-note-imports` | the door's note imports `traceback` and `pathlib` | DB1 |
 
 **Decision 86's one-time check** (H), by `tools/no_red.py`'s own `touched()` ([AF/notes-outputs.txt](../AF/notes-outputs.txt), 12): of P7's range, 16 tests with no red and no mutant, and 39 whose mutants meet `--reasons` for the first time; of P6's, 37 and 71. Each of the 53 gets a mutant named after its test, switching off what that test checks, written into this table by an amendment at AF2's start, before its red run, with its time; a test that cannot have one leaves, with its reason, in the report; each of the 110 runs through `--reasons`, and a mutant that dies elsewhere is rewritten. P6's `red-ci.txt` lists no failure, so the tool runs P6 with its other three records.
+
+*Amended at AF2's start, 23:20, by `date`: of the 53, ten are section G's cases, each with its mutant above: of P7's sixteen, WR17, WR12, WR18 and HR1; of P6's thirty-seven, PT16, PT1, PT2, PT3, ID4 and ID5. The other 43, twelve of P7's and thirty-one of P6's ([AF/notes-outputs.txt](../AF/notes-outputs.txt), 12), get theirs in one more amendment of this table before the red run, each read against its test and the code it checks, and judged by `--reasons` at the acceptance; `tests/test_identities.py::test_a_list_line_git_would_write_otherwise_never_matches`, which section D turns into a refusal, is rewritten there, its replacement named.*
 
 **The whole list's own findings** (K; decision 87, (2)): each mutant AF's acceptance named, rewritten to its intent or declaring its death, its case named; the count "N of N" only at AF2's close, on its final tree.
 
@@ -167,9 +266,11 @@ Each switches off or swaps one rule and names the case that kills it, each kille
 
 By script, in decision 32's unit, an estimate ([AF/notes-outputs.txt](../AF/notes-outputs.txt), 16): 572 to 1,237 lines (the kit's reading of an identity 129 to 229, the product's proofs 122 to 242, the keys 73 to 123, the triage's 3.1 82 to 132, the whole list's findings 0 to 80, the generic red's one-time check 106 to 316 and its rule 60 to 115); 1.5 times the top, 1,855, the ceiling (decision 87). Past it, the step stops, and the orchestrator says why.
 
+*Made again at AF2's start, 23:20, by `date`, by decision 92, with every item but 10 ([AF2/notes-outputs.txt](../AF2/notes-outputs.txt), 8): 908 to 1,831 lines (estimate): the split's rows as they were; section K's eight (decision 93) and item 18 (decision 94), 20 to 41, in place of the whole list's 0 to 80; and items 5 to 9 and 11 to 17, sized from their code, 316 to 633. The new top passes 1,237, so the ceiling is 1.5 times it, 2,746 lines, its one rise (decision 92); past it, the scope changes by decision 92's inner order, from its end.*
+
 ## The red run
 
-The new and changed tests run on the code before AF, with `COLUMNS=500`, so that pytest cuts no reason; each `red:` row fails at its assertion, recorded whole, by function, in `docs/method/AF/red.txt`; each `no red:` row passes there, or fails for want of a name, and is proved by its mutant at the acceptance. AI4's empty e-mail is decided by the red.
+The new and changed tests run on the code before AF2, `107b46d`'s, in a throwaway worktree, with `COLUMNS=500`, so that pytest cuts no reason; each `red:` row fails at its assertion, recorded whole, by function, in `docs/method/AF2/red.txt`; each `no red:` row passes there, or fails for want of a name, and is proved by its mutant at the acceptance. AI4's empty e-mail is decided by the red.
 
 ## The acceptance
 

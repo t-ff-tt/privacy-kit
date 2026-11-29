@@ -1,6 +1,6 @@
 # AF2's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-28, by `date`: sections 1 to 5 at 22:55, at AF2's start; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-28, by `date`: sections 1 to 5 at 22:55, at AF2's start; and 1 to 8 at 23:20, with decisions 93 and 94 and the expectation read again; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-start-checks.out: step 0: the session checks on the pinned 1233c9e and the freeze b4382247 (session-checks.sh), all pass; the start record
 
@@ -92,3 +92,89 @@ the last run, by gh run view --json: 107b46d7b055016e680fdc6e196246e847617568 co
 AF's main transcript (1c735821): 596 shell commands (the Bash tool's calls, each once by its id); the file holds 847 such blocks, a call written more than once counted each time
   command 560 of 596, 2026-11-28 20:00:19: live backticks 2; the first pair holds `git push`; the folder it ran in (its leading cd's), its last part: `audit-fixes-scripts`; its result says "not a git repository": True
 commands with a live backtick: 1 of 596
+
+## 6. warn-probe.out: step 1, item 18: the orchestrator's probe, a warning's message forged over two lines and warn_explicit (warn-probe/probe.py, the repository's .venv, pytest 9.2.0): pytest indents them, 2 crash lines read with and without -p no:warnings; it left out the test's name line; decision 94
+
+== with -p no:warnings: crash lines read at a line's start 2: ['<probe>/proj/test_w.py:6: AssertionError', '<probe>/proj/test_w.py:11: AssertionError']
+   the warnings' own lines, as printed: []
+   last line: 2 failed in 0.00s
+== without it: crash lines read at a line's start 2: ['<probe>/proj/test_w.py:6: AssertionError', '<probe>/proj/test_w.py:11: AssertionError']
+   the warnings' own lines, as printed: ['  <probe>/proj/test_w.py:5: UserWarning: first line', '  second.py:3: Fake second line', '    warnings.warn("first line\\nsecond.py:3: Fake second line")', '  elsewhere.py:7: UserWarning: explicit', '  third.py:4: Other']
+   last line: 2 failed, 2 warnings in 0.00s
+
+## 7. warn-probe-id.out: step 1, item 18: the owner's case on the kit's pytest 9.2.0, a parameter's id shaped as a crash line, warning and failing at its assertion: 1 failed, 1 crash line read with -p no:warnings and 2 without it, the second the test's name in the warnings' section; decision 94
+
+== with -p no:warnings: crash lines read at a line's start 1: ['<probe>/proj2/test_w.py:9: AssertionError']
+   the warnings' own lines, as printed: []
+   last line: 1 failed in 0.00s
+== without it: crash lines read at a line's start 2: ['<probe>/proj2/test_w.py:9: AssertionError', 'test_w.py::test_warns_by_id[a.py:1: X]']
+   the warnings' own lines, as printed: ['  <probe>/proj2/test_w.py:8: UserWarning: a warning']
+   last line: 1 failed, 1 warning in 0.00s
+
+## 8. size-af2.out: step 2: AF2's size made again at its start with every item but 10 (size_af2.py): 908 to 1,831 lines (estimate), the split's rows kept, section K's eight and item 18 in place of the whole list's 0 to 80, items 5 to 9 and 11 to 17 sized from their code; the new top past 1,237, the ceiling 2,746 (decision 92); the expectation
+
+== Kept from the split (size_split.py's parts; an estimate) ==
+  D (the kit's reading of an identity): 129 to 229 lines
+  G (the product's missing proofs): 122 to 242 lines
+  I (the keys' separators): 73 to 123 lines
+  J (the triage's 3.1 on the reader and the runner): 82 to 132 lines
+  H (the generic red: its rule and its one-time check): 166 to 431 lines
+== Sized at AF2's start (an estimate) ==
+  5 (an interface refusal's why by its field, not cut at the first ': '): 23 to 44 lines
+      code: reader.load and runner.prepared: 4 to 10
+      tests: an id holding ': ', in each: 15 to 30
+      mutants, 2: 4 to 4
+  13 (counts' measured from the runner's outcomes): 24 to 49 lines
+      code: unmeasured() by the runner's ORDER: 5 to 15
+      tests: an outcome off the three, named: 15 to 30
+      mutants, 2: 4 to 4
+  16 (an exit 1 with no coherent summary is never pass, in run and run_places): 29 to 59 lines
+      code: one rule for both: 5 to 15
+      tests: a stand-in kit exiting 1 with no summary, in each: 20 to 40
+      mutants, 2: 4 to 4
+  K (the eight errors: six declared, two rewritten; decision 93): 8 to 16 lines
+      list lines: 8 to 16
+  18 (the warnings' test-name line: a case that tells the guard apart; decision 94): 12 to 25 lines
+      tests: a parametrized stand-in case and its test: 10 to 20
+      list lines: the stand-in's and the mutant's case: 2 to 5
+  6 (clock(): the mark read by pytest's own collection): 36 to 71 lines
+      code: 10 to 25
+      tests: a test in a class, a mark written as a call, a plain test: 20 to 40
+      mutants, 3: 6 to 6
+  7 (the unmutated suite past its limit, said as such): 13 to 23 lines
+      code: 3 to 6
+      tests: one: 8 to 15
+      mutants, 1: 2 to 2
+  8 (killpg after the child's end): 23 to 44 lines
+      code: runner.kit and mutants.limited: 4 to 10
+      tests: the group's end raising, in each: 15 to 30
+      mutants, 2: 4 to 4
+  9 (the tree still by construction, each verdict written as it comes): 51 to 101 lines
+      code: a still copy at the start, the root of every copy: 20 to 45
+      tests: 25 to 50
+      mutants, 3: 6 to 6
+  11 (the clock's confirmation inside the one function): 29 to 59 lines
+      code: 10 to 25
+      tests: 15 to 30
+      mutants, 2: 4 to 4
+  12 (a death counts only if the case, alone and unmutated, passes): 29 to 59 lines
+      code: 10 to 25
+      tests: 15 to 30
+      mutants, 2: 4 to 4
+  14 (one function returns the watched handlers): 29 to 59 lines
+      code: broad_except and the observer: 10 to 25
+      tests: 15 to 30
+      mutants, 2: 4 to 4
+  15 (the four folders read by rule, the list only adding): 15 to 30 lines
+      code: 3 to 8
+      tests: 10 to 20
+      mutants, 1: 2 to 2
+  17 (the child's door note with builtins alone): 15 to 35 lines
+      code: the note walks __traceback__: 3 to 8
+      tests: a folder holding a traceback.py: 10 to 25
+      mutants, 1: 2 to 2
+  subtotal, K and 18: 20 to 41 lines (2 items)
+  subtotal, items 5 to 9 and 11 to 17: 316 to 633 lines (12 items)
+  subtotal, the split's rows kept: 572 to 1,157 lines
+AF2, every item but 10: 908 to 1,831 lines (estimate), against decision 87's 572 to 1,237
+the new top 1,831 passes decision 87's 1,237: the ceiling, 1.5 times the new top, 2,746 lines (decision 92)

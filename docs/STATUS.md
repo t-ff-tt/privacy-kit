@@ -32,4 +32,4 @@
 
 ## What is waiting for the owner
 
-- **AF2's opening questions** (its prompt's step 1), in one block: the eight errors of AF's whole list, each declaring its death or rewritten; and item 18, the guard `-p no:warnings` and the mutant `warnings-summary-read`.
+- **AF2's opening questions**, answered on 2026-11-28 at 23:15: decisions 93 (the eight errors: six declare their fall, two rewritten) and 94 (item 18: the guard stays, and a case tells it apart). Next: the expectation's amendment of the 43 tests of decision 86's one-time check, then the red; any agent of the session with the owner's `/usage` before.
