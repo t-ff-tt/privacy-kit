@@ -7,7 +7,9 @@ import random
 from canary import plant, seeded
 from evaluation import planted
 from evaluation.masked import MaskedValue
-from evaluation.runner import RunnerError, match, run
+from caught import caught
+from evaluation import runner
+from evaluation.runner import RunnerError, run
 
 
 def refused(call, *args, **options):
@@ -29,16 +31,21 @@ def test_a_clean_case_passes_and_a_binary_goes_to_review():  # RN2
     assert run([[("a.txt", b"one\n")], [("b.bin", b"\0one\n")]]) == [{"outcome": "pass"}, {"outcome": "review", "files": [0]}]
 
 
-def test_a_shown_path_with_brackets_matches_its_raw_path():  # RN3
-    assert refused(match, "config/[env_file]", ["other/.env", "config/.env"], 3) == 1
+def placing(lines, raws, n):
+    """P8 (decision 104): the placement of a case's lines over its raw paths in the kit's own order, or its refusal."""
+    return caught(lambda: (RunnerError, AttributeError), lambda: runner.placed(lines, raws, n))
 
 
-def test_two_paths_that_print_alike_are_refused():  # RN4: U+0085, and a byte 0x85 that is not UTF-8, both shown as \x85
-    assert refused(match, "a\\x85", ["a\x85", "a\udc85"], 7) == "case 7: a shown path matches 2 of its files"
+def test_a_shown_path_with_brackets_matches_its_raw_path():  # RN3, by P8's placement
+    assert placing([("config/[env_file]", "path")], ["config/.env", "other/.env"], 3) == [0]
 
 
-def test_a_shown_path_that_matches_no_file_is_refused():  # RN5
-    assert refused(match, "b.txt", ["a.txt"], 2) == "case 2: a shown path matches 0 of its files"
+def test_two_paths_that_print_alike_are_refused():  # RN4: U+0085, and a byte 0x85 that is not UTF-8, both shown as \x85; P8: a lone line
+    assert placing([("a\\x85", 1)], ["a\x85", "a\udc85"], 7) == "RunnerError: case 7: its lines fit 2 placements of its files"
+
+
+def test_a_shown_path_that_matches_no_file_is_refused():  # RN5, by P8's placement
+    assert placing([("b.txt", 1)], ["a.txt"], 2) == "RunnerError: case 2: its lines fit 0 placements of its files"
 
 
 def test_a_kit_that_ends_otherwise_is_refused(tmp_path, capsys):  # RN6: nothing printed, no value in the message

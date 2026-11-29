@@ -445,10 +445,11 @@ def secrets_baseline(tmp_path, capsys):
 
 def test_the_secrets_baseline(tmp_path, capsys):  # SB1, the expectation of P5, its note of 16:18: counts, no branch, no verdict
     code, out, _ = secrets_baseline(tmp_path, capsys)
+    by = lambda rest: f"; files by class: tests 0, docs and examples 0, the rest {rest}"  # P8 (decision 100, (3))
     assert (code, out[1:]) == (0, ["secrets: files read: 10; in review: 0 (over 1 MiB 0, binary 0, unreadable 0, by its search 0)",
-                                   "private_key: 0 files, 0 findings", "token: 0 files, 0 findings",
-                                   "password_assignment: 1 file, 1 finding", "url_credentials: 0 files, 0 findings",
-                                   "env_file: 1 file, 1 finding"])
+                                   "private_key: 0 files, 0 findings" + by(0), "token: 0 files, 0 findings" + by(0),
+                                   "password_assignment: 1 file, 1 finding" + by(1), "url_credentials: 0 files, 0 findings" + by(0),
+                                   "env_file: 1 file, 1 finding" + by(1)])
 
 
 def test_the_secrets_baseline_prints_no_value_nor_path(tmp_path, capsys):  # SB2
