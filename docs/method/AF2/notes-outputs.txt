@@ -1,6 +1,6 @@
 # AF2's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-28 and 29, by `date`: sections 1 to 5 at 22:55, at AF2's start; 1 to 8 at 23:20, with decisions 93 and 94 and the expectation read again; 1 to 13 at 00:10 on the 29th, with decision 86's designer and the red; 1 to 14 at 00:43, with the green; 1 to 23 at 01:57, with the acceptance's first part; 1 to 37 at 04:05, with the acceptance's whole list, the code-review pass and the close's block; 1 to 48 at 05:32, with the close's records before its checker; 1 to 55 at 16:52, with the checker and the close's last checks; and 1 to 68 at 17:20, with the pin, the proof, the push and the CI; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-28 and 29, by `date`: sections 1 to 5 at 22:55, at AF2's start; 1 to 8 at 23:20, with decisions 93 and 94 and the expectation read again; 1 to 13 at 00:10 on the 29th, with decision 86's designer and the red; 1 to 14 at 00:43, with the green; 1 to 23 at 01:57, with the acceptance's first part; 1 to 37 at 04:05, with the acceptance's whole list, the code-review pass and the close's block; 1 to 48 at 05:32, with the close's records before its checker; 1 to 55 at 16:52, with the checker and the close's last checks; 1 to 68 at 17:20, with the pin, the proof, the push and the CI; and 1 to 71 at 19:07, at P8's start, with the records' second push, its dry run and its CI; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-start-checks.out: step 0: the session checks on the pinned 1233c9e and the freeze b4382247 (session-checks.sh), all pass; the start record
 
@@ -3784,3 +3784,42 @@ docs/method/expectations/AF2.md:186: And 18 older mutants whose excerpts the gre
 phrases: 4 sentences with a number, a script's or the notes' phrase, and no file cited (a partial detector)
 phrases exit 1
 Read by the orchestrator at 17:19: the same four sentences as at 05:32 and 16:52 (sections 48 and 55), STATUS.md's now at line 32 after the next step's first item left; none new, none asking a change.
+
+## 69. ci-af2-2.out: after AF2's close: the CI on 04ce12c, the records' second push, by gh run view --json with no run id (ci_view.py): push, completed, success; both jobs, 3.13 and 3.15, 7 of 7 steps each; to be brought at P8's start, with STATUS saying it
+
+Sun Nov 29 17:37:37 -03 2026
+the run of 04ce12c25be23cbe7d137ee71bd6b45cab2ef462, by gh run view --json (no run id): push, completed, success
+job tests (3.13): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+job tests (3.15): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+
+## 70. dry-run-af2-3.out: after AF2's close: the dry run of the records' second push, by push_close.sh (sha256 5d432a9f...), through the kit's pre-push: clean, 1 commit, 4 files, 0 tags, 1 name, 3e9efdf..04ce12c; to be brought at P8's start
+
+Sun Nov 29 17:20:31 -03 2026
+kit: clean: 1 commit, 4 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   3e9efdf..04ce12c  main -> main
+dry-run exit 0
+Sun Nov 29 17:20:32 -03 2026
+
+## 71. push-2-af2.out: after AF2's close: the records' second push, 17:20, 3e9efdf..04ce12c, through the kit's pre-push alone, clean, push exit 0, the remote's address never written; to be brought at P8's start, with STATUS saying it
+
+Sun Nov 29 17:20:32 -03 2026
+kit: clean: 1 commit, 4 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   3e9efdf..04ce12c  main -> main
+push exit 0
+Sun Nov 29 17:20:34 -03 2026
