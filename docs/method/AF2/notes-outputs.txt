@@ -1,6 +1,6 @@
 # AF2's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-28 and 29, by `date`: sections 1 to 5 at 22:55, at AF2's start; 1 to 8 at 23:20, with decisions 93 and 94 and the expectation read again; 1 to 13 at 00:10 on the 29th, with decision 86's designer and the red; 1 to 14 at 00:43, with the green; 1 to 23 at 01:57, with the acceptance's first part; and 1 to 37 at 04:05, with the acceptance's whole list, the code-review pass and the close's block; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-28 and 29, by `date`: sections 1 to 5 at 22:55, at AF2's start; 1 to 8 at 23:20, with decisions 93 and 94 and the expectation read again; 1 to 13 at 00:10 on the 29th, with decision 86's designer and the red; 1 to 14 at 00:43, with the green; 1 to 23 at 01:57, with the acceptance's first part; 1 to 37 at 04:05, with the acceptance's whole list, the code-review pass and the close's block; 1 to 48 at 05:32, with the close's records before its checker; and 1 to 55 at 16:52, with the checker and the close's last checks; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-start-checks.out: step 0: the session checks on the pinned 1233c9e and the freeze b4382247 (session-checks.sh), all pass; the start record
 
@@ -2302,3 +2302,1215 @@ suite exit 0
 Sun Nov 29 04:04:11 -03 2026
 tree after-block4: 93 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 96d5db8c712001e2531aa67a6e8d41b88fce6c4cf88e934f022f76293c435703
 the tree still: the same
+
+## 38. check-tests-af2-2.out: the close: tools/check_tests.py 107b46d HEAD after the block, 733 tests before and 805 after, ID16 deleted (its replacement AI1 to AI3) and five changed, each recorded; the report
+
+tests: 733 before, 805 after
+changed: tests/test_af_forms.py::test_a_generic_except_in_the_kit_outside_its_two_doors_is_named (assertions 1 -> 1, lines 5 -> 5)
+changed: tests/test_af_forms.py::test_the_kit_s_two_doors_and_evaluation_s_are_not_named (assertions 1 -> 1, lines 6 -> 6)
+deleted: tests/test_identities.py::test_a_list_line_git_would_write_otherwise_never_matches
+changed: tests/test_install.py::test_an_author_flag_off_the_list_is_refused (assertions 1 -> 1, lines 6 -> 7)
+changed: tests/test_no_red.py::test_the_red_record_s_failures_by_function (assertions 1 -> 1, lines 4 -> 4)
+changed: tests/test_reader.py::test_same (assertions 1 -> 1, lines 2 -> 2)
+
+## 39. ci-steps-block.out: the close: tools/ci_steps.py on 70cc6a0, the block's commit, with the runner's switches, 1,330 passed, tools/ci.sh passed, pytest's progress, pip's and the identities' lines left out (decision 96, (3)); the report
+
+Sun Nov 29 04:06:08 -03 2026
+ci_steps: the workflow is the expected one, alone in its folder
+Processing ./.
+Collecting pytest==9.2.0
+Collecting iniconfig>=2 (from pytest==9.2.0)
+Collecting packaging>=24 (from pytest==9.2.0)
+Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+Collecting pygments>=2.15 (from pytest==9.2.0)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Building wheels for collected packages: privacy-kit
+  Created wheel for privacy-kit: filename=privacy_kit-0.1.0.dev0-py3-none-any.whl size=37961 sha256=e6b35975babcddacfb3793deb593e5945c2a72ead2a4d964de525486b43c0fab
+  Stored in directory: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/pip-ephem-wheel-cache-unylpvqe/wheels/31/6e/a7/9c52a359878db7091671578400e89fe193e98ea60fb3468136
+Successfully built privacy-kit
+Installing collected packages: pygments, privacy-kit, pluggy, packaging, iniconfig, pytest
+
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 privacy-kit-0.1.0.dev0 pygments-2.21.0 pytest-9.2.0
+
+[notice] A new release of pip is available: 26.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+kit 0.1.0.dev0
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/tmpu9zzszzk/clone
+configfile: pyproject.toml
+testpaths: tests
+collected 1330 items
+
+.                                                                        [ 16%]
+.........                                                                [ 24%]
+...                                                                      [ 32%]
+..                                                                       [ 46%]
+........................................................................ [ 61%]
+........................................................................ [ 66%]
+.........                                                                [ 67%]
+......                                                                   [ 76%]
+........................................................................ [ 85%]
+........................................................................ [ 90%]
+..................                                                       [ 92%]
+......                                                                   [ 97%]
+
+======================= 1330 passed in 612.55s (0:10:12) =======================
+functions rewritten: 296; tests run: 1330; tests still passing: 0
+kit: private terms: off: --no-private-terms
+kit: exceptions: 0
+kit: identities: 5
+kit: clean: 105 commits, 932 files, 0 tags, 3 names
+ci_steps: tools/ci.sh passed
+exit 0
+Sun Nov 29 04:17:11 -03 2026
+
+## 40. worktrees.out: the close: the two worktrees left registered (decision 96, (2)): this session's designer's, clean, removed by git worktree remove; P7's reviewer's refused (38 staged, 1 untracked), compared (the 38 equal to 226dde6's blobs, the untracked file equal to P7's review.json's findings) and removed with --force on the owner's yes; the report
+
+Sun Nov 29 04:06:27 -03 2026
+the worktree af2-mutants-wt: HEAD 6707d31f2962f83904f9f26be3811dfd77702ebd; status lines with ignored: 0
+git worktree remove af2-mutants-wt: exit 0
+the worktree p7-review: HEAD 4c927eb216c648d7e602f300814edf570608cda7; status lines: 39 (staged 38, untracked 1)
+fatal: '<the worktree> contains modified or untracked files, use --force to delete it
+git worktree remove p7-review: exit 128
+<home>/portfolio/privacy-kit                                                                                   70cc6a0 [main]
+<tmp> 4c927eb (detached HEAD)
+the owner's yes (decision 96, (2)), after the comparison: the 38 staged entries equal, blob by blob, 226dde6's (38 of 38); the untracked review-findings.json equal by content to docs/method/P7/review.json's findings (17)
+Sun Nov 29 04:30:21 -03 2026
+git worktree remove --force p7-review: exit 0
+<home>/portfolio/privacy-kit 70cc6a0 [main]
+
+## 41. size-af2-final.out: the close: AF2's size, 1,662 lines added outside docs/ since 107b46d (149 deleted), within 908 to 1,831 and the ceiling 2,746; the report
+
+  evaluation/reader.py: +12 -4
+  evaluation/runner.py: +17 -4
+  src/privacy_kit/identities.py: +38 -15
+  src/privacy_kit/rules.py: +2 -1
+  tests/canary.py: +2 -2
+  tests/test_af2_block.py: +148 -0
+  tests/test_af2_harness.py: +133 -0
+  tests/test_af2_identity.py: +186 -0
+  tests/test_af2_instrument.py: +343 -0
+  tests/test_af2_keys.py: +119 -0
+  tests/test_af2_product.py: +106 -0
+  tests/test_af2_red.py: +63 -0
+  tests/test_af_forms.py: +3 -2
+  tests/test_identities.py: +0 -6
+  tests/test_install.py: +28 -1
+  tests/test_no_red.py: +3 -3
+  tests/test_reader.py: +1 -1
+  tools/broad_except.py: +49 -11
+  tools/counts.py: +8 -6
+  tools/mutants.json: +283 -31
+  tools/mutants.py: +110 -59
+  tools/no_red.py: +8 -3
+AF2, lines added outside docs/ since 107b46d: 1,662 (deleted 149); the estimate 908 to 1,831, the ceiling 2,746 (decision 92): within the ceiling, within the estimate
+
+## 42. af2-case-count-final.out: the close: the expectation's rows by script, 84 (46 red, 27 no red, 11 unchanged), each no red row named by a mutant (af2_case_count.py); the report
+
+the cases' tables: 84 rows; by section {'D': 9, 'G': 17, 'H': 6, 'I': 10, 'J': 3, '5, 13 and 16': 9, '18': 1, "The instrument's items: 6, 7, 8, 9, 11, 12, 14, 15 and 17 (decision 92's last place)": 19, 'N': 10}; by axis {'N': 61, 'E': 17, 'H': 5, 'A': 1}; by the column Before {'red': 46, 'no red': 27, 'unchanged': 11}
+the no red rows (27): AI6, AI7, AU1, AU2, AS1, AS2, AM1, AR1, AN4, AN5, AK3b, AK4, AK5, AK7, AK8, AK9, AV1 to AV9, AV11, C4, CU3, CU4, RX3, WN1, CK3, TS3, CC2, UB3
+no red rows named by no mutant: 0
+the mutants' table: 110 rows (the validate family's row counts once)
+
+## 43. mutants-all-af2-last.out: the close: the second and last whole list on the final tree, 04:30:29 to 05:17:46, 896 mutants, 896 killed by their case, the tree still (the same sha256 before and after): AF2's "N of N" (decision 87); the report, STATUS
+
+Sun Nov 29 04:30:29 -03 2026
+tree before-wholelist-last: 93 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 96d5db8c712001e2531aa67a6e8d41b88fce6c4cf88e934f022f76293c435703
+Sun Nov 29 04:30:29 -03 2026
+exit-review-wins: killed
+finding-per-type: killed
+finding-per-hit: killed
+line-from-zero: killed
+line-by-splitlines: killed
+path-not-scanned: killed
+content-line-raw-path: killed
+review-line-raw-path: killed
+path-hits-not-merged: killed
+no-rule-is-clean: killed
+invalid-utf8-replaced: killed
+unreadable-skipped: killed
+clean-not-zero: killed
+output-shows-the-line: killed
+masked-repr-shows-value: killed
+masked-is-str: killed
+masked-pickles: killed
+pytest-rewrites-asserts: killed
+pytest-long-tracebacks: killed
+proof-without-control: killed
+check-tests-misses-deleted: killed
+check-tests-misses-weakened: killed
+check-tests-misses-skip: killed
+check-tests-empty-passes: killed
+mutants-error-counts-as-killed: killed
+mutants-writes-bytecode: killed
+mutants-prefix-shared: killed
+mutants-reads-bytecode-beside-source: killed
+kit-entry-point-wrong: killed
+none-check-rewrites-nothing: killed
+none-check-ignores-passes: killed
+none-check-empty-passes: killed
+none-check-no-test-passes: killed
+mutants-runs-a-broken-mutant: killed
+cpf-weights-from-left: killed
+cpf-ten-as-one: killed
+cpf-second-without-first: killed
+cnpj-second-first-weights: killed
+cnpj-low-remainder: killed
+cnpj-letters-from-ten: killed
+ddd-drops-one: killed
+phone-nine-from-seven: killed
+datetime-year-floor: killed
+datetime-year-ceiling: killed
+cpf-equal-passes: killed
+phone-shaped-any-third: killed
+edge-free-no-windows: killed
+edge-free-no-runs: killed
+planted-cpf-wrong-digit: killed
+planted-cnpj-wrong-digit: killed
+planted-alnum-lowercase: killed
+planted-plain-value: killed
+planted-line-off-by-one: killed
+planted-word-dropped: killed
+planted-word-everywhere: killed
+planted-bare-glued: killed
+planted-datetime-cnpj: killed
+planted-aws-seventeen: killed
+planted-trailer-case: killed
+planted-body-unchecked: killed
+planted-small-big-file: killed
+planted-identity-listed: killed
+planted-unseeded: killed
+clean-id-valid-digit: killed
+clean-id-phone-shaped: killed
+clean-alnum-valid-digit: killed
+clean-timestamps-no-valid: killed
+clean-noise-unchecked: killed
+clean-container-case: killed
+clean-email-unreserved: killed
+clean-unseeded: killed
+freeze-skips-a-file: killed
+freeze-ignores-a-change: killed
+freeze-missing-passes: killed
+freeze-empty-passes: killed
+counts-skips-a-place: killed
+counts-prints-a-value: killed
+counts-no-freeze: killed
+freeze-ignores-the-list: killed
+citations-empty-list-passes: killed
+citations-exit-ignores-a-fail: killed
+citations-unknown-type-passes: killed
+citations-empty-field-passes: killed
+citations-empty-where-passes: killed
+citations-unconfined: killed
+citations-no-resolve: killed
+repository-anywhere: killed
+repository-window-wide: killed
+repository-squashed: killed
+page-whole-document: killed
+page-beside-main: killed
+page-needs-main: killed
+page-flat-skip: killed
+page-any-type: killed
+page-any-scheme: killed
+page-no-size: killed
+page-whitespace-exact: killed
+record-first-match: killed
+record-unconfined: killed
+number-first-match: killed
+number-ignores-exit: killed
+number-any-tool: killed
+number-any-groups: killed
+number-no-time: killed
+citations-missing-value-passes: killed
+page-no-time: killed
+reader-stdlib-after-folder: killed
+reader-shows-the-generator: killed
+reader-writes-bytecode: killed
+reader-cwd-is-folder: killed
+reader-error-without-class: killed
+reader-repeated-ids-pass: killed
+reader-ignores-wrapper: killed
+reader-no-time: killed
+reader-keys-subset: killed
+reader-id-any: killed
+reader-rule-any: killed
+reader-near-miss-any: killed
+reader-data-any: killed
+reader-validate-skips-paths: killed
+reader-repeat-by-case: killed
+reader-identity-any: killed
+reader-tag-any: killed
+reader-terms-comments-pass: killed
+reader-one-branch-passes: killed
+reader-review-any-path: killed
+reader-empty-findings-pass: killed
+reader-unsorted-types: killed
+reader-type-any: killed
+reader-line-anywhere: killed
+reader-line-from-zero: killed
+reader-line-bool: killed
+reader-finding-path-any: killed
+reader-unmasked-data: killed
+reader-branch-fixed: killed
+reader-same-by-findings: killed
+reader-tag-default-cleanup: killed
+reader-tagger-is-committer: killed
+reader-committer-is-author: killed
+reader-no-default-identities: killed
+reader-default-identities-always: killed
+reader-path-leaves: killed
+reader-path-into-git: killed
+reader-path-into-git-case: killed
+reader-path-empty-part: killed
+reader-terms-inside: killed
+reader-reads-global-config: killed
+reader-keeps-git-dir: killed
+corpus-by-name: killed
+corpus-one-topic: killed
+corpus-any-kind: killed
+corpus-python-at-half: killed
+corpus-any-license: killed
+corpus-stars-any: killed
+corpus-any-date: killed
+corpus-data-topic-passes: killed
+corpus-data-at-tenth: killed
+corpus-words-pass: killed
+corpus-paths-pass: killed
+corpus-size-any: killed
+corpus-truncated-passes: killed
+corpus-band-open-below: killed
+corpus-band-open-above: killed
+corpus-links-are-files: killed
+corpus-past-thirty: killed
+corpus-three-any-size: killed
+corpus-no-filter: killed
+corpus-links-extracted: killed
+corpus-keeps-modes: killed
+corpus-other-archive-passes: killed
+corpus-no-unpack-cap: killed
+corpus-by-the-reserve: killed
+corpus-only-inside: killed
+corpus-merges-into-old: killed
+corpus-check-ignores-change: killed
+corpus-check-empty-passes: killed
+download-any-sha: killed
+download-sha-any-case: killed
+download-failure-unnamed: killed
+corpus-api-page-cap: killed
+engine-child-per-file: killed
+engine-timeout-wide: killed
+engine-timeout-passes: killed
+engine-no-restart: killed
+engine-failure-passes: killed
+engine-death-passes: killed
+engine-stalled-path-shown: killed
+engine-path-with-content: killed
+engine-child-left-alive: killed
+size-limit-off: killed
+size-limit-inclusive: killed
+size-ceiling-off: killed
+binary-off: killed
+binary-window-wide: killed
+binary-window-narrow: killed
+review-unread-read: killed
+review-no-way-out: killed
+invalid-utf8-review: killed
+latin1-with-nul: killed
+shown-control-raw: killed
+shown-backslash-raw: killed
+shown-format-raw: killed
+shown-escape-first: killed
+shown-c0-only: killed
+path-name-by-name: killed
+commit-working-folder: killed
+commit-deleted-read: killed
+commit-symlink-skipped: killed
+commit-path-replaced: killed
+commit-size-read: killed
+commit-gitlink-read: killed
+commit-relative: killed
+exception-any-path: killed
+exception-any-type: killed
+exception-any-excerpt: killed
+exception-content-only: killed
+exception-review-any-bytes: killed
+exception-review-lifts-findings: killed
+exceptions-malformed-ignored: killed
+exceptions-unknown-key: killed
+exceptions-short-sha256: killed
+exceptions-working-folder: killed
+timing-ignores-limit: killed
+engine-path-failure-as-time: killed
+engine-child-output-shown: killed
+engine-start-timed: killed
+commit-submodules-hidden: killed
+commit-retyped-skipped: killed
+exceptions-deep-crash: killed
+install-overwrites: killed
+install-partial: killed
+install-follows-a-link: killed
+install-hookspath-ignored: killed
+install-hookspath-local-only: killed
+install-inside-allowed: killed
+install-toplevel-only: killed
+hook-python-unquoted: killed
+install-folder-local: killed
+hook-cwd-first: killed
+hook-env-read: killed
+hook-no-python-check: killed
+install-no-chmod: killed
+install-write-truncates: killed
+status-missing-passes: killed
+status-by-header: killed
+status-python-unchecked: killed
+status-hookspath-ignored: killed
+status-mode-unchecked: killed
+main-unguarded: killed
+timing-hook-exit-ignored: killed
+mutants-shared-copy: killed
+status-text-compare: killed
+install-probe-off: killed
+status-probe-off: killed
+hook-no-double-dash: killed
+timing-hook-output-unchecked: killed
+install-worktrees-fail-open: killed
+install-written-executable: killed
+key-type-dropped: killed
+key-pgp-block-dropped: killed
+key-without-dashes: killed
+key-case-ignored: killed
+key-needs-footer: killed
+key-footer-blocks: killed
+key-line-start-only: killed
+key-first-only: killed
+key-line-after-header: killed
+token-github-off: killed
+token-github-pat-off: killed
+token-sk-off: killed
+token-aws-off: killed
+token-slack-off: killed
+token-xapp-off: killed
+token-hubspot-off: killed
+token-github-21: killed
+token-github-pat-21: killed
+token-sk-21: killed
+token-aws-open: killed
+token-aws-15: killed
+token-slack-11: killed
+token-hubspot-31: killed
+token-case-ignored: killed
+token-left-edge-off: killed
+token-left-edge-alnum: killed
+token-marker-example-off: killed
+token-marker-example-capitals: killed
+token-marker-run-off: killed
+token-marker-run-7: killed
+password-key-case: killed
+password-key-whole-name: killed
+password-key-at-start: killed
+password-key-quotes-off: killed
+password-secret-key-off: killed
+password-senha-off: killed
+password-aws-key-off: killed
+password-bare-in-code: killed
+password-bare-in-text: killed
+password-shell-off: killed
+password-envrc-off: killed
+password-length-7: killed
+password-length-9: killed
+password-env-read-off: killed
+password-quoted-passes-off: killed
+password-substitution-off: killed
+password-markers-off: killed
+password-marker-inside: killed
+password-angle-off: killed
+password-repeat-off: killed
+password-your-off: killed
+password-x-run-off: killed
+password-name-unbounded: killed
+url-off: killed
+url-empty-user-off: killed
+url-empty-password-counts: killed
+url-markers-off: killed
+url-marker-inside: killed
+url-scheme-unbounded: killed
+env-off: killed
+env-dotted-off: killed
+env-examples-off: killed
+env-case-exact: killed
+env-examples-case-exact: killed
+env-any-part: killed
+env-whole-path: killed
+hook-pre-commit-not-yet: killed
+hook-no-rule-passes: killed
+protocol-path-as-content: killed
+protocol-no-path: killed
+runner-ambiguous-first: killed
+runner-unmatched-skipped: killed
+runner-exit-unchecked: killed
+runner-brackets-literal: killed
+runner-line-dropped: killed
+counts-miss-hidden: killed
+counts-clean-hit-hidden: killed
+timing-tests-detectors: killed
+password-your-ambiguous: killed
+password-your-ambiguous-hostile: killed
+cpf-formatted-off: killed
+cpf-check-off: killed
+cpf-second-off: killed
+cpf-ten-not-zero: killed
+cpf-equal-blocks: killed
+edge-letter-off: killed
+edge-underscore-off: killed
+edge-decimal-before-off: killed
+edge-decimal-after-off: killed
+edge-hyphen: killed
+edge-comma: killed
+edge-dot-letter: killed
+bare-off: killed
+bare-cpf-label-off: killed
+bare-phone-label-off: killed
+bare-phone-ddd-off: killed
+bare-phone-nine-off: killed
+bare-phone-equal-whole: killed
+bare-one-label: killed
+word-ignored: killed
+word-gap-41: killed
+word-gap-39: killed
+word-before-only: killed
+word-camel-off: killed
+word-acronym-off: killed
+word-underscore-joins: killed
+word-digit-joins: killed
+word-edge-inside: killed
+word-fold-off: killed
+word-case-exact: killed
+word-any-line: killed
+word-every-label: killed
+word-cnpj-off: killed
+header-off: killed
+header-semicolon-off: killed
+header-quotes-off: killed
+header-exact-cell: killed
+header-any-column: killed
+header-extension-case: killed
+header-tie-semicolon: killed
+header-any-file: killed
+header-own-line: killed
+cnpj-formatted-off: killed
+cnpj-bare-off: killed
+cnpj-check-off: killed
+cnpj-second-off: killed
+cnpj-remainder-one: killed
+cnpj-equal-blocks: killed
+cnpj-date-off: killed
+cnpj-date-formatted: killed
+cnpj-date-sixty: killed
+cnpj-date-word-off: killed
+cnpj-date-1900: killed
+cnpj-decimal-off: killed
+alnum-formatted-off: killed
+alnum-bare-off: killed
+alnum-check-off: killed
+alnum-value-base36: killed
+alnum-lowercase: killed
+alnum-no-letter: killed
+alnum-edge-capitals: killed
+alnum-word-off: killed
+phone-off: killed
+phone-paren-space: killed
+phone-plus-glued-off: killed
+phone-plus-paren-off: killed
+phone-ddd-hyphen-off: killed
+phone-number-sep: killed
+phone-nine-space-off: killed
+phone-bare-ddd: killed
+phone-ddd-off: killed
+phone-eight-any: killed
+phone-nine-only: killed
+phone-equal-whole: killed
+phone-equal-off: killed
+phone-glued-off: killed
+phone-glued-twelve-off: killed
+phone-glued-nine-any: killed
+phone-glued-ddd-off: killed
+phone-left-edge-off: killed
+phone-right-edge-off: killed
+phone-dots: killed
+email-off: killed
+email-reserved-off: killed
+email-reserved-case: killed
+email-reserved-suffix: killed
+email-reserved-inside: killed
+email-subdomain-off: killed
+email-test-off: killed
+email-url-user: killed
+email-ssh-off: killed
+email-ssh-any-user: killed
+email-ssh-space: killed
+email-mailto-off: killed
+email-dotless: killed
+home-off: killed
+home-start-off: killed
+home-file-url-off: killed
+home-posix-case: killed
+home-windows-case: killed
+home-double-backslash-off: killed
+home-wsl-off: killed
+home-gitbash-off: killed
+home-cygwin-off: killed
+home-list-off: killed
+home-list-case: killed
+home-list-prefix: killed
+home-runner-users-off: killed
+home-windows-names-off: killed
+home-runneradmin-off: killed
+home-percent-name: killed
+home-brace-name: killed
+lines-per-hit: killed
+runner-branch-ignored: killed
+counts-one-branch: killed
+counts-p5-off: killed
+measure-base-all: killed
+measure-unit-findings: killed
+measure-at-one: killed
+measure-path-off: killed
+measure-glued-in-sum: killed
+measure-glued-stop-off: killed
+measure-check-off: killed
+timing-dense-off: killed
+scan-path-as-typed: killed
+email-left-edge-off: killed
+password-actions-off: killed
+password-actions-anywhere: killed
+secrets-rule-dropped: killed
+key-span-header: killed
+key-span-no-body: killed
+measure-glued-at-one: killed
+measure-by-the-reserve: killed
+none-check-stops-at-collection: killed
+email-url-user-past-authority: killed
+password-colon-equals-off: killed
+password-arrow-off: killed
+password-arrow-symbol-off: killed
+password-arrow-anywhere: killed
+context-line-rfind: killed
+header-words-per-value: killed
+line-number-per-hit: killed
+template-read-off: killed
+template-read-anywhere: killed
+index-bracket-off: killed
+index-bracket-spaces-after-off: killed
+index-bracket-spaces-inside: killed
+index-unquoted-key: killed
+terms-fold-off: killed
+terms-case-off: killed
+terms-nfd-off: killed
+terms-word-off: killed
+terms-word-underscore: killed
+terms-edge-lowered: killed
+terms-required-beats-flag: killed
+terms-substring-whole: killed
+terms-comment-strict: killed
+terms-strip-off: killed
+terms-missing-blocks: killed
+terms-required-ignored: killed
+terms-empty-passes: killed
+terms-unreadable-passes: killed
+terms-flag-off-reads: killed
+terms-flag-path-ignored: killed
+terms-literal-regex: killed
+identities-exception-file-off: killed
+identities-exception-whole-file: killed
+identities-exception-trailer-off: killed
+identities-exception-any-line: killed
+identity-author-off: killed
+identity-committer-off: killed
+identity-case-off: killed
+identity-comments-strict: killed
+identity-malformed-skipped: killed
+identity-missing-passes: killed
+identity-from-disk: killed
+identity-trailers-off: killed
+identity-trailer-any-line: killed
+identity-trailer-key-case: killed
+identity-trailer-first-only: killed
+identity-author-read-by-rules: killed
+message-mark-back: killed
+message-no-rule-passes: killed
+message-unquoted-counts: killed
+message-missing-file: killed
+config-unknown-key: killed
+config-other-value: killed
+config-from-disk: killed
+config-after-search: killed
+git-error-traceback: killed
+git-missing-traceback: killed
+git-var-traceback: killed
+runner-terms-dropped: killed
+runner-no-flag: killed
+suite-home-kept: killed
+kit-home-fixed: killed
+suite-cwd-kept: killed
+mutants-home-kept: killed
+exceptions-term-allowed: killed
+identity-comment-excepted: killed
+identity-crlf-kept: killed
+identity-path-spelled: killed
+terms-word-no-overlap: killed
+reader-bom-kept: killed
+reader-crlf-kept: killed
+terms-own-decode: killed
+runner-files-no-flag: killed
+runner-places-commit-no-flag: killed
+runner-places-message-no-flag: killed
+root-handler-off: killed
+root-handler-message: killed
+scan-list-unnamed: killed
+toml-deep-uncaught: killed
+trailers-divider: killed
+trailers-splitlines: killed
+trailers-unplaced-dropped: killed
+trailers-fold-first-line: killed
+identities-excepted-scan: killed
+exceptions-excepted-scan: killed
+own-files-config-kept: killed
+own-config-guard-off: killed
+mutants-unknown-id-dropped: killed
+reasons-any-exit: killed
+own-config-guard-relative-off: killed
+history-root-off: killed
+history-merge-off: killed
+history-renames-on: killed
+history-pair-by-blob: killed
+history-message-off: killed
+history-author-off: killed
+history-committer-off: killed
+history-latin1-off: killed
+history-submodule-read: killed
+history-shallow-allowed: killed
+push-shallow-allowed: killed
+repository-head-only: killed
+repository-tags-off: killed
+repository-stash-off: killed
+repository-detached-off: killed
+repository-exceptions-off: killed
+repository-identities-exception-off: killed
+repository-lists-off: killed
+repository-terms-off: killed
+repository-blob-passes: killed
+tag-tagger-off: killed
+tag-message-off: killed
+tag-trailers-off: killed
+tag-nested-first-only: killed
+message-unplaced-history-off: killed
+push-reads-nothing: killed
+push-first-parent-only: killed
+push-tag-unpeeled: killed
+push-tracking-excluded: killed
+push-remote-object-kept: killed
+push-missing-remote-object: killed
+push-location-printed: killed
+push-failed-passes: killed
+push-time-passes: killed
+push-error-passes: killed
+push-git-error-passes: killed
+push-bad-line-skipped: killed
+push-mark-back: killed
+push-tree-passes: killed
+ls-remote-off: killed
+ls-remote-missing-error: killed
+ls-remote-failure-passes: killed
+ls-remote-always: killed
+read-list-short: killed
+name-only-with-commits: killed
+name-off: killed
+name-deletion-read: killed
+name-full-ref: killed
+name-tag-object-off: killed
+repository-names-off: killed
+ci-matrix-newest-off: killed
+ci-history-off: killed
+ci-repository-off: killed
+ci-steps-failure-passes: killed
+ci-steps-working-tree: killed
+timing-history-limit-off: killed
+runner-tag-off: killed
+runner-tag-message-place: killed
+runner-name-dropped: killed
+counts-tag-apart: killed
+hook-ignores-exit: killed
+own-files-copy-lists-folder: killed
+own-files-no-source-lists-folder: killed
+own-files-cached-only: killed
+no-red-red-ignored: killed
+no-red-constants-off: killed
+no-red-missing-passes: killed
+no-red-empty-red-passes: killed
+no-red-head-ignored: killed
+no-red-first-record-only: killed
+commit-needs-head: killed
+exceptions-list-unread: killed
+commit-reads-from-the-second-line: killed
+terms-search-quadratic: killed
+message-read-as-a-list: killed
+view-replace-inherited: killed
+view-index-inherited-in-history: killed
+view-gitlinks-hidden: killed
+view-grafts-read: killed
+view-graft-file-inherited: killed
+view-config-inherited: killed
+trailers-in-repository: killed
+trailers-config-inherited: killed
+git-cut-unicode: killed
+git-outside-run: killed
+ls-remote-by-name: killed
+get-url-unchecked: killed
+git-error-argv: killed
+exempt-any-identity-line: killed
+identities-list-from-head: killed
+exceptions-list-from-head: killed
+exempt-no-identity-line: killed
+ci-trigger-pull-request: killed
+ci-second-workflow-allowed: killed
+ci-script-no-errexit: killed
+red-records-union: killed
+push-line-left-fields: killed
+tag-own-lines-raw: killed
+unread-ref-raw: killed
+history-missing-blob-passes: killed
+timing-history-start-only: killed
+identity-environment-allowlisted: killed
+locating-variables-dropped: killed
+ci-script-set-late: killed
+reasons-exit-only: killed
+observer-off: killed
+verdict-failure-line-off: killed
+verdict-own-file-only: killed
+observer-engine-off: killed
+observer-no-baseline: killed
+observer-always-error: killed
+reasons-observer-off: killed
+first-check-unobserved: killed
+declared-ignored: killed
+stop-unobserved: killed
+declared-may-not-happen: killed
+mutant-no-limit: killed
+sweep-off: killed
+sweep-whole-module: killed
+sweep-no-builtins: killed
+sweep-every-file: killed
+build-add-all: killed
+build-filters: killed
+build-name-dot-stripped: killed
+build-error-raw: killed
+build-commit-cleanup: killed
+readback-bytes-off: killed
+readback-paths-off: killed
+readback-message-off: killed
+readback-tag-message-off: killed
+readback-tag-name-off: killed
+recorded-otherwise-measured: killed
+load-stops-on-invalid: killed
+build-path-encoding: killed
+load-id-type-unchecked: killed
+load-repeat-stops: killed
+reader-failure-ignored: killed
+reader-wrote-nothing: killed
+pairs-new-as-pass: killed
+reader-shape-judges: killed
+reader-shape-any: killed
+reader-rule-unhashable: killed
+reader-place-unhashable: killed
+generator-case-error-stops: killed
+phases-interleaved: killed
+build-failure-stops: killed
+build-message-misnamed: killed
+stopped-first-call-only: killed
+stopped-only-four: killed
+unread-as-pass: killed
+summary-unchecked: killed
+summary-grammar-file-only: killed
+time-as-review: killed
+path-before-reason: killed
+harness-no-limit: killed
+harness-limit-low: killed
+harness-kills-kit-only: killed
+message-review-stops: killed
+tag-review-stops: killed
+unread-path-as-pass: killed
+order-block-over-time: killed
+counts-percent-only: killed
+tag-tagger-against-nothing: killed
+caught-everything: killed
+caught-nothing: killed
+caught-eager: killed
+broad-exception-off: killed
+broad-bare-off: killed
+broad-tuple-off: killed
+broad-every-except: killed
+broad-no-files: killed
+clock-unconfirmed: killed
+clock-always-error: killed
+declared-falls-ignored: killed
+verdict-harness-lines-ignored: killed
+reader-shape-trims-spaces: killed
+build-nul-author: killed
+order-block-over-stopped: killed
+order-unread-over-incoherent: killed
+reasons-declared-off: killed
+warnings-summary-read: killed
+capture-read: killed
+failure-class-first-word: killed
+history-review-uncounted: killed
+reader-unlined-places-refused: killed
+unread-killed: killed
+fixture-error-unread: killed
+crash-line-stripped: killed
+one-failure-assumed: killed
+reason-unread-ignored: killed
+nothing-reported-read: killed
+doors-unobserved: killed
+door-note-unnamed: killed
+door-notes-relative: killed
+form-folders-fixed: killed
+form-src-every-door: killed
+form-observed-refused: killed
+form-tests-only: killed
+clean-unmeasured-read: killed
+unmeasured-why-dropped: killed
+others-unmeasured-read: killed
+observer-generic-except: killed
+door-note-per-copy: killed
+environment-whole: killed
+environment-ci-kept: killed
+environment-colors-kept: killed
+first-check-environment-whole: killed
+ci-steps-ci-unset: killed
+redact-keeps-hit: killed
+terms-content-off: killed
+terms-path-off: killed
+terms-message-off: killed
+hook-drops-author: killed
+author-read-as-committer: killed
+child-stdout-shown: killed
+password-span-whole: killed
+url-span-whole: killed
+message-required-off: killed
+history-pairs-twice: killed
+repository-identities-optional: killed
+repository-required-wins: killed
+repository-files-by-path: killed
+history-summary-pairs: killed
+identity-ends-unchecked: killed
+identity-email-unchecked: killed
+identity-spaces-allowed: killed
+identity-crud-dot: killed
+identity-crud-digit: killed
+identity-crud-nbsp: killed
+undated-python-strip: killed
+trailer-value-python-strip: killed
+identity-error-prints: killed
+keys-hyphen-off: killed
+keys-dot-off: killed
+keys-joined-off: killed
+keys-aws-separators-off: killed
+keys-space-separator: killed
+keys-at-start: killed
+keys-reads-off: killed
+keys-authorization: killed
+keys-separator-unbounded: killed
+keys-underscore-off: killed
+validate-message-off: killed
+validate-files-list-off: killed
+validate-tag-values-off: killed
+validate-review-paths-empty: killed
+validate-pass-keys-off: killed
+validate-outcome-off: killed
+validate-finding-keys-off: killed
+validate-types-empty: killed
+validate-place-off: killed
+reader-date-off: killed
+reader-same-ignores-outcome: killed
+reader-why-by-message: killed
+runner-why-by-message: killed
+counts-measured-open: killed
+counts-time-measured: killed
+counts-review-unmeasured: killed
+run-coherence-off: killed
+coherent-one-without-summary: killed
+trailers-outside-system-config-read: killed
+clean-history-names-counted-twice: killed
+deleted-later-tip-only: killed
+link-target-unsized: killed
+missing-tree-diff-tree-unchecked: killed
+history-path-replaced: killed
+empty-history-in-review: killed
+tag-message-terms-off: killed
+old-trailer-identity-unnamed: killed
+not-a-repository-mode-misnamed: killed
+old-trap-cause-swapped: killed
+red-record-one-line: killed
+malformed-file-stop-silent: killed
+clean-message-in-review: killed
+latin-1-message-binary: killed
+listed-pair-dated: killed
+listed-trailer-divider-stops: killed
+commit-term-exception-lifts: killed
+four-pairs-first-span-only: killed
+message-lines-at-cr: killed
+message-list-from-head: killed
+scan-requires-identities: killed
+attribution-email-not-excepted: killed
+pre-push-runs-repository: killed
+linked-worktree-not-a-repository: killed
+no-identities-list-empty: killed
+commit-all-index-file-dropped: killed
+commit-path-index-file-dropped: killed
+terms-crlf-kept: killed
+url-template-blocks: killed
+no-list-in-review: killed
+terms-message-unfolded: killed
+no-key-requires: killed
+required-never-met: killed
+terms-substring-per-line-quadratic: killed
+terms-word-backtracks: killed
+terms-hits-quadratic: killed
+reasons-own-file-inverted: killed
+reasons-unknown-id-dropped: killed
+no-red-any-reason: killed
+no-red-cut-reason: killed
+no-red-no-reason: killed
+no-red-assertion-off: killed
+no-red-by-id: killed
+clock-by-syntax: killed
+clock-never: killed
+clock-always: killed
+suite-limit-said-failing: killed
+runner-killpg-raw: killed
+mutants-killpg-raw: killed
+still-copy-off: killed
+verdicts-at-the-end: killed
+still-copy-everything: killed
+reasons-clock-skips-falls: killed
+verdict-clock-off: killed
+baseline-exit-ignored: killed
+baseline-only-on-stray: killed
+baseline-inverted: killed
+watched-top-level-only: killed
+door-whole-function: killed
+folders-by-list-alone: killed
+door-note-imports: killed
+hook-drops-author-email: killed
+hook-drops-author-name: killed
+clock-collection-unread: killed
+door-call-by-attribute: killed
+door-call-nested: killed
+no-red-error-lines: killed
+limited-no-grace: killed
+runner-kit-no-grace: killed
+baseline-limit-as-failure: killed
+identity-comment-unicode: killed
+trailer-blank-unicode: killed
+invalid-one-argument: killed
+mutants: 896; killed by their case: 896
+exit 0
+Sun Nov 29 05:17:46 -03 2026
+tree after-wholelist-last: 93 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 96d5db8c712001e2531aa67a6e8d41b88fce6c4cf88e934f022f76293c435703
+
+## 44. af2-projection.out: the close: the projection of P8 to P10 by AF's method with AF2 measured, 1,632 to 6,811 lines (estimate), 2.5 to 5.7 sessions, from 2026-11-30 to 2026-12-02 at the slowest day's pace for the low and to 2026-12-05 for the top (af2_projection.py); the report, STATUS
+
+P6: 2,388 lines added outside docs/ (75cc3a1..51249b3), the code 673; the whole over the code 3.55; in 2 sessions, 1,194 lines a session
+P7: 2,566 lines added outside docs/ (cb836de..76a82dd), the code 789; the whole over the code 3.25; in 2 sessions, 1,283 lines a session
+AF: 2,133 lines added outside docs/ (551bfb6..018479e), the code 719; the whole over the code 2.97; in 1 session, 2,133 lines a session
+AF2: 1,662 lines added outside docs/ (107b46d..70cc6a0), the code 244; the whole over the code 6.81; in 1 session, 1,662 lines a session
+what remains: P8, P9 and P10, 550 to 1000 lines in the plan's first unit, times the whole over the code 2.97 to 6.81: 1,632 to 6,811 lines in decision 32's unit
+sessions: 1,632 / 2,133 = 0.8 and 6,811 / 1,194 = 5.7, at least the plan's 2.5 to 3.0: 2.5 to 5.7 sessions
+the pace measured: 16 sessions over 7 days, 2.3 a day; the slowest day, 1 (AF2 counted on 2026-11-28, where it opened; the audit's not counted)
+   at the slowest day's pace, 1.0 a day, the low, 2.5 sessions: 3 days, from 2026-11-30 to 2026-12-02
+   at the slowest day's pace, 1.0 a day, the top, 5.7 sessions: 6 days, from 2026-11-30 to 2026-12-05
+   at the mean pace, 2.3 a day, the low, 2.5 sessions: 2 days, from 2026-11-30 to 2026-12-01
+   at the mean pace, 2.3 a day, the top, 5.7 sessions: 3 days, from 2026-11-30 to 2026-12-02
+against decision 71's date, 2026-12-05
+
+## 45. no-red-af2.out: the close: tools/no_red.py 107b46d docs/method/AF2/red.txt on the final tree, 05:17:59 to 05:29:04: 78 tests new or changed since the base, 28 with no red, 0 with no mutant, 37 mutants each at an assertion of its own case, exit 0, the tree still (the same sha256 before and after); the report
+
+tree before-nored: 93 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 96d5db8c712001e2531aa67a6e8d41b88fce6c4cf88e934f022f76293c435703
+Sun Nov 29 05:17:59 -03 2026
+reader-same-by-findings: at an assertion of its own case
+warnings-summary-read: at an assertion of its own case
+form-src-every-door: at an assertion of its own case
+form-observed-refused: at an assertion of its own case
+hook-drops-author: at an assertion of its own case
+password-span-whole: at an assertion of its own case
+url-span-whole: at an assertion of its own case
+history-pairs-twice: at an assertion of its own case
+identity-crud-dot: at an assertion of its own case
+identity-crud-digit: at an assertion of its own case
+keys-space-separator: at an assertion of its own case
+keys-at-start: at an assertion of its own case
+keys-reads-off: at an assertion of its own case
+keys-authorization: at an assertion of its own case
+keys-separator-unbounded: at an assertion of its own case
+keys-underscore-off: at an assertion of its own case
+validate-message-off: at an assertion of its own case
+validate-files-list-off: at an assertion of its own case
+validate-tag-values-off: at an assertion of its own case
+validate-review-paths-empty: at an assertion of its own case
+validate-pass-keys-off: at an assertion of its own case
+validate-outcome-off: at an assertion of its own case
+validate-finding-keys-off: at an assertion of its own case
+validate-types-empty: at an assertion of its own case
+validate-place-off: at an assertion of its own case
+reader-same-ignores-outcome: at an assertion of its own case
+counts-time-measured: at an assertion of its own case
+counts-review-unmeasured: at an assertion of its own case
+coherent-one-without-summary: at an assertion of its own case
+no-red-assertion-off: at an assertion of its own case
+no-red-by-id: at an assertion of its own case
+clock-always: at an assertion of its own case
+still-copy-everything: at an assertion of its own case
+verdict-clock-off: at an assertion of its own case
+baseline-inverted: at an assertion of its own case
+hook-drops-author-email: at an assertion of its own case
+hook-drops-author-name: at an assertion of its own case
+mutants: 37; each at an assertion of its own case: 37
+no_red: 78 tests new or changed since the base; with no red: 28; with no mutant: 0
+exit 0
+Sun Nov 29 05:29:04 -03 2026
+tree after-nored: 93 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 96d5db8c712001e2531aa67a6e8d41b88fce6c4cf88e934f022f76293c435703
+the tree still: the same
+
+## 46. af2-moved.out: the close: the mutants listed at each AF2 commit's parent that the commit changed, by git (af2_moved.py): the green 27 (decision 93's 8, decision 94's 1, 18 whose excerpts moved), the acceptance 3, the block 9; the expectation's amendment of 00:42, the report
+
+the green, 107b46d..1ec18ce: the list 770 to 884, 114 new, 0 gone; of those listed at 107b46d, 27 changed: decision 93's 8, decision 94's 1, the rest 18
+   broad-bare-off: new, old
+   broad-every-except: new, old
+   broad-no-files: old
+   broad-tuple-off: new, old
+   clock-always-error: new, old
+   clock-unconfirmed: new, old
+   doors-unobserved: new, old
+   form-folders-fixed: old
+   form-observed-refused: new, old
+   form-src-every-door: new, old
+   form-tests-only: old
+   harness-kills-kit-only: old
+   identity-comment-excepted: new
+   identity-malformed-skipped: old
+   identity-trailer-key-case: new, old
+   mutants-error-counts-as-killed: new, old
+   password-key-case: new, old
+   reasons-observer-off: old
+the acceptance, 1ec18ce..3f485a5: the list 884 to 886, 2 new, 0 gone; of those listed at 1ec18ce, 3 changed: decision 93's 0, decision 94's 0, the rest 3
+   identity-crud-nbsp: declared
+   load-repeat-stops: new
+   repository-identities-optional: new, old
+the block, 3f485a5..70cc6a0: the list 886 to 896, 10 new, 0 gone; of those listed at 3f485a5, 9 changed: decision 93's 0, decision 94's 0, the rest 9
+   clock-always: old
+   clock-by-syntax: old
+   clock-never: old
+   harness-kills-kit-only: new, old
+   identity-comments-strict: new, old
+   mutants-killpg-raw: old
+   reasons-observer-off: old
+   runner-killpg-raw: old
+   trailers-fold-first-line: old
+
+## 47. af2-close-checks.out: the close, the mechanical part before the checker (af2_close_checks.py, AF's adapted): the changed records' relative links and decisions cited all exist; 126 new mutants, each named in AF2's expectation or report; every mutant's case defined: problems 0; the checker's brief
+
+Sun Nov 29 05:32:21 -03 2026
+docs/DECISIONS.md: 157 relative links, missing 0; decisions cited 74, unknown 0
+docs/GLOSSARY.md: 7 relative links, missing 0; decisions cited 22, unknown 0
+docs/PLAN.md: 55 relative links, missing 0; decisions cited 70, unknown 0
+docs/START-HERE.md: 12 relative links, missing 0; decisions cited 3, unknown 0
+docs/STATUS.md: 22 relative links, missing 0; decisions cited 25, unknown 0
+docs/method/AF/report.md: 7 relative links, missing 0; decisions cited 8, unknown 0
+docs/method/AF2/report.md: 4 relative links, missing 0; decisions cited 8, unknown 0
+docs/method/briefs/af2-mutants.md: 6 relative links, missing 0; decisions cited 3, unknown 0
+docs/method/expectations/AF2.md: 16 relative links, missing 0; decisions cited 19, unknown 0
+mutants: 770 at AF2's start, 896 now, 126 new; new but named in neither the expectation nor the report: 0; cases not defined, of the whole list: 0
+problems: 0
+checks exit 0
+
+## 48. af2-phrases-read.out: the close: the phrase detector (close-checks/phrases.py, partial) from 107b46d, four sentences, each read, none asking a change; the checker's brief
+
+Sun Nov 29 05:32:21 -03 2026
+docs/DECISIONS.md:733: (3) between the block's green and the second whole list, with the tree still: the whole suite, the None-check, `--reasons` on the block's new mutants and on the older ones it moves (the whole list's excerpts and the form
+docs/DECISIONS.md:734: - The size: 108 to 219 lines (estimate, by script);
+docs/STATUS.md:33: (At AF's close this record lost the words `git push`, brought back at AF2's start: the edit's text went through the shell inside a `python3 -I -c` command, between double quotes, and the shell ran `git push` as a command
+docs/method/expectations/AF2.md:186: And 18 older mutants whose excerpts the green moved (of `tools/mutants.py`, `tools/broad_except.py`, `src/privacy_kit/identities.py`, `src/privacy_kit/rules.py` and `evaluation/runner.py`), each rewritten to the same mut
+phrases: 4 sentences with a number, a script's or the notes' phrase, and no file cited (a partial detector)
+phrases exit 1
+Read one by one by the orchestrator at 05:32: DECISIONS.md 733 describes decision 96's precision (3), a process, with no number a script gave; 734's numbers are size-block.out's, the same line's next clause citing notes-outputs, 31 (the detector splits at the semicolon); STATUS.md 33 names the session notes' folder, where the shell ran, and its number, 596, cites notes-outputs, 5, in the same sentence; AF2.md 186's 18 is af2-moved.out's, its next clause citing notes-outputs, 46. None asks a change.
+
+## 49. checker-cost-af2.out: the session's checker: its cost from its own transcript (checker_cost_af2.py, previous_session.py's prices): 1.32 dollars at the list prices against 1.42 to 1.46 estimated, its context at its end 197,598 tokens, 1.00 times the estimate's top; checker-launch.txt
+
+the transcript's first and last timestamps (UTC): 2026-11-29T08:33:41.363Z to 2026-11-29T08:38:30.370Z
+by type, claude-sonnet-5-5: input 78; write_5m 197,596; write_1h 0; read 4,710,957; output 35,018 (tokens); raw 4,943,649 tokens
+assistant messages: 39; weighted at the list prices: 1.32 dollars (the estimate: 1.42 to 1.46); its context at its end: 197,598 tokens = 1.00 times the estimate's top, 197,977; unsplit 0, unpriced 0
+
+## 50. checker-citations-af2.out: the session's checker: its one finding's citation checked by tools/citations.py on the tree it read: 1 of 1 ok; session-af2-checker.md
+
+#1 (repository): ok
+citations: 1; ok: 1; failed: 0
+citations exit 0
+
+## 51. designer-writes.out: the session's checker's third doubt: decision 86's designer's five shell commands with a sign of a write, read as the shell reads them (heredoc bodies and quoted texts taken out, designer_writes.py): 0 writes, each sign inside a quoted Python text; session-af2-checker.md
+
+command 1: the shell's own text 174 characters of 414; a quote left open: no; writes in the shell's own text: 0
+command 2: the shell's own text 174 characters of 623; a quote left open: no; writes in the shell's own text: 0
+command 3: the shell's own text 174 characters of 512; a quote left open: no; writes in the shell's own text: 0
+command 4: the shell's own text 174 characters of 11127; a quote left open: no; writes in the shell's own text: 0
+command 5: the shell's own text 174 characters of 25892; a quote left open: no; writes in the shell's own text: 0
+commands with a sign: 5; writes in the shell's own text, among them: 0
+
+## 52. checker-calls-af2.out: the session's checker: its calls from its own transcript (p7-scripts/checker_return.py): 41, Bash 37, Read 2, one under a name no tool has (bash) 1, the hand-back 1; its return, 6,367 bytes, one JSON object; its raw sums count each of a message's transcript lines, so its cost is the next section's, by message; checker-launch.txt
+
+calls: 41 {'Bash': 37, 'Read': 2, 'bash': 1, 'SubagentHandback': 1}
+return keys: ['message']
+return: 6367 bytes, parses as JSON; written
+raw sums: {'input_tokens': 146, 'output_tokens': 70732, 'cache_read_input_tokens': 9198725, 'cache_creation_input_tokens': 348021}
+last turn's usage (context at its end): {'input_tokens': 2, 'cache_read_input_tokens': 195432, 'cache_creation_input_tokens': 2164, 'output_tokens': 4609}
+
+## 53. checker-notice-af2.out: the session's checker: the task's notice, 202,207 tokens, 40 tool uses, 289 s; the files its commands wrote into by >, by name: all.txt, exp.diff and out.txt, in the session's scratch folder, none in the repository (checker_notice_af2.py); checker-launch.txt, session-af2-checker.md
+
+the task's notice: 202,207 tokens; 40 tool uses; 289 s
+written by >: all.txt, in the session's scratch folder, 2 times
+written by >: exp.diff, in the session's scratch folder, 2 times
+written by >: out.txt, in the session's scratch folder, 2 times
+files written: 3; in the repository: 0
+
+## 54. af2-close-checks-final.out: the close, after the checker's answers: the mechanical checks again on the final records (af2_close_checks.py): the links and decisions cited all exist, the checker's record and the report included; 126 new mutants, each named; every case defined: problems 0; the report
+
+Sun Nov 29 16:51:54 -03 2026
+docs/DECISIONS.md: 157 relative links, missing 0; decisions cited 74, unknown 0
+docs/GLOSSARY.md: 7 relative links, missing 0; decisions cited 22, unknown 0
+docs/PLAN.md: 55 relative links, missing 0; decisions cited 70, unknown 0
+docs/START-HERE.md: 12 relative links, missing 0; decisions cited 3, unknown 0
+docs/STATUS.md: 24 relative links, missing 0; decisions cited 25, unknown 0
+docs/method/AF/report.md: 7 relative links, missing 0; decisions cited 8, unknown 0
+docs/method/AF2/report.md: 6 relative links, missing 0; decisions cited 10, unknown 0
+docs/method/briefs/af2-mutants.md: 6 relative links, missing 0; decisions cited 3, unknown 0
+docs/method/briefs/session-af2-checker.md: 3 relative links, missing 0; decisions cited 8, unknown 0
+docs/method/expectations/AF2.md: 17 relative links, missing 0; decisions cited 19, unknown 0
+docs/method/skeptic/session-af2-checker.md: 9 relative links, missing 0; decisions cited 6, unknown 0
+mutants: 770 at AF2's start, 896 now, 126 new; new but named in neither the expectation nor the report: 0; cases not defined, of the whole list: 0
+problems: 0
+checks exit 0
+
+## 55. af2-phrases-final.out: the close, after the checker's answers: the phrase detector again from 107b46d, the same four sentences, none new, none asking a change; the report
+
+Sun Nov 29 16:51:54 -03 2026
+docs/DECISIONS.md:733: (3) between the block's green and the second whole list, with the tree still: the whole suite, the None-check, `--reasons` on the block's new mutants and on the older ones it moves (the whole list's excerpts and the form
+docs/DECISIONS.md:734: - The size: 108 to 219 lines (estimate, by script);
+docs/STATUS.md:33: (At AF's close this record lost the words `git push`, brought back at AF2's start: the edit's text went through the shell inside a `python3 -I -c` command, between double quotes, and the shell ran `git push` as a command
+docs/method/expectations/AF2.md:186: And 18 older mutants whose excerpts the green moved (of `tools/mutants.py`, `tools/broad_except.py`, `src/privacy_kit/identities.py`, `src/privacy_kit/rules.py` and `evaluation/runner.py`), each rewritten to the same mut
+phrases: 4 sentences with a number, a script's or the notes' phrase, and no file cited (a partial detector)
+phrases exit 1
+Read by the orchestrator at 16:52: the same four sentences as at 05:32 (section 48), each read then; the records written since (the checker's record, the report's checker section, the status and the start page after it, the launch record's return) add none. None asks a change.

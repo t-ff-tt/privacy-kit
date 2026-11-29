@@ -25,6 +25,7 @@
 | expectation | the record written before the code of a step: what changes and why, the cases on the four axes with their results before and after, the mutants and the predicted size (3.1) | spec, test plan |
 | red run | the new tests run on the code before the change, failing for the right reason, with the output kept (3.2) | failing build |
 | mutant | a rule switched off or swapped on purpose; a test has to fail with it (3.4) | fault injection |
+| unmutated run | a mutant's case run alone, with no mutant, in an observed copy of the still tree, once a run of `tools/mutants.py` (its `unmutated()`): a death counts only when the case passes there, and a note or a failure line it gives there does not count against the mutant (AF2's item 12); the code's names and comments that still say baseline in this sense (`BASELINES` among them) go to the cleanup before P9's freeze, each found then by `git grep -i baseline` | baseline (that is gitleaks: the baseline scanner) |
 | brief | what an agent receives: the sources, the piece and its model, what to look for, the limits and what to return (4.2) | prompt, ticket |
 | finding | a claim of a skeptic or a reviewer, with the literal excerpt of its source | issue, comment |
 | to be validated | the marker of a claim without a literal excerpt, or not checked yet | unverified, TBD |

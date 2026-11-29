@@ -1,0 +1,34 @@
+# AF2: the session checker's launch, its record begun on 2026-11-29 at 05:32, by date, before the close's last mechanical checks; its parts below are written before the agent starts, its return after it
+
+## The expected cost, from the bytes its brief lists, on the working tree after 70cc6a0, at 05:33 by date (the session notes' af2_checker_cost.py, AF's af_checker_cost.py adapted: checker_ratio.py's line times the median of the checkers' measured ratios, decision 34, its note of 2026-11-25; the brief and the report, new files, counted whole in the diff's part)
+the brief: 6,535 bytes
+the session's log (git log 107b46d..HEAD): 8,536 bytes
+the session's diff to the working tree, less the outputs and the mutants' list: 226,751 bytes
+AF2's recorded outputs (notes-outputs.txt, red.txt), less each killed mutant's line and pytest's progress lines: 124,133 bytes
+in all: 365,955 bytes
+session-af-checker.md: 195,881 tokens used, against an estimate's top of 234,834 tokens: 0.83 times
+session-p0-checker.md: 123,777 tokens used, against an estimate's top of 91,000 tokens: 1.36 times
+session-p1-checker.md: 88,989 tokens used, against an estimate's top of 88,000 tokens: 1.01 times
+session-p1-generators-checker.md: 165,995 tokens used, against an estimate's top of 107,445 tokens: 1.54 times
+session-p1b-checker.md: 150,966 tokens used, against an estimate's top of 124,049 tokens: 1.22 times
+session-p1c-checker.md: 96,937 tokens used, against an estimate's top of 91,533 tokens: 1.06 times
+session-p2-checker.md: 166,272 tokens used, against an estimate's top of 127,207 tokens: 1.31 times
+session-p3-checker.md: 159,639 tokens used, against an estimate's top of 136,145 tokens: 1.17 times
+session-p4-checker.md: 184,207 tokens used, against an estimate's top of 131,368 tokens: 1.40 times
+session-p5-checker.md: 249,365 tokens used, against an estimate's top of 232,289 tokens: 1.07 times
+session-p6-checker.md: 265,203 tokens used, against an estimate's top of 274,519 tokens: 0.97 times
+session-p7-checker.md: 234,385 tokens used, against an estimate's top of 242,352 tokens: 0.97 times
+checkers: 12; the median of their ratios: 1.123
+a brief of 365,955 bytes: by the line, 171,786 to 176,286 tokens; times the median, 192,923 to 197,977 tokens; the stop rule, 1.5 times that top: 296,965 tokens
+in dollars, by AF's checker as measured (1.44 dollars over 195,881 tokens, Sonnet 5.5): 1.42 to 1.46 dollars (estimate); the stop: 2.18
+
+## The brief: docs/method/briefs/session-af2-checker.md, sha256 31be883ce388b84694893a1540dc7f0afcff6c59b15c5de4968abb0695e41012, 6535 bytes; every path, section, placeholder and decision's note it cites checked by the session notes' brief_paths_af2.py: 0 problems (this record, written by the launch, counted as such)
+
+## The agent: one, Sonnet 5.5, effort high, passed explicitly; read only; the ceiling 40 minutes, by date
+
+## Its return: from its own transcript, by the session notes' checker_return.py (P7's) and checker_cost_af2.py, read at 16:50 by date; the agent ran from 2026-11-29T08:33:41.363Z to 2026-11-29T08:38:30.370Z (UTC), 289 s by the task's notice
+calls: 41, by name: {'Bash': 37, 'Read': 2, 'bash': 1, 'SubagentHandback': 1} (the 'bash', a name no tool has); its Bash calls read (git log, git diff, sed, grep, awk, cat, wc, ls, shasum); a write in the repository: 0; outside it, three files of its own filtered reads in the session's scratch folder, by >, against its brief (notes-outputs, 52 and 53)
+by type, at Sonnet 5.5's list prices: input 78; write_5m 197,596; write_1h 0; read 4,710,957; output 35,018 (tokens); 1.32 dollars (the estimate: 1.42 to 1.46) (notes-outputs, 49)
+the task's notice: 202,207 tokens = 1.02 times the estimate's top, 197,977; the stop, 296,965: not reached (notes-outputs, 53)
+the context at its end: 197,598 tokens = 1.00 times the estimate's top
+the return: one JSON object, 1 finding and 7 doubts, in docs/method/skeptic/session-af2-checker.json; its 1 citation: 1 of 1 ok by tools/citations.py on the tree it read, before the fixes (notes-outputs, 50)
