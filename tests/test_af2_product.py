@@ -98,9 +98,9 @@ def test_two_branches_bringing_the_same_file_give_one_finding(here, capsys):  # 
     made(here, {"a.txt": "one\n"})
     token = planted.token(random.Random("AF2:AR1"), "ghp_").reveal()
     git(here, "checkout", "-q", "-b", "topic")
-    committed(here, {"t.txt": f"key {token}\n"})
+    committed(here, {"t.txt": f"key {token}\n"}, message="On the topic\n")  # two commits, not one object: their messages differ
     git(here, "checkout", "-q", "main")
-    committed(here, {"t.txt": f"key {token}\n"})
+    committed(here, {"t.txt": f"key {token}\n"}, message="On main\n")
     code = main(["--no-private-terms", "repository"])
     out = capsys.readouterr().out.splitlines()
     assert (code, len([line for line in out if line.endswith(" t.txt:1: token")]), out[-1]) == (1, 1, "kit: blocked: 1 finding")

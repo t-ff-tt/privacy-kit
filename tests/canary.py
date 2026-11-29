@@ -79,8 +79,8 @@ def exits(text, *_):
 
 def prints(text, *_):
     if "KITPRINT" in text:
-        print(text)
-        print(text, file=sys.stderr)
+        print(text, flush=True)  # flushed, so that a child whose output is not muted shows it before it ends (AF2, G13)
+        print(text, file=sys.stderr, flush=True)
     return []
 
 

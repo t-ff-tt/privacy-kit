@@ -1394,7 +1394,7 @@
  {"id": "load-id-type-unchecked", "kills": "tests/test_af_run.py::test_an_id_that_is_no_text_is_not_measured", "file": "evaluation/reader.py",
   "old": "            case_id = item[\"id\"] if isinstance(item.get(\"id\"), str) else None\n", "new": "            case_id = item[\"id\"]\n", "declared": ["TypeError at evaluation/reader.py"]},
  {"id": "load-repeat-stops", "kills": "tests/test_af_run.py::test_an_id_that_repeats_is_not_measured", "file": "evaluation/reader.py",
-  "old": "            if case_id is None or case_id in seen:\n                cases.append({\"id\": case_id, \"not_measured\": \"interface: id\"})\n", "new": "            if case_id is None or case_id in seen:\n                raise Invalid(\"the ids repeat\")\n"},
+  "old": "            if case_id is None or case_id in seen:\n                cases.append({\"id\": case_id, \"not_measured\": \"interface: id\"})\n", "new": "            if case_id is None or case_id in seen:\n                raise Invalid(case_id, \"the ids repeat\")\n"},
  {"id": "reader-failure-ignored", "kills": "tests/test_af_run.py::test_a_generator_that_fails_stops", "file": "evaluation/reader.py",
   "old": "        if done.returncode:\n", "new": "        if False:\n"},
  {"id": "reader-wrote-nothing", "kills": "tests/test_af_run.py::test_a_wrapper_that_writes_nothing_stops", "file": "evaluation/reader.py",
@@ -1562,7 +1562,7 @@
  {"id": "history-pairs-twice", "kills": "tests/test_af2_product.py::test_two_branches_bringing_the_same_file_give_one_finding", "file": "src/privacy_kit/cli.py",
   "old": "        if (path, oid) not in seen:\n            seen.add((path, oid))\n            brought.append((commit, path, mode, oid))", "new": "        if True:\n            seen.add((path, oid))\n            brought.append((commit, path, mode, oid))"},
  {"id": "repository-identities-optional", "kills": "tests/test_history.py::test_no_identities_list_is_a_configuration_error", "file": "src/privacy_kit/cli.py",
-  "old": "    people = listed_in(people_data)", "new": "    people = listed_in(people_data if people_data is not None else b\"\")"},
+  "old": "    people_data = gitindex.indexed(root, identities.FILE)\n", "new": "    people_data = gitindex.indexed(root, identities.FILE) or b\"\"\n"},
  {"id": "repository-required-wins", "kills": "tests/test_history.py::test_no_private_terms_wins_over_required", "file": "src/privacy_kit/cli.py",
   "old": "    people = listed_in(people_data)\n    rule, off, review = terms_of(args, required)", "new": "    people = listed_in(people_data)\n    rule, off, review = terms.load(args.terms, required) if required else terms_of(args, required)"},
  {"id": "repository-files-by-path", "kills": "tests/test_history.py::test_a_blob_kept_across_fifty_commits_counts_once", "file": "src/privacy_kit/cli.py",
@@ -1580,7 +1580,7 @@
  {"id": "identity-crud-digit", "kills": "tests/test_af2_identity.py::test_this_repository_s_kind_of_list_is_read", "file": "src/privacy_kit/identities.py",
   "old": "STRIPPED = set(\",:;<>\\\"\\\\'\")", "new": "STRIPPED = set(\",:;<>\\\"\\\\'0123456789\")"},
  {"id": "identity-crud-nbsp", "kills": "tests/test_af2_identity.py::test_a_name_ending_in_a_no_break_space_is_read_as_git_records_it", "file": "src/privacy_kit/identities.py",
-  "old": "    return ord(c) <= 32 or c in STRIPPED", "new": "    return ord(c) <= 32 or c in STRIPPED or c == \"\\u00a0\""},
+  "old": "    return ord(c) <= 32 or c in STRIPPED", "new": "    return ord(c) <= 32 or c in STRIPPED or c == \"\\u00a0\"", "declared": ["Stop at cli.listed_in"]},
  {"id": "undated-python-strip", "kills": "tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_the_commit_mode", "file": "src/privacy_kit/identities.py",
   "old": "    ident = ident.rstrip(\"\\n\")", "new": "    ident = ident.strip()"},
  {"id": "trailer-value-python-strip", "kills": "tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_as_a_trailer", "file": "src/privacy_kit/identities.py",
@@ -1766,5 +1766,9 @@
  {"id": "folders-by-list-alone", "kills": "tests/test_af2_instrument.py::test_tests_are_read_when_the_list_targets_none_of_them", "file": "tools/broad_except.py",
   "old": "    folders = sorted(set(FOLDERS) | {str(Path(m[\"file\"]).parent) for m in listed if m[\"file\"].endswith(\".py\")})", "new": "    folders = sorted({str(Path(m[\"file\"]).parent) for m in listed if m[\"file\"].endswith(\".py\")})"},
  {"id": "door-note-imports", "kills": "tests/test_af2_instrument.py::test_a_child_s_door_is_noted_beside_its_own_traceback_and_pathlib", "file": "tools/mutants.py",
-  "old": "DOOR_NOTE = ('(lambda error, box=[None]: (box.__setitem__(0, error.__traceback__), [box.__setitem__(0, box[0].tb_next) for _ in '\n             'iter(lambda: box[0] is not None and box[0].tb_next is not None, False)], open({notes!r}, \"a\").write({door!r} + '\n             'type(error).__name__ + \" at \" + (box[0].tb_frame.f_code.co_filename.rsplit(\"/\", 1)[-1].removesuffix(\".py\") + \".\" + '\n             'box[0].tb_frame.f_code.co_name if box[0] is not None else \"?\") + \"\\\\n\")))(__import__(\"sys\").exc_info()[1])')", "new": "DOOR_NOTE = ('(lambda error, tb=__import__(\"traceback\"), path=__import__(\"pathlib\").Path: open({notes!r}, \"a\").write('\n             '{door!r} + type(error).__name__ + \" at \" + (path(tb.extract_tb(error.__traceback__)[-1].filename).stem + \".\" + '\n             'tb.extract_tb(error.__traceback__)[-1].name if error.__traceback__ else \"?\") + \"\\\\n\"))(__import__(\"sys\").exc_info()[1])')"}
+  "old": "DOOR_NOTE = ('(lambda error, box=[None]: (box.__setitem__(0, error.__traceback__), [box.__setitem__(0, box[0].tb_next) for _ in '\n             'iter(lambda: box[0] is not None and box[0].tb_next is not None, False)], open({notes!r}, \"a\").write({door!r} + '\n             'type(error).__name__ + \" at \" + (box[0].tb_frame.f_code.co_filename.rsplit(\"/\", 1)[-1].removesuffix(\".py\") + \".\" + '\n             'box[0].tb_frame.f_code.co_name if box[0] is not None else \"?\") + \"\\\\n\")))(__import__(\"sys\").exc_info()[1])')", "new": "DOOR_NOTE = ('(lambda error, tb=__import__(\"traceback\"), path=__import__(\"pathlib\").Path: open({notes!r}, \"a\").write('\n             '{door!r} + type(error).__name__ + \" at \" + (path(tb.extract_tb(error.__traceback__)[-1].filename).stem + \".\" + '\n             'tb.extract_tb(error.__traceback__)[-1].name if error.__traceback__ else \"?\") + \"\\\\n\"))(__import__(\"sys\").exc_info()[1])')"},
+ {"id": "hook-drops-author-email", "kills": "tests/test_install.py::test_an_author_off_the_list_by_the_e_mail_alone_is_refused", "file": "src/privacy_kit/install.py",
+  "old": "exec \"$python\" -I -m privacy_kit hook {name} -- \"$@\"", "new": "exec env -u GIT_AUTHOR_EMAIL \"$python\" -I -m privacy_kit hook {name} -- \"$@\""},
+ {"id": "hook-drops-author-name", "kills": "tests/test_install.py::test_an_author_off_the_list_by_the_name_alone_is_refused", "file": "src/privacy_kit/install.py",
+  "old": "exec \"$python\" -I -m privacy_kit hook {name} -- \"$@\"", "new": "exec env -u GIT_AUTHOR_NAME \"$python\" -I -m privacy_kit hook {name} -- \"$@\""}
 ]

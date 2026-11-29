@@ -20,7 +20,7 @@ import pytest
 
 from evaluation import planted
 from privacy_kit import cli, install
-from repos import listed
+from repos import EMAIL, NAME, listed
 from venvs import SRC, make_venv
 
 NAMES = ("pre-commit", "commit-msg", "pre-push")
@@ -501,12 +501,20 @@ def test_the_commit_msg_hook_blocks_with_no_rule(repo, monkeypatch, capsys):  # 
     assert (code, capsys.readouterr()) == (4, ("", "kit: no rule to check with: a run with no rule is never clean\n"))
 
 
+def configured(repo):
+    """The listed identity as the repository's configured one, as a user's own: what `git var` falls back to when Git gives the
+    hook no author of its own (decision 95)."""
+    git(repo, "config", "user.name", NAME)
+    git(repo, "config", "user.email", EMAIL)
+
+
 def outsider():
     return "Out Side <" + planted.email(random.Random("P6:outsider")) + ">"
 
 
 def test_an_author_flag_off_the_list_is_refused(repo, python):  # ID4
     installed(python, repo)
+    configured(repo)
     (repo / "a.txt").write_text("one\n")
     git(repo, "add", "a.txt")
     done = git(repo, "commit", "-q", "-m", "one", f"--author={outsider()}", check=False)
@@ -522,6 +530,25 @@ def test_an_amend_keeps_its_author_and_a_reset_takes_the_listed_one(repo, python
     reset = git(repo, "commit", "-q", "--amend", "--reset-author", "-m", "three", check=False)
     assert (kept.returncode, kept.stderr.splitlines()) == (1, REFUSED)
     assert (reset.returncode, reset.stderr.splitlines()) == (0, [OFF, "kit: clean: 0 files", OFF, "kit: clean: the message"])
+
+
+def test_an_author_off_the_list_by_the_e_mail_alone_is_refused(repo, python):  # AU1 (decision 95): the listed name, another e-mail
+    installed(python, repo)
+    configured(repo)
+    (repo / "a.txt").write_text("one\n")
+    git(repo, "add", "a.txt")
+    other = planted.email(random.Random("AF2:AU1"))
+    done = git(repo, "commit", "-q", "-m", "one", f"--author={NAME} <{other}>", check=False)
+    assert (done.returncode, done.stderr.splitlines()) == (1, REFUSED)
+
+
+def test_an_author_off_the_list_by_the_name_alone_is_refused(repo, python):  # AU2 (decision 95): the listed e-mail, another name
+    installed(python, repo)
+    configured(repo)
+    (repo / "a.txt").write_text("one\n")
+    git(repo, "add", "a.txt")
+    done = git(repo, "commit", "-q", "-m", "one", f"--author=Out Side <{EMAIL}>", check=False)
+    assert (done.returncode, done.stderr.splitlines()) == (1, REFUSED)
 
 
 def token_line(name):

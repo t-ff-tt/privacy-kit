@@ -131,7 +131,7 @@ SPACES = {"no-break space": " ", "ideographic space": "　", "next line": "\u00
 @pytest.mark.parametrize("space", SPACES)
 def test_a_name_starting_with_a_unicode_space_passes_the_commit_mode(repo, capsys, monkeypatch, space):  # AI5b [commit]
     name = SPACES[space] + NAME
-    listed(repo, IDENTITY, f"{name} <{EMAIL}>")
+    listed(repo, f"{name} <{EMAIL}>")  # its form alone: the name with the space taken off is on no list
     as_person(monkeypatch, name)
     stage("a.txt", "one\n")
     assert run(capsys, "commit") == (0, ["kit: clean: 1 file"], [])

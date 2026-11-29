@@ -102,8 +102,8 @@ def test_each_class_of_the_runner_s_order_is_named():  # CU3
         "stopped", "harness time", "incoherent", "unread", "unread path", "time"]
 
 
-def test_the_runner_s_three_are_measured():  # CU4
-    assert [counts_tool().unmeasured({"outcome": c}) for c in ("block", "review", "pass")] == [None, None, None]
+def test_the_runner_s_three_are_measured():  # CU4, beside a class named, so that a function giving None fails it
+    assert [counts_tool().unmeasured({"outcome": c}) for c in ("block", "review", "pass", "time")] == [None, None, None, "time"]
 
 
 # item 16: an exit with no coherent summary is never pass, in the files' run as in the places' run

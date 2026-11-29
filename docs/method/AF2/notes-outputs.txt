@@ -1,6 +1,6 @@
 # AF2's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-28 and 29, by `date`: sections 1 to 5 at 22:55, at AF2's start; 1 to 8 at 23:20, with decisions 93 and 94 and the expectation read again; 1 to 13 at 00:10 on the 29th, with decision 86's designer and the red; and 1 to 14 at 00:43, with the green; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-28 and 29, by `date`: sections 1 to 5 at 22:55, at AF2's start; 1 to 8 at 23:20, with decisions 93 and 94 and the expectation read again; 1 to 13 at 00:10 on the 29th, with decision 86's designer and the red; 1 to 14 at 00:43, with the green; and 1 to 23 at 01:57, with the acceptance's first part; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-start-checks.out: step 0: the session checks on the pinned 1233c9e and the freeze b4382247 (session-checks.sh), all pass; the start record
 
@@ -344,3 +344,771 @@ Sun Nov 29 00:32:39 -03 2026
 1318 passed in 570.88s (0:09:30)
 exit 0
 Sun Nov 29 00:42:10 -03 2026
+
+## 15. none-check-af2.out: the acceptance: the None-check, 296 functions rewritten, 1,318 tests run, 3 still passing (CU4; KG1 and KG3), the tree still; the report
+
+tree before-none: 92 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 0919cd3355fa1847fca1f19fe577545434fef331c023d9cc41edbddf4703c866
+Sun Nov 29 00:43:27 -03 2026
+functions rewritten: 296; tests run: 1318; tests still passing: 3
+tests/test_af2_harness.py::test_the_runner_s_three_are_measured
+tests/test_af2_instrument.py::test_the_runner_s_call_past_its_limit_survives_the_group_s_end[PermissionError]
+tests/test_af2_instrument.py::test_the_runner_s_call_past_its_limit_survives_the_group_s_end[ProcessLookupError]
+exit 1
+Sun Nov 29 00:44:04 -03 2026
+tree after-none: 92 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 0919cd3355fa1847fca1f19fe577545434fef331c023d9cc41edbddf4703c866
+
+## 16. none-check-af2-2.out: the acceptance: the None-check again after CU4 and KG1/KG3 rewritten, 0 still passing of 1,318, the tree still; the report
+
+tree before-none2: 92 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 7ed9535d9c9d6fc63e424618056c0c87d16b9f46c41cf9b0bc5d8dd871699d6b
+Sun Nov 29 00:44:37 -03 2026
+functions rewritten: 296; tests run: 1318; tests still passing: 0
+exit 0
+Sun Nov 29 00:45:13 -03 2026
+tree after-none2: 92 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 7ed9535d9c9d6fc63e424618056c0c87d16b9f46c41cf9b0bc5d8dd871699d6b
+
+## 17. reasons-af2.out: the acceptance: AF2's 141 new and changed mutants by --reasons, 00:45 to 01:00, 135 at their own assertion or declared fall: a preview, the tree changed during it by decision 95's edits; the expectation's amendment of 01:03
+
+Sun Nov 29 00:45:38 -03 2026
+tree before-reasons: 92 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 7ed9535d9c9d6fc63e424618056c0c87d16b9f46c41cf9b0bc5d8dd871699d6b
+Sun Nov 29 00:45:38 -03 2026
+mutants-error-counts-as-killed: at an assertion of its own case
+kit-entry-point-wrong: at an assertion of its own case
+citations-missing-value-passes: at its declared fall
+engine-no-restart: at an assertion of its own case
+engine-start-timed: at an assertion of its own case
+install-folder-local: at an assertion of its own case
+status-python-unchecked: at an assertion of its own case
+password-key-case: at an assertion of its own case
+identity-malformed-skipped: at an assertion of its own case
+identity-trailer-key-case: at an assertion of its own case
+identity-comment-excepted: at an assertion of its own case
+commit-needs-head: at an assertion of its own case
+message-read-as-a-list: at an assertion of its own case
+reasons-observer-off: at an assertion of its own case
+harness-kills-kit-only: at an assertion of its own case
+broad-bare-off: at an assertion of its own case
+broad-tuple-off: at an assertion of its own case
+broad-every-except: at an assertion of its own case
+broad-no-files: at an assertion of its own case
+clock-unconfirmed: at an assertion of its own case
+clock-always-error: at an assertion of its own case
+warnings-summary-read: at an assertion of its own case
+doors-unobserved: at an assertion of its own case
+form-folders-fixed: at an assertion of its own case
+form-src-every-door: at an assertion of its own case
+form-observed-refused: at an assertion of its own case
+form-tests-only: at an assertion of its own case
+redact-keeps-hit: at an assertion of its own case
+terms-content-off: at an assertion of its own case
+terms-path-off: at an assertion of its own case
+terms-message-off: at an assertion of its own case
+hook-drops-author: not at its own assertion (the kit stopped: GitError at gitindex.git)
+author-read-as-committer: at an assertion of its own case
+child-stdout-shown: not at its own assertion (exit 0)
+password-span-whole: at an assertion of its own case
+url-span-whole: at an assertion of its own case
+message-required-off: at an assertion of its own case
+history-pairs-twice: not at its own assertion (exit 0)
+repository-identities-optional: not at its own assertion (the kit stopped: AttributeError at lists.text)
+repository-required-wins: at an assertion of its own case
+repository-files-by-path: at an assertion of its own case
+history-summary-pairs: at an assertion of its own case
+identity-ends-unchecked: at an assertion of its own case
+identity-email-unchecked: at an assertion of its own case
+identity-spaces-allowed: at an assertion of its own case
+identity-crud-dot: at an assertion of its own case
+identity-crud-digit: at an assertion of its own case
+identity-crud-nbsp: not at its own assertion (the kit stopped: Stop at cli.listed_in)
+undated-python-strip: not at its own assertion (exit 0)
+trailer-value-python-strip: at an assertion of its own case
+identity-error-prints: at an assertion of its own case
+keys-hyphen-off: at an assertion of its own case
+keys-dot-off: at an assertion of its own case
+keys-joined-off: at an assertion of its own case
+keys-aws-separators-off: at an assertion of its own case
+keys-space-separator: at an assertion of its own case
+keys-at-start: at an assertion of its own case
+keys-reads-off: at an assertion of its own case
+keys-authorization: at an assertion of its own case
+keys-separator-unbounded: at an assertion of its own case
+keys-underscore-off: at an assertion of its own case
+validate-message-off: at an assertion of its own case
+validate-files-list-off: at an assertion of its own case
+validate-tag-values-off: at an assertion of its own case
+validate-review-paths-empty: at an assertion of its own case
+validate-pass-keys-off: at an assertion of its own case
+validate-outcome-off: at an assertion of its own case
+validate-finding-keys-off: at an assertion of its own case
+validate-types-empty: at an assertion of its own case
+validate-place-off: at an assertion of its own case
+reader-date-off: at an assertion of its own case
+reader-same-ignores-outcome: at an assertion of its own case
+reader-why-by-message: at an assertion of its own case
+runner-why-by-message: at an assertion of its own case
+counts-measured-open: at an assertion of its own case
+counts-time-measured: at an assertion of its own case
+counts-review-unmeasured: at an assertion of its own case
+run-coherence-off: at an assertion of its own case
+coherent-one-without-summary: at an assertion of its own case
+trailers-outside-system-config-read: at an assertion of its own case
+clean-history-names-counted-twice: at an assertion of its own case
+deleted-later-tip-only: at an assertion of its own case
+link-target-unsized: at an assertion of its own case
+missing-tree-diff-tree-unchecked: at an assertion of its own case
+history-path-replaced: at an assertion of its own case
+empty-history-in-review: at an assertion of its own case
+tag-message-terms-off: at an assertion of its own case
+old-trailer-identity-unnamed: at an assertion of its own case
+not-a-repository-mode-misnamed: at an assertion of its own case
+old-trap-cause-swapped: at an assertion of its own case
+red-record-one-line: at an assertion of its own case
+malformed-file-stop-silent: at an assertion of its own case
+clean-message-in-review: at an assertion of its own case
+latin-1-message-binary: at an assertion of its own case
+listed-pair-dated: at an assertion of its own case
+listed-trailer-divider-stops: at an assertion of its own case
+commit-term-exception-lifts: at an assertion of its own case
+four-pairs-first-span-only: at an assertion of its own case
+message-lines-at-cr: at an assertion of its own case
+message-list-from-head: at an assertion of its own case
+scan-requires-identities: at an assertion of its own case
+attribution-email-not-excepted: at an assertion of its own case
+pre-push-runs-repository: at an assertion of its own case
+linked-worktree-not-a-repository: at an assertion of its own case
+no-identities-list-empty: at an assertion of its own case
+commit-all-index-file-dropped: at an assertion of its own case
+commit-path-index-file-dropped: at an assertion of its own case
+terms-crlf-kept: at an assertion of its own case
+url-template-blocks: at an assertion of its own case
+no-list-in-review: at an assertion of its own case
+terms-message-unfolded: at an assertion of its own case
+no-key-requires: at an assertion of its own case
+required-never-met: at an assertion of its own case
+terms-substring-per-line-quadratic: at an assertion of its own case
+terms-word-backtracks: at an assertion of its own case
+terms-hits-quadratic: at an assertion of its own case
+reasons-own-file-inverted: at an assertion of its own case
+reasons-unknown-id-dropped: at an assertion of its own case
+no-red-any-reason: at an assertion of its own case
+no-red-cut-reason: at an assertion of its own case
+no-red-no-reason: at an assertion of its own case
+no-red-assertion-off: at an assertion of its own case
+no-red-by-id: at an assertion of its own case
+clock-by-syntax: at an assertion of its own case
+clock-never: at an assertion of its own case
+clock-always: at an assertion of its own case
+suite-limit-said-failing: at an assertion of its own case
+runner-killpg-raw: at an assertion of its own case
+mutants-killpg-raw: at an assertion of its own case
+still-copy-off: at an assertion of its own case
+verdicts-at-the-end: at an assertion of its own case
+still-copy-everything: at an assertion of its own case
+reasons-clock-skips-falls: at an assertion of its own case
+verdict-clock-off: at an assertion of its own case
+baseline-exit-ignored: at an assertion of its own case
+baseline-only-on-stray: at an assertion of its own case
+baseline-inverted: at an assertion of its own case
+watched-top-level-only: at an assertion of its own case
+door-whole-function: at an assertion of its own case
+folders-by-list-alone: at an assertion of its own case
+door-note-imports: at an assertion of its own case
+mutants: 141; each at an assertion of its own case: 135
+exit 1
+Sun Nov 29 01:00:50 -03 2026
+tree after-reasons: 92 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: f6d43fed26b28e743b95c5d305cddacab340e18cabd2fba93f0c97db434770a4
+
+## 18. reasons-af2-2.out: the acceptance: AF2's 143 new and changed mutants by --reasons, 01:03 to 01:18, 143 of 143 at their own assertion or declared fall, the tree still (the 39, decision 93's eight, decision 94's case and decision 95's two among them); the report
+
+Sun Nov 29 01:03:38 -03 2026
+tree before-reasons: 92 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 28f208f742359f2806fd74d2cea2c593821ad7d20f7892b1a1cb7781cf8b69f9
+Sun Nov 29 01:03:38 -03 2026
+mutants-error-counts-as-killed: at an assertion of its own case
+kit-entry-point-wrong: at an assertion of its own case
+citations-missing-value-passes: at its declared fall
+engine-no-restart: at an assertion of its own case
+engine-start-timed: at an assertion of its own case
+install-folder-local: at an assertion of its own case
+status-python-unchecked: at an assertion of its own case
+password-key-case: at an assertion of its own case
+identity-malformed-skipped: at an assertion of its own case
+identity-trailer-key-case: at an assertion of its own case
+identity-comment-excepted: at an assertion of its own case
+commit-needs-head: at an assertion of its own case
+message-read-as-a-list: at an assertion of its own case
+reasons-observer-off: at an assertion of its own case
+harness-kills-kit-only: at an assertion of its own case
+broad-bare-off: at an assertion of its own case
+broad-tuple-off: at an assertion of its own case
+broad-every-except: at an assertion of its own case
+broad-no-files: at an assertion of its own case
+clock-unconfirmed: at an assertion of its own case
+clock-always-error: at an assertion of its own case
+warnings-summary-read: at an assertion of its own case
+doors-unobserved: at an assertion of its own case
+form-folders-fixed: at an assertion of its own case
+form-src-every-door: at an assertion of its own case
+form-observed-refused: at an assertion of its own case
+form-tests-only: at an assertion of its own case
+redact-keeps-hit: at an assertion of its own case
+terms-content-off: at an assertion of its own case
+terms-path-off: at an assertion of its own case
+terms-message-off: at an assertion of its own case
+hook-drops-author: at an assertion of its own case
+author-read-as-committer: at an assertion of its own case
+child-stdout-shown: at an assertion of its own case
+password-span-whole: at an assertion of its own case
+url-span-whole: at an assertion of its own case
+message-required-off: at an assertion of its own case
+history-pairs-twice: at an assertion of its own case
+repository-identities-optional: at an assertion of its own case
+repository-required-wins: at an assertion of its own case
+repository-files-by-path: at an assertion of its own case
+history-summary-pairs: at an assertion of its own case
+identity-ends-unchecked: at an assertion of its own case
+identity-email-unchecked: at an assertion of its own case
+identity-spaces-allowed: at an assertion of its own case
+identity-crud-dot: at an assertion of its own case
+identity-crud-digit: at an assertion of its own case
+identity-crud-nbsp: at an assertion of its own case
+undated-python-strip: at an assertion of its own case
+trailer-value-python-strip: at an assertion of its own case
+identity-error-prints: at an assertion of its own case
+keys-hyphen-off: at an assertion of its own case
+keys-dot-off: at an assertion of its own case
+keys-joined-off: at an assertion of its own case
+keys-aws-separators-off: at an assertion of its own case
+keys-space-separator: at an assertion of its own case
+keys-at-start: at an assertion of its own case
+keys-reads-off: at an assertion of its own case
+keys-authorization: at an assertion of its own case
+keys-separator-unbounded: at an assertion of its own case
+keys-underscore-off: at an assertion of its own case
+validate-message-off: at an assertion of its own case
+validate-files-list-off: at an assertion of its own case
+validate-tag-values-off: at an assertion of its own case
+validate-review-paths-empty: at an assertion of its own case
+validate-pass-keys-off: at an assertion of its own case
+validate-outcome-off: at an assertion of its own case
+validate-finding-keys-off: at an assertion of its own case
+validate-types-empty: at an assertion of its own case
+validate-place-off: at an assertion of its own case
+reader-date-off: at an assertion of its own case
+reader-same-ignores-outcome: at an assertion of its own case
+reader-why-by-message: at an assertion of its own case
+runner-why-by-message: at an assertion of its own case
+counts-measured-open: at an assertion of its own case
+counts-time-measured: at an assertion of its own case
+counts-review-unmeasured: at an assertion of its own case
+run-coherence-off: at an assertion of its own case
+coherent-one-without-summary: at an assertion of its own case
+trailers-outside-system-config-read: at an assertion of its own case
+clean-history-names-counted-twice: at an assertion of its own case
+deleted-later-tip-only: at an assertion of its own case
+link-target-unsized: at an assertion of its own case
+missing-tree-diff-tree-unchecked: at an assertion of its own case
+history-path-replaced: at an assertion of its own case
+empty-history-in-review: at an assertion of its own case
+tag-message-terms-off: at an assertion of its own case
+old-trailer-identity-unnamed: at an assertion of its own case
+not-a-repository-mode-misnamed: at an assertion of its own case
+old-trap-cause-swapped: at an assertion of its own case
+red-record-one-line: at an assertion of its own case
+malformed-file-stop-silent: at an assertion of its own case
+clean-message-in-review: at an assertion of its own case
+latin-1-message-binary: at an assertion of its own case
+listed-pair-dated: at an assertion of its own case
+listed-trailer-divider-stops: at an assertion of its own case
+commit-term-exception-lifts: at an assertion of its own case
+four-pairs-first-span-only: at an assertion of its own case
+message-lines-at-cr: at an assertion of its own case
+message-list-from-head: at an assertion of its own case
+scan-requires-identities: at an assertion of its own case
+attribution-email-not-excepted: at an assertion of its own case
+pre-push-runs-repository: at an assertion of its own case
+linked-worktree-not-a-repository: at an assertion of its own case
+no-identities-list-empty: at an assertion of its own case
+commit-all-index-file-dropped: at an assertion of its own case
+commit-path-index-file-dropped: at an assertion of its own case
+terms-crlf-kept: at an assertion of its own case
+url-template-blocks: at an assertion of its own case
+no-list-in-review: at an assertion of its own case
+terms-message-unfolded: at an assertion of its own case
+no-key-requires: at an assertion of its own case
+required-never-met: at an assertion of its own case
+terms-substring-per-line-quadratic: at an assertion of its own case
+terms-word-backtracks: at an assertion of its own case
+terms-hits-quadratic: at an assertion of its own case
+reasons-own-file-inverted: at an assertion of its own case
+reasons-unknown-id-dropped: at an assertion of its own case
+no-red-any-reason: at an assertion of its own case
+no-red-cut-reason: at an assertion of its own case
+no-red-no-reason: at an assertion of its own case
+no-red-assertion-off: at an assertion of its own case
+no-red-by-id: at an assertion of its own case
+clock-by-syntax: at an assertion of its own case
+clock-never: at an assertion of its own case
+clock-always: at an assertion of its own case
+suite-limit-said-failing: at an assertion of its own case
+runner-killpg-raw: at an assertion of its own case
+mutants-killpg-raw: at an assertion of its own case
+still-copy-off: at an assertion of its own case
+verdicts-at-the-end: at an assertion of its own case
+still-copy-everything: at an assertion of its own case
+reasons-clock-skips-falls: at an assertion of its own case
+verdict-clock-off: at an assertion of its own case
+baseline-exit-ignored: at an assertion of its own case
+baseline-only-on-stray: at an assertion of its own case
+baseline-inverted: at an assertion of its own case
+watched-top-level-only: at an assertion of its own case
+door-whole-function: at an assertion of its own case
+folders-by-list-alone: at an assertion of its own case
+door-note-imports: at an assertion of its own case
+hook-drops-author-email: at an assertion of its own case
+hook-drops-author-name: at an assertion of its own case
+mutants: 143; each at an assertion of its own case: 143
+exit 0
+Sun Nov 29 01:18:56 -03 2026
+tree after-reasons: 92 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 28f208f742359f2806fd74d2cea2c593821ad7d20f7892b1a1cb7781cf8b69f9
+
+## 19. no-red-ranges-summary.out: the acceptance: decision 86's rule over AF2's range and AF's, and its one-time check over P7's and P6's, by tools/no_red.py's own functions: the tests with no red and their mutants by range, P6's four tests with no mutant (gone since), the union 306, 94 judged already, 212 run (no_red_ranges.py); the report
+
+AF2 (107b46d..the working tree; docs/method/AF2/red.txt): tests new or changed 68; with no red by decision 86 28; with no mutant 0; their mutants 37
+AF (5593e98..107b46d; docs/method/AF/red.txt): tests new or changed 112; with no red by decision 86 44; with no mutant 0; their mutants 77
+P7 (cb836de..76a82dd; docs/method/P7/red.txt, docs/method/P7/red-fixes.txt): tests new or changed 142; with no red by decision 86 70; with no mutant 0; their mutants 77
+P6 (75cc3a1..cb836de; docs/method/P6/red.txt, docs/method/P6/red-fixes.txt, docs/method/P6/red-class.txt): tests new or changed 125; with no red by decision 86 124; with no mutant 4; their mutants 129
+   no mutant names tests/test_counts.py::test_the_tags_places_are_counted_apart
+   no mutant names tests/test_identities.py::test_a_list_line_git_would_write_otherwise_never_matches
+   no mutant names tests/test_install.py::test_each_hook_says_it_checks_nothing_yet
+   no mutant names tests/test_install.py::test_the_mark_holds_whatever_the_rules
+the union 306; judged already by reasons-af2-2.out on this tree 94; run now 212
+written: no-red-ranges.out; the tree still: the same
+
+## 20. no-red-ranges.out: the acceptance: the union's 212 mutants by --reasons, 01:19 to 01:43, 211 at their own assertion or declared fall, load-repeat-stops not (its new text built Invalid's old form), the tree still; the report
+
+Sun Nov 29 01:19:45 -03 2026
+tree before-ranges: 92 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 28f208f742359f2806fd74d2cea2c593821ad7d20f7892b1a1cb7781cf8b69f9
+Sun Nov 29 01:19:45 -03 2026
+reader-stdlib-after-folder: at an assertion of its own case
+reader-error-without-class: at an assertion of its own case
+reader-repeated-ids-pass: at an assertion of its own case
+reader-no-time: at an assertion of its own case
+reader-keys-subset: at an assertion of its own case
+reader-id-any: at an assertion of its own case
+reader-rule-any: at an assertion of its own case
+reader-near-miss-any: at an assertion of its own case
+reader-data-any: at an assertion of its own case
+reader-validate-skips-paths: at an assertion of its own case
+reader-repeat-by-case: at an assertion of its own case
+reader-identity-any: at an assertion of its own case
+reader-tag-any: at an assertion of its own case
+reader-terms-comments-pass: at an assertion of its own case
+reader-one-branch-passes: at its declared fall
+reader-review-any-path: at an assertion of its own case
+reader-empty-findings-pass: at an assertion of its own case
+reader-unsorted-types: at an assertion of its own case
+reader-type-any: at an assertion of its own case
+reader-line-anywhere: at an assertion of its own case
+reader-line-from-zero: at an assertion of its own case
+reader-line-bool: at an assertion of its own case
+reader-finding-path-any: at an assertion of its own case
+reader-branch-fixed: at an assertion of its own case
+reader-same-by-findings: at an assertion of its own case
+reader-path-leaves: at an assertion of its own case
+reader-path-into-git: at an assertion of its own case
+reader-path-into-git-case: at an assertion of its own case
+reader-path-empty-part: at an assertion of its own case
+reader-reads-global-config: at an assertion of its own case
+reader-keeps-git-dir: at an assertion of its own case
+engine-timeout-wide: at an assertion of its own case
+exceptions-malformed-ignored: at an assertion of its own case
+exceptions-unknown-key: at an assertion of its own case
+exceptions-short-sha256: at an assertion of its own case
+exceptions-working-folder: at an assertion of its own case
+exceptions-deep-crash: at an assertion of its own case
+hook-python-unquoted: at an assertion of its own case
+hook-cwd-first: at an assertion of its own case
+main-unguarded: at an assertion of its own case
+timing-hook-exit-ignored: at an assertion of its own case
+hook-no-double-dash: at an assertion of its own case
+timing-hook-output-unchecked: at an assertion of its own case
+hook-pre-commit-not-yet: at an assertion of its own case
+timing-tests-detectors: at an assertion of its own case
+lines-per-hit: at an assertion of its own case
+counts-p5-off: at an assertion of its own case
+template-read-off: at an assertion of its own case
+template-read-anywhere: at an assertion of its own case
+index-bracket-off: at an assertion of its own case
+index-bracket-spaces-after-off: at an assertion of its own case
+index-bracket-spaces-inside: at an assertion of its own case
+index-unquoted-key: at an assertion of its own case
+terms-fold-off: at an assertion of its own case
+terms-case-off: at an assertion of its own case
+terms-nfd-off: at an assertion of its own case
+terms-word-off: at an assertion of its own case
+terms-word-underscore: at an assertion of its own case
+terms-edge-lowered: at an assertion of its own case
+terms-required-beats-flag: at an assertion of its own case
+terms-substring-whole: at an assertion of its own case
+terms-comment-strict: at an assertion of its own case
+terms-strip-off: at an assertion of its own case
+terms-missing-blocks: at an assertion of its own case
+terms-required-ignored: at an assertion of its own case
+terms-empty-passes: at an assertion of its own case
+terms-unreadable-passes: at an assertion of its own case
+terms-flag-off-reads: at an assertion of its own case
+terms-flag-path-ignored: at an assertion of its own case
+terms-literal-regex: at an assertion of its own case
+identities-exception-file-off: at an assertion of its own case
+identities-exception-whole-file: at an assertion of its own case
+identities-exception-trailer-off: at an assertion of its own case
+identities-exception-any-line: at an assertion of its own case
+identity-author-off: at an assertion of its own case
+identity-committer-off: at an assertion of its own case
+identity-case-off: at an assertion of its own case
+identity-comments-strict: at an assertion of its own case
+identity-missing-passes: at an assertion of its own case
+identity-from-disk: at an assertion of its own case
+identity-trailers-off: at an assertion of its own case
+identity-trailer-any-line: at an assertion of its own case
+identity-trailer-first-only: at an assertion of its own case
+identity-author-read-by-rules: at an assertion of its own case
+message-mark-back: at an assertion of its own case
+message-no-rule-passes: at an assertion of its own case
+message-unquoted-counts: at an assertion of its own case
+message-missing-file: at an assertion of its own case
+config-unknown-key: at an assertion of its own case
+config-other-value: at an assertion of its own case
+config-from-disk: at an assertion of its own case
+config-after-search: at an assertion of its own case
+git-error-traceback: at an assertion of its own case
+git-missing-traceback: at an assertion of its own case
+git-var-traceback: at an assertion of its own case
+runner-terms-dropped: at an assertion of its own case
+runner-no-flag: at an assertion of its own case
+suite-home-kept: at an assertion of its own case
+kit-home-fixed: at an assertion of its own case
+suite-cwd-kept: at an assertion of its own case
+mutants-home-kept: at an assertion of its own case
+exceptions-term-allowed: at an assertion of its own case
+identity-crlf-kept: at an assertion of its own case
+identity-path-spelled: at an assertion of its own case
+terms-word-no-overlap: at an assertion of its own case
+reader-bom-kept: at an assertion of its own case
+reader-crlf-kept: at an assertion of its own case
+terms-own-decode: at an assertion of its own case
+runner-files-no-flag: at an assertion of its own case
+runner-places-commit-no-flag: at an assertion of its own case
+runner-places-message-no-flag: at an assertion of its own case
+root-handler-off: at its declared fall
+root-handler-message: at an assertion of its own case
+scan-list-unnamed: at an assertion of its own case
+toml-deep-uncaught: at an assertion of its own case
+trailers-divider: at an assertion of its own case
+trailers-splitlines: at an assertion of its own case
+trailers-unplaced-dropped: at an assertion of its own case
+trailers-fold-first-line: at an assertion of its own case
+identities-excepted-scan: at an assertion of its own case
+exceptions-excepted-scan: at an assertion of its own case
+own-files-config-kept: at an assertion of its own case
+own-config-guard-off: at an assertion of its own case
+mutants-unknown-id-dropped: at an assertion of its own case
+reasons-any-exit: at an assertion of its own case
+own-config-guard-relative-off: at an assertion of its own case
+history-root-off: at an assertion of its own case
+history-merge-off: at an assertion of its own case
+history-renames-on: at an assertion of its own case
+history-pair-by-blob: at an assertion of its own case
+history-message-off: at an assertion of its own case
+history-author-off: at an assertion of its own case
+history-committer-off: at an assertion of its own case
+history-latin1-off: at an assertion of its own case
+history-submodule-read: at an assertion of its own case
+history-shallow-allowed: at an assertion of its own case
+repository-head-only: at an assertion of its own case
+repository-tags-off: at an assertion of its own case
+repository-stash-off: at an assertion of its own case
+repository-detached-off: at an assertion of its own case
+repository-exceptions-off: at an assertion of its own case
+repository-identities-exception-off: at an assertion of its own case
+repository-lists-off: at an assertion of its own case
+repository-terms-off: at an assertion of its own case
+repository-blob-passes: at an assertion of its own case
+tag-tagger-off: at an assertion of its own case
+tag-message-off: at an assertion of its own case
+tag-trailers-off: at an assertion of its own case
+message-unplaced-history-off: at an assertion of its own case
+push-error-passes: at an assertion of its own case
+read-list-short: at an assertion of its own case
+repository-names-off: at an assertion of its own case
+ci-matrix-newest-off: at an assertion of its own case
+ci-history-off: at an assertion of its own case
+ci-repository-off: at an assertion of its own case
+ci-steps-failure-passes: at an assertion of its own case
+ci-steps-working-tree: at an assertion of its own case
+timing-history-limit-off: at an assertion of its own case
+hook-ignores-exit: at an assertion of its own case
+own-files-copy-lists-folder: at an assertion of its own case
+own-files-no-source-lists-folder: at an assertion of its own case
+own-files-cached-only: at an assertion of its own case
+no-red-red-ignored: at an assertion of its own case
+no-red-constants-off: at an assertion of its own case
+no-red-missing-passes: at an assertion of its own case
+no-red-head-ignored: at an assertion of its own case
+no-red-first-record-only: at an assertion of its own case
+exceptions-list-unread: at an assertion of its own case
+commit-reads-from-the-second-line: at an assertion of its own case
+terms-search-quadratic: at an assertion of its own case
+git-outside-run: at an assertion of its own case
+exceptions-list-from-head: at an assertion of its own case
+exempt-no-identity-line: at an assertion of its own case
+ci-trigger-pull-request: at an assertion of its own case
+ci-second-workflow-allowed: at an assertion of its own case
+ci-script-no-errexit: at an assertion of its own case
+tag-own-lines-raw: at an assertion of its own case
+unread-ref-raw: at an assertion of its own case
+history-missing-blob-passes: at an assertion of its own case
+timing-history-start-only: at an assertion of its own case
+ci-script-set-late: at an assertion of its own case
+reasons-exit-only: at an assertion of its own case
+observer-no-baseline: at an assertion of its own case
+observer-always-error: at an assertion of its own case
+declared-ignored: at an assertion of its own case
+sweep-whole-module: at an assertion of its own case
+sweep-no-builtins: at an assertion of its own case
+sweep-every-file: at an assertion of its own case
+build-name-dot-stripped: at an assertion of its own case
+build-commit-cleanup: at an assertion of its own case
+readback-bytes-off: at an assertion of its own case
+readback-paths-off: at an assertion of its own case
+readback-message-off: at an assertion of its own case
+readback-tag-message-off: at an assertion of its own case
+readback-tag-name-off: at an assertion of its own case
+load-id-type-unchecked: at its declared fall
+load-repeat-stops: not at its own assertion (exit 1)
+reader-failure-ignored: at an assertion of its own case
+pairs-new-as-pass: at an assertion of its own case
+reader-shape-any: at an assertion of its own case
+harness-limit-low: at an assertion of its own case
+order-block-over-time: at an assertion of its own case
+tag-tagger-against-nothing: at an assertion of its own case
+caught-everything: at an assertion of its own case
+caught-nothing: at an assertion of its own case
+caught-eager: at an assertion of its own case
+broad-exception-off: at an assertion of its own case
+history-review-uncounted: at an assertion of its own case
+reader-unlined-places-refused: at an assertion of its own case
+one-failure-assumed: at an assertion of its own case
+door-note-per-copy: at an assertion of its own case
+ci-steps-ci-unset: at an assertion of its own case
+mutants: 212; each at an assertion of its own case: 211
+exit 1
+Sun Nov 29 01:43:16 -03 2026
+tree after-ranges: 92 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 28f208f742359f2806fd74d2cea2c593821ad7d20f7892b1a1cb7781cf8b69f9
+
+## 21. reasons-load-repeat.out: the acceptance: load-repeat-stops rewritten on Invalid's two fields, by --reasons, at its own assertion, the tree still; the report
+
+tree before-loadrepeat: 92 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 52a9acdbd58ceed84fabcf10a5468b0dd7c4250c4ded903d50b70b91a7b3f036
+Sun Nov 29 01:43:42 -03 2026
+load-repeat-stops: at an assertion of its own case
+mutants: 1; each at an assertion of its own case: 1
+exit 0
+Sun Nov 29 01:53:42 -03 2026
+tree after-loadrepeat: 92 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 52a9acdbd58ceed84fabcf10a5468b0dd7c4250c4ded903d50b70b91a7b3f036
+
+## 22. counts-kit-af2.out: the acceptance: tools/counts.py --kit on the green tree, the planted and the clean sets, every case as expected and measured, the clean set 26 files with 0 hits in both branches, its kit lines the same as at AF's close; the report
+
+Sun Nov 29 01:53:58 -03 2026
+seed: 2026
+the freeze: evaluation/frozen.sha256, sha256 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e; it holds
+planted: 191 cases, 7 near misses; their bytes' sha256 2b6e0e063b872e80f566eae2ff0a8cfb73c6a26db23a3643519f7730ec287360
+planted bare_11_digits content csv: 2
+planted bare_11_digits content json: 1
+planted bare_11_digits content md: 9
+planted bare_11_digits content py: 1
+planted bare_11_digits message -: 1
+planted bare_11_digits path -: 1
+planted cnpj_alphanumeric content csv: 1
+planted cnpj_alphanumeric content json: 1
+planted cnpj_alphanumeric content md: 6
+planted cnpj_alphanumeric content py: 2
+planted cnpj_alphanumeric content yaml: 1
+planted cnpj_alphanumeric message -: 1
+planted cnpj_numeric content csv: 2
+planted cnpj_numeric content json: 1
+planted cnpj_numeric content md: 6
+planted cnpj_numeric content py: 3
+planted cnpj_numeric message -: 1
+planted cnpj_numeric tag_message -: 1
+planted cpf content csv: 2
+planted cpf content json: 2
+planted cpf content md: 3
+planted cpf content min.js: 1
+planted cpf content py: 2
+planted cpf content yaml: 1
+planted cpf message -: 1
+planted cpf tag_message -: 1
+planted email content csv: 2
+planted email content json: 2
+planted email content md: 4
+planted email content py: 4
+planted email message -: 2
+planted email path -: 1
+planted env_file path -: 10
+planted home_path content md: 4
+planted home_path content py: 3
+planted home_path content yaml: 5
+planted home_path message -: 1
+planted identity author -: 3
+planted identity committer -: 3
+planted identity tagger -: 2
+planted identity trailer -: 4
+planted password_assignment content conf: 1
+planted password_assignment content ini: 2
+planted password_assignment content properties: 1
+planted password_assignment content py: 3
+planted password_assignment content toml: 2
+planted password_assignment content yaml: 2
+planted password_assignment content yml: 1
+planted phone content csv: 2
+planted phone content json: 2
+planted phone content md: 7
+planted phone content py: 2
+planted phone message -: 2
+planted private_key content json: 6
+planted private_key content pem: 5
+planted private_key content yaml: 5
+planted private_term content md: 2
+planted private_term content py: 2
+planted private_term content yaml: 1
+planted private_term message -: 3
+planted private_term path -: 3
+planted review content bin: 3
+planted review content txt: 2
+planted token content json: 2
+planted token content md: 3
+planted token content min.js: 1
+planted token content py: 5
+planted token content yaml: 3
+planted token message -: 2
+planted url_credentials content json: 2
+planted url_credentials content md: 2
+planted url_credentials content py: 3
+planted url_credentials content yaml: 3
+planted url_credentials message -: 2
+clean: 26 files, 288 traps; their bytes' sha256 2d4e7c09f463eb6b7597f507d852120f09d5680982504abe953f7779c3939210
+clean alnum14 content: 18
+clean bare10 content: 3
+clean base64 content: 16
+clean container_home content: 8
+clean date content: 12
+clean env_example path: 3
+clean equal_digits content: 6
+clean git_sha content: 12
+clean hash content: 50
+clean home_placeholder content: 7
+clean id11 content: 30
+clean id14 content: 24
+clean invalid_phone content: 6
+clean marker content: 20
+clean reserved_email content: 7
+clean timestamp14 content: 17
+clean timestamp14 path: 1
+clean timestamp14_valid content: 11
+clean timestamp14_valid path: 1
+clean uuid content: 30
+clean wrong_check_digit content: 6
+kit, planted bare_11_digits content, without_word: 13 of 13 as expected
+kit, planted bare_11_digits message, without_word: 1 of 1 as expected
+kit, planted bare_11_digits path, without_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, without_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, without_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, without_word: 1 of 1 as expected
+kit, planted cpf content, without_word: 11 of 11 as expected
+kit, planted cpf message, without_word: 1 of 1 as expected
+kit, planted cpf tag_message, without_word: 1 of 1 as expected
+kit, planted email content, without_word: 12 of 12 as expected
+kit, planted email message, without_word: 2 of 2 as expected
+kit, planted email path, without_word: 1 of 1 as expected
+kit, planted env_file path, without_word: 10 of 10 as expected
+kit, planted home_path content, without_word: 12 of 12 as expected
+kit, planted home_path message, without_word: 1 of 1 as expected
+kit, planted identity author, without_word: 3 of 3 as expected
+kit, planted identity committer, without_word: 3 of 3 as expected
+kit, planted identity tagger, without_word: 2 of 2 as expected
+kit, planted identity trailer, without_word: 4 of 4 as expected
+kit, planted password_assignment content, without_word: 12 of 12 as expected
+kit, planted phone content, without_word: 13 of 13 as expected
+kit, planted phone message, without_word: 2 of 2 as expected
+kit, planted private_key content, without_word: 16 of 16 as expected
+kit, planted private_term content, without_word: 5 of 5 as expected
+kit, planted private_term message, without_word: 3 of 3 as expected
+kit, planted private_term path, without_word: 3 of 3 as expected
+kit, planted token content, without_word: 14 of 14 as expected
+kit, planted token message, without_word: 2 of 2 as expected
+kit, planted url_credentials content, without_word: 10 of 10 as expected
+kit, planted url_credentials message, without_word: 2 of 2 as expected
+kit, without_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, without_word: the clean set: 26 files; hits: 0
+kit, planted bare_11_digits content, with_word: 13 of 13 as expected
+kit, planted bare_11_digits message, with_word: 1 of 1 as expected
+kit, planted bare_11_digits path, with_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, with_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, with_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, with_word: 1 of 1 as expected
+kit, planted cpf content, with_word: 11 of 11 as expected
+kit, planted cpf message, with_word: 1 of 1 as expected
+kit, planted cpf tag_message, with_word: 1 of 1 as expected
+kit, planted email content, with_word: 12 of 12 as expected
+kit, planted email message, with_word: 2 of 2 as expected
+kit, planted email path, with_word: 1 of 1 as expected
+kit, planted env_file path, with_word: 10 of 10 as expected
+kit, planted home_path content, with_word: 12 of 12 as expected
+kit, planted home_path message, with_word: 1 of 1 as expected
+kit, planted identity author, with_word: 3 of 3 as expected
+kit, planted identity committer, with_word: 3 of 3 as expected
+kit, planted identity tagger, with_word: 2 of 2 as expected
+kit, planted identity trailer, with_word: 4 of 4 as expected
+kit, planted password_assignment content, with_word: 12 of 12 as expected
+kit, planted phone content, with_word: 13 of 13 as expected
+kit, planted phone message, with_word: 2 of 2 as expected
+kit, planted private_key content, with_word: 16 of 16 as expected
+kit, planted private_term content, with_word: 5 of 5 as expected
+kit, planted private_term message, with_word: 3 of 3 as expected
+kit, planted private_term path, with_word: 3 of 3 as expected
+kit, planted token content, with_word: 14 of 14 as expected
+kit, planted token message, with_word: 2 of 2 as expected
+kit, planted url_credentials content, with_word: 10 of 10 as expected
+kit, planted url_credentials message, with_word: 2 of 2 as expected
+kit, with_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, with_word: the clean set: 26 files; hits: 0
+exit 0
+Sun Nov 29 01:56:34 -03 2026
+
+## 23. size-af2-measured.out: the acceptance: AF2's size, 1,460 lines added outside docs/ since 107b46d (141 deleted), within 908 to 1,831 and the ceiling 2,746 (size_af2_measured.py); the report
+
+  evaluation/reader.py: +9 -4
+  evaluation/runner.py: +12 -3
+  src/privacy_kit/identities.py: +34 -11
+  src/privacy_kit/rules.py: +2 -1
+  tests/canary.py: +2 -2
+  tests/test_af2_harness.py: +133 -0
+  tests/test_af2_identity.py: +186 -0
+  tests/test_af2_instrument.py: +343 -0
+  tests/test_af2_keys.py: +119 -0
+  tests/test_af2_product.py: +106 -0
+  tests/test_af2_red.py: +63 -0
+  tests/test_af_forms.py: +3 -2
+  tests/test_identities.py: +0 -6
+  tests/test_install.py: +28 -1
+  tests/test_no_red.py: +3 -3
+  tests/test_reader.py: +1 -1
+  tools/broad_except.py: +42 -11
+  tools/counts.py: +8 -6
+  tools/mutants.json: +261 -29
+  tools/mutants.py: +98 -58
+  tools/no_red.py: +7 -3
+AF2, lines added outside docs/ since 107b46d: 1,460 (deleted 141); the estimate 908 to 1,831, the ceiling 2,746 (decision 92): within the ceiling, within the estimate

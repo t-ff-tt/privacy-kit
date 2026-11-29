@@ -163,7 +163,18 @@ def ending(error):
     return kill
 
 
-SLEEPER = "#!/bin/sh\nsleep 30\n"
+SLEEPER = "#!/bin/sh\necho $$ > \"$(dirname \"$0\")/pid\"\nsleep 30\n"  # its own id written first, so that its end can be checked
+
+
+def ended(pid_file):
+    """Whether the stand-in's process was started and is gone: its id written, and no such process left."""
+    if not pid_file.is_file():
+        return "never started"
+    try:
+        os.kill(int(pid_file.read_text()), 0)
+    except ProcessLookupError:
+        return "gone"
+    return "still running"
 
 
 @pytest.mark.parametrize("error", [PermissionError, ProcessLookupError])
@@ -175,7 +186,7 @@ def test_the_runner_s_call_past_its_limit_survives_the_group_s_end(tmp_path, mon
     monkeypatch.setattr(os, "killpg", ending(error))
     got = caught((PermissionError, ProcessLookupError),
                  lambda: runner.kit(str(python), str(tmp_path), dict(os.environ), "ships", "commit", limit=0.3))
-    assert got is None
+    assert (got, ended(tmp_path / "pid")) == (None, "gone")
 
 
 @pytest.mark.parametrize("error", [PermissionError, ProcessLookupError])

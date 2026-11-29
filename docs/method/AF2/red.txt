@@ -135,3 +135,23 @@ COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -r
 1 failed in 0.11s
 exit 1
 FAILED tests/test_no_red.py::test_the_red_record_s_failures_by_function - AssertionError
+
+### Run 6: CU4 and KG1/KG3 rewritten at the acceptance, after the None-check found them passing with every function giving None, from Sun Nov 29 00:44:36 -03 2026 to Sun Nov 29 00:44:37 -03 2026, by `date`
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE tests/test_af2_harness.py::test_the_runner_s_three_are_measured tests/test_af2_instrument.py::test_the_runner_s_call_past_its_limit_survives_the_group_s_end
+2 failed, 1 passed in 0.68s
+exit 1
+FAILED tests/test_af2_instrument.py::test_the_runner_s_call_past_its_limit_survives_the_group_s_end[PermissionError] - AssertionError
+FAILED tests/test_af2_instrument.py::test_the_runner_s_call_past_its_limit_survives_the_group_s_end[ProcessLookupError] - AssertionError
+
+### Run 7: AU1 and AU2, decision 95's cases, written at the green, from Sun Nov 29 00:47:50 -03 2026 to Sun Nov 29 00:47:52 -03 2026, by `date`
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE tests/test_install.py::test_an_author_off_the_list_by_the_e_mail_alone_is_refused tests/test_install.py::test_an_author_off_the_list_by_the_name_alone_is_refused
+2 passed in 2.01s
+exit 0
+
+### Run 8: the cases the --reasons preview of 00:45 changed (AR1, AI5b's commit mode, ID4, AU1, AU2, and G13 by its helper), from Sun Nov 29 01:03:13 -03 2026 to Sun Nov 29 01:03:15 -03 2026, by `date`
+COLUMNS=500 python -m pytest -q -p no:cacheprovider --assert=plain --tb=short -rfE tests/test_af2_product.py::test_two_branches_bringing_the_same_file_give_one_finding tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_the_commit_mode tests/test_install.py::test_an_author_flag_off_the_list_is_refused tests/test_install.py::test_an_author_off_the_list_by_the_e_mail_alone_is_refused tests/test_install.py::test_an_author_off_the_list_by_the_name_alone_is_refused tests/test_engine.py::test_a_detector_that_prints_shows_no_value
+3 failed, 5 passed in 2.45s
+exit 1
+FAILED tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_the_commit_mode[no-break space] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_the_commit_mode[ideographic space] - AssertionError
+FAILED tests/test_af2_identity.py::test_a_name_starting_with_a_unicode_space_passes_the_commit_mode[next line] - AssertionError
