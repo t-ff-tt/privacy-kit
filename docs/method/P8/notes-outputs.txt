@@ -1,6 +1,6 @@
 # P8's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 107's family, the owner's question at P8's close; each bring's time is its commit's, in Git's history): on 2026-11-29, sections 1 to 6 at P8's start; 1 to 10 with decisions 99 to 103 and gitleaks' binary; 1 to 13 with the expectation's size, projection and planted folders; 1 to 18 with the green's three suites, the canary and decision 108's probe; 1 to 31 with the acceptance's runs and its size; and 1 to 42 at the tables' commit, with the real tables, decision 109's diagnosis and the corpus's second run; on 2026-11-30, 1 to 61 at P8's close, before its session's checker, with the close's step 0, the typed times' count, the manifesto's check, the report's numbers, the projection, the whole list, the nine stale mutants rewritten and their reasons, and the close's checks; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; the earlier brings' times are their commits', in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-29, sections 1 to 6 at P8's start; 1 to 10 with decisions 99 to 103 and gitleaks' binary; 1 to 13 with the expectation's size, projection and planted folders; 1 to 18 with the green's three suites, the canary and decision 108's probe; 1 to 31 with the acceptance's runs and its size; and 1 to 42 at the tables' commit, with the real tables, decision 109's diagnosis and the corpus's second run; on 2026-11-30, 1 to 71 at P8's close, before its session's checker, with the close's step 0, the typed times' count, the manifesto's check, the report's numbers, the projection, the whole list, the nine stale mutants rewritten and their reasons, the close's checks, the session checker's cost, calls, citations and notice, and the checks again after its fixes; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 02:09:07 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. previous-session-af2.out: step 0: AF2's session, its points (the Max week 33% to 39%, 6 points; the Fable week 10% to 10%, 0) and its tokens by type, raw and weighted, its main transcript and its three agents (previous_session_af2.py); the main transcripts meeting the window: AF2's and this session's first minutes; AF2's report, its cost; STATUS
 
@@ -2940,4 +2940,125 @@ Of 7 sentences: 7 read, 0 a number with no output behind it. In the earlier run 
 Mon Nov 30 01:45:44 -03 2026
 the pattern's rehearsal: 19 forms of a clock time, missed 0; 18 near texts, hit 0
 new prose lines since b22f465 read: 109; with a clock time: 0
+clock exit 0
+
+## 62. p8-plan-ratio.out: P8's close, the session checker's S-01 and S-02: P8's own lines by AF2's projection, generated (p8_plan_ratio.py): PLAN.md, 3's 200 to 300 lines times AF2's section 44's 2.97 to 6.81, 594 to 2,043 lines (estimate); P8's expectation, decision 105's note
+
+Mon Nov 30 01:59:47 -03 2026
+AF2's outputs, section 44: the whole over the code 2.97 to 6.81
+PLAN.md, 3, P8's row: 200 to 300 lines, in the plan's first unit
+P8 by AF2's projection: 200 x 2.97 = 594 to 300 x 6.81 = 2,043 lines in decision 32's unit (estimate)
+exit 0
+
+## 63. p8-checker-cost.out: P8's close: the session checker's expected cost, from the bytes its brief lists, on 2938bee's tree (p8_checker_cost.py, AF2's adapted): 452,926 bytes; 13 checkers, the median of their ratios 1.074; 212,424 to 217,255 tokens, 1.39 to 1.42 dollars (estimate); the stop 325,882; the launch's record
+
+Mon Nov 30 01:50:17 -03 2026
+the brief: 6,826 bytes
+the session's log (git log 04ce12c..HEAD): 14,971 bytes
+the session's diff to the working tree, less the outputs and the mutants' list: 231,514 bytes
+P8's recorded outputs (notes-outputs.txt, red.txt), less each killed mutant's line and pytest's progress lines: 199,615 bytes
+in all: 452,926 bytes
+session-af-checker.md: 195,881 tokens used, against an estimate's top of 234,834 tokens: 0.83 times
+session-af2-checker.md: 202,207 tokens used, against an estimate's top of 197,977 tokens: 1.02 times
+session-p0-checker.md: 123,777 tokens used, against an estimate's top of 91,000 tokens: 1.36 times
+session-p1-checker.md: 88,989 tokens used, against an estimate's top of 88,000 tokens: 1.01 times
+session-p1-generators-checker.md: 165,995 tokens used, against an estimate's top of 107,445 tokens: 1.54 times
+session-p1b-checker.md: 150,966 tokens used, against an estimate's top of 124,049 tokens: 1.22 times
+session-p1c-checker.md: 96,937 tokens used, against an estimate's top of 91,533 tokens: 1.06 times
+session-p2-checker.md: 166,272 tokens used, against an estimate's top of 127,207 tokens: 1.31 times
+session-p3-checker.md: 159,639 tokens used, against an estimate's top of 136,145 tokens: 1.17 times
+session-p4-checker.md: 184,207 tokens used, against an estimate's top of 131,368 tokens: 1.40 times
+session-p5-checker.md: 249,365 tokens used, against an estimate's top of 232,289 tokens: 1.07 times
+session-p6-checker.md: 265,203 tokens used, against an estimate's top of 274,519 tokens: 0.97 times
+session-p7-checker.md: 234,385 tokens used, against an estimate's top of 242,352 tokens: 0.97 times
+checkers: 13; the median of their ratios: 1.074
+a brief of 452,926 bytes: by the line, 197,878 to 202,378 tokens; times the median, 212,424 to 217,255 tokens; the stop rule, 1.5 times that top: 325,882 tokens
+in dollars, by AF2's checker as measured (1.32 dollars over 202,207 tokens, Sonnet 5.5): 1.39 to 1.42 dollars (estimate); the stop: 2.13
+exit 0
+
+## 64. checker-calls-p8.out: P8's close: the session checker's calls, counts only, its commands never brought (they carry the terms its leak read searched for): 50 calls, 48 Bash; 2 redirections, to /dev/null and a descriptor; 0 writes; its return 12,012 bytes, JSON (checker_calls_p8.py); the launch's record, the skeptic's record
+
+Mon Nov 30 02:05:23 -03 2026
+calls: 50 {'Bash': 48, 'Read': 1, 'SubagentHandback': 1}
+Bash calls: 48; redirections by '>': 2, to: /dev/null 1, a descriptor 1
+writes to a file by a redirection: 0
+return: 12012 bytes, parses as JSON; written
+exit 0
+
+## 65. checker-cost-measured-p8.out: P8's close: the session checker's cost from its transcript (checker_cost_p8.py): 49 assistant messages, 8,023,427 tokens raw, 1.83 dollars at the list prices against 1.39 to 1.42; its context at its end 233,094 tokens, 1.07 times the estimate's top; the launch's record, the report
+
+the transcript's first and last timestamps (UTC): 2026-11-30T04:50:51.983Z to 2026-11-30T04:57:10.326Z
+by type, claude-sonnet-5-5: input 98; write_5m 233,092; write_1h 0; read 7,742,473; output 47,764 (tokens); raw 8,023,427 tokens
+assistant messages: 49; weighted at the list prices: 1.83 dollars (the estimate: 1.39 to 1.42); its context at its end: 233,094 tokens = 1.07 times the estimate's top, 217,255; unsplit 0, unpriced 0
+
+## 66. checker-citations-p8.out: P8's close: the session checker's six citations, by tools/citations.py on the tree it read: 6 of 6 ok; the skeptic's record
+
+Mon Nov 30 01:57:35 -03 2026
+#1 (repository): ok
+#2 (repository): ok
+#3 (repository): ok
+#4 (repository): ok
+#5 (repository): ok
+#6 (repository): ok
+citations: 6; ok: 6; failed: 0
+citations exit 0
+
+## 67. checker-notice-p8.out: P8's close: the session checker's task notice, its usage copied from the harness's notice: 238,206 tokens, 1.10 times the estimate's top, 217,255; its stop, 325,882, not reached; the launch's record, the skeptic's record
+
+Mon Nov 30 02:06:55 -03 2026
+the session checker's task notice, its usage as the harness gave it, copied: subagent tokens 238,206; tool uses 49; duration 378,358 ms
+the task's notice: 238,206 tokens = 1.10 times the estimate's top, 217,255; the stop, 325,882: not reached
+
+## 68. p8-close-checks-after.out: P8's close, after the session checker's fixes, before the close's commit (the owner's note): the mechanical checks again, 0 problems; tools/amendments.py, none with a time; every excerpt once; the report
+
+Mon Nov 30 02:08:52 -03 2026
+AGENTS.md: 20 relative links, missing 0; decisions cited 11, unknown 0
+docs/DECISIONS.md: 204 relative links, missing 0; decisions cited 83, unknown 0
+docs/PLAN.md: 59 relative links, missing 0; decisions cited 77, unknown 0
+docs/START-HERE.md: 12 relative links, missing 0; decisions cited 6, unknown 0
+docs/STATUS.md: 35 relative links, missing 0; decisions cited 40, unknown 0
+docs/method/AF2/report.md: 7 relative links, missing 0; decisions cited 10, unknown 0
+docs/method/P8/report.md: 6 relative links, missing 0; decisions cited 20, unknown 0
+docs/method/README.md: 8 relative links, missing 0; decisions cited 1, unknown 0
+docs/method/briefs/session-p8-checker.md: 4 relative links, missing 0; decisions cited 9, unknown 0
+docs/method/expectations/P8.md: 13 relative links, missing 0; decisions cited 19, unknown 0
+docs/method/own-data-refusals.md: 9 relative links, missing 0; decisions cited 4, unknown 0
+docs/method/skeptic/session-p8-checker.md: 7 relative links, missing 0; decisions cited 13, unknown 0
+mutants: 896 at P8's start, 933 now, 37 new; new but named in neither the expectation nor the report: 0; cases not defined, of the whole list: 0
+problems: 0
+close checks exit 0
+amendments: none with a time, from P8 on
+amendments exit 0
+mutants: 933; excerpts not occurring exactly once now: 0
+
+## 69. p8-phrases-after.out: P8's close, after the checker's fixes: the phrase detector over 04ce12c, 8 sentences; the report
+
+Mon Nov 30 02:08:53 -03 2026
+docs/DECISIONS.md:741: **The push of `main` goes through one piece, fixed by its sha256: the dry run and the push only by the session notes' `push_close.sh` of sha256 `5d432a9f9f4c262de59ce998a9f48f18044abb91af8b312b9920094fabeab944`, copied i
+docs/DECISIONS.md:743: (3) In a new shell script of the session notes, a difference between modes never goes in an array: two literal lines in an `if`/`else`, or the script goes to Python;
+docs/DECISIONS.md:770: The record's counts by type come from the session notes, not an output: to be validated (decision 80;
+docs/DECISIONS.md:772: C4, C5 and C8 only if the count by script fits, else out of v1.0, never at P9's start;
+docs/DECISIONS.md:773: (5) The ceiling rises once only, by a numbered decision, with the count by script in the expectation and the projection of P8 to P10 made again there, with the calendar's question beside it.
+docs/PLAN.md:204: before its tables, red first, the runner's item and P5's R-06 with its class (decision 102) | the planted set's table, by script, printing the sha256 of what it measured (decision 102, (4));
+docs/STATUS.md:37: (At AF's close this record lost the words `git push`, brought back at AF2's start: the edit's text went through the shell inside a `python3 -I -c` command, between double quotes, and the shell ran `git push` as a command
+docs/method/P8/report.md:49: The phrase detector's sixth sentence, P8's expectation's "counted by a script of the session notes", had no output behind it, the script not kept: counted again, booleans only (55), the sentence now citing it.
+phrases: 8 sentences with a number, a script's or the notes' phrase, and no file cited (a partial detector)
+phrases exit 1
+
+## 70. p8-phrases-read-after.out: P8's close, after the checker's fixes: the 8 sentences, each read, 0 a number with no output; and the clock check's two catches of this close, each fixed before the commit; the report
+
+P8's close, after the session checker's fixes: the phrase detector's sentences (p8-phrases-after.out, over 04ce12c..the working
+tree), each read by the orchestrator: the seven of the first reading (section 60), each as read there, and one new:
+docs/DECISIONS.md:770 (decision 101's note of P8's close, the checker's D1): it says the record's counts come from the session
+  notes, not an output, and are to be validated (decision 80); no number of its own. Fine.
+Of 8 sentences: 8 read, 0 a number with no output behind it.
+The clock check, before this run, caught two lines of this close: decision 110's How, which quoted the forms the rule refuses as
+examples, now written by their marks; and P8's expectation's line 209, changed by the checker's S-01, which kept an old time of
+P8's first session, now taken out, decision 105 holding its own. Then 188 new prose lines, 0 with a clock time.
+
+## 71. p8-clock-times-after.out: P8's close, after the checker's fixes: no clock time typed in a prose line added to docs/ since b22f465 (clock_times_new.py, the stamp of bring.py's date left out by its phrase, decision 110): 188 lines read, 0; the report
+
+Mon Nov 30 02:08:53 -03 2026
+the pattern's rehearsal: 19 forms of a clock time, missed 0; 19 near texts, hit 0
+new prose lines since b22f465 read: 188; with a clock time: 0
 clock exit 0

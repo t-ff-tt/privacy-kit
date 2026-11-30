@@ -1,0 +1,40 @@
+# P8: the session checker's launch; its parts below are written before the agent starts, its return after it
+
+## The expected cost, from the bytes its brief lists, on 2938bee's tree (the session notes' p8_checker_cost.py, AF2's adapted: checker_ratio.py's line times the median of the checkers' measured ratios, decision 34, its note of 2026-11-25; the dollars by AF2's checker as measured)
+Mon Nov 30 01:50:17 -03 2026
+the brief: 6,826 bytes
+the session's log (git log 04ce12c..HEAD): 14,971 bytes
+the session's diff to the working tree, less the outputs and the mutants' list: 231,514 bytes
+P8's recorded outputs (notes-outputs.txt, red.txt), less each killed mutant's line and pytest's progress lines: 199,615 bytes
+in all: 452,926 bytes
+session-af-checker.md: 195,881 tokens used, against an estimate's top of 234,834 tokens: 0.83 times
+session-af2-checker.md: 202,207 tokens used, against an estimate's top of 197,977 tokens: 1.02 times
+session-p0-checker.md: 123,777 tokens used, against an estimate's top of 91,000 tokens: 1.36 times
+session-p1-checker.md: 88,989 tokens used, against an estimate's top of 88,000 tokens: 1.01 times
+session-p1-generators-checker.md: 165,995 tokens used, against an estimate's top of 107,445 tokens: 1.54 times
+session-p1b-checker.md: 150,966 tokens used, against an estimate's top of 124,049 tokens: 1.22 times
+session-p1c-checker.md: 96,937 tokens used, against an estimate's top of 91,533 tokens: 1.06 times
+session-p2-checker.md: 166,272 tokens used, against an estimate's top of 127,207 tokens: 1.31 times
+session-p3-checker.md: 159,639 tokens used, against an estimate's top of 136,145 tokens: 1.17 times
+session-p4-checker.md: 184,207 tokens used, against an estimate's top of 131,368 tokens: 1.40 times
+session-p5-checker.md: 249,365 tokens used, against an estimate's top of 232,289 tokens: 1.07 times
+session-p6-checker.md: 265,203 tokens used, against an estimate's top of 274,519 tokens: 0.97 times
+session-p7-checker.md: 234,385 tokens used, against an estimate's top of 242,352 tokens: 0.97 times
+checkers: 13; the median of their ratios: 1.074
+a brief of 452,926 bytes: by the line, 197,878 to 202,378 tokens; times the median, 212,424 to 217,255 tokens; the stop rule, 1.5 times that top: 325,882 tokens
+in dollars, by AF2's checker as measured (1.32 dollars over 202,207 tokens, Sonnet 5.5): 1.39 to 1.42 dollars (estimate); the stop: 2.13
+exit 0
+
+## The brief: docs/method/briefs/session-p8-checker.md, sha256 c8b94f9d8a39c602bb32e9f0aa6ffec479dbc63570d28079f34d8ef8b74579b8, 6826 bytes; every path, section, placeholder and decision it cites checked by the session notes' brief_paths_p8.py, and no clock time typed in it: 0 problems (this record, written by the launch, counted as such)
+
+## The owner's /usage before it: the window 17%, the week (all models) 43%, the Fable week 10%
+
+## The agent: one, Sonnet 5.5, effort high, passed explicitly; read only; the ceiling 40 minutes, by date
+
+
+## Its return: from its own transcript, by the session notes' checker_return.py (P7's), checker_calls_p8.py and checker_cost_p8.py; the agent ran from 2026-11-30T04:50:51.983Z to 2026-11-30T04:57:10.326Z (UTC), by its transcript
+calls: 50, by name: {'Bash': 48, 'Read': 1, 'SubagentHandback': 1}; two redirections, to /dev/null and to a descriptor; a write: 0 (notes-outputs, 64)
+by type, at Sonnet 5.5's list prices: input 98; write_5m 233,092; write_1h 0; read 7,742,473; output 47,764 (tokens); 1.83 dollars (the estimate: 1.39 to 1.42) (notes-outputs, 65)
+the task's notice: 238,206 tokens = 1.10 times the estimate's top, 217,255; the stop, 325,882: not reached (notes-outputs, 67)
+the context at its end: 233,094 tokens = 1.07 times the estimate's top (notes-outputs, 65)
+the return: one JSON object, 6 findings and 8 doubts, in docs/method/skeptic/session-p8-checker.json; its 6 citations: 6 of 6 ok by tools/citations.py on the tree it read, before the fixes (notes-outputs, 66)
