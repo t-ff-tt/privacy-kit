@@ -591,3 +591,46 @@ FAILED tests/test_p8_start_race.py::test_the_instrument_s_run_with_a_holder_slow
 FAILED tests/test_p8_start_race.py::test_the_runner_s_call_with_a_holder_slow_to_be_born - AssertionError
 FAILED tests/test_p8_start_race.py::test_the_runner_s_call_with_a_sleeper_slow_to_be_born - AssertionError
 3 failed in 1.97s
+
+## 7. The tests the acceptance's None-check named, rewritten, again on the code before
+
+*The None-check, at the acceptance, named six tests a function giving None would pass: UL2 to UL6, which called the URL rule's method straight, a method the check does not rewrite, and CO3, whose `is None` a None function meets. UL2 to UL6 now take the rule by `rules.build`, a module's function; UL6 writes its URLs with no path, so that a space alone ends each password and `url-password-across-spaces`, which the acceptance's `--reasons` and `tools/no_red.py` found not at its case, can change its hits; CO3 asserts its pair, the shipped branch's failure beside. By pytest's id, on `7b1cd7a`'s code: UL2, UL5 and CO3 failed at their assertions; UL3, UL4 and UL6 passed, as their rows say (no red, each named by its mutant).*
+
+Sun Nov 29 22:08:47 -03 2026
+the expectation's blob at this run: a64b93bc138816d0981a7b5325e8271ab5651e63
+F..F.F                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       [100%]
+===================================================================================================================================================================================================================================================== FAILURES =====================================================================================================================================================================================================================================================
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_the_password_s_span_holds_its_at _______________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_url.py:43: in test_the_password_s_span_holds_its_at
+    assert spans(url(password)) == [password]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_____________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_two_ats_in_the_password_and_a_port ______________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_url.py:58: in test_two_ats_in_the_password_and_a_port
+    assert spans(url(password, tail=":5432/db")) == [password]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+__________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_failed_search_in_the_word_s_branch_keeps_the_file_read ___________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_corpus.py:33: in test_a_failed_search_in_the_word_s_branch_keeps_the_file_read
+    assert (why({"without": [("content", 1, "cpf", "bare")], "with": None}),
+E   AssertionError
+============================================================================================================================================================================================================================================= short test summary info ==============================================================================================================================================================================================================================================
+FAILED tests/test_p8_url.py::test_the_password_s_span_holds_its_at - AssertionError
+FAILED tests/test_p8_url.py::test_two_ats_in_the_password_and_a_port - AssertionError
+FAILED tests/test_p8_corpus.py::test_a_failed_search_in_the_word_s_branch_keeps_the_file_read - AssertionError
+3 failed, 3 passed in 0.66s
+exit 1
+Sun Nov 29 22:08:47 -03 2026
+
+*A note at the acceptance's second run: UL6's rewrite did not give `url-password-across-spaces` its case, since each password still ends at the next URL's `://`; the case is UL7's, below, a case UL6 lacked, not an equivalent mutant.*
+
+## 8. UL7, the case UL6 lacked, on the code before
+
+*A URL with no `@` host, then a space and a text with an `@`: on `7b1cd7a`'s code it passes, no finding, as its row says (no red, named by `url-password-across-spaces`, which dies at its assertion: the session notes' run of that mutant alone).*
+
+Sun Nov 29 22:42:51 -03 2026
+the expectation's blob at this run: dc3647c8815384be62d820d697ecad784edb6609
+.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            [100%]
+1 passed in 0.55s
+exit 0
+Sun Nov 29 22:42:51 -03 2026

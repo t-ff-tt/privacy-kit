@@ -1809,7 +1809,7 @@
   "old": "(?P<password>[^\\s/?#\\\"'`]+)", "new": "(?P<password>[^\\s/#\\\"'`]+)"},
  {"id": "url-password-into-fragment", "kills": "tests/test_p8_url.py::test_an_at_in_the_fragment_never_joins_the_password", "file": "src/privacy_kit/rules.py",
   "old": "(?P<password>[^\\s/?#\\\"'`]+)", "new": "(?P<password>[^\\s/?\\\"'`]+)"},
- {"id": "url-password-across-spaces", "kills": "tests/test_p8_url.py::test_the_rule_is_linear_in_its_hits", "file": "src/privacy_kit/rules.py",
+ {"id": "url-password-across-spaces", "kills": "tests/test_p8_url.py::test_an_at_after_a_space_never_joins_the_password", "file": "src/privacy_kit/rules.py",
   "old": "(?P<password>[^\\s/?#\\\"'`]+)", "new": "(?P<password>[^/?#\\\"'`]+)"},
  {"id": "glued-after-plus", "kills": "tests/test_p8_corpus.py::test_an_e164_number_is_not_a_glued_form", "file": "src/privacy_kit/personal.py",
   "old": "r\"(?<!\\+)55(?P<ddd>", "new": "r\"55(?P<ddd>"},
@@ -1860,5 +1860,7 @@
  {"id": "amendments-time-unseen", "kills": "tests/test_p8_amendments.py::test_an_amendment_with_a_time_is_found", "file": "tools/amendments.py",
   "old": "TIMED = re.compile(r\"amended at [0-9]{1,2}:[0-9]{2}\", re.I)", "new": "TIMED = re.compile(r\"(?!)amended at [0-9]{1,2}:[0-9]{2}\", re.I)"},
  {"id": "ready-wait-off", "kills": "tests/test_p8_start_race.py::test_the_runner_s_call_with_a_holder_slow_to_be_born", "file": "tests/ready.py",
-  "old": "                while not marker.exists() and self.poll() is None and time.monotonic() < deadline:", "new": "                while False:"}
+  "old": "                while not marker.exists() and self.poll() is None and time.monotonic() < deadline:", "new": "                while False:"},
+ {"id": "url-first-only", "kills": "tests/test_p8_url.py::test_the_rule_is_linear_in_its_hits", "file": "src/privacy_kit/rules.py",
+  "old": "for m in URL.finditer(text)", "new": "for m in filter(None, [URL.search(text)])"}
 ]

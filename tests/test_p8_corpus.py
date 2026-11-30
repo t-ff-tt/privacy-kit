@@ -29,8 +29,9 @@ def why(seen):
     return caught((AttributeError,), lambda: corpus.unread(seen))
 
 
-def test_a_failed_search_in_the_word_s_branch_keeps_the_file_read():  # CO3, R-08
-    assert why({"without": [("content", 1, "cpf", "bare")], "with": None}) is None
+def test_a_failed_search_in_the_word_s_branch_keeps_the_file_read():  # CO3, R-08, beside the shipped branch's failure
+    assert (why({"without": [("content", 1, "cpf", "bare")], "with": None}),
+            why({"without": None, "with": [("content", 1, "cpf", "bare")]})) == (None, "search")
 
 
 def test_a_failed_search_in_the_shipped_branch_sends_the_file_to_review():  # CO4

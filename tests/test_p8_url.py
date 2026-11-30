@@ -22,8 +22,13 @@ def url(password, host="localhost", tail="/db", user="admin", scheme="postgres")
     return scheme + "://" + user + ":" + password + "@" + host + tail
 
 
+def rule():
+    """The URL rule as the kit builds its rules, a module's function, so that the None-check reaches it (decision 28)."""
+    return next(detector for detector in rules.build(False) if detector.type == "url_credentials")
+
+
 def spans(text):
-    return [text[hit.start:hit.end] for hit in rules.UrlCredentials()(text, "content", "a.txt")]
+    return [text[hit.start:hit.end] for hit in rule()(text, "content", "a.txt")]
 
 
 def test_an_at_as_the_password_s_second_character_is_caught():  # UL1, R-06's own case: a host with no dot
@@ -63,8 +68,14 @@ def costs(detector, text):
 
 
 def test_the_rule_is_linear_in_its_hits():  # UL6, PF6's class: a line of n and of 4n of its own hits, each with an @ inside
-    unit = url(word("UL6a", 3) + "@" + word("UL6b", 5)) + " "
+    unit = url(word("UL6a", 3) + "@" + word("UL6b", 5), tail="") + " "  # no path: a space alone ends each password
     n = (engine.SIZE_LIMIT - 4096) // len(unit) // 4
-    detector = rules.UrlCredentials()
+    detector = rule()
     small, large = costs(detector, unit * n), costs(detector, unit * 4 * n)
     assert (large[0] <= GATE, large[1], large[0] / small[0] <= GROWTH) == (True, 4 * n, True)
+
+
+def test_an_at_after_a_space_never_joins_the_password():  # UL7: a URL with no @host, then a space and a text with an @
+    text = ("see " + "https" + "://" + word("UL7u", 4) + ":" + word("UL7p", 8) + " and write to " + word("UL7a", 7) + "@"
+            + word("UL7b", 7) + ".test\n")
+    assert spans(text) == []

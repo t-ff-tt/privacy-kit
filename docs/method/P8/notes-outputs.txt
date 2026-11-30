@@ -1,6 +1,6 @@
 # P8's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-29, by `date`: sections 1 to 6 at 19:10, at P8's start; 1 to 10 at 19:56, with decisions 99 to 103 and gitleaks' binary; 1 to 13 at 20:06, with the expectation's size, projection and planted folders; and 1 to 18 at 21:33, with the green's three suites, the canary and decision 108's probe; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-29, by `date`: sections 1 to 6 at 19:10, at P8's start; 1 to 10 at 19:56, with decisions 99 to 103 and gitleaks' binary; 1 to 13 at 20:06, with the expectation's size, projection and planted folders; 1 to 18 at 21:33, with the green's three suites, the canary and decision 108's probe; and 1 to 31 at 23:06, with the acceptance's runs and its size; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. previous-session-af2.out: step 0: AF2's session, its points (the Max week 33% to 39%, 6 points; the Fable week 10% to 10%, 0) and its tokens by type, raw and weighted, its main transcript and its three agents (previous_session_af2.py); the main transcripts meeting the window: AF2's and this session's first minutes; AF2's report, its cost; STATUS
 
@@ -391,3 +391,451 @@ Sun Nov 29 21:23:27 -03 2026
 1394 passed in 612.05s (0:10:12)
 exit 0
 Sun Nov 29 21:33:39 -03 2026
+
+## 19. first-acceptance-none.out: P8's acceptance, its first run (from 21:34): the None-check on the green tree, 1,394 tests, 6 still passing (UL2 to UL6, CO3); the tree still; the report
+
+Sun Nov 29 21:34:37 -03 2026
+functions rewritten: 317; tests run: 1394; tests still passing: 6
+tests/test_p8_corpus.py::test_a_failed_search_in_the_word_s_branch_keeps_the_file_read
+tests/test_p8_url.py::test_the_password_s_span_holds_its_at
+tests/test_p8_url.py::test_an_at_in_the_query_never_joins_the_password
+tests/test_p8_url.py::test_an_at_in_the_fragment_never_joins_the_password
+tests/test_p8_url.py::test_two_ats_in_the_password_and_a_port
+tests/test_p8_url.py::test_the_rule_is_linear_in_its_hits
+none exit 1
+the tree still: yes (before ba306ec49f10ab0e..., after ba306ec49f10ab0e...)
+
+## 20. first-acceptance-reasons.out: P8's acceptance, its first run: P8's 35 mutants by --reasons, 34 at an assertion of their own case, url-password-across-spaces not (exit 0); the tree still; the report
+
+Sun Nov 29 21:45:40 -03 2026
+runner-bracket-any: at an assertion of its own case
+runner-order-ignored: at an assertion of its own case
+runner-guesses: at an assertion of its own case
+runner-shown-unchecked: at an assertion of its own case
+runner-one-group-a-path: at an assertion of its own case
+runner-index-order: at an assertion of its own case
+url-password-no-at: at an assertion of its own case
+url-password-into-query: at an assertion of its own case
+url-password-into-fragment: at an assertion of its own case
+url-password-across-spaces: not at its own assertion (exit 0)
+glued-after-plus: at an assertion of its own case
+glued-never: at an assertion of its own case
+unread-any-failure: at an assertion of its own case
+class-docs-before-tests: at an assertion of its own case
+class-substring: at an assertion of its own case
+gitleaks-redact-spaced: at an assertion of its own case
+gitleaks-config-implicit: at an assertion of its own case
+gitleaks-env-whole: at an assertion of its own case
+gitleaks-cwd-scanned: at an assertion of its own case
+gitleaks-any-line: at an assertion of its own case
+gitleaks-start-line-only: at an assertion of its own case
+gitleaks-probe-off: at an assertion of its own case
+gitleaks-unmeasured-kept: at an assertion of its own case
+gitleaks-exit-2-clean: at an assertion of its own case
+gitleaks-unread-file-dropped: at an assertion of its own case
+values-whole-only: at an assertion of its own case
+values-after-parse: at an assertion of its own case
+values-short-skipped: at an assertion of its own case
+values-core-whole: at an assertion of its own case
+values-escapes-kept: at an assertion of its own case
+counts-gitleaks-alone: at an assertion of its own case
+same-kit-no-gitleaks: at an assertion of its own case
+same-kit-fixed-list: at an assertion of its own case
+amendments-time-unseen: at an assertion of its own case
+ready-wait-off: at an assertion of its own case
+mutants: 35; each at an assertion of its own case: 34
+reasons exit 1
+the tree still: yes (before ba306ec49f10ab0e..., after ba306ec49f10ab0e...)
+
+## 21. first-acceptance-nored.out: P8's acceptance, its first run: tools/no_red.py over P8's range by its red record, 64 tests new or changed, 9 with no red, 0 with no mutant, 8 of their 9 mutants at their own assertion; the tree still; the report
+
+Sun Nov 29 21:56:45 -03 2026
+runner-killpg-raw: at an assertion of its own case
+limited-no-grace: at an assertion of its own case
+runner-kit-no-grace: at an assertion of its own case
+runner-shown-unchecked: at an assertion of its own case
+url-password-into-query: at an assertion of its own case
+url-password-into-fragment: at an assertion of its own case
+url-password-across-spaces: not at its own assertion (exit 0)
+glued-never: at an assertion of its own case
+counts-gitleaks-alone: at an assertion of its own case
+mutants: 9; each at an assertion of its own case: 8
+no_red: 64 tests new or changed since the base; with no red: 9; with no mutant: 0
+nored exit 1
+the tree still: yes (before ba306ec49f10ab0e..., after ba306ec49f10ab0e...)
+
+## 22. acceptance-checktests.out: P8's acceptance: tools/check_tests.py over P8's range, exit 0, the changed tests named; the tree still; the report
+
+Sun Nov 29 21:56:46 -03 2026
+tests: 805 before, 862 after
+changed: tests/test_af2_block.py::test_the_instrument_s_run_gives_up_the_pipe_after_its_grace (assertions 1 -> 1, lines 9 -> 10)
+changed: tests/test_af2_block.py::test_the_runner_s_call_gives_up_the_pipe_after_its_grace (assertions 1 -> 1, lines 13 -> 14)
+changed: tests/test_af2_instrument.py::test_the_runner_s_call_past_its_limit_survives_the_group_s_end (assertions 1 -> 1, lines 9 -> 10)
+changed: tests/test_corpus.py::test_the_secrets_baseline (assertions 1 -> 1, lines 6 -> 7)
+changed: tests/test_runner.py::test_a_shown_path_that_matches_no_file_is_refused (assertions 1 -> 1, lines 2 -> 2)
+changed: tests/test_runner.py::test_a_shown_path_with_brackets_matches_its_raw_path (assertions 1 -> 1, lines 2 -> 2)
+changed: tests/test_runner.py::test_two_paths_that_print_alike_are_refused (assertions 1 -> 1, lines 2 -> 2)
+checktests exit 0
+the tree still: yes (before ba306ec49f10ab0e..., after ba306ec49f10ab0e...)
+
+## 23. first-acceptance-cisteps.out: P8's acceptance, its first run: tools/ci_steps.py on a clone of HEAD (9912e39), the CI's script failing at its None-check step, 6 still passing; the tree still; the report
+
+Sun Nov 29 22:07:37 -03 2026
+ci_steps: the workflow is the expected one, alone in its folder
+Processing ./.
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pytest==9.2.0
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest==9.2.0)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest==9.2.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest==9.2.0)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Building wheels for collected packages: privacy-kit
+  Building wheel for privacy-kit (pyproject.toml): started
+  Building wheel for privacy-kit (pyproject.toml): finished with status 'done'
+  Created wheel for privacy-kit: filename=privacy_kit-0.1.0.dev0-py3-none-any.whl size=37998 sha256=3ced5aba259b0c36653797415f57bc5a6e7a4bf96d21ecbeb61fa64636c88424
+  Stored in directory: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/pip-ephem-wheel-cache-v_6fjxt0/wheels/06/b1/8d/9ff22966265112ae33739f92b573c1e6b800ab3ccb8ede75a1
+Successfully built privacy-kit
+Installing collected packages: pygments, privacy-kit, pluggy, packaging, iniconfig, pytest
+
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 privacy-kit-0.1.0.dev0 pygments-2.21.0 pytest-9.2.0
+kit 0.1.0.dev0
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/tmpkyysb6bl/clone
+configfile: pyproject.toml
+testpaths: tests
+collected 1394 items
+
+tests/test_af2_block.py ..........                                       [  0%]
+tests/test_af2_harness.py ...................                            [  2%]
+tests/test_af2_identity.py ...............................               [  4%]
+tests/test_af2_instrument.py .....................                       [  5%]
+tests/test_af2_keys.py ...........................................       [  8%]
+tests/test_af2_product.py ....                                           [  9%]
+tests/test_af2_red.py .........                                          [  9%]
+tests/test_af_build.py ........................                          [ 11%]
+tests/test_af_forms.py ............                                      [ 12%]
+tests/test_af_instrument.py ............................................ [ 15%]
+.                                                                        [ 15%]
+tests/test_af_run.py ..............................................      [ 18%]
+tests/test_ci.py .......                                                 [ 19%]
+tests/test_citations.py ................................................ [ 22%]
+.........                                                                [ 23%]
+tests/test_clean.py ......                                               [ 23%]
+tests/test_cli.py ..........................                             [ 25%]
+tests/test_commit.py ...................                                 [ 27%]
+tests/test_corpus.py ................................................... [ 30%]
+...                                                                      [ 31%]
+tests/test_counts.py ........                                            [ 31%]
+tests/test_digits.py ........                                            [ 32%]
+tests/test_engine.py ......................                              [ 33%]
+tests/test_errors.py ......................                              [ 35%]
+tests/test_exceptions.py .....................                           [ 36%]
+tests/test_freeze.py ......                                              [ 37%]
+tests/test_git_view.py ....                                              [ 37%]
+tests/test_history.py .............................................      [ 40%]
+tests/test_identities.py ............................................... [ 44%]
+..                                                                       [ 44%]
+tests/test_install.py ................................................   [ 47%]
+tests/test_lists.py ...........                                          [ 48%]
+tests/test_masked.py ....                                                [ 48%]
+tests/test_no_red.py ......                                              [ 49%]
+tests/test_own_config.py .....                                           [ 49%]
+tests/test_p8_amendments.py ...                                          [ 49%]
+tests/test_p8_corpus.py .......                                          [ 50%]
+tests/test_p8_gitleaks.py ....................................           [ 52%]
+tests/test_p8_runner.py .........                                        [ 53%]
+tests/test_p8_start_race.py ...                                          [ 53%]
+tests/test_p8_url.py ......                                              [ 54%]
+tests/test_personal.py ................................................. [ 57%]
+........................................................................ [ 62%]
+........................................................................ [ 68%]
+.........                                                                [ 68%]
+tests/test_planted.py ...........                                        [ 69%]
+tests/test_proof.py ..                                                   [ 69%]
+tests/test_push.py ..................................................    [ 73%]
+tests/test_reader.py ................................................... [ 76%]
+......                                                                   [ 77%]
+tests/test_rules.py .................................................... [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 91%]
+..................                                                       [ 92%]
+tests/test_runner.py ..............                                      [ 93%]
+tests/test_terms.py .................................................... [ 97%]
+......                                                                   [ 97%]
+tests/test_timing.py .........                                           [ 98%]
+tests/test_tools.py .....................                                [100%]
+
+======================= 1394 passed in 610.88s (0:10:10) =======================
+functions rewritten: 317; tests run: 1394; tests still passing: 6
+tests/test_p8_corpus.py::test_a_failed_search_in_the_word_s_branch_keeps_the_file_read
+tests/test_p8_url.py::test_the_password_s_span_holds_its_at
+tests/test_p8_url.py::test_an_at_in_the_query_never_joins_the_password
+tests/test_p8_url.py::test_an_at_in_the_fragment_never_joins_the_password
+tests/test_p8_url.py::test_two_ats_in_the_password_and_a_port
+tests/test_p8_url.py::test_the_rule_is_linear_in_its_hits
+ci_steps: tools/ci.sh failed: exit 1
+
+[notice] A new release of pip is available: 26.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+cisteps exit 1
+the tree still: yes (before ba306ec49f10ab0e..., after ba306ec49f10ab0e...)
+
+## 24. acceptance-none.out: P8's acceptance, its second run (from about 22:10), the tests rewritten: the None-check, 1,394 tests, 0 still passing; the tree still; the report
+
+Sun Nov 29 22:09:38 -03 2026
+functions rewritten: 317; tests run: 1394; tests still passing: 0
+none exit 0
+the tree still: yes (before d42d2627904eb2fa..., after d42d2627904eb2fa...)
+
+## 25. acceptance-reasons.out: P8's acceptance, its second run: P8's 35 mutants by --reasons, 34 at their own case, url-password-across-spaces still not at UL6; the tree still; the report
+
+Sun Nov 29 22:20:41 -03 2026
+runner-bracket-any: at an assertion of its own case
+runner-order-ignored: at an assertion of its own case
+runner-guesses: at an assertion of its own case
+runner-shown-unchecked: at an assertion of its own case
+runner-one-group-a-path: at an assertion of its own case
+runner-index-order: at an assertion of its own case
+url-password-no-at: at an assertion of its own case
+url-password-into-query: at an assertion of its own case
+url-password-into-fragment: at an assertion of its own case
+url-password-across-spaces: not at its own assertion (exit 0)
+glued-after-plus: at an assertion of its own case
+glued-never: at an assertion of its own case
+unread-any-failure: at an assertion of its own case
+class-docs-before-tests: at an assertion of its own case
+class-substring: at an assertion of its own case
+gitleaks-redact-spaced: at an assertion of its own case
+gitleaks-config-implicit: at an assertion of its own case
+gitleaks-env-whole: at an assertion of its own case
+gitleaks-cwd-scanned: at an assertion of its own case
+gitleaks-any-line: at an assertion of its own case
+gitleaks-start-line-only: at an assertion of its own case
+gitleaks-probe-off: at an assertion of its own case
+gitleaks-unmeasured-kept: at an assertion of its own case
+gitleaks-exit-2-clean: at an assertion of its own case
+gitleaks-unread-file-dropped: at an assertion of its own case
+values-whole-only: at an assertion of its own case
+values-after-parse: at an assertion of its own case
+values-short-skipped: at an assertion of its own case
+values-core-whole: at an assertion of its own case
+values-escapes-kept: at an assertion of its own case
+counts-gitleaks-alone: at an assertion of its own case
+same-kit-no-gitleaks: at an assertion of its own case
+same-kit-fixed-list: at an assertion of its own case
+amendments-time-unseen: at an assertion of its own case
+ready-wait-off: at an assertion of its own case
+mutants: 35; each at an assertion of its own case: 34
+reasons exit 1
+the tree still: yes (before d42d2627904eb2fa..., after d42d2627904eb2fa...)
+
+## 26. second-acceptance-nored.out: P8's acceptance, its second run: tools/no_red.py, 64 tests, 9 with no red, 0 with no mutant, the same mutant not at its case; the tree still; the report
+
+Sun Nov 29 22:31:36 -03 2026
+runner-killpg-raw: at an assertion of its own case
+limited-no-grace: at an assertion of its own case
+runner-kit-no-grace: at an assertion of its own case
+runner-shown-unchecked: at an assertion of its own case
+url-password-into-query: at an assertion of its own case
+url-password-into-fragment: at an assertion of its own case
+url-password-across-spaces: not at its own assertion (exit 0)
+glued-never: at an assertion of its own case
+counts-gitleaks-alone: at an assertion of its own case
+mutants: 9; each at an assertion of its own case: 8
+no_red: 64 tests new or changed since the base; with no red: 9; with no mutant: 0
+nored exit 1
+the tree still: yes (before d42d2627904eb2fa..., after d42d2627904eb2fa...)
+
+## 27. acceptance-cisteps.out: P8's acceptance, its second run: tools/ci_steps.py on a clone of HEAD (9912e39, without the rewritten tests), its None-check step still 6, by construction; the report
+
+Sun Nov 29 22:42:34 -03 2026
+ci_steps: the workflow is the expected one, alone in its folder
+Processing ./.
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pytest==9.2.0
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest==9.2.0)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest==9.2.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest==9.2.0)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Building wheels for collected packages: privacy-kit
+  Building wheel for privacy-kit (pyproject.toml): started
+  Building wheel for privacy-kit (pyproject.toml): finished with status 'done'
+  Created wheel for privacy-kit: filename=privacy_kit-0.1.0.dev0-py3-none-any.whl size=37998 sha256=e988243231cd6e111d3cceccf1995a2d37fc82f3a0a23f3bb1515973898aae0f
+  Stored in directory: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/pip-ephem-wheel-cache-_v5u84ee/wheels/7a/f9/c1/2eef22a800224340e0c1724b1f475af63ab25ef59644ebb4d5
+Successfully built privacy-kit
+Installing collected packages: pygments, privacy-kit, pluggy, packaging, iniconfig, pytest
+
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 privacy-kit-0.1.0.dev0 pygments-2.21.0 pytest-9.2.0
+kit 0.1.0.dev0
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/tmpskm9hzjn/clone
+configfile: pyproject.toml
+testpaths: tests
+collected 1394 items
+
+tests/test_af2_block.py ..........                                       [  0%]
+tests/test_af2_harness.py ...................                            [  2%]
+tests/test_af2_identity.py ...............................               [  4%]
+tests/test_af2_instrument.py .....................                       [  5%]
+tests/test_af2_keys.py ...........................................       [  8%]
+tests/test_af2_product.py ....                                           [  9%]
+tests/test_af2_red.py .........                                          [  9%]
+tests/test_af_build.py ........................                          [ 11%]
+tests/test_af_forms.py ............                                      [ 12%]
+tests/test_af_instrument.py ............................................ [ 15%]
+.                                                                        [ 15%]
+tests/test_af_run.py ..............................................      [ 18%]
+tests/test_ci.py .......                                                 [ 19%]
+tests/test_citations.py ................................................ [ 22%]
+.........                                                                [ 23%]
+tests/test_clean.py ......                                               [ 23%]
+tests/test_cli.py ..........................                             [ 25%]
+tests/test_commit.py ...................                                 [ 27%]
+tests/test_corpus.py ................................................... [ 30%]
+...                                                                      [ 31%]
+tests/test_counts.py ........                                            [ 31%]
+tests/test_digits.py ........                                            [ 32%]
+tests/test_engine.py ......................                              [ 33%]
+tests/test_errors.py ......................                              [ 35%]
+tests/test_exceptions.py .....................                           [ 36%]
+tests/test_freeze.py ......                                              [ 37%]
+tests/test_git_view.py ....                                              [ 37%]
+tests/test_history.py .............................................      [ 40%]
+tests/test_identities.py ............................................... [ 44%]
+..                                                                       [ 44%]
+tests/test_install.py ................................................   [ 47%]
+tests/test_lists.py ...........                                          [ 48%]
+tests/test_masked.py ....                                                [ 48%]
+tests/test_no_red.py ......                                              [ 49%]
+tests/test_own_config.py .....                                           [ 49%]
+tests/test_p8_amendments.py ...                                          [ 49%]
+tests/test_p8_corpus.py .......                                          [ 50%]
+tests/test_p8_gitleaks.py ....................................           [ 52%]
+tests/test_p8_runner.py .........                                        [ 53%]
+tests/test_p8_start_race.py ...                                          [ 53%]
+tests/test_p8_url.py ......                                              [ 54%]
+tests/test_personal.py ................................................. [ 57%]
+........................................................................ [ 62%]
+........................................................................ [ 68%]
+.........                                                                [ 68%]
+tests/test_planted.py ...........                                        [ 69%]
+tests/test_proof.py ..                                                   [ 69%]
+tests/test_push.py ..................................................    [ 73%]
+tests/test_reader.py ................................................... [ 76%]
+......                                                                   [ 77%]
+tests/test_rules.py .................................................... [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 91%]
+..................                                                       [ 92%]
+tests/test_runner.py ..............                                      [ 93%]
+tests/test_terms.py .................................................... [ 97%]
+......                                                                   [ 97%]
+tests/test_timing.py .........                                           [ 98%]
+tests/test_tools.py .....................                                [100%]
+
+======================= 1394 passed in 617.27s (0:10:17) =======================
+functions rewritten: 317; tests run: 1394; tests still passing: 6
+tests/test_p8_corpus.py::test_a_failed_search_in_the_word_s_branch_keeps_the_file_read
+tests/test_p8_url.py::test_the_password_s_span_holds_its_at
+tests/test_p8_url.py::test_an_at_in_the_query_never_joins_the_password
+tests/test_p8_url.py::test_an_at_in_the_fragment_never_joins_the_password
+tests/test_p8_url.py::test_two_ats_in_the_password_and_a_port
+tests/test_p8_url.py::test_the_rule_is_linear_in_its_hits
+ci_steps: tools/ci.sh failed: exit 1
+
+[notice] A new release of pip is available: 26.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+cisteps exit 1
+the tree still: yes (before d42d2627904eb2fa..., after d42d2627904eb2fa...)
+
+## 28. reasons-ul7.out: P8's acceptance: url-password-across-spaces alone by --reasons --only, its case UL7: at an assertion of its own case, 1 of 1; the tree still; the expectation, the report
+
+Sun Nov 29 22:42:51 -03 2026
+url-password-across-spaces: at an assertion of its own case
+mutants: 1; each at an assertion of its own case: 1
+reasons exit 0
+the tree still: yes
+
+## 29. third-acceptance-nored.out: P8's acceptance: tools/no_red.py after UL7, UL6 left with no mutant once its mutant named UL7; the tree still; the report
+
+Sun Nov 29 22:54:08 -03 2026
+no_red: 65 tests new or changed since the base; with no red: 10; with no mutant: 1
+no_red: no mutant names tests/test_p8_url.py::test_the_rule_is_linear_in_its_hits
+nored exit 1
+the tree still: yes (before 6cbebf7763d875e4..., after 6cbebf7763d875e4...)
+
+## 30. acceptance-nored.out: P8's acceptance: tools/no_red.py with url-first-only, UL6's own: 65 tests new or changed, 10 with no red, 0 with no mutant, each mutant at its own assertion, exit 0; the tree still; the report
+
+Sun Nov 29 23:05:37 -03 2026
+runner-killpg-raw: at an assertion of its own case
+limited-no-grace: at an assertion of its own case
+runner-kit-no-grace: at an assertion of its own case
+runner-shown-unchecked: at an assertion of its own case
+url-password-into-query: at an assertion of its own case
+url-password-into-fragment: at an assertion of its own case
+url-password-across-spaces: at an assertion of its own case
+glued-never: at an assertion of its own case
+counts-gitleaks-alone: at an assertion of its own case
+url-first-only: at an assertion of its own case
+mutants: 10; each at an assertion of its own case: 10
+no_red: 65 tests new or changed since the base; with no red: 10; with no mutant: 0
+nored exit 0
+the tree still: yes (before d7b50c55b8739980..., after d7b50c55b8739980...)
+
+## 31. size-p8-acceptance.out: P8's acceptance: its size by git diff --numstat since 75ef829, outside docs/: 1,194 lines added, 46 deleted, in 20 files, within the estimate 605 to 1,226 and the ceiling 1,839 (decision 105); the report
+
+Sun Nov 29 23:05:57 -03 2026
+P8's size at its acceptance (decision 32's unit): lines added outside docs/ since 75ef829, the working tree included, by git diff --numstat
+  evaluation/gitleaks.py: +200 -0
+  evaluation/gitleaks.toml: +4 -0
+  evaluation/runner.py: +87 -29
+  src/privacy_kit/personal.py: +1 -1
+  src/privacy_kit/rules.py: +1 -1
+  tests/ready.py: +30 -0
+  tests/test_af2_block.py: +3 -0
+  tests/test_af2_instrument.py: +2 -0
+  tests/test_corpus.py: +4 -3
+  tests/test_p8_amendments.py: +34 -0
+  tests/test_p8_corpus.py: +64 -0
+  tests/test_p8_gitleaks.py: +345 -0
+  tests/test_p8_runner.py: +83 -0
+  tests/test_p8_start_race.py: +54 -0
+  tests/test_p8_url.py: +81 -0
+  tests/test_runner.py: +14 -7
+  tools/amendments.py: +29 -0
+  tools/corpus.py: +29 -4
+  tools/counts.py: +56 -0
+  tools/mutants.json: +73 -1
+added 1,194, deleted 46, in 20 files; the estimate 605 to 1,226 (A to F), the ceiling 1,839 (decision 105): within the ceiling
