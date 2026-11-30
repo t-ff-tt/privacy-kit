@@ -1,0 +1,229 @@
+# P9's outputs from the session notes: the numbers its records cite (decision 80)
+
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 18:20:43 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+
+## 1. start-session-checks.out: P9's start: the session checks with the pinned commit 8b8aeb1 and the freeze file's sha256 b4382247..., gitleaks' binary included: all pass; STATUS, P9's report
+
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (8b8aeb1baaf021589f300e54bcc983087b402ba4)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+
+## 2. start-credential.out: P9's start: the credentials of gh and of Git (gh auth status with no token line and no account, the repository's API and git ls-remote), ok; the login counted in the text written, 0 (start_views_p9.py); STATUS, P9's report
+
+github.com
+  ✓ Logged in to github.com account <the account> (GH_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+
+  ✓ Logged in to github.com account <the account> (keyring)
+  - Active account: false
+  - Git operations protocol: https
+gh auth status exit 0
+api privacy-kit: ok
+git ls-remote origin: ok
+
+## 3. start-ci-last-run.out: P9's start: the CI's last runs by gh run list --json, no run id; the last, aabba3a's, push, completed, success, both jobs 7 of 7 steps; STATUS, P9's report
+
+the last runs, by gh run list --json (no run id):
+  {"conclusion": "success", "createdAt": "2026-11-30T05:34:50Z", "displayTitle": "P8's close: the pin of 8b8aeb1, the timing, the proof, the push and i\u2026", "event": "push", "headSha": "aabba3afddb1cf3082c4bc61d66d6ef911610853", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-11-30T05:15:35Z", "displayTitle": "P8's close: the session checker's findings, all taken in docs/, and t\u2026", "event": "push", "headSha": "8b8aeb1baaf021589f300e54bcc983087b402ba4", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-11-29T20:20:35Z", "displayTitle": "AF2's close: the pin of 3e9efdf, the proof, the push and its CI, green", "event": "push", "headSha": "04ce12c25be23cbe7d137ee71bd6b45cab2ef462", "status": "completed"}
+the last run, by gh run view --json: aabba3afddb1cf3082c4bc61d66d6ef911610853 completed success
+  tests (3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+
+## 4. start-cc-version.out: P9's start: Claude Code's version, 2.1.332, the same as noted at P8; no CHANGELOG entry to read; P9's report
+
+claude --version, at P9's start:
+2.1.332 (Claude Code)
+the last version noted by whoever accompanies, on 2026-11-29 and 30: 2.1.332; unchanged, so no CHANGELOG entry to read
+
+## 5. no-red-listing.out: P9, decision 78, (b): the listing, before any mutant, the suite never run (no_red_listing.py, importing touched and red from tools/no_red.py; at P0's base, with no tests/, an empty set): P0 to P5 by step; 380 with no red by their last step, 4 gone, 34 touched after P5, 342 in the set, 275 named by a mutant, 67 not; P6's 45 helper-reached, 33 named, 12 not, all among the 67; the 67 by file; P9's expectation and the owner's question
+
+== P0 to P5, by step (touched: new or changed in the step; no red: not failed at an AssertionError in its records)
+P0 (7d3289c..82abdc9): records 1, of which listing no failure by decision 86's rule 0 ; tests touched 31, with a red 4, with no red 27; of those, a mutant names 19, none names 8
+P1 (82abdc9..36a2ffb): records 4, of which listing no failure by decision 86's rule 4 ['red-c03.txt', 'red-s11.txt', 'red-step0.txt', 'red.txt']; tests touched 45, with a red 0, with no red 45; of those, a mutant names 38, none names 7
+P1c (36a2ffb..0431153): records 2, of which listing no failure by decision 86's rule 1 ['red.txt']; tests touched 14, with a red 1, with no red 13; of those, a mutant names 11, none names 2
+P1b (0431153..eab7b1b): records 2, of which listing no failure by decision 86's rule 1 ['red-s11.txt']; tests touched 48, with a red 3, with no red 45; of those, a mutant names 33, none names 12
+P2 (eab7b1b..f159e35): records 2, of which listing no failure by decision 86's rule 0 ; tests touched 67, with a red 5, with no red 62; of those, a mutant names 44, none names 18
+P3 (f159e35..8623160): records 2, of which listing no failure by decision 86's rule 1 ['red-review.txt']; tests touched 37, with a red 5, with no red 32; of those, a mutant names 26, none names 6
+P4 (8623160..6d40d01): records 3, of which listing no failure by decision 86's rule 0 ; tests touched 73, with a red 8, with no red 65; of those, a mutant names 57, none names 8
+P5 (6d40d01..015847a): records 4, of which listing no failure by decision 86's rule 3 ['red-nc1.txt', 'red-note.txt', 'red.txt']; tests touched 119, with a red 1, with no red 118; of those, a mutant names 100, none names 18
+== P0 to P5, each test by the last step that touched it: with no red 380; gone at HEAD 4; touched again after P5, covered by its later step's check 34; in the set 342: a mutant names 275, none names 67
+  gone at HEAD (P0): tests/test_cli.py::test_invalid_utf8_goes_to_review_until_p2
+  gone at HEAD (P4): tests/test_install.py::test_each_hook_says_it_checks_nothing_yet
+  gone at HEAD (P4): tests/test_install.py::test_the_mark_holds_whatever_the_rules
+  gone at HEAD (P1b): tests/test_reader.py::test_load_refuses_repeated_ids
+  touched after P5 (P5): tests/test_cli.py::test_a_dense_file_is_grouped_in_time
+  touched after P5 (P2): tests/test_commit.py::test_before_the_first_commit
+  touched after P5 (P5): tests/test_corpus.py::test_the_secrets_baseline
+  touched after P5 (P5): tests/test_counts.py::test_counts_with_the_kit
+  touched after P5 (P2): tests/test_engine.py::test_the_trap_ends_in_review_within_5_s
+  touched after P5 (P2): tests/test_exceptions.py::test_a_malformed_list_is_a_configuration_error
+  touched after P5 (P2): tests/test_exceptions.py::test_the_commit_mode_reads_the_list_from_the_index
+  touched after P5 (P2): tests/test_exceptions.py::test_the_list_itself_is_searched
+  touched after P5 (P4): tests/test_install.py::test_a_commit_and_a_push_go_through_the_hooks
+  touched after P5 (P4): tests/test_install.py::test_a_privacy_kit_at_the_root_is_not_run
+  touched after P5 (P4): tests/test_install.py::test_a_python_path_with_a_space_and_a_quote
+  touched after P5 (P4): tests/test_install.py::test_a_remote_whose_name_starts_with_a_dash
+  touched after P5 (P4): tests/test_install.py::test_the_entry_point_runs_main_only_as_main
+  touched after P5 (P4): tests/test_install.py::test_the_pre_commit_hook_blocks_a_secret
+  touched after P5 (P4): tests/test_install.py::test_the_worktrees_share_the_hooks
+  touched after P5 (P5): tests/test_personal.py::test_commit_reads_the_whole_csv
+  touched after P5 (P1b): tests/test_reader.py::test_commit_ignores_the_caller_git
+  touched after P5 (P1b): tests/test_reader.py::test_commit_refuses_an_unsafe_path
+  touched after P5 (P1b): tests/test_reader.py::test_load_imports_the_standard_library_before_the_generator
+  touched after P5 (P1b): tests/test_reader.py::test_load_past_its_time
+  touched after P5 (P1b): tests/test_reader.py::test_load_says_how_the_generator_failed
+  touched after P5 (P1b): tests/test_reader.py::test_outcome_follows_the_branch
+  touched after P5 (P1b): tests/test_reader.py::test_same
+  touched after P5 (P1b): tests/test_reader.py::test_validate_accepts_each_place
+  touched after P5 (P1b): tests/test_reader.py::test_validate_refuses
+  touched after P5 (P4): tests/test_runner.py::test_a_shown_path_that_matches_no_file_is_refused
+  touched after P5 (P4): tests/test_runner.py::test_a_shown_path_with_brackets_matches_its_raw_path
+  touched after P5 (P4): tests/test_runner.py::test_two_paths_that_print_alike_are_refused
+  touched after P5 (P5): tests/test_timing.py::test_timing_fails_a_hook_that_fails
+  touched after P5 (P5): tests/test_timing.py::test_timing_fails_a_program_that_is_not_the_kit
+  touched after P5 (P5): tests/test_timing.py::test_timing_fails_past_a_limit
+  touched after P5 (P5): tests/test_timing.py::test_timing_passes_within_its_limits
+  touched after P5 (P5): tests/test_timing.py::test_timing_runs_the_kits_rules
+  touched after P5 (P5): tests/test_timing.py::test_timing_times_a_hook_by_its_python
+== P6's tests reached only through a helper (P7's outputs, 2): 45; gone at HEAD 0; touched after P6, covered by its later step's check 0; in the set 45: a mutant names 33, none names 12; of those with none, already among P0 to P5's 12
+== The set with no mutant, P0 to P5 and P6's 45 together: 67 tests, by file:
+  tests/test_citations.py: 3
+    test_command_passes_when_every_citation_holds  (P1c)
+    test_download_refuses_other_schemes  (P1b)
+    test_repository_refuses_an_absolute_path  (P1c)
+  tests/test_clean.py: 1
+    test_clean_counts  (P1)
+  tests/test_cli.py: 5
+    test_a_terminal_escape_in_a_path_is_escaped  (P2)
+    test_findings_on_two_lines_are_two_findings_in_order  (P0)
+    test_one_hit_with_two_types_is_one_finding  (P0)
+    test_usage_error_exits_2  (P0)
+    test_version  (P1)
+  tests/test_commit.py: 9
+    test_a_clean_index_passes  (P2)
+    test_a_newline_in_a_path_from_git  (P2)
+    test_a_renamed_file_is_read_under_its_new_name  (P2)
+    test_a_staged_binary_file_is_review  (P2)
+    test_a_staged_value_blocks  (P2)
+    test_nothing_staged  (P2)
+    test_only_the_index_is_read  (P2)
+    test_outside_a_repository_is_a_configuration_error  (P2)
+    test_review_blocks_the_commit  (P2)
+  tests/test_corpus.py: 10
+    test_check_matches  (P1b)
+    test_choose_fails_on_an_api_error  (P1b)
+    test_choose_never_writes_the_token  (P1b)
+    test_choose_record  (P1b)
+    test_download_extracts_and_writes_the_manifest  (P1b)
+    test_download_past_its_size  (P1b)
+    test_past_one_per_thousand_takes_the_word  (P5)
+    test_the_measure_prints_no_value_nor_path  (P5)
+    test_the_secrets_baseline_prints_no_value_nor_path  (P5)
+    test_the_word_branch_beside  (P5)
+  tests/test_counts.py: 1
+    test_counts_are_the_same_in_two_processes  (P1)
+  tests/test_engine.py: 2
+    test_a_utf16_spreadsheet_is_binary  (P2)
+    test_the_trap_in_the_middle  (P2)
+  tests/test_exceptions.py: 5
+    test_a_whole_file_exception_lifts_a_stalled_search  (P2)
+    test_a_whole_file_exception_lifts_review  (P2)
+    test_an_empty_list_excepts_nothing  (P2)
+    test_an_exception_lifts_its_excerpt  (P2)
+    test_unreadable_cannot_be_excepted  (P2)
+  tests/test_freeze.py: 1
+    test_freeze_writes_by_command  (P1)
+  tests/test_install.py: 3
+    test_an_unknown_hook_is_a_usage_error  (P3)
+    test_install_writes_the_three_hooks  (P3)
+    test_status_passes_with_the_three_installed  (P3)
+  tests/test_masked.py: 1
+    test_reveal_is_the_only_way_out  (P0)
+  tests/test_personal.py: 11
+    test_a_cpf_between_separators_blocks  (P5)
+    test_a_cpf_in_a_sentence  (P5)
+    test_a_partial_format_passes  (P5)
+    test_alphanumeric_between_separators  (P5)
+    test_an_address_in_a_path  (P5)
+    test_bare_digits_in_a_path  (P5)
+    test_eleven_equal_digits_pass  (P5)
+    test_ten_bare_digits_pass  (P5)
+    test_the_67_ddds  (P5)
+    test_the_branch_is_the_measures  (P5)
+    test_the_word_before_and_after  (P5)
+  tests/test_planted.py: 1
+    test_unknown_case_is_refused  (P1)
+  tests/test_reader.py: 4
+    test_commit_keeps_the_bytes  (P1b)
+    test_commit_keeps_the_message_verbatim  (P1b)
+    test_commit_runs_planted_cases  (P1b)
+    test_load_reads_the_stand_in  (P1b)
+  tests/test_rules.py: 6
+    test_a_content_that_names_dotenv_passes  (P4)
+    test_a_quoted_value_in_code_blocks  (P4)
+    test_a_token_in_a_file_name  (P4)
+    test_a_url_in_text_blocks  (P4)
+    test_envrc_is_not_a_dotenv_file  (P4)
+    test_every_rule_ends_on_digit_shaped_lines  (P5)
+  tests/test_runner.py: 1
+    test_a_clean_case_passes_and_a_binary_goes_to_review  (P4)
+  tests/test_tools.py: 3
+    test_check_tests_passes_an_unchanged_range  (P0)
+    test_mutants_passes_when_each_is_killed_by_its_case  (P0)
+    test_none_check_passes_when_every_test_can_fail  (P1)
+== Already named by a mutant, proved by the freeze's whole list (killed = at its own case): P0 to P5 275 tests, P6's helper-reached 33 tests; mutant ids naming them 409
+
+## 6. b78-costs.out: P9, decision 78, (b): the question's costs by script: 2.00 lines a mutant in tools/mutants.json (1,868 lines, 933 mutants); 3.13 s a mutant in P8's whole list (2,921 s over 933); the 67 as the gate 41, the measure 10, the tools 16; each option's lines and machine time (estimates; the writing time not measured); P9's expectation and the owner's question
+
+tools/mutants.json: 1868 lines, 933 mutants: 2.00 lines a mutant
+P8's whole list (notes-outputs 51): its first and last dates 00:20:10 and 01:08:51, 2921 s over 933 mutants: 3.13 s a mutant (the unmutated suite inside)
+the gate: cli 5, commit 9, exceptions 5, engine 2, install 3, rules 6, personal 11 = 41
+the measure: reader 4, runner 1, masked 1, planted 1, clean 1, counts 1, freeze 1 = 10
+the tools: corpus 10, citations 3, tools 3 = 16
+the set: 67 tests, grouped 67
+option the gate alone: 41 new mutants, about 82 lines of the list and, in one --reasons --only, about 2 min of the machine beyond one unmutated suite; the whole list grows by about 2 min (estimates)
+option the gate and the measure: 51 new mutants, about 102 lines of the list and, in one --reasons --only, about 3 min of the machine beyond one unmutated suite; the whole list grows by about 3 min (estimates)
+option all: 67 new mutants, about 134 lines of the list and, in one --reasons --only, about 3 min of the machine beyond one unmutated suite; the whole list grows by about 3 min (estimates)
+
+## 7. venv-dists.out: P9's opening block, decision 118: the local .venv's pytest 9.2.0 and its four dependencies by their dist-info folders, packaging 26.3 among them, where P8's acceptances installed 26.4 (P8's notes-outputs, 23, 27, 32 and 57); decision 118
+
+the local .venv's distributions of pytest and its four dependencies, by their dist-info folders (ls .venv/lib/python3.13/site-packages):
+iniconfig-2.3.1.dist-info
+packaging-26.3.dist-info
+pluggy-1.7.0.dist-info
+pygments-2.21.0.dist-info
+pytest-9.2.0.dist-info
