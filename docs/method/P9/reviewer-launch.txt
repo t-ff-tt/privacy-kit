@@ -1,0 +1,19 @@
+Mon Nov 30 20:17:10 -03 2026 (date, at the record's writing, before the launch)
+P9's three blind reviewers (decision 116), each one agent, Fable 5.2 at effort high, passed explicitly (decision 61),
+in a worktree of its own at aabba3a, applying P9's patch, aabba3a..3b2a069, by its sha256: 64503489cb21851bf75072e3226f3652d43690ba954ae83b72e1d2b6f83e6ffc
+the ceiling: 60 minutes each, by date, run at its start; each's stop at 1.5 times its estimate's top (decision 19)
+
+harness: the brief docs/method/briefs/p9-reviewer-harness.md, sha256 55ad4ad4e283be98d68dcd3d657816230b67fc6d81fef2911bb240de24ee8739
+cleanup: the brief docs/method/briefs/p9-reviewer-cleanup.md, sha256 970e468596f2ad62b57ff1c9aa92e22fdbae82dfba31fa77c446f80cc1b9c143
+isolation: the brief docs/method/briefs/p9-reviewer-isolation.md, sha256 00e398277b7d5263cf0f9c343fcd21ba43e01e00f34048071a038855c69fb93b
+
+the cost, by the bytes each brief lists (reviewer_cost_p9.py; P9's notes-outputs holds its output):
+== harness: the brief 11,455; the files read whole 94,222; the patch's hunks of the files read by them 0; the expectation 34,081; the decisions 16,793; the plan's sections 15,076 (bytes); in all 171,627 bytes
+   the line: 113,488 to 117,988 tokens; the stop, 1.5 times the top: 176,982 tokens; 3.38 to 3.51 dollars, the stop 5.27 (estimates)
+== cleanup: the brief 10,836; the files read whole 26,745; the patch's hunks of the files read by them 119,544; the expectation 34,081; the decisions 28,244; the plan's sections 0 (bytes); in all 219,450 bytes
+   the line: 127,835 to 132,335 tokens; the stop, 1.5 times the top: 198,502 tokens; 3.81 to 3.94 dollars, the stop 5.91 (estimates)
+== isolation: the brief 10,664; the files read whole 18,074; the patch's hunks of the files read by them 0; the expectation 34,081; the decisions 19,472; the plan's sections 15,426 (bytes); in all 97,717 bytes
+   the line: 91,315 to 95,815 tokens; the stop, 1.5 times the top: 143,723 tokens; 2.72 to 2.85 dollars, the stop 4.28 (estimates)
+the three together: 332,638 to 346,138 tokens, 9.90 to 10.31 dollars (estimates; P6's and P7's reviewers used 1.10 and 1.12 times their line's top)
+
+the agents' tokens and dollars, measured: added at their return, from each launch's notice
