@@ -26,7 +26,9 @@ def listed_folders(root):
 def test_the_suite_s_tests_hold_no_generic_except(capsys):  # AX1; DR8 (decision 89): every folder the list targets
     code = form().main(["--root", str(ROOT)])
     out = capsys.readouterr().out.splitlines()
-    files = sum(len(list((ROOT / folder).glob("*.py"))) for folder in listed_folders(ROOT))
+    files = sum(len([p for p in ((ROOT / folder).rglob("*.py") if folder == "evaluation" else (ROOT / folder).glob("*.py"))
+                     if p.relative_to(ROOT).as_posix() != "evaluation/sandbox_watch.py"]) for folder in listed_folders(ROOT))
+    # the observed folder at any depth (decision 89; P9 adds its probes/), R's watcher apart (P9, IS2)
     assert (code, out) == (0, [f"broad_except: {files} files read; generic excepts: 0"])
 
 

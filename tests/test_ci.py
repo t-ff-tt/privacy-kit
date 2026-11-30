@@ -22,6 +22,7 @@ def tool():
 
 COMMANDS = ['python -m pip install . "pytest==9.2.0"', "kit --version", "python -m pytest --assert=plain --tb=short",
             "python tools/none_check.py", "python tools/clock_times.py",  # decision 110's check (P9's CT6)
+            "python tools/excerpts.py",  # decision 112's check over this repository's own list (P9's B)
             "kit --no-private-terms repository"]
 
 

@@ -171,14 +171,16 @@ def test_a_generator_that_does_not_run_stops_before_the_run(tmp_path):  # BL4
 
 def test_a_kit_other_than_the_frozen_one_ends_before_the_read(tmp_path):  # BL5
     mark = tmp_path / "read-mark"
-    folder = generator(tmp_path / "g", IDS, BODY, head=f"open({str(mark)!r}, 'w').write('read')")
+    folder = generator(tmp_path / "g", '["b-pass"]', "    return case(case_id)",  # no case that raises: no door's note
+                       head=f"open({str(mark)!r}, 'w').write('read')")
     code, out = run(tmp_path, folder, fake_gitleaks(tmp_path), kit_sha="0" * 64)
     assert (code, files(out), mark.exists()) == (3, {}, False)
 
 
 def test_a_harness_other_than_the_frozen_one_ends_before_the_read(tmp_path):  # BL6
     mark = tmp_path / "read-mark"
-    folder = generator(tmp_path / "g", IDS, BODY, head=f"open({str(mark)!r}, 'w').write('read')")
+    folder = generator(tmp_path / "g", '["b-pass"]', "    return case(case_id)",  # no case that raises: no door's note
+                       head=f"open({str(mark)!r}, 'w').write('read')")
     code, out = run(tmp_path, folder, fake_gitleaks(tmp_path), harness_sha="0" * 64)
     assert (code, files(out), mark.exists()) == (3, {}, False)
 

@@ -1,6 +1,6 @@
 # P9's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 19:01:45 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; and 1 to 21 at the green and its acceptance; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 20:04:54 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. start-session-checks.out: P9's start: the session checks with the pinned commit 8b8aeb1 and the freeze file's sha256 b4382247..., gitleaks' binary included: all pass; STATUS, P9's report
 
@@ -303,3 +303,172 @@ mutants: 6; each at an assertion of its own case: 6
 reasons exit 0
 the tree still: yes (8982b0ee51570883..., 8982b0ee51570883...)
 Mon Nov 30 19:01:15 -03 2026
+
+## 14. tilde-green-suite.out: P9's green: the whole suite, 1,473 passed and AX1 failed, its count of files by glob where the form check reads the observed folder at any depth; P9's expectation, its green; P9's report
+
+........................................................................ [  4%]
+........................................................................ [  9%]
+.................F...................................................... [ 14%]
+........................................................................ [ 19%]
+........................................................................ [ 24%]
+........................................................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 73%]
+........................................................................ [ 78%]
+........................................................................ [ 83%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 97%]
+..................................                                       [100%]
+=================================== FAILURES ===================================
+________________ test_the_suite_s_tests_hold_no_generic_except _________________
+~/portfolio/privacy-kit/tests/test_af_forms.py:30: in test_the_suite_s_tests_hold_no_generic_except
+    assert (code, out) == (0, [f"broad_except: {files} files read; generic excepts: 0"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_af_forms.py::test_the_suite_s_tests_hold_no_generic_except
+1 failed, 1473 passed in 623.02s (0:10:23)
+
+## 15. tilde-green-none.out: P9's green: the None-check, 348 functions rewritten, 1,474 tests, 0 still passing; P9's report
+
+functions rewritten: 348; tests run: 1474; tests still passing: 0
+
+## 16. acceptance-nored-first.out: P9's acceptance: tools/no_red.py's first run, stopped before any mutant: the suite failed unmutated in the instrument's observed copy (EX4 and IS1, found by a diagnosis run); P9's expectation, its acceptance; P9's report
+
+== acceptance_p9.py: 0 occurrences on 0 lines
+nored exit 1
+Mon Nov 30 19:17:18 -03 2026
+the command (nored): tools/no_red.py aabba3a docs/method/P9/red.txt ... (3 arguments)
+the suite fails unmutated: no mutant can be judged
+no_red: 47 tests new or changed since the base; with no red: 4; with no mutant: 0
+nored exit 1
+the tree still: yes (65d1272dc1567b8d..., 65d1272dc1567b8d...)
+Mon Nov 30 19:27:43 -03 2026
+
+[exited with code 0]
+
+## 17. acceptance-nored.out: P9's acceptance: tools/no_red.py over P9's range, again: 47 tests new or changed, 4 with no red, 0 with no mutant, the 5 mutants that name them each at an assertion of its own case, the tree still; P9's report
+
+Mon Nov 30 19:30:41 -03 2026
+the command (nored): tools/no_red.py aabba3a docs/method/P9/red.txt ... (3 arguments)
+broad-no-files: at an assertion of its own case
+form-tests-only: at an assertion of its own case
+door-note-per-copy: at an assertion of its own case
+unmutated-inverted: at an assertion of its own case
+unmutated-limit-as-failure: at an assertion of its own case
+mutants: 5; each at an assertion of its own case: 5
+no_red: 47 tests new or changed since the base; with no red: 4; with no mutant: 0
+nored exit 0
+the tree still: yes (a8efd9eaac7560ad..., a8efd9eaac7560ad...)
+Mon Nov 30 19:41:37 -03 2026
+
+## 18. acceptance-reasons.out: P9's acceptance: P9's 37 new mutants and 5 rewritten by --reasons: 40 of 42 at an assertion of their own case, blind-kit-sha-skipped and blind-harness-sha-skipped dying outside it (a door made it a value), the tree still; P9's expectation, its acceptance; P9's report
+
+Mon Nov 30 19:41:45 -03 2026
+the command (reasons): tools/mutants.py --reasons --only ... (45 arguments)
+generator-case-error-stops: at an assertion of its own case
+broad-no-files: at an assertion of its own case
+form-tests-only: at an assertion of its own case
+watched-top-level-only: at an assertion of its own case
+gitleaks-unmeasured-kept: at an assertion of its own case
+clock-iso-edge-off: at an assertion of its own case
+clock-zulu-edge-off: at an assertion of its own case
+clock-ampm-off: at an assertion of its own case
+clock-stamp-kept: at an assertion of its own case
+clock-untracked-skipped: at an assertion of its own case
+clock-header-skipped: at an assertion of its own case
+ci-clock-off: at an assertion of its own case
+excerpts-at-least-once: at an assertion of its own case
+excerpts-zero-passes: at an assertion of its own case
+child-dumps-outside-try: at an assertion of its own case
+needle-url-short-windows: at an assertion of its own case
+needle-pem-short-kept: at an assertion of its own case
+needle-pem-header-kept: at an assertion of its own case
+needle-pem-escapes-kept: at an assertion of its own case
+needle-password-first-operator: at an assertion of its own case
+needle-token-longest-run: at an assertion of its own case
+needle-whole-line: at an assertion of its own case
+reserve-side-reads-unmeasured: at an assertion of its own case
+reserve-side-writes-unreadable: at an assertion of its own case
+reserve-side-all-rules: at an assertion of its own case
+blind-no-sentinel-check: at an assertion of its own case
+blind-first-sentinels-only: at an assertion of its own case
+blind-kit-sha-skipped: not at its own assertion (a door made it a value: RuntimeError at reserve.build)
+blind-harness-sha-skipped: not at its own assertion (a door made it a value: RuntimeError at reserve.build)
+blind-guard-failed-only: at an assertion of its own case
+blind-blocks-only: at an assertion of its own case
+blind-review-merged: at an assertion of its own case
+blind-contract-off: at an assertion of its own case
+blind-branch-with-word: at an assertion of its own case
+blind-stop-not-counted: at an assertion of its own case
+launch-whole-environment: at an assertion of its own case
+launch-path-as-given: at an assertion of its own case
+launch-error-shown: at an assertion of its own case
+launch-tmpdir-kept: at an assertion of its own case
+isolation-network-allowed: at an assertion of its own case
+watcher-observed: at an assertion of its own case
+ci-excerpts-off: at an assertion of its own case
+mutants: 42; each at an assertion of its own case: 40
+reasons exit 1
+the tree still: yes (a8efd9eaac7560ad..., a8efd9eaac7560ad...)
+Mon Nov 30 19:53:05 -03 2026
+
+## 19. acceptance-reasons-bl56.out: P9's acceptance: the two, after BL5 and BL6 hold no case that raises: 2 of 2 at an assertion of their own case, the tree still; P9's report
+
+Mon Nov 30 19:53:29 -03 2026
+the command (reasons-bl56): tools/mutants.py --reasons --only ... (5 arguments)
+blind-kit-sha-skipped: at an assertion of its own case
+blind-harness-sha-skipped: at an assertion of its own case
+mutants: 2; each at an assertion of its own case: 2
+reasons-bl56 exit 0
+the tree still: yes (3b495041693ef50b..., 3b495041693ef50b...)
+Mon Nov 30 20:04:04 -03 2026
+
+## 20. acceptance-checktests.out: P9's acceptance: tools/check_tests.py from aabba3a: 864 tests before, 906 after; BK8 and UB3 named deleted, renamed with their substitutes (P9's expectation, C); DR3 changed, its assertions 1 and 1; P9's report
+
+Mon Nov 30 20:04:17 -03 2026
+the command (checktests): tools/check_tests.py aabba3a ... (2 arguments)
+tests: 864 before, 906 after
+deleted: tests/test_af2_block.py::test_a_baseline_past_its_limit_is_named_as_such
+deleted: tests/test_af2_instrument.py::test_an_ordinary_mutant_s_baseline_passes
+changed: tests/test_af_instrument.py::test_a_door_the_unmutated_case_passes_too_is_no_error (assertions 1 -> 1, lines 2 -> 2)
+checktests exit 1
+the tree still: yes (3b495041693ef50b..., 3b495041693ef50b...)
+Mon Nov 30 20:04:19 -03 2026
+
+## 21. size-green.out: P9's green: the size by git diff --numstat from aabba3a, outside docs/, the new files included: 30 files, 1,572 lines added, 69 deleted, within the estimate 1,111 to 1,753 and decision 120's ceiling 2,626; P9's report
+
+files 30 added 1572 deleted 69
+266	0	tests/test_p9_blind.py
+188	33	evaluation/gitleaks.py
+174	0	evaluation/blind.py
+143	0	tests/test_p9_values.py
+119	0	tests/test_p9_gitleaks.py
+86	0	tests/test_p9_launch.py
+85	11	tools/mutants.json
+73	0	tests/test_p9_clock.py
+71	0	evaluation/launch.py
+68	0	tools/clock_times.py
+65	0	evaluation/sandbox_watch.py
+47	0	tests/test_p9_excerpts.py
+38	0	tools/excerpts.py
+33	0	tests/test_p9_isolation.py
+28	0	evaluation/sandbox_check.sh
+16	0	evaluation/probes/EXPECTED.txt
+15	8	tools/mutants.py
+10	0	evaluation/probes/main_write_net.py
+10	0	evaluation/probes/children_and_tmpdir.py
+9	8	evaluation/generator_child.py
+8	0	evaluation/reserve-sandbox.sb
+5	2	tools/broad_except.py
+3	1	tests/test_ci.py
+3	1	tests/test_af_forms.py
+2	2	tests/test_af_instrument.py

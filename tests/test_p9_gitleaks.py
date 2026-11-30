@@ -69,7 +69,8 @@ def scanned(fake):
 
 
 def token():
-    return "gh" + "p_" + "".join(G.choice(string.ascii_letters + string.digits) for _ in range(36))
+    """Slack's prefix, which the rule reads and the canary's does not share: the fake reports the canary's prefix too."""
+    return "xo" + "xb-" + "".join(G.choice(string.ascii_letters + string.digits) for _ in range(30))
 
 
 def secret(name, rule="token", line=None, text=None, near=False, at=2):

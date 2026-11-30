@@ -1,0 +1,16 @@
+The probes of the reserve's sandbox, tested on 2026-11-21 (the kit's decision 16, its note of 21:58).
+Each line below is what `bash sandbox_check.sh probes/<name>` printed then, run from the folder above;
+P9 runs them again, from the repository's evaluation/, before the reserve's run.
+
+passes.py: PASS; exit 0; exception: none; writes into the reserve: 0; network calls: 0; child processes: 0
+main_write_net.py: not PASS (it printed FAIL); exit 0; exception: none; writes into the reserve: 1; network calls: 1; child processes: 0
+raises.py: not PASS (other output, not shown); exit 1; exception: ValueError; writes into the reserve: 0; network calls: 0; child processes: 0
+children_and_tmpdir.py: not PASS (other output, not shown); exit 0; exception: none; writes into the reserve: 0; network calls: 0; child processes: 3
+
+children_and_tmpdir.py prints three harmless lines, which the wrapper hides by design; run it directly to see them:
+  T=$(mktemp -d); cd "$T" && TMPDIR="$T/" sandbox-exec -f <folder>/reserve-sandbox.sb -D RESERVE="$HOME/.local/share/privacy-kit/reserve" python3 -I -B <folder>/probes/children_and_tmpdir.py
+It printed then:
+  two child processes, same output: True
+  temp file inside TMPDIR: True True
+  child write into the reserve: denied, PermissionError
+After every probe, no probe file is left in the reserve's folder.

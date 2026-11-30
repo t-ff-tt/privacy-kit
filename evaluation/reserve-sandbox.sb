@@ -1,0 +1,8 @@
+;; The sandbox of the blind reserve's scripts, as used in R (the kit's decision 16, its note
+;; of 2026-11-21, 21:58): everything allowed but the network and any write under the
+;; reserve's folder, passed as a parameter. A child process inherits it.
+;; Usage: sandbox-exec -f reserve-sandbox.sb -D RESERVE="$HOME/.local/share/privacy-kit/reserve" <command>
+(version 1)
+(allow default)
+(deny network*)
+(deny file-write* (subpath (param "RESERVE")))

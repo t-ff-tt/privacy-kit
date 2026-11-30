@@ -50,7 +50,8 @@ def test_the_profile_wraps_the_script_with_an_allowed_environment_and_a_new_tmpd
     reserve.mkdir()
     code, seen, _ = launch(tmp_path, sandbox(tmp_path), reserve, monkeypatch)
     argv = seen.get("argv", [])
-    assert (code, argv[:4], argv[4:8], sorted(seen.get("env", {})), seen.get("tmp_is_dir"),
+    given = sorted(key for key in seen.get("env", {}) if not key.startswith("__CF_"))  # macOS adds its own to every child
+    assert (code, argv[:4], argv[4:8], given, seen.get("tmp_is_dir"),
             seen.get("env", {}).get("TMPDIR", "").startswith(str(tmp_path / "blind-run."))) == (
         0, ["-f", str(ROOT / "evaluation" / "reserve-sandbox.sb"), "-D", f"RESERVE={os.path.realpath(reserve)}"],
         ["/a/python", "-I", "-B", str(ROOT / "evaluation" / "blind.py")],

@@ -331,13 +331,20 @@ def confirmed(root, copy, mutant, limit):
     return trial(copy, mutant["kills"], limit)[0] == 0
 
 
+def excerpt_count(text, mutant):
+    """How many times a mutant's excerpt occurs in its file's text; once, or it cannot be judged: one count for the instrument
+    and for tools/excerpts.py, which checks the whole list in seconds (decision 112)."""
+    return text.count(mutant["old"])
+
+
 def mutated_copy(root, mutant, copy):
     """The mutant applied to a fresh copy, swept, then observed: None, or why it cannot be judged."""
     copy_repository(root, copy)
     target = copy / mutant["file"]
     text = target.read_text()
-    if text.count(mutant["old"]) != 1:
-        return f"its excerpt occurs {text.count(mutant['old'])} times"
+    count = excerpt_count(text, mutant)
+    if count != 1:
+        return f"its excerpt occurs {count} times"
     mutated = text.replace(mutant["old"], mutant["new"])
     if target.suffix == ".py":  # a mutant that does not compile would be killed by a syntax error, not by its rule
         try:

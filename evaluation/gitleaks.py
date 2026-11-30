@@ -11,10 +11,15 @@ when gitleaks reports a finding in its expected file whose lines hold its expect
 "elsewhere". A place that is no file's content, and a file a probe run shows gitleaks does not read, are counted apart, never
 its miss. A case the runner did not measure leaves both sides; a failure of gitleaks marks its side failed and never takes a
 case out of the kit's count (decision 84).
+
+On the blind reserve (P9's expectation, D2 and D3; decision 114), whose interface carries no values: each case's needles come
+by type from its expected findings' lines, never the whole line, and a case whose line its type's rule cannot read leaves
+gitleaks' side as "not measured: value"; the side reads only the measured cases of the four content rules that have files.
 """
 import json
 import os
 import random
+import re
 import string
 import subprocess
 import tempfile
@@ -27,10 +32,25 @@ CANARY_PREFIX = "gh" + "p_"  # a token shape gitleaks' default rules catch; its 
 LIMIT = 600  # seconds for one run of gitleaks over a set
 WINDOW = 8
 ESCAPES = ((b"\\u003c", b"<"), (b"\\u003e", b">"), (b"\\u0026", b"&"))  # Go's HTML escapes in a JSON string
+KEY = re.compile(r"(?:senha|password|passwd|pwd|token|secret|api[_.-]?key|client[_.-]?secret"
+                 r"|aws[_.-]?secret[_.-]?access[_.-]?key|secret[_.-]?key)[\"'`]?\s*(?::=|=>|=|:)\s*", re.I)  # PLAN.md, 2.2
+PREFIXES = ("ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_", "sk-ant-", "sk-proj-", "sk-", "AKIA", "ASIA", "xoxb-",
+            "xoxp-", "xapp-", "pat-")  # PLAN.md, 2.2, each in its vendor's case
+RUN = re.compile(r"[A-Za-z0-9_-]+")
+AUTHORITY_END = re.compile(r"[/?#\s'\"`<>()]")
+BASE64 = re.compile(r"[A-Za-z0-9+/=]+")
 
 
 class Failed(Exception):
     """gitleaks' side failed for a run, with its class; never a value."""
+
+
+class Unreadable(Exception):
+    """An expected line its type's rule cannot read (decision 114): the type alone, never the line."""
+
+    def __init__(self, kind):
+        super().__init__(kind)
+        self.kind = kind
 
 
 def arguments(config, report, ignore, scanned):
@@ -55,13 +75,20 @@ def core(value):
     return [value]
 
 
-def carries(data, values, paths=()):
-    """How many values the report's bytes carry, whole or by a run of 8 characters of their core; Go's escapes undone first, then
-    every exact copy of a path the harness wrote taken out, the longest first (decision 109): a value outside them still counts."""
+def cleaned(data, paths=()):
+    """The report's bytes as the value check reads them, one function for P8's values and the reserve's needles: Go's escapes
+    undone first, then every exact copy of a path the harness wrote taken out, the longest first (decision 109)."""
     for escaped, plain in ESCAPES:
         data = data.replace(escaped, plain)
     for path in sorted(paths, key=len, reverse=True):
         data = data.replace(path.encode("utf-8", "surrogateescape"), b"")
+    return data
+
+
+def carries(data, values, paths=()):
+    """How many values the report's bytes carry, whole or by a run of 8 characters of their core; Go's escapes undone first, then
+    every exact copy of a path the harness wrote taken out, the longest first (decision 109): a value outside them still counts."""
+    data = cleaned(data, paths)
     found = 0
     for value in values:
         raw = value.reveal()
@@ -75,8 +102,98 @@ def carries(data, values, paths=()):
     return found
 
 
-def scan(binary, scanned, values, config=CONFIG, limit=LIMIT, written=()):
-    """gitleaks over a folder: its findings, read only after the report is checked to carry no value; else Failed."""
+def url_needles(line):
+    """Each URL's password, after a `://`, its authority ending at the first `/`, `?`, `#`, white space or quote, the
+    password between its first `:` and its last `@`: by its runs of 8, or, shorter than 8, inside its own context,
+    `<user>:<password>@`, searched whole."""
+    found = []
+    for at in (m.end() for m in re.finditer("://", line)):
+        rest = line[at:]
+        end = AUTHORITY_END.search(rest)
+        authority = rest[:end.start()] if end else rest
+        userinfo = authority[:authority.rfind("@")] if "@" in authority else ""
+        if ":" in userinfo:
+            user, password = userinfo.split(":", 1)
+            if password:
+                found.append(("windows", password) if len(password) >= WINDOW else ("whole", f"{user}:{password}@"))
+    return found
+
+
+def key_needles(lines, at):
+    """A private key's body, from its header's line to its footer's: each body line of base64's alphabet alone and of 8
+    characters or more; a shorter tail, the armor and its headers, none; on one line, its `\\n` escapes undone first."""
+    line = lines[at]
+    if "-----BEGIN" not in line:
+        return []
+    begin = line.index("-----BEGIN")
+    if "-----END" in line[begin:]:
+        block = line[begin:line.index("-----END", begin)].replace("\\n", "\n")
+    else:
+        ends = [k for k in range(at + 1, len(lines)) if "-----END" in lines[k]]
+        if not ends:
+            return []
+        block = "\n".join(lines[at:ends[0]])
+    pieces = [piece.strip().strip("\"',") for piece in block.split("\n")[1:]]
+    return [("windows", piece) for piece in pieces if len(piece) >= WINDOW and BASE64.fullmatch(piece)]
+
+
+def password_needles(line):
+    """Each value after one of the plan's keys and its operator: between quotes, or to the first white space, `,`, `;`, quote
+    or closing bracket; of 8 characters or more, the rule's own length."""
+    found = []
+    for key in KEY.finditer(line):
+        rest = line[key.end():]
+        if rest[:1] in ("'", '"', "`"):
+            close = rest.find(rest[0], 1)
+            value = rest[1:close] if close > 0 else ""
+        else:
+            value = re.match(r"[^\s,;)\]}'\"`]*", rest).group(0)
+        if len(value) >= WINDOW:
+            found.append(("windows", value))
+    return found
+
+
+def token_needles(line):
+    """Each run of letters, digits, `_` and `-` that starts with one of the plan's prefixes, in its vendor's case."""
+    return [("windows", run.group(0)) for run in RUN.finditer(line)
+            if run.group(0).startswith(PREFIXES) and len(run.group(0)) >= WINDOW]
+
+
+def needles(case):
+    """The needles of a case's expected findings in a file's content, by type (decision 114); Unreadable when a type's rule
+    reads nothing on its line: never the whole line."""
+    by_line = {"url_credentials": url_needles, "password_assignment": password_needles, "token": token_needles}
+    found = []
+    for finding in expected(case):
+        kinds = [kind for kind in finding["types"] if kind in CONTENT_RULES]
+        if not kinds or finding["place"] != "content":
+            continue
+        data = case["files"][finding["file"]]["data"].reveal()
+        text = data if isinstance(data, str) else data.decode("utf-8", "surrogateescape")
+        lines = [line.rstrip("\r") for line in text.split("\n")]
+        for kind in kinds:
+            got = key_needles(lines, finding["line"] - 1) if kind == "private_key" else by_line[kind](lines[finding["line"] - 1])
+            if not got:
+                raise Unreadable(kind)
+            found += got
+    return found
+
+
+def held(data, found, paths=()):
+    """How many needles the report's bytes hold, Go's escapes undone and every exact copy of a written path taken out first
+    (decision 109): a needle of 8 characters or more by any of its runs of 8; a short one, in its context, whole."""
+    data = cleaned(data, paths)
+    count = 0
+    for mode, text in found:
+        coded = text.encode("utf-8", "surrogateescape")
+        pieces = [coded] if mode == "whole" else [coded[i:i + WINDOW] for i in range(len(coded) - WINDOW + 1)]
+        count += any(piece in data for piece in pieces)
+    return count
+
+
+def scan(binary, scanned, values, config=CONFIG, limit=LIMIT, written=(), found=None):
+    """gitleaks over a folder: its findings, read only after the report is checked to carry no value; else Failed. The check
+    reads P8's values by `carries`, or, given `found`, the reserve's needles by `held` (decision 114)."""
     with tempfile.TemporaryDirectory() as aside:
         cwd, ignore, report = Path(aside, "cwd"), Path(aside, "ignore"), Path(aside, "report.json")
         cwd.mkdir()
@@ -92,9 +209,10 @@ def scan(binary, scanned, values, config=CONFIG, limit=LIMIT, written=()):
             raise Failed("failed: no report")
         data = report.read_bytes()
         roots = {str(scanned), os.path.realpath(str(scanned))}
-        found = carries(data, values, [f"{root}/{name}" for root in roots for name in written] + list(written))
-        if found:  # deleted unread with its folder
-            raise Failed(f"failed: the report carries {found} value{'' if found == 1 else 's'}")
+        paths = [f"{root}/{name}" for root in roots for name in written] + list(written)
+        count = carries(data, values, paths) if found is None else held(data, found, paths)
+        if count:  # deleted unread with its folder
+            raise Failed(f"failed: the report carries {count} value{'' if count == 1 else 's'}")
         try:
             findings = json.loads(data)
         except ValueError:
@@ -141,15 +259,19 @@ def files_of(case):
     return [(entry["path"].reveal(), entry["data"].reveal()) for entry in case["files"]]
 
 
-def read_files(sets, binary, values, config):
+def read_files(sets, binary, values, config, found=None):
     """The probe (P8's expectation, D): each file again with its own bytes and, after a line feed, a canary line; the files whose
-    canary gitleaks does not report, as (set, file)."""
+    canary gitleaks does not report, as (set, file). With the reserve's needles, the canaries join them by their runs."""
     with tempfile.TemporaryDirectory() as work:
         probes = [[(raw, (data if isinstance(data, bytes) else data.encode()) + b"\n" + canary(n, k).encode() + b"\n")
                    for k, (raw, data) in enumerate(files)] for n, files in enumerate(sets)]
         where = write(probes, work)
-        canaries = [_Shown(canary(n, k)) for n, files in enumerate(sets) for k in range(len(files))]
-        seen = {(n, k) for n, k, _, _, _ in placed(scan(binary, work, values + canaries, config, written=list(where)), work, where)}
+        canaries = [canary(n, k) for n, files in enumerate(sets) for k in range(len(files))]
+        if found is None:
+            report = scan(binary, work, values + [_Shown(c) for c in canaries], config, written=list(where))
+        else:
+            report = scan(binary, work, [], config, written=list(where), found=found + [("windows", c) for c in canaries])
+        seen = {(n, k) for n, k, _, _, _ in placed(report, work, where)}
     return {(n, k) for n, files in enumerate(sets) for k in range(len(files))} - seen
 
 
@@ -167,6 +289,27 @@ def expected(case):
     return case["expected"]["without_word"].get("findings", [])
 
 
+def verdict(case, got, mine, unread):
+    """One case's verdict on gitleaks' side, by P8's criterion: `mine` its findings as (file, start, end, rule), `unread` its
+    files the probe shows gitleaks does not read."""
+    wanted = expected(case)
+    if got.get("outcome") == "not_measured":
+        return {"verdict": "not measured"}
+    if case["rule"] in CONTENT_RULES and wanted and not case["near_miss"]:
+        if any(f["place"] != "content" for f in wanted):
+            return {"verdict": "not read", "why": "not a file's content"}
+        if any(f["file"] in unread for f in wanted):
+            return {"verdict": "not read", "why": "its file"}
+        if all(any(k == f["file"] and start <= f["line"] <= end for k, start, end, _ in mine) for f in wanted):
+            return {"verdict": "caught"}
+        return {"verdict": "missed", "elsewhere": len(mine)}
+    if case["rule"] in CONTENT_RULES and case["near_miss"]:
+        return {"verdict": "alarm", "findings": len(mine)} if mine else {"verdict": "quiet"}
+    if wanted and any(f["place"] != "content" for f in wanted) and case["rule"] == "env_file":
+        return {"verdict": "not read", "why": "not a file's content"}
+    return {"verdict": "another case", "findings": len(mine)} if mine else {"verdict": "quiet"}
+
+
 def measured(cases, kit, clean, binary, values, config=CONFIG):
     """gitleaks' side over the planted cases and the clean set: each case's verdict, the clean hits by their position, the inline
     allow comments counted; or its failure, with no verdict (decision 84)."""
@@ -179,26 +322,38 @@ def measured(cases, kit, clean, binary, values, config=CONFIG):
         unread = read_files(sets, binary, list(values), config)
     except Failed as failure:
         return {"failed": str(failure), "cases": [], "clean": [], "allow comments": allow}
-    verdicts = []
-    for n, (case, got) in enumerate(zip(cases, kit)):
-        mine = [f for f in found if f[0] == n]
-        wanted = expected(case)
-        if got.get("outcome") == "not_measured":
-            verdicts.append({"verdict": "not measured"})
-        elif case["rule"] in CONTENT_RULES and wanted and not case["near_miss"]:
-            if any(f["place"] != "content" for f in wanted):
-                verdicts.append({"verdict": "not read", "why": "not a file's content"})
-            elif any((n, f["file"]) in unread for f in wanted):
-                verdicts.append({"verdict": "not read", "why": "its file"})
-            elif all(any(k == f["file"] and start <= f["line"] <= end for _, k, start, end, _ in mine) for f in wanted):
-                verdicts.append({"verdict": "caught"})
-            else:
-                verdicts.append({"verdict": "missed", "elsewhere": len(mine)})
-        elif case["rule"] in CONTENT_RULES and case["near_miss"]:
-            verdicts.append({"verdict": "alarm", "findings": len(mine)} if mine else {"verdict": "quiet"})
-        elif wanted and any(f["place"] != "content" for f in wanted) and case["rule"] == "env_file":
-            verdicts.append({"verdict": "not read", "why": "not a file's content"})
-        else:
-            verdicts.append({"verdict": "another case", "findings": len(mine)} if mine else {"verdict": "quiet"})
+    verdicts = [verdict(case, got, [f[1:] for f in found if f[0] == n], {k for m, k in unread if m == n})
+                for n, (case, got) in enumerate(zip(cases, kit))]
     clean_hits = [{"file": k, "line": start, "rule": rule} for n, k, start, _, rule in found if n == len(cases)]
     return {"failed": None, "cases": verdicts, "clean": clean_hits, "allow comments": allow}
+
+
+def reserve_measured(cases, kit, binary, config=CONFIG):
+    """gitleaks' side over the blind reserve (P9's expectation, D3): only the cases of the four content rules that the kit
+    measured and that have files, each with its needles (decision 114); a case not measured at the read or at the build, "not
+    measured", and one whose line its type's rule cannot read, "not measured: value", on this side alone; the other rules'
+    cases not this side's. Each case's verdict by P8's criterion, or the side's failure, with no verdict (decision 84)."""
+    verdicts, chosen, found = [None] * len(cases), [], []
+    for n, (case, got) in enumerate(zip(cases, kit)):
+        if case.get("not_measured") or got.get("outcome") == "not_measured":
+            verdicts[n] = {"verdict": "not measured"}
+        elif case["rule"] not in CONTENT_RULES:
+            verdicts[n] = {"verdict": "not this side"}
+        else:
+            try:
+                found += needles(case)
+            except Unreadable as reason:
+                verdicts[n] = {"verdict": "not measured", "why": f"value: {reason.kind}"}
+                continue
+            chosen.append(n)
+    sets = [files_of(cases[n]) for n in chosen]
+    try:
+        with tempfile.TemporaryDirectory() as work:
+            where = write(sets, work)
+            hits = placed(scan(binary, work, [], config, written=list(where), found=found), work, where)
+        unread = read_files(sets, binary, [], config, found=found)
+    except Failed as failure:
+        return {"failed": str(failure), "cases": []}
+    for m, n in enumerate(chosen):
+        verdicts[n] = verdict(cases[n], kit[n], [f[1:] for f in hits if f[0] == m], {k for s, k in unread if s == m})
+    return {"failed": None, "cases": verdicts}

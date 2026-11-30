@@ -126,7 +126,7 @@ def test_the_needles_find_a_carried_value_and_no_redacted_one():  # VL9
 def test_the_rule_reads_the_planted_set_s_secrets_with_no_extra_and_no_short_needle():  # VL10
     built = [planted.build(i) for i in planted.cases()]
     chosen = [c for c in built if c["rule"] in ("private_key", "token", "password_assignment", "url_credentials")
-              and not c["near_miss"]]
+              and not c["near_miss"] and all(f["place"] == "content" for f in c["expected"]["without_word"]["findings"])]
 
     def counts():
         gitleaks = module()

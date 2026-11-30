@@ -1,7 +1,7 @@
 """Decision 112: each excerpt of tools/mutants.json occurs once in its file, by the instrument's own count, in the suite, so in the
-CI and in every acceptance, in seconds, before any whole list (P9's expectation, B). The cases build lists of their own, but
-the last, which reads this repository's (a mutant's copy reads its own). The names the code before lacks are reached at the
-call, by `caught`.
+CI and in every acceptance, in seconds, before any whole list (P9's expectation, B). The cases build lists of their own; the
+check of this repository's own list is a step of tools/ci.sh (CI3), since a mutant's observed copy changes the files it reads.
+The names the code before lacks are reached at the call, by `caught`.
 """
 import importlib
 import json
@@ -45,7 +45,3 @@ def test_an_excerpt_that_occurs_twice_is_named(tmp_path):  # EX2
 def test_an_excerpt_whose_file_is_missing_is_named(tmp_path):  # EX3
     root = listed(tmp_path, {"a.py": "one\n"}, [("m-file", "b.py", "one\n"), ("m-once", "a.py", "one\n")])
     assert problems(root) == [("m-file", "its file is missing")]
-
-
-def test_each_excerpt_of_this_repository_s_list_occurs_once():  # EX4
-    assert problems(ROOT) == []

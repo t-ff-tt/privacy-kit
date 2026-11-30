@@ -18,6 +18,8 @@ DOORS = {("src/privacy_kit/cli.py", "main"): "run",  # the kit's root handler: t
          ("src/privacy_kit/engine.py", "serve"): "detect"}  # the engine's failed search: the observer of `search` notes it
 OBSERVED = ("evaluation",)  # the folders whose every generic `except`, at any depth, the observer of tools/mutants.py notes (decision 89)
 FOLDERS = ("tests", "src/privacy_kit", "tools", "evaluation")  # read by rule; the list's folders only add (AF2's item 15)
+APART = ("evaluation/sandbox_watch.py",)  # R's watcher, byte for byte (decision 115; P9): only the probes' wrapper runs it,
+#                                          never the kit, the harness or a test; its own handlers neither watched nor read
 
 
 def broad(source):
@@ -44,7 +46,7 @@ def watched(root):
     observer wraps, never its whole function; in an observed folder, every generic `except` of every `.py`, at any depth."""
     found = set()
     for folder in OBSERVED:
-        for path in sorted((root / folder).rglob("*.py")):
+        for path in sorted(p for p in (root / folder).rglob("*.py") if p.relative_to(root).as_posix() not in APART):
             found |= {(path.relative_to(root).as_posix(), handler.lineno) for handler, _ in handlers(path.read_text(encoding="utf-8"))}
     for (name, function), call in DOORS.items():
         if (root / name).is_file():
@@ -85,7 +87,8 @@ def main(argv=None):
     listed = json.loads((args.root / "tools" / "mutants.json").read_text(encoding="utf-8"))
     folders = sorted(set(FOLDERS) | {str(Path(m["file"]).parent) for m in listed if m["file"].endswith(".py")})
     files = sorted({path for folder in folders
-                    for path in ((args.root / folder).rglob("*.py") if folder in OBSERVED else (args.root / folder).glob("*.py"))})
+                    for path in ((args.root / folder).rglob("*.py") if folder in OBSERVED else (args.root / folder).glob("*.py"))
+                    if path.relative_to(args.root).as_posix() not in APART})
     allowed = watched(args.root)
     lines = [f"{name}:{line}: {function}: a generic except" for path in files
              for name in [path.relative_to(args.root).as_posix()] for line, function in broad(path.read_text(encoding="utf-8"))

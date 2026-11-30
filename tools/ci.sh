@@ -9,4 +9,6 @@ python -m pip install . "pytest==9.2.0"
 kit --version
 python -m pytest --assert=plain --tb=short
 python tools/none_check.py
+python tools/clock_times.py
+python tools/excerpts.py
 kit --no-private-terms repository
