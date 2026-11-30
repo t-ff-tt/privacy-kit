@@ -1,6 +1,6 @@
 # P8's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; the earlier brings' times are their commits', in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-29, sections 1 to 6 at P8's start; 1 to 10 with decisions 99 to 103 and gitleaks' binary; 1 to 13 with the expectation's size, projection and planted folders; 1 to 18 with the green's three suites, the canary and decision 108's probe; 1 to 31 with the acceptance's runs and its size; and 1 to 42 at the tables' commit, with the real tables, decision 109's diagnosis and the corpus's second run; on 2026-11-30, 1 to 82 at P8's close, before its session's checker, with the close's step 0, the typed times' count, the manifesto's check, the report's numbers, the projection, the whole list, the nine stale mutants rewritten and their reasons, the close's checks, the session checker's cost, calls, citations and notice, the checks again after its fixes, the pin, the timing, the proof, the push and its CI, and the checks before the records' second commit; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 02:32:51 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; the earlier brings' times are their commits', in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-29, sections 1 to 6 at P8's start; 1 to 10 with decisions 99 to 103 and gitleaks' binary; 1 to 13 with the expectation's size, projection and planted folders; 1 to 18 with the green's three suites, the canary and decision 108's probe; 1 to 31 with the acceptance's runs and its size; and 1 to 42 at the tables' commit, with the real tables, decision 109's diagnosis and the corpus's second run; on 2026-11-30, 1 to 82 at P8's close, before its session's checker, with the close's step 0, the typed times' count, the manifesto's check, the report's numbers, the projection, the whole list, the nine stale mutants rewritten and their reasons, the close's checks, the session checker's cost, calls, citations and notice, the checks again after its fixes, the pin, the timing, the proof, the push and its CI, and the checks before the records' second commit; and 1 to 87 at P9's start, with the records' dry run, their second push and its CI (83 to 85), P8's close's points and tokens (86) and the login's count that P8's close did not make (87); these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 17:33:59 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. previous-session-af2.out: step 0: AF2's session, its points (the Max week 33% to 39%, 6 points; the Fable week 10% to 10%, 0) and its tokens by type, raw and weighted, its main transcript and its three agents (previous_session_af2.py); the main transcripts meeting the window: AF2's and this session's first minutes; AF2's report, its cost; STATUS
 
@@ -3315,3 +3315,75 @@ Mon Nov 30 02:32:40 -03 2026
 the pattern's rehearsal: 19 forms of a clock time, missed 0; 19 near texts, hit 0
 new prose lines since b22f465 read: 190; with a clock time: 0
 clock exit 0
+
+## 83. dry-run-p8-records.out: P8's close: the records' dry run by push_close.sh of decision 97's sha256, through the kit's pre-push: clean, 1 commit, 3 files, 8b8aeb1..aabba3a; STATUS, at P9's start
+
+Mon Nov 30 02:33:03 -03 2026
+kit: clean: 1 commit, 3 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   8b8aeb1..aabba3a  main -> main
+dry-run exit 0
+Mon Nov 30 02:33:04 -03 2026
+
+## 84. push-p8-records.out: P8's close: the records' second push, with the owner's ok, by the same script, through the kit's pre-push: clean, 8b8aeb1..aabba3a, push exit 0; STATUS, at P9's start
+
+Mon Nov 30 02:34:47 -03 2026
+kit: clean: 1 commit, 3 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   8b8aeb1..aabba3a  main -> main
+push exit 0
+Mon Nov 30 02:34:49 -03 2026
+
+## 85. ci-aabba3a.out: P8's close: the CI's run of aabba3a, by gh run view --json, no run id (ci_wait.py, ci_view.py): push, completed, success; both jobs, 3.13 and 3.15, 7 of 7 steps each; STATUS, at P9's start
+
+Mon Nov 30 02:48:06 -03 2026
+the run of aabba3afddb1cf3082c4bc61d66d6ef911610853, by gh run view --json (no run id): push, completed, success
+job tests (3.15): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+job tests (3.13): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+ci_view exit 0
+
+## 86. step0-p8close-tokens.out: P9's start, step 0: P8's close's points and tokens (decision 55, its note of 2026-11-25), by previous_session_p9.py: 2 points of the Max week, 42% to 44%, this session's first minutes inside, and 0 of the Fable week; its main transcript and its session checker, raw and weighted by price; P8's report, its cost
+
+== This session's prompts (timestamps only; local, -03) ==
+  2026-11-30 17:21:33  text
+  2026-11-30 17:25:29  with an image
+  2026-11-30 17:25:29  text
+  2026-11-30 17:31:58  text
+== The window: from P8's close's first timestamp, 2026-11-29 23:56:38, to the owner's /usage at this session's opening, 2026-11-30 17:25:29 (the prompt with an image; local, -03) ==
+  2026-11-30 16:26:12 to 2026-11-30 17:32:24  c90b0950  (folder ends ortfolio-privacy-kit)
+  2026-11-29 23:56:38 to 2026-11-30 03:52:07  e10dcbe2  (folder ends ortfolio-privacy-kit)
+  main transcripts meeting the window: 2
+== P8's close, by type ==
+  main transcript's span: 2026-11-29 23:56:38 to 2026-11-30 03:52:07
+  its agents' transcripts: 1
+  main transcript, claude-opus-5-5: input 610; write_5m 0; write_1h 567,986; read 111,647,540; output 259,018 (tokens); raw 112,475,154 tokens
+  main transcript: 286 assistant messages; with no split of the cache's writing: 0; unpriced messages: 0; weighted 32.06 dollars
+  agent agent-a09db381… (agentType general-purpose, model sonnet, effort high, description P8 session checker, read only; 01:50:51 to 01:57:10), claude-sonnet-5-5: input 98; write_5m 233,092; write_1h 0; read 7,742,473; output 47,764 (tokens); raw 8,023,427 tokens
+  agent agent-a09db381… (agentType general-purpose, model sonnet, effort high, description P8 session checker, read only; 01:50:51 to 01:57:10): 49 assistant messages; with no split of the cache's writing: 0; unpriced messages: 0; weighted 1.83 dollars
+P8's close: main transcript raw 112,475,154 tokens, weighted 32.06 dollars; its 1 agents raw 8,023,427 tokens, weighted 1.83 dollars; together raw 120,498,581 tokens, weighted 33.89 dollars
+P8's close: 44 - 42 = 2 points of the Max week (at 42% at its opening, by the owner's /usage at 2026-11-30 00:05:18, and at 44% at this session's opening, 2026-11-30 17:25; the week resets on 2026-12-01 at 04:59, so it did not reset between them)
+   the window holds this session's first minutes too, from its first timestamp, 2026-11-30 16:26:12, to the /usage, 2026-11-30 17:25:29: the 2 points are P8's close's and those minutes' (whole-point readings)
+P8's close, the Fable week: 10 - 10 = 0 points
+   the rows rounded to the cent: the agents' sum 1.83 and the whole's 33.89 dollars, against the totals above, 1.83 and 33.89, from the unrounded values
+   33.89 dollars over 2 Max points = 16.946 dollars a Max point (an estimate: whole-point readings)
+
+## 87. step0-login-count-p8.out: P9's start, step 0: the check P8's close did not make (its close_views.py counted the login in the old files' names): the account's login, read from gh api user and never printed, counted in the two views P8's close wrote, in P8's outbox and in docs/method/, 0 everywhere; P8's report, its close
+
+P8's close's two views (p8-scripts/close-credential.out, close-ci-last-run.out): files read 2, missing 0; the login as written 0, case ignored 0; files holding it 0
+P8's outbox, every file: files read 86, missing 0; the login as written 0, case ignored 0; files holding it 0
+the kit's docs/method/, every file: files read 279, missing 0; the login as written 0, case ignored 0; files holding it 0
+login count: 0 everywhere
