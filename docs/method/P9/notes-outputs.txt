@@ -1,6 +1,6 @@
 # P9's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 18:20:43 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 18:36:38 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. start-session-checks.out: P9's start: the session checks with the pinned commit 8b8aeb1 and the freeze file's sha256 b4382247..., gitleaks' binary included: all pass; STATUS, P9's report
 
@@ -227,3 +227,31 @@ packaging-26.3.dist-info
 pluggy-1.7.0.dist-info
 pygments-2.21.0.dist-info
 pytest-9.2.0.dist-info
+
+## 8. p9-size-estimate.out: P9's expectation: the size, piece by piece, in decision 32's unit, an estimate before any code: 1,107 to 1,749 lines before the review, 33 mutants at the estimate's count, the ceiling 2,623; P9's expectation, its size
+
+A. decision 110's test: tools/clock_times.py and its tests: code 45 to 70, tests 60 to 100, mutants 5 (10 lines): 115 to 180
+B. decision 112's check: tools/excerpts.py and its tests: code 20 to 35, tests 35 to 60, mutants 2 (4 lines): 59 to 99
+C. the unmutated run's names (lines changed, counted as added): code 12 to 18, tests 0 to 0, mutants 0 (0 lines): 12 to 18
+D1. the generator's child, each case serialized in its try: code 4 to 10, tests 20 to 40, mutants 1 (2 lines): 26 to 52
+D2. the reserve's values by type (decision 114), in evaluation/gitleaks.py: code 60 to 100, tests 90 to 150, mutants 6 (12 lines): 162 to 262
+D3. gitleaks' side on the reserve, in evaluation/gitleaks.py: code 40 to 70, tests 60 to 110, mutants 3 (6 lines): 106 to 186
+D4. the P9 script, evaluation/blind.py: code 150 to 240, tests 180 to 300, mutants 11 (22 lines): 352 to 562
+D5. the launcher, evaluation/launch.py: code 50 to 90, tests 60 to 110, mutants 4 (8 lines): 118 to 208
+D6. R's isolation, byte for byte, into evaluation/, and the test of its sha256: code 140 to 150, tests 15 to 30, mutants 1 (2 lines): 157 to 182
+P9 before its review: 1107 to 1749 lines (estimate); mutants 33; the ceiling, 1.5 times the top: 2623
+PLAN.md, 3's row: 150 to 300 lines in the plan's first unit, written before the harness was a piece of its own (decision 84 and the preparation's items) and before decision 32's unit
+
+## 9. p9-size-estimate-by-table.out: P9's expectation: the size again, the mutants by piece read from the expectation's own table (the owner's answer on P9's ceiling; section 8 had them typed, 33 against the table's 34): 1,109 to 1,751 lines before the review, 34 mutants, the ceiling 2,626; P9's expectation, its size; decision 120
+
+A. decision 110's test: tools/clock_times.py and its tests: code 45 to 70, tests 60 to 100, mutants 7 (14 lines): 119 to 184
+B. decision 112's check: tools/excerpts.py and its tests: code 20 to 35, tests 35 to 60, mutants 2 (4 lines): 59 to 99
+C. the unmutated run's names (lines changed, counted as added): code 12 to 18, tests 0 to 0, mutants 0 (0 lines): 12 to 18
+D1. the generator's child, each case serialized in its try: code 4 to 10, tests 20 to 40, mutants 1 (2 lines): 26 to 52
+D2. the reserve's values by type (decision 114), in evaluation/gitleaks.py: code 60 to 100, tests 90 to 150, mutants 6 (12 lines): 162 to 262
+D3. gitleaks' side on the reserve, in evaluation/gitleaks.py: code 40 to 70, tests 60 to 110, mutants 3 (6 lines): 106 to 186
+D4. the P9 script, evaluation/blind.py: code 150 to 240, tests 180 to 300, mutants 10 (20 lines): 350 to 560
+D5. the launcher, evaluation/launch.py: code 50 to 90, tests 60 to 110, mutants 4 (8 lines): 118 to 208
+D6. R's isolation, byte for byte, into evaluation/, and the test of its sha256: code 140 to 150, tests 15 to 30, mutants 1 (2 lines): 157 to 182
+the expectation's table: 34 mutants, by the killing case's prefix {'BL': 10, 'CT': 7, 'EX': 2, 'GC': 1, 'IS': 1, 'LA': 4, 'RG': 3, 'VL': 6}; counted in a piece 34
+P9 before its review: 1109 to 1751 lines (estimate); mutants 34; the ceiling, 1.5 times the top: 2626
