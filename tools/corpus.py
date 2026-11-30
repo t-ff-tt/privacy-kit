@@ -267,6 +267,29 @@ def searched(engine, name, text):
     return found
 
 
+def unread(seen):
+    """Why a file searched in both branches goes to review, or None: only its search in the branch the kit ships failing; a
+    failure in the word's branch alone keeps it read, its alarm counted (P5's reviewer, R-08; P8)."""
+    return "search" if seen.get("without") is None else None
+
+
+TEST_FOLDERS = {"test", "tests", "testing", "__tests__", "spec", "specs"}
+DOC_FOLDERS = {"doc", "docs", "documentation", "example", "examples", "sample", "samples", "demo", "demos"}
+TEST_FILE = re.compile(r"test_.*|.*_tests?\..*|conftest\.py|.*\.(?:test|spec)\..*")
+CLASSES = ("tests", "docs and examples", "the rest")
+
+
+def path_class(name):
+    """A corpus file's class of path, fixed before P8's run (decision 100, (3)): tests, then docs and examples, then the rest,
+    by the path's folders and its file's name, the case ignored."""
+    *folders, file = name.lower().split("/")
+    if TEST_FOLDERS & set(folders) or TEST_FILE.fullmatch(file):
+        return "tests"
+    if DOC_FOLDERS & set(folders) or file.endswith((".md", ".rst", ".ipynb")):
+        return "docs and examples"
+    return "the rest"
+
+
 def review_line(label, read, review):
     return (f"{label}: files read: {read}; in review: {sum(review.values())} (over 1 MiB {review['size']}, binary {review['binary']}, "
             f"unreadable {review['unreadable']}, by its search {review['search']})")
@@ -288,13 +311,13 @@ def measure(manifest, folder):
     with Engine(list(personal.rules(False))) as without, Engine(list(personal.rules(True))) as with_word:
         for name, text, why in files_of(manifest, folder):
             seen = {} if why else {"without": searched(without, name, text), "with": searched(with_word, name, text)}
-            why = why or ("search" if None in seen.values() else None)
+            why = why or unread(seen)
             if why:
                 review[why] += 1
                 continue
             read += 1
             for key, kept in (("alarm", [h for h in seen["without"] if h[3] == "bare"]),
-                              ("word", [h for h in seen["with"] if h[3] == "bare"]),
+                              ("word", [h for h in seen["with"] or [] if h[3] == "bare"]),
                               ("glued", [h for h in seen["without"] if h[3] == "glued"]),
                               *((shown, [h for h in seen["without"] if f"{h[2]}, {h[3]}" == shown or h[2] == shown])
                                 for shown in KINDS_SHOWN)):
@@ -322,7 +345,7 @@ def secrets(manifest, folder):
     from privacy_kit.engine import Engine
     if not checked(manifest, folder):
         return 1
-    read, review, files, findings = 0, Counter(), Counter(), Counter()
+    read, review, files, findings, by_class = 0, Counter(), Counter(), Counter(), Counter()
     with Engine(list(rules.SECRETS)) as engine:
         for name, text, why in files_of(manifest, folder):
             found = None if why else searched(engine, name, text)
@@ -335,8 +358,10 @@ def secrets(manifest, folder):
                 kept = {(place, line) for place, line, kind, _ in found if kind == rule.type}
                 files[rule.type] += bool(kept)
                 findings[rule.type] += len(kept)
+                by_class[rule.type, path_class(name)] += bool(kept)
     print("\n".join([review_line("secrets", read, review)]
-                    + [f"{rule.type}: {plural(files[rule.type], 'file')}, {plural(findings[rule.type], 'finding')}" for rule in rules.SECRETS]))
+                    + [f"{rule.type}: {plural(files[rule.type], 'file')}, {plural(findings[rule.type], 'finding')}; files by class: "
+                       + ", ".join(f"{c} {by_class[rule.type, c]}" for c in CLASSES) for rule in rules.SECRETS]))
     return 0
 
 

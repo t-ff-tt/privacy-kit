@@ -34,13 +34,56 @@ class RunnerError(Exception):
     """The kit's output could not be read back: why, with a case's index, never a path nor a value."""
 
 
-def match(shown, raws, case):
-    """The index of the one raw path that the shown path stands for."""
-    pattern = re.compile(".+?".join(re.escape(part) for part in BRACKET.split(shown)), re.S)
-    found = [n for n, raw in enumerate(raws) if pattern.fullmatch(show(raw))]
-    if len(found) != 1:
-        raise RunnerError(f"case {case}: a shown path matches {len(found)} of its files")
-    return found[0]
+SHAPES = {"cpf": r"[0-9 .()/+-]+", "cnpj_numeric": r"[0-9 .()/+-]+", "phone": r"[0-9 .()/+-]+",
+          "cnpj_alphanumeric": r"[0-9A-Za-z .()/+-]+", "email": r"[^/\s]+@[^/\s]+",
+          "env_file": r"[^/]+"}  # a bracket's own types' characters (decision 104); env_file's hit is a file's name alone
+
+
+def fitting(shown):
+    """The pattern a shown path stands for: each bracket fits the characters of its own types, or any characters when one of
+    them has no shape of its own (a term, a home path, a secret)."""
+    def bracket(text):
+        types = text[1:-1].split(", ")
+        return "(?:" + "|".join(SHAPES[t] for t in types) + ")" if all(t in SHAPES for t in types) else ".+?"
+    parts = BRACKET.split(shown)
+    return re.compile(re.escape(parts[0]) + "".join(bracket(b) + re.escape(p) for b, p in zip(BRACKET.findall(shown), parts[1:])),
+                      re.S)
+
+
+def rank(where):
+    return 0 if where == "path" else float("inf") if where == "review" else where
+
+
+def placed(lines, raws, case):
+    """Each line's file, by the kit's own order (decision 104): the kit prints a file's lines together, its path's first, its
+    content's up by line, its review last, in the order it reads its files, which `raws` follows; a line that does not go on
+    from the one before starts a new group. Each group takes a file after the last one placed whose path its shown path fits;
+    one placement fitting every group holds, and any other count is refused, never guessed. `lines` are (shown path, place:
+    'path', a line's number or 'review'); the result, each line's position in `raws`."""
+    groups = []
+    for n, (shown, where) in enumerate(lines):
+        if groups and groups[-1][0] == shown and rank(where) > rank(lines[groups[-1][1][-1]][1]):
+            groups[-1][1].append(n)
+        else:
+            groups.append((shown, [n]))
+    fits = [[k for k, raw in enumerate(raws) if fitting(shown).fullmatch(show(raw))] for shown, _ in groups]
+    memo = {}
+
+    def ways(g, after):
+        if g == len(groups):
+            return 1
+        if (g, after) not in memo:
+            memo[g, after] = min(2, sum(ways(g + 1, k) for k in fits[g] if k > after))
+        return memo[g, after]
+    total = ways(0, -1)
+    if total != 1:
+        raise RunnerError(f"case {case}: its lines fit {total} placements of its files")
+    found, after = [None] * len(lines), -1
+    for g, (_, members) in enumerate(groups):
+        after = next(k for k in fits[g] if k > after and ways(g + 1, k))
+        for n in members:
+            found[n] = after
+    return found
 
 
 def run(cases, python=sys.executable, word_required=None):
@@ -58,7 +101,7 @@ def run(cases, python=sys.executable, word_required=None):
         done = subprocess.run([python, "-I", "-c", RUN, SRC, branch, *paths], cwd=work, capture_output=True)  # -I: no PYTHON* variable read
     if done.returncode not in (0, 1, 3):
         raise RunnerError(f"the kit exited {done.returncode}")
-    findings, reviews = [[] for _ in cases], [[] for _ in cases]
+    findings, reviews, read_lines = [[] for _ in cases], [[] for _ in cases], [[] for _ in cases]
     lines = done.stdout.decode("utf-8", "surrogateescape").split("\n")
     summary = lines[-2] if len(lines) >= 2 else None
     for line in lines[:-2]:
@@ -66,14 +109,15 @@ def run(cases, python=sys.executable, word_required=None):
         where = CASE.fullmatch(read.group("shown")) if read else None
         if where is None or int(where.group(1)) >= len(cases):
             raise RunnerError("a line of the kit's output was not read")
-        n = int(where.group(1))
-        index = match(where.group(2), [raw for raw, _ in cases[n]], n)
-        if read.re is REVIEW:
-            reviews[n].append(index)
-        else:
-            line_number = int(read.group("line")) if read.group("line") else None
-            findings[n].append({"types": read.group("types").split(", "), "place": "content" if line_number else "path",
-                                "file": index, "line": line_number})
+        place = "review" if read.re is REVIEW else int(read.group("line")) if read.group("line") else "path"
+        read_lines[int(where.group(1))].append((where.group(2), place, None if read.re is REVIEW else read.group("types")))
+    for n, got in enumerate(read_lines):  # the scan mode reads a case's files in its arguments' order, the case's own
+        for (_, place, types), index in zip(got, placed([(shown, place) for shown, place, _ in got], [raw for raw, _ in cases[n]], n)):
+            if place == "review":
+                reviews[n].append(index)
+            else:
+                findings[n].append({"types": types.split(", "), "place": "path" if place == "path" else "content",
+                                    "file": index, "line": None if place == "path" else place})
     if not coherent(done.returncode, summary, sum(map(len, findings)), sum(map(len, reviews))):
         raise RunnerError(INCOHERENT)  # an exit with no coherent summary is never pass, as in the places' run (AF2's item 16)
     return [{"outcome": "block", "findings": found} if found else {"outcome": "review", "files": reviewed} if reviewed
@@ -140,6 +184,14 @@ def prepared(n, case, work):
         who, wanted = reader.build(case, folder)
         env = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
         env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", **who)
+        step = "order"  # the kit's commit mode reads the index in Git's order, read back here (decision 104)
+        listed = subprocess.run(["git", "-C", str(folder), "ls-files", "-z"], env=env, capture_output=True, check=True).stdout
+        raws = [entry["path"].reveal() for entry in case["files"]]
+        coded = [raw.encode("utf-8", "surrogateescape") for raw in raws]
+        listed = listed.split(b"\0")[:-1]  # the case's files and what the reader adds, its identities list when the case has none
+        order = [(coded.index(name) if name in coded else None, name.decode("utf-8", "surrogateescape")) for name in listed]
+        if sorted(k for k, _ in order if k is not None) != list(range(len(raws))):
+            return {"outcome": "not_measured", "why": "build: order"}
         step = "message"
         message = Path(work, f"c{n}.message")
         message.write_bytes(reader.encoded(reader.DEFAULT_MESSAGE if case["message"] is None else case["message"].reveal(), "message"))
@@ -170,8 +222,7 @@ def prepared(n, case, work):
         return {"outcome": "not_measured", "why": f"interface: {error.field}"}
     except Exception:
         return {"outcome": "not_measured", "why": f"build: {step}"}
-    return {"folder": folder, "env": env, "message": message, "terms": terms, "tag": tag,
-            "raws": [entry["path"].reveal() for entry in case["files"]]}
+    return {"folder": folder, "env": env, "message": message, "terms": terms, "tag": tag, "raws": raws, "order": order}
 
 
 def coherent(code, summary, findings, reviews):
@@ -189,7 +240,7 @@ def coherent(code, summary, findings, reviews):
 def answered(n, ready, python, branch, limit):
     """Phase 2, the kit on a built case (decision 84, (3)): each call read line by line, a review by its reason first; the
     case's outcome, the first of ORDER that holds."""
-    classes, found, reviewed = set(), [], []
+    classes, found, reviewed, files_read = set(), [], [], []
     flags = kit_flags(ready["terms"])
     calls = [("commit", ready["folder"], ready["env"], [*flags, "commit"], None),
              ("message", ready["folder"], ready["env"], [*flags, "hook", "commit-msg", "--", str(ready["message"])], None)]
@@ -216,16 +267,8 @@ def answered(n, ready, python, branch, limit):
                 findings += 1
             elif mode == "commit" and (REVIEW.fullmatch(line) or FINDING.fullmatch(line)):
                 read = REVIEW.fullmatch(line) or FINDING.fullmatch(line)
-                pattern = re.compile(".+?".join(re.escape(part) for part in BRACKET.split(read.group("shown"))), re.S)
-                which = [k for k, raw in enumerate(ready["raws"]) if pattern.fullmatch(show(raw))]
-                if len(which) != 1:
-                    classes.add("unread path")
-                elif read.re is REVIEW:
-                    reviewed.append(which[0])
-                else:
-                    number = int(read.group("line")) if read.group("line") else None
-                    found.append({"types": read.group("types").split(", "), "place": "content" if number else "path",
-                                  "file": which[0], "line": number})
+                place = "review" if read.re is REVIEW else int(read.group("line")) if read.group("line") else "path"
+                files_read.append((read.group("shown"), place, None if read.re is REVIEW else read.group("types")))
                 if read.re is REVIEW:
                     reviews += 1
                 else:
@@ -250,6 +293,21 @@ def answered(n, ready, python, branch, limit):
                 classes.add("unread")
         if not coherent(code, summary, findings, reviews):
             classes.add("incoherent")
+    if files_read:  # each line's file by the kit's own order, Git's index (decision 104)
+        try:
+            positions = placed([(shown, place) for shown, place, _ in files_read], [name for _, name in ready["order"]], n)
+        except RunnerError:
+            classes.add("unread path")
+        else:
+            for (_, place, types), position in zip(files_read, positions):
+                index = ready["order"][position][0]
+                if index is None:  # a line on a file the reader added, not the case's
+                    classes.add("unread path")
+                elif place == "review":
+                    reviewed.append(index)
+                else:
+                    found.append({"types": types.split(", "), "place": "path" if place == "path" else "content", "file": index,
+                                  "line": None if place == "path" else place})
     if found:
         classes.add("block")
     if reviewed:

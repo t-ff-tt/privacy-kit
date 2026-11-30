@@ -37,7 +37,7 @@ PASSES = re.compile(r"\$(?:[A-Za-z_]\w*|\{[^}\n]*\}|\{\{[^}\n]*\}\})|\$\([^)\n]*
                     r"|(?i:your[-_. ](?:[A-Za-z0-9]+[-_. ])*?(?:password|token|key|secret)(?:[-_. ]here)?)")  # words with no separator in them: one split
 CONFIGURATION = (".ini", ".yaml", ".yml", ".toml", ".properties", ".conf")
 SHELL = (".sh", ".bash", ".zsh")
-URL = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://[^\s:/@\"'`]*:(?P<password>[^\s/@\"'`]+)@(?=[A-Za-z0-9\[])")
+URL = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://[^\s:/?#@\"'`]*:(?P<password>[^\s/?#\"'`]+)@(?=[A-Za-z0-9\[])")  # P8: the password to its authority's last @ (P5's R-06)
 ENV_FILE = re.compile(r"(?i)\.env(?:\..+)?")
 ENV_EXAMPLE = re.compile(r"(?i)\.env\.(?:example|sample|template)")
 MINIMUM = 8  # a password's literal value, in characters

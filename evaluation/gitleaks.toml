@@ -1,0 +1,4 @@
+title = "gitleaks' own default rules, as the pinned binary ships them, by an explicit file (P8; decision 99)"
+
+[extend]
+useDefault = true

@@ -24,7 +24,7 @@ FORMATTED_CNPJ = re.compile(LEFT + r"[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A
 BARE_14 = re.compile(LEFT + r"[0-9A-Z]{12}\d{2}" + RIGHT)
 PHONE = re.compile(LEFT + r"(?:\+55[ -]?(?:\((?P<a>\d\d)\) ?|(?P<b>\d\d)[ -]?)|\((?P<c>\d\d)\) ?|(?P<d>\d\d)[ -])"
                    r"(?P<number>(?:[6-9] ?\d{4}|[2-6]\d{3})[ -]?\d{4})" + RIGHT)
-GLUED = re.compile(LEFT + r"55(?P<ddd>\d\d)(?P<number>9\d{8}|[2-6]\d{7})" + RIGHT)
+GLUED = re.compile(LEFT + r"(?<!\+)55(?P<ddd>\d\d)(?P<number>9\d{8}|[2-6]\d{7})" + RIGHT)
 EMAIL = re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@(?P<domain>(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,})(?![\w-])")
 URL_USER = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://[^\s/?#@\"'`<>]*@")  # the user's @, before the authority ends
 RESERVED_NAMES, RESERVED_TOPS = ("example.com", "example.net", "example.org"), ("test", "example", "invalid", "localhost")

@@ -123,11 +123,55 @@ def kit_report(built, outcomes, made, clean_outcome, branch="without_word"):
     return lines, 1 if bad else 0
 
 
+def measured_by(root, binary, config):
+    """One sha256 over what a table measured (decision 102, (4)): the sorted lines `<name>\t<sha256>` of every file of
+    src/privacy_kit/, the runner, the reader, gitleaks' binary and its configuration; P9's freeze computes it again."""
+    root, digest_of = Path(root), lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    names = [p.relative_to(root).as_posix() for p in (root / "src" / "privacy_kit").glob("*.py")]
+    names += ["evaluation/runner.py", "evaluation/reader.py"]
+    lines = [f"{name}\t{digest_of(root / name)}" for name in names]
+    lines += [f"gitleaks' binary\t{digest_of(binary)}", f"gitleaks' configuration\t{digest_of(config)}"]
+    return hashlib.sha256("\n".join(sorted(lines)).encode()).hexdigest()
+
+
+def gitleaks_lines(built, kit, side):
+    """The planted set's table (P8's expectation, D): by each of the four content rules, gitleaks, the kit and both together;
+    the places gitleaks does not read; its alarms; and the clean set's hits by their position, never a value."""
+    from evaluation.gitleaks import CONTENT_RULES
+    if side["failed"]:
+        return [f"gitleaks: {side['failed']}"]
+    lines, verdicts = [], side["cases"]
+    for rule in CONTENT_RULES:
+        rows = [n for n, case in enumerate(built) if case["rule"] == rule and not case["near_miss"]
+                and verdicts[n]["verdict"] in ("caught", "missed")
+                or case["rule"] == rule and verdicts[n]["verdict"] == "not read" and verdicts[n]["why"] == "its file"]
+        if not rows:
+            continue
+        read = [n for n in rows if verdicts[n]["verdict"] != "not read"]
+        caught = [n for n in read if verdicts[n]["verdict"] == "caught"]
+        kept = [n for n in rows if reader.same(built[n]["expected"]["without_word"], kit[n])]
+        lines += [f"gitleaks, planted {rule} content: {len(caught)} of {len(read)} caught; elsewhere "
+                  f"{sum(verdicts[n].get('elsewhere', 0) for n in read)}",
+                  f"kit, planted {rule} content: {len(kept)} of {len(rows)} as expected",
+                  f"both, planted {rule} content: {len(set(kept) | set(caught))} of {len(rows)}"]
+    why = Counter(v["why"] for v in verdicts if v["verdict"] == "not read")
+    content = why["not a file's content"]
+    lines.append(f"gitleaks, not read: not a file's content {content}, its file {why['its file']}")
+    lines.append(f"gitleaks, the planted set's near misses: alarms {sum(v['verdict'] == 'alarm' for v in verdicts)}; "
+                 f"other rules' cases with a finding: {sum(v['verdict'] == 'another case' for v in verdicts)}")
+    lines += [f"gitleaks, a clean hit: file {hit['file']}, line {hit['line']}: {hit['rule']}" for hit in side["clean"]]
+    lines.append(f"gitleaks, the clean set: hits {len(side['clean'])}; inline allow comments: {side['allow comments']}")
+    return lines
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="counts")
     parser.add_argument("--seed", type=int, default=planted.SEED)
     parser.add_argument("--kit", action="store_true", help="also run the kit over both sets, by the runner")
+    parser.add_argument("--gitleaks", metavar="BINARY", help="with --kit, also run gitleaks over both sets (P8)")
     args = parser.parse_args(argv)
+    if args.gitleaks and not args.kit:
+        parser.error("--gitleaks needs --kit")
     found = problems(ROOT)
     built = [planted.build(case_id, args.seed) for case_id in planted.cases()]
     made = clean.files(args.seed)
@@ -148,11 +192,23 @@ def main(argv=None):
         from evaluation.runner import run_places
         clean_case = {"files": [{"path": f["path"], "data": f["data"]} for f in made], "message": None, "author": None,
                       "committer": None, "tag": None, "terms": None}
+        if args.gitleaks:  # the table's first line: what it measured (decision 102, (4))
+            from evaluation.gitleaks import CONFIG
+            print(f"measured: sha256 {measured_by(ROOT, args.gitleaks, CONFIG)} (src/privacy_kit/, the runner, the reader, "
+                  "gitleaks' binary and its configuration)")
+        shipped = None
         for branch in BRANCHES:
             outcomes = run_places(built + [clean_case], word_required=branch == "with_word")
             lines, failed = kit_report(built, outcomes[:-1], made, outcomes[-1], branch)
             print("\n".join(lines))
             code = code or failed
+            shipped = outcomes[:-1] if branch == "without_word" else shipped
+        if args.gitleaks:
+            from evaluation import gitleaks
+            values = [value for case in built for value in case["values"]] + [trap["value"] for f in made for trap in f["traps"]]
+            side = gitleaks.measured(built, shipped, clean_case, args.gitleaks, values)
+            print("\n".join(gitleaks_lines(built, shipped, side)))
+            code = code or bool(side["failed"])
     return 0 if found == [] and code == 0 else 1
 
 

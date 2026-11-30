@@ -10,6 +10,7 @@ import signal
 import subprocess
 
 from caught import caught
+from ready import ready_first
 from test_af2_identity import parsed
 from test_af2_instrument import form_on, instrument, mutants, stand_in
 from test_af_instrument import FILES
@@ -86,6 +87,7 @@ def ended(folder, killpg):
 def test_the_instrument_s_run_gives_up_the_pipe_after_its_grace(tmp_path, monkeypatch):  # BK6
     tool, real = instrument(), os.killpg
     monkeypatch.setattr(os, "killpg", refusing_end())
+    ready_first(monkeypatch, tool, tmp_path / "held")  # the limit from the holder's own word (decision 108)
     try:
         got = caught((PermissionError,), lambda: tool.limited(["sh", "-c", HOLDER], str(tmp_path), dict(os.environ), 0.3))
         when_back = state(tmp_path)
@@ -101,6 +103,7 @@ def test_the_runner_s_call_gives_up_the_pipe_after_its_grace(tmp_path, monkeypat
     python.chmod(0o755)
     real = os.killpg
     monkeypatch.setattr(os, "killpg", refusing_end())
+    ready_first(monkeypatch, runner, tmp_path / "held")  # the limit from the holder's own word (decision 108)
     try:
         got = caught((PermissionError,), lambda: runner.kit(str(python), str(tmp_path), dict(os.environ), "ships", "commit", limit=0.3))
         when_back = state(tmp_path)

@@ -17,7 +17,7 @@ from caught import caught
 from evaluation.masked import MaskedValue
 
 FAKE = '''#!{python}
-import json, os, sys
+import json, os, re, sys
 from pathlib import Path
 here = Path(sys.argv[0])
 plan = json.loads(here.with_suffix(".json").read_text())
@@ -38,7 +38,7 @@ for root, _, names in os.walk(scanned):
             for trigger in plan["triggers"]:
                 if trigger in line:
                     found.append({{"RuleID": "fake-rule", "StartLine": number, "EndLine": number + plan.get("span", 0), "File": path,
-                                  "Secret": mark, "Match": line.replace(trigger, mark)}})
+                                  "Secret": mark, "Match": re.sub(re.escape(trigger) + r"\\S*", mark, line)}})
 found += plan.get("extra", [])
 if report and not plan.get("no_report"):
     Path(report).write_text(json.dumps(found))

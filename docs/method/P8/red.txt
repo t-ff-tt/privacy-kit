@@ -392,3 +392,202 @@ RN4: no red  <- NOT AS ITS ROW
 RN5: no red  <- NOT AS ITS ROW
 SB1: red
 rows 57: red 49, no red 8; not as their row: 2
+
+## 3. A note of 2026-11-29, at 20:37, by `date` (the owner's check of the red; decision 106): the rows by pytest's id
+
+Section 2 closes with "not as their row: 2": those two are P6's RN4 and RN5 (`tests/test_runner.py`, lines 105 and 111), tests P8 did not touch, which pass on the code before as they must; the rows' script matched the comments' labels, which `tests/test_runner.py` repeats between P4 and P6 (RN1, RN2, RN4 and RN5). P8's rows are 55, not 57: 49 red, each by `AssertionError`, and 6 with no red, as their rows say. The same run, its rows chosen by pytest's id (the session notes' `red_rows_by_id.py`), the label printed beside each:
+
+tests/test_p8_runner.py::test_two_files_in_one_folder_a_value_in_one_name_by_the_commit_mode (PO1): red
+tests/test_p8_runner.py::test_two_files_in_one_folder_a_value_in_one_name_by_the_scan_mode (PO2): red
+tests/test_p8_runner.py::test_two_files_in_one_folder_each_with_a_value_in_its_name (PO3): red
+tests/test_p8_runner.py::test_two_paths_that_print_alike_are_placed_by_the_order (PO4): red
+tests/test_p8_runner.py::test_a_silent_near_miss_beside_a_value_is_refused (PO5): red
+tests/test_p8_runner.py::test_a_plain_file_and_a_file_with_a_content_finding (PO6): no red
+tests/test_p8_runner.py::test_a_shown_path_that_fits_no_file_is_refused (PO7): red
+tests/test_p8_runner.py::test_a_bracket_fits_only_its_own_types (PO8): red
+tests/test_p8_runner.py::test_a_file_s_lines_go_down_its_places_and_a_new_file_starts_again (PO9): red
+tests/test_p8_url.py::test_an_at_as_the_password_s_second_character_is_caught (UL1): red
+tests/test_p8_url.py::test_the_password_s_span_holds_its_at (UL2): red
+tests/test_p8_url.py::test_an_at_in_the_query_never_joins_the_password (UL3): no red
+tests/test_p8_url.py::test_an_at_in_the_fragment_never_joins_the_password (UL4): no red
+tests/test_p8_url.py::test_two_ats_in_the_password_and_a_port (UL5): red
+tests/test_p8_url.py::test_the_rule_is_linear_in_its_hits (UL6): no red
+tests/test_p8_corpus.py::test_an_e164_number_is_not_a_glued_form (CO1): red
+tests/test_p8_corpus.py::test_fifty_five_glued_with_no_plus_stays_glued (CO2): no red
+tests/test_p8_corpus.py::test_a_failed_search_in_the_word_s_branch_keeps_the_file_read (CO3): red
+tests/test_p8_corpus.py::test_a_failed_search_in_the_shipped_branch_sends_the_file_to_review (CO4): red
+tests/test_p8_corpus.py::test_the_classes_of_path (CO5): red
+tests/test_p8_corpus.py::test_the_classes_edges (CO6): red
+tests/test_p8_corpus.py::test_the_secrets_counts_by_class (CO7): red
+tests/test_p8_gitleaks.py::test_gitleaks_gets_the_owner_s_flags (GL1): red
+tests/test_p8_gitleaks.py::test_gitleaks_runs_from_an_empty_folder_with_no_gitleaks_variable (GL2): red
+tests/test_p8_gitleaks.py::test_a_finding_at_the_expected_line_is_a_catch (GL3): red
+tests/test_p8_gitleaks.py::test_a_finding_at_another_line_is_elsewhere (GL4): red
+tests/test_p8_gitleaks.py::test_a_finding_over_several_lines_holds_each_of_them (GL5): red
+tests/test_p8_gitleaks.py::test_a_near_miss_with_a_finding_is_an_alarm (GL6): red
+tests/test_p8_gitleaks.py::test_a_finding_in_another_rule_s_case (GL7): red
+tests/test_p8_gitleaks.py::test_a_clean_finding_by_its_position (GL8): red
+tests/test_p8_gitleaks.py::test_a_place_that_is_no_file_s_content_is_not_read (GL9): red
+tests/test_p8_gitleaks.py::test_a_file_gitleaks_does_not_read_is_counted_apart (GL10): red
+tests/test_p8_gitleaks.py::test_a_case_not_measured_leaves_both_sides (GL11): red
+tests/test_p8_gitleaks.py::test_a_failure_of_gitleaks_is_its_side_s_alone (GL12): red
+tests/test_p8_gitleaks.py::test_a_finding_whose_file_is_not_read_back (GL14): red
+tests/test_p8_gitleaks.py::test_a_clean_run_with_no_finding (GL15): red
+tests/test_p8_gitleaks.py::test_an_inline_allow_comment_is_counted (GL16): red
+tests/test_p8_gitleaks.py::test_counts_prints_both_sides_by_rule (GL17): red
+tests/test_p8_gitleaks.py::test_gitleaks_without_the_kit_is_refused (GL18): no red
+tests/test_p8_gitleaks.py::test_a_report_with_no_value (RV1): red
+tests/test_p8_gitleaks.py::test_a_value_whole_in_a_field (RV2): red
+tests/test_p8_gitleaks.py::test_a_run_of_eight_of_a_value_s_core_in_match (RV3): red
+tests/test_p8_gitleaks.py::test_a_short_value_is_searched_whole (RV5): red
+tests/test_p8_gitleaks.py::test_a_run_of_seven_is_not_a_hit (RV6): red
+tests/test_p8_gitleaks.py::test_a_url_s_scheme_and_host_are_no_part_of_its_core (RV7): red
+tests/test_p8_gitleaks.py::test_a_pem_body_is_its_core (RV8): red
+tests/test_p8_gitleaks.py::test_go_s_html_escapes_are_undone (RV9): red
+tests/test_p8_gitleaks.py::test_a_report_carrying_a_value_stops_gitleaks_side (RV10): red
+tests/test_p8_gitleaks.py::test_the_sha256_of_what_was_measured (SK1): red
+tests/test_p8_gitleaks.py::test_a_byte_changed_changes_it (SK2): red
+tests/test_p8_gitleaks.py::test_a_file_added_to_the_kit_changes_it (SK3): red
+tests/test_runner.py::test_a_shown_path_with_brackets_matches_its_raw_path (RN3): red
+tests/test_runner.py::test_two_paths_that_print_alike_are_refused (RN4): red
+tests/test_runner.py::test_a_shown_path_that_matches_no_file_is_refused (RN5): red
+tests/test_corpus.py::test_the_secrets_baseline (SB1): red
+rows by pytest's id 55: red 49, no red 6; not as their row: 0; the run's failures outside the rows: 0
+
+## 4. The tests of the fake gitleaks, again on the code before (the expectation's amendment at the green; decision 107, (1))
+
+*The fake changed at the green: it redacts a secret whole, as `--redact` does. Its 16 test functions, by pytest's id (decision 106), ran again on `7b1cd7a`'s code in a throwaway worktree, by `red_run.py`, which now records the expectation's blob beside its `date`: each failed at its assertion.*
+
+Sun Nov 29 20:55:40 -03 2026
+the expectation's blob at this run: ce8d0a9ac71983159c61087d1420be1d025fc8f1
+FFFFFFFFFFFFFFFFFF                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           [100%]
+===================================================================================================================================================================================================================================================== FAILURES =====================================================================================================================================================================================================================================================
+_______________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_gitleaks_gets_the_owner_s_flags _______________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:124: in test_gitleaks_gets_the_owner_s_flags
+    assert (shapes(first["args"][:-1]) + ["<scanned>"],
+E   AssertionError
+________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_gitleaks_runs_from_an_empty_folder_with_no_gitleaks_variable _________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:134: in test_gitleaks_runs_from_an_empty_folder_with_no_gitleaks_variable
+    assert (first.get("cwd_items"), first.get("ignore_items"), first.get("cwd") != first.get("args", [None])[-1],
+E   AssertionError
+__________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_finding_at_the_expected_line_is_a_catch __________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:144: in test_a_finding_at_the_expected_line_is_a_catch
+    assert verdicts(measured(fake, [stand("token", [("a.txt", content(2))], line=2)])) == [{"verdict": "caught"}]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+___________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_finding_at_another_line_is_elsewhere ____________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:148: in test_a_finding_at_another_line_is_elsewhere
+    assert verdicts(measured(fake, [stand("token", [("a.txt", content(3))], line=2)])) == [{"verdict": "missed", "elsewhere": 1}]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_______________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_finding_over_several_lines_holds_each_of_them _______________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:154: in test_a_finding_over_several_lines_holds_each_of_them
+    assert got == [[{"verdict": "caught"}], [{"verdict": "caught"}]]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+___________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_near_miss_with_a_finding_is_an_alarm ____________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:158: in test_a_near_miss_with_a_finding_is_an_alarm
+    assert verdicts(measured(fake, [stand("token", [("a.txt", content(2))], near=True)])) == [{"verdict": "alarm", "findings": 1}]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_finding_in_another_rule_s_case _______________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:162: in test_a_finding_in_another_rule_s_case
+    assert verdicts(measured(fake, [stand("cpf", [("a.txt", content(2))], line=2)])) == [{"verdict": "another case", "findings": 1}]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_______________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_clean_finding_by_its_position _______________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:169: in test_a_clean_finding_by_its_position
+    assert (got["clean"] if isinstance(got, dict) else got) == [{"file": 1, "line": 3, "rule": "fake-rule"}]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_place_that_is_no_file_s_content_is_not_read ________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:174: in test_a_place_that_is_no_file_s_content_is_not_read
+    assert verdicts(measured(fake, cases)) == [{"verdict": "not read", "why": "not a file's content"}] * 2
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_______________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_file_gitleaks_does_not_read_is_counted_apart ________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:180: in test_a_file_gitleaks_does_not_read_is_counted_apart
+    assert verdicts(measured(fake, cases)) == [{"verdict": "not read", "why": "its file"}, {"verdict": "caught"}]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+____________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_case_not_measured_leaves_both_sides ____________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:186: in test_a_case_not_measured_leaves_both_sides
+    assert verdicts(got) == [{"verdict": "not measured"}]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+___________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_failure_of_gitleaks_is_its_side_s_alone[plan0-exit 2] ___________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:194: in test_a_failure_of_gitleaks_is_its_side_s_alone
+    assert (got.get("failed") if isinstance(got, dict) else got, got.get("cases") if isinstance(got, dict) else None) == (
+E   AssertionError
+_________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_failure_of_gitleaks_is_its_side_s_alone[plan1-no report] __________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:194: in test_a_failure_of_gitleaks_is_its_side_s_alone
+    assert (got.get("failed") if isinstance(got, dict) else got, got.get("cases") if isinstance(got, dict) else None) == (
+E   AssertionError
+___________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_failure_of_gitleaks_is_its_side_s_alone[plan2-exit 1 with no finding] ___________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:194: in test_a_failure_of_gitleaks_is_its_side_s_alone
+    assert (got.get("failed") if isinstance(got, dict) else got, got.get("cases") if isinstance(got, dict) else None) == (
+E   AssertionError
+____________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_finding_whose_file_is_not_read_back ____________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:202: in test_a_finding_whose_file_is_not_read_back
+    assert (got.get("failed") if isinstance(got, dict) else got) == "failed: a finding not read back"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_________________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_clean_run_with_no_finding _________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:207: in test_a_clean_run_with_no_finding
+    assert (got.get("failed") if isinstance(got, dict) else got, verdicts(got)) == (None, [{"verdict": "quiet"}])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_____________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_an_inline_allow_comment_is_counted ______________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:213: in test_an_inline_allow_comment_is_counted
+    assert (got.get("allow comments") if isinstance(got, dict) else got) == 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_report_carrying_a_value_stops_gitleaks_side ________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red worktree>/tests/test_p8_gitleaks.py:308: in test_a_report_carrying_a_value_stops_gitleaks_side
+    assert (got.get("failed") if isinstance(got, dict) else got) == "failed: the report carries 1 value"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+============================================================================================================================================================================================================================================= short test summary info ==============================================================================================================================================================================================================================================
+FAILED tests/test_p8_gitleaks.py::test_gitleaks_gets_the_owner_s_flags - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_gitleaks_runs_from_an_empty_folder_with_no_gitleaks_variable - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_finding_at_the_expected_line_is_a_catch - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_finding_at_another_line_is_elsewhere - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_finding_over_several_lines_holds_each_of_them - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_near_miss_with_a_finding_is_an_alarm - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_finding_in_another_rule_s_case - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_clean_finding_by_its_position - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_place_that_is_no_file_s_content_is_not_read - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_file_gitleaks_does_not_read_is_counted_apart - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_case_not_measured_leaves_both_sides - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_failure_of_gitleaks_is_its_side_s_alone[plan0-exit 2] - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_failure_of_gitleaks_is_its_side_s_alone[plan1-no report] - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_failure_of_gitleaks_is_its_side_s_alone[plan2-exit 1 with no finding] - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_finding_whose_file_is_not_read_back - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_clean_run_with_no_finding - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_an_inline_allow_comment_is_counted - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_report_carrying_a_value_stops_gitleaks_side - AssertionError
+18 failed in 0.56s
+exit 1
+Sun Nov 29 20:55:40 -03 2026
+
+## 5. Decision 107's test, before `tools/amendments.py` existed
+
+*Run on the working tree, where `tools/amendments.py` did not exist yet and the expectation still held its four timed amendments (its blob below): its three tests failed at their assertions.*
+
+Sun Nov 29 20:54:49 -03 2026
+the red of decision 107's test, before tools/amendments.py exists and with P8.md's four timed amendments, sha256 of P8.md 7ecd9c0d66bf3501..., its blob 97468017e1c456bb517bc9ed491477ad1d5f7291
+FAILED tests/test_p8_amendments.py::test_an_amendment_with_a_time_is_found - AssertionError
+FAILED tests/test_p8_amendments.py::test_an_amendment_with_its_phase_and_commit_is_not - AssertionError
+FAILED tests/test_p8_amendments.py::test_the_expectations_from_p8_on_hold_no_timed_amendment - AssertionError
+3 failed in 0.01s
+
+## 6. Decision 108's red: the start's race, on the design before its helper
+
+*The three cases with a child slow to be born, before `tests/ready.py` existed: each failed at its assertion, SR2's three values being None, never started and never started (the session's probe of the same case).*
+
+Sun Nov 29 21:21:09 -03 2026
+the start's race, decision 108's red: the three slow-born cases in today's design (no wait for readiness), the expectation's blob 69bf230f3290bd5bf7b4d7975a21ec80ff571bba
+FAILED tests/test_p8_start_race.py::test_the_instrument_s_run_with_a_holder_slow_to_be_born - AssertionError
+FAILED tests/test_p8_start_race.py::test_the_runner_s_call_with_a_holder_slow_to_be_born - AssertionError
+FAILED tests/test_p8_start_race.py::test_the_runner_s_call_with_a_sleeper_slow_to_be_born - AssertionError
+3 failed in 1.97s

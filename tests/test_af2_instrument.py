@@ -16,6 +16,7 @@ import sys
 import pytest
 
 from caught import caught
+from ready import ready_first
 from test_af_instrument import CLI, FILES, GIT, MUTANTS, ROOT, TESTS
 
 EXTRA_TESTS = '''
@@ -184,6 +185,7 @@ def test_the_runner_s_call_past_its_limit_survives_the_group_s_end(tmp_path, mon
     python.write_text(SLEEPER)
     python.chmod(0o755)
     monkeypatch.setattr(os, "killpg", ending(error))
+    ready_first(monkeypatch, runner, tmp_path / "pid")  # the limit from the sleeper's own word (decision 108)
     got = caught((PermissionError, ProcessLookupError),
                  lambda: runner.kit(str(python), str(tmp_path), dict(os.environ), "ships", "commit", limit=0.3))
     assert (got, ended(tmp_path / "pid")) == (None, "gone")
