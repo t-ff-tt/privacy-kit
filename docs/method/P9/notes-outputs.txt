@@ -1,6 +1,6 @@
 # P9's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 18:36:38 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 19:01:45 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. start-session-checks.out: P9's start: the session checks with the pinned commit 8b8aeb1 and the freeze file's sha256 b4382247..., gitleaks' binary included: all pass; STATUS, P9's report
 
@@ -255,3 +255,51 @@ D5. the launcher, evaluation/launch.py: code 50 to 90, tests 60 to 110, mutants 
 D6. R's isolation, byte for byte, into evaluation/, and the test of its sha256: code 140 to 150, tests 15 to 30, mutants 1 (2 lines): 157 to 182
 the expectation's table: 34 mutants, by the killing case's prefix {'BL': 10, 'CT': 7, 'EX': 2, 'GC': 1, 'IS': 1, 'LA': 4, 'RG': 3, 'VL': 6}; counted in a piece 34
 P9 before its review: 1109 to 1751 lines (estimate); mutants 34; the ceiling, 1.5 times the top: 2626
+
+## 10. p9-size-estimate-35.out: P9's expectation, amended before the red: the size with the 35th mutant, read from the table: 1,111 to 1,753 lines; the ceiling stays decision 120's 2,626; P9's expectation, its size
+
+A. decision 110's test: tools/clock_times.py and its tests: code 45 to 70, tests 60 to 100, mutants 7 (14 lines): 119 to 184
+B. decision 112's check: tools/excerpts.py and its tests: code 20 to 35, tests 35 to 60, mutants 2 (4 lines): 59 to 99
+C. the unmutated run's names (lines changed, counted as added): code 12 to 18, tests 0 to 0, mutants 0 (0 lines): 12 to 18
+D1. the generator's child, each case serialized in its try: code 4 to 10, tests 20 to 40, mutants 1 (2 lines): 26 to 52
+D2. the reserve's values by type (decision 114), in evaluation/gitleaks.py: code 60 to 100, tests 90 to 150, mutants 7 (14 lines): 164 to 264
+D3. gitleaks' side on the reserve, in evaluation/gitleaks.py: code 40 to 70, tests 60 to 110, mutants 3 (6 lines): 106 to 186
+D4. the P9 script, evaluation/blind.py: code 150 to 240, tests 180 to 300, mutants 10 (20 lines): 350 to 560
+D5. the launcher, evaluation/launch.py: code 50 to 90, tests 60 to 110, mutants 4 (8 lines): 118 to 208
+D6. R's isolation, byte for byte, into evaluation/, and the test of its sha256: code 140 to 150, tests 15 to 30, mutants 1 (2 lines): 157 to 182
+the expectation's table: 35 mutants, by the killing case's prefix {'BL': 10, 'CT': 7, 'EX': 2, 'GC': 1, 'GS': 3, 'IS': 1, 'LA': 4, 'VL': 7}; counted in a piece 35
+P9 before its review: 1111 to 1753 lines (estimate); mutants 35; the ceiling, 1.5 times the top: 2629
+
+## 11. pin-renames-before.out: P9, C: the pin before the unmutated run's names, tools/mutants.py --reasons --only on the six mutants: 6 of 6 at an assertion of their own case, the tree still; P9's expectation, C; P9's report
+
+Mon Nov 30 18:37:54 -03 2026
+the ids (before): observer-no-baseline baseline-exit-ignored baseline-only-on-stray baseline-inverted baseline-limit-as-failure door-note-per-copy
+observer-no-baseline: at an assertion of its own case
+door-note-per-copy: at an assertion of its own case
+baseline-exit-ignored: at an assertion of its own case
+baseline-only-on-stray: at an assertion of its own case
+baseline-inverted: at an assertion of its own case
+baseline-limit-as-failure: at an assertion of its own case
+mutants: 6; each at an assertion of its own case: 6
+reasons exit 0
+the tree still: yes (8fa9b202649761e6..., 8fa9b202649761e6...)
+Mon Nov 30 18:49:05 -03 2026
+
+## 12. renames.out: P9, C: the renames by exact excerpts, 15 swaps in 5 files, each counted before any write; the one 'baseline' left in the list the corpus's sense; P9's expectation, C; P9's report
+
+swaps 15 in 5 files; 'baseline' left in them, case ignored: {'tools/mutants.py': 0, 'tests/test_af2_block.py': 0, 'tests/test_af2_instrument.py': 0, 'tests/test_af_instrument.py': 0, 'tools/mutants.json': 1}
+
+## 13. pin-renames-after.out: P9, C: the pin after, the same six mutants by their new ids: 6 of 6 at an assertion of their own case, the tree still; P9's expectation, C; P9's report
+
+Mon Nov 30 18:49:57 -03 2026
+the ids (after): observer-no-unmutated unmutated-exit-ignored unmutated-only-on-stray unmutated-inverted unmutated-limit-as-failure door-note-per-copy
+observer-no-unmutated: at an assertion of its own case
+door-note-per-copy: at an assertion of its own case
+unmutated-exit-ignored: at an assertion of its own case
+unmutated-only-on-stray: at an assertion of its own case
+unmutated-inverted: at an assertion of its own case
+unmutated-limit-as-failure: at an assertion of its own case
+mutants: 6; each at an assertion of its own case: 6
+reasons exit 0
+the tree still: yes (8982b0ee51570883..., 8982b0ee51570883...)
+Mon Nov 30 19:01:15 -03 2026

@@ -241,7 +241,7 @@ MUTANTS = {  # id: (its case, its file, old, new, declared)
     "door-crash": ("test_measured", "evaluation/harness.py", '"n": int(value)}', '"n": int(value[5])}', None),
     "door-crash-declared": ("test_measured", "evaluation/harness.py", '"n": int(value)}', '"n": int(value[5])}',
                             ["door: IndexError at harness.measured"]),
-    "door-baseline": ("test_unmeasured", "evaluation/harness.py", 'return {"outcome": "not_measured"}',
+    "door-unmutated": ("test_unmeasured", "evaluation/harness.py", 'return {"outcome": "not_measured"}',
                       'return {"outcome": "unmeasured"}', None),
     "child-crash": ("test_from_child", "evaluation/child.py", "int(sys.argv[1]) * 2", "int(sys.argv[2]) * 2", None),
 }
@@ -428,7 +428,7 @@ def test_a_declared_door_is_killed(kit_project):  # DR2
 
 
 def test_a_door_the_unmutated_case_passes_too_is_no_error(kit_project):  # DR3
-    assert mutants(kit_project, "--only", "door-baseline") == (0, ["door-baseline: killed", "mutants: 1; killed by their case: 1"])
+    assert mutants(kit_project, "--only", "door-unmutated") == (0, ["door-unmutated: killed", "mutants: 1; killed by their case: 1"])
 
 
 def test_a_door_in_a_child_run_from_another_folder_is_an_error(kit_project):  # DR4

@@ -1,6 +1,6 @@
 """AF2's close: the code-review pass's seven points (decision 96; the expectation's section N): the clock's collection read by
 its exit, a door's call by its bare name alone, a red proved by a FAILED line alone, the group's end that fails followed by the
-child's end within a grace, a baseline past its limit named as such, Git's white space in the identities list's last places,
+child's end within a grace, an unmutated run past its limit named as such, Git's white space in the identities list's last places,
 and `Invalid` rebuilt by copy and pickle. The instrument's cases run on AF's stand-in project; none holds a value.
 """
 import copy
@@ -120,7 +120,7 @@ def test_takes_its_time():
 '''
 
 
-def test_a_baseline_past_its_limit_is_named_as_such(tmp_path):  # BK8
+def test_an_unmutated_run_past_its_limit_is_named_as_such(tmp_path):  # BK8
     project = stand_in(tmp_path / "p", [], {"test_slow_alone.py": "import time\n\nfrom privacy_kit.personal import label\n" + SLOW_ALONE})
     (project / "mutants.json").write_text(
         '[{"id": "label-first", "kills": "test_slow_alone.py::test_takes_its_time", "file": "src/privacy_kit/personal.py", '

@@ -215,19 +215,19 @@ def where(path, copy):
     return path.replace(f"{copy}/", "") if path.startswith(f"{copy}/") else Path(path).name
 
 
-BASELINES = {}  # each case's run alone, with no mutant, once a run of the instrument (AF2's item 12)
+UNMUTATED_RUNS = {}  # each case's run alone, with no mutant, once a run of the instrument (AF2's item 12)
 
 
 def unmutated(root, case, limit):
-    """The same case's run alone in an observed copy with no mutant: the baseline of its exit, its notes and its failure lines;
+    """The same case's run alone in an observed copy with no mutant: the unmutated record of its exit, its notes and its failure lines;
     one run for each case, kept for the run."""
-    if (root, case) not in BASELINES:
+    if (root, case) not in UNMUTATED_RUNS:
         with tempfile.TemporaryDirectory() as folder:
             copy = Path(folder).resolve()
             copy_repository(root, copy)
             observe(copy)
-            BASELINES[root, case] = trial(copy, case, limit)
-    return BASELINES[root, case]
+            UNMUTATED_RUNS[root, case] = trial(copy, case, limit)
+    return UNMUTATED_RUNS[root, case]
 
 
 def judgement(root, mutant, code, failures, notes, reported, limit, copy):
@@ -418,7 +418,7 @@ def main(argv=None):
         return 1
     with tempfile.TemporaryDirectory() as still_folder, tempfile.TemporaryDirectory() as folder:
         still = Path(still_folder).resolve()
-        still_copy(args.root, still)  # the tree still by construction: every copy, baseline and confirmation from it (AF2's item 9)
+        still_copy(args.root, still)  # the tree still by construction: every copy, unmutated run and confirmation from it (AF2's item 9)
         copy = Path(folder)
         copy_repository(still, copy)
         observe(copy)  # the first check runs observed, the same form as every run it judges

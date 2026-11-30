@@ -277,7 +277,7 @@ def test_reasons_says_the_case_fails_alone_unmutated(tmp_path):  # UB2
         "mutants: 1; each at an assertion of its own case: 0"])
 
 
-def test_an_ordinary_mutant_s_baseline_passes(tmp_path):  # UB3
+def test_an_ordinary_mutant_s_unmutated_run_passes(tmp_path):  # UB3
     project = stand_in(tmp_path / "p", ["ordinary"])
     assert mutants(project, "--only", "ordinary") == (0, ["ordinary: killed", "mutants: 1; killed by their case: 1"])
 
