@@ -1,0 +1,259 @@
+{
+ "angle": "isolation",
+ "patch_sha256": "64503489cb21851bf75072e3226f3652d43690ba954ae83b72e1d2b6f83e6ffc",
+ "read_whole": [
+  {
+   "file": "evaluation/launch.py",
+   "lines": 71,
+   "read_whole": true
+  },
+  {
+   "file": "evaluation/reserve-sandbox.sb",
+   "lines": 8,
+   "read_whole": true
+  },
+  {
+   "file": "evaluation/sandbox_check.sh",
+   "lines": 28,
+   "read_whole": true
+  },
+  {
+   "file": "evaluation/sandbox_watch.py",
+   "lines": 65,
+   "read_whole": true
+  },
+  {
+   "file": "evaluation/probes/EXPECTED.txt",
+   "lines": 16,
+   "read_whole": true
+  },
+  {
+   "file": "evaluation/probes/children_and_tmpdir.py",
+   "lines": 10,
+   "read_whole": true
+  },
+  {
+   "file": "evaluation/probes/main_write_net.py",
+   "lines": 10,
+   "read_whole": true
+  },
+  {
+   "file": "evaluation/probes/passes.py",
+   "lines": 1,
+   "read_whole": true
+  },
+  {
+   "file": "evaluation/probes/raises.py",
+   "lines": 1,
+   "read_whole": true
+  },
+  {
+   "file": "tests/test_p9_launch.py",
+   "lines": 86,
+   "read_whole": true
+  },
+  {
+   "file": "tests/test_p9_isolation.py",
+   "lines": 33,
+   "read_whole": true
+  }
+ ],
+ "checked": [
+  "date at the start: Mon Nov 30 20:17:44 -03 2026; at the findings' file: Mon Nov 30 20:32:55 -03 2026 (first written at 20:32:32, one sentence of I-07 corrected after); at the end: Mon Nov 30 20:32:59 -03 2026",
+  "the patch's sha256 by shasum -a 256, equal to the brief's; the worktree at aabba3a; git apply --index, exit 0; 39 files in the staged diff's stat",
+  "read whole: the eleven files of source 2 (lines by wc -l); evaluation/blind.py (174 lines); evaluation/generator_child.py (33 lines); docs/method/expectations/P9.md (215 lines); docs/PLAN.md, 4.1 (lines 253 to 274) and 4.3 (its table, rows 1 to 11); docs/DECISIONS.md, decision 16's note of 2026-11-22 (line 139), decision 84 (lines 648 to 656) and decision 115 (lines 855 to 860)",
+  "read in part, to follow a path: evaluation/reader.py (load, lines 40 to 100, and every line with a child process, an environment or a temporary folder); evaluation/runner.py (lines 20 to 60, 85 to 104, 150 to 260); evaluation/gitleaks.py (lines 55 to 65, 190 to 210, 255 to 275); src/privacy_kit/gitindex.py (lines 21 to 68); tools/counts.py, measured_by; tools/broad_except.py (lines 1 to 75 and its staged diff); tools/citations.py (its docstring and its repository check); tools/mutants.py (its docstring and its lines with the suite's first run)",
+  "<python> -m pytest -q -p no:cacheprovider tests/test_p9_launch.py tests/test_p9_isolation.py, PYTHONPYCACHEPREFIX a fresh folder: 6 passed",
+  "the launcher's table of 8 sha256 against the 8 files in the worktree, by script: 8 of 8 equal; the profile's, the wrapper's and the watcher's each found once in docs/PLAN.md, whose staged diff touches none of the three; the five probes' sha256 found in evaluation/launch.py alone (see the doubts)",
+  "R's profile alone, the real sandbox command, a stand-in folder in a temporary folder, by script: exact path, write denied; -D in another case, denied; write through another case, denied; -D with a trailing slash, denied; -D through a link, allowed; write through a link with -D exact, denied; -D without the /private prefix, allowed; -D relative, allowed; no -D, an empty -D, a missing profile file: exit 65 and the command not run (it fails closed)",
+  "the launcher with the real sandbox command, a stand-in folder and a stand-in for the interpreter that tries a write into the folder, the same from a child, a bind on the loopback and a temporary file: with the folder given plain, through a link, relative, in another case, with a trailing slash and without the /private prefix, 6 of 6: write denied, the child's write denied, bind denied, the temporary file inside TMPDIR, 0 files left in the stand-in, 0 temporary folders left; the environment's keys under the real sandbox: HOME, LANG, LOGNAME, PATH, TMPDIR, USER and the one macOS adds (LC_ALL was not set in my environment); four variables I added to the launcher's environment, among them a GIT_ one, a PYTHON one and LC_CTYPE, did not reach the child",
+  "the kit's scan (PYTHONPATH=<worktree>/src, privacy_kit's file inside <worktree>/src checked first, --no-private-terms, HOME a temporary folder) on a clean file and on a file with an address built at run time, plain and under R's profile on a stand-in folder: the same exit codes (0 and 1) and the same counts of lines both ways, so the engine's children start under the profile",
+  "the launcher against a fake sandbox, by script: a relative --out (I-01) and its control; SIGTERM, SIGHUP and SIGINT to the launcher (I-02); a child that kills itself (I-06); a usage error (I-06); a missing result's folder (exit 1 before the sandbox runs, 0 folders left); a folder the removal cannot empty (I-03); --out inside the denied folder with the real sandbox (I-07); a relative --python and a relative --gitleaks with the real sandbox and the real script on a stand-in folder (exit 71 and exit 1, both before the read; the control, exit 3, `blind: not frozen: the kit`)",
+  "R's four probes through evaluation/sandbox_check.sh with HOME set to a temporary folder, so that every path of the probes, the wrapper and the watcher falls on a stand-in under it, never the reserve's path: 4 of 4 lines equal to EXPECTED.txt's and 0 files left; again with HOME through a link: 4 of 4 lines equal and 2 files left (I-10)",
+  "the five listed mutants of my angle and nine of my own, each applied in a throwaway copy of the tree (a temporary folder), the two test files run alone: the five listed each fell at its named case by an AssertionError; of mine, seven passed all 6 tests (I-04 and I-05) and two fell (the profile's write line taken away, at IS1; three keys added to the allow-list, at LA1)",
+  "a search of R's eight files and the launcher for the owner's user name and for a home path's shape: 0 files",
+  "the 11 citations of the findings by <python> tools/citations.py, in the worktree: `citations: 11; ok: 11; failed: 0`; the kit's scan on the findings' file, --no-private-terms, HOME a temporary folder: exit 0, clean",
+  "at the end: no scratch file in the worktree but review-findings.json (git status), its sha256 starting fc4b0941; no process of mine alive (pgrep: 0)"
+ ],
+ "findings": [
+  {
+   "id": "I-01",
+   "severity": "blocks",
+   "file": "evaluation/launch.py",
+   "problem": "The launcher runs the child with the new temporary folder as its working folder (line 62, cwd=tmp) but passes --out, --gitleaks and --python as they were given, unresolved. A relative --out is opened by the launcher against its own working folder (blind.stdout and blind.stderr land there), while the script receives the same relative text and resolves it against the temporary folder, where it does not exist. evaluation/blind.py first touches its --out at its end (line 167, counts.json; line 129, stop.json), so the whole run on the reserve happens and then its one write raises FileNotFoundError: no counts, no stop.json, and a try of decision 84, (4) spent (the harness not reaching its end, after the kit ran on the reserve's cases). The expectation's command line names --out <folder> with no word that it must be absolute.",
+   "case": "Script run, a fake sandbox standing for the script: `<python> -I -B evaluation/launch.py --reserve <stand-in> --gitleaks /a/gitleaks --out result ...` from a folder that holds `result/`: the child's --out is the text `result`, its working folder is the new TMPDIR, its write of counts.json fails with FileNotFoundError, the screen says `launch: exit 1; no line`, and result/ holds no counts.json. The control with the same folder given absolute: `launch: exit 0; blind: done`, counts.json written. With the real sandbox and the real script on a stand-in folder: a relative --gitleaks ends at once (exit 1, FileNotFoundError in blind.stderr, before the read) and a relative --python gives exit 71 from the sandbox's command; both early, nothing spent; only --out fails after the run. The real script's late write was followed by its lines, not run.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/launch.py",
+    "line": 53,
+    "excerpt": "out = Path(args.out)"
+   },
+   "fix": "Resolve the three paths in the launcher before the child starts (out = Path(args.out).resolve(), the same for --gitleaks and --python), or refuse a relative one with the usage's exit code; a case LA5 (a relative --out: the child's --out argument absolute and equal to the launcher's own folder) with its mutant. For the script itself (the first reviewer's file): check that --out is an existing folder before the read."
+  },
+  {
+   "id": "I-02",
+   "severity": "blocks",
+   "file": "evaluation/launch.py",
+   "problem": "The promise is a TMPDIR 'removed after it, unlisted, whatever its end' (the module's docstring, line 4). The removal sits in a finally, which runs on an exception but not when the launcher itself ends by SIGTERM or SIGHUP (a tool's time limit, a closed terminal): Python's default for both is to die at once. The new folder then stays, with whatever the run built in it (the reserve's cases as repositories), and the child, which is not signalled, goes on running the reserve with no launcher: nobody prints its line, nobody removes its folder, and a second launch would run beside it.",
+   "case": "Script run, a fake sandbox that writes a mark file into its TMPDIR, sleeps 3 s and then writes a second mark: SIGTERM to the launcher's process: launcher ended by the signal, 1 folder left under the temporary parent holding the child's mark, and the child's second mark written after the launcher's end. SIGHUP: the same. SIGINT: the folder removed and the child killed (subprocess.run's own handling), with 23 lines of the launcher's traceback on the screen. A child killed by SIGKILL: the folder removed, `launch: exit -9; no line`.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/launch.py",
+    "line": 62,
+    "excerpt": "code = subprocess.run(command, cwd=tmp, env=env, stdout=stdout, stderr=stderr).returncode"
+   },
+   "fix": "Handlers for SIGTERM and SIGHUP in main() that raise (so that the finally runs); the child started in a session of its own and, in the finally, its group killed and waited for before the removal; a case LA6 that signals the launcher while a fake sandbox sleeps (the folder gone, the child ended), with its mutant. The kit's own calls start sessions of their own (evaluation/runner.py, line 159), so a group kill does not reach them: they end at their pipe's close or their limit, which the removal should wait for or say."
+  },
+  {
+   "id": "I-03",
+   "severity": "list",
+   "file": "evaluation/launch.py",
+   "problem": "The removal ignores its own errors and nothing checks that the folder is gone, so 'removed, whatever its end' is said without being checked: a folder the child leaves that cannot be emptied stays behind in silence, with exit 0 and the same line.",
+   "case": "Script run, a fake sandbox that makes, in its TMPDIR, a folder with one file and takes the folder's write permission away: launcher exit 0, screen `launch: exit 0; blind: done`, 0 bytes of error, 1 folder left under the temporary parent.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/launch.py",
+    "line": 64,
+    "excerpt": "shutil.rmtree(tmp, ignore_errors=True)"
+   },
+   "fix": "After the removal, check os.path.lexists(tmp); when it is still there, restore the permissions and try once more, then say `tmp left` in the launcher's line (no path) and exit with a code of its own; a case with its mutant."
+  },
+  {
+   "id": "I-04",
+   "severity": "list",
+   "file": "evaluation/launch.py",
+   "problem": "--deny points the profile's one write rule at another folder than the reserve's; given in the real run (a rehearsal's command copied), the reserve's folder is writable during the run and the launcher's line is the same. The option has no case and no mutant: the launcher's tests pass with it ignored.",
+   "case": "A throwaway copy of the tree with line 52 changed to resolve args.reserve alone (--deny ignored): tests/test_p9_launch.py and tests/test_p9_isolation.py, 6 passed. No file of docs/, tests/ or tools/ names the option (git grep: evaluation/launch.py alone, 2 lines).",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/launch.py",
+    "line": 52,
+    "excerpt": "deny = os.path.realpath(args.deny or args.reserve)"
+   },
+   "fix": "Drop the option (a rehearsal on a stand-in folder then denies the stand-in, which is what the real run does to the reserve), or keep it with a case and a mutant and make the launcher's line say which was denied, `denied: the reserve` or `denied: another folder`."
+  },
+  {
+   "id": "I-05",
+   "severity": "list",
+   "file": "tests/test_p9_launch.py",
+   "problem": "LA1 to LA4 leave six promises of the launcher with no case: each change below passes the launcher's and the isolation's test files whole. LA1 asserts argv[:8] alone, so the script's own arguments (the reserve's real path, --out, the two sha256) are never read; the fake records the child's working folder and no assertion reads it; no case makes the run raise, gives two runs, or gives a child of more than one line.",
+   "case": "Each in a throwaway copy of the tree, the two test files run alone, 6 passed every time: (1) the try and finally taken away, the removal after the run alone (the folder left when the run raises); (2) cwd=tmp taken away; (3) the two sha256 swapped in the child's arguments; (4) the child's --reserve another folder than the one given; (5) a fixed folder's name in place of mkdtemp (not new, shared by two runs); (6) every line of the child's output printed in place of its last. The five listed mutants (launch-whole-environment, launch-path-as-given, launch-error-shown, launch-tmpdir-kept, isolation-network-allowed) each fell at its own named case, by an AssertionError, by the same throwaway copies (not by tools/mutants.py: see the doubts).",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_p9_launch.py",
+    "line": 54,
+    "excerpt": "assert (code, argv[:4], argv[4:8], given, seen.get(\"tmp_is_dir\"),"
+   },
+   "fix": "LA1: assert the whole argv and the child's working folder (the new TMPDIR). New cases: a sandbox command that does not exist (the error raised and the folder gone); two runs, two different folders; a child that prints two lines (one line on the screen, the last). A mutant for each."
+  },
+  {
+   "id": "I-06",
+   "severity": "list",
+   "file": "evaluation/launch.py",
+   "problem": "The exit codes are not the expectation's. A usage error of the launcher, and of evaluation/blind.py (line 138, the same argparse call), exits 2, argparse's own, which is the code the expectation gives to a stop of decision 84, (4); the expectation's table says 4 for a usage error, and no code gives 4. And a child ended by a signal comes back as a negative number: the line says `exit -9` and the launcher's own status is 247.",
+   "case": "Script run: the launcher with four of its five required flags missing: exit 2, 0 lines on its standard output; evaluation/blind.py the same way, with a stand-in folder: exit 2. A fake sandbox that kills itself with SIGKILL: screen `launch: exit -9; no line`, the launcher's status 247.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/launch.py",
+    "line": 50,
+    "excerpt": "args = parser.parse_args(argv)"
+   },
+   "fix": "A parser whose error() exits 4, in both files (blind.py is the first reviewer's); for a negative return code, say `signal <n>` in the line and exit 128 + n; a case for each, with its mutant, and the expectation's table of exit codes kept as the single source."
+  },
+  {
+   "id": "I-07",
+   "severity": "list",
+   "file": "evaluation/launch.py",
+   "problem": "The launcher's two files are opened by the launcher itself, outside the sandbox, and handed to the child as open files, which the profile does not check again. With --out inside the denied folder, the launcher writes into it, and so does the child through the two handles; nothing refuses a result's folder (or a temporary parent) under the reserve.",
+   "case": "Script run with the real sandbox on a stand-in folder: --reserve <stand-in> --out <stand-in>/result: the screen says `launch: exit 1; no line`, and <stand-in>/result holds 2 files the launcher wrote, blind.stderr and blind.stdout, the first holding bytes that the sandboxed child wrote through its handle.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/launch.py",
+    "line": 61,
+    "excerpt": "with open(out / \"blind.stdout\", \"wb\") as stdout, open(out / \"blind.stderr\", \"wb\") as stderr:"
+   },
+   "fix": "Before making the temporary folder, refuse, with the usage's exit code, an --out or a --tmp-parent whose real path is the denied folder or under it; a case with its mutant."
+  },
+  {
+   "id": "I-08",
+   "severity": "list",
+   "file": "evaluation/blind.py",
+   "problem": "Nothing asks the result's folder to be empty. The launcher opens its two files with wb, so the second try of decision 84, (4) in the same folder truncates the first try's blind.stderr, the only trace of why the harness stopped; and the script writes stop.json or the two result files without removing the other, so a second try that ends well leaves the first try's stop.json beside counts.json, against the expectation's 'on a stop, stop.json alone'.",
+   "case": "Followed by the lines, not run: evaluation/launch.py, line 61, both files opened wb; evaluation/blind.py, line 129 (stop.json) and lines 167 and 168 (counts.json, divergences.json), no removal and no check of what the folder holds.",
+   "rung": "path followed",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 129,
+    "excerpt": "(out / \"stop.json\").write_text("
+   },
+   "fix": "The launcher refuses a result's folder that is not empty (one folder per try), with the usage's exit code; a case with its mutant."
+  },
+  {
+   "id": "I-09",
+   "severity": "list",
+   "file": "evaluation/launch.py",
+   "problem": "The table of R's eight sha256 is read by the suite alone: isolation() has one caller, the test IS1 (git grep: tests/test_p9_isolation.py, line 16), and main() never calls it. The profile is still covered at the run, since the script checks the harness's sha256, which holds the profile and the launcher, before the read; the wrapper, the watcher and the four probes with their expected outputs are checked only when the suite runs, not when they are used.",
+   "case": "Followed by the lines: evaluation/launch.py, main(), lines 42 to 67, holds no call of isolation(); evaluation/blind.py, HARNESS, lines 27 to 29, lists the profile and the launcher and none of the wrapper, the watcher or the probes. The table itself is right today: each of the 8 files' sha256, computed in the worktree, equals its entry, and the first three equal PLAN.md, 4.1's, whose line the patch does not touch.",
+   "rung": "path followed",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/launch.py",
+    "line": 35,
+    "excerpt": "def isolation(root):"
+   },
+   "fix": "main() calls isolation(HERE.parent) before it makes the temporary folder and ends, with exit 3 and a line naming the files by name alone, when the answer is not empty; the step that runs the probes does the same before them; a case with its mutant."
+  },
+  {
+   "id": "I-10",
+   "severity": "list",
+   "file": "evaluation/sandbox_watch.py",
+   "problem": "The four probes' expected lines do not tell a denied write from an allowed one. The watcher counts the open's attempt, before the sandbox answers, so main_write_net.py's line says 1 write into the reserve either way; the wrapper hides children_and_tmpdir.py's third line, the one that says denied; and the wrapper gives -D the path as it came (evaluation/sandbox_check.sh, lines 14 and 16), not its real path, where the launcher resolves it. So 'tested again with the same four probes against their expected outputs' (PLAN.md, 4.1) passes with the write rule missing its folder; the proof of the write rule is only decision 115's two names checked absent afterwards, which no code of the repository runs, and a miss there has already written into the reserve's folder.",
+   "case": "Script run, HOME set to a temporary folder so that the probes' and the watcher's default path is a stand-in under it: `bash evaluation/sandbox_check.sh evaluation/probes/<name>` for the four probes: 4 of 4 lines equal to EXPECTED.txt's, 0 files left in the stand-in. The same with HOME given through a symbolic link to that folder: 4 of 4 lines still equal to EXPECTED.txt's, and 2 files left in the stand-in, the two probes' own. On the profile alone, on a stand-in: -D through a link, write allowed; -D without the /private prefix, write allowed; -D relative, write allowed; -D in another case or with a trailing slash, write denied; with no -D, an empty -D or a missing profile, exit 65 and the command not run.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/sandbox_watch.py",
+    "line": 37,
+    "excerpt": "counts[\"reserve_write\"] += 1"
+   },
+   "fix": "R's files stay as they are. One script for the step (in evaluation/, with a case on a stand-in home): it ends before any probe unless the default path equals its own real path and equals the launcher's --reserve resolved; runs the four probes; compares each line with EXPECTED.txt's; runs children_and_tmpdir.py directly, as EXPECTED.txt's line 11 says, and compares its three lines; then checks the two names absent and counts the regular files (decision 115), printing counts and yes or no alone."
+  },
+  {
+   "id": "I-11",
+   "severity": "list",
+   "file": "evaluation/launch.py",
+   "problem": "The launcher prints the last line of the child's standard output whatever it is, with no bound and no check of its form; 'a class with no value' holds only because every writer into that file is the script itself today. A later print in the script's process, or a child that inherits its output, would reach the screen through this line.",
+   "case": "Followed by the lines: every child of the run captures its output (evaluation/reader.py, line 72, capture_output; evaluation/runner.py, lines 101, 158 and 159; evaluation/gitleaks.py, lines 202 and 203), and the script's own prints are its three forms (evaluation/blind.py, lines 130, 141, 144 and 169); so no value reaches the line today. A throwaway copy that prints every line of the child's output passes the two test files (I-05, its sixth).",
+   "rung": "path followed",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/launch.py",
+    "line": 66,
+    "excerpt": "print(f\"launch: exit {code}; {lines[-1] if lines else 'no line'}\")"
+   },
+   "fix": "Print the line only when it fully matches one of the script's forms (`blind: done`, `blind: not frozen: the kit` or `the harness`, `blind: stop: <words and a class name>; counted: yes or no`); otherwise `another line`; a case with a child whose last line is of another form, with its mutant."
+  }
+ ],
+ "doubts": [
+  "A run of mine that the main session should know of: the brief allows `tools/mutants.py --only <id>`, one at a time, and forbids the whole suite. I started it for my angle's five ids in a loop, then read that every call of the tool begins with the whole suite unmutated in a copy (tools/mutants.py, line 432), which is what the brief forbids; I stopped the task between 20:23:42 and 20:28:34, by `date`, before any verdict came out. For up to those five minutes one whole-suite run was alive beside the other reviewers, so a test of theirs that measures a time in that interval may have been raced. I replaced it by throwaway copies running the two test files alone (I-05). The stopped run's copy of the tree may still be in the session's temporary folder; I did not remove it, since a removal by a variable's path was refused by the tool's own safety check and I did not go around it. No file of the worktree was touched by it (git status: review-findings.json alone).",
+  "I-02's severity rests on reading 'whatever its end' as holding the launcher's own end by a signal; if the promise is read as LA4's 'whatever its exit' (the child's), it goes to the list. I kept it as blocking because the brief's own item 2 names a signal and because the child goes on running the reserve with no launcher.",
+  "I-01's severity rests on the expectation's model ('a defect of the harness spending the single run'); if the run's pre-mortem fixes the command with absolute paths and the rehearsal uses the same command, the case does not occur, and the fix is still one line.",
+  "The five probes' sha256 (the four probes and EXPECTED.txt) have no source inside the repository: git grep finds them in evaluation/launch.py alone, and their source, the planning folder's SHA256SUMS, is outside what I may read. To be validated by the main session, by command, against that file. The profile's, the wrapper's and the watcher's I checked against PLAN.md, 4.1.",
+  "Whether the reserve's default path holds a link in any of its components I could not check (I may not look at the machine folder). If it does, the wrapper's -D misses the folder and the probes write into it (I-10, its second run); a command that prints only yes or no (the path equal to its real path) settles it before the probes.",
+  "What --deny is for is written nowhere but its help line. If the rehearsal gives --deny another folder than its stand-in reserve, it does not rehearse the write rule on the folder the generator is read from, which the real run meets first.",
+  "The launcher starts `sandbox-exec` by its bare name and the wrapper `python3` by its bare name, each found through PATH, and the launcher's allow-list passes the session's PATH whole; a fixed path for the sandbox's command (the system's own) would close it. Said, not run; outside carelessness as I read the model.",
+  "The kit's own allow-list keeps LC_CTYPE (src/privacy_kit/gitindex.py, line 21) and the launcher's leaves it out, as the expectation's list says. I found no effect: Python sets it itself in a C locale (seen in a mutant's run of mine, where the variable was in the test process's environment with LANG at C). Said only.",
+  "blind.stderr stays in the result's folder with whatever the script's traceback says, its message included; the promise is only that it never reaches the screen. Who may read it after a stop, given decision 84, (4)'s 'nothing of a stop is read', is not written in the expectation.",
+  "The kit's calls of the run start without -B (evaluation/runner.py, lines 101 and 158), and -I makes Python ignore the bytecode variables, so the run may write bytecode under src/privacy_kit/ in the tree that is 'kept still'. Outside the reserve's folder, so outside this piece's model; said by reading, for the run's pre-mortem.",
+  "Not tried: a write through the data volume's other name for the same folder (a firmlink's path). An adversarial path, outside the model.",
+  "The line `citations exit 0` of my check came after a pipe, so it is the pipe's; the tool's own word is its last line, `citations: 11; ok: 11; failed: 0`."
+ ]
+}

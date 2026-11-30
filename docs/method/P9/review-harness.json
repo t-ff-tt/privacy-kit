@@ -1,0 +1,284 @@
+{
+ "angle": "harness",
+ "patch_sha256": "64503489cb21851bf75072e3226f3652d43690ba954ae83b72e1d2b6f83e6ffc",
+ "read_whole": [
+  {
+   "file": "evaluation/blind.py",
+   "lines": 174,
+   "read_whole": true
+  },
+  {
+   "file": "evaluation/gitleaks.py",
+   "lines": 359,
+   "read_whole": true
+  },
+  {
+   "file": "evaluation/generator_child.py",
+   "lines": 33,
+   "read_whole": true
+  },
+  {
+   "file": "tests/test_p9_blind.py",
+   "lines": 266,
+   "read_whole": true
+  },
+  {
+   "file": "tests/test_p9_values.py",
+   "lines": 143,
+   "read_whole": true
+  },
+  {
+   "file": "tests/test_p9_gitleaks.py",
+   "lines": 119,
+   "read_whole": true
+  },
+  {
+   "file": "evaluation/runner.py",
+   "lines": 331,
+   "read_whole": true
+  },
+  {
+   "file": "evaluation/reader.py",
+   "lines": 343,
+   "read_whole": true
+  }
+ ],
+ "checked": [
+  "`date` at the start: Mon Nov 30 20:17:46 -03 2026; at the findings' file: Mon Nov 30 20:37:43 -03 2026; at the end: Mon Nov 30 20:37:56 -03 2026",
+  "`shasum -a 256` of the patch: equal to the brief's; the worktree at `aabba3a`; `git apply --index` exit 0",
+  "Read whole: the eight files of source 2 (above); docs/method/expectations/P9.md (215 lines); evaluation/launch.py (71 lines), for where it meets the script",
+  "Read by `sed -n`: docs/DECISIONS.md, decisions 15, 84, 104, 109 and 114; docs/PLAN.md, 4.1's item of the run with its note, 4.4's paragraph of the contract and its doubts 7, 13 and 14, 2.2's token and password rows; docs/method/briefs/reserve.md, lines 25 to 45 and 52 to 84",
+  "Read in part: tools/counts.py (`measured_by`, `gitleaks_lines`, its imports); src/privacy_kit/rules.py (lines 14 to 128); src/privacy_kit/engine.py (`SIZE_LIMIT`, `decode`'s head) and src/privacy_kit/cli.py's uses of `SIZE_LIMIT`; evaluation/frozen.sha256's names; tools/citations.py's rule for a repository citation; tools/mutants.json's ten `blind-` entries; the removed lines of `git diff --cached -- evaluation/gitleaks.py`, against `verdict()` and `cleaned()`: P8's criterion and cleaning unchanged by the extraction",
+  "`<python> -m pytest -q -p no:cacheprovider tests/test_p9_blind.py tests/test_p9_values.py tests/test_p9_gitleaks.py tests/test_p8_gitleaks.py tests/test_p9_launch.py`, with a fresh `PYTHONPYCACHEPREFIX`: 86 passed",
+  "Scratch tests inside `<worktree>/tests`, run by pytest and deleted (19 cases in three files): the cases of H-01 to H-14 below, and: a generator killed by a signal after 60 cases gives the stop \"the generator\", counted no (whole lines on the disk); the run of the places raising gives exit 2 and the stop \"the harness: RuntimeError\", counted",
+  "A scratch driver inside `<worktree>`, deleted: `evaluation/blind.py` as a script (`<python> -I -B`) on a stand-in generator with the tests' fake gitleaks: exit 0, `blind: done`, its two files; `evaluation/launch.py` with a pass-through script as `--sandbox`, `--out` absolute (exit 0) and relative (exit 1, no result); the same script from a temporary copy of evaluation/, src/ and tools/ with one file changed after the sha256s were taken; `privacy_kit.__file__` inside `<worktree>/src` checked first",
+  "tools/mutants.json: 970 mutants, by script, as the expectation says; VL10's 52 asserted by its test",
+  "The findings' file's 14 citations by `<python> tools/citations.py`: 14 ok, 0 failed; the kit itself over the findings' file, from a temporary folder with its own `HOME` and `--no-private-terms`: exit 0",
+  "`git status --short` at the end: the patch's staged files and review-findings.json alone; no scratch file left"
+ ],
+ "findings": [
+  {
+   "id": "H-01",
+   "severity": "blocks",
+   "file": "evaluation/blind.py",
+   "problem": "The result's folder is taken as given and first written at the script's last lines, after the read and after the kit ran on every case; nothing checks it before the read. The launcher opens its two files under `--out` from its own current folder, then starts the script in the new temporary folder and passes `--out` as given (evaluation/launch.py, lines 53 to 62): a relative `--out` names another folder inside the script, and the single run ends with no result and no stop. The same root: a folder that cannot be written loses the result at the last line, and a folder that already holds a result keeps a first try's stop.json beside a second try's counts.json.",
+   "case": "Reproduced with a stand-in generator, the tests' fake gitleaks and a pass-through script as `--sandbox`: `<python> -I -B evaluation/launch.py ... --out result`, from a folder that holds `result/`, prints `launch: exit 1; no line`; `result/` holds blind.stdout and blind.stderr alone; the error's frame is evaluation/blind.py, line 167, a FileNotFoundError, after the run of the places. The same command with an absolute `--out`: exit 0, `blind: done`, both result files. In process, `--out` a folder of mode 555: PermissionError after the run of the places over 10 cases (6 and the 4 sentinels), no file. Two runs into one folder, a sentinel stop then a done: counts.json, divergences.json and stop.json together.",
+   "rung": "reproduced",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 139,
+    "excerpt": "out = Path(args.out)"
+   },
+   "fix": "In evaluation/blind.py, before the read: `--out` made absolute, required to be a folder that holds none of the three result files, and a probe file written and removed there; otherwise the script ends before the read with a code of its own. In evaluation/launch.py, `--out`, `--gitleaks` and `--python` made absolute before the child starts in the new folder. A case that runs the launcher and the script together with a relative `--out`, red first, and its mutant."
+  },
+  {
+   "id": "H-02",
+   "severity": "blocks",
+   "file": "evaluation/gitleaks.py",
+   "problem": "An expected finding's line is read by its index with no bound. The reader checks only that a content finding's line is an integer of 1 or more (evaluation/reader.py, `finding_holds`), so a case whose expected line lies past its file's end raises IndexError inside `needles`, not `Unreadable`; `reserve_measured` catches `Unreadable` alone, and the script's guard turns the error into the failure of all of gitleaks' side. One case's wrong line takes the four rules' comparison out of the single run, where decision 114 gives that case alone \"not measured: value\".",
+   "case": "Script run: two token cases in the reader's form, built at run time, the second with its expected line 9 in a file of 3 lines; `reserve_measured(cases, kit, <the tests' fake gitleaks>)` raises IndexError and nothing is scanned (the script would write gitleaks' side as failed, IndexError). The first case alone: caught.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/gitleaks.py",
+    "line": 175,
+    "excerpt": "by_line[kind](lines[finding[\"line\"] - 1])"
+   },
+   "fix": "A line past the file's end is `Unreadable`, for a key's header as for the other three types, so its case is \"not measured: value\"; and, to close the class, any exception of one case's `needles` becomes that case's \"not measured: value\" with its class, never the side's failure. A case in tests/test_p9_values.py and one in tests/test_p9_gitleaks.py, red first, with a mutant."
+  },
+  {
+   "id": "H-03",
+   "severity": "blocks",
+   "file": "evaluation/gitleaks.py",
+   "problem": "A token needle is any run of letters, digits, `_` and `-` of 8 characters or more that starts with one of the prefixes, whatever follows the prefix. A name on the expected line that starts with a prefix (a variable or a configuration key made of the fine-grained prefix and a short word, or of HubSpot's prefix and a word) becomes a needle though it is no token by the plan's body rule (PLAN.md, 2.2). The name is text from outside the value, and it is what a keyword rule's `Match` keeps before the redacted secret (decision 114, its precision (1), says so of the key): the value check then counts a value with no leak and stops all of gitleaks' side. VL10's proof gives 0 extra because the planted set holds no such name.",
+   "case": "Script run with the tests' fake gitleaks, whose match keeps the line's text before the trigger and redacts the rest: a token case whose line 2 is `<a name of 16 characters that starts with the fine-grained prefix> = <trigger>:<a Slack-shaped value built at run time>`. `needles` gives 2 needles, the first the name itself; `reserve_measured` over a plain case and this one returns failed, \"failed: the report carries 1 value\", with no verdict; the plain case alone: caught. With the real binary: to be validated, not run here.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/gitleaks.py",
+    "line": 159,
+    "excerpt": "if run.group(0).startswith(PREFIXES) and len(run.group(0)) >= WINDOW]"
+   },
+   "fix": "A run is a needle only when what follows its prefix is a body by the plan's rule for that prefix (the shapes of `TOKENS` in src/privacy_kit/rules.py, read from there or written again in the harness), so that a name is none. VL7 gains a line with such a name before the value, expecting the value alone, red first, and a mutant; the proof on the planted set stays at 0 and 0."
+  },
+  {
+   "id": "H-04",
+   "severity": "blocks",
+   "file": "evaluation/gitleaks.py",
+   "problem": "`verdict()` is P8's criterion, written for the planted set: it asks gitleaks for every expected finding of the case, of any type and any place. On the reserve a case carries every finding the promise gives (docs/method/briefs/reserve.md, its OUTCOME), so a case of a content rule that also expects a finding of a type gitleaks does not cover, on another line, is \"missed\" though gitleaks reported the expected line of the covered type, and one that also expects a finding outside a file's content is \"not read\". `needles` keeps the four types alone (line 168); the verdict does not. gitleaks' count in the README's main comparison then comes out lower than what it caught, with no sign, in a run that is not repeated blind.",
+   "case": "Script run with the tests' fake gitleaks, three token cases built at run time, each reported on its expected line 2: the first alone; the second with one more expected finding, of the type cpf, in the same file at line 4; the third with one more, of the type identity, at the place author. Verdicts: caught; missed with elsewhere 1; not read, \"not a file's content\".",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/gitleaks.py",
+    "line": 303,
+    "excerpt": "if all(any(k == f[\"file\"] and start <= f[\"line\"] <= end for k, start, end, _ in mine) for f in wanted):"
+   },
+   "fix": "On the reserve's side, the criterion over the expected findings whose types meet `CONTENT_RULES` alone, the selection `needles` already makes; the other findings leave \"caught\", \"missed\" and \"not read\". A case with two types and one with a place that is no content (the expectation's GS3 names it and the test has none), red first, and a mutant. If the owner keeps P8's whole-case criterion, the README says so."
+  },
+  {
+   "id": "H-05",
+   "severity": "blocks",
+   "file": "evaluation/gitleaks.py",
+   "problem": "On the reserve a near miss carries either outcome (the expectation's score: \"near miss (either outcome)\"), but `verdict()` takes every near miss of a content rule as one that must pass: a near miss that must block and that gitleaks reports on its expected line is an \"alarm\", and one it does not report is \"quiet\". A must-pass case of a content rule with a finding is \"another case\", P8's name for another rule's case. And `gitleaks_lines` (evaluation/blind.py, lines 102 to 105) counts the verdicts by rule alone, with no kind, so counts.json cannot tell a true catch on a near miss from a false alarm; only counts leave the run.",
+   "case": "Script run with the tests' fake gitleaks: a token case marked near miss whose expected outcome is block, reported on its expected line: verdict alarm, findings 1. A token case that must pass and is no near miss, with one reported line: verdict \"another case\", findings 1.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/gitleaks.py",
+    "line": 306,
+    "excerpt": "if case[\"rule\"] in CONTENT_RULES and case[\"near_miss\"]:"
+   },
+   "fix": "gitleaks' verdicts counted by rule and by the score's kind (`kind(case)`), and a near miss expected to block judged as a must-block case, caught or missed; a name of its own for a must-pass case's hit. A case each, red first, and a mutant."
+  },
+  {
+   "id": "H-06",
+   "severity": "blocks",
+   "file": "evaluation/blind.py",
+   "problem": "The two sha256s checked before the read cover src/privacy_kit/*.py, the runner, the reader, gitleaks' binary and its configuration (tools/counts.py, `measured_by`) and the nine files of `HARNESS`. The run also executes evaluation/planted.py (the token sentinel and its known outcome), evaluation/digits.py and evaluation/filler.py (its imports), evaluation/clean.py and tools/freeze.py (imported by tools/counts.py), tools/counts.py itself (the function that computes the kit's sha256) and evaluation/__init__.py: none is in either sha256, and the script never checks evaluation/frozen.sha256, which lists four of them. A planted set changed after the freeze moves the sentinel: the stop \"a sentinel\", counted, after the read and after the kit ran on every case.",
+   "case": "Script run from a temporary copy of evaluation/, src/ and tools/, both sha256s taken first, a stand-in generator and the tests' fake gitleaks: one line added to evaluation/planted.py, to tools/counts.py, to tools/freeze.py or to evaluation/digits.py, each alone: exit 0, `blind: done` (the same line added to evaluation/blind.py: exit 3, `blind: not frozen: the harness`). The planted set's expected lines moved by one: exit 2, `blind: stop: a sentinel; counted: yes`, stop.json alone.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 27,
+    "excerpt": "HARNESS = (\"evaluation/reader.py\", \"evaluation/runner.py\", \"evaluation/generator_child.py\", \"evaluation/gitleaks.py\","
+   },
+   "fix": "Before the read, `freeze.problems(ROOT)` empty (the frozen list, already imported through tools/counts.py), and tools/counts.py, tools/freeze.py and evaluation/__init__.py joined to what is hashed; or, at the root, the list generated: every file under the root that the script's process has imported, plus the launcher, the profile, the child and gitleaks' configuration. BL11 then reads that list; a case with a changed planted set ending before the read, red first, and a mutant."
+  },
+  {
+   "id": "H-07",
+   "severity": "list",
+   "file": "evaluation/blind.py",
+   "problem": "A generator that runs and gives its seed and no case is read as a reserve of 0 cases: the script runs the sentinels, writes counts.json with 0 cases and prints `blind: done`, exit 0, where the kit ran on no case of the reserve.",
+   "case": "Script run: a stand-in generator whose `cases()` returns an empty list, the kit itself and the tests' fake gitleaks: exit 0, counts.json and divergences.json, \"cases\" 0.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 147,
+    "excerpt": "seed, cases = reader.load(args.reserve)"
+   },
+   "fix": "No case read is the stop \"the generator\", not counted, before the run of the places; a case and a mutant."
+  },
+  {
+   "id": "H-08",
+   "severity": "list",
+   "file": "evaluation/blind.py",
+   "problem": "Two texts the generator produces are written as they come: each divergent case's id into divergences.json, and the seed into counts.json, whatever its type (the interface says an integer; the reader does not check it). The expectation's result says \"No value, no path and no message in any of them\"; an id built by the generator from its case's content would carry a value into the file the owner reads.",
+   "case": "Script run: a stand-in generator whose seed is a text and whose one case, of an id drawn at run time, is given a divergent answer: counts.json's seed equals the text; divergences.json's one entry holds the id letter by letter, with its rule, kind and class.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 84,
+    "excerpt": "divergent.append({\"id\": case[\"id\"], \"rule\": case[\"rule\"], \"kind\": kind(case), \"class\": divergence(expected, got)})"
+   },
+   "fix": "The seed written only when it is an integer, else its type's name; an id written only when the kit's own rules find nothing in it (or it fits a narrow shape of letters, digits, `_`, `-` and `.`), else the case's position in the read."
+  },
+  {
+   "id": "H-09",
+   "severity": "list",
+   "file": "evaluation/blind.py",
+   "problem": "The expectation's exit codes give 4 to a usage error and name no code for an error that ends the script; the script leaves a usage error to argparse, which exits 2, the code of a stop of decision 84, (4), with no stop.json, and an exception outside its two guards exits 1 with a traceback in the error file.",
+   "case": "Script run: `main([])` ends by SystemExit with the code 2.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 138,
+    "excerpt": "args = parser.parse_args(argv)"
+   },
+   "fix": "The parser's error mapped to 4 in the script and in the launcher, as the expectation says, or the expectation amended; and the launcher's line saying that an exit outside 0, 2, 3 and 4 is the harness not reaching its end."
+  },
+  {
+   "id": "H-10",
+   "severity": "list",
+   "file": "evaluation/blind.py",
+   "problem": "No test reads gitleaks' side as the script writes it when it does not fail: `gitleaks_lines`' counts by rule and `both_lines`' read, kit, gitleaks and both, the numbers of the README's main comparison, have no assertion and no mutant (the tests' only mention of them is the failed side, in BL7).",
+   "case": "Script run: with `both_lines` and `gitleaks_lines` each replaced by a function that returns None, BL1 (`test_the_run_scores_every_case_by_rule_and_kind_with_the_kit_itself`) passes, counts.json holding null for both.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 119,
+    "excerpt": "out[rule] = {\"read\": len(rows), \"kit\": len(kit), \"gitleaks\": len(caught), \"both\": len(kit | caught)}"
+   },
+   "fix": "A case over stand-in cases and a stand-in side (a caught and a missed must-block, the kit right on one and wrong on the other, a not read, a not measured by its value) asserting both dictionaries by literal counts, with a mutant for the union and one for the rows; it comes with the fixes of H-04 and H-05."
+  },
+  {
+   "id": "H-11",
+   "severity": "list",
+   "file": "evaluation/blind.py",
+   "problem": "Rules of the script with no case, against the expectation's own rows: the stop \"the harness\" with its class alone and counted (no test makes the run of the places raise; the mutant `blind-stop-not-counted` reads the sentinel's stop alone); the contract's decoding half (BL9 holds a file over the size limit alone); BL8 holds three of the runner's six named classes in one test, where its row says each with its own id; GS3's row names a place that is no file's content and its test has none.",
+   "case": "Script run: the run of the places replaced by a function that raises: exit 2, stop.json with the stop \"the harness: RuntimeError\" and counted true, as promised, and no test asserts it (no line of tests/test_p9_blind.py holds that stop's text). With `decode` replaced by a function that never returns None, BL9 passes; a file with a NUL byte counts 1 in the code as it is.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 153,
+    "excerpt": "except Exception as error:  # the harness not reaching its end (decision 84, (4)), its class alone"
+   },
+   "fix": "A case for the harness's stop (its class alone, no message, counted) with a mutant for the guard and one for its `True`; a NUL file in BL9 with a mutant for the decoding half; the three other classes in BL8; the place in GS3."
+  },
+  {
+   "id": "H-12",
+   "severity": "list",
+   "file": "evaluation/gitleaks.py",
+   "problem": "The password's rule reads narrower than the kit's on shapes the kit blocks: an unquoted value ends at the first `,`, `;`, closing bracket or backquote, where the kit's ends at white space or a quote (src/privacy_kit/rules.py, `ASSIGNMENT`, its `bare` group), so the value's rest is in no needle; a key between quotes inside an index, which the kit reads (decision 64), and a URL whose password holds a bracket give no needle, and their cases leave gitleaks' side as \"not measured: value\".",
+   "case": "Script run, values built at run time: an unquoted value of 8 characters, one of `;` `,` `)` `]` `}` or a backquote, and 12 more, in a `.env` file: the kit's hit spans 21 characters, the one needle 8. An index assignment with a quoted value of 14 characters: the kit's hit 14, `needles` Unreadable. A URL whose password of 13 characters holds an opening bracket: the kit's hit 13, `needles` Unreadable.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/gitleaks.py",
+    "line": 141,
+    "excerpt": "between quotes, or to the first white space,"
+   },
+   "fix": "The unquoted value to the first white space or quote, as the kit's own group, and the index's closing bracket after a quoted key; or the README's \"not measured: value\" line saying which shapes the rule does not read."
+  },
+  {
+   "id": "H-13",
+   "severity": "list",
+   "file": "evaluation/blind.py",
+   "problem": "The stop \"the generator\" drops the reader's own reason, which holds no value: the reader's three messages are its time limit, \"the generator wrote nothing\" and the generator's failure by its class or its exit code (evaluation/reader.py, lines 74 to 80). A stop of the single run would say nothing of which, and decision 84, (4) lets nothing else of a stop be read.",
+   "case": "Path followed: BL4's stand-in, a generator that raises at its import, gives stop.json with the stop \"the generator\" and counted false alone, and the same text for a generator past its limit or one that writes nothing.",
+   "rung": "path followed",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 148,
+    "excerpt": "except reader.ReaderError:"
+   },
+   "fix": "The stop's class from the reader's reason, by a fixed table of its three (the failure's class or exit code kept), written into stop.json and the one line."
+  },
+  {
+   "id": "H-14",
+   "severity": "list",
+   "file": "evaluation/gitleaks.py",
+   "problem": "A case whose path Git records and the disk refuses (a name longer than the file system's limit) is measured by the kit, whose build goes through Git's plumbing, and then fails the whole of gitleaks' side when its file is written into the scanned folder: an OSError of one case, turned by the script's guard into the side's failure. The expectation's BL7 names this path as the guard's example; the case could instead leave gitleaks' side alone.",
+   "case": "Script run: two token cases, the second with a file name of 304 characters: `reserve_measured` raises OSError; the first alone is caught.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/gitleaks.py",
+    "line": 236,
+    "excerpt": "target.write_bytes(data)"
+   },
+   "fix": "A case's file the disk refuses makes that case \"not read: its file\" (or \"not measured\" with its class) on gitleaks' side, the others scanned; a case and a mutant."
+  }
+ ],
+ "doubts": [
+  "H-03 was shown with the tests' fake gitleaks, whose match keeps the line's text before the trigger; the real binary was not run (the brief forbids the pinned installation), so what its `Match` keeps for a name before a token is to be validated; decision 114's precision (1) says it keeps the key.",
+  "H-04, H-05 and H-06 are marked blocks because the run is not repeated blind and only counts leave it; each bites only if the reserve holds such a case (a content-rule case with another type's finding, a near miss that must block) or if a file outside both sha256s changes after the freeze, which I cannot know. The owner may read them as list.",
+  "\"Counted\": a sentinel that is not built in phase 1 (Git missing, say), with every case of the reserve not measured and the kit run on none, still gives the stop \"a sentinel\", counted yes. This is the expectation's conservative reading (its paragraph \"Counted\", which the owner confirms in the run's pre-mortem), so it is no finding here; decision 84, (4)'s words are \"from the kit's first run on a case of the reserve\".",
+  "The script catches `ReaderError` alone around the read. I found no input within the model that makes `reader.load` raise another class: a generator killed by a signal after 60 cases left whole lines and gave the stop \"the generator\" (script run). The child's output has no end mark, so a generator's process that ended early with exit 0 would be read as a shorter reserve; outside the model of carelessness, and the reader is frozen.",
+  "A signal or an interrupt during the run leaves no stop.json; decision 84, (4) counts it as the harness not reaching its end, with no record written by the script.",
+  "gitleaks' report over a folder with no finding (an empty list or null) was not seen without the binary: if no content-rule case is chosen, a null report would be \"a report that is not a list\". To be validated at the rehearsal.",
+  "`tools/mutants.py` was not run: its unmutated run is the whole suite, and its copy takes untracked files, my scratch among them. \"A mutant killed by the wrong case\" was checked only by reading the ten `blind-` entries of tools/mutants.json: to be validated. `tools/none_check.py` was not run either.",
+  "Of the records' numbers, only the list's 970 mutants (by script) and VL10's 52 (asserted by its passing test) were checked; the other numbers of the expectation and of docs/method/P9/notes-outputs.txt and docs/method/P9/red.txt were not.",
+  "Source 3 was read as needed, not whole: evaluation/planted.py and evaluation/masked.py were not opened (the sentinel's token case was exercised through BL1 and the scratch runs); tests/test_p8_gitleaks.py was run (it passes) and not read; tests/test_af_run.py was not read. AGENTS.md, 4.3 and 1, as given in the session's instructions.",
+  "Nothing was run under the real sandbox profile: whether Git, the kit's children and gitleaks work under it is the third reviewer's angle. The launcher was run only with a pass-through script in the profile's place.",
+  "The findings' file was written at 20:37:26 and one sentence of H-11's case corrected at 20:37:43 (a wrong remark about a docstring); the return above is the corrected text, equal to <worktree>/review-findings.json."
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "angle": "cleanup",
+ "patch_sha256": "64503489cb21851bf75072e3226f3652d43690ba954ae83b72e1d2b6f83e6ffc",
+ "read_whole": [
+  {
+   "file": "tools/clock_times.py",
+   "lines": 68,
+   "read_whole": true
+  },
+  {
+   "file": "tools/excerpts.py",
+   "lines": 38,
+   "read_whole": true
+  },
+  {
+   "file": "tools/broad_except.py",
+   "lines": 101,
+   "read_whole": true
+  },
+  {
+   "file": "tools/ci.sh",
+   "lines": 14,
+   "read_whole": true
+  },
+  {
+   "file": "tests/test_p9_clock.py",
+   "lines": 73,
+   "read_whole": true
+  },
+  {
+   "file": "tests/test_p9_excerpts.py",
+   "lines": 47,
+   "read_whole": true
+  },
+  {
+   "file": "tests/test_af_forms.py",
+   "lines": 116,
+   "read_whole": true
+  },
+  {
+   "file": "tests/test_ci.py",
+   "lines": 77,
+   "read_whole": true
+  }
+ ],
+ "checked": [
+  "date at the start: Mon Nov 30 20:17:46 -03 2026; at the findings' file: Mon Nov 30 20:31:47 -03 2026; at the end: Mon Nov 30 20:31:54 -03 2026",
+  "the patch's sha256 by shasum -a 256, equal to the brief's; the worktree at aabba3a; the one apply --index, exit 0; 39 files in the patch's stat",
+  "read whole, after the patch: the eight files of source 2 (their lines above, by wc -l); also tools/mutants.py (458 lines), tools/ci_steps.py (104), tests/repos.py (61), tests/caught.py (12), .github/workflows/ci.yml, evaluation/generator_child.py (33), tests/test_p9_isolation.py (33) and docs/method/expectations/P9.md (215)",
+  "by the patch's hunks: tools/mutants.py, tools/mutants.json, tools/broad_except.py, tools/ci.sh, tests/test_af2_block.py, tests/test_af2_instrument.py, tests/test_af_instrument.py, tests/test_af_forms.py, tests/test_ci.py, evaluation/generator_child.py",
+  "docs/DECISIONS.md, decisions 88, 89, 107, 110, 112, 113, 119 and 120, each from its number to the next; docs/GLOSSARY.md line 28",
+  "run: <python> tools/clock_times.py (exit 0, no clock time typed since the base), tools/excerpts.py (exit 0), tools/broad_except.py (104 files read, 0 generic excepts, exit 0); pytest on tests/test_p9_clock.py, tests/test_p9_excerpts.py, tests/test_af_forms.py, tests/test_ci.py and tests/test_p9_isolation.py: 48 passed (the clock's file alone 24, the excerpts' 3)",
+  "the list against the base's, by script: 933 before, 970 now, 37 new, 5 changed in place, 5 ids renamed with their old, new, file and declared unchanged (2 of them with the renamed test in kills), none gone, the order kept, 970 unique ids; every kills names a test function that exists (0 missing, by the syntax tree); no id, old or new holds 'baseline' but the corpus's case's name",
+  "the instrument's own judgement of an excerpt, statically over all 970 (the count, the compile, the unbound names): 970 fine; each of the 5 rewritten: the base's excerpt once at the base and 0 today, today's once",
+  "the instrument's reason(), called by a scratch script on this worktree (the first whole-suite check left out): the 5 rewritten, the 5 renamed, door-note-per-copy, and the 11 new mutants of this angle (6 of the clock, 2 of the excerpts, 2 of the CI's script, watcher-observed): 22 of 22 at an assertion of their own case",
+  "the rewrites read against the base: generator-case-error-stops still narrows the one handler of a case's build and line; gitleaks-unmeasured-kept still switches off the same test of 'not measured', now in verdict(); broad-no-files, form-tests-only and watched-top-level-only differ from the base's only by the watcher's filter in the excerpt",
+  "R's watcher apart: the exclusion is an exact path from the root, in watched() and in main() both, so the observer (which marks by watched()) and the form check agree; evaluation/sandbox_watch.py is named by evaluation/sandbox_check.sh alone as what runs it, its sha256 is in evaluation/launch.py's table that IS1 checks, and no mutant of the list targets it or the probes; no way found for the exclusion to hide another file's generic except",
+  "the CI's script: the two new steps after the None-check and before the whole-repository mode, under set -euo pipefail; each exits 1 on a hit or on git's failure; the workflow fetches the whole history (fetch-depth 0) and tools/ci_steps.py clones without a depth, so the base is in both; the base resolves to 1 commit, an ancestor of aabba3a",
+  "the renames: git grep -i baseline over tools, tests, evaluation and src gives 9 lines, all gitleaks' sense or the corpus's; the pins before and after are in docs/method/P9/notes-outputs.txt, sections 11 and 13; the expectation's table of mutants has 35 rows, the list's new ids those 35 and the two the amendment names",
+  "scratch scripts for the findings (the clock's forms, temporary repositories by tests/repos.py with HOME and git's global configuration set aside, rule-off swaps through mutated_copy and trial), all deleted; the worktree's only untracked file is review-findings.json",
+  "the findings file: its 15 citations by <python> tools/citations.py, 15 ok, 0 failed; scanned by the worktree's kit with --no-private-terms and a HOME of its own: clean, 1 file; no line of it holds a clock form by tools/clock_times.py's own forms()"
+ ],
+ "findings": [
+  {
+   "id": "C-01",
+   "severity": "blocks",
+   "file": "tools/clock_times.py",
+   "problem": "The HH:MM form's right edge refuses a colon, so a clock time followed by a colon (the way a record opens a note: 'at HH:MM: the run ...', 'HH:MM:SS: started', a line ending 'at HH:MM:') is not found, with or without seconds. It is a form the records themselves used: in docs/'s 96 tracked Markdown files, 12 lines hold a clock time followed by a colon and no digit, and in 3 of them the tool finds no form at all (docs/method/expectations/AF.md line 168, '(added at the green, HH:MM: ...', decision 107's own family; docs/method/expectations/P1.md line 9; docs/method/skeptic/session-p1c-checker.md line 9). No case of CT2 needs that refusal: with the right edge taken out whole, the file's 24 cases still pass.",
+   "case": "A scratch script, the values built at run time as the tests build theirs: forms('at ' + HM + ': the run ended'), forms(HMS + ': started') and forms('Recorded at ' + HM + ':') each give [] where ['HH:MM'] is expected. A count over the tracked Markdown of docs/, digits masked in what was printed: 12 lines of the shape, 3 with no form found.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "tools/clock_times.py",
+    "line": 18,
+    "excerpt": "FORMS = {\"HH:MM\": re.compile(EDGE + r\"([01]?\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d)?(?=Z(?!\\w)|[^\\w:]|$)\"),"
+   },
+   "fix": "Let the right edge take a colon that no word character follows, for instance (?=Z(?!\\w)|[^\\w:]|:(?!\\w)|$): tried in a scratch script, the three shapes are found, none of CT2's 12 near texts is taken, nor a MAC address, nor a file:line:column reference followed by a colon, and this tree's 468 lines read since the base still give 0. A CT1 case 'followed-by-a-colon' (and one with seconds), red first, and a mutant that drops the new alternative."
+  },
+  {
+   "id": "C-02",
+   "severity": "blocks",
+   "file": "tools/clock_times.py",
+   "problem": "The reader takes each file's name and each header from the text of git's patch, and loses added lines three ways. (a) A tracked Markdown file whose name holds a space: git ends its '+++ b/' line with a tab, the name no longer ends in '.md', and none of its lines is read. (b) A tracked Markdown file whose name holds a character outside ASCII: git writes the line quoted, it does not start with '+++ b/', the name is None and none of its lines is read; the same quoting hides such a name among the untracked files. (c) An added line whose own text starts with two plus signs and a space reads as a '+++ ' header: the name becomes None and every added line after it in that file is skipped. In each case the tool prints that no clock time was typed and exits 0. docs/ holds no such name today (287 tracked files: 0 with a space, 0 outside ASCII).",
+   "case": "A scratch script on temporary repositories made by tests/repos.py, a line 'typed at HH:MM, then' added to each file after the base: for docs/plain.md, 'docs/a b.md', a name with an accented letter, and a file four folders down, offenders() returns the plain file and the deep one only (2 of 4). For a file given the lines '++ a line that starts so' and then the typed time, offenders() returns [].",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "tools/clock_times.py",
+    "line": 37,
+    "excerpt": "name = line[6:] if line.startswith(\"+++ b/\") else None"
+   },
+   "fix": "Do not parse names out of the patch: list the changed paths by 'git diff --name-only -z --no-renames <base> -- <pathspecs>' (and the untracked by 'ls-files -z'), then read each path's own 'git diff -U0 --no-color --no-ext-diff <base> -- <path>', taking a '+' line as a header only before the first '@@'. Cases, red first: a name with a space, a name outside ASCII, an added line that starts with two plus signs; a mutant for each."
+  },
+  {
+   "id": "C-03",
+   "severity": "blocks",
+   "file": "tools/clock_times.py",
+   "problem": "The stamp's pattern takes out everything from the fixed phrase to the first full stop, whatever it is, not only what date prints. A clock time typed beside the stamp inside the same sentence (after the year, before the full stop) leaves with it, and so does a time typed by hand right after the phrase with no output of date at all, which is how decision 110's own case began (the outbox's header written with a time before the clock was read). CT3 tries only a time after the full stop.",
+   "case": "A scratch script: forms(<the phrase> + 'Mon Nov 30 ' + HMS + ' -03 2026, and it closed at ' + HM + '.') gives [], and forms(<the phrase> + HM + '.') gives []; ['HH:MM'] is expected in both. The two stamps in the records (docs/method/P8/notes-outputs.txt line 3 and docs/method/P9/notes-outputs.txt line 3) have one shape: weekday, month, day, HH:MM:SS, a signed zone of two digits, a year of four, a full stop.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "tools/clock_times.py",
+    "line": 21,
+    "excerpt": "STAMP = re.compile(r\"The clock at this bring, by bring\\.py's `date`: [^.]*\\.\")  # a script's output (decision 110)"
+   },
+   "fix": "Give the pattern date's own shape after the phrase (three letters, three letters, the day, HH:MM:SS, the signed zone, the year, the full stop): tried in a scratch script, the real stamp still gives [], the two shapes above give ['HH:MM'], and this tree's lines still give 0. A second half for CT3 (a time inside the stamp's sentence), red first, and its mutant. A time typed by hand in date's whole shape stays indistinguishable by form; that limit could be said in the docstring."
+  },
+  {
+   "id": "C-04",
+   "severity": "blocks",
+   "file": "tests/test_p9_clock.py",
+   "problem": "No case tells 'the lines added since the base' from 'the lines not yet committed'. In CT4 and in CT5 the base is the repository's only commit, HEAD, and every later line is staged, never committed. A reader that compared with HEAD instead of the base would pass both, and in the CI, where the tree is HEAD, it would read nothing and pass for ever: the promise's main path (a line committed after the base, the tree clean) is run by no test and switched off by no mutant.",
+   "case": "Through the instrument's own mutated_copy and trial, the excerpt 'git(\"diff\", \"-U0\", base, ' swapped for the same call with \"HEAD\": the 24 cases of tests/test_p9_clock.py exit 0, 0 failures. With the same swap, a temporary repository with one line holding a clock time committed after its base and a clean tree: offenders() finds 0, where the code as written finds 1.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_p9_clock.py",
+    "line": 60,
+    "excerpt": "base = made(repo, {\"docs/a.md\": \"one\\n\", \"docs/method/P0/notes-outputs.txt\": \"*Brought by phase.*\\n\\n## 1. x\\n\"})"
+   },
+   "fix": "A case whose repository commits a line with a clock time after its base (tests/repos.py's committed) and leaves the tree clean, expecting that line by its file and number; and a mutant 'clock-base-as-head' killed by it. It passes on today's code, so it is a test with no red, proved by its mutant (tools/no_red.py)."
+  },
+  {
+   "id": "C-05",
+   "severity": "list",
+   "file": "tools/clock_times.py",
+   "problem": "The reader trusts the form of git's output under the repository's and the user's settings. With diff.mnemonicPrefix or diff.noprefix set to true, or color.ui set to always, no '+++ b/' line is recognised, no line is read, and the tool prints that no clock time was typed and exits 0: nothing read passes as nothing found (AGENTS.md, 4.7: an empty return counts as a failure). The CI's runner has none of these; the direct run and the acceptance's clone run under the machine's own settings.",
+   "case": "A scratch script: a temporary repository with one line holding a clock time added after its base, and one setting written in that repository's own configuration; offenders() gives [] for each of the three settings, and the one line with none of them.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "tools/clock_times.py",
+    "line": 35,
+    "excerpt": "for line in git(\"diff\", \"-U0\", base, \"--\", \"docs/*.md\", \"docs/**/*.md\", \"docs/**/notes-outputs.txt\").splitlines():"
+   },
+   "fix": "Pass --no-color, --no-ext-diff, --no-renames, --src-prefix=a/ and --dst-prefix=b/ (C-02's fix does it), and say in the last line how many lines were read, failing when a hunk's line arrives with no name."
+  },
+  {
+   "id": "C-06",
+   "severity": "list",
+   "file": "tests/test_p9_clock.py",
+   "problem": "Rules of the pattern and of the reader that no case tells apart. Each of these variants leaves the file's 24 cases passing: the left edge letting a dot stand before the hours (the rule that keeps an address and a port of two digits out, which the tool does leave out today); the 'T' at a word's edge and at a line's start being no edge; the right edge taken out whole; the minutes and seconds as any two digits; the 'h' form with a word character allowed after; and the untracked files read whatever their extension. The version, the date alone, the decimal, the hash's prefix and the decision's number of CT2 hold no colon, 'h' or am/pm at all, so no variant of the pattern can take them.",
+   "case": "Through the instrument's own mutated_copy and trial, six one-excerpt swaps in tools/clock_times.py, each with tests/test_p9_clock.py as the case: exit 0 and 0 failures for each of the six.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_p9_clock.py",
+    "line": 45,
+    "excerpt": "\"v8.30.1\", f\"x{HM}y\", f\"host:{HM}\", f\"a:{HM}\", f\"ATZ{HM}\", f\"AT{HM}\", \"a ratio 1:1\", \"2026-11-29\", \"2.95 s\","
+   },
+   "fix": "Near texts that sit on each edge (an address with a port of two digits; a time glued to a letter after it; a count past fifty-nine after a colon; an untracked text file with a time), a found case with a 'T' at a word's edge, and a mutant for each rule that is to stay; or the alternative taken out where no case is wanted."
+  },
+  {
+   "id": "C-07",
+   "severity": "list",
+   "file": "tools/clock_times.py",
+   "problem": "Forms of a clock time the pattern does not see, each tried by script and each giving []: a letter glued after the minutes (an 'h', a lower-case 'z', a zone's letters); the time right after a label's colon with no space, after a dot, or after an underscore that joins it to a date; the compact ISO form with no colons; the hours alone with an 'h'; the 'h' form followed by 'min' or 'm'; 'p.m' with no last dot; and the hour twenty-four. Six of them were counted in docs/'s tracked Markdown and stand in 0 lines each today; decision 110 says that a form the pattern does not see reopens it.",
+   "case": "A scratch script, values built at run time: forms() gives [] for each of the 12 shapes named; a count over docs/'s 96 tracked Markdown files, 8,412 lines: 0 lines for each of the six shapes counted (a glued 'h', any glued letter, after a label's colon, after a dot, the hours alone with an 'h' after 'at', the 'h' form followed by 'm').",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "tools/clock_times.py",
+    "line": 19,
+    "excerpt": "\"HHhMM\": re.compile(r\"(?<!\\w)([01]?\\d|2[0-3])h[0-5]\\d(?!\\w)\"),"
+   },
+   "fix": "Decide which are forms of the rule (the glued 'h' and the 'h...min' are common in Portuguese) and add each with its case; write the others in the docstring as what the pattern leaves out."
+  },
+  {
+   "id": "C-08",
+   "severity": "list",
+   "file": "tools/clock_times.py",
+   "problem": "Near texts the pattern takes as a clock time; each fails closed, stopping the CI on a line that holds no time: a ratio or a score whose second part has two digits; a duration as pytest prints it for a long run, '(H:MM:SS)', which a report that quotes the suite's last line would hold, the suite taking about ten minutes; a 'line N:NN' reference; and a number followed by the words 'am' or 'PM' in another sense. CT2's ratio has one digit after its colon and tries none of these.",
+   "case": "A scratch script: forms() gives ['HH:MM'] for a ratio of one to a two-digit number written with a colon, for an aspect of two two-digit numbers, for pytest's bracketed duration, and for 'at line N:NN'; ['am/pm'] for 'step N am I right' and 'the N PM items'.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "tools/clock_times.py",
+    "line": 20,
+    "excerpt": "\"am/pm\": re.compile(r\"(?<!\\w)(1[0-2]|0?[1-9])(?::[0-5]\\d)?\\s?(?:am|pm|a\\.m\\.|p\\.m\\.)(?!\\w)\", re.I)}"
+   },
+   "fix": "No change of the pattern is needed for the promise; say in the docstring that a duration and a ratio of this shape are written otherwise in a record (in seconds; with 'to'), so that whoever meets the refusal knows the way out."
+  },
+  {
+   "id": "C-09",
+   "severity": "list",
+   "file": "tools/clock_times.py",
+   "problem": "An untracked file is read only when its name ends in '.md': a new, untracked notes-outputs.txt's typed header is not read until the file is staged, and the docstring's 'a new untracked file's included' reads wider than that. A Markdown file named with an upper-case extension is read by neither path. The CI reads the first once it is committed; the second never.",
+   "case": "A scratch script: an untracked docs/method/P0/notes-outputs.txt whose first line is a '*Brought' header with a clock time: offenders() does not return it; a tracked file ending '.MD' with an added line holding a time: not returned.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "tools/clock_times.py",
+    "line": 46,
+    "excerpt": "if name.endswith(\".md\"):"
+   },
+   "fix": "Read an untracked notes-outputs.txt's header as the tracked one's is read, and compare the extension with its case folded; or narrow the docstring's words."
+  },
+  {
+   "id": "C-10",
+   "severity": "list",
+   "file": "tools/clock_times.py",
+   "problem": "A line counts as added when any part of it changed: an old line whose time was typed before the base, edited now elsewhere (a typo fixed), is read and refused, a line read whose time was not added. It fails closed, and leaves two ways out, both against the records' rule that an old text is not rewritten: take the old time out, or leave the typo.",
+   "case": "A scratch script: a base whose docs/a.md holds one line with a clock time and a misspelt word; the word corrected after the base; offenders() returns that line with ['HH:MM'].",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "tools/clock_times.py",
+    "line": 40,
+    "excerpt": "elif line.startswith(\"+\") and name:"
+   },
+   "fix": "Say it in the docstring as the tool's known limit; no code is asked for."
+  },
+  {
+   "id": "C-11",
+   "severity": "list",
+   "file": "tools/clock_times.py",
+   "problem": "Typed prose of docs/ that is not Markdown is not read, by decision 110's letter (the Markdown and the outbox's typed header): the typed title of each section of an outputs' file (94 such lines added since the base in the two files changed, none with a clock time today), the typed first lines and section titles of docs/method/P9/red.txt, the launch records and the JSON returns of the reviewers and the checkers. A time typed in one of them is seen by no check.",
+   "case": "A count by script over 'git diff -U0 <base> -- docs/**/notes-outputs.txt': 94 added lines that start a section's title, 0 with a form the tool names. The reader's condition keeps, of a non-Markdown file, only a line that starts with the header's mark.",
+   "rung": "line pointed",
+   "citation": {
+    "type": "repository",
+    "file": "tools/clock_times.py",
+    "line": 42,
+    "excerpt": "if name.endswith(\".md\") or text.startswith(HEADER):"
+   },
+   "fix": "If the owner wants them inside the rule: read, in each notes-outputs.txt, the added lines that start a section's title as the header is read. Otherwise write in the docstring that they stay out."
+  },
+  {
+   "id": "C-12",
+   "severity": "list",
+   "file": "tools/excerpts.py",
+   "problem": "An empty list passes: with tools/mutants.json holding no mutant, the check prints that each excerpt occurs once and exits 0, where the instrument itself refuses an empty list ('an empty list is a failure') and AGENTS.md, 4.7 counts an empty return as a failure. A list emptied or cut short by a bad merge would pass this step.",
+   "case": "'<python> tools/excerpts.py --root <a temporary folder whose tools/mutants.json is an empty list>' prints 'excerpts: each occurs once' and exits 0.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "tools/excerpts.py",
+    "line": 33,
+    "excerpt": "print(\"\\n\".join(f\"excerpts: {mutant}: {why}\" for mutant, why in found) or \"excerpts: each occurs once\")"
+   },
+   "fix": "Exit 1 on an empty list, and print the number of mutants checked in the passing line ('excerpts: 970 mutants, each occurs once'), so that the acceptance's record carries the count."
+  },
+  {
+   "id": "C-13",
+   "severity": "list",
+   "file": "docs/GLOSSARY.md",
+   "problem": "The glossary's line on the unmutated run still says that the code's names 'still say baseline', BASELINES among them, and that they 'go to the cleanup before P9's freeze'; the patch did that cleanup (the constant is UNMUTATED_RUNS, and a search of tools/, tests/, evaluation/ and src/ finds the word only in gitleaks' sense and in the corpus's secrets baseline) and left this line as it was: docs/GLOSSARY.md is not among the patch's 39 files.",
+   "case": "'git grep -n -i baseline -- tools tests evaluation src': 9 lines, in evaluation/gitleaks.py (1), tests/test_corpus.py (5), tools/corpus.py (2) and tools/mutants.json (1, the corpus's case's name); none in the unmutated run's sense.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "docs/GLOSSARY.md",
+    "line": 28,
+    "excerpt": "the code's names and comments that still say baseline in this sense (`BASELINES` among them) go to the cleanup before P9's freeze"
+   },
+   "fix": "Reword the line at P9's close: the names were changed at P9 (the expectation's C), the constant now UNMUTATED_RUNS."
+  },
+  {
+   "id": "C-14",
+   "severity": "list",
+   "file": "tests/test_p9_excerpts.py",
+   "problem": "The test file's first sentence still says the check of the list runs 'in the suite, so in the CI and in every acceptance'; since EX4 left the suite at the acceptance, the repository's own list is checked by tools/ci.sh's step alone, as the same docstring's next sentence and the expectation's amendment say. The red record's first section still lists EX4's test among its failures, which the expectation's amendment accounts for.",
+   "case": "tests/test_p9_excerpts.py holds 3 test functions, EX1 to EX3; docs/method/P9/red.txt line 433 names a fourth, the list's own, which the file no longer holds.",
+   "rung": "line pointed",
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_p9_excerpts.py",
+    "line": 1,
+    "excerpt": "\"\"\"Decision 112: each excerpt of tools/mutants.json occurs once in its file, by the instrument's own count, in the suite, so in the"
+   },
+   "fix": "Reword the first sentence: the cases in the suite, the repository's own list in the CI's script."
+  },
+  {
+   "id": "C-15",
+   "severity": "list",
+   "file": "tools/clock_times.py",
+   "problem": "The base is written as a commit's first seven characters. It resolves to one commit today, an ancestor of the patch's base, and the workflow fetches the whole history; a short name can become ambiguous as objects are added, and the tool would then stop with git's error on every run (it fails closed).",
+   "case": "'git rev-parse --disambiguate=<the seven characters>' gives 1 object, a commit; 'git merge-base --is-ancestor' with aabba3a exits 0; a base the repository lacks makes the tool exit 1 with a traceback.",
+   "rung": "script run",
+   "citation": {
+    "type": "repository",
+    "file": "tools/clock_times.py",
+    "line": 16,
+    "excerpt": "BASE = \"b22f465\"  # P8's tables, the base of the session notes' check that this test replaces (decision 110)"
+   },
+   "fix": "Write the commit's whole name, and catch git's failure to print one line ('the base is not in this clone') instead of a traceback."
+  }
+ ],
+ "doubts": [
+  "docs/method/P9/red.txt (615 lines) was read by its header, its sections' titles and ends, every row of this angle's tests (lines 406 to 433, 483, 484) and section 5 whole, not line by line through the other angles' tracebacks.",
+  "tests/test_af2_block.py, tests/test_af2_instrument.py and tests/test_af_instrument.py were read by the patch's hunks, as source 3 says, not whole.",
+  "The mutants were judged by the instrument's reason() called directly, not by tools/mutants.py --only: the first check that the whole suite passes unmutated was left out, on purpose (about 600 s a run, and three reviewers at once). The whole suite, tools/none_check.py, tools/no_red.py, tools/check_tests.py and tools/ci_steps.py were not run.",
+  "C-03 and C-04 are marked 'blocks' by the brief's criterion (inside decision 110's promise, each with its case), but the code keeps the promise on today's records in both: C-03 needs someone to type inside the stamp's sentence, and C-04 is a missing case and mutant, not a wrong result. The owner may read either as 'list'; since the freeze's whole list runs once, a case added after it costs more than one added now.",
+  "C-02 is marked 'blocks' though docs/ holds no name with a space or outside ASCII today (0 of 287); its third way, an added line that starts with two plus signs and a space, needs no special name.",
+  "C-05: whether this machine's git settings include one of the three was not looked at; the user's configuration lies outside the worktree, which the brief forbids reading.",
+  "bring.py lives in the session notes, which the brief forbids reading: the stamp's shape in C-03 is taken from the two stamps in the records, not from the script.",
+  "tests/test_ci.py line 49 holds, in a comment, a time of an earlier expectation's note; it is outside docs/ and so outside decision 110, and is named here only so that it is a choice.",
+  "The expectation's table of cases still lists EX4 under the suite and CT2 by six kinds where the test has twelve ids; the amendment section accounts for EX4, and no number hangs on CT2's kinds, so neither is a finding."
+ ]
+}
