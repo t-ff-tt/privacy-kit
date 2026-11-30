@@ -343,3 +343,15 @@ def test_a_file_added_to_the_kit_changes_it(tmp_path):  # SK3
     before = sha_of(tmp_path, binary, config)
     (tmp_path / "src/privacy_kit/c.py").write_bytes(b"c\n")
     assert (sha_of(tmp_path, binary, config) != before, len(before)) == (True, 64)
+
+
+def test_a_copy_of_a_written_path_is_no_carried_value():  # RV11, decision 109: a path-only finding on a path holding a value
+    value = letters("RV11", 11)
+    written = "c0/docs/" + value + ".txt"
+    path = "/w/" + written
+    only_path = json.dumps([{"File": path, "SymlinkFile": "", "Match": path, "Fingerprint": path + ":file-rule:0"}]).encode()
+    outside = json.dumps([{"File": path, "Match": "see " + value + " here"}]).encode()
+    got = [caught(lambda: (ModuleNotFoundError, AttributeError, TypeError),
+                  lambda data=data: module().carries(data, [MaskedValue("value", value)], ["/w/" + written, written]))
+           for data in (only_path, outside)]
+    assert got == [0, 1]

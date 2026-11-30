@@ -55,10 +55,13 @@ def core(value):
     return [value]
 
 
-def carries(data, values):
-    """How many values the report's bytes carry, whole or by a run of 8 characters of their core; Go's escapes undone first."""
+def carries(data, values, paths=()):
+    """How many values the report's bytes carry, whole or by a run of 8 characters of their core; Go's escapes undone first, then
+    every exact copy of a path the harness wrote taken out, the longest first (decision 109): a value outside them still counts."""
     for escaped, plain in ESCAPES:
         data = data.replace(escaped, plain)
+    for path in sorted(paths, key=len, reverse=True):
+        data = data.replace(path.encode("utf-8", "surrogateescape"), b"")
     found = 0
     for value in values:
         raw = value.reveal()
@@ -72,7 +75,7 @@ def carries(data, values):
     return found
 
 
-def scan(binary, scanned, values, config=CONFIG, limit=LIMIT):
+def scan(binary, scanned, values, config=CONFIG, limit=LIMIT, written=()):
     """gitleaks over a folder: its findings, read only after the report is checked to carry no value; else Failed."""
     with tempfile.TemporaryDirectory() as aside:
         cwd, ignore, report = Path(aside, "cwd"), Path(aside, "ignore"), Path(aside, "report.json")
@@ -88,7 +91,8 @@ def scan(binary, scanned, values, config=CONFIG, limit=LIMIT):
         if not report.is_file():
             raise Failed("failed: no report")
         data = report.read_bytes()
-        found = carries(data, values)
+        roots = {str(scanned), os.path.realpath(str(scanned))}
+        found = carries(data, values, [f"{root}/{name}" for root in roots for name in written] + list(written))
         if found:  # deleted unread with its folder
             raise Failed(f"failed: the report carries {found} value{'' if found == 1 else 's'}")
         try:
@@ -145,7 +149,7 @@ def read_files(sets, binary, values, config):
                    for k, (raw, data) in enumerate(files)] for n, files in enumerate(sets)]
         where = write(probes, work)
         canaries = [_Shown(canary(n, k)) for n, files in enumerate(sets) for k in range(len(files))]
-        seen = {(n, k) for n, k, _, _, _ in placed(scan(binary, work, values + canaries, config), work, where)}
+        seen = {(n, k) for n, k, _, _, _ in placed(scan(binary, work, values + canaries, config, written=list(where)), work, where)}
     return {(n, k) for n, files in enumerate(sets) for k in range(len(files))} - seen
 
 
@@ -171,7 +175,7 @@ def measured(cases, kit, clean, binary, values, config=CONFIG):
     try:
         with tempfile.TemporaryDirectory() as work:
             where = write(sets, work)
-            found = placed(scan(binary, work, list(values), config), work, where)
+            found = placed(scan(binary, work, list(values), config, written=list(where)), work, where)
         unread = read_files(sets, binary, list(values), config)
     except Failed as failure:
         return {"failed": str(failure), "cases": [], "clean": [], "allow comments": allow}

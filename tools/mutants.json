@@ -1862,5 +1862,7 @@
  {"id": "ready-wait-off", "kills": "tests/test_p8_start_race.py::test_the_runner_s_call_with_a_holder_slow_to_be_born", "file": "tests/ready.py",
   "old": "                while not marker.exists() and self.poll() is None and time.monotonic() < deadline:", "new": "                while False:"},
  {"id": "url-first-only", "kills": "tests/test_p8_url.py::test_the_rule_is_linear_in_its_hits", "file": "src/privacy_kit/rules.py",
-  "old": "for m in URL.finditer(text)", "new": "for m in filter(None, [URL.search(text)])"}
+  "old": "for m in URL.finditer(text)", "new": "for m in filter(None, [URL.search(text)])"},
+ {"id": "values-paths-kept", "kills": "tests/test_p8_gitleaks.py::test_a_copy_of_a_written_path_is_no_carried_value", "file": "evaluation/gitleaks.py",
+  "old": "        data = data.replace(path.encode(\"utf-8\", \"surrogateescape\"), b\"\")", "new": "        data = data"}
 ]

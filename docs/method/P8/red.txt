@@ -634,3 +634,12 @@ the expectation's blob at this run: dc3647c8815384be62d820d697ecad784edb6609
 1 passed in 0.55s
 exit 0
 Sun Nov 29 22:42:51 -03 2026
+
+## 9. Decision 109's red: a copy of a written path, on the code before its fix
+
+*RV11 on `5f4bb63`'s code, whose `carries` takes no paths: it failed at its assertion.*
+
+Sun Nov 29 23:25:51 -03 2026
+decision 109's red, on 5f4bb63's code (carries with no paths), the expectation's blob 9c4e477a0e875537dce31faf02d91a172a431438
+FAILED tests/test_p8_gitleaks.py::test_a_copy_of_a_written_path_is_no_carried_value - AssertionError
+1 failed in 0.02s

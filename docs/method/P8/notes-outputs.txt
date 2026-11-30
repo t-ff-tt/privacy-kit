@@ -1,6 +1,6 @@
 # P8's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought on 2026-11-29, by `date`: sections 1 to 6 at 19:10, at P8's start; 1 to 10 at 19:56, with decisions 99 to 103 and gitleaks' binary; 1 to 13 at 20:06, with the expectation's size, projection and planted folders; 1 to 18 at 21:33, with the green's three suites, the canary and decision 108's probe; and 1 to 31 at 23:06, with the acceptance's runs and its size; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought on 2026-11-29, by `date`: sections 1 to 6 at 19:10, at P8's start; 1 to 10 at 19:56, with decisions 99 to 103 and gitleaks' binary; 1 to 13 at 20:06, with the expectation's size, projection and planted folders; 1 to 18 at 21:33, with the green's three suites, the canary and decision 108's probe; 1 to 31 at 23:06, with the acceptance's runs and its size; and 1 to 42 at the tables' commit, with the real tables, decision 109's diagnosis and the corpus's second run; these keep their numbers. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. previous-session-af2.out: step 0: AF2's session, its points (the Max week 33% to 39%, 6 points; the Fable week 10% to 10%, 0) and its tokens by type, raw and weighted, its main transcript and its three agents (previous_session_af2.py); the main transcripts meeting the window: AF2's and this session's first minutes; AF2's report, its cost; STATUS
 
@@ -839,3 +839,764 @@ P8's size at its acceptance (decision 32's unit): lines added outside docs/ sinc
   tools/counts.py: +56 -0
   tools/mutants.json: +73 -1
 added 1,194, deleted 46, in 20 files; the estimate 605 to 1,226 (A to F), the ceiling 1,839 (decision 105): within the ceiling
+
+## 32. final-acceptance-cisteps.out: P8's acceptance: tools/ci_steps.py on 5f4bb63, the acceptance's commit: the workflow the expected one, 1,395 passed, the None-check 0 of 1,395, tools/ci.sh passed; the tree still; the report
+
+Sun Nov 29 23:17:25 -03 2026
+ci_steps: the workflow is the expected one, alone in its folder
+Processing ./.
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pytest==9.2.0
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest==9.2.0)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest==9.2.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest==9.2.0)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Building wheels for collected packages: privacy-kit
+  Building wheel for privacy-kit (pyproject.toml): started
+  Building wheel for privacy-kit (pyproject.toml): finished with status 'done'
+  Created wheel for privacy-kit: filename=privacy_kit-0.1.0.dev0-py3-none-any.whl size=37998 sha256=3b12bf73d508bd27ab8b73ad8f885c210879aa4bbc49232f8bfafe68d1377f89
+  Stored in directory: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/pip-ephem-wheel-cache-za3drvcf/wheels/8f/d3/71/326e80dd6137fb45e8a68bc37024ac18219646f5b2debc9bc4
+Successfully built privacy-kit
+Installing collected packages: pygments, privacy-kit, pluggy, packaging, iniconfig, pytest
+
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 privacy-kit-0.1.0.dev0 pygments-2.21.0 pytest-9.2.0
+kit 0.1.0.dev0
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/tmpvv6obbjc/clone
+configfile: pyproject.toml
+testpaths: tests
+collected 1395 items
+
+tests/test_af2_block.py ..........                                       [  0%]
+tests/test_af2_harness.py ...................                            [  2%]
+tests/test_af2_identity.py ...............................               [  4%]
+tests/test_af2_instrument.py .....................                       [  5%]
+tests/test_af2_keys.py ...........................................       [  8%]
+tests/test_af2_product.py ....                                           [  9%]
+tests/test_af2_red.py .........                                          [  9%]
+tests/test_af_build.py ........................                          [ 11%]
+tests/test_af_forms.py ............                                      [ 12%]
+tests/test_af_instrument.py ............................................ [ 15%]
+.                                                                        [ 15%]
+tests/test_af_run.py ..............................................      [ 18%]
+tests/test_ci.py .......                                                 [ 19%]
+tests/test_citations.py ................................................ [ 22%]
+.........                                                                [ 23%]
+tests/test_clean.py ......                                               [ 23%]
+tests/test_cli.py ..........................                             [ 25%]
+tests/test_commit.py ...................                                 [ 27%]
+tests/test_corpus.py ................................................... [ 30%]
+...                                                                      [ 31%]
+tests/test_counts.py ........                                            [ 31%]
+tests/test_digits.py ........                                            [ 32%]
+tests/test_engine.py ......................                              [ 33%]
+tests/test_errors.py ......................                              [ 35%]
+tests/test_exceptions.py .....................                           [ 36%]
+tests/test_freeze.py ......                                              [ 37%]
+tests/test_git_view.py ....                                              [ 37%]
+tests/test_history.py .............................................      [ 40%]
+tests/test_identities.py ............................................... [ 44%]
+..                                                                       [ 44%]
+tests/test_install.py ................................................   [ 47%]
+tests/test_lists.py ...........                                          [ 48%]
+tests/test_masked.py ....                                                [ 48%]
+tests/test_no_red.py ......                                              [ 49%]
+tests/test_own_config.py .....                                           [ 49%]
+tests/test_p8_amendments.py ...                                          [ 49%]
+tests/test_p8_corpus.py .......                                          [ 50%]
+tests/test_p8_gitleaks.py ....................................           [ 52%]
+tests/test_p8_runner.py .........                                        [ 53%]
+tests/test_p8_start_race.py ...                                          [ 53%]
+tests/test_p8_url.py .......                                             [ 54%]
+tests/test_personal.py ................................................. [ 57%]
+........................................................................ [ 62%]
+........................................................................ [ 68%]
+.........                                                                [ 68%]
+tests/test_planted.py ...........                                        [ 69%]
+tests/test_proof.py ..                                                   [ 69%]
+tests/test_push.py ..................................................    [ 73%]
+tests/test_reader.py ................................................... [ 76%]
+......                                                                   [ 77%]
+tests/test_rules.py .................................................... [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 91%]
+..................                                                       [ 92%]
+tests/test_runner.py ..............                                      [ 93%]
+tests/test_terms.py .................................................... [ 97%]
+......                                                                   [ 97%]
+tests/test_timing.py .........                                           [ 98%]
+tests/test_tools.py .....................                                [100%]
+
+======================= 1395 passed in 608.25s (0:10:08) =======================
+functions rewritten: 317; tests run: 1395; tests still passing: 0
+kit: exceptions: 0
+kit: identities: 5
+kit: identity: <the identities list's 5 lines, left out of this copy; the kit's own pre-commit refused them (decision 101)>
+kit: clean: 114 commits, 996 files, 0 tags, 3 names
+ci_steps: tools/ci.sh passed
+
+[notice] A new release of pip is available: 26.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+kit: private terms: off: --no-private-terms
+cisteps exit 0
+the tree still: yes (before d7b50c55b8739980..., after d7b50c55b8739980...)
+
+## 33. first-gitleaks-plain.out: P8's real table, its first run (gitleaks_real.py plain): the kit's lines as expected, the clean set 0, the sha256 of what it measured 3be84f67...; gitleaks' side failed, the report carrying 27 values; decision 109
+
+Sun Nov 29 23:20:11 -03 2026
+seed: 2026
+the freeze: evaluation/frozen.sha256, sha256 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e; it holds
+planted: 191 cases, 7 near misses; their bytes' sha256 2b6e0e063b872e80f566eae2ff0a8cfb73c6a26db23a3643519f7730ec287360
+planted bare_11_digits content csv: 2
+planted bare_11_digits content json: 1
+planted bare_11_digits content md: 9
+planted bare_11_digits content py: 1
+planted bare_11_digits message -: 1
+planted bare_11_digits path -: 1
+planted cnpj_alphanumeric content csv: 1
+planted cnpj_alphanumeric content json: 1
+planted cnpj_alphanumeric content md: 6
+planted cnpj_alphanumeric content py: 2
+planted cnpj_alphanumeric content yaml: 1
+planted cnpj_alphanumeric message -: 1
+planted cnpj_numeric content csv: 2
+planted cnpj_numeric content json: 1
+planted cnpj_numeric content md: 6
+planted cnpj_numeric content py: 3
+planted cnpj_numeric message -: 1
+planted cnpj_numeric tag_message -: 1
+planted cpf content csv: 2
+planted cpf content json: 2
+planted cpf content md: 3
+planted cpf content min.js: 1
+planted cpf content py: 2
+planted cpf content yaml: 1
+planted cpf message -: 1
+planted cpf tag_message -: 1
+planted email content csv: 2
+planted email content json: 2
+planted email content md: 4
+planted email content py: 4
+planted email message -: 2
+planted email path -: 1
+planted env_file path -: 10
+planted home_path content md: 4
+planted home_path content py: 3
+planted home_path content yaml: 5
+planted home_path message -: 1
+planted identity author -: 3
+planted identity committer -: 3
+planted identity tagger -: 2
+planted identity trailer -: 4
+planted password_assignment content conf: 1
+planted password_assignment content ini: 2
+planted password_assignment content properties: 1
+planted password_assignment content py: 3
+planted password_assignment content toml: 2
+planted password_assignment content yaml: 2
+planted password_assignment content yml: 1
+planted phone content csv: 2
+planted phone content json: 2
+planted phone content md: 7
+planted phone content py: 2
+planted phone message -: 2
+planted private_key content json: 6
+planted private_key content pem: 5
+planted private_key content yaml: 5
+planted private_term content md: 2
+planted private_term content py: 2
+planted private_term content yaml: 1
+planted private_term message -: 3
+planted private_term path -: 3
+planted review content bin: 3
+planted review content txt: 2
+planted token content json: 2
+planted token content md: 3
+planted token content min.js: 1
+planted token content py: 5
+planted token content yaml: 3
+planted token message -: 2
+planted url_credentials content json: 2
+planted url_credentials content md: 2
+planted url_credentials content py: 3
+planted url_credentials content yaml: 3
+planted url_credentials message -: 2
+clean: 26 files, 288 traps; their bytes' sha256 2d4e7c09f463eb6b7597f507d852120f09d5680982504abe953f7779c3939210
+clean alnum14 content: 18
+clean bare10 content: 3
+clean base64 content: 16
+clean container_home content: 8
+clean date content: 12
+clean env_example path: 3
+clean equal_digits content: 6
+clean git_sha content: 12
+clean hash content: 50
+clean home_placeholder content: 7
+clean id11 content: 30
+clean id14 content: 24
+clean invalid_phone content: 6
+clean marker content: 20
+clean reserved_email content: 7
+clean timestamp14 content: 17
+clean timestamp14 path: 1
+clean timestamp14_valid content: 11
+clean timestamp14_valid path: 1
+clean uuid content: 30
+clean wrong_check_digit content: 6
+measured: sha256 3be84f67da477f8d0f379ccf5ed1eb263d99f7ca37a247c7f02d24273c35f082 (src/privacy_kit/, the runner, the reader, gitleaks' binary and its configuration)
+kit, planted bare_11_digits content, without_word: 13 of 13 as expected
+kit, planted bare_11_digits message, without_word: 1 of 1 as expected
+kit, planted bare_11_digits path, without_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, without_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, without_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, without_word: 1 of 1 as expected
+kit, planted cpf content, without_word: 11 of 11 as expected
+kit, planted cpf message, without_word: 1 of 1 as expected
+kit, planted cpf tag_message, without_word: 1 of 1 as expected
+kit, planted email content, without_word: 12 of 12 as expected
+kit, planted email message, without_word: 2 of 2 as expected
+kit, planted email path, without_word: 1 of 1 as expected
+kit, planted env_file path, without_word: 10 of 10 as expected
+kit, planted home_path content, without_word: 12 of 12 as expected
+kit, planted home_path message, without_word: 1 of 1 as expected
+kit, planted identity author, without_word: 3 of 3 as expected
+kit, planted identity committer, without_word: 3 of 3 as expected
+kit, planted identity tagger, without_word: 2 of 2 as expected
+kit, planted identity trailer, without_word: 4 of 4 as expected
+kit, planted password_assignment content, without_word: 12 of 12 as expected
+kit, planted phone content, without_word: 13 of 13 as expected
+kit, planted phone message, without_word: 2 of 2 as expected
+kit, planted private_key content, without_word: 16 of 16 as expected
+kit, planted private_term content, without_word: 5 of 5 as expected
+kit, planted private_term message, without_word: 3 of 3 as expected
+kit, planted private_term path, without_word: 3 of 3 as expected
+kit, planted token content, without_word: 14 of 14 as expected
+kit, planted token message, without_word: 2 of 2 as expected
+kit, planted url_credentials content, without_word: 10 of 10 as expected
+kit, planted url_credentials message, without_word: 2 of 2 as expected
+kit, without_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, without_word: the clean set: 26 files; hits: 0
+kit, planted bare_11_digits content, with_word: 13 of 13 as expected
+kit, planted bare_11_digits message, with_word: 1 of 1 as expected
+kit, planted bare_11_digits path, with_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, with_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, with_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, with_word: 1 of 1 as expected
+kit, planted cpf content, with_word: 11 of 11 as expected
+kit, planted cpf message, with_word: 1 of 1 as expected
+kit, planted cpf tag_message, with_word: 1 of 1 as expected
+kit, planted email content, with_word: 12 of 12 as expected
+kit, planted email message, with_word: 2 of 2 as expected
+kit, planted email path, with_word: 1 of 1 as expected
+kit, planted env_file path, with_word: 10 of 10 as expected
+kit, planted home_path content, with_word: 12 of 12 as expected
+kit, planted home_path message, with_word: 1 of 1 as expected
+kit, planted identity author, with_word: 3 of 3 as expected
+kit, planted identity committer, with_word: 3 of 3 as expected
+kit, planted identity tagger, with_word: 2 of 2 as expected
+kit, planted identity trailer, with_word: 4 of 4 as expected
+kit, planted password_assignment content, with_word: 12 of 12 as expected
+kit, planted phone content, with_word: 13 of 13 as expected
+kit, planted phone message, with_word: 2 of 2 as expected
+kit, planted private_key content, with_word: 16 of 16 as expected
+kit, planted private_term content, with_word: 5 of 5 as expected
+kit, planted private_term message, with_word: 3 of 3 as expected
+kit, planted private_term path, with_word: 3 of 3 as expected
+kit, planted token content, with_word: 14 of 14 as expected
+kit, planted token message, with_word: 2 of 2 as expected
+kit, planted url_credentials content, with_word: 10 of 10 as expected
+kit, planted url_credentials message, with_word: 2 of 2 as expected
+kit, with_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, with_word: the clean set: 26 files; hits: 0
+gitleaks: failed: the report carries 27 values
+table exit 1
+Sun Nov 29 23:20:11 -03 2026
+the tree still: yes
+
+## 34. carried-where.out: decision 109: the measure's own scan, its 25 findings by gitleaks' rule and the report's fields, values found in no field (carried_where.py, counts only); decision 109
+
+Sun Nov 29 23:20:57 -03 2026
+gitleaks exit 1; findings 25; by its rule: {'anthropic-api-key': 1, 'github-app-token': 2, 'github-fine-grained-pat': 1, 'github-oauth': 1, 'github-pat': 1, 'github-refresh-token': 1, 'private-key': 16, 'slack-bot-token': 1, 'slack-user-token': 1}
+the report's fields: ['Author', 'Commit', 'Date', 'Description', 'Email', 'EndColumn', 'EndLine', 'Entropy', 'File', 'Fingerprint', 'Match', 'Message', 'RuleID', 'Secret', 'StartColumn', 'StartLine', 'SymlinkFile', 'Tags']
+values found, by the field that holds them (a value counted once a field): {}
+by the field and the rule of the value's case: 
+by the field and how: 
+
+## 35. carried-raw.out: decision 109: the same scan's raw bytes, the value check finding 0 (carried_raw.py, counts only); decision 109
+
+Sun Nov 29 23:21:32 -03 2026
+values the raw check finds: 0
+
+## 36. carried-probe.out: decision 109: the probe's report's raw bytes, 27 values, all under File, by the rule of their case (carried_probe.py, counts only); decision 109
+
+Sun Nov 29 23:21:48 -03 2026
+values the raw check finds: 27
+  under File: bare_11_digits, whole, 11 characters, digits: 1
+  under File: clean trap, core, 8 characters, mixed: 2
+  under File: clean trap, whole, 11 characters, mixed: 1
+  under File: clean trap, whole, 12 characters, mixed: 1
+  under File: clean trap, whole, 13 characters, mixed: 1
+  under File: clean trap, whole, 14 characters, digits: 2
+  under File: email, whole, 22 characters, mixed: 1
+  under File: env_file, whole, 4 characters, mixed: 2
+  under File: env_file, whole, 10 characters, mixed: 2
+  under File: env_file, whole, 12 characters, mixed: 2
+  under File: env_file, whole, 15 characters, mixed: 2
+  under File: env_file, whole, 16 characters, mixed: 2
+  under File: identity, core, 8 characters, mixed: 5
+  under File: private_term, whole, 6 characters, letters: 3
+
+## 37. gitleaks-plain.out: P8's real table after decision 109 (gitleaks_real.py plain, tools/counts.py --kit --gitleaks): measured sha256 3be84f67...; the kit 12 of 12, 16 of 16, 14 of 14, 10 of 10; gitleaks private_key 16 of 16, token 9 of 14, password_assignment 0 of 12, url_credentials 0 of 10; both N of N; not read: not a file's content 14, its file 0; alarms 0; each clean set 0; the tree still; the report, STATUS
+
+Sun Nov 29 23:28:45 -03 2026
+seed: 2026
+the freeze: evaluation/frozen.sha256, sha256 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e; it holds
+planted: 191 cases, 7 near misses; their bytes' sha256 2b6e0e063b872e80f566eae2ff0a8cfb73c6a26db23a3643519f7730ec287360
+planted bare_11_digits content csv: 2
+planted bare_11_digits content json: 1
+planted bare_11_digits content md: 9
+planted bare_11_digits content py: 1
+planted bare_11_digits message -: 1
+planted bare_11_digits path -: 1
+planted cnpj_alphanumeric content csv: 1
+planted cnpj_alphanumeric content json: 1
+planted cnpj_alphanumeric content md: 6
+planted cnpj_alphanumeric content py: 2
+planted cnpj_alphanumeric content yaml: 1
+planted cnpj_alphanumeric message -: 1
+planted cnpj_numeric content csv: 2
+planted cnpj_numeric content json: 1
+planted cnpj_numeric content md: 6
+planted cnpj_numeric content py: 3
+planted cnpj_numeric message -: 1
+planted cnpj_numeric tag_message -: 1
+planted cpf content csv: 2
+planted cpf content json: 2
+planted cpf content md: 3
+planted cpf content min.js: 1
+planted cpf content py: 2
+planted cpf content yaml: 1
+planted cpf message -: 1
+planted cpf tag_message -: 1
+planted email content csv: 2
+planted email content json: 2
+planted email content md: 4
+planted email content py: 4
+planted email message -: 2
+planted email path -: 1
+planted env_file path -: 10
+planted home_path content md: 4
+planted home_path content py: 3
+planted home_path content yaml: 5
+planted home_path message -: 1
+planted identity author -: 3
+planted identity committer -: 3
+planted identity tagger -: 2
+planted identity trailer -: 4
+planted password_assignment content conf: 1
+planted password_assignment content ini: 2
+planted password_assignment content properties: 1
+planted password_assignment content py: 3
+planted password_assignment content toml: 2
+planted password_assignment content yaml: 2
+planted password_assignment content yml: 1
+planted phone content csv: 2
+planted phone content json: 2
+planted phone content md: 7
+planted phone content py: 2
+planted phone message -: 2
+planted private_key content json: 6
+planted private_key content pem: 5
+planted private_key content yaml: 5
+planted private_term content md: 2
+planted private_term content py: 2
+planted private_term content yaml: 1
+planted private_term message -: 3
+planted private_term path -: 3
+planted review content bin: 3
+planted review content txt: 2
+planted token content json: 2
+planted token content md: 3
+planted token content min.js: 1
+planted token content py: 5
+planted token content yaml: 3
+planted token message -: 2
+planted url_credentials content json: 2
+planted url_credentials content md: 2
+planted url_credentials content py: 3
+planted url_credentials content yaml: 3
+planted url_credentials message -: 2
+clean: 26 files, 288 traps; their bytes' sha256 2d4e7c09f463eb6b7597f507d852120f09d5680982504abe953f7779c3939210
+clean alnum14 content: 18
+clean bare10 content: 3
+clean base64 content: 16
+clean container_home content: 8
+clean date content: 12
+clean env_example path: 3
+clean equal_digits content: 6
+clean git_sha content: 12
+clean hash content: 50
+clean home_placeholder content: 7
+clean id11 content: 30
+clean id14 content: 24
+clean invalid_phone content: 6
+clean marker content: 20
+clean reserved_email content: 7
+clean timestamp14 content: 17
+clean timestamp14 path: 1
+clean timestamp14_valid content: 11
+clean timestamp14_valid path: 1
+clean uuid content: 30
+clean wrong_check_digit content: 6
+measured: sha256 3be84f67da477f8d0f379ccf5ed1eb263d99f7ca37a247c7f02d24273c35f082 (src/privacy_kit/, the runner, the reader, gitleaks' binary and its configuration)
+kit, planted bare_11_digits content, without_word: 13 of 13 as expected
+kit, planted bare_11_digits message, without_word: 1 of 1 as expected
+kit, planted bare_11_digits path, without_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, without_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, without_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, without_word: 1 of 1 as expected
+kit, planted cpf content, without_word: 11 of 11 as expected
+kit, planted cpf message, without_word: 1 of 1 as expected
+kit, planted cpf tag_message, without_word: 1 of 1 as expected
+kit, planted email content, without_word: 12 of 12 as expected
+kit, planted email message, without_word: 2 of 2 as expected
+kit, planted email path, without_word: 1 of 1 as expected
+kit, planted env_file path, without_word: 10 of 10 as expected
+kit, planted home_path content, without_word: 12 of 12 as expected
+kit, planted home_path message, without_word: 1 of 1 as expected
+kit, planted identity author, without_word: 3 of 3 as expected
+kit, planted identity committer, without_word: 3 of 3 as expected
+kit, planted identity tagger, without_word: 2 of 2 as expected
+kit, planted identity trailer, without_word: 4 of 4 as expected
+kit, planted password_assignment content, without_word: 12 of 12 as expected
+kit, planted phone content, without_word: 13 of 13 as expected
+kit, planted phone message, without_word: 2 of 2 as expected
+kit, planted private_key content, without_word: 16 of 16 as expected
+kit, planted private_term content, without_word: 5 of 5 as expected
+kit, planted private_term message, without_word: 3 of 3 as expected
+kit, planted private_term path, without_word: 3 of 3 as expected
+kit, planted token content, without_word: 14 of 14 as expected
+kit, planted token message, without_word: 2 of 2 as expected
+kit, planted url_credentials content, without_word: 10 of 10 as expected
+kit, planted url_credentials message, without_word: 2 of 2 as expected
+kit, without_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, without_word: the clean set: 26 files; hits: 0
+kit, planted bare_11_digits content, with_word: 13 of 13 as expected
+kit, planted bare_11_digits message, with_word: 1 of 1 as expected
+kit, planted bare_11_digits path, with_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, with_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, with_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, with_word: 1 of 1 as expected
+kit, planted cpf content, with_word: 11 of 11 as expected
+kit, planted cpf message, with_word: 1 of 1 as expected
+kit, planted cpf tag_message, with_word: 1 of 1 as expected
+kit, planted email content, with_word: 12 of 12 as expected
+kit, planted email message, with_word: 2 of 2 as expected
+kit, planted email path, with_word: 1 of 1 as expected
+kit, planted env_file path, with_word: 10 of 10 as expected
+kit, planted home_path content, with_word: 12 of 12 as expected
+kit, planted home_path message, with_word: 1 of 1 as expected
+kit, planted identity author, with_word: 3 of 3 as expected
+kit, planted identity committer, with_word: 3 of 3 as expected
+kit, planted identity tagger, with_word: 2 of 2 as expected
+kit, planted identity trailer, with_word: 4 of 4 as expected
+kit, planted password_assignment content, with_word: 12 of 12 as expected
+kit, planted phone content, with_word: 13 of 13 as expected
+kit, planted phone message, with_word: 2 of 2 as expected
+kit, planted private_key content, with_word: 16 of 16 as expected
+kit, planted private_term content, with_word: 5 of 5 as expected
+kit, planted private_term message, with_word: 3 of 3 as expected
+kit, planted private_term path, with_word: 3 of 3 as expected
+kit, planted token content, with_word: 14 of 14 as expected
+kit, planted token message, with_word: 2 of 2 as expected
+kit, planted url_credentials content, with_word: 10 of 10 as expected
+kit, planted url_credentials message, with_word: 2 of 2 as expected
+kit, with_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, with_word: the clean set: 26 files; hits: 0
+gitleaks, planted private_key content: 16 of 16 caught; elsewhere 0
+kit, planted private_key content: 16 of 16 as expected
+both, planted private_key content: 16 of 16
+gitleaks, planted token content: 9 of 14 caught; elsewhere 0
+kit, planted token content: 14 of 14 as expected
+both, planted token content: 14 of 14
+gitleaks, planted password_assignment content: 0 of 12 caught; elsewhere 0
+kit, planted password_assignment content: 12 of 12 as expected
+both, planted password_assignment content: 12 of 12
+gitleaks, planted url_credentials content: 0 of 10 caught; elsewhere 0
+kit, planted url_credentials content: 10 of 10 as expected
+both, planted url_credentials content: 10 of 10
+gitleaks, not read: not a file's content 14, its file 0
+gitleaks, the planted set's near misses: alarms 0; other rules' cases with a finding: 0
+gitleaks, the clean set: hits 0; inline allow comments: 0
+table exit 0
+Sun Nov 29 23:28:45 -03 2026
+the tree still: yes
+
+## 38. gitleaks-sandbox.out: P8's real table under R's isolation (sandbox-exec, R's profile, the repository as the folder no write reaches, no network): the same lines; the tree still; the report
+
+Sun Nov 29 23:31:28 -03 2026
+seed: 2026
+the freeze: evaluation/frozen.sha256, sha256 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e; it holds
+planted: 191 cases, 7 near misses; their bytes' sha256 2b6e0e063b872e80f566eae2ff0a8cfb73c6a26db23a3643519f7730ec287360
+planted bare_11_digits content csv: 2
+planted bare_11_digits content json: 1
+planted bare_11_digits content md: 9
+planted bare_11_digits content py: 1
+planted bare_11_digits message -: 1
+planted bare_11_digits path -: 1
+planted cnpj_alphanumeric content csv: 1
+planted cnpj_alphanumeric content json: 1
+planted cnpj_alphanumeric content md: 6
+planted cnpj_alphanumeric content py: 2
+planted cnpj_alphanumeric content yaml: 1
+planted cnpj_alphanumeric message -: 1
+planted cnpj_numeric content csv: 2
+planted cnpj_numeric content json: 1
+planted cnpj_numeric content md: 6
+planted cnpj_numeric content py: 3
+planted cnpj_numeric message -: 1
+planted cnpj_numeric tag_message -: 1
+planted cpf content csv: 2
+planted cpf content json: 2
+planted cpf content md: 3
+planted cpf content min.js: 1
+planted cpf content py: 2
+planted cpf content yaml: 1
+planted cpf message -: 1
+planted cpf tag_message -: 1
+planted email content csv: 2
+planted email content json: 2
+planted email content md: 4
+planted email content py: 4
+planted email message -: 2
+planted email path -: 1
+planted env_file path -: 10
+planted home_path content md: 4
+planted home_path content py: 3
+planted home_path content yaml: 5
+planted home_path message -: 1
+planted identity author -: 3
+planted identity committer -: 3
+planted identity tagger -: 2
+planted identity trailer -: 4
+planted password_assignment content conf: 1
+planted password_assignment content ini: 2
+planted password_assignment content properties: 1
+planted password_assignment content py: 3
+planted password_assignment content toml: 2
+planted password_assignment content yaml: 2
+planted password_assignment content yml: 1
+planted phone content csv: 2
+planted phone content json: 2
+planted phone content md: 7
+planted phone content py: 2
+planted phone message -: 2
+planted private_key content json: 6
+planted private_key content pem: 5
+planted private_key content yaml: 5
+planted private_term content md: 2
+planted private_term content py: 2
+planted private_term content yaml: 1
+planted private_term message -: 3
+planted private_term path -: 3
+planted review content bin: 3
+planted review content txt: 2
+planted token content json: 2
+planted token content md: 3
+planted token content min.js: 1
+planted token content py: 5
+planted token content yaml: 3
+planted token message -: 2
+planted url_credentials content json: 2
+planted url_credentials content md: 2
+planted url_credentials content py: 3
+planted url_credentials content yaml: 3
+planted url_credentials message -: 2
+clean: 26 files, 288 traps; their bytes' sha256 2d4e7c09f463eb6b7597f507d852120f09d5680982504abe953f7779c3939210
+clean alnum14 content: 18
+clean bare10 content: 3
+clean base64 content: 16
+clean container_home content: 8
+clean date content: 12
+clean env_example path: 3
+clean equal_digits content: 6
+clean git_sha content: 12
+clean hash content: 50
+clean home_placeholder content: 7
+clean id11 content: 30
+clean id14 content: 24
+clean invalid_phone content: 6
+clean marker content: 20
+clean reserved_email content: 7
+clean timestamp14 content: 17
+clean timestamp14 path: 1
+clean timestamp14_valid content: 11
+clean timestamp14_valid path: 1
+clean uuid content: 30
+clean wrong_check_digit content: 6
+measured: sha256 3be84f67da477f8d0f379ccf5ed1eb263d99f7ca37a247c7f02d24273c35f082 (src/privacy_kit/, the runner, the reader, gitleaks' binary and its configuration)
+kit, planted bare_11_digits content, without_word: 13 of 13 as expected
+kit, planted bare_11_digits message, without_word: 1 of 1 as expected
+kit, planted bare_11_digits path, without_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, without_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, without_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, without_word: 1 of 1 as expected
+kit, planted cpf content, without_word: 11 of 11 as expected
+kit, planted cpf message, without_word: 1 of 1 as expected
+kit, planted cpf tag_message, without_word: 1 of 1 as expected
+kit, planted email content, without_word: 12 of 12 as expected
+kit, planted email message, without_word: 2 of 2 as expected
+kit, planted email path, without_word: 1 of 1 as expected
+kit, planted env_file path, without_word: 10 of 10 as expected
+kit, planted home_path content, without_word: 12 of 12 as expected
+kit, planted home_path message, without_word: 1 of 1 as expected
+kit, planted identity author, without_word: 3 of 3 as expected
+kit, planted identity committer, without_word: 3 of 3 as expected
+kit, planted identity tagger, without_word: 2 of 2 as expected
+kit, planted identity trailer, without_word: 4 of 4 as expected
+kit, planted password_assignment content, without_word: 12 of 12 as expected
+kit, planted phone content, without_word: 13 of 13 as expected
+kit, planted phone message, without_word: 2 of 2 as expected
+kit, planted private_key content, without_word: 16 of 16 as expected
+kit, planted private_term content, without_word: 5 of 5 as expected
+kit, planted private_term message, without_word: 3 of 3 as expected
+kit, planted private_term path, without_word: 3 of 3 as expected
+kit, planted token content, without_word: 14 of 14 as expected
+kit, planted token message, without_word: 2 of 2 as expected
+kit, planted url_credentials content, without_word: 10 of 10 as expected
+kit, planted url_credentials message, without_word: 2 of 2 as expected
+kit, without_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, without_word: the clean set: 26 files; hits: 0
+kit, planted bare_11_digits content, with_word: 13 of 13 as expected
+kit, planted bare_11_digits message, with_word: 1 of 1 as expected
+kit, planted bare_11_digits path, with_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, with_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, with_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, with_word: 1 of 1 as expected
+kit, planted cpf content, with_word: 11 of 11 as expected
+kit, planted cpf message, with_word: 1 of 1 as expected
+kit, planted cpf tag_message, with_word: 1 of 1 as expected
+kit, planted email content, with_word: 12 of 12 as expected
+kit, planted email message, with_word: 2 of 2 as expected
+kit, planted email path, with_word: 1 of 1 as expected
+kit, planted env_file path, with_word: 10 of 10 as expected
+kit, planted home_path content, with_word: 12 of 12 as expected
+kit, planted home_path message, with_word: 1 of 1 as expected
+kit, planted identity author, with_word: 3 of 3 as expected
+kit, planted identity committer, with_word: 3 of 3 as expected
+kit, planted identity tagger, with_word: 2 of 2 as expected
+kit, planted identity trailer, with_word: 4 of 4 as expected
+kit, planted password_assignment content, with_word: 12 of 12 as expected
+kit, planted phone content, with_word: 13 of 13 as expected
+kit, planted phone message, with_word: 2 of 2 as expected
+kit, planted private_key content, with_word: 16 of 16 as expected
+kit, planted private_term content, with_word: 5 of 5 as expected
+kit, planted private_term message, with_word: 3 of 3 as expected
+kit, planted private_term path, with_word: 3 of 3 as expected
+kit, planted token content, with_word: 14 of 14 as expected
+kit, planted token message, with_word: 2 of 2 as expected
+kit, planted url_credentials content, with_word: 10 of 10 as expected
+kit, planted url_credentials message, with_word: 2 of 2 as expected
+kit, with_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, with_word: the clean set: 26 files; hits: 0
+gitleaks, planted private_key content: 16 of 16 caught; elsewhere 0
+kit, planted private_key content: 16 of 16 as expected
+both, planted private_key content: 16 of 16
+gitleaks, planted token content: 9 of 14 caught; elsewhere 0
+kit, planted token content: 14 of 14 as expected
+both, planted token content: 14 of 14
+gitleaks, planted password_assignment content: 0 of 12 caught; elsewhere 0
+kit, planted password_assignment content: 12 of 12 as expected
+both, planted password_assignment content: 12 of 12
+gitleaks, planted url_credentials content: 0 of 10 caught; elsewhere 0
+kit, planted url_credentials content: 10 of 10 as expected
+both, planted url_credentials content: 10 of 10
+gitleaks, not read: not a file's content 14, its file 0
+gitleaks, the planted set's near misses: alarms 0; other rules' cases with a finding: 0
+gitleaks, the clean set: hits 0; inline allow comments: 0
+table exit 0
+Sun Nov 29 23:31:28 -03 2026
+the tree still: yes
+
+## 39. gitleaks-compare.out: the two tables compared: 184 lines each, 0 differ; the report
+
+Sun Nov 29 23:31:28 -03 2026
+the plain table 184 lines, the sandboxed 184; lines that differ: 0
+
+## 40. corpus-measure-p8.out: decision 100: the corpus measure's second run, measure, on the kit of sha256 3be84f67...: 0 files of 15,734 read, 0.000 per 1,000, the branch without the word; the report, STATUS
+
+Sun Nov 29 23:32:38 -03 2026
+the corpus measure's second run, measure (decision 100), on the kit of sha256 3be84f67da477f8d0f379ccf5ed1eb263d99f7ca37a247c7f02d24273c35f082 (decision 102, (4)) and tools/corpus.py of sha256 37156f9123bc561b7ef5df196d969e5e0724d913292a386427cb1a3828155360
+corpus: 3 repositories; 16268 files; all match
+measure: files read: 15734; in review: 534 (over 1 MiB 49, binary 485, unreadable 0, by its search 0)
+alarms: 0 files of 15734 read, 0.000 per 1,000; findings: 0
+the branch with the word would give: 0 files
+the forms with 55 glued: 0 files, 0.000 per 1,000 files read
+cpf, formatted: 1 file, 2 findings
+cpf, bare: 0 files, 0 findings
+phone, formatted: 0 files, 0 findings
+phone, bare: 0 files, 0 findings
+cnpj_numeric, formatted: 0 files, 0 findings
+cnpj_numeric, bare: 0 files, 0 findings
+cnpj_alphanumeric, formatted: 0 files, 0 findings
+cnpj_alphanumeric, bare: 0 files, 0 findings
+email: 162 files, 519 findings
+home_path: 78 files, 333 findings
+the branch: without the word
+exit 0
+Sun Nov 29 23:32:38 -03 2026
+
+## 41. corpus-secrets-p8.out: decision 100: the corpus measure's second run, secrets, with the classes of path: password_assignment 533 files (tests 424, docs and examples 44, the rest 65), url_credentials 106, private_key 13, token 15, env_file 1; the tree still; the report, STATUS
+
+Sun Nov 29 23:33:03 -03 2026
+the corpus measure's second run, secrets (decision 100), on the kit of sha256 3be84f67da477f8d0f379ccf5ed1eb263d99f7ca37a247c7f02d24273c35f082 (decision 102, (4)) and tools/corpus.py of sha256 37156f9123bc561b7ef5df196d969e5e0724d913292a386427cb1a3828155360
+corpus: 3 repositories; 16268 files; all match
+secrets: files read: 15734; in review: 534 (over 1 MiB 49, binary 485, unreadable 0, by its search 0)
+private_key: 13 files, 17 findings; files by class: tests 11, docs and examples 1, the rest 1
+token: 15 files, 43 findings; files by class: tests 12, docs and examples 2, the rest 1
+password_assignment: 533 files, 2043 findings; files by class: tests 424, docs and examples 44, the rest 65
+url_credentials: 106 files, 222 findings; files by class: tests 67, docs and examples 9, the rest 30
+env_file: 1 file, 1 finding; files by class: tests 0, docs and examples 0, the rest 1
+exit 0
+Sun Nov 29 23:33:03 -03 2026
+the tree still: yes
+
+## 42. suite-tables.out: P8's tables: the whole suite after decision 109, alone and plugged in: 1,396 passed, exit 0; the tables' commit
+
+Sun Nov 29 23:33:33 -03 2026
+................................................................................................................................................................................................ [ 55%]
+................................................................................................................................................................................................ [ 68%]
+................................................................................................................................................................................................ [ 82%]
+................................................................................................................................................................................................ [ 96%]
+....................................................                                                                                                                                             [100%]
+1396 passed in 618.13s (0:10:18)
+exit 0
+Sun Nov 29 23:43:51 -03 2026
