@@ -1,0 +1,51 @@
+"""Decision 112: each excerpt of tools/mutants.json occurs once in its file, by the instrument's own count, in the suite, so in the
+CI and in every acceptance, in seconds, before any whole list (P9's expectation, B). The cases build lists of their own, but
+the last, which reads this repository's (a mutant's copy reads its own). The names the code before lacks are reached at the
+call, by `caught`.
+"""
+import importlib
+import json
+import sys
+from pathlib import Path
+
+from caught import caught
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def problems(root):
+    def call():
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        return importlib.import_module("tools.excerpts").problems(root)
+    return caught((ModuleNotFoundError, AttributeError, ImportError), call)
+
+
+def listed(root, files, mutants):
+    """A root of the test's own: its files, and its list of mutants."""
+    for name, text in files.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(text)
+    (root / "tools").mkdir(parents=True, exist_ok=True)
+    (root / "tools" / "mutants.json").write_text(json.dumps([{"id": i, "kills": "tests/x.py::t", "file": f, "old": o, "new": "x"}
+                                                             for i, f, o in mutants]))
+    return root
+
+
+def test_an_excerpt_that_occurs_nowhere_is_named(tmp_path):  # EX1
+    root = listed(tmp_path, {"a.py": "one\n"}, [("m-gone", "a.py", "two\n")])
+    assert problems(root) == [("m-gone", "its excerpt occurs 0 times")]
+
+
+def test_an_excerpt_that_occurs_twice_is_named(tmp_path):  # EX2
+    root = listed(tmp_path, {"a.py": "one\none\n"}, [("m-twice", "a.py", "one\n")])
+    assert problems(root) == [("m-twice", "its excerpt occurs 2 times")]
+
+
+def test_an_excerpt_whose_file_is_missing_is_named(tmp_path):  # EX3
+    root = listed(tmp_path, {"a.py": "one\n"}, [("m-file", "b.py", "one\n"), ("m-once", "a.py", "one\n")])
+    assert problems(root) == [("m-file", "its file is missing")]
+
+
+def test_each_excerpt_of_this_repository_s_list_occurs_once():  # EX4
+    assert problems(ROOT) == []

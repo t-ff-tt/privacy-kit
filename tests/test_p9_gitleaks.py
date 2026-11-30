@@ -1,0 +1,118 @@
+"""gitleaks' side on the blind reserve (P9's expectation, D3; decisions 84 and 114): only the measured cases of the four content
+rules that have files, each with its needles; a case not measured at the read or at the build, and one whose line its type's
+rule cannot read, kept out of the scanned folder and counted on this side alone; P8's verdicts by the same function. The tests
+never call the binary: a fake gitleaks, P8's with the scanned files' names recorded, reports a finding on each line that holds
+a trigger word, built at run time, its match redacted to the line's end.
+"""
+import importlib
+import json
+import os
+import random
+import string
+import sys
+
+import pytest
+
+from caught import caught
+from evaluation.masked import MaskedValue
+
+FAKE = '''#!{python}
+import json, os, re, sys
+from pathlib import Path
+here = Path(sys.argv[0])
+plan = json.loads(here.with_suffix(".json").read_text())
+args = sys.argv[1:]
+scanned = args[-1]
+names = sorted(os.path.relpath(os.path.join(r, n), scanned) for r, _, ns in os.walk(scanned) for n in ns)
+with open(here.with_suffix(".calls"), "a") as handle:
+    handle.write(json.dumps({{"scanned": names}}) + "\\n")
+report = next((a.split("=", 1)[1] for a in args if a.startswith("--report-path=")), None)
+found, mark = [], "RED" + "ACTED"
+for name in names:
+    path = os.path.join(scanned, name)
+    for number, line in enumerate(open(path, "rb").read().decode("utf-8", "replace").split("\\n"), 1):
+        for trigger in plan["triggers"]:
+            if trigger in line:
+                found.append({{"RuleID": "fake-rule", "StartLine": number, "EndLine": number, "File": path, "Secret": mark,
+                              "Match": re.sub(re.escape(trigger) + r"\\S*", mark, line)}})
+Path(report).write_text(json.dumps(found))
+sys.exit(plan.get("exit", 1 if found else 0))
+'''
+G = random.Random("P9:gitleaks")
+
+
+def word(size):
+    return "".join(G.choice(string.ascii_lowercase) for _ in range(size))
+
+
+TRIGGER = word(12)
+
+
+def module():
+    return importlib.import_module("evaluation.gitleaks")
+
+
+@pytest.fixture
+def fake(tmp_path):
+    path = tmp_path / "fake-gitleaks"
+    path.write_text(FAKE.format(python=sys.executable))
+    path.chmod(0o755)
+    canary = caught((ModuleNotFoundError, AttributeError), lambda: module().CANARY_PREFIX)
+    path.with_suffix(".json").write_text(json.dumps({"triggers": [TRIGGER, canary]}))
+    return path
+
+
+def scanned(fake):
+    """The files the first scan read, by the names written under the scanned folder."""
+    calls = fake.with_suffix(".calls")
+    return json.loads(calls.read_text().splitlines()[0])["scanned"] if calls.exists() else None
+
+
+def token():
+    return "gh" + "p_" + "".join(G.choice(string.ascii_letters + string.digits) for _ in range(36))
+
+
+def secret(name, rule="token", line=None, text=None, near=False, at=2):
+    """A reserve case in the reader's form: one file whose line `at` holds the trigger glued to a value its rule reads."""
+    text = text or "one\n" + f"{TRIGGER}:{token()}\n" + "two\n"
+    found = [{"types": [rule], "place": "content", "file": 0, "line": line or at}]
+    expected = {"outcome": "pass"} if near else {"outcome": "block", "findings": found}
+    return {"id": name, "rule": rule, "near_miss": near, "message": None, "author": None, "committer": None, "tag": None,
+            "terms": None, "files": [{"path": MaskedValue("path", f"{name}.txt"), "data": MaskedValue("data", text.encode())}],
+            "expected": {"without_word": expected, "with_word": expected}}
+
+
+BLOCK = {"outcome": "block", "findings": []}
+
+
+def side(fake, cases, kit=None):
+    got = caught((ModuleNotFoundError, AttributeError),
+                 lambda: module().reserve_measured(cases, kit or [BLOCK] * len(cases), str(fake)))
+    return got["cases"] if isinstance(got, dict) else got
+
+
+def test_a_case_not_measured_at_the_read_or_the_build_stays_out(fake):  # GS1
+    cases = [{"id": "r-read", "not_measured": "interface: files"}, secret("r-good"), secret("r-build")]
+    kit = [{"outcome": "not_measured", "why": "interface: files"}, BLOCK, {"outcome": "not_measured", "why": "build: files"}]
+    assert (side(fake, cases, kit), scanned(fake)) == (
+        [{"verdict": "not measured"}, {"verdict": "caught"}, {"verdict": "not measured"}], ["c0/r-good.txt"])
+
+
+def test_a_case_its_rule_cannot_read_is_not_measured_and_not_scanned(fake):  # GS2
+    cases = [secret("r-none", text="one\n" + f"{TRIGGER}:{word(30)}\n"), secret("r-good")]
+    assert (side(fake, cases), scanned(fake)) == (
+        [{"verdict": "not measured", "why": "value: token"}, {"verdict": "caught"}], ["c0/r-good.txt"])
+
+
+def test_the_verdicts_are_p8_s(fake):  # GS3
+    cases = [secret("r-caught"), secret("r-missed", at=3), secret("r-near", near=True),
+             secret("r-quiet", text="one\n", near=True)]
+    cases[1]["expected"]["without_word"]["findings"][0]["line"] = 1
+    cases[1]["files"][0]["data"] = MaskedValue("data", (f"{token()} first\n" + "one\n" + f"{TRIGGER}:{token()}\n").encode())
+    assert side(fake, cases) == [{"verdict": "caught"}, {"verdict": "missed", "elsewhere": 1},
+                                 {"verdict": "alarm", "findings": 1}, {"verdict": "quiet"}]
+
+
+def test_another_rule_s_case_is_not_this_side_s(fake):  # GS4
+    cases = [secret("r-cpf", rule="cpf"), secret("r-good")]
+    assert (side(fake, cases), scanned(fake)) == ([{"verdict": "not this side"}, {"verdict": "caught"}], ["c0/r-good.txt"])

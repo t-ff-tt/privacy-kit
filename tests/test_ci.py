@@ -21,7 +21,8 @@ def tool():
     return ci_steps
 
 COMMANDS = ['python -m pip install . "pytest==9.2.0"', "kit --version", "python -m pytest --assert=plain --tb=short",
-            "python tools/none_check.py", "kit --no-private-terms repository"]
+            "python tools/none_check.py", "python tools/clock_times.py",  # decision 110's check (P9's CT6)
+            "kit --no-private-terms repository"]
 
 
 def test_the_workflow_is_its_expected_text():  # CI1
