@@ -1,0 +1,19 @@
+Mon Nov 30 20:41:26 -03 2026 (date, at the record's writing, before the launch)
+P9's check of each finding (decision 116): one agent, Opus 5.5 at effort high, passed explicitly, read only but its own
+worktree, at the commit that holds its brief and the three returns; the ceiling: 60 minutes, by date, run at its start
+the brief: docs/method/briefs/p9-findings-checker.md, sha256 45e37861ec842feed80cccec460156be6e94171f6857e89d681516dafa84bf71
+
+the cost, by the bytes its brief lists (checker_cost_p9.py; P9's notes-outputs holds its output):
+the brief: 7,191 bytes
+the three returns: 82,477 bytes
+the three reviewers' briefs: 32,955 bytes
+the 10 cited files, whole: 68,989 bytes
+the expectation: 34,081 bytes
+the decisions: 19,105 bytes
+in all: 244,798 bytes
+checkers: 14; the median of their ratios: 1.085
+a brief of 244,798 bytes: by the line, 135,439 to 139,939 tokens; times the median, 146,948 to 151,831 tokens; the stop rule, 1.5 times that top: 227,746 tokens
+in dollars, at P8's checker's mix and Opus 5.5's prices (twice Sonnet 5.5's): 2.26 to 2.33 (estimate); the stop, 1.5 times the top: 227,746 tokens, 3.50 dollars
+
+the three reviewers measured, from their transcripts and their notices: added at the triage
+the agent's tokens and dollars, measured: added at its return, from its notice

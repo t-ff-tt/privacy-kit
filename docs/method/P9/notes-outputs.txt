@@ -1,6 +1,6 @@
 # P9's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; and 1 to 21 at the green and its acceptance; and 1 to 24 at the CI's steps and the reviewers' launch; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 20:17:20 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; and 1 to 21 at the green and its acceptance; and 1 to 24 at the CI's steps and the reviewers' launch; and 1 to 25 at the check of each finding's launch; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 20:41:26 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. start-session-checks.out: P9's start: the session checks with the pinned commit 8b8aeb1 and the freeze file's sha256 b4382247..., gitleaks' binary included: all pass; STATUS, P9's report
 
@@ -618,3 +618,16 @@ harness: worktree made; the patch applies; placeholders left 0; prompt 12,260 by
 cleanup: worktree made; the patch applies; placeholders left 0; prompt 11,641 bytes
 isolation: worktree made; the patch applies; placeholders left 0; prompt 11,475 bytes
 problems: 0
+
+## 25. checker-cost-p9.out: P9's check of each finding (decision 116): its expected cost by the bytes its brief lists, 244,798 bytes: 146,948 to 151,831 tokens, 2.26 to 2.33 dollars (estimate), the stop 227,746 tokens; P9's checker-launch.txt; P9's report
+
+the brief: 7,191 bytes
+the three returns: 82,477 bytes
+the three reviewers' briefs: 32,955 bytes
+the 10 cited files, whole: 68,989 bytes
+the expectation: 34,081 bytes
+the decisions: 19,105 bytes
+in all: 244,798 bytes
+checkers: 14; the median of their ratios: 1.085
+a brief of 244,798 bytes: by the line, 135,439 to 139,939 tokens; times the median, 146,948 to 151,831 tokens; the stop rule, 1.5 times that top: 227,746 tokens
+in dollars, at P8's checker's mix and Opus 5.5's prices (twice Sonnet 5.5's): 2.26 to 2.33 (estimate); the stop, 1.5 times the top: 227,746 tokens, 3.50 dollars
