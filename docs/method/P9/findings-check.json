@@ -1,0 +1,952 @@
+{
+ "checked": [
+  "date at the start: Mon Nov 30 20:41:36 -03 2026; at the end: Mon Nov 30 20:48:35 -03 2026",
+  "worktree HEAD 3179aeabbfb6f88aff4dda413f9998f1ceaa23ab, status clean",
+  "read: the three returns whole; the three briefs' model and what-to-look-for sections; evaluation/blind.py and evaluation/launch.py whole; evaluation/gitleaks.py whole; tools/clock_times.py, tools/excerpts.py, tests/test_p9_clock.py, tests/repos.py, tests/caught.py, tools/ci.sh whole; evaluation/reader.py lines 24 to 28 and 60 to 132; evaluation/sandbox_check.sh whole and evaluation/sandbox_watch.py lines 25 to 45; docs/method/expectations/P9.md lines 20 to 45 and its exit-code, score and case rows by grep; docs/DECISIONS.md decisions 84 and 109 to 120 by sed; docs/method/briefs/reserve.md by grep (OUTCOME, types); tools/freeze.py problems(); evaluation/frozen.sha256's names; docs/GLOSSARY.md line 28; tests/test_p9_excerpts.py lines 1 to 6; tests/test_p9_blind.py and tests/test_p9_gitleaks.py test names and the lines matching gitleaks' side and the harness stop",
+  "ran, with the main repository's interpreter, PYTHONPYCACHEPREFIX and HOME fresh temporary folders, git's global configuration set to /dev/null, two scratch scripts in a temporary folder outside the worktree: gitleaks.token_needles, needles, verdict and password_needles on cases built at run time; clock_times.forms on built lines; clock_times.offenders on temporary repositories (names with a space and an accented letter, a line starting with two plus signs, a committed line, a HEAD-for-base mutant compiled in memory, diff.noprefix, an untracked notes-outputs.txt); tools/excerpts.py on an empty list; git rev-parse --disambiguate on the base",
+  "not run: the whole suite, tools/mutants.py, the launcher, blind.py, sandbox-exec, any probe; the kit ran once only, as `scan` over this return",
+  "the 59 citations of the verdicts by tools/citations.py in the worktree: citations: 59; ok: 59; failed: 0; the kit over this return, --no-private-terms, HOME a temporary folder: exit 0; the worktree at the end: git status --short, 0 lines; the scratch folder removed after the return was printed"
+ ],
+ "verdicts": [
+  {
+   "id": "H-01",
+   "real": "yes",
+   "severity": "blocks",
+   "reviewer_severity": "blocks",
+   "rung": "path followed",
+   "why": "The launcher opens its two files under --out from its own folder and passes --out as given to a child whose working folder is the new TMPDIR; the script first touches --out at its last lines, after run_places and gitleaks' side. A relative --out therefore spends a counted try with no counts.json and no stop.json. Followed through the lines; the reviewer reproduced it (higher rung than mine). Within the harness model: a defect of the harness spending the single run, from a plausible careless input.",
+   "touches_frozen": false,
+   "fix": "Root R1 (with I-01, I-07, I-08): the launcher resolves --out, --gitleaks and --python to absolute paths and refuses, before mkdtemp, an --out that is not an existing, empty folder or that lies under the denied folder; the script checks the same before the read (and a probe write). Red: LA5, a relative --out, the child's --out argument absolute; a BL case with a non-empty --out ending before the read; each with its mutant.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 62,
+     "excerpt": "code = subprocess.run(command, cwd=tmp, env=env, stdout=stdout, stderr=stderr).returncode"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 139,
+     "excerpt": "out = Path(args.out)"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 167,
+     "excerpt": "(out / \"counts.json\").write_text("
+    }
+   ]
+  },
+  {
+   "id": "H-02",
+   "real": "yes",
+   "severity": "blocks",
+   "reviewer_severity": "blocks",
+   "rung": "script run",
+   "why": "Reproduced in a scratch script: needles() on a token case whose expected line is past its file's end raises IndexError, not Unreadable; reserve_measured catches Unreadable alone, so the guard in the script turns one case's bad line into the failure of all of gitleaks' side. The reader bounds the line only from below. It needs a generator defect (the reserve's correctness is outside the model), but the harness's handling of it is inside: decision 114 gives such a case 'not measured: value', not the side's loss. The kit's counts are kept, so it does not spend the run; it loses the README's main comparison for the single run.",
+   "touches_frozen": false,
+   "fix": "Root R4 (with H-14): in reserve_measured, any exception of one case's needles or of writing its files becomes that case's 'not measured' with its class, the others scanned; the bound added in gitleaks.py (not in the frozen reader). Red: a case with a line past the end next to a good one, the good one caught; a mutant that catches Unreadable alone.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 175,
+     "excerpt": "by_line[kind](lines[finding[\"line\"] - 1])"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/reader.py",
+     "line": 124,
+     "excerpt": "and (type(line) is int and line >= 1 if place in LINED else line is None))"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 345,
+     "excerpt": "except Unreadable as reason:"
+    }
+   ]
+  },
+  {
+   "id": "H-03",
+   "real": "yes",
+   "severity": "blocks",
+   "reviewer_severity": "blocks",
+   "rung": "script run",
+   "why": "Reproduced: token_needles over a line whose identifier starts with the fine-grained prefix (16 characters) and holds a Slack-shaped value built at run time gives 2 needles, the first the identifier itself. Decision 114, precision (1), already records that a keyword rule's Match keeps the key, so such a needle can stop gitleaks' side with no leak. This is item 4 of the harness brief, by name. Whether the real binary's Match keeps that identifier was not run (to be validated); the needle's width is certain.",
+   "touches_frozen": false,
+   "fix": "A run is a needle only when its body after the prefix fits that prefix's token shape (the shapes of the plan's 2.2, written again in the harness, since src/privacy_kit/rules.py is frozen and only read). Red: VL7 with an identifier made of a prefix and a short word before the value, expecting the value's needle alone; a mutant that drops the body check; the planted-set proof kept at 0 and 0.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 159,
+     "excerpt": "if run.group(0).startswith(PREFIXES) and len(run.group(0)) >= WINDOW]"
+    }
+   ]
+  },
+  {
+   "id": "H-04",
+   "real": "yes",
+   "severity": "blocks",
+   "reviewer_severity": "blocks",
+   "rung": "script run",
+   "why": "Reproduced: verdict() on a token case reported on its line but also expecting a cpf on another line gives 'missed'; with an identity finding at the author it gives 'not read'. The reserve's OUTCOME carries every finding the promise gives, so mixed cases are expected; and a password assignment in a .env file would also carry an env_file finding whose place is 'path' (not content), sending the whole case to 'not read' although gitleaks reads its content. That biases gitleaks' count in the README's main comparison downward, silently, in a run not repeated.",
+   "touches_frozen": false,
+   "fix": "Root R3 (with H-05, H-10): a reserve-side verdict that judges only the expected findings whose types meet CONTENT_RULES and whose place is content (the selection needles() already makes); P8's verdict() left unchanged for the planted set. Red: a case with a token and a cpf; a password case with an env_file path finding; each 'caught'; a mutant restoring the whole-case criterion.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 303,
+     "excerpt": "if all(any(k == f[\"file\"] and start <= f[\"line\"] <= end for k, start, end, _ in mine) for f in wanted):"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 299,
+     "excerpt": "if any(f[\"place\"] != \"content\" for f in wanted):"
+    },
+    {
+     "type": "repository",
+     "file": "docs/method/briefs/reserve.md",
+     "line": 78,
+     "excerpt": "every finding the promise gives, and no other."
+    }
+   ]
+  },
+  {
+   "id": "H-05",
+   "real": "yes",
+   "severity": "blocks",
+   "reviewer_severity": "blocks",
+   "rung": "script run",
+   "why": "Reproduced: a near miss expected to block and reported on its line is 'alarm'; a must-pass content case with a hit is 'another case'. gitleaks_lines counts verdict names by rule with no kind, and 'quiet' and 'alarm' are shared between near misses of either outcome, so counts.json cannot tell gitleaks' true catches on near misses from its false alarms; only counts leave the single run, so it cannot be recovered afterwards. Lower weight than H-04 (the near misses' numbers, not the must-block comparison), but the same root and fix.",
+   "touches_frozen": false,
+   "fix": "Root R3: gitleaks' verdicts counted by rule and by kind(case); a near miss expected to block judged as a must-block case (caught or missed), one expected to pass as quiet or alarm; a must-pass hit named as a false alarm. Red: one case of each, literal counts; a mutant that drops the kind.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 307,
+     "excerpt": "return {\"verdict\": \"alarm\", \"findings\": len(mine)} if mine else {\"verdict\": \"quiet\"}"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 103,
+     "excerpt": "verdicts = Counter(side[\"cases\"][n][\"verdict\"]"
+    }
+   ]
+  },
+  {
+   "id": "H-06",
+   "real": "yes",
+   "severity": "blocks",
+   "reviewer_severity": "blocks",
+   "rung": "line pointed",
+   "why": "HARNESS lists nine files; measured_by covers src and the runner and reader; the script imports evaluation/planted.py (the sentinel's known outcome) and, through tools/counts.py, tools/freeze.py, and never calls freeze.problems(), though evaluation/frozen.sha256 lists planted, digits, filler, clean and masked. A planted set changed after the freeze moves the sentinel and spends a counted try; a changed tools/counts.py changes the very function that checks the kit's sha256. Item 6 of the harness brief, by name. I pointed the lines; the reviewer ran it from a copy.",
+   "touches_frozen": false,
+   "fix": "Root R5 (with I-09): before the read, the script ends (exit 3) unless freeze.problems(ROOT) is empty and every module it has imported from under ROOT (generated from sys.modules, not listed by hand) is in the hashed set; the launcher calls isolation() before mkdtemp. Red: BL11's copy with one line added to evaluation/planted.py ending before the read; a mutant that skips the check. BL11's 'nine files' becomes the generated list (an amendment of the expectation).",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 27,
+     "excerpt": "HARNESS = (\"evaluation/reader.py\", \"evaluation/runner.py\", \"evaluation/generator_child.py\", \"evaluation/gitleaks.py\","
+    },
+    {
+     "type": "repository",
+     "file": "tools/counts.py",
+     "line": 23,
+     "excerpt": "from freeze import LIST, problems  # noqa: E402"
+    }
+   ]
+  },
+  {
+   "id": "H-07",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "A generator that writes its seed and no case passes the reader (it checks lines[0] only) and the script runs the sentinels and writes 'cases': 0 with 'blind: done'. Not silent (the count is 0 in counts.json) and needs a broken generator; list.",
+   "touches_frozen": false,
+   "fix": "No case read is the stop 'the generator', not counted, before run_places; a case and a mutant.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 147,
+     "excerpt": "seed, cases = reader.load(args.reserve)"
+    }
+   ]
+  },
+  {
+   "id": "H-08",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "The id is any string the generator writes (the reader checks only its type) and is copied into divergences.json; the seed is copied untyped. A value would need a generator that builds ids from its content, which the reserve brief does not ask for; and divergences.json stays outside the repository by design. List.",
+   "touches_frozen": false,
+   "fix": "Root R8 (with I-11): what leaves the run passes a fixed form: the seed only as an int, an id only of a narrow shape (letters, digits, _, -, .) else its position. A case and a mutant.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 84,
+     "excerpt": "divergent.append({\"id\": case[\"id\"], \"rule\": case[\"rule\"], \"kind\": kind(case), \"class\": divergence(expected, got)})"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/reader.py",
+     "line": 84,
+     "excerpt": "case_id = item[\"id\"] if isinstance(item.get(\"id\"), str) else None"
+    }
+   ]
+  },
+  {
+   "id": "H-09",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "argparse's usage error exits 2, the expectation's code for a stop, with no stop.json; the expectation gives 4 to a usage error and nothing gives 4. Fails before anything runs, so nothing is spent; list.",
+   "touches_frozen": false,
+   "fix": "Root R2 (with I-06): one parser subclass whose error() exits 4, used by the script and the launcher; a negative child code said as a signal. A case for each, with its mutant.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 138,
+     "excerpt": "args = parser.parse_args(argv)"
+    },
+    {
+     "type": "repository",
+     "file": "docs/method/expectations/P9.md",
+     "line": 33,
+     "excerpt": "4, a usage error"
+    }
+   ]
+  },
+  {
+   "id": "H-10",
+   "real": "yes",
+   "severity": "blocks",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "No assertion of the suite reads gitleaks_lines' counts by rule or both_lines' read, kit, gitleaks and both: BL7's line 192 reads only the failed side. These are the README's main comparison numbers from a run that is not repeated, so a test that cannot fail there is item 8 of the brief on the piece's central output; I raise it to blocks, joined to R3, whose fixes change both functions anyway.",
+   "touches_frozen": false,
+   "fix": "Root R3: one case over stand-in cases and a stand-in side (a caught and a missed must-block, the kit right on one and wrong on the other, a not read, a 'not measured: value'), asserting both dictionaries by literal counts; mutants for the union and for the rows' filter.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 119,
+     "excerpt": "out[rule] = {\"read\": len(rows), \"kit\": len(kit), \"gitleaks\": len(caught), \"both\": len(kit | caught)}"
+    },
+    {
+     "type": "repository",
+     "file": "tests/test_p9_blind.py",
+     "line": 192,
+     "excerpt": "assert (code, got.get(\"gitleaks\"),"
+    }
+   ]
+  },
+  {
+   "id": "H-11",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "No test file line holds the harness stop's text (a search of tests/test_p9_blind.py: the raises there are generators'); BL9 has no file that fails decode. The code reads right on both by the lines and by the reviewer's run; missing cases and mutants, list.",
+   "touches_frozen": false,
+   "fix": "Root R6 (with I-05): a case for the harness stop (class alone, counted) with mutants for the guard and its True; a NUL file in BL9 with a mutant for the decode half; BL8's other classes; GS3's non-content place.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 153,
+     "excerpt": "except Exception as error:  # the harness not reaching its end (decision 84, (4)), its class alone"
+    }
+   ]
+  },
+  {
+   "id": "H-12",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "script run",
+   "why": "Reproduced: an unquoted value with a ';' after its first 8 characters gives one needle of 8. The code follows the expectation's own words (to the first white space, ',', ';' or bracket), narrower than the kit's group; a narrower needle can only miss a value the report carries (the value check weaker), not stop the side. List.",
+   "touches_frozen": false,
+   "fix": "Widen the unquoted value to the kit's own end (white space or a quote), amending the expectation's D2; or say in the README which shapes the value check reads narrower. A case and a mutant if changed.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 150,
+     "excerpt": "value = re.match(r\"[^\\s,;)\\]}'\\\"`]*\", rest).group(0)"
+    }
+   ]
+  },
+  {
+   "id": "H-13",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "The reader's three reasons (its time limit, a failure by class or exit code, nothing written) hold no value, and the script drops them to 'the generator'. A diagnostic gap after a stop; list.",
+   "touches_frozen": false,
+   "fix": "Map the ReaderError's text to a fixed class (time limit, failed: <class or exit>, wrote nothing) in blind.py, without touching the frozen reader; a case per class and a mutant.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/reader.py",
+     "line": 78,
+     "excerpt": "raise ReaderError(f\"the generator failed: {kind or f'it exited {done.returncode}'}\")"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 149,
+     "excerpt": "return stop(out, \"the generator\", False)"
+    }
+   ]
+  },
+  {
+   "id": "H-14",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "write() writes each file under c<n>/<path>; an OSError there propagates out of reserve_measured and the script's guard fails the whole side. Needs a path component past the file system's limit, which the reserve's places do not ask for; list, closed by R4.",
+   "touches_frozen": false,
+   "fix": "Root R4: a file the disk refuses makes that case 'not read: its file' on gitleaks' side alone; a case and a mutant.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 236,
+     "excerpt": "target.write_bytes(data)"
+    }
+   ]
+  },
+  {
+   "id": "C-01",
+   "real": "yes",
+   "severity": "blocks",
+   "reviewer_severity": "blocks",
+   "rung": "script run",
+   "why": "Reproduced: forms() gives [] for a clock time followed by ': ', for one with seconds followed by ':', and for one at a line's end followed by ':'. The right edge refuses any colon. Decision 110 promises any clock time by the rule's pattern; this is a natural form in the records. Blocks, as the reviewer says.",
+   "touches_frozen": false,
+   "fix": "Root C-R1 (with C-06, C-07, C-08): the right edge accepts a colon that no word character follows, and each edge alternative gets its found and near case with its own mutant. Red: CT1 'followed-by-a-colon' with and without seconds.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tools/clock_times.py",
+     "line": 18,
+     "excerpt": "(?=Z(?!\\w)|[^\\w:]|$)"
+    }
+   ]
+  },
+  {
+   "id": "C-02",
+   "real": "yes",
+   "severity": "blocks",
+   "reviewer_severity": "blocks",
+   "rung": "script run",
+   "why": "Reproduced on temporary repositories: of four staged Markdown files each with a typed time, a plain name is found; a name with a space, a name with an accented letter, and a file whose added text starts with two plus signs and a space are not (the tool would print that no time was typed). The space case is in the cleanup brief's own list. None of these names exists in docs/ today, so it weighs less than C-01, but it fails open.",
+   "touches_frozen": false,
+   "fix": "Root C-R2 (with C-05, C-09): list changed paths with 'git diff --name-only -z' and untracked with 'ls-files -z', then read each path's own diff with --no-color --no-ext-diff and fixed prefixes, a '+' line being a header only before the first '@@'; fail when a hunk line arrives with no name. Red: the three names; a mutant for each.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tools/clock_times.py",
+     "line": 37,
+     "excerpt": "name = line[6:] if line.startswith(\"+++ b/\") else None"
+    }
+   ]
+  },
+  {
+   "id": "C-03",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "blocks",
+   "rung": "script run",
+   "why": "Reproduced: a time inside the stamp's sentence, and the fixed phrase followed by a bare time, both give []. But the fixed phrase is the output of a script; a time beside it needs someone to hand-type inside that phrase, and the reviewer's own fix leaves the likelier hand edit (a copied stamp with its time retyped in date's whole shape) indistinguishable. The fix narrows a case, not the root; list.",
+   "touches_frozen": false,
+   "fix": "Give STAMP date's own shape after the phrase and say in the docstring that a hand-typed stamp in that shape is not seen; a CT3 half with a time inside the sentence, with its mutant.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tools/clock_times.py",
+     "line": 21,
+     "excerpt": "[^.]*\\.\")"
+    }
+   ]
+  },
+  {
+   "id": "C-04",
+   "real": "yes",
+   "severity": "blocks",
+   "reviewer_severity": "blocks",
+   "rung": "script run",
+   "why": "CT4 and CT5 stage their later lines and never commit them, the base being HEAD. Reproduced: with the diff's base swapped for HEAD, a repository with a clock time committed after its base and a clean tree gives [] where the code finds the line. That is the CI's path (its tree is HEAD), so the check could read nothing for ever with the suite green: item 7 of the cleanup brief.",
+   "touches_frozen": false,
+   "fix": "A case committing a line with a clock time after its base (tests/repos.py's committed), tree clean, expecting it by file and line; a mutant 'clock-base-as-head'; no red (it passes today), proved by its mutant.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tests/test_p9_clock.py",
+     "line": 61,
+     "excerpt": "write(repo, {\"docs/a.md\": f\"one\\nat {HM}\\n\","
+    },
+    {
+     "type": "repository",
+     "file": "tests/repos.py",
+     "line": 30,
+     "excerpt": "git(folder, \"add\", \"--\", path)"
+    }
+   ]
+  },
+  {
+   "id": "C-05",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "script run",
+   "why": "Reproduced with diff.noprefix set in the repository: offenders() gives [] where it found the line. The CI's runner sets none of these; local runs could. Fails open, but needs a non-default setting; list, closed by C-R2.",
+   "touches_frozen": false,
+   "fix": "Root C-R2: explicit --no-color, --no-ext-diff, --src-prefix/--dst-prefix; count of lines read in the last line.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tools/clock_times.py",
+     "line": 35,
+     "excerpt": "for line in git(\"diff\", \"-U0\", base, \"--\", \"docs/*.md\", \"docs/**/*.md\", \"docs/**/notes-outputs.txt\").splitlines():"
+    }
+   ]
+  },
+  {
+   "id": "C-06",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "The near texts of CT2 hold no case at the dot edge, the T edge or a two-digit port; I checked by reading the list, not by the six swaps. Missing cases of correct alternatives; list.",
+   "touches_frozen": false,
+   "fix": "Root C-R1: a near or found case at each edge, with a mutant per alternative kept.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tests/test_p9_clock.py",
+     "line": 45,
+     "excerpt": "\"v8.30.1\", f\"x{HM}y\", f\"host:{HM}\", f\"a:{HM}\", f\"ATZ{HM}\", f\"AT{HM}\", \"a ratio 1:1\", \"2026-11-29\", \"2.95 s\","
+    }
+   ]
+  },
+  {
+   "id": "C-07",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "script run",
+   "why": "Reproduced two of the twelve: the 'h' form followed by 'min', and a time glued after a label's colon, each []. The reviewer counted 0 lines of the six counted shapes in docs/; decision 110 reopens on such a form. List: a decision of which forms belong to the rule.",
+   "touches_frozen": false,
+   "fix": "Root C-R1: the owner's choice of forms (the glued 'h' and 'h...min' are common in Portuguese); each added with its case, the rest written in the docstring.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tools/clock_times.py",
+     "line": 19,
+     "excerpt": "\"HHhMM\": re.compile(r\"(?<!\\w)([01]?\\d|2[0-3])h[0-5]\\d(?!\\w)\"),"
+    }
+   ]
+  },
+  {
+   "id": "C-08",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "script run",
+   "why": "Reproduced: a ratio with a two-digit second part, pytest's bracketed duration and 'N am' in another sense are taken. Each fails closed (the CI stops on no time); list.",
+   "touches_frozen": false,
+   "fix": "Docstring: how a record writes a duration or a ratio instead; no pattern change.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tools/clock_times.py",
+     "line": 20,
+     "excerpt": "\"am/pm\": re.compile("
+    }
+   ]
+  },
+  {
+   "id": "C-09",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "script run",
+   "why": "Reproduced: an untracked notes-outputs.txt with a typed header is not returned. It is read once staged or committed, so the CI sees it; list.",
+   "touches_frozen": false,
+   "fix": "Root C-R2: read an untracked notes-outputs.txt's header too, and fold the extension's case; or narrow the docstring.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tools/clock_times.py",
+     "line": 46,
+     "excerpt": "if name.endswith(\".md\"):"
+    }
+   ]
+  },
+  {
+   "id": "C-10",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "A diff marks an edited line as added, so an old time on an edited line is refused. Fails closed; a known limit; list.",
+   "touches_frozen": false,
+   "fix": "Docstring only.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tools/clock_times.py",
+     "line": 40,
+     "excerpt": "elif line.startswith(\"+\") and name:"
+    }
+   ]
+  },
+  {
+   "id": "C-11",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "By decision 110's letter the rule reads docs/'s Markdown and the outbox's typed header; other typed prose (section titles of outputs, red.txt's titles, JSON returns) is outside it. Not a defect of the promise; list for the owner.",
+   "touches_frozen": false,
+   "fix": "The owner's choice: widen to outputs' section titles, or write the limit in the docstring.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tools/clock_times.py",
+     "line": 42,
+     "excerpt": "if name.endswith(\".md\") or text.startswith(HEADER):"
+    }
+   ]
+  },
+  {
+   "id": "C-12",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "script run",
+   "why": "Reproduced: with a tools/mutants.json holding an empty list, tools/excerpts.py exits 0 and prints that each occurs once. An empty return passing is against AGENTS.md 4.7, but the list is in the repository and a cut list would show in its own diff; list.",
+   "touches_frozen": false,
+   "fix": "Exit 1 on an empty list and print the count checked; a case and a mutant.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tools/excerpts.py",
+     "line": 33,
+     "excerpt": "or \"excerpts: each occurs once\")"
+    }
+   ]
+  },
+  {
+   "id": "C-13",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "The glossary line still sends the BASELINES names to a future cleanup; tools/mutants.py now names the constant UNMUTATED_RUNS. A stale record; list, at P9's close.",
+   "touches_frozen": false,
+   "fix": "Reword the line: the names changed at P9.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "docs/GLOSSARY.md",
+     "line": 28,
+     "excerpt": "go to the cleanup before P9's freeze"
+    },
+    {
+     "type": "repository",
+     "file": "tools/mutants.py",
+     "line": 218,
+     "excerpt": "UNMUTATED_RUNS = {}"
+    }
+   ]
+  },
+  {
+   "id": "C-14",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "The file's first sentence says the list is checked 'in the suite'; the next sentence and tools/ci.sh say the repository's own list is the CI script's step. A stale docstring; list.",
+   "touches_frozen": false,
+   "fix": "Reword the first sentence.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tests/test_p9_excerpts.py",
+     "line": 1,
+     "excerpt": "in the suite, so in the"
+    },
+    {
+     "type": "repository",
+     "file": "tools/ci.sh",
+     "line": 13,
+     "excerpt": "python tools/excerpts.py"
+    }
+   ]
+  },
+  {
+   "id": "C-15",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "script run",
+   "why": "The seven characters resolve to one object in this worktree (git rev-parse --disambiguate: 1 line). Ambiguity later would fail closed with a traceback; list.",
+   "touches_frozen": false,
+   "fix": "The commit's full name; git's failure caught into one line.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tools/clock_times.py",
+     "line": 16,
+     "excerpt": "BASE = \"b22f465\""
+    }
+   ]
+  },
+  {
+   "id": "I-01",
+   "real": "yes",
+   "severity": "blocks",
+   "reviewer_severity": "blocks",
+   "rung": "path followed",
+   "why": "The same root as H-01, seen from the launcher: --out, --gitleaks and --python passed unresolved to a child whose cwd is the new TMPDIR. A relative --gitleaks or --python fails before the read (nothing spent, by the reviewer's run); a relative --out fails after the run.",
+   "touches_frozen": false,
+   "fix": "Root R1.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 53,
+     "excerpt": "out = Path(args.out)"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 58,
+     "excerpt": "\"--reserve\", reserve, \"--gitleaks\", args.gitleaks, \"--out\", str(out), \"--kit-sha\", args.kit_sha,"
+    }
+   ]
+  },
+  {
+   "id": "I-02",
+   "real": "partly",
+   "severity": "blocks",
+   "reviewer_severity": "blocks",
+   "rung": "path followed",
+   "why": "Python's default for SIGTERM and SIGHUP ends the process without running finally, so the TMPDIR with the reserve's cases built as repositories stays: real, and the brief's item 2 names 'on a signal'. The part 'the child goes on running' holds for a signal sent to the launcher's pid alone (the reviewer's run); a terminal's hang-up reaches the whole foreground group, child included, and a tool's kill may reach the tree. Blocks for the folder left, the promise's own words; the run is spent either way.",
+   "touches_frozen": false,
+   "fix": "Root R7 (with I-03): SIGTERM and SIGHUP handlers that raise; the child in its own session, its group killed and waited for in finally before the removal; then the removal checked (I-03). Red: LA6, a fake sandbox that sleeps, the launcher signalled, the folder gone and the child ended; a mutant that drops the handlers.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 63,
+     "excerpt": "finally:"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 64,
+     "excerpt": "shutil.rmtree(tmp, ignore_errors=True)"
+    }
+   ]
+  },
+  {
+   "id": "I-03",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "ignore_errors=True and no check after it: a folder the removal cannot empty stays silently. Needs a child that removes its own write permission; list, closed by R7.",
+   "touches_frozen": false,
+   "fix": "Root R7: check the folder gone after the removal, retry once with permissions restored, else say 'tmp left' (no path) with an exit of its own.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 64,
+     "excerpt": "shutil.rmtree(tmp, ignore_errors=True)"
+    }
+   ]
+  },
+  {
+   "id": "I-04",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "--deny redirects the profile's only write rule; given by a copied rehearsal command it leaves the reserve writable, with the same line printed; no case reads it. Needs an operator's slip; list. Dropping it is the cheaper root.",
+   "touches_frozen": false,
+   "fix": "Drop --deny (a rehearsal denies its own stand-in reserve), or a case, a mutant and the line saying which folder was denied.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 52,
+     "excerpt": "deny = os.path.realpath(args.deny or args.reserve)"
+    }
+   ]
+  },
+  {
+   "id": "I-05",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "LA1 reads argv[:8] and never the script's own arguments nor the child's cwd; no case raises in the run, makes two runs, or prints two lines. I read the assertion; the reviewer ran the six swaps in copies. Missing cases; list, though LA1's whole argv would have caught H-01/I-01.",
+   "touches_frozen": false,
+   "fix": "Root R6: LA1 asserts the whole argv and the child's cwd; new cases for a missing sandbox command, two runs, two lines; a mutant each.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tests/test_p9_launch.py",
+     "line": 54,
+     "excerpt": "assert (code, argv[:4], argv[4:8], given, seen.get(\"tmp_is_dir\"),"
+    }
+   ]
+  },
+  {
+   "id": "I-06",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "The same root as H-09; and subprocess returns a negative code for a signal, which sys.exit turns into 256 minus n. Before anything runs or after the run ends; list.",
+   "touches_frozen": false,
+   "fix": "Root R2.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 50,
+     "excerpt": "args = parser.parse_args(argv)"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 67,
+     "excerpt": "return code"
+    }
+   ]
+  },
+  {
+   "id": "I-07",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "The launcher opens the two files itself, outside the sandbox, and the child writes through the inherited handles; nothing refuses an --out under the denied folder. Needs an operator to point --out into the reserve; decision 115's count of 27 regular files after the run would show it. List, closed by R1.",
+   "touches_frozen": false,
+   "fix": "Root R1: refuse an --out or --tmp-parent whose real path is the denied folder or under it, before mkdtemp; a case and a mutant.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 61,
+     "excerpt": "with open(out / \"blind.stdout\", \"wb\") as stdout, open(out / \"blind.stderr\", \"wb\") as stderr:"
+    }
+   ]
+  },
+  {
+   "id": "I-08",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "path followed",
+   "why": "Nothing asks the folder to be empty: a second try in the same folder truncates the first's blind.stderr and can leave a stop.json beside counts.json, against 'on a stop, stop.json alone'. The second try is decision 84's own path, so it is likely if a first try stops; list only because one folder per try is an operator's rule, but R1 closes it at no extra cost.",
+   "touches_frozen": false,
+   "fix": "Root R1: an --out that is not empty is refused, with the usage's exit code.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 129,
+     "excerpt": "(out / \"stop.json\").write_text("
+    }
+   ]
+  },
+  {
+   "id": "I-09",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "isolation() has no caller in main(); the profile and the launcher are in the harness's sha256, checked before the read; the wrapper, the watcher and the probes are checked only by the suite. List: the probes run before the run, under the owner's step.",
+   "touches_frozen": false,
+   "fix": "Root R5: main() calls isolation(HERE.parent) before mkdtemp and exits 3 naming files only; the probes' step does the same.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 35,
+     "excerpt": "def isolation(root):"
+    }
+   ]
+  },
+  {
+   "id": "I-10",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "The watcher counts an open's attempt in the audit hook, before the sandbox answers, so the probes' lines do not tell a denied write from an allowed one; R's wrapper passes -D as given, not its real path. R's files are byte for byte and cannot change; decision 115's check of the two names absent is the real proof, and it is a manual step. List, with weight for the run's pre-mortem.",
+   "touches_frozen": false,
+   "fix": "Outside R's files: one step script that refuses to start unless the default reserve path equals its real path and the launcher's resolved --reserve, runs the four probes against EXPECTED.txt, then checks the two names absent and counts the regular files (decision 115), printing counts and yes or no only; a case on a stand-in home.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/sandbox_watch.py",
+     "line": 37,
+     "excerpt": "counts[\"reserve_write\"] += 1"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/sandbox_check.sh",
+     "line": 16,
+     "excerpt": "-D RESERVE=\"$RESERVE\""
+    }
+   ]
+  },
+  {
+   "id": "I-11",
+   "real": "yes",
+   "severity": "list",
+   "reviewer_severity": "list",
+   "rung": "line pointed",
+   "why": "The launcher prints the child's last line unchecked; today every writer of that file is the script's three forms, and every child of the run captures its output. A future print could leak; list.",
+   "touches_frozen": false,
+   "fix": "Root R8: print the line only when it fully matches one of the script's forms, else 'another line'; a case and a mutant.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 66,
+     "excerpt": "print(f\"launch: exit {code}; {lines[-1] if lines else 'no line'}\")"
+    }
+   ]
+  }
+ ],
+ "roots": [
+  {
+   "ids": [
+    "H-01",
+    "I-01",
+    "I-07",
+    "I-08"
+   ],
+   "root": "The result's folder (and the child's paths) taken as given: relative paths resolved against the child's new cwd, no check that --out is an existing, empty folder outside the denied one, and the script's first write at its last line.",
+   "fix": "In launch.py, resolve --out, --gitleaks and --python and refuse, before mkdtemp and with the usage code, an --out that is missing, not empty or under the denied folder; in blind.py, the same check plus a probe write before the read. Red: LA5 (relative --out), a non-empty --out, an --out under the denied stand-in; a mutant each."
+  },
+  {
+   "ids": [
+    "H-09",
+    "I-06"
+   ],
+   "root": "Exit codes left to argparse and to subprocess: a usage error exits 2 (a stop's code) and a signalled child a negative code.",
+   "fix": "One parser whose error() exits 4 in both files; a signalled child said as 'signal <n>' and exit 128+n; cases and mutants; the expectation's table the single source."
+  },
+  {
+   "ids": [
+    "H-04",
+    "H-05",
+    "H-10"
+   ],
+   "root": "P8's whole-case verdict and by-rule-only counting carried to the reserve, whose cases carry every finding and whose near misses take either outcome; and the numbers built from it have no literal assertion.",
+   "fix": "A reserve-side verdict over the expected content findings of the four types alone, by rule and by kind, a near miss judged by its expected outcome; P8's verdict() unchanged; one test asserting gitleaks_lines and both_lines by literal counts over mixed stand-in cases, with mutants for the criterion, the kind, the union and the rows."
+  },
+  {
+   "ids": [
+    "H-02",
+    "H-14"
+   ],
+   "root": "One case's exception on gitleaks' side (an expected line past the end, a file the disk refuses) escapes reserve_measured and fails the whole side.",
+   "fix": "Per-case isolation in reserve_measured: any exception of a case's needles or file write is that case's 'not measured' with its class; red with a bad case beside a good one, the good one caught; a mutant that narrows the catch."
+  },
+  {
+   "ids": [
+    "H-06",
+    "I-09"
+   ],
+   "root": "What the run executes is listed by hand and partly checked only by the suite: files imported at run time outside both sha256s, frozen.sha256 not read, R's table not checked at launch.",
+   "fix": "Generate the hashed set from the modules the script imported under ROOT, require freeze.problems(ROOT) empty, and call isolation() in the launcher, all before the read; red by a copy with one changed imported file; a mutant each."
+  },
+  {
+   "ids": [
+    "I-02",
+    "I-03"
+   ],
+   "root": "The temporary folder's removal trusts finally and ignore_errors: a signal to the launcher skips it, a failed removal is silent.",
+   "fix": "Signal handlers that raise, the child in its own session killed and waited for, the removal checked and reported; LA6 and a case for a folder that cannot be emptied, with mutants."
+  },
+  {
+   "ids": [
+    "H-08",
+    "I-11"
+   ],
+   "root": "What leaves the run (ids, seed, the child's last line) is copied without a check of its form.",
+   "fix": "An allow-list of forms for each: the seed an int, an id of a narrow shape else its position, the launcher's line one of the script's forms else 'another line'; cases and mutants."
+  },
+  {
+   "ids": [
+    "H-11",
+    "I-05"
+   ],
+   "root": "Promises with no case: the harness stop, the decode half of the contract, BL8's classes, GS3's place; the launcher's argv, cwd, raise, two runs, two lines.",
+   "fix": "The cases named in each fix, each with its mutant."
+  },
+  {
+   "ids": [
+    "C-01",
+    "C-06",
+    "C-07",
+    "C-08"
+   ],
+   "root": "The clock pattern's edges tuned by hand with few cases at each edge: a colon after the time refused, alternatives with no case, forms undecided.",
+   "fix": "The right edge takes a colon not followed by a word character; a found and a near case at each edge with its own mutant; the owner decides the Portuguese 'h' forms; the rest in the docstring."
+  },
+  {
+   "ids": [
+    "C-02",
+    "C-05",
+    "C-09"
+   ],
+   "root": "The reader parses file names and headers out of git's human patch text, under the user's settings, and reads untracked files by extension alone.",
+   "fix": "List paths by -z machine output, read each path's own diff with fixed options and prefixes, a '+' line a header only before the first '@@', untracked headers read too; fail when a line arrives with no name; cases and mutants."
+  },
+  {
+   "ids": [
+    "C-13",
+    "C-14"
+   ],
+   "root": "Records not updated with the step's own changes (the rename, EX4 leaving the suite).",
+   "fix": "Reword both at P9's close."
+  }
+ ],
+ "doubts": [
+  "The isolation reviewer's whole-suite run lived for about five minutes beside the other two. No finding of the 40 rests on a timing: the harness and cleanup findings are regex, git and verdict logic run in scratch scripts, and I-02's signal runs were the isolation reviewer's own processes; only the reviewers' 'passed' counts (86 and 48) and the harness reviewer's doubt on a generator killed after 60 cases ran in that window, and none is a finding.",
+  "H-03 rests on gitleaks' real Match keeping an identifier before the value; decision 114, precision (1), says it keeps the key, but the real binary was not run by me nor by the reviewer: to be validated at the rehearsal.",
+  "H-04's most likely trigger is my reading, not a run on the reserve: a password assignment in a .env file whose expected findings include env_file at the 'path' place. Whether the reserve holds such cases is unknown (the reserve is not read).",
+  "reader.load can raise a non-ReaderError (a JSONDecodeError on a malformed line, a non-dict first line), which blind.py does not catch: the script would end with a traceback and no stop.json. The harness reviewer found no input within the model that does it; the reader is frozen, so a guard would go in blind.py. Not a finding of the 40.",
+  "I-02's severity rests on the brief's item 2 ('on a signal'); the expectation says 'in every case', which can be read as the child's exit only. The owner may read it as list.",
+  "H-10 is raised from list to blocks and C-03 lowered from blocks to list; both are judgment calls, said in their why.",
+  "My rungs are mostly 'line pointed' or 'path followed' where the reviewer ran or reproduced; where I ran a scratch script (H-02, H-03, H-04, H-05, H-12, C-01, C-02, C-03, C-04, C-05, C-07, C-08, C-09, C-12) it was against the worktree's code, values built at run time, HOME and git's global configuration set aside.",
+  "Whether fixes to H-06 (the generated list) and H-12 (the needle's end) change the expectation's text (BL11's 'nine files', D2's rule) is an amendment of the expectation, not of a frozen file."
+ ]
+}
