@@ -50,7 +50,9 @@ The whole list ran once on the final tree, `4ba447b`, the tree still, the machin
 
 The session's checker, on decision 34's narrow brief over both of P8's sessions, its return naming no term (decision 98): six findings and eight doubts, each checked against its source; three were decision 80's class, numbers with no output behind them, the first answered at its root by an output that generates them (62); one doubt was a design claim the code does not hold, the scanned folder's path checked, answered by saying what the code does and that the probe proves the property by measure; the owner took them all, in `docs/` alone ([skeptic/session-p8-checker.md](../skeptic/session-p8-checker.md)). The close's block, the owner's answers: decision 110 (no time typed in a prose record; the test at P9's start, by the rule's own pattern), decision 111 (the date stays 2026-12-05, made again at P9's close) and decision 112 (no second whole list for the nine; the excerpts' check at P9's start).
 
-*The pin, the proof and the two pushes: added at each one's end.*
+The pin, the proof and the push, after the close's commit, `8b8aeb1`: the wheel of the pin before, `3e9efdf`, kept; `8b8aeb1` pinned (notes-outputs, 72 and 73). The timing through the pinned Python, plugged in: 8 measures within their limits, the history of 1,000 commits 39.417 s against 60 s (74). The proof in a throwaway clone: 28 attempts, 28 as expected (75). The session checks with the new pin: all pass (76). The dry run by `push_close.sh`, its sha256 decision 97's, checked before it ran, through the kit's pre-push alone: clean, 12 commits, 78 files (77); the push, with the owner's ok, `04ce12c..8b8aeb1`, clean, "push exit 0", which closes decision 97's family (78); and the CI on `8b8aeb1`: both jobs, 3.13 and 3.15, 7 of 7 steps each, success (79).
+
+*The records' second push: added at its end.*
 
 ## What was not done, and why
 
