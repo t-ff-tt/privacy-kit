@@ -1,0 +1,884 @@
+{
+ "checked": [
+  "date at the start: Tue Dec  1 06:32:50 -03 2026",
+  "worktree HEAD 1fe8ac102a73884dc640e205dee07a9014bc6921, checked by git rev-parse; the returns' head ec79864 differs from it only by four files under docs/method/P9/ (git diff --stat)",
+  "read whole: the brief docs/method/briefs/p9-premortem-checker.md; the three returns docs/method/P9/premortem-harness.json, premortem-forms.json, premortem-machine.json; evaluation/blind.py; evaluation/launch.py; evaluation/reserve-sandbox.sb; evaluation/sandbox_check.sh",
+  "read in part: the three angle briefs' sections 'The piece and its model', 'What is already known' and 'What to look for'; evaluation/gitleaks.py lines 1-60, 130-408; evaluation/runner.py lines 25-100, 130-170, 200-225, 270-331; evaluation/reader.py lines 20-35, 60-90, 125-160, 260-280; src/privacy_kit/engine.py lines 1-20, 30-45, 70-105; src/privacy_kit/terms.py lines 1-25; src/privacy_kit/cli.py lines 365-380, 440-455; tools/freeze.py lines 15-50; tools/counts.py lines 126-135; evaluation/probes_step.py lines 40-68; docs/method/expectations/P9.md lines 28-40; docs/DECISIONS.md headings 84 to 127 and decisions 126 and 127 whole; docs/method/briefs/reserve.md lines 24-75; docs/method/P9/findings-check.json line 193; tests/test_p9_gitleaks.py's FAKE; man caffeinate",
+  "ran, with the repository's interpreter and TMPDIR inside the worktree (.chk/tmp), three scratch scripts on values built at run time, counts printed alone: .chk/probe1.py (gitleaks.write and placed on two folders that differ only in case; runner.placed on an env_file bracket beside a silent file; runner.placed over 1,100 groups; blind.shown_id; url_needles, token_needles, key_needles and password_needles on fabricated lines), .chk/probe2.py (the sentinels' fields; blind.harness_files against tools/freeze.py's FROZEN; blind.gitleaks_lines on a stand-in side), .chk/probe3.py (the largest number of groups runner.placed places; os.path.realpath on a name typed in another case)",
+  "not run: the suite, tools/mutants.py, sandbox-exec, the launcher, evaluation/probes_step.py, any probe, gitleaks' binary; not read: the preparation (outside the repository, not among this brief's sources)",
+  "date at the end: Tue Dec  1 06:39:57 -03 2026, inside the 45-minute ceiling; tools/citations.py: 58 citations, 58 ok, 0 failed"
+ ],
+ "verdicts": [
+  {
+   "id": "PM-H-01",
+   "real": "yes",
+   "severity": "blocks",
+   "agent_severity": "blocks",
+   "rung": "script run",
+   "why": "The reader casefolds whole paths only, so two files under folders that differ only in case pass it; gitleaks' side makes the second folder with exist_ok on a disk that ignores case, so no OSError reaches the per-case guard, and the file lands in the first folder's spelling. My script wrote two such files by gitleaks.write: one folder on disk, one on-disk name absent from `where`, and placed raised 'failed: a finding not read back'. In reserve_measured that Failed is the whole side's (all four content rules), and read_files' canary makes a finding in that file certain, so the side fails whenever such a case is chosen. It also contradicts decision 127's why, which says gitleaks' side takes a collision as that case's own 'not measured'. It fails closed: the kit's counts are untouched. The real binary's spelling of File is to be validated (both agents ran the tests' fake).",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/reader.py",
+     "line": 142,
+     "excerpt": "check(len({path.casefold() for path in paths}) == len(paths), \"files: a path repeats\")"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 393,
+     "excerpt": "target.parent.mkdir(parents=True, exist_ok=True)"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 258,
+     "excerpt": "raise Failed(\"failed: a finding not read back\")"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 405,
+     "excerpt": "return {\"failed\": str(failure), \"cases\": [], \"no needle\": no_needle}"
+    },
+    {
+     "type": "repository",
+     "file": "docs/DECISIONS.md",
+     "line": 937,
+     "excerpt": "only gitleaks' side writes the files, and it takes a collision as that case's own \"not measured\" on its side"
+    }
+   ],
+   "answer": "incomplete",
+   "changes_code": "evaluation/gitleaks.py, only under option (b)",
+   "who_decides": "owner",
+   "answer_note": "Option (a) runs the reserve's generator before the single run, which is the owner's under decision 16 (the agent's own doubt says so); whatever is chosen, decision 127's why must be corrected by a dated note, since this form costs the side and not one case; option (b)'s cost is right here: evaluation/gitleaks.py is in the harness's sha256 but not in the measured kit's (tools/counts.py names only src/privacy_kit/, the runner and the reader), so P8's tables do not run again, only decision 98's one more whole list and the freeze.",
+   "cost_citation": {
+    "type": "repository",
+    "file": "tools/counts.py",
+    "line": 131,
+    "excerpt": "names += [\"evaluation/runner.py\", \"evaluation/reader.py\"]"
+   }
+  },
+  {
+   "id": "PM-H-02",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "script run",
+   "why": "shown_id gave '#0' and '#1' to ids with a dot and a capital, and kept a fitting id; the position passed is len(divergent), so '#n' is unique within divergences.json but names no case of cases(). No stop and no number moves; only the owner's per-case reason needs a reread.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 127,
+     "excerpt": "divergent.append({\"id\": shown_id(case[\"id\"], len(divergent))"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 134,
+     "excerpt": "else f\"#{position}\""
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none (evaluation/blind.py only under option (c))",
+   "who_decides": "owner",
+   "answer_note": "Option (a), the count from outside, is the owner's under decision 16, as in PM-H-01; option (b) is the cheapest that keeps the promise."
+  },
+  {
+   "id": "PM-H-03",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "script run",
+   "why": "against() returns `elsewhere` with a miss, and gitleaks_lines keys only verdict and why: a stand-in side with two misses, elsewhere 0 and 3, gave {'missed': 2}. A README wording, no number wrong.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 310,
+     "excerpt": "return {\"verdict\": \"missed\", \"elsewhere\": len(mine)}"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 155,
+     "excerpt": "[v[\"verdict\"] + (f\": {v['why']}\" if \"why\" in v else \"\")] += 1"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "owner"
+  },
+  {
+   "id": "PM-H-04",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "path followed",
+   "why": "A detector that raises makes the engine's child send None, which the parent returns as 'failed'; the runner's TIME pattern reads 'search failed' as `time`, and `time` precedes `block` in ORDER, so a kit's defect is counted under the class read as load. Decision 84, (3) names the class 'by time or by failure', so the mix is in the reading, not a wrong count.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "src/privacy_kit/engine.py",
+     "line": 38,
+     "excerpt": "hits = None  # no message: it might hold the text"
+    },
+    {
+     "type": "repository",
+     "file": "src/privacy_kit/engine.py",
+     "line": 99,
+     "excerpt": "return None, \"failed\""
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/runner.py",
+     "line": 137,
+     "excerpt": "TIME = re.compile(r\".*: review: its (?:path's )?search (?:passed [0-9.]+ s|failed).*\")"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/runner.py",
+     "line": 144,
+     "excerpt": "ORDER = (\"stopped\", \"harness time\", \"incoherent\", \"unread\", \"unread path\", \"time\", \"block\", \"review\", \"pass\")"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "owner"
+  },
+  {
+   "id": "PM-H-05",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "path followed",
+   "why": "main catches only ReaderError around the read and nothing after run_places (score, gitleaks_lines, the two writes); any other exception is exit 1 with no stop.json and no line, and the launcher prints 'no line'. A JSON error on a cut last line of the generator's output (the agent's doubt) is this class, raised before run_places, so not counted by the expectation's rule.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 232,
+     "excerpt": "except reader.ReaderError as error:"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 128,
+     "excerpt": "shown = \"no line\" if not lines else lines[-1] if LINES.fullmatch(lines[-1]) else \"another line\""
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator",
+   "answer_note": "The 'Counted' reading it applies is the expectation's, which the owner confirms in the block; one root with PM-M-01, PM-M-02, PM-M-03 and PM-M-09."
+  },
+  {
+   "id": "PM-H-06",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "path followed",
+   "why": "The reader's 'it exited -9' becomes 'the generator: failed: exit -9'; the launcher's stop class allows no '-', so the screen says 'another line'. The stop and its 'counted: no' are right; only the screen loses the reason, which stop.json keeps.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/reader.py",
+     "line": 78,
+     "excerpt": "raise ReaderError(f\"the generator failed: {kind or f'it exited {done.returncode}'}\")"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 49,
+     "excerpt": "stop: [A-Za-z0-9_ :']+; counted: (?:yes|no)"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator"
+  },
+  {
+   "id": "PM-H-07",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "line pointed",
+   "why": "The four sentinel runs are inside the one run_places with the reserve, and compared only after it returns; a sentinel's `time` never equals its known outcome, so load can make the stop 'a sentinel', counted.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 238,
+     "excerpt": "outcomes = run_places([c for c, _ in marks] + cases + [c for c, _ in marks])"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 242,
+     "excerpt": "if not all(reader.same(known, got) for (_, known), got in zip(marks + marks, ends)):"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator"
+  },
+  {
+   "id": "PM-H-08",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "script run",
+   "why": "Both sentinels, built at run time: tag None, terms None, message None, one file each; so neither exercises the push mode nor --terms. A failure of those modes alone under the run's conditions would be divergences, not a stop.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 90,
+     "excerpt": "\"message\": None, \"author\": None, \"committer\": None, \"tag\": None, \"terms\": None}"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "owner",
+   "answer_note": "It leans on the preparation's P16, which I could not read; the planted set's rehearsal by the same launcher is what covers the tag and terms modes."
+  },
+  {
+   "id": "PM-H-09",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "path followed",
+   "why": "In the push mode the kit prints a ref's or tag's name finding, the runner records it at place `name`, which none of the reader's place sets holds, so no expected result can contain it: such a case diverges by construction.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "src/privacy_kit/cli.py",
+     "line": 455,
+     "excerpt": "said.append(f\"{role} {shown[name]}: in the name: {', '.join(sorted({hit.type for hit in hits}))}\")"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/runner.py",
+     "line": 287,
+     "excerpt": "\"place\": \"name\", \"file\": None, \"line\": None})"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/reader.py",
+     "line": 28,
+     "excerpt": "LINED, UNLINED, FILED = {\"content\", \"message\", \"trailer\", \"tag_message\"}, {\"path\", \"author\", \"committer\", \"tagger\"}, {\"content\", \"path\"}"
+    }
+   ],
+   "answer": "incomplete",
+   "changes_code": "none",
+   "who_decides": "owner",
+   "answer_note": "divergences.json carries id, rule, kind and class, never a place, so a `name` finding is told only by rerunning that case alone after the run, marked 'after seeing the reserve'; the answer should say so. One root with PM-F-04."
+  },
+  {
+   "id": "PM-H-10",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "script run",
+   "why": "problems() returns None for a missing or empty list and blind.py tests its truth; but my script found all five frozen files inside the harness's 20-file closure, so a change to any of them still stops the run at the harness's sha256. A cleanup, no effect on this run.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "tools/freeze.py",
+     "line": 28,
+     "excerpt": "if not listed:"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 221,
+     "excerpt": "if frozen_problems(ROOT):"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator"
+  },
+  {
+   "id": "PM-H-11",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "line pointed",
+   "why": "On the same rows the kit counts only a case `same()` as expected in every finding, gitleaks a case whose wanted content findings are spanned; the columns are right as named and lower for the kit if read as 'caught the secret'. A README wording.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 168,
+     "excerpt": "kit = {n for n in rows if reader.same(cases[n][\"expected\"][BRANCH], outcomes[n])}"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "owner"
+  },
+  {
+   "id": "PM-F-01",
+   "real": "yes",
+   "severity": "blocks",
+   "agent_severity": "blocks",
+   "rung": "script run",
+   "why": "env_file's bracket fits any name with no slash, so `[env_file]` fits every file of the same folder; my script: one `.env` alone placed, `.env` beside one silent file in the same folder (at the root, or in a folder) gave RunnerError, which the runner turns into `unread path`, ranked before `block`, a divergence though the kit answered as expected. The root folder counts as a folder, so a `.env` beside any other root file is enough: an ordinary layout, the most likely of the three angles' forms. Decision 104's residual is recorded narrower than this. It moves the kit's own must-block count for env_file with no stop.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/runner.py",
+     "line": 39,
+     "excerpt": "\"env_file\": r\"[^/]+\"}"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/runner.py",
+     "line": 80,
+     "excerpt": "raise RunnerError(f\"case {case}: its lines fit {total} placements of its files\")"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/runner.py",
+     "line": 299,
+     "excerpt": "except RunnerError:"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none under (a); evaluation/runner.py under (b), which moves the measured kit's sha256, P8's tables, decision 98's one more whole list and the freeze",
+   "who_decides": "owner",
+   "answer_note": "Not a launch check: (a) accepts a known bias in the kit's number, so it is the owner's, not the orchestrator's; no count from outside can size it without reading the reserve's expected results."
+  },
+  {
+   "id": "PM-F-02",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "blocks",
+   "rung": "script run",
+   "why": "Real, with a lower threshold than the agent's: each level of `ways` takes two frames (the function and its generator expression), so at Python 3.13.13 runner.placed places at most 498 groups and raises RecursionError above (my bisection), not about 1000; RecursionError is not RunnerError, so it leaves run_places and is the stop 'the harness: RecursionError', counted, the same at the repetition. Still remote: a case with about 500 files each with a kit line, in a reserve of about 300 cases, which the brief does not ask for. Its ready answer is an act during the run, right, so list.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/runner.py",
+     "line": 76,
+     "excerpt": "memo[g, after] = min(2, sum(ways(g + 1, k) for k in fits[g] if k > after))"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 240,
+     "excerpt": "return stop(out, f\"the harness: {type(error).__name__}\", True)"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none before the run; evaluation/runner.py if it fires",
+   "who_decides": "owner"
+  },
+  {
+   "id": "PM-F-03",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "script run",
+   "why": "The same mechanism as PM-H-02 (my script: '#0', '#1'); the record of H-08's fix names a wider form, with the dot, than the code's, and says 'else its position' without saying in which list.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 35,
+     "excerpt": "FORMS = re.compile(r\"[a-z][a-z0-9_]*(?:-[a-z0-9_]+)*\")"
+    },
+    {
+     "type": "repository",
+     "file": "docs/method/P9/findings-check.json",
+     "line": 193,
+     "excerpt": "an id only of a narrow shape (letters, digits, _, -, .) else its position"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none (evaluation/blind.py only under (b))",
+   "who_decides": "owner"
+  },
+  {
+   "id": "PM-F-04",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "blocks",
+   "rung": "path followed",
+   "why": "The runner pushes to the harness's own branch name; the push mode searches each name with every rule and the case's terms, a term matching case ignored and not as a whole word unless `word:`; a hit is place `name`, the PM-H-09 class. Remote: it needs a terms list, a tag and a short fake term inside that branch name. Its answer is after the run, no code: list.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/runner.py",
+     "line": 213,
+     "excerpt": "given = (f\"refs/heads/main {commit} refs/heads/main {commit}\\n\""
+    },
+    {
+     "type": "repository",
+     "file": "src/privacy_kit/terms.py",
+     "line": 6,
+     "excerpt": "ignoring case; a `word:` term's"
+    }
+   ],
+   "answer": "incomplete",
+   "changes_code": "none",
+   "who_decides": "owner",
+   "answer_note": "As PM-H-09: the result carries no place, so 'read first against this cause' needs a reread of that case marked 'after seeing the reserve'."
+  },
+  {
+   "id": "PM-F-05",
+   "real": "yes",
+   "severity": "blocks",
+   "agent_severity": "list",
+   "rung": "script run",
+   "why": "The same root as PM-H-01, proved by my own script on gitleaks.write and placed; the agent's 'list' rests on its no-code answer, but the form costs the whole side, contradicts decision 127's recorded why, and is one root with PM-H-01: one severity for both.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 257,
+     "excerpt": "if name not in where or not isinstance(finding.get(\"StartLine\"), int):"
+    }
+   ],
+   "answer": "incomplete",
+   "changes_code": "none under its answer; evaluation/gitleaks.py under PM-H-01's (b)",
+   "who_decides": "owner",
+   "answer_note": "It omits the correction of decision 127's why, and its rerun of gitleaks' side alone after the run is marked 'after seeing the reserve'."
+  },
+  {
+   "id": "PM-F-06",
+   "real": "partly",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "path followed",
+   "why": "My script confirmed the needle half: a line with two keys gives two needles, the second from a value that is a read, not a literal. The side's failure then needs another case's report to keep 8 characters of that read in its Match, shown only with the tests' fake; the real binary's Match context is to be validated. Remote.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 150,
+     "excerpt": "for key in KEY.finditer(line):"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 226,
+     "excerpt": "raise Failed(f\"failed: the report carries {count} value{'' if count == 1 else 's'}\")"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "owner"
+  },
+  {
+   "id": "PM-F-07",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "script run",
+   "why": "My script: a password with a parenthesis or an angle bracket gave 0 URL needles, one with a percent sign 1; the case leaves gitleaks' side as 'not measured: value', counted apart by decision 114. The kit's counts untouched.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 46,
+     "excerpt": "AUTHORITY_END = re.compile(r\"[/?#\\s'\\\"`<>()]\")"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator"
+  },
+  {
+   "id": "PM-F-08",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "script run",
+   "why": "My script: a GitHub-shaped token followed by a hyphen or an underscore and a word gave 0 needles, followed by a full stop 1. Counted apart by decision 114.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 168,
+     "excerpt": "if prefix and re.fullmatch(BODIES[prefix], run.group(0)[len(prefix):]) and len(run.group(0)) >= WINDOW:"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator"
+  },
+  {
+   "id": "PM-F-09",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "script run",
+   "why": "My script: a key in plain lines gave its body lines as needles; behind a Markdown quote mark, on one line with spaces, and as quoted code strings ending in an escape, 0. Counted apart by decision 114.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/gitleaks.py",
+     "line": 143,
+     "excerpt": "return [(\"windows\", piece) for piece in pieces if len(piece) >= WINDOW and BASE64.fullmatch(piece)]"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator"
+  },
+  {
+   "id": "PM-M-01",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "blocks",
+   "rung": "path followed",
+   "why": "The child runs in a session of its own and the launcher handles only a termination and a hang-up, so an uncatchable kill of the launcher skips its finally: the child lives on, writing into the files it inherited, and the temporary folder stays. Whether the host ends a background command that way is to be validated (the agent's doubt). Its ready answer is a no-code act at the launch, and right, so list; the owner's part is the question whether an orphan that reached 'blind: done' is the run.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 105,
+     "excerpt": "start_new_session=True"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 94,
+     "excerpt": "before = {s: signal.signal(s, interrupted) for s in (signal.SIGTERM, signal.SIGHUP)}"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "owner"
+  },
+  {
+   "id": "PM-M-02",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "blocks",
+   "rung": "path followed",
+   "why": "A termination or hang-up raises SystemExit(128+n) in the launcher, its finally kills the child's group and removes the folder, and SystemExit passes the final print; the script writes nothing before its end, so nothing left says whether run_places had started. The handler replaces an ignored hang-up, so nohup does not help. A no-code answer at the launch, right: list.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 73,
+     "excerpt": "raise SystemExit(128 + number)"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 256,
+     "excerpt": "print(\"blind: done\")"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "owner"
+  },
+  {
+   "id": "PM-M-03",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "line pointed",
+   "why": "Every end before the script's last line gives 'no line'; the sandbox's own exit code when refused is to be validated.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 132,
+     "excerpt": "print(f\"launch: exit {code}; {shown}\")"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator"
+  },
+  {
+   "id": "PM-M-04",
+   "real": "partly",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "line pointed",
+   "why": "The mechanism is real (2 s per search, a `time` a divergence never run again); the agent's timings, which I did not run again, put the reserve's files far from it, so only a stall could cause it.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "src/privacy_kit/engine.py",
+     "line": 15,
+     "excerpt": "TIMEOUT = 2.0  # seconds per search"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator"
+  },
+  {
+   "id": "PM-M-05",
+   "real": "partly",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "said",
+   "why": "caffeinate's manual confirms the system-sleep assertion holds on external power only, but the idle-sleep assertion of the same holder still holds on battery, so a pulled cable alone does not let the machine idle-sleep; the lid, the display and the screen saver are untested. Its effect on a search is negligible by PM-M-04's measure; it is about saying 'the same conditions' truly.",
+   "citations": [],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator"
+  },
+  {
+   "id": "PM-M-06",
+   "real": "partly",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "script run",
+   "why": "My script: a folder made with a capital, typed in small letters, exists and realpath keeps the typed case; so the profile's parameter can differ from the folder's real name as a string. Whether the sandbox's subpath then misses a write is to be validated (no sandbox run). The launcher's own refusal compares strings too. The probes' step refuses a non-default path, but it is another command.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 84,
+     "excerpt": "reserve = os.path.realpath(args.reserve)"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 67,
+     "excerpt": "if path == denied or path.startswith(denied + os.sep):"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator"
+  },
+  {
+   "id": "PM-M-07",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "line pointed",
+   "why": "R's wrapper sets TMPDIR alone and passes the rest of the environment to the reserve's scripts; it matters only if a count from outside runs (the preparation's P23, and PM-H-01's and PM-H-02's options (a)).",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/sandbox_check.sh",
+     "line": 16,
+     "excerpt": "out=$(cd \"$T\" && TMPDIR=\"$T/\" sandbox-exec -f \"$HERE/reserve-sandbox.sb\" -D RESERVE=\"$RESERVE\" \\"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator",
+   "answer_note": "Whether any count from outside runs at all is the owner's (decision 16); the env -i form follows only after that yes."
+  },
+  {
+   "id": "PM-M-08",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "line pointed",
+   "why": "The new folder is made under the given or default temporary parent and removed only by the launcher's finally; an end that skips it leaves the reserve's values there.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 95,
+     "excerpt": "tmp = tempfile.mkdtemp(prefix=\"blind-run.\", dir=tmp_parent)"
+    },
+    {
+     "type": "repository",
+     "file": "evaluation/launch.py",
+     "line": 82,
+     "excerpt": "parser.add_argument(\"--tmp-parent\", default=tempfile.gettempdir())"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator"
+  },
+  {
+   "id": "PM-M-09",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "line pointed",
+   "why": "counts.json, then divergences.json, then the line, none atomic; a result file alone is no proof of the end.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/blind.py",
+     "line": 254,
+     "excerpt": "(out / \"counts.json\").write_text(json.dumps(counts, indent=1, sort_keys=True) + \"\\n\")"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator"
+  },
+  {
+   "id": "PM-M-10",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "line pointed",
+   "why": "Each kit call imports the kit from the tree's src, with -I and without -B, so a write under src during the run changes the kit for later cases and stale bytecode can be written; tools/counts.py hashes the .py files alone, so the bytecode does not move the sha256. Whether the tree-still script reads ignored files is to be validated.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/runner.py",
+     "line": 158,
+     "excerpt": "child = subprocess.Popen([python, \"-I\", \"-c\", PLACES_RUN, SRC, branch, *args]"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator"
+  },
+  {
+   "id": "PM-M-11",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "line pointed",
+   "why": "The probes' step is the one step that writes toward the reserve's path, and it counts files but takes no sha256; without the 27 sha256 before it, a change found after it cannot be dated. An order of the day, no code.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/probes_step.py",
+     "line": 50,
+     "excerpt": "done = subprocess.run([\"bash\", args.wrapper, str(HERE / \"probes\" / name), default], capture_output=True, text=True)"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator"
+  },
+  {
+   "id": "PM-M-12",
+   "real": "partly",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "said",
+   "why": "Not a defect but the launch's order; its premise, that every check before run_places is no counted try, matches the expectation's 'Counted'. Its items lean on the preparation, which I could not read.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "docs/method/expectations/P9.md",
+     "line": 34,
+     "excerpt": "a stop before it (the sha256s, the read) does not"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "orchestrator"
+  },
+  {
+   "id": "PM-M-13",
+   "real": "yes",
+   "severity": "list",
+   "agent_severity": "list",
+   "rung": "line pointed",
+   "why": "The limits are per piece (a case's 120 s, the generator's and gitleaks' 600 s); nothing bounds the whole run, and no expected length is written, so 'it is taking long' would be decided midway.",
+   "citations": [
+    {
+     "type": "repository",
+     "file": "evaluation/runner.py",
+     "line": 142,
+     "excerpt": "CASE_LIMIT = 120  # seconds for a case's kit calls together (decision 84)"
+    }
+   ],
+   "answer": "right",
+   "changes_code": "none",
+   "who_decides": "owner"
+  }
+ ],
+ "roots": [
+  {
+   "ids": [
+    "PM-H-01",
+    "PM-F-05"
+   ],
+   "root": "gitleaks' side writes the reserve's files on a disk that ignores case, under folders the reader lets differ only in case (it casefolds whole paths only); the collision raises no OSError, so the per-case guard of decision 121, R4 never sees it, and the walker's spelling fails the whole side; decision 127's why says the opposite.",
+   "answer": "One owner question before the run, the cut first: (1) accept, no code: decision 127 gets a dated note that a folder collision fails gitleaks' whole side; if counts.json shows 'failed: a finding not read back', the kit's counts stand (decision 84, (5)) and gitleaks' side, rerun alone, is marked 'after seeing the reserve'; (2) fix evaluation/gitleaks.py, red first (a case whose written paths' folders collide by casefold or normalization becomes its own 'not measured: file'), costing decision 98's one more whole list and the freeze, not P8's tables. A count from outside is a third option only if the owner says it keeps the reserve blind (decision 16)."
+  },
+  {
+   "ids": [
+    "PM-H-02",
+    "PM-F-03"
+   ],
+   "root": "shown_id writes a non-fitting id as its position among the divergences, not in cases().",
+   "answer": "Accept, no code; after the run, the divergent cases found by a reread marked 'after seeing the reserve', the first run's numbers standing."
+  },
+  {
+   "ids": [
+    "PM-H-09",
+    "PM-F-04"
+   ],
+   "root": "the push mode reports findings in names (a tag's, and the harness's own branch name), a place the reserve's interface cannot express, and divergences.json carries no place.",
+   "answer": "No code: the names' rule joins the rules decided after R; after the run, a divergence of a case with a tag is rerun alone, marked 'after seeing the reserve', to tell a `name` finding, whose reason is the owner's ('a rule decided after R' or 'harness defect'), the number unchanged."
+  },
+  {
+   "ids": [
+    "PM-H-04",
+    "PM-H-07",
+    "PM-M-04"
+   ],
+   "root": "`time` covers a search past 2 s and an engine 'failed' (a detector raising, a child dead or not started), for the reserve's cases and the sentinels alike.",
+   "answer": "The official rehearsal right before the launch, same route and conditions, `time` and 'harness time' at 0 and its length against the earlier one; a `time` divergence's reason only after that case is rerun alone, marked 'after seeing the reserve'; a sentinel stop is looked for in the rehearsal, never in the reserve."
+  },
+  {
+   "ids": [
+    "PM-H-05",
+    "PM-H-06",
+    "PM-M-01",
+    "PM-M-02",
+    "PM-M-03",
+    "PM-M-09"
+   ],
+   "root": "blind.py writes nothing before its end and the launcher prints no line on its own signals or its own death, so any end outside the script's three stops leaves no record of whether run_places had started, or whether the child still lives.",
+   "answer": "No code: one script of the session notes, written and tried on fabricated files before the launch, classifies every end: first the count of live processes by the script's name (nothing removed or relaunched while above 0); then the launcher's line, the exit code, stop.json's class, and a traceback's frame names alone; an end before run_places not counted, any other (or none readable) counted; the run done only by 'launch: exit 0; blind: done' with both files parsing. The owner answers in the block: an external end counts as the try; an orphan that reached 'blind: done' is the run."
+  },
+  {
+   "ids": [
+    "PM-M-06",
+    "PM-M-07",
+    "PM-M-08",
+    "PM-M-10",
+    "PM-M-11",
+    "PM-M-12"
+   ],
+   "root": "the day's commands are typed by hand around a launcher that compares paths as strings and trusts the tree and the folders it is given.",
+   "answer": "One day script with one variable for the reserve's path, refused unless equal as a string to evaluation/probes_step.py's default expanded; the 27 sha256 before the probes, after them and after the run; a temporary parent made by mktemp and removed by name; any call to R's wrapper through env -i; the tree still and no agent alive for the run's minutes; the expected length written before."
+  },
+  {
+   "ids": [
+    "PM-F-06",
+    "PM-F-07",
+    "PM-F-08",
+    "PM-F-09"
+   ],
+   "root": "decision 114's needle rules read a line otherwise than the kit's own rules: narrower (F-07 to F-09) gives 'not measured: value', counted apart; broader (F-06) can fail the side by a needle that is no value.",
+   "answer": "No code; P10's README names the forms beside the 'not measured: value' count; a side failed by 'the report carries' goes to the owner by decision 114's answer, the kit's counts standing."
+  },
+  {
+   "ids": [
+    "PM-H-03",
+    "PM-H-11"
+   ],
+   "root": "gitleaks' columns are printed without the criterion each one counts by.",
+   "answer": "P10's README names each column by its criterion (the kit: the whole case as expected; gitleaks: the secret's line spanned) and says that gitleaks' `missed` includes a finding at another line."
+  }
+ ],
+ "doubts": [
+  "The preparation (items P1 to P24) is outside the repository and not among this brief's sources; every ready answer that leans on one of its items was checked only against the repository.",
+  "PM-F-02's threshold is about 498 groups at Python 3.13.13, by bisection on runner.placed alone, not about 1000; inside run_places a few frames more are already used, so slightly fewer.",
+  "PM-H-01 and PM-F-05: the real binary's spelling of a file under a folder written in another case, and the normalization variant, were not run (the agents used the tests' fake; I used os.walk).",
+  "PM-H-01's and PM-H-02's options (a) and the preparation's P23 run the reserve's generator before the single run; whether that keeps the reserve blind is the owner's (decision 16), and PM-M-07 holds only if one of them runs.",
+  "PM-F-01 is the likeliest finding of the three angles: a `.env` beside any other file of its folder, the root included, suffices; a count before the run is impossible without reading the reserve.",
+  "The three returns were written at ec79864; my worktree is 1fe8ac1, which adds only the four files under docs/method/P9/, so every cited line of code is the same.",
+  "My scratch scripts and their temporary folder are in .chk/ of my worktree, untracked; nothing written elsewhere."
+ ]
+}
