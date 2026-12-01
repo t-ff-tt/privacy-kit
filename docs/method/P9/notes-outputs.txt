@@ -1,6 +1,6 @@
 # P9's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; and 1 to 21 at the green and its acceptance; and 1 to 24 at the CI's steps and the reviewers' launch; and 1 to 25 at the check of each finding's launch; and 1 to 31 at the review's triage, with the reviewers' and the check's measures and the fixes' size; and 1 to 40 at the review fixes' green and their acceptance, with decision 126's estimate; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 22:59:12 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; and 1 to 21 at the green and its acceptance; and 1 to 24 at the CI's steps and the reviewers' launch; and 1 to 25 at the check of each finding's launch; and 1 to 31 at the review's triage, with the reviewers' and the check's measures and the fixes' size; and 1 to 40 at the review fixes' green and their acceptance, with decision 126's estimate; and 1 to 44 after the fixes' commit, with its acceptance's check of the tests and the CI's steps, and the session's points; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 23:20:48 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. start-session-checks.out: P9's start: the session checks with the pinned commit 8b8aeb1 and the freeze file's sha256 b4382247..., gitleaks' binary included: all pass; STATUS, P9's report
 
@@ -857,3 +857,170 @@ Mon Nov 30 22:56:51 -03 2026
 P8's whole list: 2921 s over 933 mutants: 3.13 s a mutant
 tools/mutants.json now: 1023 mutants
 the whole list at that rate: 1023 x 3.13 s = 3203 s, about 53 minutes (estimate)
+
+## 41. acceptance-review-checktests.out: P9's review fixes' acceptance, after their commit ef568e5: tools/check_tests.py from aabba3a, 864 tests before, 950 after; BK8 and UB3 named deleted, renamed at C as the expectation records; AX1 and a door's test changed, each keeping its one assertion; exit 1 by the two renames
+
+Mon Nov 30 22:59:35 -03 2026
+the command (review, checktests): tools/check_tests.py aabba3a ... (2 arguments)
+tests: 864 before, 950 after
+deleted: tests/test_af2_block.py::test_a_baseline_past_its_limit_is_named_as_such
+deleted: tests/test_af2_instrument.py::test_an_ordinary_mutant_s_baseline_passes
+changed: tests/test_af_forms.py::test_the_suite_s_tests_hold_no_generic_except (assertions 1 -> 1, lines 5 -> 7)
+changed: tests/test_af_instrument.py::test_a_door_the_unmutated_case_passes_too_is_no_error (assertions 1 -> 1, lines 2 -> 2)
+checktests exit 1
+the tree still: yes (800b9c0ffc2bf437..., 800b9c0ffc2bf437...)
+Mon Nov 30 22:59:36 -03 2026
+
+## 42. acceptance-review-checktests-fixes.out: P9's review fixes' acceptance, after their commit ef568e5: tools/check_tests.py from the green, 3b2a069: BL11 named deleted, renamed at the review; eight tests changed, each keeping its one assertion; exit 1 by the rename
+
+Mon Nov 30 22:59:36 -03 2026
+the command (review, checktests-fixes): tools/check_tests.py 3b2a069 ... (2 arguments)
+tests: 906 before, 950 after
+changed: tests/test_p9_blind.py::test_a_generator_that_does_not_run_stops_before_the_run (assertions 1 -> 1, lines 4 -> 4)
+changed: tests/test_p9_blind.py::test_every_kind_and_every_class_is_counted (assertions 1 -> 1, lines 15 -> 19)
+changed: tests/test_p9_blind.py::test_the_contract_counts_a_block_that_the_kit_sends_to_review (assertions 1 -> 1, lines 6 -> 7)
+deleted: tests/test_p9_blind.py::test_the_harness_s_sha256_covers_its_nine_files
+changed: tests/test_p9_clock.py::test_a_near_text_is_not_a_clock_time (assertions 1 -> 1, lines 2 -> 2)
+changed: tests/test_p9_clock.py::test_each_form_of_a_clock_time_is_found (assertions 1 -> 1, lines 2 -> 2)
+changed: tests/test_p9_launch.py::test_the_child_s_error_goes_to_its_file_and_its_exit_through (assertions 1 -> 1, lines 8 -> 7)
+changed: tests/test_p9_launch.py::test_the_new_tmpdir_is_gone_after_the_run (assertions 1 -> 1, lines 6 -> 4)
+changed: tests/test_p9_launch.py::test_the_profile_wraps_the_script_with_an_allowed_environment_and_a_new_tmpdir (assertions 1 -> 1, lines 12 -> 12)
+changed: tests/test_p9_values.py::test_a_token_gives_the_run_from_its_prefix (assertions 1 -> 1, lines 5 -> 6)
+checktests-fixes exit 1
+the tree still: yes (800b9c0ffc2bf437..., 800b9c0ffc2bf437...)
+Mon Nov 30 22:59:37 -03 2026
+
+## 43. acceptance-review-cisteps-put.out: P9's review fixes' acceptance: tools/ci_steps.py on ef568e5, the CI's steps in a clone of HEAD: the workflow the expected one; 1,532 passed; the None-check 0 of 1,532; clock_times clean since b22f465; 1,023 mutants, each excerpt once; the kit clean over 132 commits; the identities list's 5 lines left out of the copy
+
+Mon Nov 30 22:59:47 -03 2026
+the command (review, cisteps): tools/ci_steps.py ... (1 arguments)
+ci_steps: the workflow is the expected one, alone in its folder
+Processing ./.
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pytest==9.2.0
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest==9.2.0)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest==9.2.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest==9.2.0)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Building wheels for collected packages: privacy-kit
+  Building wheel for privacy-kit (pyproject.toml): started
+  Building wheel for privacy-kit (pyproject.toml): finished with status 'done'
+  Created wheel for privacy-kit: filename=privacy_kit-0.1.0.dev0-py3-none-any.whl size=37998 sha256=8e124a409dea05b984fc2c1ee945d89f2bb244ce9c45a0cddddc02b61763fdbf
+  Stored in directory: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/pip-ephem-wheel-cache-7u83u9at/wheels/9a/0d/dd/ed79f1fae2699bc3bec1a9015f0ece3729c59e8740b246971e
+Successfully built privacy-kit
+Installing collected packages: pygments, privacy-kit, pluggy, packaging, iniconfig, pytest
+
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 privacy-kit-0.1.0.dev0 pygments-2.21.0 pytest-9.2.0
+kit 0.1.0.dev0
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/tmpr59eo81q/clone
+configfile: pyproject.toml
+testpaths: tests
+collected 1532 items
+
+tests/test_af2_block.py ..........                                       [  0%]
+tests/test_af2_harness.py ...................                            [  1%]
+tests/test_af2_identity.py ...............................               [  3%]
+tests/test_af2_instrument.py .....................                       [  5%]
+tests/test_af2_keys.py ...........................................       [  8%]
+tests/test_af2_product.py ....                                           [  8%]
+tests/test_af2_red.py .........                                          [  8%]
+tests/test_af_build.py ........................                          [ 10%]
+tests/test_af_forms.py ............                                      [ 11%]
+tests/test_af_instrument.py ............................................ [ 14%]
+.                                                                        [ 14%]
+tests/test_af_run.py ..............................................      [ 17%]
+tests/test_ci.py .......                                                 [ 17%]
+tests/test_citations.py ................................................ [ 20%]
+.........                                                                [ 21%]
+tests/test_clean.py ......                                               [ 21%]
+tests/test_cli.py ..........................                             [ 23%]
+tests/test_commit.py ...................                                 [ 24%]
+tests/test_corpus.py ................................................... [ 28%]
+...                                                                      [ 28%]
+tests/test_counts.py ........                                            [ 28%]
+tests/test_digits.py ........                                            [ 29%]
+tests/test_engine.py ......................                              [ 30%]
+tests/test_errors.py ......................                              [ 32%]
+tests/test_exceptions.py .....................                           [ 33%]
+tests/test_freeze.py ......                                              [ 33%]
+tests/test_git_view.py ....                                              [ 34%]
+tests/test_history.py .............................................      [ 37%]
+tests/test_identities.py ............................................... [ 40%]
+..                                                                       [ 40%]
+tests/test_install.py ................................................   [ 43%]
+tests/test_lists.py ...........                                          [ 44%]
+tests/test_masked.py ....                                                [ 44%]
+tests/test_no_red.py ......                                              [ 44%]
+tests/test_own_config.py .....                                           [ 45%]
+tests/test_p8_amendments.py ...                                          [ 45%]
+tests/test_p8_corpus.py .......                                          [ 45%]
+tests/test_p8_gitleaks.py .....................................          [ 48%]
+tests/test_p8_runner.py .........                                        [ 48%]
+tests/test_p8_start_race.py ...                                          [ 49%]
+tests/test_p8_url.py .......                                             [ 49%]
+tests/test_p9_blind.py ........................                          [ 51%]
+tests/test_p9_clock.py .........................................         [ 53%]
+tests/test_p9_excerpts.py ....                                           [ 53%]
+tests/test_p9_gitleaks.py ............                                   [ 54%]
+tests/test_p9_isolation.py ..                                            [ 54%]
+tests/test_p9_launch.py .................                                [ 56%]
+tests/test_p9_probes.py .......                                          [ 56%]
+tests/test_p9_values.py .............................                    [ 58%]
+tests/test_personal.py ................................................. [ 61%]
+........................................................................ [ 66%]
+........................................................................ [ 70%]
+.........                                                                [ 71%]
+tests/test_planted.py ...........                                        [ 72%]
+tests/test_proof.py ..                                                   [ 72%]
+tests/test_push.py ..................................................    [ 75%]
+tests/test_reader.py ................................................... [ 78%]
+......                                                                   [ 79%]
+tests/test_rules.py .................................................... [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+..................                                                       [ 93%]
+tests/test_runner.py ..............                                      [ 94%]
+tests/test_terms.py .................................................... [ 97%]
+......                                                                   [ 98%]
+tests/test_timing.py .........                                           [ 98%]
+tests/test_tools.py .....................                                [100%]
+
+======================= 1532 passed in 633.80s (0:10:33) =======================
+functions rewritten: 360; tests run: 1532; tests still passing: 0
+clock_times: no clock time typed in a line added since b22f465
+excerpts: 1023 mutants, each occurs once
+kit: exceptions: 0
+kit: identities: 5
+kit: clean: 132 commits, 1119 files, 0 tags, 3 names
+ci_steps: tools/ci.sh passed
+
+[notice] A new release of pip is available: 26.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+kit: private terms: off: --no-private-terms
+cisteps exit 0
+the tree still: yes (800b9c0ffc2bf437..., 800b9c0ffc2bf437...)
+Mon Nov 30 23:11:36 -03 2026
+(the identities list's lines, 5, left out of this copy, as at the first acceptance)
+
+## 44. usage-points-p9-s1.out: P9's first session's points of the week, as information (decision 63): from the owner's /usage at its opening and at its close, before the week turned: 8 points of the week for all models and 8 of the Fable week; its tokens are counted at the next session's opening
+
+week (all models): 44% at the opening, 52% at the close: 8 points of the week
+week (Fable): 10% at the opening, 18% at the close: 8 points of the week
+the window at the close: 3% (it turned during the session; a window's points are not summed)
