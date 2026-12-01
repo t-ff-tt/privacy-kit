@@ -15,7 +15,7 @@
 ## The next step
 
 1. **P10**, by 2026-12-05 (decisions 71 and 111; PLAN.md, 3, its row and its items): the README by its reader and its result, its blind numbers from P9's run as counts, with what the measure leaves out ([method/P9/report.md](method/P9/report.md), its result); the reserve into the repository through the gate, its sha256 matching decision 16's (PLAN.md, 4.1); the hooks active in the portfolio's repositories.
-3. **The open items**, each with the trigger and the proposed fix:
+2. **The open items**, each with the trigger and the proposed fix:
    - **The marks' removal** (decision 50): done at P7, the pre-push's mark out, PM21 its test that the hook blocks with no rule; checked at P9's freeze: none left ([method/P9/notes-outputs.txt](method/P9/notes-outputs.txt), 60).
    - **A checker's estimate** (decision 34, its note of 2026-11-25): the line by the bytes its brief lists times the median of the checkers' measured ratios; the blind reviewer's stays the line, which P6's reviewer, the first on Fable 5.2, passed at 1.10 times its top, and P7's at 1.12 (decision 34, its note of 2026-11-28); P7's session checker used 0.97 times its own ([method/P7/checker-launch.txt](method/P7/checker-launch.txt)), AF's 0.83 ([method/AF/checker-launch.txt](method/AF/checker-launch.txt)), AF2's 1.02 ([method/AF2/checker-launch.txt](method/AF2/checker-launch.txt)), and P8's 1.10 ([method/P8/checker-launch.txt](method/P8/checker-launch.txt)).
    - **The pin at each close** (decision 48): P8 changed `src/` (the URL rule and the glued phone), and its close pinned `8b8aeb1`, the close's commit, keeping `3e9efdf`'s wheel ([method/P8/notes-outputs.txt](method/P8/notes-outputs.txt), 72 and 73).

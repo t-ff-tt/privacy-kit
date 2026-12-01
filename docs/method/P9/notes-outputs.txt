@@ -1,6 +1,6 @@
 # P9's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; and 1 to 21 at the green and its acceptance; and 1 to 24 at the CI's steps and the reviewers' launch; and 1 to 25 at the check of each finding's launch; and 1 to 31 at the review's triage, with the reviewers' and the check's measures and the fixes' size; and 1 to 40 at the review fixes' green and their acceptance, with decision 126's estimate; and 1 to 44 after the fixes' commit, with its acceptance's check of the tests and the CI's steps, and the session's points; and, on 2026-12-01, at P9's second session, 1 to 120 at P9's close: the second session's start, the hostile rehearsal's preview, the freeze, its whole list and its sha256, the pre-mortem and its fixes, the official rehearsals, the push, the CI's red and the disk-aware tests, the blind reserve's single run and its result, and the divergence proof; and 1 to 132 at the close's mechanical part: the size, the agents' worktrees, the run's table by type, the projection of P10, the mechanical checks and the review record's tables; these keep their numbers. The clock at this bring, by bring.py's `date`: Tue Dec  1 15:15:20 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; and 1 to 21 at the green and its acceptance; and 1 to 24 at the CI's steps and the reviewers' launch; and 1 to 25 at the check of each finding's launch; and 1 to 31 at the review's triage, with the reviewers' and the check's measures and the fixes' size; and 1 to 40 at the review fixes' green and their acceptance, with decision 126's estimate; and 1 to 44 after the fixes' commit, with its acceptance's check of the tests and the CI's steps, and the session's points; and, on 2026-12-01, at P9's second session, 1 to 120 at P9's close: the second session's start, the hostile rehearsal's preview, the freeze, its whole list and its sha256, the pre-mortem and its fixes, the official rehearsals, the push, the CI's red and the disk-aware tests, the blind reserve's single run and its result, and the divergence proof; and 1 to 132 at the close's mechanical part: the size, the agents' worktrees, the run's table by type, the projection of P10, the mechanical checks and the review record's tables; and 1 to 140 at the session checker's block: the copy's root for an e-mail, the checker's return, its citations, the counts made again for its findings and the checks after its answers; these keep their numbers. The clock at this bring, by bring.py's `date`: Tue Dec  1 17:08:19 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. start-session-checks.out: P9's start: the session checks with the pinned commit 8b8aeb1 and the freeze file's sha256 b4382247..., gitleaks' binary included: all pass; STATUS, P9's report
 
@@ -5409,3 +5409,63 @@ The review: 40 findings, 12 blocking, {'yes': 39, 'partly': 1}; rows 23; not fou
 | PM-M-13 | none | yes 1 |
 
 The pre-mortem: 33 findings, 3 blocking, {'yes': 28, 'partly': 5}; rows 14
+
+## 133. rehearsal-outbox-put-p9.out: P9's close, the owner's root for an e-mail in a copy (the family's fourth time): outbox_put.py leaves out the identities list's lines and writes every other e-mail [email]; its rehearsal on a fabricated output: 5 identities lines left out, 1 e-mail written [email], an action's pin and a bare at-sign kept, every other line equal, the throwaway step's folder removed; the kit's pre-commit stays the last gate; P9's report
+
+fabricated.out: labels G to T 0; identities lines left out 5; e-mails written [email] 1; masked nothing; home paths left 0
+exit 0: yes
+5 identities lines left out: yes
+1 e-mail written [email]: yes
+every other line equal: yes
+the throwaway step's folder removed: yes
+
+## 134. extract-session-checker-p9.out: P9's session checker (Sonnet 5.5, high, read only, at 4f2267b): its return extracted word for word from its transcript, 3 findings (2 medium, 1 low), 8 doubts; 281,618 tokens by its notice, 0.99 times its estimate's top, under the stop's 426,639 (decision 125: an alert read after the round); 2.23 dollars weighted; one call naming the machine folder, a grep -c of the diff's added lines for its path (the leak read), no read of it; no Bash command writing a file; P9's report and the checker's record
+
+the session checker: findings 3 (medium, low, medium), doubts 8, checked 6; tool calls 60; transcript raw 10,764,425 tokens, 59 messages, weighted 2.23 dollars; notice 281,618 tokens against the estimate's top 284,426: 0.99 times; past the stop's 426,639: no
+calls naming the machine folder: 1; iCloud Drive: 0; the transcripts' folder: 0; Bash commands with a redirection into a file: 0; tools other than Bash, Read, Grep and Glob: 0
+
+## 135. session-p9-checker-citations.out: P9's session checker's 3 citations by tools/citations.py, letter by letter at their lines: 3 ok, 0 failed; the checker's record
+
+#1 (repository): ok
+#2 (repository): ok
+#3 (repository): ok
+citations: 3; ok: 3; failed: 0
+
+## 136. triage-counts-p9.out: The session checker's S-03: decisions 123 and 124's counts made again by script at the triage's commit, 1504864: 82 section titles added since b22f465, none with a clock time (decision 124 wrote 94); a time followed by a colon in 12 lines of docs/'s Markdown, all older records, and in 0 of the 743 lines added since b22f465, which decision 110's check reads; an h followed by min or m in 0 and 0; decisions 123 and 124, their notes; the checker's record
+
+at 1504864: section titles added since b22f465: 82; holding a clock time (HH:MM): 0
+at 1504864: docs/'s Markdown files 100; lines holding a time followed by a colon: 12
+at 1504864: docs/'s Markdown files 100; lines holding an h followed by min or m: 0
+at 1504864: lines added to docs/'s Markdown since b22f465 (what decision 110's check reads): 743; holding a time followed by a colon: 0
+at 1504864: lines added to docs/'s Markdown since b22f465 (what decision 110's check reads): 743; holding an h followed by min or m: 0
+
+## 137. triage-counts-p9-2.out: The session checker's S-03, decision 123's third count (the owner's recount): at 1504864, docs/'s Markdown lines in the hours-and-minutes form with an h: 1, PLAN.md's, with neither min nor m, decision 110's own form, none in decision 123's; decision 123's note
+
+at 1504864: docs/'s Markdown lines in the hours-and-minutes form with an h: 1; followed by min or m (decision 123's form): 0; with neither (decision 110's own): 1
+   docs/PLAN.md, line 306: with neither
+
+## 138. red9-functions-p9.out: The session checker's fifth doubt: red.txt's section 9, 49 FAILED lines in 41 distinct test functions, 8 parametrized failures beyond one a function; its summary 49 failed, 83 passed; P9's report
+
+red.txt, section 9: FAILED lines 49; distinct test functions 41; parametrized failures beyond one a function 8
+its summary line: ['49 failed, 83 passed in 16.09s']
+
+## 139. p9-close-checks-after-checker.out: P9's close after the session checker's answers: the mechanical checks again, 0 problems, 97 new mutants each named; no clock time typed (the kit's check and the notes' copy, 1,088 prose lines since aabba3a); no amendment with a time; the phrase detector 15 sentences; P9's report
+
+mutants: 933 at P9's start, 1025 now, 97 new; new but named in neither the expectation nor the report: 0; cases not defined, of the whole list: 0
+problems: 0
+checks exit 0
+clock_times: no clock time typed in a line added since b22f465
+new prose lines since aabba3a read: 1088; with a clock time: 0
+amendments: none with a time, from P8 on
+phrases: 15 sentences with a number, a script's or the notes' phrase, and no file cited (a partial detector)
+
+## 140. p9-close-phrases-3-read.out: P9's close, the phrase detector's 15 sentences after the checker's answers read: the 10 read before, their lines moved, and 5 new, each citing its output by a section's number; 0 left without a source; P9's report
+
+P9's close, the phrase detector after the session checker's answers (p9-close-phrases-3.out): 15 sentences, the 10 read before,
+their lines moved by the notes added under decisions 114, 121 and 123, and 5 new, each read:
+- DECISIONS.md 922 (the note under decision 123): it quotes the why's old claim; its next sentence cites notes-outputs 136 and 137: cited.
+- report.md 83, twice (the close's paragraph): the worktrees' 45 files cite 122 to 124, the outbox copy's root 133, by the
+  report's own convention, a section's number: cited.
+- report.md 85 (the session checker's paragraph): 136 and 137, by number: cited.
+- briefs/session-p9-checker.md 15: 125 and 132, by number: cited.
+0 left with a number from a script and no source.

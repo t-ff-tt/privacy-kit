@@ -1,0 +1,70 @@
+{
+ "checked": [
+  "docs/method/briefs/session-p9-checker.md (whole)",
+  "git log aabba3a..HEAD (28 commits) and the brief's diff aabba3a..HEAD with its exclusions (43 files, 355,650 bytes): DECISIONS.md whole diff (decisions 113 to 130 and all notes of 2026-12-01), GLOSSARY, PLAN, START-HERE, STATUS, own-data-refusals, P8/report.md, P8/notes-outputs.txt additions (83 to 87), P9/report.md, P9/review.md, expectations/P9.md (whole); evaluation/blind.py, launch.py, probes_step.py, generator_child.py and gitleaks.py diffs, the sandbox files and probes, tools/clock_times.py, excerpts.py, broad_except.py, ci.sh, mutants.py diffs, the renamed-test diffs; tests/test_p9_blind.py (first 330 lines), test_p9_isolation.py, test_p9_clock.py (first 60 lines), test_p9_gitleaks.py (GS8 to GS13), test_p9_excerpts.py (names)",
+  "docs/method/P9/notes-outputs.txt: all section titles 1 to 132 by grep, and the bodies of 5, 6, 7, 26 to 32, 35, 44, 45, 60, 114 to 132 (less killed/progress lines); docs/method/P9/red.txt by the brief's grep, plus sed of sections 10 to 13; premortem-check.json by grep -n of PM-H-01, PM-F-01, PM-F-02, PM-F-05 and its roots; findings-check.json roots (11 ids groups)",
+  "Numbers checked equal to an output: result table by type (all 15 rows, kinds and the 372 total) and gitleaks table (0/11, 9/9, 11/14, 0/10) against section 115 and 125; no-needle counts 17/12/18/13 reconcile with section 115's rows; reviewers' 689,379 tokens, 346,138 tops, 21.22 dollars, 1.99, 1.77 median (26 to 30); checker 208,501, 2.92 dollars, 59 of 59 (28); pre-mortem 33 findings, 3 blocking, 28 real, 5 partly, 32.91 dollars, 1.29 (73 to 77, 132); 24.14 and 92.96 dollars, 68.82, 897,880 (44, 45); size 2,566 / 2,504 / 1,065 / 122 and 60 left / 1,572 (21, 35); mutant counts 933, 970, 1,023, 1,025, 53+7, 44 table rows, 35 table rows, 46+7=53 (33, 34, 90, 92, expectation tables); freeze 1,022 of 1,023 and 1 of 1 (63 to 65); last list 1,025 of 1,025, 51.9 and 51.5 minutes (63, 92); sha256 prefixes 3be84f67, 199fdf5a, 6e15165b (66, 93); CI 3 failed and 1,532 passed, 1,535 in each job on 40cbbfb (104, 112, 113); 45 untracked files (6+16+19+1+3) and the 36-character draft difference (122, 123); P10 projection 1.0 to 4.5 sessions, 1 of 4 readings past (126); P8's close tokens and dollars (86, 87); decision 113's 380/4/34/342/275/67/45/33/12 and 41/10/16, 2.00 lines, 3.13 s (5, 6); review.md's two tables sum to 40 findings (12 blocking, 39 real, 1 partly) and 33 findings (3 blocking, 28 real, 5 partly) and agree with the check JSON for PM-H-01, PM-F-01, PM-F-02, PM-F-05",
+  "Records against the code: launcher environment allow-list, exit codes 3/4/5 and 128+n, counted only from the run of the places on, the stop 'the generator: no case' not counted, the read-back as_written in reserve_measured with write/placed/scan untouched, glossary's claim about the word baseline (git grep), AX1 and APART, CI3 commands, tools/excerpts empty-list failure; bf389ae..40cbbfb changed only tests/test_p9_gitleaks.py and docs (report line 7 holds)",
+  "Leak read on the diff (counts by kind, added lines): absolute path with a user name 0; e-mail address 0 (11 hits were test decorators); private-key header 3, all fabricated test fixtures built at run time; token-prefix literal 2, both the rule's own constants; CPF, CNPJ, bare 11 digits and phone shapes 0; career words 0; owner-account or own-project or planning-folder names 0; clock times typed in added Markdown 0; the reserve's default path in home-relative form only (as already in the repository); no case, id, value or seed of the blind reserve found in the diff"
+ ],
+ "findings": [
+  {
+   "id": "S-01",
+   "severity": "medium",
+   "text_excerpt": "12 blocking by their angle's model, in 11 roots",
+   "source": "docs/method/P9/notes-outputs.txt, sections 28 and 29, and docs/method/P9/report.md, line 70",
+   "source_excerpt": "its return: 40 verdicts, real 39 and partly 1 (I-02); severity blocks 12 and list 28 (H-10 raised to blocks, C-03 lowered to list); 11 roots; touches a frozen file 0",
+   "problem": "Decision 121's title and P9's report (line 70) say the 12 blocking findings are in nine roots; the same decision's 'The why' says they are in 11 roots and cites section 28. Section 28's 11 roots are the check's roots over all 40 verdicts (blocking and list); section 29 lists nine roots labelled 'blocks' (R1, R3, R4, R5, R7, C-R1, C-R2, C-04, H-03) and review.md's table groups the 12 blocking in nine rows. So the 11 is not the number for the blocking twelve, and decision 121 contradicts its own title and the report.",
+   "new_text": "12 blocking by their angle's model, in nine roots (the check's 11 roots hold the list's findings too)",
+   "file": "docs/DECISIONS.md",
+   "citation": {
+    "type": "repository",
+    "file": "docs/DECISIONS.md",
+    "line": 902,
+    "excerpt": "12 blocking by their angle's model, in 11 roots"
+   }
+  },
+  {
+   "id": "S-02",
+   "severity": "low",
+   "text_excerpt": "the review tool's pass (decision 117) gave 5, three the reviewers' own and two new",
+   "source": "docs/method/P9/review.md, line 43",
+   "source_excerpt": "One joins the list's C-15: decision 110's check needs its base commit in the clone's history, which a clone without it lacks, the step then failing closed (fixed with C-15, the base by its whole id and Git's failure in one line). One is its own:",
+   "problem": "Decision 121 says the tool's five were three the reviewers' own and two new. The review record, which triages the same five, says three are the reviewers' own, one joins C-15 (a reviewer's finding, 'fixed with C-15') and only one is its own (the no-needle cases). So by the review record 4 are the reviewers' and 1 is new, unless 'joins' means something other than 'the same finding'; the two records give different splits.",
+   "new_text": "the review tool's pass (decision 117) gave 5, three the reviewers' own, one the same as the cleanup's C-15 and one new",
+   "file": "docs/DECISIONS.md",
+   "citation": {
+    "type": "repository",
+    "file": "docs/DECISIONS.md",
+    "line": 902,
+    "excerpt": "the review tool's pass (decision 117) gave 5, three the reviewers' own and two new"
+   }
+  },
+  {
+   "id": "S-03",
+   "severity": "medium",
+   "text_excerpt": "typed at each put, 94 since the base and none with a time today",
+   "source": "docs/method/P9/notes-outputs.txt (no section gives it; grep of 'titles' and of 94 outside pytest progress finds none)",
+   "source_excerpt": "to be validated: no recorded output gives the count of 94 section titles since the base, nor decision 123's '0 lines hold each' form in docs/'s Markdown",
+   "problem": "Two numbers written in decisions 123 and 124 have no recorded output in P9's or P8's notes-outputs (the brief's rule: a number that no output gives is a finding): decision 124's '94 since the base and none with a time today' (line 922) and decision 123's '0 lines hold each in docs/'s Markdown today' (line 917). Either they come from a session script whose output was left out of the outbox, or they are unsourced. Marked to be validated: I could not see the session notes.",
+   "new_text": "to be validated: either bring the script's output into the outbox and cite its section, or write the sentence without the count (decision 124: 'a section's title, `## N. name: what it gives`, is typed at each put, and none has a time today' with the output's number cited)",
+   "file": "docs/DECISIONS.md",
+   "citation": {
+    "type": "repository",
+    "file": "docs/DECISIONS.md",
+    "line": 922,
+    "excerpt": "typed at each put, 94 since the base and none with a time today"
+   }
+  }
+ ],
+ "doubts": [
+  "Decision 119 says 'Today no `os.open` stands in `tests/`, `tools/` or `evaluation/`' (DECISIONS.md line 888), while output 60 gives 'os.open( 1' at aabba3a in those folders; it explains the one as a mutant's replacement text in tools/mutants.json (data, not code). True for code, but the sentence has no output behind it and the count is 1, not 0. Wording; not blocking.",
+  "P9's report, line 37, says the divergence proof 'ran through the same day script'; output 117 says it ran by 'run_p9.py's copy with the target proof alone added' (run_p9_proof.py). The result's scope sentence says slightly more than the output; the proof still holds on the frozen harness (sha256s checked, reserve untouched). Wording.",
+  "Decision 114 describes a token's needle as 'the longest run of a token's characters on the line'; the code and decision 121 (H-03) use the run that starts with a prefix and whose rest fits the prefix's body. Decision 114 carries no dated note about the change (decision 121 lists it). Not a contradiction of the result; the older text reads stale.",
+  "STATUS.md, 'The next step' list numbers its items 1 and 3 (item 2 left out when P9's step was removed). Wording.",
+  "red.txt section 9 ends '49 failed, 83 passed' while output 32 and the report say '41 tests failed' (distinct tests against pytest's parametrized failures, by the notes' script). I did not count by hand; the two numbers are different units, but no record says so.",
+  "counts.json holds the reserve's seed as an integer (blind.py, line 250), while the expectation (D4, result) says 'No value, no path and no message in any of them'; the seed stays outside the repository and the records give its form only, so no leak in the diff. Wording of the model.",
+  "Decision 128's text is the owner's first answer (three fixes); its revision is a dated note below it, as AGENTS.md section 5 asks. A reader of only the head sees three code fixes (H-01, F-01, F-02), while the note and the code say H-01 alone. Consistent, but easy to misread.",
+  "I did not read test_p9_launch.py, test_p9_probes.py, test_p9_values.py, the second half of test_p9_blind.py and of test_p9_clock.py line by line (the suite, the mutants and the CI cover them; the leak greps over the whole diff found nothing). The ceiling of 40 minutes was not reached (started 16:34, last date 16:40)."
+ ]
+}

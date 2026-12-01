@@ -25,3 +25,16 @@ session-p8-checker.md: 238,206 tokens used, against an estimate's top of 217,255
 checkers: 14; the median of their ratios: 1.085
 a brief of 652,168 bytes: by the line, 257,650 to 262,150 tokens; times the median, 279,544 to 284,426 tokens; the stop rule, 1.5 times that top: 426,639 tokens
 in dollars, by P8's session checker as measured (1.83 dollars over 238,206 tokens, Sonnet 5.5): 2.15 to 2.19 dollars (estimate); the stop: 3.28
+
+## The brief: docs/method/briefs/session-p9-checker.md, sha256 16af1ada00976b326a16bb378e4e66ab686225f687f69ccc7b1376ea946ac3a5, 7,704 bytes, at 4f2267b; every path and decision it cites checked by the session notes' brief_paths_session_p9.py, no placeholder and no clock time typed in it: 0 problems
+
+## The owner's /usage before it: the window 7%, the week (all models) 10%, the Fable week 11%
+
+## The stop (decision 125, its stop rule; the owner's precision at this launch): a command in the background that ends at 40 minutes wakes the session, so the 40 minutes are a stop, the agent stopped then if it still runs; nothing watches its tokens during the round, so the 426,639 tokens are an alert read after it, not a stop
+
+## The launch: one agent, Sonnet 5.5, effort high, passed explicitly; read only, in the repository at 4f2267b; in the background
+
+## Its return, after it (the session notes' extract_session_checker_p9.py, by its transcript)
+the session checker: findings 3 (medium, low, medium), doubts 8, checked 6; tool calls 60; transcript raw 10,764,425 tokens, 59 messages, weighted 2.23 dollars; notice 281,618 tokens against the estimate's top 284,426: 0.99 times; past the stop's 426,639: no
+calls naming the machine folder: 1; iCloud Drive: 0; the transcripts' folder: 0; Bash commands with a redirection into a file: 0; tools other than Bash, Read, Grep and Glob: 0
+citations: 3; ok: 3; failed: 0
