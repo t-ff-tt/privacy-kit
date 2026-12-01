@@ -1,6 +1,6 @@
 # P9's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; and 1 to 21 at the green and its acceptance; and 1 to 24 at the CI's steps and the reviewers' launch; and 1 to 25 at the check of each finding's launch; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 20:41:26 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; and 1 to 21 at the green and its acceptance; and 1 to 24 at the CI's steps and the reviewers' launch; and 1 to 25 at the check of each finding's launch; and 1 to 31 at the review's triage, with the reviewers' and the check's measures and the fixes' size; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 21:45:51 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. start-session-checks.out: P9's start: the session checks with the pinned commit 8b8aeb1 and the freeze file's sha256 b4382247..., gitleaks' binary included: all pass; STATUS, P9's report
 
@@ -631,3 +631,60 @@ in all: 244,798 bytes
 checkers: 14; the median of their ratios: 1.085
 a brief of 244,798 bytes: by the line, 135,439 to 139,939 tokens; times the median, 146,948 to 151,831 tokens; the stop rule, 1.5 times that top: 227,746 tokens
 in dollars, at P8's checker's mix and Opus 5.5's prices (twice Sonnet 5.5's): 2.26 to 2.33 (estimate); the stop, 1.5 times the top: 227,746 tokens, 3.50 dollars
+
+## 26. extract-returns-p9.out: P9's review: the three returns extracted word for word from their transcripts (harness 14 findings, 6 blocks; cleanup 15, 4; isolation 11, 2), each transcript's tokens and dollars; the 40 citations checked by tools/citations.py, 40 ok; P9's report
+
+harness: findings 14, blocks 6, doubts 11; transcript raw 5,834,480 tokens, 35 messages, weighted 8.29 dollars
+cleanup: findings 15, blocks 4, doubts 9; transcript raw 6,387,198 tokens, 42 messages, weighted 6.87 dollars
+isolation: findings 11, blocks 2, doubts 12; transcript raw 5,894,830 tokens, 49 messages, weighted 6.06 dollars
+
+## 27. reviewers-measured-p9.out: P9's review: the three reviewers against their line: 2.22, 1.77 and 2.03 times their tops, each past 1.5 times; together 689,379 tokens, 1.99 times, 21.22 dollars; the owner's block; P9's report
+
+harness: 261,389 tokens by its notice, against its line's top 117,988: 2.22 times; past 1.5 times: yes; 8.29 dollars by its transcript
+cleanup: 233,846 tokens by its notice, against its line's top 132,335: 1.77 times; past 1.5 times: yes; 6.87 dollars by its transcript
+isolation: 194,144 tokens by its notice, against its line's top 95,815: 2.03 times; past 1.5 times: yes; 6.06 dollars by its transcript
+the three: 689,379 tokens, against the tops' sum 346,138: 1.99 times; 21.22 dollars
+
+## 28. checker-measured-p9.out: P9's review: the check of each finding, measured (208,501 tokens, 1.37 times its top, 2.92 dollars) and its return counted (40 verdicts, 12 blocks, 11 roots, 0 frozen files touched, 59 of 59 citations); the owner's block; P9's report
+
+the check of each finding (decision 116): its task's notice 208,501 tokens, against its estimate's top 151,831: 1.37 times, within the stop of 1.5 times (227,746); 2.92 dollars by its transcript
+its return: 40 verdicts, real 39 and partly 1 (I-02); severity blocks 12 and list 28 (H-10 raised to blocks, C-03 lowered to list); 11 roots; touches a frozen file 0; its 59 citations by tools/citations.py, 59 ok
+
+## 29. fix-size-p9.out: P9's triage: the fixes' size by root, an estimate before any fix: the blocking roots 471 lines, the list's cheap items 216, P9 from 1,572 to about 2,259 against the ceiling 2,626; decision 121
+
+R1 the result's folder (H-01 I-01 I-07 I-08): code 27, tests 45, mutants 3 (6 lines): 78 lines; blocks
+R3 a reserve-side verdict, by rule and kind, asserted (H-04 H-05 H-10): code 30, tests 50, mutants 4 (8 lines): 88 lines; blocks
+R4 one case's exception its own on gitleaks' side (H-02 H-14): code 12, tests 20, mutants 1 (2 lines): 34 lines; blocks
+R5 the run's files hashed by what it imports; the freeze; R's table at launch (H-06 I-09): code 25, tests 35, mutants 3 (6 lines): 66 lines; blocks
+R7 the launcher's signals and its removal checked (I-02 I-03): code 25, tests 40, mutants 2 (4 lines): 69 lines; blocks
+C-R1 the clock's right edge takes a colon (C-01 C-06): code 2, tests 20, mutants 4 (8 lines): 30 lines; blocks
+C-R2 the clock's reader by -z paths and fixed options (C-02 C-05 C-09): code 30, tests 30, mutants 3 (6 lines): 66 lines; blocks
+C-04 a line committed after the base (C-04): code 0, tests 8, mutants 1 (2 lines): 10 lines; blocks
+H-03 a token needle by its body's shape (H-03): code 20, tests 8, mutants 1 (2 lines): 30 lines; blocks
+R2 the exit codes: a usage error 4, a signal said (H-09 I-06): code 14, tests 20, mutants 2 (4 lines): 38 lines; list
+R8 what leaves the run by its form (H-08 I-11): code 15, tests 25, mutants 2 (4 lines): 44 lines; list
+R6 the missing cases (H-11 I-05): code 0, tests 50, mutants 5 (10 lines): 60 lines; list
+cheap list items: C-03, H-07, H-12, H-13, C-12, C-15, I-04 dropped, docstrings of C-07, C-08, C-10, C-11 (C-03 H-07 H-12 H-13 C-12 C-15 I-04 C-07 C-08 C-10 C-11): code 30, tests 32, mutants 6 (12 lines): 74 lines; list
+the blocking roots: 471 lines; the list's: 216 lines; both: 687 lines (estimates)
+P9 at the green 1,572 + the blocking roots 471 = 2,043; + the list's too = 2,259; decision 120's ceiling 2,626
+
+## 30. reviewer-ratio-p9.out: Decision 125: the blind reviewers' ratios over their line's top (P6 1.10, P7 1.12, P9 2.22, 1.77 and 2.03) and their median, 1.77; decision 125
+
+the reviewers' ratios: P6 1.1, P7 1.12, P9 2.22, 1.77, 2.03; their median, of 5: 1.77
+
+## 31. fix-size-table-p9.out: P9's review's fixes, the expectation's section: their size by root, the mutants from the section's own table, I-10 added: an estimate before any fix, within decision 120's ceiling; P9's expectation, the review's fixes
+
+R1: code 27, tests 45
+R3 and decision 122: code 35, tests 60
+R4: code 12, tests 20
+R5: code 30, tests 40
+R7: code 25, tests 40
+C-R1, C-R2, C-03, C-04, C-15 and decision 124: code 40, tests 70
+H-03 and H-12: code 22, tests 12
+R2: code 14, tests 20
+R8 and I-11: code 15, tests 25
+R6 (the missing cases): code 0, tests 50
+H-07, H-13, C-12, the docstrings: code 25, tests 30
+I-10, the probes' step: code 70, tests 70
+the section's table: 44 mutants, 88 lines
+the review's fixes: 885 lines (estimate); P9 at the green 1,572 + 885 = 2,457; the ceiling 2,626
