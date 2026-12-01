@@ -1,0 +1,218 @@
+{
+ "angle": "harness",
+ "head": "ec79864e74f7c3b198261bf3ee36696c201cd242",
+ "read_whole": [
+  {
+   "file": "evaluation/blind.py",
+   "lines": 261
+  },
+  {
+   "file": "evaluation/reader.py",
+   "lines": 343
+  },
+  {
+   "file": "evaluation/runner.py",
+   "lines": 331
+  },
+  {
+   "file": "evaluation/gitleaks.py",
+   "lines": 408
+  },
+  {
+   "file": "evaluation/generator_child.py",
+   "lines": 33
+  },
+  {
+   "file": "evaluation/launch.py",
+   "lines": 137
+  }
+ ],
+ "findings": [
+  {
+   "id": "PM-H-01",
+   "kind": "inconclusive",
+   "severity": "blocks",
+   "how": "One case of the reserve can take the whole of gitleaks' side, with no stop. (1) A case of one of the four content rules holds two files in folders whose names differ only in case; the reader compares whole paths by casefold (evaluation/reader.py, line 142), so the case passes the interface, Git's plumbing records both names, and the kit measures it as expected. (2) `reserve_measured` writes the case's files under one folder (evaluation/gitleaks.py, lines 392 to 395); this disk ignores case, so both files land in the folder made first, with no error, and the case is kept. (3) The map `where` holds each name as the case gave it; gitleaks walks the folder and reports the name on the disk (in the probe every file carries a canary, so every file is reported). (4) `placed` finds that name in no entry and raises `Failed`, which `reserve_measured` returns as the side's failure: no verdict for any case of the four rules, `both` empty, `blind: done`, exit 0. Folders that differ only in Unicode normalization follow the same path. The preview's HR3 is another form (a file and a folder): there the write fails and the case is its own. Run by script, on fabricated cases beside a good one, with the tests' fake gitleaks, which lists the folder as a walker does: through `reserve_measured`, and through the whole `blind.main` with the kit itself: the kit as expected on every case, gitleaks `failed: a finding not read back`; the control with two folders of different names gave two verdicts.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/gitleaks.py",
+    "line": 257,
+    "excerpt": "if name not in where or not isinstance(finding.get(\"StartLine\"), int):"
+   },
+   "ready_answer": "Before the run, the owner chooses, the cheapest that keeps the promise first: (a) a count from outside, with no change to the frozen harness, as the preparation's item P23 does with the self-check: a script of the session notes, under R's profile, builds the cases and prints one number, the cases of the four content rules with two paths whose folders differ only in case or in normalization; 0 closes the finding; (b) with a count above 0, or if no look from outside is wanted: the fix, red first (such a case its own `not measured: file` on gitleaks' side alone, as decision 121's R4 gives the other file errors), which changes code outside docs/, so decision 98's one more whole list and the freeze again (decision 126's ready answer); (c) accepted in writing: should the run give gitleaks `failed: a finding not read back`, the kit's counts hold (decision 84, (5)), there is no repetition, since it is no stop, and gitleaks' side comes only from a reread marked \"after seeing the reserve\". During the run: nothing to do.",
+   "who_decides": "owner",
+   "rung": "script run",
+   "new": "yes"
+  },
+  {
+   "id": "PM-H-02",
+   "kind": "inconclusive",
+   "severity": "list",
+   "how": "A divergent case whose id does not fit the result's form leaves the run with no name at all. `shown_id` gives such an id `#<position>`, and `score` passes as the position the length of the divergences' list so far, not the case's place in the reserve: the first such divergence is `#0`, the second `#1`, each equal to its own index in divergences.json. The form is words of small letters and digits with no run of five digits, at most 64 characters (evaluation/blind.py, lines 35 and 134); the reserve's brief fixes no form for an id, so a capital, a dot, a slash or five digits in the ids would name every divergence so. The owner's reason for each divergence (PLAN.md, 4.1) then cannot be written from the result: only its rule, kind and class are known. Run by script, through the whole `blind.main`: two divergent cases with a capital and a dot in their ids came out `#0` and `#1`, the reserve's second and third cases.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 127,
+    "excerpt": "divergent.append({\"id\": shown_id(case[\"id\"], len(divergent))"
+   },
+   "ready_answer": "Before the run, the owner chooses: (a) a count from outside that reads the ids alone, with no build: how many of `cases()` do not fit the form; 0 closes it; (b) accepted in writing: after the run, the reasons of the divergences shown as `#n` come from a reread of the kit on the reserve, marked \"after seeing the reserve\", the number unchanged (the README's number is the first run's); (c) the fix, the case's place in the reserve's order as its position, red first, with decision 98's whole list and the freeze again. During the run: nothing.",
+   "who_decides": "owner",
+   "rung": "script run",
+   "new": "yes"
+  },
+  {
+   "id": "PM-H-03",
+   "kind": "inconclusive",
+   "severity": "list",
+   "how": "On gitleaks' side, `missed` cannot be read for what P8's criterion says. `against` returns `missed` with `elsewhere`, the count of gitleaks' findings in the case at another line (evaluation/gitleaks.py, line 310), and the criterion counts such a finding apart (its docstring, lines 9 to 11); the script's lines keep a verdict's name and its `why` alone, so a case where gitleaks stayed silent and one where it reported the secret's file at another line (a start line counted otherwise, a value over several lines) are one count. An alarm's count of findings is dropped the same way. Run by script: a stand-in side with two `missed`, `elsewhere` 0 and 3, gave `missed: 2` and nothing else.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 155,
+    "excerpt": "kinds.setdefault(kind(cases[n]), Counter())[v[\"verdict\"] + (f\": {v['why']}\" if \"why\" in v else \"\")] += 1"
+   },
+   "ready_answer": "No change before the run. P10's README says that gitleaks' `missed` on the reserve includes a finding at another line of the expected file, unlike P8's table, which printed `elsewhere`; the split, if the owner wants it, only from a reread marked \"after seeing the reserve\".",
+   "who_decides": "owner",
+   "rung": "script run",
+   "new": "yes"
+  },
+  {
+   "id": "PM-H-04",
+   "kind": "inconclusive",
+   "severity": "list",
+   "how": "The class `time` mixes the machine's fault and the kit's. The runner reads as `time` a review whose reason is the search passing its limit and also one whose reason is `its search failed`; the engine gives `failed` when its child does not start within its start limit, when the child dies, and when a detector raises on that text (src/privacy_kit/engine.py, lines 37 and 38, 74, and 85 to 100). So a rule of the kit that raises on a form of the reserve, a defect of the kit, is counted under the name the preparation reads as load on the machine; `time` comes before `block` in the runner's order, so the case's other findings do not show either. Decision 84, (3) names the class so (\"by time or by failure\"); the mix is in how its count is read.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/runner.py",
+    "line": 137,
+    "excerpt": "TIME = re.compile(r\".*: review: its (?:path's )?search (?:passed [0-9.]+ s|failed).*\")"
+   },
+   "ready_answer": "No change before the run. Written beforehand for the reasons: a `time` divergence is not given the reason \"the machine\" by default; its reason is the owner's, after that case alone is run again outside the measure, marked \"after seeing the reserve\", the number unchanged: a search that fails again with no load is the kit's defect. The rehearsal's `time` at 0 (the preparation's item P11) stays the guard against load.",
+   "who_decides": "owner",
+   "rung": "path followed",
+   "new": "the preparation's item 11"
+  },
+  {
+   "id": "PM-H-05",
+   "kind": "stop",
+   "severity": "list",
+   "how": "The script can end with no result and no word on whether the try counts. Its three stops write stop.json with `counted`; any other exception in `main` is caught by nothing: exit 1, a traceback in the result's folder's error file, no line on the standard output, no stop.json, and the launcher prints `launch: exit 1; no line`. Before the read: the kit's sha256 reading a gitleaks path that is no file (run by script: exit 1, no line, no result file); an exception of the read that is no `ReaderError` (evaluation/blind.py, line 232). After the kit ran on every case: the result's write failing at lines 254 and 255 (a full disk), or any error of the score, which loses a counted try with nothing said. The same holds for a run that is killed: nothing is written before the end, so no file tells whether `run_places` had started. Exit 1 is none of the expectation's four codes.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 224,
+    "excerpt": "if measured_by(ROOT, args.gitleaks, gitleaks.CONFIG) != args.kit_sha:"
+   },
+   "ready_answer": "Written before the launch, by the expectation's rule of \"Counted\" (a stop from `run_places`'s start on counts): on an exit that is not 0, 2, 3 or 4, or a signal, a script of the session notes prints, from the error file, only the names of the functions in the traceback, never its last line; a traceback that ends before `run_places` (the sha256s, `load`, `sentinels`) is a stop not counted; one in or after `run_places`, or no traceback at all (a kill), is a stop counted, the conservative reading; then decision 84, (4): the harness's fix red first, the one repetition from the start, in a new empty result's folder. The gitleaks path and the disk's free space are checked in the launch's list (the preparation's items P22 and P24).",
+   "who_decides": "orchestrator",
+   "rung": "script run",
+   "new": "the preparation's item 10"
+  },
+  {
+   "id": "PM-H-06",
+   "kind": "stop",
+   "severity": "list",
+   "how": "A generator ended by a signal is a stop whose line the launcher does not show. The reader says `it exited -9`, the script prints `blind: stop: the generator: failed: exit -9; counted: no` and writes stop.json, exit 2; the launcher's pattern of the lines it shows has no `-` in a stop's class, so the screen says `launch: exit 2; another line`. Nothing leaks and the stop is right; only its reason is missing from the screen. Run by script: a stand-in generator that ends itself by a signal, the script's line checked against the launcher's pattern: not shown.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/launch.py",
+    "line": 49,
+    "excerpt": "stop: [A-Za-z0-9_ :']+; counted: (?:yes|no)"
+   },
+   "ready_answer": "During the run: on `another line` with exit 2, the reason is read from stop.json's `stop` field, a class and a number alone, by a script that prints that field. No change to the harness.",
+   "who_decides": "orchestrator",
+   "rung": "script run",
+   "new": "yes"
+  },
+  {
+   "id": "PM-H-07",
+   "kind": "stop",
+   "severity": "list",
+   "how": "A sentinel wrong for a reason of the machine stops the run only after the kit ran on the whole reserve, and the stop counts. The four sentinel cases go in one `run_places` with the reserve between them and are compared after it returns, so a first sentinel already wrong (the kit unable to start under the launch's conditions, Git missing from the allow-listed PATH) does not stop before the reserve's cases: the kit runs on all of them, then `a sentinel`, counted yes. And a sentinel's own search passing its limit or failing under load gives it `time`, which `same()` never equals to its known result: the stop though the kit is right. Either spends the one repetition's first try on no defect of the harness.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 238,
+    "excerpt": "outcomes = run_places([c for c, _ in marks] + cases + [c for c, _ in marks])"
+   },
+   "ready_answer": "Before the run: the rehearsal on the planted set by the same launcher, in the same conditions, right before the launch, its sentinels as known and `time` at 0 (the preparation's items P11, P16 and P24); no other load on the machine. During the run: `stop: a sentinel; counted: yes` is decision 84, (4)'s stop; its cause is looked for by running the rehearsal again, never in the reserve; with the rehearsal passing again and no defect of the harness found, the repetition is the last try and the owner is told before it starts.",
+   "who_decides": "orchestrator",
+   "rung": "path followed",
+   "new": "the preparation's item 11"
+  },
+  {
+   "id": "PM-H-08",
+   "kind": "wrong number",
+   "severity": "list",
+   "how": "A stop that should be one and is not: the sentinels prove the commit mode and the message mode on a default message alone. Both sentinel cases have no tag, no terms list and no message of their own (run by script: the token sentinel has one file, no tag, no terms, no message), so neither runs the push mode nor the `--terms` flag. Should the push mode, or the terms file's reading, fail under the run's conditions alone, every case with a tag, or with a terms list, comes out `stopped` or `unread`, a divergence counted as the kit's answer, and the run ends `done`.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 90,
+    "excerpt": "\"message\": None, \"author\": None, \"committer\": None, \"tag\": None, \"terms\": None}"
+   },
+   "ready_answer": "Before the run: the rehearsal's table checked for its tag's and its terms' cases as P8's lines, under the same launcher and profile (the preparation's item P16). After the run: a class `stopped` or `unread` on every case with a tag, or on every case with a terms list, and on no other, is brought to the owner as one finding with its count, its reason \"harness defect\" the owner's (decision 84, (5)); the number does not change.",
+   "who_decides": "owner",
+   "rung": "path followed",
+   "new": "the preparation's item 16"
+  },
+  {
+   "id": "PM-H-09",
+   "kind": "wrong number",
+   "severity": "list",
+   "how": "A divergence the interface makes by construction, counted as the kit's. In the push mode the runner reads a finding in a tag's or a ref's name as the place `name`; the reserve's interface has no such place (evaluation/reader.py, line 28), so no expected result can hold it: a case with a tag whose name the kit's rules hit comes out `pass -> block` or `block -> block` whatever the kit does. The names' rule was decided after R (doubt 17, answered at P6); the preparation's list of the decisions after R (its item P20) does not hold it.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/runner.py",
+    "line": 287,
+    "excerpt": "\"place\": \"name\", \"file\": None, \"line\": None})"
+   },
+   "ready_answer": "No change. The names' rule joins the list of the rules decided after R, made before the run from DECISIONS.md alone; a divergence whose reread shows a finding in the name gets the owner's reason \"a rule decided after R\", on a line apart, the number unchanged.",
+   "who_decides": "owner",
+   "rung": "path followed",
+   "new": "the preparation's item 20"
+  },
+  {
+   "id": "PM-H-10",
+   "kind": "stop",
+   "severity": "list",
+   "how": "A check that passes on nothing: the frozen sets' check takes \"nothing frozen\" for \"nothing wrong\". `problems` returns None when the list of the frozen files is missing or empty (tools/freeze.py, lines 27 to 29), and the script tests its truth, so the run goes on, where `tools/freeze.py --check` exits 1. It changes no result today: the five frozen files are in the harness's own sha256 by the import closure (run by script: all five in the 20 files, the closure's sha256 the recorded one), so a change in any still exits 3; the list file itself is in neither sha256.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 221,
+    "excerpt": "if frozen_problems(ROOT):"
+   },
+   "ready_answer": "No change before the run: the launch's list already checks the frozen list by the session's checks (the preparation's item P24, its step 2). For the cleanup's list after v1.0: `is not None and not []`, with its case.",
+   "who_decides": "orchestrator",
+   "rung": "script run",
+   "new": "yes"
+  },
+  {
+   "id": "PM-H-11",
+   "kind": "inconclusive",
+   "severity": "list",
+   "how": "In the comparison's rows the two sides are counted by two criteria. Since decision 121's R3, gitleaks is `caught` when the expected findings of the four types in a file's content are met, whatever else the case expects; the kit, on the same rows, counts only when the whole case is as expected by `same()`, every finding of every type and place. A case with a secret and another type's finding on another line, where the kit blocks the secret and differs on the other finding, counts for gitleaks and not for the kit; `both` is the union of the two criteria. The numbers are right as named (\"the kit as expected\"); read as \"the kit caught the secret\" they are lower than what the kit did.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 168,
+    "excerpt": "kit = {n for n in rows if reader.same(cases[n][\"expected\"][BRANCH], outcomes[n])}"
+   },
+   "ready_answer": "No change before the run. P10's README names the two columns by their criteria: the kit, the case as expected, every finding; gitleaks, the secret's line reported; and says so beside the table.",
+   "who_decides": "owner",
+   "rung": "line pointed",
+   "new": "yes"
+  }
+ ],
+ "doubts": [
+  "PM-H-01's last step ran with the tests' fake gitleaks, which lists the scanned folder as a walker does; that the real binary reports the name on the disk for a file written under a folder of another case is to be validated, with the real binary on one fabricated case, before the owner's choice.",
+  "gitleaks' line numbers in a file longer than its reading chunk, or on a very long line (the reserve's brief asks for a long minified line): not run. If its start line there is not the file's own, a caught secret reads `missed`, and PM-H-03 hides it. To be validated with the real binary on a fabricated file.",
+  "A last line of the generator's output cut mid-line (a full disk at the child's write) would raise a JSON error at evaluation/reader.py, line 77, which is no `ReaderError`: PM-H-05's class. My probe did not reproduce a cut line (a child ended by `os._exit` after long lines left whole lines, and the read gave a `ReaderError`): to be validated.",
+  "`placed` counts its placements by recursion (evaluation/runner.py, line 76): a case with some hundreds of files, each with a line of the kit's, would raise `RecursionError` out of `answered`, the stop `the harness: RecursionError`, counted, and the same at the repetition. Read only, not run; the reserve's brief asks for no such case.",
+  "An int seed is written as it came (evaluation/blind.py, line 250): a seed of a document's or a phone's shape would reach counts.json and, from it, a record, where the kit's own gate would refuse it. Said only.",
+  "Where the preparation differs from the sources, the sources hold, and each difference is already answered there: its item P6's whole line as a last resource (decision 114: never the whole line); its item P13's list of nine files (the expectation's BL11: the import closure, 20 files by my probe, its sha256 the recorded one); its item P14's `env -i` (the launcher's own allow-list); its item P15's count from the kit's first call on a case of the reserve (the expectation's \"Counted\": from `run_places`'s start, the conservative reading, which the owner confirms in the block).",
+  "The counts from outside in PM-H-01's and PM-H-02's ready answers run the reserve's generator before the single run and print one number each; whether such a look keeps the reserve blind is the owner's to say (decision 16, what would reopen it).",
+  "The probes ran inside the worktree, under a temporary folder of its own, with the repository's interpreter, on fabricated inputs and the tests' fake gitleaks; they left the folder `pm-probe/` and `premortem-findings.json` untracked there, and nothing else. The pass stayed within the ceiling, by `date` at its start and before the return."
+ ]
+}

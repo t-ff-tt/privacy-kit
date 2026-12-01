@@ -1,0 +1,266 @@
+{
+ "angle": "machine",
+ "head": "ec79864e74f7c3b198261bf3ee36696c201cd242",
+ "read_whole": [
+  {
+   "file": "evaluation/launch.py",
+   "lines": 137
+  },
+  {
+   "file": "evaluation/reserve-sandbox.sb",
+   "lines": 8
+  },
+  {
+   "file": "evaluation/sandbox_check.sh",
+   "lines": 28
+  },
+  {
+   "file": "evaluation/sandbox_watch.py",
+   "lines": 65
+  },
+  {
+   "file": "evaluation/probes_step.py",
+   "lines": 68
+  },
+  {
+   "file": "evaluation/probes/EXPECTED.txt",
+   "lines": 16
+  },
+  {
+   "file": "evaluation/probes/children_and_tmpdir.py",
+   "lines": 10
+  },
+  {
+   "file": "evaluation/probes/main_write_net.py",
+   "lines": 10
+  },
+  {
+   "file": "evaluation/probes/passes.py",
+   "lines": 1
+  },
+  {
+   "file": "evaluation/probes/raises.py",
+   "lines": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "PM-M-01",
+   "kind": "stop",
+   "severity": "blocks",
+   "how": "A kill the launcher cannot catch leaves the run alive, and the written answer for a dead run then spoils it. (1) The launcher starts the sandboxed child in a session of its own. (2) A kill signal that cannot be handled (the host's end if it ends its commands that way, a stop of the background task, memory pressure) ends the launcher without its `finally`: no group kill, no removal, no line. (3) The child, outside the launcher's process group, goes on: the read, the kit on every case, the result's files written, `blind: done` in its output file; the new temporary folder stays, and the sleep assertion is gone if it was tied to the launcher. (4) The orchestrator sees a command that ended with no `launch:` line and applies the preparation's P10 answer (remove the temporary folder, count a stop, repeat once): the removal pulls the cases' repositories from under the live kit calls, which turn into divergences in a result still being written, and the repetition is a second read of the reserve beside the first. Probed on a stand-in parent with the launcher's own Popen argument and handlers, not on the launcher (this pass may not run it): the parent killed, the child alive; the parent terminated, the child gone.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/launch.py",
+    "line": 105,
+    "excerpt": "start_new_session=True"
+   },
+   "ready_answer": "No code. Before the launch, in the run's pre-mortem document: after any end of the launch command without the launcher's own line, the first act is a count of live processes by the script's name (`pgrep -f evaluation/blind.py`, its count alone). While it is above 0: nothing removed, nothing launched, a sleep assertion put on that process, wait. At 0: the verdict comes from the result's folder alone, by a script that prints a class: the last line of the child's output file in one of the launcher's own forms, both result files parsing, no stop file. Then the temporary folder removed by its name, unlisted, and the reserve's 27 sha256. The owner answers beforehand, in the block, whether a run that reached `blind: done` without its launcher is the run (recommended: yes; it is the frozen harness under the profile, and a second read would be the spoiled one).",
+   "who_decides": "owner",
+   "rung": "path followed",
+   "new": "yes"
+  },
+  {
+   "id": "PM-M-02",
+   "kind": "stop",
+   "severity": "blocks",
+   "how": "An end the launcher can catch spends the try and leaves nothing that says whether it counts. (1) The launcher's own handlers turn a termination or a hang-up into its exit; its `finally` kills the child's group and removes the folder. (2) What sends one: the editor's host gone (the window closed or reloaded, the extension updated under the session: the repository's record has 2.1.332 at P9's start and the brief 2.1.333 now, so an update happened between sessions), a stop of the background task. (3) The launcher exits 128 and the signal's number and prints no line; the script wrote no stop file, since it writes one only for its own stops, and prints only at its end; so nothing left says whether the run of the places had started, and the expectation's 'Counted' cannot be applied. (4) `nohup` is no protection: the handler is installed over an ignored hang-up.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/launch.py",
+    "line": 94,
+    "excerpt": "before = {s: signal.signal(s, interrupted) for s in (signal.SIGTERM, signal.SIGHUP)}"
+   },
+   "ready_answer": "No code. Before the launch: the owner at the machine, the editor's window untouched for the run's minutes; the extension's version read and equal to the rehearsal's; the launch right after the checks, with nothing else pending in the session. In the owner's block, answered beforehand: an end from outside with no stop file and no `blind:` line counts as the try (recommended: the conservative reading, the only one that what is left cannot disprove); then decision 84, (4): one repetition from the start, nothing of the harness to fix, the kit's and the harness's sha256 checked again before it.",
+   "who_decides": "owner",
+   "rung": "path followed",
+   "new": "the preparation's item P10"
+  },
+  {
+   "id": "PM-M-03",
+   "kind": "inconclusive",
+   "severity": "list",
+   "how": "`no line` does not say where the child ended. (1) The script prints one line, at its end; every earlier end leaves its output file empty. (2) So a sandbox refused before any Python (a sandbox inside another, as the preparation's doubt says), an interpreter that does not start, and an uncaught error of the script before or after the kit's first call on the reserve all print the same `launch: exit <n>; no line`, with a code outside the expectation's table (0, 2, 3, 4) when the sandbox's own command fails (its code: to be validated; no sandbox was run in this pass). (3) The reason is in the child's error file, which may hold a message and is never printed.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/launch.py",
+    "line": 132,
+    "excerpt": "print(f\"launch: exit {code}; {shown}\")"
+   },
+   "ready_answer": "No code. A small script of the session notes, written and tried on fabricated error files before the launch, reads the child's error file and prints a class alone: the sandbox's own message (the file's first word), or, for a traceback, the function names of its frames under evaluation/, never a message nor a source line. A frame of the run of the places, or of anything after it, is a counted try; the sandbox's message or a frame before the read's end is not; anything else counts. The probes' step, run from the same route right before the launch, is what shows that this session can apply the sandbox.",
+   "who_decides": "orchestrator",
+   "rung": "line pointed",
+   "new": "yes"
+  },
+  {
+   "id": "PM-M-04",
+   "kind": "wrong number",
+   "severity": "list",
+   "how": "A search past its 2 s by load: real in principle, far from the reserve's cases by measure. (1) A search that passes its limit is the kit's review by time, a divergence never run again. (2) Measured in this pass with the frozen engine and the kit's own 12 rules on fabricated text, three agents of this pre-mortem running: the child's start 0.03 s against its 10 s; a search of 1 kB 0.0004 s, of 100 kB 0.03 s, of 200 kB dense with near values 0.06 s, of 1 MB, the size limit's edge, 0.28 s. (3) So only a file near 1 MiB sits within reach of the limit (7 times), and the reserve's brief says no case sits near either edge; at 100 kB or less a `time` needs the machine about 70 times slower, which the screen, the indexer or a second session do not do. (4) What can do it is a stall, not a share of the processor: the machine asleep at a search's edge, memory pressure, the child stopped.",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/engine.py",
+    "line": 15,
+    "excerpt": "TIMEOUT = 2.0  # seconds per search"
+   },
+   "ready_answer": "Keep the preparation's P11 gate as it is (the official rehearsal right before, in the run's conditions, `time` and `harness time` at 0; above 0, no launch). Add one reading that costs nothing: the rehearsal's length by the clock against the earlier rehearsal's; longer by half or more, no launch, the load found first. In the run, a `time` is counted and shown by its class, and its reason is the owner's (decision 84, (5)); no second run.",
+   "who_decides": "orchestrator",
+   "rung": "script run",
+   "new": "the preparation's item P11"
+  },
+  {
+   "id": "PM-M-05",
+   "kind": "wrong number",
+   "severity": "list",
+   "how": "The screen's state at the start is not held through the run. (1) The holder named in this brief keeps the system awake and holds no assertion on the display. (2) With the owner not touching the machine, the display's idle timer or the screen saver's can fire inside the run's minutes, in either direction (a saver starting is more load, the display asleep is less), so the rehearsal and the run can differ though both started alike. (3) Nor does it hold through a closed lid, and the system-sleep assertion is valid on external power only: a cable pulled after the launch's check is not seen. By the measure of PM-M-04 the effect on a search is far below its limit; this is about saying 'the same conditions' truthfully.",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/briefs/p9-premortem-machine.md",
+    "line": 8,
+    "excerpt": "held by `caffeinate -ims`"
+   },
+   "ready_answer": "The official rehearsal and the run both launched with the display's assertion added (`-d`: an assertion for the command's life, no setting of the machine changed), the lid open, the owner present and not typing; the power read before and after the run by `pmset -g batt`, external both times, else said in the run's record. To be validated before the launch: that the display's assertion also holds the screen saver, and the two idle timers' values (not read here: outside this pass's commands).",
+   "who_decides": "orchestrator",
+   "rung": "to be validated",
+   "new": "yes"
+  },
+  {
+   "id": "PM-M-06",
+   "kind": "isolation",
+   "severity": "list",
+   "how": "The profile's parameter is the reserve's path as typed, links resolved, its letters' case not. (1) The launcher resolves `--reserve` and gives it to `-D`. (2) On this volume a name typed in another case opens the same folder, and the resolution keeps the typed case (probed in this pass on a folder made in the worktree: the typed name exists, its resolved form is the typed one and differs, as a string, from the real one). (3) Whether the profile's `subpath`, given that string, still matches a write to the folder is to be validated (no sandbox was run here); if it does not, the run goes on with the reserve writable and the same lines on the screen. (4) The one guard is the probes' step, which compares strings and refuses any `--reserve` that is not the default path, but it is another command: nothing makes the launcher's `--reserve` the string the probes proved. The launcher's own refusal of a result's folder or a temporary parent under the reserve compares strings too (its line 67).",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/launch.py",
+    "line": 84,
+    "excerpt": "reserve = os.path.realpath(args.reserve)"
+   },
+   "ready_answer": "No code. One script for the day, one variable for the reserve's path, used by the 27 sha256, by the probes' step and by the launcher, never typed twice; the script stops unless the variable equals, as a string, the default path that evaluation/probes_step.py holds, expanded. The result's folder and the temporary parent made by the same script, away from the machine folder.",
+   "who_decides": "orchestrator",
+   "rung": "script run",
+   "new": "yes"
+  },
+  {
+   "id": "PM-M-07",
+   "kind": "isolation",
+   "severity": "list",
+   "how": "The session's environment reaches the reserve's unread code on the one route that goes around the launcher. (1) The launcher's allow-list covers the run. (2) The preparation's P23 recommends measuring the reserve's two scripts from outside before the run through R's wrapper, as R did. (3) The wrapper sets TMPDIR alone and passes everything else it inherited; run from the session's shell, the session's variables, a token's among them (present in this session by its name), reach code nobody has read: the network is denied, writes outside the reserve are not. The probes' step passes the whole environment too (evaluation/probes_step.py, line 55), but to R's four probes, which are read code.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/sandbox_check.sh",
+    "line": 16,
+    "excerpt": "out=$(cd \"$T\" && TMPDIR=\"$T/\" sandbox-exec -f \"$HERE/reserve-sandbox.sb\" -D RESERVE=\"$RESERVE\" \\"
+   },
+   "ready_answer": "No code; R's files stay byte for byte. If the owner said yes to P23: the wrapper started through `env -i` with the launcher's own names (PATH, HOME, USER, LOGNAME, LANG, LC_ALL), from an empty folder; else P23 is left out, and the generator's first run is the run's, whose stop before the kit is not a counted try.",
+   "who_decides": "orchestrator",
+   "rung": "line pointed",
+   "new": "yes"
+  },
+  {
+   "id": "PM-M-08",
+   "kind": "leak",
+   "severity": "list",
+   "how": "What a hard end leaves, and where. (1) The new folder's name is random and never printed. (2) After an end with no cleanup (PM-M-01, a restart, a panic) it holds the generator's output with every case, the cases' repositories, their message and terms files and gitleaks' scanned files: the reserve's values, outside the reserve. (3) Its parent, by default, is the launcher's own temporary folder: in this session the system's per-user one, not under the home folder (read in this pass by its class, not its path), which a restart does not empty. (4) A parent given under the home folder would put those files where the indexer reads contents and where a synced folder uploads.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/launch.py",
+    "line": 95,
+    "excerpt": "tmp = tempfile.mkdtemp(prefix=\"blind-run.\", dir=tmp_parent)"
+   },
+   "ready_answer": "No code. The day's script makes one parent for the launch, by `mktemp -d` under the system's temporary folder, keeps its name in a variable and in the session notes, and passes it as `--tmp-parent`; the official rehearsal uses the same form (the preparation's P18: gitleaks' reading is measured again for another form). After the run, or after any end without the launcher's line and with no live script (PM-M-01): that parent removed by its name, unlisted, and its absence checked. Never a parent under the home folder.",
+   "who_decides": "orchestrator",
+   "rung": "line pointed",
+   "new": "the preparation's item P10"
+  },
+  {
+   "id": "PM-M-09",
+   "kind": "inconclusive",
+   "severity": "list",
+   "how": "A result's file existing is not the run's end, as the preparation's P10 takes it ('the result's file exists'). (1) The script writes the counts, then the divergences, then its line; none of the writes is atomic. (2) A kill or a full disk between them leaves the counts alone, or cut, in a folder that looks finished; a full disk at this point is an uncaught error after the whole reserve was read, a counted try with nothing kept. The disk had 75 GiB free at this pass (`df -h`).",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 254,
+    "excerpt": "(out / \"counts.json\").write_text(json.dumps(counts, indent=1, sort_keys=True) + \"\\n\")"
+   },
+   "ready_answer": "No code. The run is done only by the launcher's line `launch: exit 0; blind: done`; the script that reads the result refuses a folder where that line is missing or where either file does not parse, and says so by a class. `df -h` in the launch's checks, tens of GiB free, as the preparation's P22 says.",
+   "who_decides": "orchestrator",
+   "rung": "line pointed",
+   "new": "the preparation's item P10"
+  },
+  {
+   "id": "PM-M-10",
+   "kind": "wrong number",
+   "severity": "list",
+   "how": "The measured kit is read from the tree again at every call, so the tree has to be still for the whole run, not only at the script's check. (1) The script checks the kit's and the harness's sha256 once, before the read. (2) Each kit call is a new process that puts the tree's `src` first on its path and imports the kit, and its engine's child imports it again. (3) A write under `src` during the run (the owner's second session, the editor saving, an agent in the main tree) changes the kit for the cases after it, with no stop; one put back before the end is not seen by a sha256 taken after. (4) The calls run without `-B`, so a missing or stale bytecode file is written under `src` during the run; the repository ignores them, and whether the session's tree-still script reads ignored files is to be validated.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/runner.py",
+    "line": 158,
+    "excerpt": "child = subprocess.Popen([python, \"-I\", \"-c\", PLACES_RUN, SRC, branch, *args]"
+   },
+   "ready_answer": "No code. For the run's minutes: the pause file for the second session, agreed with the owner before the launch; no agent alive (by `ps`), this pre-mortem's three and their checker ended; the editor untouched. The tree-still check, the kit's sha256 and `git status` before and after, as the preparation's P17 and P24 say; one run of the suite's kit before the freeze's checks leaves the bytecode in place, so the run writes none.",
+   "who_decides": "orchestrator",
+   "rung": "line pointed",
+   "new": "the preparation's item P17"
+  },
+  {
+   "id": "PM-M-11",
+   "kind": "isolation",
+   "severity": "list",
+   "how": "The reserve's 27 sha256 are placed after the probes alone. (1) The probes are the one step that writes toward the reserve's own path, barred by the profile alone. (2) The preparation's P24 puts the probes at its step 6 and the reserve's 27 sha256 and 27 files at step 7; decision 115 asks for the sha256 again only when a probe's file is found. (3) A sha256 that fails at step 7 then cannot be told from a change made before the day, and the answer differs: the probes' doing goes to the owner as the plan's 4.3, row 8, an earlier one as its row 7.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/probes_step.py",
+    "line": 50,
+    "excerpt": "done = subprocess.run([\"bash\", args.wrapper, str(HERE / \"probes\" / name), default], capture_output=True, text=True)"
+   },
+   "ready_answer": "No code. The 27 sha256 and the count of 27 files three times, by the same script and variable: before the probes' step, after it (the launch's 'before'), and after the run. Each a stopping check; none a counted try.",
+   "who_decides": "orchestrator",
+   "rung": "line pointed",
+   "new": "the preparation's item P24"
+  },
+  {
+   "id": "PM-M-12",
+   "kind": "stop",
+   "severity": "list",
+   "how": "The order of the day, and what is not a try. Every check below ends before the kit's first call on the reserve, so its failure is no counted try by the expectation's own line; what the launcher and the script refuse themselves say so (the launcher's exit 3 and 4 before any sandbox; `blind: not frozen`, `blind: usage`, and `blind: stop: the generator ...; counted: no`). The two ends that do not say it are PM-M-02's (an end from outside) and PM-M-03's (`no line`).",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P9.md",
+    "line": 34,
+    "excerpt": "a stop before it (the sha256s, the read) does not"
+   },
+   "ready_answer": "The order, each a stopping check: (1) the owner's block answered, PM-M-01's and PM-M-02's questions in it; (2) the usage window; no agent alive and no script of a rehearsal alive, by counts from `ps`; the second session paused; (3) the machine: external power, the processes by processor share, the load's average, the disk, the screen as at the rehearsal, the display's assertion in the holder; (4) the session checks, the tree clean at the freeze's commit, tree-still before, the kit's sha256; (5) the planning folder's sums against R's eight files; (6) the reserve's 27 sha256 and 27 files; (7) the probes' step, `all: yes`; (8) the reserve's 27 again; (9) the official rehearsal right before, by the same script, route, holder and form of temporary parent: exit 0, `time` 0, its folder gone, its length by the clock; (10) the launch, once, in the background, by the day's one script, the result's folder new and empty, the clock read; (11) the wait by the task's end, with no tool call, agent or heavy command in the session meanwhile (at this pass a Claude Code process was the first by processor share, at 17.6%); (12) after: the launcher's line, no script alive, the power again, the reserve's 27, tree-still and the kit's sha256 again, the temporary parent gone.",
+   "who_decides": "orchestrator",
+   "rung": "line pointed",
+   "new": "the preparation's item P24"
+  },
+  {
+   "id": "PM-M-13",
+   "kind": "stop",
+   "severity": "list",
+   "how": "The run has no ceiling of its own, and its expected length is not written where this pass could read it. (1) Each limit is local: the generator's 600 s, a case's 120 s, gitleaks' 600 s; the 120 s times the reserve's cases is hours. (2) A slow run is not a stop by decision 84; ending it from outside is PM-M-02's, a counted try. (3) Without a length written beforehand, 'it is taking long' has no number to be judged by, and the decision is made in the middle, which the method says not to do.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/runner.py",
+    "line": 142,
+    "excerpt": "CASE_LIMIT = 120  # seconds for a case's kit calls together (decision 84)"
+   },
+   "ready_answer": "No code. In the run's pre-mortem document, before the launch: the expected length, from the official rehearsal's by the clock scaled by the cases' number, and the point (recommended: three times it) at which the orchestrator tells the owner, who alone decides between waiting and ending; until then nothing is ended, and `ps` by names alone says which child is alive.",
+   "who_decides": "owner",
+   "rung": "line pointed",
+   "new": "yes"
+  }
+ ],
+ "doubts": [
+  "How the host's end reaches a background command (which signal, to the process or to its group) is not in any source I may read: it decides between PM-M-01 (the run alive without its launcher) and PM-M-02 (the run ended by the launcher). A fabricated long command, launched in the background by the same route and its end watched, would say, before the run.",
+  "Whether the profile's `subpath` matches a write when its parameter differs from the folder's real name only in case, or is another form of the same path, was not tried: this pass may not run the sandbox. PM-M-06's answer does not depend on it.",
+  "The sandbox command's exit code when it is refused inside another sandbox, and whether the session's Bash runs inside one on the day's route, were not tried; the probes' step right before the launch answers the second.",
+  "The display's and the screen saver's idle timers, and what a closed lid does under the system-sleep assertion on external power, were not read: outside this pass's four commands. PM-M-05's sentence on the closed lid is said, not proved.",
+  "docs/method/P9/notes-outputs.txt at this commit ends at its section 44, while the expectation cites its sections 54 to 66: the rehearsals' lengths and their `time` counts were not readable here, so PM-M-13's scale and PM-M-04's 'at 0' rest on the session's own records.",
+  "Whether the owner answered yes to the preparation's P23 is not in the sources read; PM-M-07 holds only if P23 runs.",
+  "The machine at this pass, by the four commands allowed: external power, battery full; 75 GiB free; load averages 1.43, 1.75 and 1.95; the first two processes by processor share a Claude Code process at 17.6% and the editor's renderer at 6.5%, nothing else above 2%. The session's temporary folder is the system's per-user one, and its locale variable is set, so the launcher's allow-list passes it: the rehearsal and the run get the same one only if both leave from this route.",
+  "This pass ran no sandbox, no launcher, no probe and no test file; it ran the frozen engine on fabricated text, a stand-in parent for the launcher's Popen (so PM-M-01 and PM-M-02 are at 'path followed', below a script on the real launcher), and a resolution of a typed name on a folder made and removed inside the worktree. The findings are in premortem-findings.json at the worktree's root, each excerpt checked by script to be in its cited line; the pass ran from 06:07:06 to 06:21:20, by `date`, inside its ceiling of 45 minutes."
+ ]
+}

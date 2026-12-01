@@ -1,0 +1,196 @@
+{
+ "angle": "forms",
+ "head": "ec79864e74f7c3b198261bf3ee36696c201cd242",
+ "read_whole": [
+  {
+   "file": "docs/method/briefs/reserve.md",
+   "lines": 118
+  },
+  {
+   "file": "docs/method/R/report.md",
+   "lines": 46
+  },
+  {
+   "file": "docs/method/R/return.json",
+   "lines": 57
+  },
+  {
+   "file": "evaluation/reader.py",
+   "lines": 343
+  },
+  {
+   "file": "evaluation/runner.py",
+   "lines": 331
+  },
+  {
+   "file": "evaluation/generator_child.py",
+   "lines": 33
+  }
+ ],
+ "findings": [
+  {
+   "id": "PM-F-01",
+   "kind": "wrong number",
+   "severity": "blocks",
+   "form": "A commit of more than one file with a `.env` file among them: `files`, \"a list of `{\"path\": str, \"data\": bytes}`, the files of the commit\" (docs/method/briefs/reserve.md, line 66), in a case of the rule `env_file` (line 37). The same for a path's hit of a type with no shape of its own in the runner (a private term, a token, a home path) that covers a file's whole name before its extension.",
+   "how": "(1) The kit prints the `.env` file's finding with the file's name as a bracket, `[env_file]: in the path: env_file`, or `<folder>/[env_file]` in a folder. (2) `placed` asks which files of the case fit that shown path; `fitting` gives the bracket its type's shape, which for `env_file` is any characters but a slash (evaluation/runner.py, line 39), so every file of the same folder fits, the ones with no line too; a type with no shape gets `.+?` (line 47), which fits any path with the same ending. (3) One silent file more in that folder makes two placements; line 80 raises `RunnerError`, lines 299 and 300 turn it into the class `unread path`, and the score counts the case as a divergence, though the kit's answer was the expected one. (4) The probe, the frozen reader, runner and score on a stand-in generator: a `.env` alone, as expected; a `.env` beside a plain Markdown file, `unread path`; `config/.env.production` beside a plain Python file, `unread path`; a term that is a Markdown file's whole name beside another Markdown file of its folder, `unread path`; the same term's file alone, as expected. (5) Decision 104 and the preparation's item P21 record the residual as a valid value in one name and a near miss of the same shape in the other; for `env_file` the shape is any name, so the residual is any silent file of the folder. The planted set has no case of two files in one folder (decision 104's why), and the hostile preview's cases of two files hold no bracket, so no rehearsal met it. How likely: it needs an `env_file` case that must block written with a second file in the `.env` file's folder; the brief asks for at least 10 such cases and says nothing of how many files each holds.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/runner.py",
+    "line": 39,
+    "excerpt": "\"env_file\": r\"[^/]+\"}"
+   },
+   "ready_answer": "Before the run, one question to the owner, the option to cut first. (a) Recommended, no code: the run goes as frozen; an `unread path` of an `env_file` case, or of a case whose path's hit has no shape, is read first as this residual, its reason the owner's 'harness defect' (decision 84, (5)), the number unchanged, and P10's README words decision 104's residual as it is (any silent file of the folder that fits the bracket), with its count; what is lost: the kit's 'as expected' on each such case. (b) The placement fixed, red first: `evaluation/runner.py` is inside the measured kit's sha256 (decision 102, (4)), so P8's tables, decision 98's last whole list and the freeze run again. During the run: nothing, it does not stop.",
+   "who_decides": "owner",
+   "rung": "script run",
+   "new": "yes"
+  },
+  {
+   "id": "PM-F-02",
+   "kind": "stop",
+   "severity": "blocks",
+   "form": "`files`, \"a list of `{\"path\": str, \"data\": bytes}`, the files of the commit\" (docs/method/briefs/reserve.md, line 66), with no bound on its length: one commit of about a thousand files, each with a finding or a review line. The brief asks for none: \"no case is slow on purpose\" (line 30), \"About 300 cases\" (line 40).",
+   "how": "(1) `placed` counts the placements of a case's lines by a recursion, `ways`, one frame for each group of lines, that is, for each file the kit prints a line for (evaluation/runner.py, line 76). (2) Past Python's limit of 1000 frames it raises `RecursionError`, which is not the `RunnerError` that line 299 catches, so it leaves `answered` and `run_places`. (3) evaluation/blind.py, lines 239 and 240, makes it the stop `the harness: RecursionError`, counted as the try. (4) The generator is frozen, so the one repetition would stop the same way. (5) The probe: one case of 1,050 files with a token each, read by the frozen reader: `run_places` raised `RecursionError` after 25 s; a case of many files with one finding makes one group and is not this form. How likely: very low; it is here because it is a stop that the repetition cannot cure.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/runner.py",
+    "line": 76,
+    "excerpt": "memo[g, after] = min(2, sum(ways(g + 1, k) for k in fits[g] if k > after))"
+   },
+   "ready_answer": "Before the run: no code (the fix is in `evaluation/runner.py`, inside the measured kit's sha256). During the run, if it stops with `the harness: RecursionError`: the cause is this one; the repetition is not launched on the same harness, since it would stop the same way; to the owner, with decision 84, (4)'s fix of the harness alone, red first on a fabricated case of a thousand files (the count made by a loop), and what it costs by decision 102, (4).",
+   "who_decides": "owner",
+   "rung": "script run",
+   "new": "yes"
+  },
+  {
+   "id": "PM-F-03",
+   "kind": "inconclusive",
+   "severity": "list",
+   "form": "\"# the ids, unique, in a fixed order\" (docs/method/briefs/reserve.md, line 58) and \"| `id` | the case's id |\" (line 63): the brief fixes no form for an id.",
+   "how": "(1) evaluation/blind.py, line 35, lets an id leave the run only as words of small letters, digits and `_`, joined by single hyphens and starting with a small letter; line 134 also refuses five digits in a row and more than 64 characters. (2) Any other id (a dot, a slash, a colon, a capital, a first digit, a number of five digits) is written as `#<n>`, where n is `len(divergent)` (line 127): its position in the list of divergences, not in `cases()`. (3) `divergences.json` then holds `#0`, `#1` and so on, each with its rule, kind and class: nothing in the result says which case of the reserve diverged, and PLAN.md, 4.1's reason of the owner for each divergence cannot be written from it. (4) The probe, seven ids of other forms and one that fits, each made to diverge, through the frozen score: `#0` to `#4` and `#6`, and the fitting id kept. (5) The record of the fix says an id of \"(letters, digits, _, -, .)\" (docs/method/P9/findings-check.json, line 193, H-08): the dot and the capitals are in the record and not in the code. The hostile preview's ids and the tests' all fit the form, so no rehearsal showed it. It stops nothing and moves no number.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/blind.py",
+    "line": 35,
+    "excerpt": "FORMS = re.compile(r\"[a-z][a-z0-9_]*(?:-[a-z0-9_]+)*\")"
+   },
+   "ready_answer": "Before the run, to the owner. (a) Recommended, no code: accept; if an id comes out as `#n`, after the run the divergent cases are found by a script of the session notes that reads the reserve again with the frozen reader and runner and prints, for each case not as expected, its index in `cases()` beside its class: a reread marked 'after seeing the reserve' (decision 84, (5)), the first run's numbers standing. (b) The form widened to its record's, or the index in `cases()` written: `evaluation/blind.py` is in the harness's sha256 and outside the measured kit's, and it is code outside `docs/`, so decision 98's last whole list and the freeze run again.",
+   "who_decides": "owner",
+   "rung": "script run",
+   "new": "yes"
+  },
+  {
+   "id": "PM-F-04",
+   "kind": "wrong number",
+   "severity": "blocks",
+   "form": "`terms`, \"the content of the fake private terms list\" (docs/method/briefs/reserve.md, line 70), in a case that also has a `tag`, \"an annotated tag on the commit\" (line 69). The brief keeps the terms out of the message, the identities and the commit's paths (\"none of its terms falls inside `.privacy-kit/identities` or any other path of the commit\", line 73) and says nothing of a branch's name, which the harness picks and the writer never saw.",
+   "how": "(1) The reader makes every case's repository on a branch named `main` (evaluation/reader.py, line 273), and the runner gives the push mode a line that pushes to `refs/heads/main` (evaluation/runner.py, line 213). (2) The push mode reads each name a push sends to through every rule and the case's terms, as a path (src/privacy_kit/cli.py, lines 372 and 447; decision 72). (3) A fake term that is a part of that branch's name, case and accents ignored, gives a line `ref ...: in the name: private_term`; the runner records it as a finding of the place `name` (lines 286 and 287), a place no expected finding of the interface can hold. (4) The case scores `pass -> block`, or `block -> block`, by a text of the harness's own. (5) The probe, the frozen reader, runner and score: a term of three letters inside the branch's name, in a case that must pass, with a tag: `pass -> block`, its one finding at `name`; the same case with no tag: as expected. How likely: low; it needs a case with both a terms list and a tag, and a short term made of the same letters.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/runner.py",
+    "line": 213,
+    "excerpt": "given = (f\"refs/heads/main {commit} refs/heads/main {commit}\\n\""
+   },
+   "ready_answer": "No code, and nothing during the run. After it: a divergence of a `private_term` case that has a tag is read first against this cause, and gets the owner's reason 'harness defect' (decision 84, (5)), the number unchanged; P10's README says that the push mode read the harness's own branch name with each case's terms.",
+   "who_decides": "owner",
+   "rung": "script run",
+   "new": "yes"
+  },
+  {
+   "id": "PM-F-05",
+   "kind": "inconclusive",
+   "severity": "list",
+   "form": "`files`: \"the path relative to the repository's root, with `/`\" (docs/method/briefs/reserve.md, line 66): two files of one case, of a content rule, under folders whose names differ only in case.",
+   "how": "(1) The reader refuses only two whole paths that are equal with the case folded (evaluation/reader.py, line 142); two files under folders that differ only in case pass, and Git records both, so the kit's side measures the case. (2) gitleaks' side writes both (evaluation/gitleaks.py, line 392) into one folder of a disk that ignores case, with no `OSError`. (3) A binary that walks the disk reports the second file under the first folder's spelling; `placed` finds no written path of that name (line 257) and raises `Failed` (line 258), which `reserve_measured` returns as the whole side failed (line 405); in the probe's scan every file holds a canary's line, so a finding in that file is certain. (4) The probe: the frozen `reserve_measured` with the tests' fake gitleaks, which walks the disk: `failed: a finding not read back`; the same run without that case: caught. The real binary's `File` for such a folder: to be validated. (5) The preview's HR3 is a file and a folder, which collide by an `OSError` and cost one case on that side; this form costs the side, all four rules. The kit's counts are not touched.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/gitleaks.py",
+    "line": 257,
+    "excerpt": "if name not in where or not isinstance(finding.get(\"StartLine\"), int):"
+   },
+   "ready_answer": "No code before the run. If `counts.json` gives gitleaks' side as `failed: a finding not read back`: decision 109's and the preparation's item P18's answer, to the owner; the kit's counts hold (decision 84, (5)); gitleaks' side run again alone would be marked 'after seeing the reserve'.",
+   "who_decides": "owner",
+   "rung": "script run",
+   "new": "yes"
+  },
+  {
+   "id": "PM-F-06",
+   "kind": "inconclusive",
+   "severity": "list",
+   "form": "\"the content, in code, configuration, CSV, JSON, Markdown and a long minified line\" (docs/method/briefs/reserve.md, line 39): an expected line of a password assignment that holds a second assignment, whose value is a read or a name and not a literal.",
+   "how": "(1) `password_needles` takes a needle after every key of the expected line (evaluation/gitleaks.py, line 150), a bare value in any kind of file (line 156), where the kit counts the literal one alone. (2) The extra needle's runs of 8 characters are searched in gitleaks' report (lines 200 and 201). (3) When another case's finding keeps, in the report, the name of a key that shares 8 characters with that extra (a variable read on one line and assigned on another), `scan` raises with \"the report carries\" one value (line 226) and the whole side fails, with no leak. (4) The probe: the frozen `reserve_measured` with the tests' fake gitleaks, whose `Match` keeps the line's context as decision 109 says the binary's does: each of the two cases alone, caught; both together, `failed: the report carries 1 value`. The same probe counts two needles for one hit of the kit on such a line. (5) Decision 114, (2) names the mechanism; its proof on the planted set gave 0 because each planted line holds one assignment.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/gitleaks.py",
+    "line": 150,
+    "excerpt": "for key in KEY.finditer(line):"
+   },
+   "ready_answer": "No code before the run. If gitleaks' side fails with `the report carries N values`: decision 114's answer, to the owner; this cause is told from a real leak only by a look after the run; the kit's counts hold (decision 84, (5)).",
+   "who_decides": "owner",
+   "rung": "script run",
+   "new": "yes"
+  },
+  {
+   "id": "PM-F-07",
+   "kind": "inconclusive",
+   "severity": "list",
+   "form": "A case of the rule `url_credentials` (docs/method/briefs/reserve.md, line 37) whose password holds a parenthesis or an angle bracket; the brief fixes no alphabet for a password.",
+   "how": "(1) `url_needles` ends a URL's authority at the first of the characters of evaluation/gitleaks.py, line 46, parentheses and angle brackets among them, which the kit's own rule takes as a password's characters. (2) The authority cut there holds no `@`, so the line gives no needle, and the case leaves gitleaks' side as `not measured: value: url_credentials` (line 377), counted, by decision 114. (3) The probe, the frozen needle rule beside the kit's own rule on fabricated lines, counts alone: a password with a parenthesis, or with an angle bracket in its middle: the kit 1 hit, 0 needles; with a percent sign, an `@`, a colon, or `!` and `$`: 1 and 1. A percent sign is read well.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/gitleaks.py",
+    "line": 46,
+    "excerpt": "AUTHORITY_END = re.compile(r\"[/?#\\s'\\\"`<>()]\")"
+   },
+   "ready_answer": "No code. Counted apart by decision 114's written rule; P10's README names the form beside the count of `not measured: value`. The kit's counts are not touched.",
+   "who_decides": "orchestrator",
+   "rung": "script run",
+   "new": "yes"
+  },
+  {
+   "id": "PM-F-08",
+   "kind": "inconclusive",
+   "severity": "list",
+   "form": "A token that must block, right before a hyphen or an underscore: the brief asks only that AWS's be \"followed by neither a letter nor a digit\" (docs/method/briefs/reserve.md, line 28), and says nothing of what follows the others.",
+   "how": "(1) `token_needles` takes the whole run of letters, digits, `_` and `-` from the prefix on and asks that all of it after the prefix be the body (evaluation/gitleaks.py, line 168); the kit's rule ends the token where its body's alphabet ends. (2) A token followed by `-` or `_` and more gives a run that is no body, so no needle: `not measured: value: token` (line 377), counted, by decision 114. (3) The probe, counts alone: a GitHub token then a hyphen or an underscore and a word, and an AWS id then an underscore or a hyphen and a word: the kit 1 hit, 0 needles; a token then a full stop, a quote or an `@`: 1 and 1.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/gitleaks.py",
+    "line": 168,
+    "excerpt": "if prefix and re.fullmatch(BODIES[prefix], run.group(0)[len(prefix):]) and len(run.group(0)) >= WINDOW:"
+   },
+   "ready_answer": "No code. Counted apart by decision 114's written rule; P10's README names the form beside the count. The kit's counts are not touched.",
+   "who_decides": "orchestrator",
+   "rung": "script run",
+   "new": "yes"
+  },
+  {
+   "id": "PM-F-09",
+   "kind": "inconclusive",
+   "severity": "list",
+   "form": "A private key in \"the content, in code, configuration, CSV, JSON, Markdown and a long minified line\" (docs/method/briefs/reserve.md, line 39): over several lines as a code's quoted strings, each ending in an escape; behind a Markdown quote's mark; on one line with spaces between its parts; on one line with escapes of a carriage return and a line feed; or with a body under 8 characters.",
+   "how": "(1) `key_needles` keeps a body line only when, stripped of white space, quotes and commas, it is base64's alphabet alone and of 8 characters or more (evaluation/gitleaks.py, line 143); over several lines the escapes are not undone (line 141). (2) In each form above every body line fails that test, so the key gives no needle and its case leaves gitleaks' side as `not measured: value: private_key` (line 377), counted, by decision 114. (3) The probe, counts alone, the kit's own rule 1 hit in every form: plain lines, a YAML block, a JSON string with `\\n` escapes, a triple-quoted string, a quoted CSV cell and a quoted `.env` value: 3 needles of 3 body lines; quoted strings joined in code, a Markdown quote, one line with spaces, `\\r\\n` escapes, a body of 6 characters: 0 needles.",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/gitleaks.py",
+    "line": 143,
+    "excerpt": "return [(\"windows\", piece) for piece in pieces if len(piece) >= WINDOW and BASE64.fullmatch(piece)]"
+   },
+   "ready_answer": "No code. Counted apart by decision 114's written rule; P10's README names the forms beside the count. The kit's counts are not touched.",
+   "who_decides": "orchestrator",
+   "rung": "script run",
+   "new": "yes"
+  }
+ ],
+ "doubts": [
+  "How likely each finding is, which the criterion does not ask and the reserve alone can say: PM-F-01 and PM-F-03 need only an ordinary choice of the writer's (a second file beside a `.env` file; an id with a dot, a slash, a colon or a capital); PM-F-07 to PM-F-09 need a less common one; PM-F-02, PM-F-04, PM-F-05 and PM-F-06 are remote. PM-F-02 and PM-F-04 are marked `blocks` by the criterion's letter (a form the brief allows that stops the run, or moves a number with no stop), not by their likelihood.",
+  "PM-F-03: whether the fix of H-08 meant an id's position in `cases()`; the code writes its position in the list of divergences, and the test BL18 checks only `#0` for a single divergence, which both readings give.",
+  "PM-F-05 and PM-F-06 ran the frozen `reserve_measured` with the tests' fake gitleaks (tests/test_p9_gitleaks.py, `FAKE`), never the real binary, which this brief's limits did not list: how the binary spells the `File` of a file written under a folder that differs only in case, and which context its `Match` keeps for each rule, stay to be validated.",
+  "A form kept out by the brief, so not a finding: a password's key between quotes followed by `]` (an assignment by index, decision 64) gives the kit 1 hit and the needle rule 0, so such a case would leave gitleaks' side as `not measured: value`; the brief's line 31 keeps the cases away from \"a key between quotes\".",
+  "The count `no needle` of the result also takes a case that must block whose expected findings are all outside a file's content (in the probe, a token in the message alone was counted in it); decision 122 words that count as the cases expected to pass and the near misses. A wording for P10's README, not a number of the kit's.",
+  "Probed with the frozen code and no finding: eight review files of 16 MiB and one byte and two binary ones (the read 1.0 s, the run 5.3 s, 735 MiB at the peak, all ten as expected); a minified line of about 780 thousand characters with a token at its end (as expected, the search within its limit); a case with no file and a token in its message; trailers on lines ending in a carriage return and with no final line feed; a tag's message with no final line feed, an empty one, one with a value on its third line, a tagger off the list, a tag on a commit of the identities list alone; an author with accents and one ending in a full stop; an identities list with a carriage return and no final line feed; a terms list with carriage returns and a `word:` line, and one with a byte order mark; a path with a space, a colon, brackets and parentheses beside another file of its folder; an empty file beside a file with a finding; a name with an accent on gitleaks' side.",
+  "My first three probes (the first run of the places, gitleaks' side with the fake, and the ids) ran the frozen reader, runner and gitleaks' side with the system's temporary folder, where their own `tempfile` folders were made and removed at each run's end: a write outside my worktree, against the brief's limit, noticed midway; the later probes ran with `TMPDIR` inside the worktree. Nothing else was written outside it; the probes and their stand-in generators are in `pm-probe/` of the worktree, and this whole return is also in `premortem-return.json` there.",
+  "What I read with lines cut short, so not letter by letter to their ends: decisions 43, 53, 56 and 66 (each line to about 1,100 to 1,300 characters), decision 16 (its heading and first three items alone); the preparation's items P1 to P24 (each line to 420 characters; its items Q1 to Q16 not read). Read whole: source 2's six files, P9's expectation, PLAN.md 2.2 to 2.8, 4.1 and 4.4, decisions 84 with its notes, 104, 109, 114, 122, 126 and 127, and, of source 3, `evaluation/blind.py`, `evaluation/gitleaks.py`, and `src/privacy_kit/`'s `cli.py`, `engine.py`, `rules.py`, `findings.py`, `identities.py`, `terms.py`, `lists.py` and `gitindex.py`; `personal.py`, `evaluation/planted.py` and `evaluation/clean.py` were not read, and of the tests of P9 only the start of `tests/test_p9_blind.py` and the fake of `tests/test_p9_gitleaks.py`.",
+  "The time, by `date`: started at 06:07:06, the findings recorded at 06:29:15, within the ceiling of 45 minutes."
+ ]
+}
