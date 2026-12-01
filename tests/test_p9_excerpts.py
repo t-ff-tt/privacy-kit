@@ -1,7 +1,7 @@
-"""Decision 112: each excerpt of tools/mutants.json occurs once in its file, by the instrument's own count, in the suite, so in the
-CI and in every acceptance, in seconds, before any whole list (P9's expectation, B). The cases build lists of their own; the
-check of this repository's own list is a step of tools/ci.sh (CI3), since a mutant's observed copy changes the files it reads.
-The names the code before lacks are reached at the call, by `caught`.
+"""Decision 112: each excerpt of tools/mutants.json occurs once in its file, by the instrument's own count, in seconds, before
+any whole list (P9's expectation, B). The cases here, in the suite, so in the CI and in every acceptance, build lists of their
+own; the check of this repository's own list is a step of tools/ci.sh (CI3), not of the suite, since a mutant's observed copy
+changes the files it reads. The names the code before lacks are reached at the call, by `caught`.
 """
 import importlib
 import json
