@@ -1,6 +1,6 @@
 # P9's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; and 1 to 21 at the green and its acceptance; and 1 to 24 at the CI's steps and the reviewers' launch; and 1 to 25 at the check of each finding's launch; and 1 to 31 at the review's triage, with the reviewers' and the check's measures and the fixes' size; and 1 to 40 at the review fixes' green and their acceptance, with decision 126's estimate; and 1 to 44 after the fixes' commit, with its acceptance's check of the tests and the CI's steps, and the session's points; and, on 2026-12-01, at P9's second session, 1 to 120 at P9's close: the second session's start, the hostile rehearsal's preview, the freeze, its whole list and its sha256, the pre-mortem and its fixes, the official rehearsals, the push, the CI's red and the disk-aware tests, the blind reserve's single run and its result, and the divergence proof; and 1 to 132 at the close's mechanical part: the size, the agents' worktrees, the run's table by type, the projection of P10, the mechanical checks and the review record's tables; and 1 to 140 at the session checker's block: the copy's root for an e-mail, the checker's return, its citations, the counts made again for its findings and the checks after its answers; these keep their numbers. The clock at this bring, by bring.py's `date`: Tue Dec  1 17:08:19 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; and 1 to 21 at the green and its acceptance; and 1 to 24 at the CI's steps and the reviewers' launch; and 1 to 25 at the check of each finding's launch; and 1 to 31 at the review's triage, with the reviewers' and the check's measures and the fixes' size; and 1 to 40 at the review fixes' green and their acceptance, with decision 126's estimate; and 1 to 44 after the fixes' commit, with its acceptance's check of the tests and the CI's steps, and the session's points; and, on 2026-12-01, at P9's second session, 1 to 120 at P9's close: the second session's start, the hostile rehearsal's preview, the freeze, its whole list and its sha256, the pre-mortem and its fixes, the official rehearsals, the push, the CI's red and the disk-aware tests, the blind reserve's single run and its result, and the divergence proof; and 1 to 132 at the close's mechanical part: the size, the agents' worktrees, the run's table by type, the projection of P10, the mechanical checks and the review record's tables; and 1 to 140 at the session checker's block: the copy's root for an e-mail, the checker's return, its citations, the counts made again for its findings and the checks after its answers; and 1 to 148 at the close's push: the pin, the timing, the proof, the session checks, the dry run, the push and the CI; these keep their numbers. The clock at this bring, by bring.py's `date`: Tue Dec  1 17:29:50 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. start-session-checks.out: P9's start: the session checks with the pinned commit 8b8aeb1 and the freeze file's sha256 b4382247..., gitleaks' binary included: all pass; STATUS, P9's report
 
@@ -5469,3 +5469,221 @@ their lines moved by the notes added under decisions 114, 121 and 123, and 5 new
 - report.md 85 (the session checker's paragraph): 136 and 137, by number: cited.
 - briefs/session-p9-checker.md 15: 125 and 132, by number: cited.
 0 left with a number from a script and no source.
+
+## 141. pin-wheel-8b8aeb1.out: P9's close, the pin (decision 48): the wheel of the pin before, 8b8aeb1, built and kept, its sha256 recorded beside it; wheel exit 0; STATUS, P9's report
+
+Tue Dec  1 17:09:06 -03 2026
+pin: wheel of 8b8aeb1baaf021589f300e54bcc983087b402ba4 built: privacy_kit-0.1.0.dev0-py3-none-any.whl; sha256 1b1bd2e610fc6a24c05d8b544116f21062a75b8144f10c5e088baa4c469d653a (recorded beside it); the venv untouched
+wheel exit 0
+Tue Dec  1 17:09:07 -03 2026
+
+## 142. pin-close-p9.out: P9's close, the pin: bfd5de2, the close's commit after the checker's records, pinned; the commit recorded beside the venv bfd5de2; pin exit 0; STATUS, P9's report
+
+Tue Dec  1 17:09:07 -03 2026
+before: 8b8aeb1baaf021589f300e54bcc983087b402ba4
+pin: kit 0.1.0.dev0; pinned commit: bfd5de20275332e24b29e241bae6347fd56db49e
+pin exit 0
+the commit recorded beside the venv: bfd5de20275332e24b29e241bae6347fd56db49e
+
+## 143. timing-pin-p9.out: P9's close, the timing through the pinned Python, on AC power: 8 measures within their limits; a history of 1,000 commits 41.631 s against 60 s; STATUS, P9's report
+
+Tue Dec  1 17:09:08 -03 2026
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.463 s, exit 0; limit 1 s: within
+a commit of 1000 files: 6.358 s, exit 0; limit 10 s: within
+the trap: 2.162 s, exit 3; limit 5 s: within
+the largest file: 388293 bytes, of 435; limit 1048576 bytes: within
+the slowest search: 0.201 s, in this process; limit 2 s: within
+a dense file: 0.664 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 41.631 s, exit 0; limit 60 s: within
+the installed hook: 0.448 s, exit 0; limit 1 s: within
+timing: 8 measures; within their limits: 8
+timing exit 0
+Tue Dec  1 17:10:06 -03 2026
+
+## 144. proof-close-p9.out: P9's close, the proof in a throwaway clone at bfd5de2 with the pinned Python: the 3 hooks active; 28 attempts, 28 as expected; STATUS, P9's report
+
+Tue Dec  1 17:10:06 -03 2026
+the clone at bfd5de202753; the pinned commit bfd5de202753; the same; the Python: the pinned one
+the remote seeded with the clone's history, before any hook: exit 0
+kit install exit 0; kit status exit 0: kit: the 3 hooks are active
+the categories, by their whole names: leak_check.sh's 10 in a content and the message and 1 in a file's name; this script's 10, and the file's name: the same
+
+## a clean push: exit 0; as expected
+   kit: clean: 1 commit, 1 file, 0 tags, 1 name
+
+## absolute home paths, in a content: exit 1; as expected
+   b6f6e63d2095 proof-content-0.txt:2: home_path
+   kit: blocked: 1 finding
+
+## absolute home paths, in the message: exit 1; as expected
+   e07dfa478a4d message:3: home_path
+   kit: blocked: 1 finding
+
+## private key blocks, in a content: exit 1; as expected
+   d235e1179560 proof-content-1.txt:2: private_key
+   kit: blocked: 1 finding
+
+## private key blocks, in the message: exit 1; as expected
+   987e2bf62054 message:3: private_key
+   kit: blocked: 1 finding
+
+## token formats, in a content: exit 1; as expected
+   ea786c5ed958 proof-content-2.txt:2: token
+   kit: blocked: 1 finding
+
+## token formats, in the message: exit 1; as expected
+   ff61d7fc6cd7 message:3: token
+   kit: blocked: 1 finding
+
+## assignments with a value, in a content: exit 1; as expected
+   eb70cb6bfd51 proof-content-4.yaml:2: password_assignment
+   kit: blocked: 1 finding
+
+## assignments with a value, in the message: exit 1; as expected
+   967121fe60ad message:3: password_assignment
+   kit: blocked: 1 finding
+
+## URLs with credentials, in a content: exit 1; as expected
+   e9333bb0c14e proof-content-4.txt:2: url_credentials
+   kit: blocked: 1 finding
+
+## URLs with credentials, in the message: exit 1; as expected
+   b5dd9ec2a1c8 message:3: url_credentials
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in a content: exit 1; as expected
+   121cdcb24549 proof-content-5.txt:2: cpf
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in the message: exit 1; as expected
+   d9a7a0cc462d message:3: cpf
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in a content: exit 1; as expected
+   36bfff803c62 proof-content-6.txt:2: cnpj_numeric
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in the message: exit 1; as expected
+   12df769ef6c4 message:3: cnpj_numeric
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in a content: exit 1; as expected
+   96dcf4cc9f88 proof-content-7.txt:2: phone
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in the message: exit 1; as expected
+   6e38ebae724c message:3: phone
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in a content: exit 1; as expected
+   ff2dfc62fda2 proof-content-8.txt:2: email
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in the message: exit 1; as expected
+   53cfce509d9e message:3: email
+   kit: blocked: 1 finding
+
+## private terms, in a content: exit 1; as expected
+   7297719786af proof-content-9.txt:2: private_term
+   kit: blocked: 1 finding
+
+## private terms, in the message: exit 1; as expected
+   052a13ab6420 message:3: private_term
+   kit: blocked: 1 finding
+
+## private terms, in a file's name: exit 1; as expected
+   5a7a03ba41f3 notes-[private_term].txt: in the path: private_term
+   kit: blocked: 1 finding
+
+## an author off the list: exit 1; as expected
+   ef74aadcc934 author: identity
+   kit: blocked: 1 finding
+
+## a tagger off the list: exit 1; as expected
+   tag proof-tagged: tagger: identity
+   kit: blocked: 1 finding
+
+## a branch's name: exit 1; as expected
+   ref proof-[cpf]: in the name: cpf
+   kit: blocked: 1 finding
+
+## a tag's name: exit 1; as expected
+   ref proof-[cpf]: in the name: cpf
+   kit: blocked: 1 finding
+
+## a deletion of a ref whose name holds a value (made with the hooks off): exit 0; as expected
+   kit: clean: 0 commits, 0 files, 0 tags, 0 names
+
+## a clean push, at the end: exit 0; as expected
+   kit: clean: 1 commit, 1 file, 0 tags, 1 name
+
+the remote's refs at the end: 1 (refs/heads/main)
+attempts: 28; as expected: 28; not: 0
+proof exit 0
+Tue Dec  1 17:11:05 -03 2026
+
+## 145. session-checks-close-p9.out: P9's close, the session checks with the new pin, bfd5de2, and the freeze file's sha256 b4382247..., gitleaks' binary included: all pass; the next session's checks use this pin; STATUS, P9's report
+
+Tue Dec  1 17:11:05 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (bfd5de20275332e24b29e241bae6347fd56db49e)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+checks exit 0
+
+## 146. dry-run-p9-close.out: P9's close, the push's dry run by push_close.sh of decision 97's sha256, through the kit's pre-push alone: clean, 2 commits, 17 files (12 distinct), 1 name; 40cbbfb..bfd5de2 main -> main; the remote's address not printed; P9's report
+
+Tue Dec  1 17:11:20 -03 2026
+kit: clean: 2 commits, 17 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   40cbbfb..bfd5de2  main -> main
+dry-run exit 0
+Tue Dec  1 17:11:21 -03 2026
+
+## 147. push-p9-close.out: P9's close, the push with the owner's ok (the companion's check: HEAD bfd5de2, 2 commits, the noreply in author and committer, 12 distinct files, all in docs/, the tree clean, no home path, e-mail, outside term nor seed's value in the new lines): by push_close.sh of decision 97's sha256, through the kit's pre-push alone: clean; 40cbbfb..bfd5de2 main -> main; push exit 0; P9's report
+
+Tue Dec  1 17:12:58 -03 2026
+kit: clean: 2 commits, 17 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   40cbbfb..bfd5de2  main -> main
+push exit 0
+Tue Dec  1 17:13:01 -03 2026
+
+## 148. ci-bfd5de2.out: P9's close, the CI of bfd5de2, followed from the repository's folder: push, completed, success; both jobs, 3.13 and 3.15, 7 of 7 steps; STATUS, P9's report
+
+Tue Dec  1 17:29:21 -03 2026
+the run of bfd5de20275332e24b29e241bae6347fd56db49e, by gh run view --json (no run id): push, completed, success
+job tests (3.13): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+job tests (3.15): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+ci_view exit 0
