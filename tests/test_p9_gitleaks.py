@@ -10,6 +10,7 @@ import os
 import random
 import string
 import sys
+import tempfile
 import unicodedata
 
 import pytest
@@ -185,15 +186,28 @@ def twins(first, second, token_first):
     return case
 
 
+def merged(first, second):
+    """The expected by the disk itself, measured at the test and never supposed, in a temporary folder made as gitleaks' side
+    makes its own: whether this disk takes `second` for `first` once `first` exists (this Mac's APFS does, by case and by
+    normalization; the CI's Linux disk does not). A disk that merges them makes the case "not measured: file: collision"; one
+    that does not keeps both files apart, and the case is read."""
+    with tempfile.TemporaryDirectory() as probe:
+        os.mkdir(os.path.join(probe, first))
+        return os.path.exists(os.path.join(probe, second))
+
+
+def expected_twins(merges):
+    return [{"verdict": "not measured", "why": "file: collision"} if merges else {"verdict": "caught"}, {"verdict": "caught"}]
+
+
 @pytest.mark.parametrize("token_first", [True, False], ids=["the-token-s-folder-first", "the-silent-file-s-first"])
 def test_folders_that_differ_only_in_case_are_the_case_s_own(fake, token_first):  # GS12 (decision 128, PM-H-01)
     got = full_side(fake, [twins("Conf", "conf", token_first), secret("r-good")])
-    assert (got["cases"] if isinstance(got, dict) else got) == [
-        {"verdict": "not measured", "why": "file: collision"}, {"verdict": "caught"}]
+    assert (got["cases"] if isinstance(got, dict) else got) == expected_twins(merged("Conf", "conf"))
 
 
 def test_folders_that_differ_only_in_normalization_are_the_case_s_own(fake):  # GS13 (decision 128, PM-H-01)
     composed = unicodedata.normalize("NFC", "Cafe\u0301")
-    got = full_side(fake, [twins(composed, unicodedata.normalize("NFD", composed), True), secret("r-good")])
-    assert (got["cases"] if isinstance(got, dict) else got) == [
-        {"verdict": "not measured", "why": "file: collision"}, {"verdict": "caught"}]
+    decomposed = unicodedata.normalize("NFD", composed)
+    got = full_side(fake, [twins(composed, decomposed, True), secret("r-good")])
+    assert (got["cases"] if isinstance(got, dict) else got) == expected_twins(merged(composed, decomposed))
