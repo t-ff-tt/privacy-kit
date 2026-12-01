@@ -10,6 +10,7 @@ import os
 import random
 import string
 import sys
+import unicodedata
 
 import pytest
 
@@ -172,3 +173,27 @@ def test_a_secret_expected_only_outside_a_file_s_content_is_not_read(fake):  # G
     case = secret("r-message")
     case["expected"]["without_word"]["findings"][0].update({"place": "message", "file": None})
     assert side(fake, [case]) == [{"verdict": "not read", "why": "not a file's content"}]
+
+
+def twins(first, second, token_first):
+    """A token's case whose two files sit under folders spelled `first` and `second` (the pre-mortem's PM-H-01)."""
+    case = secret("r-twins")
+    found = [{"path": MaskedValue("path", f"{first}/r-twins.txt"), "data": case["files"][0]["data"]},
+             {"path": MaskedValue("path", f"{second}/other.txt"), "data": MaskedValue("data", b"plain\n")}]
+    case["files"] = found if token_first else found[::-1]
+    case["expected"]["without_word"]["findings"][0]["file"] = 0 if token_first else 1
+    return case
+
+
+@pytest.mark.parametrize("token_first", [True, False], ids=["the-token-s-folder-first", "the-silent-file-s-first"])
+def test_folders_that_differ_only_in_case_are_the_case_s_own(fake, token_first):  # GS12 (decision 128, PM-H-01)
+    got = full_side(fake, [twins("Conf", "conf", token_first), secret("r-good")])
+    assert (got["cases"] if isinstance(got, dict) else got) == [
+        {"verdict": "not measured", "why": "file: collision"}, {"verdict": "caught"}]
+
+
+def test_folders_that_differ_only_in_normalization_are_the_case_s_own(fake):  # GS13 (decision 128, PM-H-01)
+    composed = unicodedata.normalize("NFC", "Cafe\u0301")
+    got = full_side(fake, [twins(composed, unicodedata.normalize("NFD", composed), True), secret("r-good")])
+    assert (got["cases"] if isinstance(got, dict) else got) == [
+        {"verdict": "not measured", "why": "file: collision"}, {"verdict": "caught"}]

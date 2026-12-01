@@ -1347,3 +1347,71 @@ FAILED tests/test_p9_probes.py::test_a_direct_line_other_than_its_expected_one_i
 2 failed in 0.13s
 exit 1
 Mon Nov 30 22:18:52 -03 2026
+
+## 13. the pre-mortem's fixes (decision 128): PF1 to PF4, GS12, GS13 and PO5 amended on the code before, d195c86, every failure by an AssertionError; PO8, amended, passing, as its row says
+
+Tue Dec  1 07:00:10 -03 2026
+the base: d195c86; the expectation's blob at this run: 530d5f5761d340033686d31493724c4ab1819ec0
+FFFFFF............FFF....F....                                                                                                                                                                                                                                                                                                                                                                                                                                                                               [100%]
+===================================================================================================================================================================================================================================================== FAILURES =====================================================================================================================================================================================================================================================
+____________________________________________________________________________________________________________________________________________________________________________________________________________________ test_an_env_file_beside_a_silent_file_of_its_folder_is_placed[at-the-root] ____________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p9_pm.py:31: in test_an_env_file_beside_a_silent_file_of_its_folder_is_placed
+    assert runner.run_places([case(files)]) == in_path("env_file", index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+____________________________________________________________________________________________________________________________________________________________________________________________________________________ test_an_env_file_beside_a_silent_file_of_its_folder_is_placed[in-a-folder] ____________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p9_pm.py:31: in test_an_env_file_beside_a_silent_file_of_its_folder_is_placed
+    assert runner.run_places([case(files)]) == in_path("env_file", index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+________________________________________________________________________________________________________________________________________________________________________________________________________________ test_an_env_file_beside_a_silent_file_of_its_folder_is_placed[beside-its-example] _________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p9_pm.py:31: in test_an_env_file_beside_a_silent_file_of_its_folder_is_placed
+    assert runner.run_places([case(files)]) == in_path("env_file", index)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+___________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_term_as_a_file_s_name_beside_a_silent_file_is_placed ____________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p9_pm.py:37: in test_a_term_as_a_file_s_name_beside_a_silent_file_is_placed
+    assert runner.run_places([case(files, terms=f"{term}\n")]) == in_path("private_term", 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+___________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_token_as_a_file_s_name_beside_a_silent_file_is_placed ___________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p9_pm.py:43: in test_a_token_as_a_file_s_name_beside_a_silent_file_is_placed
+    assert runner.run_places([case(files)]) == in_path("token", 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+___________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_six_hundred_files_each_with_a_line_are_placed_in_order ____________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p9_pm.py:49: in test_six_hundred_files_each_with_a_line_are_placed_in_order
+    assert got == list(range(600))
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+________________________________________________________________________________________________________________________________________________________________________________________________________________ test_folders_that_differ_only_in_case_are_the_case_s_own[the-token-s-folder-first] ________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p9_gitleaks.py:191: in test_folders_that_differ_only_in_case_are_the_case_s_own
+    assert (got["cases"] if isinstance(got, dict) else got) == [
+E   AssertionError
+________________________________________________________________________________________________________________________________________________________________________________________________________________ test_folders_that_differ_only_in_case_are_the_case_s_own[the-silent-file-s-first] _________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p9_gitleaks.py:191: in test_folders_that_differ_only_in_case_are_the_case_s_own
+    assert (got["cases"] if isinstance(got, dict) else got) == [
+E   AssertionError
+________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_folders_that_differ_only_in_normalization_are_the_case_s_own _________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p9_gitleaks.py:198: in test_folders_that_differ_only_in_normalization_are_the_case_s_own
+    assert (got["cases"] if isinstance(got, dict) else got) == [
+E   AssertionError
+__________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_silent_near_miss_beside_a_value_is_placed_on_the_value ___________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p8_runner.py:61: in test_a_silent_near_miss_beside_a_value_is_placed_on_the_value
+    assert placing([("docs/[cpf].txt", "path")], raws, 4) == [raws.index(f"docs/{valid}.txt")]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+============================================================================================================================================================================================================================================= short test summary info ==============================================================================================================================================================================================================================================
+FAILED tests/test_p9_pm.py::test_an_env_file_beside_a_silent_file_of_its_folder_is_placed[at-the-root] - AssertionError
+FAILED tests/test_p9_pm.py::test_an_env_file_beside_a_silent_file_of_its_folder_is_placed[in-a-folder] - AssertionError
+FAILED tests/test_p9_pm.py::test_an_env_file_beside_a_silent_file_of_its_folder_is_placed[beside-its-example] - AssertionError
+FAILED tests/test_p9_pm.py::test_a_term_as_a_file_s_name_beside_a_silent_file_is_placed - AssertionError
+FAILED tests/test_p9_pm.py::test_a_token_as_a_file_s_name_beside_a_silent_file_is_placed - AssertionError
+FAILED tests/test_p9_pm.py::test_six_hundred_files_each_with_a_line_are_placed_in_order - AssertionError
+FAILED tests/test_p9_gitleaks.py::test_folders_that_differ_only_in_case_are_the_case_s_own[the-token-s-folder-first] - AssertionError
+FAILED tests/test_p9_gitleaks.py::test_folders_that_differ_only_in_case_are_the_case_s_own[the-silent-file-s-first] - AssertionError
+FAILED tests/test_p9_gitleaks.py::test_folders_that_differ_only_in_normalization_are_the_case_s_own - AssertionError
+FAILED tests/test_p8_runner.py::test_a_silent_near_miss_beside_a_value_is_placed_on_the_value - AssertionError
+10 failed, 20 passed in 5.70s
+exit 1
+Tue Dec  1 07:00:10 -03 2026

@@ -55,10 +55,10 @@ def test_two_paths_that_print_alike_are_placed_by_the_order():  # PO4, P2's revi
     assert placing(lines, ["a\x85", "a\udc85"], 7) == [0, 1]
 
 
-def test_a_silent_near_miss_beside_a_value_is_refused():  # PO5, decision 104's residual
+def test_a_silent_near_miss_beside_a_value_is_placed_on_the_value():  # PO5, decision 104's residual, closed by decision 128
     valid, near = cpf("PO5"), cpf("PO5", near=True)
     raws = sorted([f"docs/{valid}.txt", f"docs/{near}.txt"])
-    assert placing([("docs/[cpf].txt", "path")], raws, 4) == "RunnerError: case 4: its lines fit 2 placements of its files"
+    assert placing([("docs/[cpf].txt", "path")], raws, 4) == [raws.index(f"docs/{valid}.txt")]
 
 
 def test_a_plain_file_and_a_file_with_a_content_finding():  # PO6
@@ -72,10 +72,10 @@ def test_a_shown_path_that_fits_no_file_is_refused():  # PO7
     assert placing([("b.txt", 1)], ["a.txt"], 2) == "RunnerError: case 2: its lines fit 0 placements of its files"
 
 
-def test_a_bracket_fits_only_its_own_types():  # PO8
+def test_a_bracket_fits_only_its_own_types():  # PO8 (amended at decision 128: by the path the kit itself would print)
+    address = planted.email(random.Random("P8:PO8"))
     assert (placing([("docs/[cpf].txt", "path")], ["docs/notes.txt", f"docs/{cpf('PO8')}.txt"], 0),
-            placing([("[email]/a.txt", "path")], ["notes/a.txt", "x@y/a.txt"], 0),
-            placing([("[private_term].txt", "path")], ["notes.txt"], 0)) == ([1], [1], [0])
+            placing([("[email]/a.txt", "path")], ["notes/a.txt", f"{address}/a.txt"], 0)) == ([1], [1])
 
 
 def test_a_file_s_lines_go_down_its_places_and_a_new_file_starts_again():  # PO9
