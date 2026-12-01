@@ -1902,7 +1902,7 @@
  {"id": "reserve-side-reads-unmeasured", "kills": "tests/test_p9_gitleaks.py::test_a_case_not_measured_at_the_read_or_the_build_stays_out", "file": "evaluation/gitleaks.py",
   "old": "        if case.get(\"not_measured\") or got.get(\"outcome\") == \"not_measured\":", "new": "        if case.get(\"not_measured\"):"},
  {"id": "reserve-side-writes-unreadable", "kills": "tests/test_p9_gitleaks.py::test_a_case_its_rule_cannot_read_is_not_measured_and_not_scanned", "file": "evaluation/gitleaks.py",
-  "old": "                verdicts[n] = {\"verdict\": \"not measured\", \"why\": f\"value: {reason.kind}\"}\n                continue\n", "new": "                verdicts[n] = {\"verdict\": \"not measured\", \"why\": f\"value: {reason.kind}\"}\n"},
+  "old": "                verdicts[n] = {\"verdict\": \"not measured\", \"why\": f\"value: {reason.kind}\"}\n                continue\n", "new": "                verdicts[n] = {\"verdict\": \"not measured\", \"why\": f\"value: {reason.kind}\"}\n                mine = []\n"},
  {"id": "reserve-side-all-rules", "kills": "tests/test_p9_gitleaks.py::test_another_rule_s_case_is_not_this_side_s", "file": "evaluation/gitleaks.py",
   "old": "        elif case[\"rule\"] not in CONTENT_RULES:", "new": "        elif False:"},
  {"id": "blind-no-sentinel-check", "kills": "tests/test_p9_blind.py::test_a_kit_that_passes_everything_stops_the_run_at_a_sentinel", "file": "evaluation/blind.py",
