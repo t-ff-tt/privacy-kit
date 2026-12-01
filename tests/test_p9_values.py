@@ -96,9 +96,10 @@ def test_only_the_value_after_the_plan_s_key_is_taken():  # VL6
 @pytest.mark.parametrize("prefix, size", [("gh" + "p_", 36), ("github" + "_pat_", 40), ("sk" + "-ant-", 40), ("AK" + "IA", 16),
                                           ("xo" + "xb-", 30), ("pat" + "-na1-", 36)],
                          ids=["github", "github-pat", "anthropic", "aws", "slack", "hubspot"])
-def test_a_token_gives_the_run_from_its_prefix(prefix, size):  # VL7
-    token = prefix + word(size, string.ascii_uppercase + string.digits if prefix.startswith("AK") else string.ascii_letters
-                          + string.digits)
+def test_a_token_gives_the_run_from_its_prefix(prefix, size):  # VL7 (HubSpot's body in hexadecimal, amended at the review)
+    alphabet = (string.ascii_uppercase + string.digits if prefix.startswith("AK") else "0123456789abcdef-" if prefix.startswith("pat")
+                else string.ascii_letters + string.digits)
+    token = prefix + word(size, alphabet)
     line = f"{word(48)} {token}"
     assert needles(case("token", line)) == [("windows", token)]
 
@@ -141,3 +142,15 @@ def test_the_rule_reads_the_planted_set_s_secrets_with_no_extra_and_no_short_nee
             short += sum(1 for t in windows if len(t) < 8)
         return len(chosen), uncovered, extra, short
     assert caught(named, counts) == (52, 0, 0, 0)
+
+
+def test_a_name_made_of_a_prefix_and_a_word_is_no_needle():  # VL11 (decision 121, H-03)
+    value = "xo" + "xb-" + word(30)
+    line = "github" + "_pat_" + word(5, string.ascii_lowercase) + " = " + value
+    assert needles(case("token", line)) == [("windows", value)]
+
+
+def test_an_unquoted_value_runs_to_white_space_as_the_kit_reads_it():  # VL12 (decision 121, H-12)
+    value = word(8) + ";" + word(12)
+    key = "DB_PASS" + "WORD="  # the key built at run time, as the tests build their values (the kit's own pre-commit)
+    assert needles(case("password_assignment", key + value + " # a comment", 1)) == [("windows", value)]

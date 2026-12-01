@@ -1,6 +1,6 @@
 # P9's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; and 1 to 21 at the green and its acceptance; and 1 to 24 at the CI's steps and the reviewers' launch; and 1 to 25 at the check of each finding's launch; and 1 to 31 at the review's triage, with the reviewers' and the check's measures and the fixes' size; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 21:45:51 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; and 1 to 21 at the green and its acceptance; and 1 to 24 at the CI's steps and the reviewers' launch; and 1 to 25 at the check of each finding's launch; and 1 to 31 at the review's triage, with the reviewers' and the check's measures and the fixes' size; and 1 to 40 at the review fixes' green and their acceptance, with decision 126's estimate; these keep their numbers. The clock at this bring, by bring.py's `date`: Mon Nov 30 22:59:12 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. start-session-checks.out: P9's start: the session checks with the pinned commit 8b8aeb1 and the freeze file's sha256 b4382247..., gitleaks' binary included: all pass; STATUS, P9's report
 
@@ -688,3 +688,172 @@ H-07, H-13, C-12, the docstrings: code 25, tests 30
 I-10, the probes' step: code 70, tests 70
 the section's table: 44 mutants, 88 lines
 the review's fixes: 885 lines (estimate); P9 at the green 1,572 + 885 = 2,457; the ceiling 2,626
+
+## 32. red-vs-table-p9.out: P9's review fixes' red against the expectation's table (red_vs_table_p9.py over red.txt's ninth run): 47 rows, 40 written red, every row with its test; GS11 and LA14 written red but passing on the code before; 41 tests failed, 3 outside the red rows, BL4 and BL11 amended and LA9b new; the expectation's amendment at the red
+
+rows 47; rows with red 40; rows with no test found 0: []
+red rows that did not fail 2: ['GS11', 'LA14']
+failed tests 41; failed outside the red rows 3: ['test_p9_blind.py::test_a_generator_that_does_not_run_stops_before_the_run', 'test_p9_blind.py::test_the_harness_s_sha256_covers_what_the_run_executes', 'test_p9_launch.py::test_a_folder_left_unwritable_is_removed_on_the_second_try']
+
+## 33. p9-review-mutants.out: P9's review fixes' mutants (p9_review_mutants.py): 53 new and 7 rewrites of older ones, each old text occurring once in its file; the expectation's amendment at the green
+
+P9's review mutants: 53; rewrites: 7; old texts not once: 0
+
+## 34. excerpts-review.out: P9's review fixes' green: tools/excerpts.py over the list with the review's mutants: 1,023 mutants, each excerpt occurring once (decision 112)
+
+excerpts: 1023 mutants, each occurs once
+
+## 35. size-review.out: P9's review fixes' size in decision 32's unit: from 3b2a069, 14 files, 1,065 lines added, 133 deleted, 1.20 times the section's estimate; P9 whole from aabba3a, 32 files, 2,504 added, 69 deleted, within decision 120's ceiling of 2,626, 122 left; the first version's sum, 2,637, counted each line the review rewrote twice
+
+the review's fixes, from 3b2a069: files 14 added 1065 deleted 133
+171	27	tests/test_p9_launch.py
+129	11	tests/test_p9_blind.py
+114	8	tools/mutants.json
+109	0	tests/test_p9_probes.py (new)
+100	13	evaluation/blind.py
+78	12	evaluation/launch.py
+71	22	evaluation/gitleaks.py
+68	0	evaluation/probes_step.py (new)
+67	5	tests/test_p9_clock.py
+61	29	tools/clock_times.py
+55	0	tests/test_p9_gitleaks.py
+18	0	tests/test_p9_excerpts.py
+16	3	tests/test_p9_values.py
+8	3	tools/excerpts.py
+the estimate about 885: 1.20 times it; past 1.5 times: no
+P9 whole, from aabba3a (decision 32's unit): files 32 added 2504 deleted 69; decision 120's ceiling 2626: within, 122 lines left
+the first version's sum, the green's 1572 and the fixes' 1065: 2637, each line the review rewrote counted twice
+
+## 36. acceptance-review-suite.out: P9's review fixes' acceptance: the whole suite, 1,532 passed, the tree still
+
+Mon Nov 30 22:21:26 -03 2026
+the command (review, suite): -m pytest -q ... (5 arguments)
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 14%]
+........................................................................ [ 18%]
+........................................................................ [ 23%]
+........................................................................ [ 28%]
+........................................................................ [ 32%]
+........................................................................ [ 37%]
+........................................................................ [ 42%]
+........................................................................ [ 46%]
+........................................................................ [ 51%]
+........................................................................ [ 56%]
+........................................................................ [ 61%]
+........................................................................ [ 65%]
+........................................................................ [ 70%]
+........................................................................ [ 75%]
+........................................................................ [ 79%]
+........................................................................ [ 84%]
+........................................................................ [ 89%]
+........................................................................ [ 93%]
+........................................................................ [ 98%]
+....................                                                     [100%]
+1532 passed in 620.88s (0:10:20)
+suite exit 0
+the tree still: yes (800b9c0ffc2bf437..., 800b9c0ffc2bf437...)
+Mon Nov 30 22:31:48 -03 2026
+
+## 37. acceptance-review-none.out: P9's review fixes' acceptance: the None-check, 360 functions rewritten, 1,532 tests run, 0 still passing, the tree still
+
+Mon Nov 30 22:32:44 -03 2026
+the command (review, none): tools/none_check.py ... (1 arguments)
+functions rewritten: 360; tests run: 1532; tests still passing: 0
+none exit 0
+the tree still: yes (800b9c0ffc2bf437..., 800b9c0ffc2bf437...)
+Mon Nov 30 22:33:41 -03 2026
+
+## 38. acceptance-review-nored.out: P9's review fixes' acceptance: tools/no_red.py over P9's range, 91 tests new or changed, 8 with no red, 0 with no mutant; their 9 mutants each at an assertion of its own case, the tree still
+
+Mon Nov 30 22:33:41 -03 2026
+the command (review, nored): tools/no_red.py aabba3a docs/method/P9/red.txt ... (3 arguments)
+broad-no-files: at an assertion of its own case
+form-tests-only: at an assertion of its own case
+door-note-per-copy: at an assertion of its own case
+unmutated-inverted: at an assertion of its own case
+unmutated-limit-as-failure: at an assertion of its own case
+clock-base-as-head: at an assertion of its own case
+reserve-verdict-no-content-read: at an assertion of its own case
+blind-harness-stop-not-counted: at an assertion of its own case
+launch-tmpdir-fixed: at an assertion of its own case
+mutants: 9; each at an assertion of its own case: 9
+no_red: 91 tests new or changed since the base; with no red: 8; with no mutant: 0
+nored exit 0
+the tree still: yes (800b9c0ffc2bf437..., 800b9c0ffc2bf437...)
+Mon Nov 30 22:44:51 -03 2026
+
+## 39. acceptance-review-reasons.out: P9's review fixes' acceptance: the review's 53 mutants and 7 rewrites by --reasons, 60 of 60 at an assertion of their own case, the tree still
+
+Mon Nov 30 22:44:51 -03 2026
+the command (review, reasons): tools/mutants.py --reasons --only ... (63 arguments)
+clock-zulu-edge-off: at an assertion of its own case
+clock-untracked-skipped: at an assertion of its own case
+clock-header-skipped: at an assertion of its own case
+needle-token-longest-run: at an assertion of its own case
+launch-path-as-given: at an assertion of its own case
+launch-error-shown: at an assertion of its own case
+launch-tmpdir-kept: at an assertion of its own case
+clock-colon-edge-off: at an assertion of its own case
+clock-hmin-off: at an assertion of its own case
+clock-word-t-edge-off: at an assertion of its own case
+clock-dot-edge-off: at an assertion of its own case
+clock-stamp-loose: at an assertion of its own case
+clock-names-quoted: at an assertion of its own case
+clock-color-kept: at an assertion of its own case
+clock-untracked-header-off: at an assertion of its own case
+clock-titles-off: at an assertion of its own case
+clock-base-as-head: at an assertion of its own case
+clock-base-error-raw: at an assertion of its own case
+excerpts-empty-passes: at an assertion of its own case
+needle-token-no-body: at an assertion of its own case
+needle-password-narrow: at an assertion of its own case
+reserve-verdict-whole-case: at an assertion of its own case
+reserve-verdict-no-content-read: at an assertion of its own case
+reserve-verdict-near-as-pass: at an assertion of its own case
+no-needle-count-off: at an assertion of its own case
+reserve-case-error-side: at an assertion of its own case
+reserve-file-error-side: at an assertion of its own case
+blind-out-unchecked: at an assertion of its own case
+blind-lines-by-rule: at an assertion of its own case
+blind-both-kit-only: at an assertion of its own case
+blind-no-needle-dropped: at an assertion of its own case
+blind-freeze-unchecked: at an assertion of its own case
+blind-harness-fixed: at an assertion of its own case
+blind-zero-cases-run: at an assertion of its own case
+blind-id-unchecked: at an assertion of its own case
+blind-seed-unchecked: at an assertion of its own case
+blind-usage-2: at an assertion of its own case
+blind-harness-stop-not-counted: at an assertion of its own case
+blind-contract-decode-off: at an assertion of its own case
+blind-generator-reason-dropped: at an assertion of its own case
+launch-out-as-given: at an assertion of its own case
+launch-out-unchecked: at an assertion of its own case
+launch-out-full-unchecked: at an assertion of its own case
+launch-out-denied-unchecked: at an assertion of its own case
+launch-isolation-unchecked: at an assertion of its own case
+launch-signals-default: at an assertion of its own case
+launch-child-left: at an assertion of its own case
+launch-removal-unchecked: at an assertion of its own case
+launch-retry-off: at an assertion of its own case
+launch-usage-2: at an assertion of its own case
+launch-signal-raw: at an assertion of its own case
+launch-line-unchecked: at an assertion of its own case
+launch-sandbox-missing-raw: at an assertion of its own case
+launch-tmpdir-fixed: at an assertion of its own case
+probes-path-unchecked: at an assertion of its own case
+probes-reserve-unchecked: at an assertion of its own case
+probes-names-unchecked: at an assertion of its own case
+probes-lines-unchecked: at an assertion of its own case
+probes-count-unchecked: at an assertion of its own case
+probes-direct-unchecked: at an assertion of its own case
+mutants: 60; each at an assertion of its own case: 60
+reasons exit 0
+the tree still: yes (800b9c0ffc2bf437..., 800b9c0ffc2bf437...)
+Mon Nov 30 22:56:51 -03 2026
+
+## 40. whole-list-estimate-p9.out: Decision 126's question: the whole list's machine time at the freeze, an estimate at P8's measured rate: 1,023 mutants at 3.13 s a mutant, 3,203 s, about 53 minutes
+
+P8's whole list: 2921 s over 933 mutants: 3.13 s a mutant
+tools/mutants.json now: 1023 mutants
+the whole list at that rate: 1023 x 3.13 s = 3203 s, about 53 minutes (estimate)

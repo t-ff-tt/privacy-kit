@@ -20,6 +20,7 @@ import json
 import os
 import random
 import re
+import shutil
 import string
 import subprocess
 import tempfile
@@ -37,6 +38,11 @@ KEY = re.compile(r"(?:senha|password|passwd|pwd|token|secret|api[_.-]?key|client
 PREFIXES = ("ghp_", "gho_", "ghu_", "ghs_", "ghr_", "github_pat_", "sk-ant-", "sk-proj-", "sk-", "AKIA", "ASIA", "xoxb-",
             "xoxp-", "xapp-", "pat-")  # PLAN.md, 2.2, each in its vendor's case
 RUN = re.compile(r"[A-Za-z0-9_-]+")
+BODIES = {"ghp_": r"[A-Za-z0-9]{20,}", "gho_": r"[A-Za-z0-9]{20,}", "ghu_": r"[A-Za-z0-9]{20,}", "ghs_": r"[A-Za-z0-9]{20,}",
+          "ghr_": r"[A-Za-z0-9]{20,}", "github_pat_": r"[A-Za-z0-9_]{20,}", "sk-ant-": r"[A-Za-z0-9_-]{20,}",
+          "sk-proj-": r"[A-Za-z0-9_-]{20,}", "sk-": r"[A-Za-z0-9_-]{20,}", "AKIA": r"[A-Z0-9]{16}", "ASIA": r"[A-Z0-9]{16}",
+          "xoxb-": r"[A-Za-z0-9-]{10,}", "xoxp-": r"[A-Za-z0-9-]{10,}", "xapp-": r"[A-Za-z0-9-]{10,}",
+          "pat-": r"[a-z0-9]+-[0-9a-f-]{30,}"}  # PLAN.md, 2.2's bodies, written again here: src/ is frozen and only read
 AUTHORITY_END = re.compile(r"[/?#\s'\"`<>()]")
 BASE64 = re.compile(r"[A-Za-z0-9+/=]+")
 
@@ -138,8 +144,8 @@ def key_needles(lines, at):
 
 
 def password_needles(line):
-    """Each value after one of the plan's keys and its operator: between quotes, or to the first white space, `,`, `;`, quote
-    or closing bracket; of 8 characters or more, the rule's own length."""
+    """Each value after one of the plan's keys and its operator: between quotes, or, bare, to the first white space or quote,
+    as the kit reads a bare value (H-12); of 8 characters or more, the rule's own length."""
     found = []
     for key in KEY.finditer(line):
         rest = line[key.end():]
@@ -147,16 +153,21 @@ def password_needles(line):
             close = rest.find(rest[0], 1)
             value = rest[1:close] if close > 0 else ""
         else:
-            value = re.match(r"[^\s,;)\]}'\"`]*", rest).group(0)
+            value = re.match(r"[^\s'\"`]*", rest).group(0)  # to white space or a quote, as the kit's own bare value (H-12)
         if len(value) >= WINDOW:
             found.append(("windows", value))
     return found
 
 
 def token_needles(line):
-    """Each run of letters, digits, `_` and `-` that starts with one of the plan's prefixes, in its vendor's case."""
-    return [("windows", run.group(0)) for run in RUN.finditer(line)
-            if run.group(0).startswith(PREFIXES) and len(run.group(0)) >= WINDOW]
+    """Each run of letters, digits, `_` and `-` that starts with one of the plan's prefixes, in its vendor's case, and whose
+    rest is that prefix's body by the plan's rule (H-03): a name made of a prefix and a word is no needle."""
+    found = []
+    for run in RUN.finditer(line):
+        prefix = next((p for p in sorted(PREFIXES, key=len, reverse=True) if run.group(0).startswith(p)), None)
+        if prefix and re.fullmatch(BODIES[prefix], run.group(0)[len(prefix):]) and len(run.group(0)) >= WINDOW:
+            found.append(("windows", run.group(0)))
+    return found
 
 
 def needles(case):
@@ -289,6 +300,16 @@ def expected(case):
     return case["expected"]["without_word"].get("findings", [])
 
 
+def against(wanted, mine, unread):
+    """A case expected to block, by its wanted findings, each in a file's content (both sides' one criterion, decision 121):
+    not read when gitleaks does not read one of their files; caught when each is on a line one of `mine` spans; else missed."""
+    if any(f["file"] in unread for f in wanted):
+        return {"verdict": "not read", "why": "its file"}
+    if all(any(k == f["file"] and start <= f["line"] <= end for k, start, end, _ in mine) for f in wanted):
+        return {"verdict": "caught"}
+    return {"verdict": "missed", "elsewhere": len(mine)}
+
+
 def verdict(case, got, mine, unread):
     """One case's verdict on gitleaks' side, by P8's criterion: `mine` its findings as (file, start, end, rule), `unread` its
     files the probe shows gitleaks does not read."""
@@ -298,11 +319,7 @@ def verdict(case, got, mine, unread):
     if case["rule"] in CONTENT_RULES and wanted and not case["near_miss"]:
         if any(f["place"] != "content" for f in wanted):
             return {"verdict": "not read", "why": "not a file's content"}
-        if any(f["file"] in unread for f in wanted):
-            return {"verdict": "not read", "why": "its file"}
-        if all(any(k == f["file"] and start <= f["line"] <= end for k, start, end, _ in mine) for f in wanted):
-            return {"verdict": "caught"}
-        return {"verdict": "missed", "elsewhere": len(mine)}
+        return against(wanted, mine, unread)
     if case["rule"] in CONTENT_RULES and case["near_miss"]:
         return {"verdict": "alarm", "findings": len(mine)} if mine else {"verdict": "quiet"}
     if wanted and any(f["place"] != "content" for f in wanted) and case["rule"] == "env_file":
@@ -328,12 +345,26 @@ def measured(cases, kit, clean, binary, values, config=CONFIG):
     return {"failed": None, "cases": verdicts, "clean": clean_hits, "allow comments": allow}
 
 
+def reserve_verdict(case, mine, unread):
+    """One reserve case's verdict on gitleaks' side (decision 121, R3): only its expected findings in a file's content of the
+    four types both tools cover are wanted, the others not gitleaks' to catch; a case expected to block, a near miss among
+    them, is caught or missed by them; one expected to pass gives an alarm or stays quiet. The cases not measured never come
+    here: `reserve_measured` gives them their verdict."""
+    branch = case["expected"]["without_word"]
+    wanted = [f for f in branch.get("findings", []) if f["place"] == "content" and set(f["types"]) & set(CONTENT_RULES)]
+    if branch["outcome"] == "block":
+        return against(wanted, mine, unread) if wanted else {"verdict": "not read", "why": "not a file's content"}
+    return {"verdict": "alarm", "findings": len(mine)} if mine else {"verdict": "quiet"}
+
+
 def reserve_measured(cases, kit, binary, config=CONFIG):
     """gitleaks' side over the blind reserve (P9's expectation, D3): only the cases of the four content rules that the kit
     measured and that have files, each with its needles (decision 114); a case not measured at the read or at the build, "not
-    measured", and one whose line its type's rule cannot read, "not measured: value", on this side alone; the other rules'
-    cases not this side's. Each case's verdict by P8's criterion, or the side's failure, with no verdict (decision 84)."""
-    verdicts, chosen, found = [None] * len(cases), [], []
+    measured", and one whose line its type's rule cannot read, "not measured: value", on this side alone; any other exception
+    of one case, at its needles or at its files' writing, that case's "not measured" by its class, never the side's (decision
+    121, R4); the other rules' cases not this side's; the cases scanned with no needle counted by rule (decision 122). Each
+    case's verdict by `reserve_verdict`, or the side's failure, with no verdict (decision 84)."""
+    verdicts, chosen, found, no_needle = [None] * len(cases), [], [], {}
     for n, (case, got) in enumerate(zip(cases, kit)):
         if case.get("not_measured") or got.get("outcome") == "not_measured":
             verdicts[n] = {"verdict": "not measured"}
@@ -341,19 +372,37 @@ def reserve_measured(cases, kit, binary, config=CONFIG):
             verdicts[n] = {"verdict": "not this side"}
         else:
             try:
-                found += needles(case)
+                mine = needles(case)
             except Unreadable as reason:
                 verdicts[n] = {"verdict": "not measured", "why": f"value: {reason.kind}"}
                 continue
+            except Exception as error:  # one case's error its own (R4); its class alone, never its message
+                verdicts[n] = {"verdict": "not measured", "why": f"case: {type(error).__name__}"}
+                continue
+            found += mine
+            if not mine:
+                no_needle[case["rule"]] = no_needle.get(case["rule"], 0) + 1
             chosen.append(n)
-    sets = [files_of(cases[n]) for n in chosen]
     try:
         with tempfile.TemporaryDirectory() as work:
-            where = write(sets, work)
+            kept, where = [], {}
+            for n in chosen:
+                try:
+                    for k, (raw, data) in enumerate(files_of(cases[n])):
+                        target = Path(work, f"c{len(kept)}", raw)
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_bytes(data)
+                        where[f"c{len(kept)}/{raw}"] = (len(kept), k)
+                except OSError as error:  # a file the disk refuses: that case's alone (R4)
+                    shutil.rmtree(Path(work, f"c{len(kept)}"), ignore_errors=True)
+                    where = {w: v for w, v in where.items() if v[0] != len(kept)}
+                    verdicts[n] = {"verdict": "not measured", "why": f"file: {type(error).__name__}"}
+                    continue
+                kept.append(n)
             hits = placed(scan(binary, work, [], config, written=list(where), found=found), work, where)
-        unread = read_files(sets, binary, [], config, found=found)
+        unread = read_files([files_of(cases[n]) for n in kept], binary, [], config, found=found)
     except Failed as failure:
-        return {"failed": str(failure), "cases": []}
-    for m, n in enumerate(chosen):
-        verdicts[n] = verdict(cases[n], kit[n], [f[1:] for f in hits if f[0] == m], {k for s, k in unread if s == m})
-    return {"failed": None, "cases": verdicts}
+        return {"failed": str(failure), "cases": [], "no needle": no_needle}
+    for m, n in enumerate(kept):
+        verdicts[n] = reserve_verdict(cases[n], [f[1:] for f in hits if f[0] == m], {k for s, k in unread if s == m})
+    return {"failed": None, "cases": verdicts, "no needle": no_needle}

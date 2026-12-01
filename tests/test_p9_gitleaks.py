@@ -117,3 +117,58 @@ def test_the_verdicts_are_p8_s(fake):  # GS3
 def test_another_rule_s_case_is_not_this_side_s(fake):  # GS4
     cases = [secret("r-cpf", rule="cpf"), secret("r-good")]
     assert (side(fake, cases), scanned(fake)) == ([{"verdict": "not this side"}, {"verdict": "caught"}], ["c0/r-good.txt"])
+
+
+# The review's fixes (decision 121, R3 and R4; decision 122)
+
+def full_side(fake, cases, kit=None):
+    return caught((ModuleNotFoundError, AttributeError, IndexError, OSError),
+                  lambda: module().reserve_measured(cases, kit or [BLOCK] * len(cases), str(fake)))
+
+
+def test_another_type_s_finding_beside_the_secret_does_not_make_it_missed(fake):  # GS5
+    case = secret("r-two", text="one\n" + f"{TRIGGER}:{token()}\n" + "two\n" + "three\n")
+    case["expected"]["without_word"]["findings"].append({"types": ["cpf"], "place": "content", "file": 0, "line": 4})
+    assert side(fake, [case]) == [{"verdict": "caught"}]
+
+
+def test_a_path_s_finding_beside_the_secret_does_not_make_it_unread(fake):  # GS6
+    value = TRIGGER + word(14)
+    case = secret("r-env", rule="password_assignment", text="one\n" + "pass" + "word=" + value + "\n")
+    case["expected"]["without_word"]["findings"].append({"types": ["env_file"], "place": "path", "file": 0, "line": None})
+    assert side(fake, [case]) == [{"verdict": "caught"}]
+
+
+@pytest.mark.parametrize("outcome, verdict", [("block", {"verdict": "caught"}), ("pass", {"verdict": "alarm", "findings": 1})],
+                         ids=["near-block", "near-pass"])
+def test_a_near_miss_is_judged_by_its_expected_outcome(fake, outcome, verdict):  # GS7
+    case = secret("r-near")
+    case["near_miss"] = True
+    if outcome == "pass":
+        case["expected"]["without_word"] = {"outcome": "pass"}
+    assert side(fake, [case]) == [verdict]
+
+
+def test_the_cases_scanned_with_no_needle_are_counted(fake):  # GS8
+    got = full_side(fake, [secret("r-p1", near=True), secret("r-p2", near=True), secret("r-good")])
+    assert (got.get("no needle") if isinstance(got, dict) else got) == {"token": 2}
+
+
+def test_one_case_s_line_past_its_file_s_end_is_its_own(fake):  # GS9
+    got = full_side(fake, [secret("r-past", line=9), secret("r-good")])
+    assert (got["cases"] if isinstance(got, dict) else got) == [
+        {"verdict": "not measured", "why": "case: IndexError"}, {"verdict": "caught"}]
+
+
+def test_one_case_s_file_the_disk_refuses_is_its_own(fake):  # GS10
+    case = secret("r-long")
+    case["files"][0]["path"] = MaskedValue("path", "a" * 300 + ".txt")
+    got = full_side(fake, [case, secret("r-good")])
+    assert (got["cases"] if isinstance(got, dict) else got) == [
+        {"verdict": "not measured", "why": "file: OSError"}, {"verdict": "caught"}]
+
+
+def test_a_secret_expected_only_outside_a_file_s_content_is_not_read(fake):  # GS11
+    case = secret("r-message")
+    case["expected"]["without_word"]["findings"][0].update({"place": "message", "file": None})
+    assert side(fake, [case]) == [{"verdict": "not read", "why": "not a file's content"}]

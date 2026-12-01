@@ -21,6 +21,15 @@ def problems(root):
     return caught((ModuleNotFoundError, AttributeError, ImportError), call)
 
 
+def tool_main(root):
+    """The tool's own exit, its line read by the test (EX5)."""
+    def call():
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        return importlib.import_module("tools.excerpts").main(["--root", str(root)])
+    return caught((ModuleNotFoundError, AttributeError, ImportError), call)
+
+
 def listed(root, files, mutants):
     """A root of the test's own: its files, and its list of mutants."""
     for name, text in files.items():
@@ -45,3 +54,12 @@ def test_an_excerpt_that_occurs_twice_is_named(tmp_path):  # EX2
 def test_an_excerpt_whose_file_is_missing_is_named(tmp_path):  # EX3
     root = listed(tmp_path, {"a.py": "one\n"}, [("m-file", "b.py", "one\n"), ("m-once", "a.py", "one\n")])
     assert problems(root) == [("m-file", "its file is missing")]
+
+
+def test_an_empty_list_is_named(tmp_path, capsys):  # EX5 (decision 121, C-12)
+    root = listed(tmp_path / "empty", {"a.py": "one\n"}, [])
+    one = listed(tmp_path / "one", {"a.py": "one\n"}, [("m", "a.py", "one")])
+    codes = (tool_main(root), tool_main(one))
+    assert (problems(root), codes, capsys.readouterr().out.splitlines()) == (
+        [("the list", "it holds no mutant")], (1, 0),
+        ["excerpts: the list: it holds no mutant", "excerpts: 1 mutants, each occurs once"])

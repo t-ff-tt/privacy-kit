@@ -5,12 +5,18 @@ reserve's real path>`, so that the run has no network and no write into the rese
 its token among them, reaches code nobody has read; the child's standard output and error into two files of the result's
 folder, never on the screen. Prints its exit code and the child's last line, a class with no value; passes the child's exit
 code through. `--sandbox` is the sandbox's command, `sandbox-exec` unless a test gives its own.
+Before the new folder (decision 121): the three paths resolved, so that the child, in another folder, reads the same ones; the
+result's folder an existing, empty folder outside the denied one; R's table checked. The launcher's own signals (a hang-up, a
+termination) end the child's group and remove the folder; the removal is checked. A usage error exits 4; a child ended by a
+signal is said so, exit 128 and its number; the child's last line is printed only in one of the script's own forms.
 Usage: python -I -B evaluation/launch.py --reserve FOLDER --gitleaks BINARY --out FOLDER --kit-sha SHA256 --harness-sha SHA256
-       [--python PYTHON] [--deny FOLDER] [--sandbox COMMAND] [--tmp-parent FOLDER]"""
+       [--python PYTHON] [--sandbox COMMAND] [--tmp-parent FOLDER]"""
 import argparse
 import hashlib
 import os
+import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -39,31 +45,91 @@ def isolation(root):
     return {name: sha for name, sha in got.items() if sha != R[name]}
 
 
+USAGE = 4
+LINES = re.compile(r"blind: (?:done|not frozen: [a-z' ]+|usage: [a-z' ]+|stop: [A-Za-z0-9_ :']+; counted: (?:yes|no))")
+
+
+class Parser(argparse.ArgumentParser):
+    """argparse with the expectation's code for a usage error, 4, never 2, a stop's (R2)."""
+
+    def error(self, message):
+        self.print_usage(sys.stderr)
+        sys.exit(USAGE)
+
+
+def refused(out, tmp_parent, denied):
+    """Why the result's folder or the temporary parent cannot serve (R1), or None."""
+    if not os.path.isdir(out):
+        return "the result's folder is missing"
+    if os.listdir(out):
+        return "the result's folder is not empty"
+    for path in (out, tmp_parent):
+        if path == denied or path.startswith(denied + os.sep):
+            return "a folder under the denied one"
+    return None
+
+
+def interrupted(number, frame):
+    raise SystemExit(128 + number)
+
+
 def main(argv=None):
-    parser = argparse.ArgumentParser(prog="launch")
+    parser = Parser(prog="launch")
     for flag in ("--reserve", "--gitleaks", "--out", "--kit-sha", "--harness-sha"):
         parser.add_argument(flag, required=True)
     parser.add_argument("--python", default=sys.executable)
-    parser.add_argument("--deny", help="the folder the profile denies writes into; the reserve's, unless a rehearsal's")
     parser.add_argument("--sandbox", default="sandbox-exec")
     parser.add_argument("--tmp-parent", default=tempfile.gettempdir())
     args = parser.parse_args(argv)
     reserve = os.path.realpath(args.reserve)
-    deny = os.path.realpath(args.deny or args.reserve)
-    out = Path(args.out)
-    tmp = tempfile.mkdtemp(prefix="blind-run.", dir=args.tmp_parent)
+    out, gitleaks, python, tmp_parent = (os.path.realpath(p) for p in (args.out, args.gitleaks, args.python, args.tmp_parent))
+    changed = isolation(HERE.parent)
+    if changed:
+        print(f"launch: not R's isolation: {', '.join(sorted(changed))}")
+        return 3
+    why = refused(out, tmp_parent, reserve)
+    if why:
+        print(f"launch: {why}")
+        return USAGE
+    before = {s: signal.signal(s, interrupted) for s in (signal.SIGTERM, signal.SIGHUP)}
+    tmp = tempfile.mkdtemp(prefix="blind-run.", dir=tmp_parent)
     env = {key: os.environ[key] for key in ALLOWED if key in os.environ}
     env["TMPDIR"] = tmp + "/"
-    command = [args.sandbox, "-f", str(PROFILE), "-D", f"RESERVE={deny}", args.python, "-I", "-B", str(BLIND),
-               "--reserve", reserve, "--gitleaks", args.gitleaks, "--out", str(out), "--kit-sha", args.kit_sha,
+    command = [args.sandbox, "-f", str(PROFILE), "-D", f"RESERVE={reserve}", python, "-I", "-B", str(BLIND),
+               "--reserve", reserve, "--gitleaks", gitleaks, "--out", out, "--kit-sha", args.kit_sha,
                "--harness-sha", args.harness_sha]
+    child, code = None, None
     try:
-        with open(out / "blind.stdout", "wb") as stdout, open(out / "blind.stderr", "wb") as stderr:
-            code = subprocess.run(command, cwd=tmp, env=env, stdout=stdout, stderr=stderr).returncode
+        with open(Path(out, "blind.stdout"), "wb") as stdout, open(Path(out, "blind.stderr"), "wb") as stderr:
+            try:
+                child = subprocess.Popen(command, cwd=tmp, env=env, stdout=stdout, stderr=stderr, start_new_session=True)
+            except OSError:
+                print("launch: the sandbox's command cannot start")
+                return USAGE
+            code = child.wait()
     finally:
+        if child is not None and child.poll() is None:
+            try:
+                os.killpg(child.pid, signal.SIGKILL)
+            except (ProcessLookupError, PermissionError):
+                child.kill()
+            child.wait()
+        for s, handler in before.items():
+            signal.signal(s, handler)
         shutil.rmtree(tmp, ignore_errors=True)
-    lines = (out / "blind.stdout").read_bytes().decode("utf-8", "replace").splitlines()
-    print(f"launch: exit {code}; {lines[-1] if lines else 'no line'}")
+        if os.path.lexists(tmp):  # a folder the child left unwritable: its permissions given back, then once more
+            for folder, _, _ in os.walk(tmp):
+                os.chmod(folder, 0o700)
+            shutil.rmtree(tmp, ignore_errors=True)
+    if os.path.lexists(tmp):
+        print("launch: tmp left")
+        return 5
+    lines = Path(out, "blind.stdout").read_bytes().decode("utf-8", "replace").splitlines()
+    shown = "no line" if not lines else lines[-1] if LINES.fullmatch(lines[-1]) else "another line"
+    if code < 0:
+        print(f"launch: signal {-code}; {shown}")
+        return 128 - code
+    print(f"launch: exit {code}; {shown}")
     return code
 
 
