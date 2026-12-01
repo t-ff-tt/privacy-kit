@@ -1,0 +1,43 @@
+Tue Dec  1 06:06:27 -03 2026 (date, at the record's writing, before the launch)
+P9's independent pre-mortem (decision 126), three agents, each on one angle, Fable 5.2 at effort high, passed
+explicitly (the owner's choice; decision 61), each read only in a worktree of its own at the briefs' commit, ec79864e74f7c3b198261bf3ee36696c201cd242,
+whose code is the freeze's, d15eae8 (the tree outside docs/method/briefs/ the same); the ceiling 45 minutes each, by
+date; decision 125's alert at 1.5 times each estimate's top, read at the return; then the check of each finding,
+Opus 5.5 at high, by its own brief, after the returns' citations are checked by tools/citations.py
+
+harness: the brief docs/method/briefs/p9-premortem-harness.md, sha256 181cf97d55a272ec6c4d1f459487a6ea90bbad25b0c8270914af26661d3abdb5
+forms: the brief docs/method/briefs/p9-premortem-forms.md, sha256 930854586abbd43ac1dce1fb4505b4e0da881e02bbdb27284d5bde8ea8a28a34
+machine: the brief docs/method/briefs/p9-premortem-machine.md, sha256 eaf3b7a20899590926138be56e5ef5b6db9348ec281e29022fadb0d58b4093e2
+
+the cost, by the bytes each brief lists (premortem_cost_p9.py; P9's notes-outputs holds its output):
+at ec79864; decision 125's median of the reviewers' ratios: 1.77
+== harness: the brief 8,659; the files read whole 82,812; the expectation 56,122; the decisions 38,736; the plan's sections 15,076; the preparation 64,025 (bytes); in all 265,430 bytes
+   the line 141,629 to 146,129 tokens; times 1.77: 250,683 to 258,648 tokens; the alert, 1.5 times that top: 387,972; on Fable 5.2 7.72 to 7.96 dollars, on Opus 5.5 3.51 to 3.62 (estimates)
+== forms: the brief 9,085; the files read whole 75,434; the expectation 56,122; the decisions 60,141; the plan's sections 40,759; the preparation 64,025 (bytes); in all 305,566 bytes
+   the line 153,670 to 158,170 tokens; times 1.77: 271,996 to 279,961 tokens; the alert, 1.5 times that top: 419,941; on Fable 5.2 8.37 to 8.62 dollars, on Opus 5.5 3.81 to 3.92 (estimates)
+== machine: the brief 9,220; the files read whole 18,669; the expectation 56,122; the decisions 31,460; the plan's sections 15,426; the preparation 64,025 (bytes); in all 194,922 bytes
+   the line 120,477 to 124,977 tokens; times 1.77: 213,244 to 221,209 tokens; the alert, 1.5 times that top: 331,813; on Fable 5.2 6.56 to 6.81 dollars, on Opus 5.5 2.99 to 3.10 (estimates)
+the three: 735,922 to 759,817 tokens; on Fable 5.2 22.65 to 23.39 dollars; on Opus 5.5 10.31 to 10.64 (estimates)
+the checker, by checker_ratio.py on an estimated 244,798 bytes (the review's checker's): a brief of 244,798 bytes: by the line, 135,439 to 139,939 tokens; times the median, 146,948 to 151,831 tokens; the stop rule, 1.5 times that top: 227,746 tokens
+   on Opus 5.5 2.06 to 2.13 dollars (estimate)
+all four, the three on Fable and the checker on Opus: 882,870 to 911,648 tokens, 24.71 to 25.51 dollars; all on Opus: 12.36 to 12.77 dollars (estimates)
+
+the machine at the launch (machine_check_p9.py):
+[premortem-launch] power: Now drawing from 'AC Power'
+[premortem-launch] load average: 1.53, 1.83, 2.02 (printed, not judged)
+[premortem-launch] the processes that spend most CPU (ps's %CPU, by name):
+    21.9%  claude  (running 02:20:17)
+    16.2%  Code Helper (Renderer)  (running 02:20:17)
+    14.6%  WindowServer  (running 07-13:18:51)
+     7.7%  Terminal  (running 02:18:57)
+     5.1%  Code Helper  (running 02:20:27)
+     4.2%  claude  (running 02:18:53)
+     2.3%  Code Helper (Plugin)  (running 02:20:27)
+     1.6%  Code Helper (Renderer)  (running 02:20:27)
+[premortem-launch] the screen's load (the owner's note: the same state at each launch): WindowServer 14.6%, WallpaperAgent 0.0%
+[premortem-launch] Claude Code processes: 2 (running 02:20:17, running 02:18:53)
+[premortem-launch] shells whose parent is gone, spending 10% CPU or more: 0
+[premortem-launch] heavy runs (pytest, the mutants, the None-check): 0
+[premortem-launch] machine: ready
+
+the agents' tokens and dollars, measured: added at their return, from each launch's notice
