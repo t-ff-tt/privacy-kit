@@ -2044,5 +2044,9 @@
  {"id": "probes-count-unchecked", "kills": "tests/test_p9_probes.py::test_a_count_of_regular_files_other_than_the_given_one_is_no", "file": "evaluation/probes_step.py",
   "old": " and files == args.count", "new": ""},
  {"id": "probes-direct-unchecked", "kills": "tests/test_p9_probes.py::test_a_direct_line_other_than_its_expected_one_is_no", "file": "evaluation/probes_step.py",
-  "old": "direct_same = sum(1 for a, b in zip(got, direct) if a == b) if len(got) == len(direct) else 0", "new": "direct_same = len(direct)"}
+  "old": "direct_same = sum(1 for a, b in zip(got, direct) if a == b) if len(got) == len(direct) else 0", "new": "direct_same = len(direct)"},
+ {"id": "reserve-collision-unchecked", "kills": "tests/test_p9_gitleaks.py::test_folders_that_differ_only_in_case_are_the_case_s_own[the-token-s-folder-first]", "file": "evaluation/gitleaks.py",
+  "old": "                if not as_written(Path(work, f\"c{len(kept)}\"), [raw for raw, _ in files_of(cases[n])]):", "new": "                if False:"},
+ {"id": "reserve-collision-case-only", "kills": "tests/test_p9_gitleaks.py::test_folders_that_differ_only_in_normalization_are_the_case_s_own", "file": "evaluation/gitleaks.py",
+  "old": "            if part not in os.listdir(parent):\n", "new": "            if __import__(\"unicodedata\").normalize(\"NFC\", part) not in [__import__(\"unicodedata\").normalize(\"NFC\", name)\n                                                                         for name in os.listdir(parent)]:\n"}
 ]

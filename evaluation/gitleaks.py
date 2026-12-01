@@ -357,11 +357,25 @@ def reserve_verdict(case, mine, unread):
     return {"verdict": "alarm", "findings": len(mine)} if mine else {"verdict": "quiet"}
 
 
+def as_written(folder, raws):
+    """Whether each part of each of a case's written paths is on the disk spelled as written, read back by listing its folder:
+    a disk that ignores case or Unicode's normalization keeps the first spelling of a name and writes a second into it, with no
+    error, and gitleaks then reports a name no written path holds (decision 128; the pre-mortem's PM-H-01)."""
+    for raw in raws:
+        parent = Path(folder)
+        for part in raw.split("/"):
+            if part not in os.listdir(parent):
+                return False
+            parent = parent / part
+    return True
+
+
 def reserve_measured(cases, kit, binary, config=CONFIG):
     """gitleaks' side over the blind reserve (P9's expectation, D3): only the cases of the four content rules that the kit
     measured and that have files, each with its needles (decision 114); a case not measured at the read or at the build, "not
     measured", and one whose line its type's rule cannot read, "not measured: value", on this side alone; any other exception
-    of one case, at its needles or at its files' writing, that case's "not measured" by its class, never the side's (decision
+    of one case, at its needles or at its files' writing, or its files not on the disk as written, read back ("file: collision",
+    decision 128), that case's "not measured" by its class, never the side's (decision
     121, R4); the other rules' cases not this side's; the cases scanned with no needle counted by rule (decision 122). Each
     case's verdict by `reserve_verdict`, or the side's failure, with no verdict (decision 84)."""
     verdicts, chosen, found, no_needle = [None] * len(cases), [], [], {}
@@ -397,6 +411,11 @@ def reserve_measured(cases, kit, binary, config=CONFIG):
                     shutil.rmtree(Path(work, f"c{len(kept)}"), ignore_errors=True)
                     where = {w: v for w, v in where.items() if v[0] != len(kept)}
                     verdicts[n] = {"verdict": "not measured", "why": f"file: {type(error).__name__}"}
+                    continue
+                if not as_written(Path(work, f"c{len(kept)}"), [raw for raw, _ in files_of(cases[n])]):  # read back (decision 128)
+                    shutil.rmtree(Path(work, f"c{len(kept)}"), ignore_errors=True)
+                    where = {w: v for w, v in where.items() if v[0] != len(kept)}
+                    verdicts[n] = {"verdict": "not measured", "why": "file: collision"}
                     continue
                 kept.append(n)
             hits = placed(scan(binary, work, [], config, written=list(where), found=found), work, where)
