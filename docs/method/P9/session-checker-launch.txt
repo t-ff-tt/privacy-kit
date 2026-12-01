@@ -1,0 +1,27 @@
+# P9: the session checker's launch; its parts below are written before the agent starts, its return after it
+
+## The expected cost, from the bytes its brief lists, on the close's working tree before its commit (the session notes' checker_bytes_p9.py and checker_ratio.py: the line times the median of the checkers' measured ratios, decision 34, its note of 2026-11-25; the dollars by P8's session checker as measured)
+Tue Dec  1 15:15:37 -03 2026
+the log (git log aabba3a..HEAD): 23,325 bytes
+the diff: 355,650 bytes
+docs/method/P9/notes-outputs.txt: 233,653 bytes
+docs/method/P9/red.txt, its grep: 31,836 bytes
+the brief: 7,704 bytes
+in all: 652,168 bytes
+session-af-checker.md: 195,881 tokens used, against an estimate's top of 234,834 tokens: 0.83 times
+session-af2-checker.md: 202,207 tokens used, against an estimate's top of 197,977 tokens: 1.02 times
+session-p0-checker.md: 123,777 tokens used, against an estimate's top of 91,000 tokens: 1.36 times
+session-p1-checker.md: 88,989 tokens used, against an estimate's top of 88,000 tokens: 1.01 times
+session-p1-generators-checker.md: 165,995 tokens used, against an estimate's top of 107,445 tokens: 1.54 times
+session-p1b-checker.md: 150,966 tokens used, against an estimate's top of 124,049 tokens: 1.22 times
+session-p1c-checker.md: 96,937 tokens used, against an estimate's top of 91,533 tokens: 1.06 times
+session-p2-checker.md: 166,272 tokens used, against an estimate's top of 127,207 tokens: 1.31 times
+session-p3-checker.md: 159,639 tokens used, against an estimate's top of 136,145 tokens: 1.17 times
+session-p4-checker.md: 184,207 tokens used, against an estimate's top of 131,368 tokens: 1.40 times
+session-p5-checker.md: 249,365 tokens used, against an estimate's top of 232,289 tokens: 1.07 times
+session-p6-checker.md: 265,203 tokens used, against an estimate's top of 274,519 tokens: 0.97 times
+session-p7-checker.md: 234,385 tokens used, against an estimate's top of 242,352 tokens: 0.97 times
+session-p8-checker.md: 238,206 tokens used, against an estimate's top of 217,255 tokens: 1.10 times
+checkers: 14; the median of their ratios: 1.085
+a brief of 652,168 bytes: by the line, 257,650 to 262,150 tokens; times the median, 279,544 to 284,426 tokens; the stop rule, 1.5 times that top: 426,639 tokens
+in dollars, by P8's session checker as measured (1.83 dollars over 238,206 tokens, Sonnet 5.5): 2.15 to 2.19 dollars (estimate); the stop: 3.28
