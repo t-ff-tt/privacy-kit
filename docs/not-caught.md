@@ -2,7 +2,7 @@
 
 *The one list of what the kit does not catch, which the README's section of the same name shows whole: `tools/readme.py` generates that section from this file's items, and the suite checks that the two are equal (P10's expectation, C; decision 18; PLAN.md, 6, which names this file as the list's one place). Each item is one line, with its source in the repository; a step that finds one more adds it here.*
 
-- The deliberate bypass: `git commit --no-verify` skips the hooks; a text in base64 or otherwise obfuscated; a secret split over several lines or strings (PLAN.md, 6).
+- The deliberate bypass: `git commit --no-verify` skips the hooks; a text in base64 or otherwise obfuscated; a secret split over several lines or strings (docs/PLAN.md, 6).
 - A password written without quotes outside a configuration file or a shell script, as in a README or a commit message (decision 53).
 - A password after `=>` with a bare name as its key, as in Perl's hash, which is the shape of a one-parameter arrow function (decision 60).
 - A read's default value, as `os.getenv("<KEY>", "<literal>")`, the shell's `${<KEY>:-<literal>}` or a template's default (decision 64).
@@ -23,7 +23,7 @@
 - Session records: the kit has no session extractor.
 - Windows: no test runs there.
 - The private terms in the CI, which does not have the owner's list.
-- Tokens outside the six vendors' formats of PLAN.md, 2.2, and a token whose body is shorter than the kit's rule.
+- Tokens outside the six vendors' formats of docs/PLAN.md, 2.2, and a token whose body is shorter than the kit's rule.
 - Data invalid by construction, on purpose: a wrong check digit, a reserved domain, an area code outside Anatel's list (decision 10).
 - A landline written as ten bare digits; a phone written as 11 bare digits whose number starts with 6, 7 or 8; a phone with a dot as its separator or with a carrier's prefix; the 12-digit form with no 9 after the area code, when its eight digits do not start with 2 to 6 (decision 56).
 - A real CNPJ shaped like a date and a time, written as 14 bare digits with no `cnpj` near it: the accepted loss, about 1 in 2,000 real CNPJs, an estimate (decision 56).
@@ -31,4 +31,7 @@
 - Other countries' documents.
 - Meta's business-scoped user ids, which identify a WhatsApp user: `user_id` and `from_user_id`, in every messages webhook, beside the phone number or in its place, since `wa_id` and `from` are omitted when the user has adopted a username and the phone number is unavailable; and, for a business enrolled in them, the parent ids, `parent_user_id` and `from_parent_user_id`. Meta writes their shape as a two-letter country code and a period, then up to 128 letters and digits, the parent ids with `ENT` after the country; no rule of the kit looks for that shape ([the text messages webhook reference](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/text?locale=en_US) and [the business-scoped user IDs](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids?locale=en_US), Meta's pages, read on 2026-12-02; decision 135).
 - A private term whose capitals are spelled with more letters than its small letters, as German's sharp s in SS: the case is ignored letter by letter (decision 69).
+- A push whose commit message holds `[skip ci]`, `[ci skip]`, `[no ci]`, `[skip actions]` or `[actions skip]`, or a `skip-checks: true` trailer: GitHub triggers no `push` workflow for it, so the CI does not run on it ([GitHub's page on skipping workflow runs](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs), read on 2026-12-02).
+- A commit made in GitHub's web interface: none of the kit's hooks runs there, since they live in your clone (decision 7).
+- What GitHub's own layers catch is GitHub's, not the kit's, which neither relies on them nor measured them: on a public repository, secret scanning runs on its own and scans the whole history for hardcoded credentials, and push protection for users, on by default, stops a push of secrets to a public repository ([secret scanning](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning) and [push protection](https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection), GitHub's pages, read on 2026-12-02).
 - Changing a leaked key, or rewriting a history already published: the kit finds them, and neither changes nor rewrites.

@@ -1,12 +1,16 @@
 {"citations": [
- {"type": "page", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/text?locale=en_US",
-  "excerpt": "Use user_id and from_user_id to identify the WhatsApp user."},
- {"type": "page", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/text?locale=en_US",
-  "excerpt": "wa_id and from are omitted when the user has adopted a username and their phone number is unavailable"},
- {"type": "page", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids?locale=en_US",
-  "excerpt": "appear in all messages webhooks , regardless of whether or not the user has enabled the username feature"},
- {"type": "page", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids?locale=en_US",
-  "excerpt": "followed by up to 128 alphanumeric characters"},
- {"type": "page", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids?locale=en_US",
-  "excerpt": "include ENT between the country code and the alphanumeric identifier"}
+ {"type": "page", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/text?locale=en_US", "excerpt": "Use user_id and from_user_id to identify the WhatsApp user."},
+ {"type": "page", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/text?locale=en_US", "excerpt": "wa_id and from are omitted when the user has adopted a username and their phone number is unavailable"},
+ {"type": "page", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids?locale=en_US", "excerpt": "appear in all messages webhooks , regardless of whether or not the user has enabled the username feature"},
+ {"type": "page", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids?locale=en_US", "excerpt": "followed by up to 128 alphanumeric characters"},
+ {"type": "page", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids?locale=en_US", "excerpt": "include ENT between the country code and the alphanumeric identifier"},
+ {"type": "page", "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs", "excerpt": "won't be triggered if you add any of the following strings to the commit message in a push"},
+ {"type": "page", "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs", "excerpt": "[skip ci] [ci skip] [no ci] [skip actions] [actions skip]"},
+ {"type": "page", "url": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/skip-workflow-runs", "excerpt": "skip-checks: true"},
+ {"type": "page", "url": "https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning", "excerpt": "Secret scanning runs automatically for free."},
+ {"type": "page", "url": "https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning", "excerpt": "scans your entire Git history on all branches of your repository for hardcoded credentials"},
+ {"type": "page", "url": "https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection", "excerpt": "Is enabled by default"},
+ {"type": "page", "url": "https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection", "excerpt": "Stops you from pushing secrets to public repositories on GitHub"},
+ {"type": "page", "url": "https://github.com/gitleaks/gitleaks", "excerpt": "Gitleaks is a tool for detecting secrets like passwords, API keys, and tokens in git repos"},
+ {"type": "page", "url": "https://github.com/gitleaks/gitleaks", "excerpt": "MIT license"}
 ]}

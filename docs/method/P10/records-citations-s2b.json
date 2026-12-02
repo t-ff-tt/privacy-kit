@@ -1,0 +1,70 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1540,
+   "excerpt": "the refused commit: exit 1; its output, 3 lines:"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1551,
+   "excerpt": "imports of a network module: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1554,
+   "excerpt": "both as the README says: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1561,
+   "excerpt": "mutants: 1059 before, 1067 after, 8 added"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1592,
+   "excerpt": "1585 passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1601,
+   "excerpt": "functions rewritten: 408; tests run: 1585; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1610,
+   "excerpt": "no_red: 53 tests new or changed since the base; with no red: 0; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1648,
+   "excerpt": "mutants: 29; each at an assertion of its own case: 28"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1630,
+   "excerpt": "readme-per-file-undivided: error (its excerpt occurs 0 times)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1657,
+   "excerpt": "mutants: 1; each at an assertion of its own case: 1"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/red.txt",
+   "line": 410,
+   "excerpt": "8 failed, 25 passed"
+  }
+ ]
+}

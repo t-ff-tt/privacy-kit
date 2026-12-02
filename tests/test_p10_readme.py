@@ -250,6 +250,9 @@ def test_the_mutants_are_counted_by_their_lines(tmp_path):  # RM12
 TIMING = """a commit of 10 files: 0.463 s, exit 0; limit 1 s: within
 a commit of 1000 files: 6.358 s, exit 0; limit 10 s: within
 the trap: 2.162 s, exit 3; limit 5 s: within
+the largest file: 388293 bytes, of 435; limit 1048576 bytes: within
+the slowest search: 0.201 s, in this process; limit 2 s: within
+a dense file: 0.664 s, exit 1, 17000 findings; limit 10 s: within
 a history of 1000 commits: 41.631 s, exit 0; limit 60 s: within
 the installed hook: 0.448 s, exit 0; limit 1 s: within
 timing: 8 measures; within their limits: 8"""
@@ -259,8 +262,12 @@ def test_the_times_and_the_time_per_file(tmp_path):  # RM13
     outputs(tmp_path, "P9", [("timing-pin-p9.out", TIMING)])
     outputs(tmp_path, "P10", [("machine-p10.out", "the machine: a fabricated model")])
     text = call("generated", tmp_path, "times")
-    assert ("0.006 s a file" in text, "2.162 s, exit 3" in text, "a fabricated model" in text, "8 of 8" in text) == (
-        True, True, True, True)
+    rows = [line for line in str(text).splitlines() if line.startswith("| ") and not line.startswith("| Measure")]
+    assert ("0.006 s a file" in text, "2.162 s, exit 3" in text, "a fabricated model" in text, "8 of 8" in text, len(rows),
+            "| the largest of the kit's own 435 files | 388,293 bytes | 1,048,576 bytes |" in rows,
+            "| the slowest search over the kit's own files, in one process | 0.201 s | 2 s |" in rows,
+            "| a dense file, every line a formatted CPF, phone and address | 0.664 s, exit 1: blocked, 17,000 findings | 10 s |"
+            in rows) == (True, True, True, True, 8, True, True, True)
 
 
 def test_the_refusals_by_what_caught_each(tmp_path):  # RM14
@@ -350,3 +357,85 @@ def test_the_measured_block_gives_both_kits_sha256(tmp_path):  # RM21
     text = call("generated", tmp_path, "measured")
     assert (isinstance(text, str), [sha in text for sha in (old_kit, old_harness, new_kit, new_harness)],
             "git diff 40cbbfb v1.0.0" in text if isinstance(text, str) else None) == (True, [True] * 4, True)
+
+
+LISTED = ("a private key, a token in one of six vendors' formats, a password assignment, a URL with credentials, a .env file, "
+          "a CPF, a CNPJ, a Brazilian phone number, an e-mail address, a home folder's path or a term of your private list")
+LISTED_PT = ("uma chave privada, um token no formato de um de seis fornecedores, uma atribuição de senha, uma URL com "
+             "credenciais, um arquivo .env, um CPF, um CNPJ, um telefone brasileiro, um endereço de e-mail, o caminho de uma "
+             "pasta pessoal ou um termo da sua lista privada")
+
+
+def known(name):
+    """Whether the tool knows a block, so that a block it does not know yet is a False, never an exception."""
+    return caught(MISSING, lambda: name in tool().BLOCKS) is True
+
+
+def test_the_lead_and_the_about_say_the_listed_shapes(tmp_path):  # RM22a (decision 141)
+    outputs(tmp_path, "P9", [("run-1-result.out", RESULT)])
+    lead = call("generated", tmp_path, "lead") if known("lead") else "no lead block"
+    about = call("about", tmp_path)
+    assert (LISTED in lead, about.startswith(f"A pre-commit gate that stops a commit or a push holding {LISTED}."),
+            "personal data" in lead + about) == (True, True, False)
+
+
+def test_the_pyproject_s_description_is_the_lead_s(tmp_path):  # RM22b (decision 141)
+    outputs(tmp_path, "P9", [("run-1-result.out", RESULT)])
+    lead = call("generated", tmp_path, "lead") if known("lead") else "no lead block"
+    path = readme(tmp_path, block("lead", lead))
+    project = tmp_path / "pyproject.toml"
+    project.write_text('[project]\nname = "x"\ndescription = "A pre-commit gate that blocks secrets."\n')
+    wrong = call("check", tmp_path, path, required=["lead"]) if known("lead") else "no lead block"
+    project.write_text(f'[project]\nname = "x"\ndescription = "A pre-commit gate that stops a commit or a push holding {LISTED}."\n')
+    right = call("check", tmp_path, path, required=["lead"]) if known("lead") else "no lead block"
+    assert (wrong, right) == (["pyproject: its description differs from the lead"], [])
+
+
+def test_the_summary_s_lead_lists_the_same_shapes(tmp_path):  # RM22c (decision 141)
+    text = call("generated", tmp_path, "lead-pt") if known("lead-pt") else "no lead-pt block"
+    assert (LISTED_PT in text, "dados pessoais" in text) == (True, False)
+
+
+def method_root(root, briefs):
+    """A fabricated root with the records the process block reads: one decision, one expectation and the briefs named."""
+    (root / "docs" / "method" / "expectations").mkdir(parents=True)
+    (root / "docs" / "method" / "briefs").mkdir()
+    (root / "docs" / "DECISIONS.md").write_text("# Decisions\n\n1. **One.**\n")
+    (root / "docs" / "method" / "expectations" / "P0.md").write_text("# P0\n")
+    for name in briefs:
+        (root / "docs" / "method" / "briefs" / name).write_text("# A brief\n")
+    return root
+
+
+def test_the_briefs_counted_without_their_folder_s_readme(tmp_path):  # RM23a (decision 143)
+    method_root(tmp_path, ["README.md", "p2-reviewer.md", "session-p0-checker.md"])
+    text = str(call("generated", tmp_path, "process"))
+    assert ("2 briefs to agents" in text, "1 blind reviewer, 1 checker" in text) == (True, True)
+
+
+def test_a_brief_with_no_known_role_is_refused(tmp_path):  # RM23b (decision 143)
+    method_root(tmp_path, ["p2-reviewer.md", "zz-oracle.md"])
+    assert call("generated", tmp_path, "process") == "SourceError: process: a brief's role not known by its name: zz-oracle.md"
+
+
+def rounds_root(root, review):
+    (root / "docs" / "method" / "skeptic").mkdir(parents=True)
+    (root / "docs" / "method" / "P2").mkdir()
+    (root / "docs" / "method" / "skeptic" / "session-p0-checker.json").write_text(
+        '{"checked": [], "findings": [{"severity": "medium"}], "doubts": [{"severity": "high"}, {}]}')
+    (root / "docs" / "method" / "skeptic" / "session-p0-checker-citations.json").write_text('[{"severity": "high"}]')
+    (root / "docs" / "method" / "P2" / "review.json").write_text(review)
+    return root
+
+
+def test_the_rounds_by_severity_each_in_its_vocabulary(tmp_path):  # RM23c (decision 143)
+    rounds_root(tmp_path, '{"findings": [{"severity": "blocks"}, {"severity": "list"}, {"severity": "list"}]}')
+    text = str(call("generated", tmp_path, "rounds")) if known("rounds") else "no rounds block"
+    assert ("| `session-p0-checker` | 1 | 0 | 1 | 0 |" in text, "| `P2/review` | 3 | 1 | 2 |" in text,
+            "citations" in text) == (True, True, False)
+
+
+def test_a_review_s_unknown_severity_is_refused(tmp_path):  # RM23d (decision 143)
+    rounds_root(tmp_path, '{"findings": [{"severity": "maybe"}]}')
+    found = call("generated", tmp_path, "rounds") if known("rounds") else "no rounds block"
+    assert found == "SourceError: rounds: docs/method/P2/review.json: a severity not known: maybe"

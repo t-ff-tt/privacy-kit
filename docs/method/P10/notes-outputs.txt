@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 18:05:07 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 19:14:35 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -1514,3 +1514,159 @@ the whole scope in slices of at most 900,000 bytes: 9 slices (8 of the tree, 1 o
 the prose alone (the Markdown, the history-only lines, the messages): 2,771,762 bytes, 4 slices, 16 to 36 dollars
 exit 0
 Wed Dec  2 17:12:52 -03 2026
+
+## 62. titles-correction-p10.out: P10's second session: the correction of sections 60's and 61's titles, by a new output, the brought sections kept: section 60's decision is 149, section 61's are 146 and 149 (the numbers before Q-E became decision 144); the owner, on reading the records
+
+Wed Dec  2 18:11:30 -03 2026
+section 60: its title's 'decision 148' reads 'decision 149' (the numbers before Q-E became decision 144)
+section 61: its title's 'decisions 145 and 148' reads 'decisions 146 and 149' (the numbers before Q-E became decision 144)
+the sections' bodies unchanged; their titles kept as brought; this output is the correction
+exit 0
+Wed Dec  2 18:11:30 -03 2026
+
+## 63. hook-output-p10.out: Decision 144: a refused commit's whole output in a throwaway repository, its expected written before (two lines and git commit's exit 1): exit 1 and three lines, the first the private terms' line, since the throwaway home held no list; the pinned kit, its src/ against HEAD the version's line alone; decision 144's note; the README's example
+
+Wed Dec  2 18:10:21 -03 2026
+THE EXPECTED, written before the run: ['planted.txt:1: token', 'kit: blocked: 1 finding'], then git commit's exit 1
+the pinned commit bfd5de2; the wheel's commit 8b8aeb1; src/ against HEAD: ['1\t1\tsrc/privacy_kit/__init__.py']
+the kit's version: kit 0.1.0.dev0
+init: exit 0
+config: exit 0
+config: exit 0
+kit install: exit 0
+git add: exit 0
+git commit: exit 0
+git add: exit 0
+the refused commit: exit 1; its output, 3 lines:
+  kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+  planted.txt:1: token
+  kit: blocked: 1 finding
+as expected: NO
+exit 1
+Wed Dec  2 18:10:22 -03 2026
+
+## 64. readme-facts-p10.out: The candidate README's two facts, measured (rehearsed first on a fabricated repository, a known yes and a known no): src/privacy_kit/'s 13 modules import no network module; git diff --numstat 40cbbfb HEAD over src/, the runner and the reader is the version's line alone; the README's sentence table
+
+Wed Dec  2 18:17:51 -03 2026
+src/privacy_kit/: 13 modules; imports of a network module: 0 []
+git diff --numstat 40cbbfb HEAD over src/, the runner and the reader: 1 lines
+  1	1	src/privacy_kit/__init__.py
+both as the README says: yes
+exit 0
+Wed Dec  2 18:17:51 -03 2026
+
+## 65. add-mutants-p10-s2.out: P10's second half: its 8 mutants appended to tools/mutants.json, each excerpt once in its file and each case defined (1,059 before, 1,067 after); the expectation, the report
+
+Wed Dec  2 18:16:11 -03 2026
+mutants: 1059 before, 1067 after, 8 added; ids: readme-times-five-rows readme-about-own-text readme-pyproject-unchecked readme-lead-pt-english readme-briefs-readme-counted readme-role-unknown-passes readme-findings-with-doubts readme-severity-unknown-passes
+exit 0
+Wed Dec  2 18:16:11 -03 2026
+
+## 66. acceptance-s2-suite.out: P10's second half, the acceptance's suite before the candidate README's commit: 1,585 passed, the tree still; the report
+
+Wed Dec  2 18:39:07 -03 2026
+the command (s2, suite): -m pytest -q ... (5 arguments)
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 40%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 90%]
+........................................................................ [ 95%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+1585 passed in 663.48s (0:11:03)
+suite exit 0
+the tree still: yes (72330911bf5149f8..., 72330911bf5149f8...)
+Wed Dec  2 18:50:10 -03 2026
+
+## 67. acceptance-s2-none.out: P10's second half, the None-check: 408 functions rewritten, 1,585 tests run, 0 still passing, the tree still; the report
+
+Wed Dec  2 18:50:10 -03 2026
+the command (s2, none): tools/none_check.py ... (1 arguments)
+functions rewritten: 408; tests run: 1585; tests still passing: 0
+none exit 0
+the tree still: yes (72330911bf5149f8..., 72330911bf5149f8...)
+Wed Dec  2 18:51:10 -03 2026
+
+## 68. acceptance-s2-nored.out: P10's second half, tools/no_red.py from 10d309c: 53 tests new or changed, 0 with no red, 0 with no mutant, the tree still; the report
+
+Wed Dec  2 18:51:11 -03 2026
+the command (s2, nored): tools/no_red.py 10d309c docs/method/P10/red.txt ... (3 arguments)
+no_red: 53 tests new or changed since the base; with no red: 0; with no mutant: 0
+nored exit 0
+the tree still: yes (72330911bf5149f8..., 72330911bf5149f8...)
+Wed Dec  2 18:51:11 -03 2026
+
+## 69. acceptance-s2-reasons.out: P10's second half, the 29 mutants of tools/readme.py alone by --reasons: 28 at an assertion of their own case, and readme-per-file-undivided an error, its excerpt at 0, moved by the second half's rewrite of times(); the expectation's amendment, the report
+
+Wed Dec  2 18:51:11 -03 2026
+the command (s2, reasons): tools/mutants.py --reasons --only ... (32 arguments)
+readme-check-always-passes: at an assertion of its own case
+readme-end-optional: at an assertion of its own case
+readme-twice-first: at an assertion of its own case
+readme-unknown-name-skipped: at an assertion of its own case
+readme-missing-required-passes: at an assertion of its own case
+readme-write-outside: at an assertion of its own case
+readme-missing-output-empty: at an assertion of its own case
+readme-output-twice-first: at an assertion of its own case
+readme-zero-forced: at an assertion of its own case
+readme-sum-unchecked: at an assertion of its own case
+readme-mutants-all-killed: at an assertion of its own case
+readme-per-file-undivided: error (its excerpt occurs 0 times)
+readme-refusals-all-hooks: at an assertion of its own case
+readme-untested-no-names: at an assertion of its own case
+readme-not-caught-first-item: at an assertion of its own case
+readme-rate-placeholder-kept: at an assertion of its own case
+readme-corpus-unscaled: at an assertion of its own case
+readme-about-unbounded: at an assertion of its own case
+readme-prints-source: at an assertion of its own case
+readme-try-uncounted: at an assertion of its own case
+readme-measured-old-only: at an assertion of its own case
+readme-times-five-rows: at an assertion of its own case
+readme-about-own-text: at an assertion of its own case
+readme-pyproject-unchecked: at an assertion of its own case
+readme-lead-pt-english: at an assertion of its own case
+readme-briefs-readme-counted: at an assertion of its own case
+readme-role-unknown-passes: at an assertion of its own case
+readme-findings-with-doubts: at an assertion of its own case
+readme-severity-unknown-passes: at an assertion of its own case
+mutants: 29; each at an assertion of its own case: 28
+reasons exit 1
+the tree still: yes (72330911bf5149f8..., 72330911bf5149f8...)
+Wed Dec  2 19:02:39 -03 2026
+
+## 70. reasons-rewrite-p10-s2.out: P10's second half, readme-per-file-undivided rewritten on today's code, its id, its case and its rule kept, run alone by --reasons; the expectation's amendment, the report
+
+Wed Dec  2 19:03:11 -03 2026
+readme-per-file-undivided: at an assertion of its own case
+mutants: 1; each at an assertion of its own case: 1
+exit 0
+Wed Dec  2 19:14:09 -03 2026
+
+## 71. rehearsal-push-tag-p10.out: Decision 97, (2): the tag's push piece, push_tag_p10.py (sha256 1e7ac6b3...), against a fake git first on the PATH, 5 turns, each as expected (a fake exit 1 gives 1, the argv recorded, a remote line holding the address masked); decision 146; the report
+
+Wed Dec  2 18:40:06 -03 2026
+the piece: push_tag_p10.py, sha256 1e7ac6b34ed605639a760b1fa84145aad84a4af3ff9d46bc388639959aaf5579
+--dry-run, the fake exits 0: the piece exits 0 (expected 0); argv ['remote get-url origin', 'push --dry-run origin refs/tags/v1.0.0']; masked 0; address parts written 0: as expected
+--dry-run, the fake exits 1: the piece exits 1 (expected 1); argv ['remote get-url origin', 'push --dry-run origin refs/tags/v1.0.0']; masked 0; address parts written 0: as expected
+--push, the fake exits 0: the piece exits 0 (expected 0); argv ['remote get-url origin', 'push origin refs/tags/v1.0.0']; masked 0; address parts written 0: as expected
+--push, the fake exits 1: the piece exits 1 (expected 1); argv ['remote get-url origin', 'push origin refs/tags/v1.0.0']; masked 0; address parts written 0: as expected
+--push, the fake exits 0, a remote line with the address: the piece exits 0 (expected 0); argv ['remote get-url origin', 'push origin refs/tags/v1.0.0']; masked 1; address parts written 0: as expected
+rehearsal: every turn as expected
+exit 0
+Wed Dec  2 18:40:06 -03 2026
