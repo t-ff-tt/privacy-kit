@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 02:23:03 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 05:53:52 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -112,3 +112,841 @@ no2 exit 1
 ## 8. items-expectation.out: P10's expectation, the P10 items of PLAN.md, 3 and of STATUS's next step against the expectation's table: 26 and 7 items, 33 rows, 0 problems, 0 without a destination; P10's expectation
 
 items: PLAN.md, 3 26, STATUS 7; rows 33; problems 0
+
+## 9. machine-reruns-p10.out: P10's green, the machine before decisions 131 and 133's runs: AC power, no heavy run, ready; the report
+
+[reruns-p10] power: Now drawing from 'AC Power'
+[reruns-p10] load average: 3.07, 2.33, 2.07 (printed, not judged)
+[reruns-p10] the processes that spend most CPU (ps's %CPU, by name):
+    19.6%  WindowServer  (running 08-10:17:12)
+    13.9%  Code Helper (Renderer)  (running 01:16:08)
+     8.1%  claude  (running 01:16:07)
+     5.5%  Code Helper  (running 01:16:27)
+     1.7%  securityd  (running 08-10:17:12)
+     1.4%  Code Helper (Plugin)  (running 01:16:27)
+     1.4%  zsh  (running 00:00)
+     0.8%  Code Helper (Renderer)  (running 01:16:27)
+[reruns-p10] the screen's load (the owner's note: the same state at each launch): WindowServer 19.6%, WallpaperAgent 0.0%
+[reruns-p10] Claude Code processes: 2 (running 01:16:07, running 01:15:26)
+[reruns-p10] shells whose parent is gone, spending 10% CPU or more: 0
+[reruns-p10] heavy runs (pytest, the mutants, the None-check): 0
+[reruns-p10] machine: ready
+
+## 10. gitleaks-plain-p10.out: Decision 131: P8's tables again on v1.0.0's kit, plainly (tools/counts.py --kit --gitleaks): the measured sha256 c5ae6e23..., the kit's and gitleaks' lines; the README's planted and clean blocks, the report
+
+Wed Dec  2 03:07:29 -03 2026
+seed: 2026
+the freeze: evaluation/frozen.sha256, sha256 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e; it holds
+planted: 191 cases, 7 near misses; their bytes' sha256 2b6e0e063b872e80f566eae2ff0a8cfb73c6a26db23a3643519f7730ec287360
+planted bare_11_digits content csv: 2
+planted bare_11_digits content json: 1
+planted bare_11_digits content md: 9
+planted bare_11_digits content py: 1
+planted bare_11_digits message -: 1
+planted bare_11_digits path -: 1
+planted cnpj_alphanumeric content csv: 1
+planted cnpj_alphanumeric content json: 1
+planted cnpj_alphanumeric content md: 6
+planted cnpj_alphanumeric content py: 2
+planted cnpj_alphanumeric content yaml: 1
+planted cnpj_alphanumeric message -: 1
+planted cnpj_numeric content csv: 2
+planted cnpj_numeric content json: 1
+planted cnpj_numeric content md: 6
+planted cnpj_numeric content py: 3
+planted cnpj_numeric message -: 1
+planted cnpj_numeric tag_message -: 1
+planted cpf content csv: 2
+planted cpf content json: 2
+planted cpf content md: 3
+planted cpf content min.js: 1
+planted cpf content py: 2
+planted cpf content yaml: 1
+planted cpf message -: 1
+planted cpf tag_message -: 1
+planted email content csv: 2
+planted email content json: 2
+planted email content md: 4
+planted email content py: 4
+planted email message -: 2
+planted email path -: 1
+planted env_file path -: 10
+planted home_path content md: 4
+planted home_path content py: 3
+planted home_path content yaml: 5
+planted home_path message -: 1
+planted identity author -: 3
+planted identity committer -: 3
+planted identity tagger -: 2
+planted identity trailer -: 4
+planted password_assignment content conf: 1
+planted password_assignment content ini: 2
+planted password_assignment content properties: 1
+planted password_assignment content py: 3
+planted password_assignment content toml: 2
+planted password_assignment content yaml: 2
+planted password_assignment content yml: 1
+planted phone content csv: 2
+planted phone content json: 2
+planted phone content md: 7
+planted phone content py: 2
+planted phone message -: 2
+planted private_key content json: 6
+planted private_key content pem: 5
+planted private_key content yaml: 5
+planted private_term content md: 2
+planted private_term content py: 2
+planted private_term content yaml: 1
+planted private_term message -: 3
+planted private_term path -: 3
+planted review content bin: 3
+planted review content txt: 2
+planted token content json: 2
+planted token content md: 3
+planted token content min.js: 1
+planted token content py: 5
+planted token content yaml: 3
+planted token message -: 2
+planted url_credentials content json: 2
+planted url_credentials content md: 2
+planted url_credentials content py: 3
+planted url_credentials content yaml: 3
+planted url_credentials message -: 2
+clean: 26 files, 288 traps; their bytes' sha256 2d4e7c09f463eb6b7597f507d852120f09d5680982504abe953f7779c3939210
+clean alnum14 content: 18
+clean bare10 content: 3
+clean base64 content: 16
+clean container_home content: 8
+clean date content: 12
+clean env_example path: 3
+clean equal_digits content: 6
+clean git_sha content: 12
+clean hash content: 50
+clean home_placeholder content: 7
+clean id11 content: 30
+clean id14 content: 24
+clean invalid_phone content: 6
+clean marker content: 20
+clean reserved_email content: 7
+clean timestamp14 content: 17
+clean timestamp14 path: 1
+clean timestamp14_valid content: 11
+clean timestamp14_valid path: 1
+clean uuid content: 30
+clean wrong_check_digit content: 6
+measured: sha256 c5ae6e23e52b5653cc7581f4d5ff88f35d90ceea8f76719eccaa8e9371361abc (src/privacy_kit/, the runner, the reader, gitleaks' binary and its configuration)
+kit, planted bare_11_digits content, without_word: 13 of 13 as expected
+kit, planted bare_11_digits message, without_word: 1 of 1 as expected
+kit, planted bare_11_digits path, without_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, without_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, without_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, without_word: 1 of 1 as expected
+kit, planted cpf content, without_word: 11 of 11 as expected
+kit, planted cpf message, without_word: 1 of 1 as expected
+kit, planted cpf tag_message, without_word: 1 of 1 as expected
+kit, planted email content, without_word: 12 of 12 as expected
+kit, planted email message, without_word: 2 of 2 as expected
+kit, planted email path, without_word: 1 of 1 as expected
+kit, planted env_file path, without_word: 10 of 10 as expected
+kit, planted home_path content, without_word: 12 of 12 as expected
+kit, planted home_path message, without_word: 1 of 1 as expected
+kit, planted identity author, without_word: 3 of 3 as expected
+kit, planted identity committer, without_word: 3 of 3 as expected
+kit, planted identity tagger, without_word: 2 of 2 as expected
+kit, planted identity trailer, without_word: 4 of 4 as expected
+kit, planted password_assignment content, without_word: 12 of 12 as expected
+kit, planted phone content, without_word: 13 of 13 as expected
+kit, planted phone message, without_word: 2 of 2 as expected
+kit, planted private_key content, without_word: 16 of 16 as expected
+kit, planted private_term content, without_word: 5 of 5 as expected
+kit, planted private_term message, without_word: 3 of 3 as expected
+kit, planted private_term path, without_word: 3 of 3 as expected
+kit, planted token content, without_word: 14 of 14 as expected
+kit, planted token message, without_word: 2 of 2 as expected
+kit, planted url_credentials content, without_word: 10 of 10 as expected
+kit, planted url_credentials message, without_word: 2 of 2 as expected
+kit, without_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, without_word: the clean set: 26 files; hits: 0
+kit, planted bare_11_digits content, with_word: 13 of 13 as expected
+kit, planted bare_11_digits message, with_word: 1 of 1 as expected
+kit, planted bare_11_digits path, with_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, with_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, with_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, with_word: 1 of 1 as expected
+kit, planted cpf content, with_word: 11 of 11 as expected
+kit, planted cpf message, with_word: 1 of 1 as expected
+kit, planted cpf tag_message, with_word: 1 of 1 as expected
+kit, planted email content, with_word: 12 of 12 as expected
+kit, planted email message, with_word: 2 of 2 as expected
+kit, planted email path, with_word: 1 of 1 as expected
+kit, planted env_file path, with_word: 10 of 10 as expected
+kit, planted home_path content, with_word: 12 of 12 as expected
+kit, planted home_path message, with_word: 1 of 1 as expected
+kit, planted identity author, with_word: 3 of 3 as expected
+kit, planted identity committer, with_word: 3 of 3 as expected
+kit, planted identity tagger, with_word: 2 of 2 as expected
+kit, planted identity trailer, with_word: 4 of 4 as expected
+kit, planted password_assignment content, with_word: 12 of 12 as expected
+kit, planted phone content, with_word: 13 of 13 as expected
+kit, planted phone message, with_word: 2 of 2 as expected
+kit, planted private_key content, with_word: 16 of 16 as expected
+kit, planted private_term content, with_word: 5 of 5 as expected
+kit, planted private_term message, with_word: 3 of 3 as expected
+kit, planted private_term path, with_word: 3 of 3 as expected
+kit, planted token content, with_word: 14 of 14 as expected
+kit, planted token message, with_word: 2 of 2 as expected
+kit, planted url_credentials content, with_word: 10 of 10 as expected
+kit, planted url_credentials message, with_word: 2 of 2 as expected
+kit, with_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, with_word: the clean set: 26 files; hits: 0
+gitleaks, planted private_key content: 16 of 16 caught; elsewhere 0
+kit, planted private_key content: 16 of 16 as expected
+both, planted private_key content: 16 of 16
+gitleaks, planted token content: 9 of 14 caught; elsewhere 0
+kit, planted token content: 14 of 14 as expected
+both, planted token content: 14 of 14
+gitleaks, planted password_assignment content: 0 of 12 caught; elsewhere 0
+kit, planted password_assignment content: 12 of 12 as expected
+both, planted password_assignment content: 12 of 12
+gitleaks, planted url_credentials content: 0 of 10 caught; elsewhere 0
+kit, planted url_credentials content: 10 of 10 as expected
+both, planted url_credentials content: 10 of 10
+gitleaks, not read: not a file's content 14, its file 0
+gitleaks, the planted set's near misses: alarms 0; other rules' cases with a finding: 0
+gitleaks, the clean set: hits 0; inline allow comments: 0
+table exit 0
+Wed Dec  2 03:07:29 -03 2026
+
+## 11. gitleaks-sandbox-p10.out: Decision 131: the same tables under R's isolation (sandbox-exec, R's profile); the report
+
+Wed Dec  2 03:10:11 -03 2026
+seed: 2026
+the freeze: evaluation/frozen.sha256, sha256 b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e; it holds
+planted: 191 cases, 7 near misses; their bytes' sha256 2b6e0e063b872e80f566eae2ff0a8cfb73c6a26db23a3643519f7730ec287360
+planted bare_11_digits content csv: 2
+planted bare_11_digits content json: 1
+planted bare_11_digits content md: 9
+planted bare_11_digits content py: 1
+planted bare_11_digits message -: 1
+planted bare_11_digits path -: 1
+planted cnpj_alphanumeric content csv: 1
+planted cnpj_alphanumeric content json: 1
+planted cnpj_alphanumeric content md: 6
+planted cnpj_alphanumeric content py: 2
+planted cnpj_alphanumeric content yaml: 1
+planted cnpj_alphanumeric message -: 1
+planted cnpj_numeric content csv: 2
+planted cnpj_numeric content json: 1
+planted cnpj_numeric content md: 6
+planted cnpj_numeric content py: 3
+planted cnpj_numeric message -: 1
+planted cnpj_numeric tag_message -: 1
+planted cpf content csv: 2
+planted cpf content json: 2
+planted cpf content md: 3
+planted cpf content min.js: 1
+planted cpf content py: 2
+planted cpf content yaml: 1
+planted cpf message -: 1
+planted cpf tag_message -: 1
+planted email content csv: 2
+planted email content json: 2
+planted email content md: 4
+planted email content py: 4
+planted email message -: 2
+planted email path -: 1
+planted env_file path -: 10
+planted home_path content md: 4
+planted home_path content py: 3
+planted home_path content yaml: 5
+planted home_path message -: 1
+planted identity author -: 3
+planted identity committer -: 3
+planted identity tagger -: 2
+planted identity trailer -: 4
+planted password_assignment content conf: 1
+planted password_assignment content ini: 2
+planted password_assignment content properties: 1
+planted password_assignment content py: 3
+planted password_assignment content toml: 2
+planted password_assignment content yaml: 2
+planted password_assignment content yml: 1
+planted phone content csv: 2
+planted phone content json: 2
+planted phone content md: 7
+planted phone content py: 2
+planted phone message -: 2
+planted private_key content json: 6
+planted private_key content pem: 5
+planted private_key content yaml: 5
+planted private_term content md: 2
+planted private_term content py: 2
+planted private_term content yaml: 1
+planted private_term message -: 3
+planted private_term path -: 3
+planted review content bin: 3
+planted review content txt: 2
+planted token content json: 2
+planted token content md: 3
+planted token content min.js: 1
+planted token content py: 5
+planted token content yaml: 3
+planted token message -: 2
+planted url_credentials content json: 2
+planted url_credentials content md: 2
+planted url_credentials content py: 3
+planted url_credentials content yaml: 3
+planted url_credentials message -: 2
+clean: 26 files, 288 traps; their bytes' sha256 2d4e7c09f463eb6b7597f507d852120f09d5680982504abe953f7779c3939210
+clean alnum14 content: 18
+clean bare10 content: 3
+clean base64 content: 16
+clean container_home content: 8
+clean date content: 12
+clean env_example path: 3
+clean equal_digits content: 6
+clean git_sha content: 12
+clean hash content: 50
+clean home_placeholder content: 7
+clean id11 content: 30
+clean id14 content: 24
+clean invalid_phone content: 6
+clean marker content: 20
+clean reserved_email content: 7
+clean timestamp14 content: 17
+clean timestamp14 path: 1
+clean timestamp14_valid content: 11
+clean timestamp14_valid path: 1
+clean uuid content: 30
+clean wrong_check_digit content: 6
+measured: sha256 c5ae6e23e52b5653cc7581f4d5ff88f35d90ceea8f76719eccaa8e9371361abc (src/privacy_kit/, the runner, the reader, gitleaks' binary and its configuration)
+kit, planted bare_11_digits content, without_word: 13 of 13 as expected
+kit, planted bare_11_digits message, without_word: 1 of 1 as expected
+kit, planted bare_11_digits path, without_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, without_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, without_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, without_word: 1 of 1 as expected
+kit, planted cpf content, without_word: 11 of 11 as expected
+kit, planted cpf message, without_word: 1 of 1 as expected
+kit, planted cpf tag_message, without_word: 1 of 1 as expected
+kit, planted email content, without_word: 12 of 12 as expected
+kit, planted email message, without_word: 2 of 2 as expected
+kit, planted email path, without_word: 1 of 1 as expected
+kit, planted env_file path, without_word: 10 of 10 as expected
+kit, planted home_path content, without_word: 12 of 12 as expected
+kit, planted home_path message, without_word: 1 of 1 as expected
+kit, planted identity author, without_word: 3 of 3 as expected
+kit, planted identity committer, without_word: 3 of 3 as expected
+kit, planted identity tagger, without_word: 2 of 2 as expected
+kit, planted identity trailer, without_word: 4 of 4 as expected
+kit, planted password_assignment content, without_word: 12 of 12 as expected
+kit, planted phone content, without_word: 13 of 13 as expected
+kit, planted phone message, without_word: 2 of 2 as expected
+kit, planted private_key content, without_word: 16 of 16 as expected
+kit, planted private_term content, without_word: 5 of 5 as expected
+kit, planted private_term message, without_word: 3 of 3 as expected
+kit, planted private_term path, without_word: 3 of 3 as expected
+kit, planted token content, without_word: 14 of 14 as expected
+kit, planted token message, without_word: 2 of 2 as expected
+kit, planted url_credentials content, without_word: 10 of 10 as expected
+kit, planted url_credentials message, without_word: 2 of 2 as expected
+kit, without_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, without_word: the clean set: 26 files; hits: 0
+kit, planted bare_11_digits content, with_word: 13 of 13 as expected
+kit, planted bare_11_digits message, with_word: 1 of 1 as expected
+kit, planted bare_11_digits path, with_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, with_word: 11 of 11 as expected
+kit, planted cnpj_alphanumeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, with_word: 12 of 12 as expected
+kit, planted cnpj_numeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, with_word: 1 of 1 as expected
+kit, planted cpf content, with_word: 11 of 11 as expected
+kit, planted cpf message, with_word: 1 of 1 as expected
+kit, planted cpf tag_message, with_word: 1 of 1 as expected
+kit, planted email content, with_word: 12 of 12 as expected
+kit, planted email message, with_word: 2 of 2 as expected
+kit, planted email path, with_word: 1 of 1 as expected
+kit, planted env_file path, with_word: 10 of 10 as expected
+kit, planted home_path content, with_word: 12 of 12 as expected
+kit, planted home_path message, with_word: 1 of 1 as expected
+kit, planted identity author, with_word: 3 of 3 as expected
+kit, planted identity committer, with_word: 3 of 3 as expected
+kit, planted identity tagger, with_word: 2 of 2 as expected
+kit, planted identity trailer, with_word: 4 of 4 as expected
+kit, planted password_assignment content, with_word: 12 of 12 as expected
+kit, planted phone content, with_word: 13 of 13 as expected
+kit, planted phone message, with_word: 2 of 2 as expected
+kit, planted private_key content, with_word: 16 of 16 as expected
+kit, planted private_term content, with_word: 5 of 5 as expected
+kit, planted private_term message, with_word: 3 of 3 as expected
+kit, planted private_term path, with_word: 3 of 3 as expected
+kit, planted token content, with_word: 14 of 14 as expected
+kit, planted token message, with_word: 2 of 2 as expected
+kit, planted url_credentials content, with_word: 10 of 10 as expected
+kit, planted url_credentials message, with_word: 2 of 2 as expected
+kit, with_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, with_word: the clean set: 26 files; hits: 0
+gitleaks, planted private_key content: 16 of 16 caught; elsewhere 0
+kit, planted private_key content: 16 of 16 as expected
+both, planted private_key content: 16 of 16
+gitleaks, planted token content: 9 of 14 caught; elsewhere 0
+kit, planted token content: 14 of 14 as expected
+both, planted token content: 14 of 14
+gitleaks, planted password_assignment content: 0 of 12 caught; elsewhere 0
+kit, planted password_assignment content: 12 of 12 as expected
+both, planted password_assignment content: 12 of 12
+gitleaks, planted url_credentials content: 0 of 10 caught; elsewhere 0
+kit, planted url_credentials content: 10 of 10 as expected
+both, planted url_credentials content: 10 of 10
+gitleaks, not read: not a file's content 14, its file 0
+gitleaks, the planted set's near misses: alarms 0; other rules' cases with a finding: 0
+gitleaks, the clean set: hits 0; inline allow comments: 0
+table exit 0
+Wed Dec  2 03:10:11 -03 2026
+
+## 12. gitleaks-compare-p10.out: Decision 131: the plain and the sandboxed tables compared: 183 lines each, 0 differ; the report
+
+Wed Dec  2 03:10:11 -03 2026
+the plain table 183 lines, the sandboxed 183; lines that differ: 0
+
+## 13. corpus-measure-p10.out: Decision 133: the corpus's third run, measure, on v1.0.0's kit, sha256 c5ae6e23...; the README's corpus block, the report
+
+Wed Dec  2 03:11:05 -03 2026
+the corpus measure's third run, measure (decision 133), on the kit of sha256 c5ae6e23e52b5653cc7581f4d5ff88f35d90ceea8f76719eccaa8e9371361abc (decision 102, (4)) and tools/corpus.py of sha256 37156f9123bc561b7ef5df196d969e5e0724d913292a386427cb1a3828155360
+corpus: 3 repositories; 16268 files; all match
+measure: files read: 15734; in review: 534 (over 1 MiB 49, binary 485, unreadable 0, by its search 0)
+alarms: 0 files of 15734 read, 0.000 per 1,000; findings: 0
+the branch with the word would give: 0 files
+the forms with 55 glued: 0 files, 0.000 per 1,000 files read
+cpf, formatted: 1 file, 2 findings
+cpf, bare: 0 files, 0 findings
+phone, formatted: 0 files, 0 findings
+phone, bare: 0 files, 0 findings
+cnpj_numeric, formatted: 0 files, 0 findings
+cnpj_numeric, bare: 0 files, 0 findings
+cnpj_alphanumeric, formatted: 0 files, 0 findings
+cnpj_alphanumeric, bare: 0 files, 0 findings
+email: 162 files, 519 findings
+home_path: 78 files, 333 findings
+the branch: without the word
+exit 0
+Wed Dec  2 03:11:05 -03 2026
+
+## 14. corpus-secrets-p10.out: Decision 133: the corpus's third run, secrets, on the same kit; the README's corpus and false-alarms blocks, the report
+
+Wed Dec  2 03:11:31 -03 2026
+the corpus measure's third run, secrets (decision 133), on the kit of sha256 c5ae6e23e52b5653cc7581f4d5ff88f35d90ceea8f76719eccaa8e9371361abc (decision 102, (4)) and tools/corpus.py of sha256 37156f9123bc561b7ef5df196d969e5e0724d913292a386427cb1a3828155360
+corpus: 3 repositories; 16268 files; all match
+secrets: files read: 15734; in review: 534 (over 1 MiB 49, binary 485, unreadable 0, by its search 0)
+private_key: 13 files, 17 findings; files by class: tests 11, docs and examples 1, the rest 1
+token: 15 files, 43 findings; files by class: tests 12, docs and examples 2, the rest 1
+password_assignment: 533 files, 2043 findings; files by class: tests 424, docs and examples 44, the rest 65
+url_credentials: 106 files, 222 findings; files by class: tests 67, docs and examples 9, the rest 30
+env_file: 1 file, 1 finding; files by class: tests 0, docs and examples 0, the rest 1
+exit 0
+Wed Dec  2 03:11:31 -03 2026
+
+## 15. reruns-tree-p10.out: Decisions 131 and 133: the tree still across the runs, 131 files, the same sha256 before and after; the report
+
+tree before-reruns: 131 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 636e46475618238fb914fdc66b5a4f0adb8e2e606bd53c2d00187d52f21da39e
+tree after-reruns: 131 files (the kit's outside docs/, and corpus-measure.txt); sha256 of their lines: 636e46475618238fb914fdc66b5a4f0adb8e2e606bd53c2d00187d52f21da39e
+the tree still across decisions 131 and 133's runs: yes
+
+## 16. compare-rehearsal.out: Decisions 131 and 133's comparison script rehearsed before its first real run: a known yes (exit 0) and a known no (exit 1); the report
+
+old.out against same.out: lines kept 2 and 2; lines that differ: 0
+pairs: 1; differing: 0
+yes exit 0
+old.out against differs.out: lines kept 2 and 2; lines that differ: 1
+pairs: 1; differing: 1
+no exit 1
+
+## 17. compare-p8-p10-first.out: Decisions 131 and 133's expected against the runs, the first comparison: 3 pairs differing by one line each, P8's appended 'the tree still' line, which P10 records apart; no count differs; the report
+
+gitleaks-plain.out against gitleaks-plain-p10.out: lines kept 184 and 183; lines that differ: 1
+gitleaks-sandbox.out against gitleaks-sandbox-p10.out: lines kept 184 and 183; lines that differ: 1
+corpus-measure-p8.out against corpus-measure-p10.out: lines kept 17 and 17; lines that differ: 0
+corpus-secrets-p8.out against corpus-secrets-p10.out: lines kept 9 and 8; lines that differ: 1
+pairs: 4; differing: 3
+
+## 18. compare-rehearsal-2.out: The comparison script with the tree's appended line left out, rehearsed again: a known yes and a known no; the report
+
+old.out against same.out: lines kept 2 and 2; lines that differ: 0
+pairs: 1; differing: 0
+yes exit 0
+old.out against differs.out: lines kept 2 and 2; lines that differ: 1
+pairs: 1; differing: 1
+no exit 1
+
+## 19. compare-p8-p10.out: Decisions 131 and 133's expected against the runs: the four pairs, P8's and P10's tables and corpus measures, 0 lines differ; the report
+
+gitleaks-plain.out against gitleaks-plain-p10.out: lines kept 183 and 183; lines that differ: 0
+gitleaks-sandbox.out against gitleaks-sandbox-p10.out: lines kept 183 and 183; lines that differ: 0
+corpus-measure-p8.out against corpus-measure-p10.out: lines kept 17 and 17; lines that differ: 0
+corpus-secrets-p8.out against corpus-secrets-p10.out: lines kept 8 and 8; lines that differ: 0
+pairs: 4; differing: 0
+
+## 20. harness-sha-p10.out: Decision 131: the harness's sha256 with v1.0.0's version line, over its 20 files, 6954226c...; the README, the report
+
+the harness: 6954226c261242266179ee285a6104e57eab44f1c8df1933f3b554214e25f9a5 20
+
+## 21. gitleaks-why-p10-first.out: Decision 138: why gitleaks misses, the first run, whose known yes gave 8 of 9: the vendor read by the kit's captured prefix alone took Anthropic's tokens for OpenAI's; the report
+
+Wed Dec  2 03:13:22 -03 2026
+the binary's sha256 decision 99's: True; the downloaded configuration's sha256 e163e53b9e7e8a8511e77271e2b323ed057759542a6d988258afe3a1fa329caf, the one recorded: True
+the run's configuration, evaluation/gitleaks.toml: useDefault True; rules of its own 0
+the table's gitleaks lines by the default, 15; by the downloaded configuration, 15; equal: True
+the default configuration: 222 rules; the generic rule's keywords 10, its entropy 3.5; rules whose pattern holds :// or @: 5
+private_key: must-block cases gitleaks read 16; caught 16
+token: must-block cases gitleaks read 14; caught 9
+password_assignment: must-block cases gitleaks read 12; caught 0
+url_credentials: must-block cases gitleaks read 10; caught 0
+why, password_assignment: of the 12 it does not catch, by the first criterion of its generic rule each fails: under its entropy of 3.5, 9; no keyword of its list, 3
+why, url_credentials: no rule of its default configuration is written for a URL's user and password; of its 222 rules, the 5 whose pattern holds `://` or `@` fit 0 of the 10 lines
+why, token: of the 5 it does not catch, by vendor: OpenAI 2 (1 rules name the vendor; their patterns fit 0 of the 2); AWS 2 (4 rules name the vendor; their patterns fit 0 of the 2); HubSpot 1 (1 rules name the vendor; their patterns fit 0 of the 1)
+the known yes, the same reading on the 9 token lines gitleaks caught: a rule naming the vendor fits 8
+why exit 0
+Wed Dec  2 03:14:45 -03 2026
+
+## 22. why-probe-p10.out: Decision 138: the known yes's case left, the caught tokens' vendors and the default rules fitting each, by ids: case 22 an Anthropic token, fitted by anthropic-api-key; the report
+
+case 16: vendor GitHub; rules fitting in Python ['github-pat']; gitleaks' verdict keys []; its rules None
+case 17: vendor GitHub; rules fitting in Python ['github-fine-grained-pat']; gitleaks' verdict keys []; its rules None
+case 21: vendor GitHub; rules fitting in Python ['github-oauth']; gitleaks' verdict keys []; its rules None
+case 22: vendor OpenAI; rules fitting in Python ['anthropic-api-key']; gitleaks' verdict keys []; its rules None
+case 24: vendor GitHub; rules fitting in Python ['github-app-token']; gitleaks' verdict keys []; its rules None
+case 26: vendor Slack; rules fitting in Python ['slack-user-token']; gitleaks' verdict keys []; its rules None
+case 27: vendor GitHub; rules fitting in Python ['github-app-token']; gitleaks' verdict keys []; its rules None
+case 28: vendor Slack; rules fitting in Python ['slack-bot-token']; gitleaks' verdict keys []; its rules None
+case 29: vendor GitHub; rules fitting in Python ['github-refresh-token']; gitleaks' verdict keys []; its rules None
+
+## 23. gitleaks-why-p10.out: Decision 138: why gitleaks misses on the planted set, by counts: the downloaded configuration gives the table's same 15 gitleaks lines; the 12 password assignments, 9 under its entropy of 3.5 and 3 with no keyword of its list; the 10 URLs, no rule written for them, the 5 rules with :// or @ fitting 0; the 5 tokens by vendor; the known yes 9 of 9; the README's planted-why block, the report
+
+Wed Dec  2 03:19:33 -03 2026
+the binary's sha256 decision 99's: True; the downloaded configuration's sha256 e163e53b9e7e8a8511e77271e2b323ed057759542a6d988258afe3a1fa329caf, the one recorded: True
+the run's configuration, evaluation/gitleaks.toml: useDefault True; rules of its own 0
+the table's gitleaks lines by the default, 15; by the downloaded configuration, 15; equal: True
+the default configuration: 222 rules; the generic rule's keywords 10, its entropy 3.5; rules whose pattern holds :// or @: 5
+private_key: must-block cases gitleaks read 16; caught 16
+token: must-block cases gitleaks read 14; caught 9
+password_assignment: must-block cases gitleaks read 12; caught 0
+url_credentials: must-block cases gitleaks read 10; caught 0
+why, password_assignment: of the 12 it does not catch, by the first criterion of its generic rule each fails: under its entropy of 3.5, 9; no keyword of its list, 3
+why, url_credentials: no rule of its default configuration is written for a URL's user and password; of its 222 rules, the 5 whose pattern holds `://` or `@` fit 0 of the 10 lines
+why, token: of the 5 it does not catch, by vendor: OpenAI 2 (1 rule names the vendor; its pattern fits 0 of the 2); AWS 2 (4 rules name the vendor; their patterns fit 0 of the 2); HubSpot 1 (1 rule names the vendor; its pattern fits 0 of the 1)
+the known yes, the same reading on the 9 token lines gitleaks caught: a rule naming the vendor fits 9
+why exit 0
+Wed Dec  2 03:20:57 -03 2026
+
+## 24. false-alarms-p10.out: Decision 81: the bare 11 digits' known false alarm, its rate by tools/false_alarms.py: 8.5% of 100,000 11-digit ids, seed 2026; the README's false-alarms block, the report
+
+Wed Dec  2 03:21:03 -03 2026
+bare-id: 8.5% of 100,000 11-digit ids, seed 2026 (the kit's bare 11 digits' rule, read as a phone or a CPF)
+false_alarms exit 0
+
+## 25. machine-p10.out: P10: the machine the timing ran on, by sysctl and sw_vers; the README's times block
+
+Wed Dec  2 03:21:04 -03 2026
+the machine: a MacBook Air, Apple M4 (Mac16,13), macOS 27.2, the pinned hooks' Python 3.13.13
+
+## 26. meta-examples-expected-p10.out: Decision 135, its note of the green: the expected for Meta's two examples through the kit, as the session notes wrote it before the run, copied by script: no finding, exit 0; decision 135's note
+
+the expected for Meta's two examples, as the session notes wrote it before the run, copied by script:
+THE EXPECTED, before the run: Meta's two examples, a BSUID and a parent BSUID, each on a line of a JSON-shaped file, through `kit --no-private-terms scan`: no finding, exit 0, "kit: clean".
+
+## 27. meta-examples-p10.out: Decision 135, its note of the green: Meta's two examples, a BSUID and a parent BSUID, built at run time in a JSON-shaped file outside the repository, through kit --no-private-terms scan, the expected printed first: kit: clean, exit 0; decision 135's note
+
+Wed Dec  2 04:17:12 -03 2026
+the expected: no finding, exit 0
+kit: private terms: off: --no-private-terms
+kit: clean: 1 file
+scan exit 0
+
+## 28. readme-citations-p10.out: Decision 135: the five sentences of Meta's two pages checked in their bodies by tools/citations.py: 5 of 5 ok; decision 135's note, the report
+
+#1 (page): ok
+#2 (page): ok
+#3 (page): ok
+#4 (page): ok
+#5 (page): ok
+citations: 5; ok: 5; failed: 0
+
+## 29. reserve-copy-p10.out: P10's I: the reserve copied by name from the machine folder: shasum -c 27 of 27 before the copy and after it, its regular files 27, the same names; the report
+
+Wed Dec  2 03:39:53 -03 2026
+the machine folder, before the copy: shasum -c OK 27 of 27, exit 0
+reserve/, after the copy: shasum -c OK 27 of 27, exit 0; its regular files 27; the same names as the list: True
+copy exit 0
+
+## 30. reserve-blobs-p10.out: P10's I: after the commit 1449892, the committed blobs' sha256 equal to decision 16's, 27 of 27, and 27 paths under reserve/ in HEAD's tree; the report
+
+Wed Dec  2 03:40:06 -03 2026
+the committed blobs at HEAD: sha256 equal to decision 16's 27 of 27; the paths under reserve/ in HEAD's tree 27
+blobs exit 0
+
+## 31. add-mutants-p10.out: P10's green: the 34 mutants appended to tools/mutants.json, each excerpt once and each case defined: 1,025 before, 1,059 after; the report
+
+mutants: 1025 before, 1059 after, 34 added; ids: readme-check-always-passes readme-end-optional readme-twice-first readme-unknown-name-skipped readme-missing-required-passes readme-write-outside readme-missing-output-empty readme-output-twice-first readme-zero-forced readme-sum-unchecked readme-mutants-all-killed readme-per-file-undivided readme-refusals-all-hooks readme-untested-no-names readme-not-caught-first-item readme-rate-placeholder-kept readme-corpus-unscaled readme-about-unbounded readme-prints-source readme-try-uncounted readme-measured-old-only false-alarms-phone-only false-alarms-ten-digits false-alarms-empty-rate false-alarms-unseeded clean-clone-goes-on clean-clone-refusal-unchecked clean-clone-status-zero clean-clone-second-block clean-clone-placeholder-kept clean-clone-prints-value reserve-check-skips-content reserve-check-no-extra reserve-block-empty-passes
+
+## 32. none-1449892-p10.out: Decision 139: the None-check's finding at the green, reproduced in a throwaway worktree of 1449892, where RS1 to RS4's subject lived in the test module: 4 tests still passing, RS1 to RS4 by name; the first output of it was written over by a later round of the same name (a slip, the report); decision 139, the report
+
+Wed Dec  2 05:38:45 -03 2026
+the None-check on 1449892, a throwaway worktree: RS1 to RS4 with their subject in the test module, as at the green
+functions rewritten: 361; tests run: 1576; tests still passing: 4
+tests/test_p10_reserve.py::test_the_reserve_is_decision_16_s
+tests/test_p10_reserve.py::test_a_changed_byte_is_named
+tests/test_p10_reserve.py::test_an_extra_file_and_a_missing_one_are_named
+tests/test_p10_reserve.py::test_the_block_parses_to_27_lines_and_an_empty_one_fails
+none exit 1
+Wed Dec  2 05:39:41 -03 2026
+
+## 33. chain-rehearsal.out: Decision 139, (3): the ordered acceptance chain rehearsed on a fake acceptance before its first real run: a phase the machine refused twice waited and passed, a phase that failed stopped the chain, the next not run; the report
+
+good exit 0 (tries 3)
+bad exit 1 (tries 1)
+STOP: bad failed
+chain exit 1
+
+## 34. acceptance-green-suite-stale-readme.out: P10's acceptance made again, its first try: the suite stopped at RM1, the README's process block stale after decision 139 was added (--write before each run, the order since); 1 failed, 1,577 passed; the report
+
+Wed Dec  2 05:04:40 -03 2026
+the command (green, suite): -m pytest -q ... (5 arguments)
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 41%]
+.........................................................F.............. [ 45%]
+........................................................................ [ 50%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 73%]
+........................................................................ [ 77%]
+........................................................................ [ 82%]
+........................................................................ [ 86%]
+........................................................................ [ 91%]
+........................................................................ [ 95%]
+..................................................................       [100%]
+=================================== FAILURES ===================================
+_______________ test_this_repository_s_readme_equals_its_records _______________
+~/portfolio/privacy-kit/tests/test_p10_readme.py:73: in test_this_repository_s_readme_equals_its_records
+    assert call("check", ROOT, ROOT / "README.md") == []
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_p10_readme.py::test_this_repository_s_readme_equals_its_records
+1 failed, 1577 passed in 638.34s (0:10:38)
+suite exit 1
+the tree still: yes (d8409f5cd17cd7fd..., d8409f5cd17cd7fd...)
+Wed Dec  2 05:15:18 -03 2026
+
+## 35. acceptance-green-suite.out: P10's acceptance made again, in decision 139's order: the suite, 1,578 passed, the tree still; the report
+
+Wed Dec  2 05:15:43 -03 2026
+the command (green, suite): -m pytest -q ... (5 arguments)
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 41%]
+........................................................................ [ 45%]
+........................................................................ [ 50%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 73%]
+........................................................................ [ 77%]
+........................................................................ [ 82%]
+........................................................................ [ 86%]
+........................................................................ [ 91%]
+........................................................................ [ 95%]
+..................................................................       [100%]
+1578 passed in 649.63s (0:10:49)
+suite exit 0
+the tree still: yes (9b4af92d70670907..., 9b4af92d70670907...)
+Wed Dec  2 05:26:33 -03 2026
+
+## 36. acceptance-green-none.out: P10's acceptance made again: the None-check, 402 functions rewritten, 1,578 tests run, 0 still passing, the tree still; decision 139, the report
+
+Wed Dec  2 05:26:33 -03 2026
+the command (green, none): tools/none_check.py ... (1 arguments)
+functions rewritten: 402; tests run: 1578; tests still passing: 0
+none exit 0
+the tree still: yes (9b4af92d70670907..., 9b4af92d70670907...)
+Wed Dec  2 05:27:32 -03 2026
+
+## 37. acceptance-green-nored.out: P10's acceptance made again: tools/no_red.py over P10's range, 46 tests new or changed, 0 with no red, 0 with no mutant, the tree still; the report
+
+Wed Dec  2 05:27:32 -03 2026
+the command (green, nored): tools/no_red.py 10d309c docs/method/P10/red.txt ... (3 arguments)
+no_red: 46 tests new or changed since the base; with no red: 0; with no mutant: 0
+nored exit 0
+the tree still: yes (9b4af92d70670907..., 9b4af92d70670907...)
+Wed Dec  2 05:27:32 -03 2026
+
+## 38. acceptance-green-reasons.out: P10's acceptance made again: the reserve check's three mutants alone, moved to tools/reserve_check.py, 3 of 3 at an assertion of their own case, the tree still; decision 139, the report
+
+Wed Dec  2 05:27:32 -03 2026
+the command (green, reasons): tools/mutants.py --reasons --only ... (6 arguments)
+reserve-check-skips-content: at an assertion of its own case
+reserve-check-no-extra: at an assertion of its own case
+reserve-block-empty-passes: at an assertion of its own case
+mutants: 3; each at an assertion of its own case: 3
+reasons exit 0
+the tree still: yes (9b4af92d70670907..., 9b4af92d70670907...)
+Wed Dec  2 05:38:19 -03 2026
+
+## 39. acceptance-final-reasons.out: P10's mutants on the final tree of the green, each alone by --reasons: its 34 and decision 132's two, each at an assertion of its own case, the tree still; the report
+
+Wed Dec  2 05:40:03 -03 2026
+the command (final, reasons): tools/mutants.py --reasons --only ... (39 arguments)
+kit-entry-point-wrong: at an assertion of its own case
+main-unguarded: at an assertion of its own case
+readme-check-always-passes: at an assertion of its own case
+readme-end-optional: at an assertion of its own case
+readme-twice-first: at an assertion of its own case
+readme-unknown-name-skipped: at an assertion of its own case
+readme-missing-required-passes: at an assertion of its own case
+readme-write-outside: at an assertion of its own case
+readme-missing-output-empty: at an assertion of its own case
+readme-output-twice-first: at an assertion of its own case
+readme-zero-forced: at an assertion of its own case
+readme-sum-unchecked: at an assertion of its own case
+readme-mutants-all-killed: at an assertion of its own case
+readme-per-file-undivided: at an assertion of its own case
+readme-refusals-all-hooks: at an assertion of its own case
+readme-untested-no-names: at an assertion of its own case
+readme-not-caught-first-item: at an assertion of its own case
+readme-rate-placeholder-kept: at an assertion of its own case
+readme-corpus-unscaled: at an assertion of its own case
+readme-about-unbounded: at an assertion of its own case
+readme-prints-source: at an assertion of its own case
+readme-try-uncounted: at an assertion of its own case
+readme-measured-old-only: at an assertion of its own case
+false-alarms-phone-only: at an assertion of its own case
+false-alarms-ten-digits: at an assertion of its own case
+false-alarms-empty-rate: at an assertion of its own case
+false-alarms-unseeded: at an assertion of its own case
+clean-clone-goes-on: at an assertion of its own case
+clean-clone-refusal-unchecked: at an assertion of its own case
+clean-clone-status-zero: at an assertion of its own case
+clean-clone-second-block: at an assertion of its own case
+clean-clone-placeholder-kept: at an assertion of its own case
+clean-clone-prints-value: at an assertion of its own case
+reserve-check-skips-content: at an assertion of its own case
+reserve-check-no-extra: at an assertion of its own case
+reserve-block-empty-passes: at an assertion of its own case
+mutants: 36; each at an assertion of its own case: 36
+reasons exit 0
+the tree still: yes (9b4af92d70670907..., 9b4af92d70670907...)
+Wed Dec  2 05:51:41 -03 2026
+
+## 40. noclobber-rehearsal-masked.out: The owner's root, (1): the guards' first rehearsal, which proved nothing: the acceptance's copy fell before its guard for want of its ids' file, and the outbox's rehearsal path climbed one folder short; the home folder written ~ (its first copy into the outbox held it and was taken out before any bring); the report's slips
+
+Wed Dec  2 05:52:24 -03 2026
+== acceptance_p10.py
+FileNotFoundError: [Errno 2] No such file or directory: '<scratchpad>/noclobber-rehearsal/reasons-ids-p10.txt'
+the line above, yes: past the guard, stopped at the machine check, missing here
+FileNotFoundError: [Errno 2] No such file or directory: '<scratchpad>/noclobber-rehearsal/reasons-ids-p10.txt'
+the line above, no: the output exists
+== red_run_p10.py
+1 failed in 0.02s; pytest exit 1; worktree removed
+the line above, yes: a new output, the run made
+STOP: new-red.out exists
+the line above, no: the output exists
+worktrees: 1
+== outbox_put.py
+exit 1 (yes: a new name)
+PermissionError: [Errno 13] Permission denied: '~/portfolio-notes/privacy-kit/outbox/../../../../private'
+the line above, no: the name exists
+(eval):1: no such file or directory: <scratchpad>/noclobber-rehearsal/box/manifest.tsv
+the rehearsal box's manifest lines: 
+exit 0
+Wed Dec  2 05:52:24 -03 2026
+
+## 41. guards-rehearsal-p10.out: The owner's root, (1): the guards rehearsed, a yes and a no each: out_to.py, acceptance_p10.py and outbox_put.py refuse a name that exists and write a new one; the report
+
+Wed Dec  2 05:44:02 -03 2026
+Wed Dec  2 05:43:47 -03 2026
+== out_to.py
+out-to-yes.out: written; the command's exit 0
+the line above, yes: a new name
+the line above, no: the name exists
+its content: hello
+== acceptance_p10.py
+STOP: the machine is not ready
+the line above, yes: past the guard, stopped at the machine check, missing here
+STOP: acceptance-rehearsal2-suite.out exists: a new round takes a new ROUND
+the line above, no: the output exists
+== outbox_put.py
+exit 0 (yes: a new name)
+STOP: rehearsal-put.out is in the outbox already: a new round takes a new name
+the line above, no: the name exists
+the rehearsal box's manifest lines: 1
+STOP: out-to-yes.out exists: a new round takes a new name
+exit 0
+Wed Dec  2 05:43:47 -03 2026
+exit 0
+Wed Dec  2 05:44:02 -03 2026
+
+## 42. records-citations-p10.out: The owner's root, (2): each output that decisions 131 to 139, P10's expectation and STATUS cite, by tools/citations.py's repository type, its excerpt at its line inside the cited section (docs/method/P10/records-citations.json): 26 of 26 ok; the report
+
+Wed Dec  2 05:53:29 -03 2026
+#1 (repository): ok
+#2 (repository): ok
+#3 (repository): ok
+#4 (repository): ok
+#5 (repository): ok
+#6 (repository): ok
+#7 (repository): ok
+#8 (repository): ok
+#9 (repository): ok
+#10 (repository): ok
+#11 (repository): ok
+#12 (repository): ok
+#13 (repository): ok
+#14 (repository): ok
+#15 (repository): ok
+#16 (repository): ok
+#17 (repository): ok
+#18 (repository): ok
+#19 (repository): ok
+#20 (repository): ok
+#21 (repository): ok
+#22 (repository): ok
+#23 (repository): ok
+#24 (repository): ok
+#25 (repository): ok
+#26 (repository): ok
+citations: 26; ok: 26; failed: 0
+exit 0
+Wed Dec  2 05:53:29 -03 2026
+
+## 43. readme-citations-green-p10.out: The README's outside citations, Meta's two pages, checked again before the green's commit (docs/method/P10/readme-citations.json): 5 of 5 ok; the report
+
+Wed Dec  2 05:53:40 -03 2026
+#1 (page): ok
+#2 (page): ok
+#3 (page): ok
+#4 (page): ok
+#5 (page): ok
+citations: 5; ok: 5; failed: 0
+exit 0
+Wed Dec  2 05:53:52 -03 2026

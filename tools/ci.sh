@@ -12,3 +12,5 @@ python tools/none_check.py
 python tools/clock_times.py
 python tools/excerpts.py
 kit --no-private-terms repository
+# The README's install, to the letter, from this checkout (P10's G)
+python tools/clean_clone.py --from-checkout .

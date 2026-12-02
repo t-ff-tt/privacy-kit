@@ -1,0 +1,12 @@
+{"citations": [
+ {"type": "page", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/text?locale=en_US",
+  "excerpt": "Use user_id and from_user_id to identify the WhatsApp user."},
+ {"type": "page", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/text?locale=en_US",
+  "excerpt": "wa_id and from are omitted when the user has adopted a username and their phone number is unavailable"},
+ {"type": "page", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids?locale=en_US",
+  "excerpt": "appear in all messages webhooks , regardless of whether or not the user has enabled the username feature"},
+ {"type": "page", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids?locale=en_US",
+  "excerpt": "followed by up to 128 alphanumeric characters"},
+ {"type": "page", "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids?locale=en_US",
+  "excerpt": "include ENT between the country code and the alphanumeric identifier"}
+]}

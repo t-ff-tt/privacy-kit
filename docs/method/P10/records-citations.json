@@ -1,0 +1,160 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 27,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 50,
+   "excerpt": "the last run, by gh run view --json: 76a75d117039bb134d91e5f101e2a6db7adfe341 completed success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 71,
+   "excerpt": "2.1.334 (Claude Code)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 81,
+   "excerpt": "\"Auto-compact window for Opus 5.5 set to 1m tokens\""
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 97,
+   "excerpt": "the sum: 1,011 to 1,681 lines (estimate); the ceiling at 1.5 times the top: 2,522 lines"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 103,
+   "excerpt": "yes exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 114,
+   "excerpt": "items: PLAN.md, 3 26, STATUS 7; rows 33; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 661,
+   "excerpt": "THE EXPECTED, before the run: Meta's two examples"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 668,
+   "excerpt": "kit: clean: 1 file"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 678,
+   "excerpt": "citations: 5; ok: 5; failed: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 701,
+   "excerpt": "functions rewritten: 361; tests run: 1576; tests still passing: 4"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 790,
+   "excerpt": "functions rewritten: 402; tests run: 1578; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 811,
+   "excerpt": "mutants: 3; each at an assertion of its own case: 3"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 856,
+   "excerpt": "mutants: 36; each at an assertion of its own case: 36"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P9/notes-outputs.txt",
+   "line": 3154,
+   "excerpt": "1,025 mutants, 1,025 killed by their case"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P9/notes-outputs.txt",
+   "line": 4193,
+   "excerpt": "the measured kit's sha256: 3be84f67da477f8d0f379ccf5ed1eb263d99f7ca37a247c7f02d24273c35f082"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P9/notes-outputs.txt",
+   "line": 5697,
+   "excerpt": "dry-run exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P9/notes-outputs.txt",
+   "line": 5706,
+   "excerpt": "push exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P9/notes-outputs.txt",
+   "line": 5721,
+   "excerpt": "job tests (3.13): success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P9/notes-outputs.txt",
+   "line": 5755,
+   "excerpt": "together weighted 139.21 dollars"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P8/notes-outputs.txt",
+   "line": 1346,
+   "excerpt": "gitleaks, planted password_assignment content: 0 of 12 caught; elsewhere 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P8/notes-outputs.txt",
+   "line": 1585,
+   "excerpt": "password_assignment: 533 files, 2043 findings; files by class: tests 424, docs and examples 44, the rest 65"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/red.txt",
+   "line": 249,
+   "excerpt": "42 failed, 80 passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/red.txt",
+   "line": 287,
+   "excerpt": "2 failed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/red.txt",
+   "line": 320,
+   "excerpt": "4 failed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/red.txt",
+   "line": 354,
+   "excerpt": "4 failed"
+  }
+ ]
+}
