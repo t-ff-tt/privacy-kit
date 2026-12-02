@@ -23,7 +23,8 @@ def tool():
 COMMANDS = ['python -m pip install . "pytest==9.2.0"', "kit --version", "python -m pytest --assert=plain --tb=short",
             "python tools/none_check.py", "python tools/clock_times.py",  # decision 110's check (P9's CT6)
             "python tools/excerpts.py",  # decision 112's check over this repository's own list (P9's B)
-            "kit --no-private-terms repository"]
+            "kit --no-private-terms repository",
+            "python tools/clean_clone.py --from-checkout ."]  # the README's install, to the letter (P10's CC8)
 
 
 def test_the_workflow_is_its_expected_text():  # CI1

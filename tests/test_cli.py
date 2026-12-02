@@ -134,7 +134,7 @@ def test_usage_error_exits_2(here):
 
 def test_version(here):
     done = kit("--version", cwd=here)
-    assert (done.returncode, done.stdout) == (0, "kit 0.1.0.dev0\n")
+    assert (done.returncode, done.stdout) == (0, "kit 1.0.0\n")
 
 
 def test_kit_command_points_at_main(capsys):
@@ -142,7 +142,7 @@ def test_kit_command_points_at_main(capsys):
     module, name = target.split(":")
     with pytest.raises(SystemExit) as done:
         getattr(importlib.import_module(module), name)(["--version"])
-    assert (target, done.value.code, capsys.readouterr().out) == ("privacy_kit.cli:main", 0, "kit 0.1.0.dev0\n")
+    assert (target, done.value.code, capsys.readouterr().out) == ("privacy_kit.cli:main", 0, "kit 1.0.0\n")
 
 
 # The shown path (the expectation of P2, S1 to S7): no printed path can fake a line of output.

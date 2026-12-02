@@ -407,7 +407,7 @@ def test_the_entry_point_runs_main_only_as_main(monkeypatch, capsys):  # H5, in 
     assert (code, capsys.readouterr()) == (None, ("", ""))
     with pytest.raises(SystemExit) as ended:  # the control: as the main module, it runs main
         runpy.run_module("privacy_kit.__main__", run_name="__main__")
-    assert (ended.value.code, capsys.readouterr()) == (0, ("kit 0.1.0.dev0\n", ""))
+    assert (ended.value.code, capsys.readouterr()) == (0, ("kit 1.0.0\n", ""))
 
 
 def test_a_remote_whose_name_starts_with_a_dash(repo, python, home):  # H6, R-03
