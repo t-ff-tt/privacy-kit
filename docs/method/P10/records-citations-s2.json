@@ -1,0 +1,118 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1361,
+   "excerpt": "dry-run exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1370,
+   "excerpt": "push exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1377,
+   "excerpt": "job tests (3.13): success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1398,
+   "excerpt": "P10's first session, week (all models): 12% at its opening to 15% at the next session's opening: 3 points of the week"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1399,
+   "excerpt": "P10's first session, week (Fable): 11% at its opening to 11% at the next session's opening: 0 points of the week"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1418,
+   "excerpt": "P10's first session: main transcript raw 208,510,188 tokens, weighted 57.10 dollars; no agents"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1445,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1460,
+   "excerpt": "api privacy-kit: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1469,
+   "excerpt": "the last run, by gh run view --json: 66ea4b8363a88832eedc2f6af2b7783dd9b88592 completed success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1490,
+   "excerpt": "2.1.334 (Claude Code)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1497,
+   "excerpt": "the tree at HEAD: 479 files, 6,262,049 bytes; binary 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1499,
+   "excerpt": "the history-only lines, in no file of the tree, each once: 2,925 lines, 686,275 bytes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1500,
+   "excerpt": "commits: 160; their messages 126,681 bytes; tags: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1508,
+   "excerpt": "Ubuntu, two jobs: 37 minutes billed, 0.222 dollars a push"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1509,
+   "excerpt": "macOS, two jobs, at 0.7 to 1.5 times Ubuntu's time: 1.61 to 3.41 dollars a push"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1511,
+   "excerpt": "path (c), three such pushes while private: 5.50 to 10.90 dollars"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1513,
+   "excerpt": "9 slices (8 of the tree, 1 of the history-only lines and the messages, 812,956 bytes); 36 to 81 dollars"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P9/notes-outputs.txt",
+   "line": 4195,
+   "excerpt": "the harness's files: 20; tests/ among them: 0; tools/mutants.json among them: False"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P9/notes-outputs.txt",
+   "line": 5500,
+   "excerpt": "timing: 8 measures; within their limits: 8"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 17:02:53 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 18:05:07 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -1490,3 +1490,27 @@ Wed Dec  2 17:01:04 -03 2026
 2.1.334 (Claude Code)
 exit 0
 Wed Dec  2 17:01:04 -03 2026
+
+## 60. scope-p10-premortem.out: P10's publication pre-mortem: what the repository would publish, at 220ce27, by Git's plumbing, counts and bytes only: the tree 479 files, 6,262,049 bytes; 770 history-only blobs, their 2,925 distinct lines in no file of the tree, 686,275 bytes; 160 commits, their messages 126,681 bytes; 0 tags; about 1.77 million tokens to read (an estimate); decision 148
+
+Wed Dec  2 17:09:25 -03 2026
+the tree at HEAD: 479 files, 6,262,049 bytes; binary 0
+blobs in the whole history: 1249; not in the tree: 770, 37,698,991 bytes
+the history-only lines, in no file of the tree, each once: 2,925 lines, 686,275 bytes
+commits: 160; their messages 126,681 bytes; tags: 0
+to read (the tree, the history-only lines and the messages): 7,075,005 bytes, about 1,768,751 tokens at 4 characters a token (an estimate)
+exit 0
+Wed Dec  2 17:09:27 -03 2026
+
+## 61. premortem-costs-p10.out: P10's publication pre-mortem: the costs its questions give, each an estimate: the macOS job on the private repository, 1.83 to 3.63 dollars a push of the four jobs, 5.50 to 10.90 for three pushes (GitHub's runner pricing read on 2026-12-02); the leak skeptic, 9 slices, 36 to 81 dollars, and the prose alone, 4 slices, 16 to 36; decisions 145 and 148
+
+Wed Dec  2 17:12:52 -03 2026
+Ubuntu, two jobs: 37 minutes billed, 0.222 dollars a push
+macOS, two jobs, at 0.7 to 1.5 times Ubuntu's time: 1.61 to 3.41 dollars a push
+a push of the four jobs: 1.83 to 3.63 dollars
+path (c), three such pushes while private: 5.50 to 10.90 dollars
+path (a), the tag's push with the two Ubuntu jobs: 0.222 dollars; the macOS job after the opening, free
+the whole scope in slices of at most 900,000 bytes: 9 slices (8 of the tree, 1 of the history-only lines and the messages, 812,956 bytes); 36 to 81 dollars
+the prose alone (the Markdown, the history-only lines, the messages): 2,771,762 bytes, 4 slices, 16 to 36 dollars
+exit 0
+Wed Dec  2 17:12:52 -03 2026
