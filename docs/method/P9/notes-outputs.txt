@@ -1,6 +1,6 @@
 # P9's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; and 1 to 21 at the green and its acceptance; and 1 to 24 at the CI's steps and the reviewers' launch; and 1 to 25 at the check of each finding's launch; and 1 to 31 at the review's triage, with the reviewers' and the check's measures and the fixes' size; and 1 to 40 at the review fixes' green and their acceptance, with decision 126's estimate; and 1 to 44 after the fixes' commit, with its acceptance's check of the tests and the CI's steps, and the session's points; and, on 2026-12-01, at P9's second session, 1 to 120 at P9's close: the second session's start, the hostile rehearsal's preview, the freeze, its whole list and its sha256, the pre-mortem and its fixes, the official rehearsals, the push, the CI's red and the disk-aware tests, the blind reserve's single run and its result, and the divergence proof; and 1 to 132 at the close's mechanical part: the size, the agents' worktrees, the run's table by type, the projection of P10, the mechanical checks and the review record's tables; and 1 to 140 at the session checker's block: the copy's root for an e-mail, the checker's return, its citations, the counts made again for its findings and the checks after its answers; and 1 to 148 at the close's push: the pin, the timing, the proof, the session checks, the dry run, the push and the CI; these keep their numbers. The clock at this bring, by bring.py's `date`: Tue Dec  1 17:29:50 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-11-30, sections 1 to 7 at P9's opening block, with the start's checks (the session checks, the credential, the CI and Claude Code's version), decision 78, (b)'s listing and its costs, and the local `.venv`'s distributions; and 1 to 9 at P9's expectation, with its size by piece, then again with its mutants read from its own table; and 1 to 13 at C, the unmutated run's names, with the size amended before the red and the renames pinned before and after; and 1 to 21 at the green and its acceptance; and 1 to 24 at the CI's steps and the reviewers' launch; and 1 to 25 at the check of each finding's launch; and 1 to 31 at the review's triage, with the reviewers' and the check's measures and the fixes' size; and 1 to 40 at the review fixes' green and their acceptance, with decision 126's estimate; and 1 to 44 after the fixes' commit, with its acceptance's check of the tests and the CI's steps, and the session's points; and, on 2026-12-01, at P9's second session, 1 to 120 at P9's close: the second session's start, the hostile rehearsal's preview, the freeze, its whole list and its sha256, the pre-mortem and its fixes, the official rehearsals, the push, the CI's red and the disk-aware tests, the blind reserve's single run and its result, and the divergence proof; and 1 to 132 at the close's mechanical part: the size, the agents' worktrees, the run's table by type, the projection of P10, the mechanical checks and the review record's tables; and 1 to 140 at the session checker's block: the copy's root for an e-mail, the checker's return, its citations, the counts made again for its findings and the checks after its answers; and 1 to 148 at the close's push: the pin, the timing, the proof, the session checks, the dry run, the push and the CI; and, on 2026-12-02, at P10's opening, 1 to 152: the records' second push, its dry run, the push and its CI, and P9's second session's points and tokens; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 02:05:20 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. start-session-checks.out: P9's start: the session checks with the pinned commit 8b8aeb1 and the freeze file's sha256 b4382247..., gitleaks' binary included: all pass; STATUS, P9's report
 
@@ -5687,3 +5687,70 @@ job tests (3.15): success; steps 7 of 7 success
    Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
    Complete job: success
 ci_view exit 0
+
+## 149. dry-run-p9-records.out: P9's close, the records' second push, its dry run by push_close.sh of decision 97's sha256, through the kit's pre-push alone: clean, 1 commit, 3 files, 1 name; bfd5de2..76a75d1 main -> main; the remote's address not printed; brought at P10's opening
+
+Tue Dec  1 17:30:18 -03 2026
+kit: clean: 1 commit, 3 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   bfd5de2..76a75d1  main -> main
+dry-run exit 0
+Tue Dec  1 17:30:19 -03 2026
+
+## 150. push-p9-records.out: P9's close, the records' second push, with the owner's ok: by push_close.sh of decision 97's sha256, through the kit's pre-push alone: clean, 1 commit, 3 files; bfd5de2..76a75d1 main -> main; push exit 0; brought at P10's opening
+
+Tue Dec  1 18:36:03 -03 2026
+kit: clean: 1 commit, 3 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   bfd5de2..76a75d1  main -> main
+push exit 0
+Tue Dec  1 18:36:06 -03 2026
+
+## 151. ci-76a75d1.out: P9's close, the CI of the records' commit 76a75d1, followed from the repository's folder: push, completed, success; both jobs, 3.13 and 3.15, 7 of 7 steps; brought at P10's opening
+
+Tue Dec  1 18:55:28 -03 2026
+the run of 76a75d117039bb134d91e5f101e2a6db7adfe341, by gh run view --json (no run id): push, completed, success
+job tests (3.15): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+job tests (3.13): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+ci_view exit 0
+
+## 152. p9-s2-measured.out: P9's second session, measured at P10's opening, as information (decision 63): its points of the week from the owner's /usage, opening to opening (decision 55), the week turning inside it, so two parts, the half hour before the turn unmeasured: 13 of the week for all models and 11 of the Fable week; the readings are the portfolio's account's, every session of it on any machine, the companion's account not in them; its tokens by type from its whole transcript, both parts of its context's summary: 348,365,565 raw, 104.07 dollars weighted; its five agents not measured again, from sections 77 and 134: 35.14 dollars; together 139.21 dollars; P9's report, its cost, and STATUS
+
+== usage_points_p9_s2.py ==
+P9's second session, week (all models): 53% at its opening to 54% before the turn, 1 point; 0% at the turn to 12% at P10's opening, 12 points; in all 13 points (the half hour before the turn unmeasured); of them, after its last reading (11%), 1
+P9's second session, week (Fable): 18% at its opening to 18% before the turn, 0 points; 0% at the turn to 11% at P10's opening, 11 points; in all 11 points (the half hour before the turn unmeasured); of them, after its last reading (11%), 0
+the window at P10's opening: 2% (a window's points are not summed)
+the readings are the portfolio's account's, every session of it on any machine; the companion's account is not in them
+== previous_session_p10.py ==
+== The window: from P9's second session's first timestamp, 2026-12-01 03:46:10, to the owner's /usage at this session's opening, 2026-12-02 01:57:03 (the prompt with an image; local, -03) ==
+  2026-12-02 01:48:41 to 2026-12-02 02:04:46  1768540e  (folder ends ortfolio-privacy-kit)
+  2026-12-01 03:46:10 to 2026-12-01 19:17:38  4737a20a  (folder ends ortfolio-privacy-kit)
+  main transcripts of the account on this machine meeting the window: 2
+== P9's second session, its main transcript, by type ==
+  its span: 2026-12-01 03:46:10 to 2026-12-01 19:17:38
+  its context's summaries: 1; assistant messages before the first 397, after it 332 (the measure reads the whole file, every part)
+  claude-opus-5-5: input 1,572; write_5m 0; write_1h 2,518,272; read 345,100,809; output 744,912 (tokens); raw 348,365,565 tokens
+  729 assistant messages; with no split of the cache's writing: 0; unpriced messages: 0; raw 348,365,565 tokens; weighted 104.07 dollars
+== Its agents, not measured again: 5 by their meta files; their numbers from P9's outbox ==
+  the pre-mortem's harness (Fable 5.2): 302,758 tokens by its notice; weighted 9.68 dollars by its transcript (section 77)
+  the pre-mortem's forms (Fable 5.2): 350,737 tokens by its notice; weighted 13.73 dollars by its transcript (section 77)
+  the pre-mortem's machine (Fable 5.2): 243,235 tokens by its notice; weighted 6.63 dollars by its transcript (section 77)
+  the pre-mortem's checker (Opus 5.5): 185,134 tokens by its notice; weighted 2.87 dollars by its transcript (section 77)
+  the session checker (Sonnet 5.5): 281,618 tokens by its notice; raw 10,764,425 tokens by its transcript; weighted 2.23 dollars (section 134)
+  the five: 1,363,482 tokens by their notices; weighted 35.14 dollars (the sections' rows, each rounded to the cent); the pre-mortem's raw tokens in no section, not measured again
+P9's second session: main transcript raw 348,365,565 tokens, weighted 104.07 dollars; its five agents weighted 35.14 dollars; together weighted 139.21 dollars; raw, the main transcript and the session checker, 359,129,990 tokens (the pre-mortem's four raw left out, measured in no section)
+P9's second session's points: in usage-points-p9-s2.out, by usage_points_p9_s2.py (not counted here)

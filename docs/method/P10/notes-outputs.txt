@@ -1,0 +1,81 @@
+# P10's outputs from the session notes: the numbers its records cite (decision 80)
+
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 02:08:33 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+
+## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
+
+Wed Dec  2 02:05:40 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (bfd5de20275332e24b29e241bae6347fd56db49e)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+checks exit 0
+
+## 2. p10-start-credential.out: P10's opening, the credential: gh auth status with the account's login written <the account> and no token's prefix, the repository by gh api and git ls-remote, ok; the login in the text, 0; STATUS
+
+github.com
+  ✓ Logged in to github.com account <the account> (GH_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+
+  ✓ Logged in to github.com account <the account> (keyring)
+  - Active account: false
+  - Git operations protocol: https
+gh auth status exit 0
+api privacy-kit: ok
+git ls-remote origin: ok
+
+## 3. p10-start-ci-last-run.out: P10's opening, the CI's last run by gh run list and gh run view --json, no run id: 76a75d1's, push, completed, success, both jobs, 3.13 and 3.15, 7 of 7 steps; STATUS
+
+the last runs, by gh run list --json (no run id):
+  {"conclusion": "success", "createdAt": "2026-12-01T21:36:08Z", "displayTitle": "P9's close: the records of the pin, the timing, the proof, the push a\u2026", "event": "push", "headSha": "76a75d117039bb134d91e5f101e2a6db7adfe341", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-01T20:13:04Z", "displayTitle": "P9's close: the session checker's return, word for word, and the owne\u2026", "event": "push", "headSha": "bfd5de20275332e24b29e241bae6347fd56db49e", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-01T16:57:40Z", "displayTitle": "GS12 and GS13 measure the disk instead of supposing it", "event": "push", "headSha": "40cbbfbaeeb2151701b1c6376bb69d45fac5c0a5", "status": "completed"}
+the last run, by gh run view --json: 76a75d117039bb134d91e5f101e2a6db7adfe341 completed success
+  tests (3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+
+## 4. p10-start-cc-version.out: P10's opening, Claude Code's version, 2.1.334, after 2.1.333 at P9's second session; its CHANGELOG entry read whole before any run, by its sha256; the autocompact in force, the owner's /autocompact at this session's start, near 400 thousand on the 1M models; what touches the session in the orchestrator's words, nothing blocking; STATUS
+
+Wed Dec  2 02:06:39 -03 2026
+2.1.334 (Claude Code)
+version exit 0
+the last version noted, at P9's second session's opening: 2.1.333; now 2.1.334, so its CHANGELOG entry read before any run: the public CHANGELOG.md of the anthropics/claude-code repository, downloaded by curl with no credential into a new empty folder, its sha256 6fa7eac932078496ce1d38c14964db59d04bce7f1d7630ca5154e3b9fe35be8c; the 2.1.334 entry, its lines 3 to 288, 286 lines, sha256 997233729ebd7c14d6e32ff3c7f1aee2098db04c4d98253d422ad284bbbd71ba
+the autocompact in force: the owner's /autocompact auto all at this session's start, its answer "Autocompact is on auto, near 400k, for your 1M models"; the entry's line 132: auto-compact's per-model auto setting changed to near 400K on most current 1M models; its line 5: an Auto-compact window row in /config
+what touches this session, in the orchestrator's words (the entry's own lines by number): needless auto-compaction after a response hit the output limit, fixed (18); a summary keeping the model's draft notes in front of it, fixed (26); Code Mode's subagents stalling when a script ran past 10 minutes, fixed (56), the leak skeptic's kind of round; Bash reporting a failure when a grep with a variable set before it finds nothing, fixed (92); Read's numbering with offset 0 and Edit's curly quotes, fixed (96, 119); a snippet's line numbers after a file changed on disk, fixed (99); Grep applying fewer ignore files in some sessions, so a search may show files they hid (133): every search stays scoped to the repository's folders and the notes, never above them, as before; the editor's new look showing a failed test piped through head or tail as passed, fixed (174): an exit code still never read after a pipe
+none of it changes the kit, the harness or the CI; nothing blocks
+
+## 5. p10-start-autocompact.out: P10's opening, the autocompact changed by the owner after the version's check: /autocompact 1m, the window for Opus 5.5 at 1M tokens, the near-400K setting having left this session's context near 0% by the owner's reading; STATUS
+
+Wed Dec  2 02:08:33 -03 2026
+the autocompact, changed by the owner after section 4: the owner's /autocompact 1m, its answer "Auto-compact window for Opus 5.5 set to 1m tokens"; the owner's reading before it: with the near-400K auto setting of 2.1.334 (the entry's line 132, section 4), this session's context left was near 0%; this session now runs with the auto-compact window at 1M tokens for Opus 5.5
