@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 05:53:52 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 06:18:02 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -950,3 +950,234 @@ Wed Dec  2 05:53:40 -03 2026
 citations: 5; ok: 5; failed: 0
 exit 0
 Wed Dec  2 05:53:52 -03 2026
+
+## 44. acceptance-commit-checktests.out: After the green's commit ccf460e: tools/check_tests.py from 10d309c: no test deleted nor weakened, no new skip, the three version tests changed with the same assertions; the report
+
+Wed Dec  2 05:54:11 -03 2026
+the command (commit, checktests): tools/check_tests.py 10d309c ... (2 arguments)
+tests: 952 before, 994 after
+changed: tests/test_cli.py::test_kit_command_points_at_main (assertions 2 -> 2, lines 6 -> 6)
+changed: tests/test_cli.py::test_version (assertions 1 -> 1, lines 3 -> 3)
+changed: tests/test_install.py::test_the_entry_point_runs_main_only_as_main (assertions 3 -> 3, lines 11 -> 11)
+checktests exit 0
+the tree still: yes (9b4af92d70670907..., 9b4af92d70670907...)
+Wed Dec  2 05:54:12 -03 2026
+
+## 45. acceptance-commit-cisteps.out: After the green's commit ccf460e: tools/ci_steps.py in a clone, every step passed but the last: the clean clone's 11 commands each exit 0, its planted commit 'refused: no', so tools/ci.sh failed: the README's install's red; the report
+
+Wed Dec  2 05:54:12 -03 2026
+the command (commit, cisteps): tools/ci_steps.py ... (1 arguments)
+ci_steps: the workflow is the expected one, alone in its folder
+Processing ./.
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pytest==9.2.0
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest==9.2.0)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest==9.2.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest==9.2.0)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Building wheels for collected packages: privacy-kit
+  Building wheel for privacy-kit (pyproject.toml): started
+  Building wheel for privacy-kit (pyproject.toml): finished with status 'done'
+  Created wheel for privacy-kit: filename=privacy_kit-1.0.0-py3-none-any.whl size=47764 sha256=6f6f0c2c19e02e1384cc93fa5796fab73e12676bba6d5b83de8f1051b5a9976a
+  Stored in directory: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/pip-ephem-wheel-cache-wyps5ac5/wheels/74/fc/2b/f9a0742b79071fd086b86ce5f5df954fd17e6a0a59147c67a1
+Successfully built privacy-kit
+Installing collected packages: pygments, privacy-kit, pluggy, packaging, iniconfig, pytest
+
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 privacy-kit-1.0.0 pygments-2.21.0 pytest-9.2.0
+kit 1.0.0
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/tmpr5il7tzx/clone
+configfile: pyproject.toml
+testpaths: tests
+collected 1578 items
+
+tests/test_af2_block.py ..........                                       [  0%]
+tests/test_af2_harness.py ...................                            [  1%]
+tests/test_af2_identity.py ...............................               [  3%]
+tests/test_af2_instrument.py .....................                       [  5%]
+tests/test_af2_keys.py ...........................................       [  7%]
+tests/test_af2_product.py ....                                           [  8%]
+tests/test_af2_red.py .........                                          [  8%]
+tests/test_af_build.py ........................                          [ 10%]
+tests/test_af_forms.py ............                                      [ 10%]
+tests/test_af_instrument.py ............................................ [ 13%]
+.                                                                        [ 13%]
+tests/test_af_run.py ..............................................      [ 16%]
+tests/test_ci.py .......                                                 [ 17%]
+tests/test_citations.py ................................................ [ 20%]
+.........                                                                [ 20%]
+tests/test_clean.py ......                                               [ 21%]
+tests/test_cli.py ..........................                             [ 22%]
+tests/test_commit.py ...................                                 [ 24%]
+tests/test_corpus.py ................................................... [ 27%]
+...                                                                      [ 27%]
+tests/test_counts.py ........                                            [ 27%]
+tests/test_digits.py ........                                            [ 28%]
+tests/test_engine.py ......................                              [ 29%]
+tests/test_errors.py ......................                              [ 31%]
+tests/test_exceptions.py .....................                           [ 32%]
+tests/test_freeze.py ......                                              [ 32%]
+tests/test_git_view.py ....                                              [ 33%]
+tests/test_history.py .............................................      [ 36%]
+tests/test_identities.py ............................................... [ 39%]
+..                                                                       [ 39%]
+tests/test_install.py ................................................   [ 42%]
+tests/test_lists.py ...........                                          [ 42%]
+tests/test_masked.py ....                                                [ 43%]
+tests/test_no_red.py ......                                              [ 43%]
+tests/test_own_config.py .....                                           [ 43%]
+tests/test_p10_clean_clone.py ........                                   [ 44%]
+tests/test_p10_false_alarms.py .....                                     [ 44%]
+tests/test_p10_readme.py ..........................                      [ 46%]
+tests/test_p10_reserve.py ....                                           [ 46%]
+tests/test_p8_amendments.py ...                                          [ 46%]
+tests/test_p8_corpus.py .......                                          [ 47%]
+tests/test_p8_gitleaks.py .....................................          [ 49%]
+tests/test_p8_runner.py .........                                        [ 50%]
+tests/test_p8_start_race.py ...                                          [ 50%]
+tests/test_p8_url.py .......                                             [ 50%]
+tests/test_p9_blind.py ........................                          [ 52%]
+tests/test_p9_clock.py .........................................         [ 54%]
+tests/test_p9_excerpts.py ....                                           [ 55%]
+tests/test_p9_gitleaks.py ...............                                [ 56%]
+tests/test_p9_isolation.py ..                                            [ 56%]
+tests/test_p9_launch.py .................                                [ 57%]
+tests/test_p9_probes.py .......                                          [ 57%]
+tests/test_p9_values.py .............................                    [ 59%]
+tests/test_personal.py ................................................. [ 62%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+.........                                                                [ 72%]
+tests/test_planted.py ...........                                        [ 73%]
+tests/test_proof.py ..                                                   [ 73%]
+tests/test_push.py ..................................................    [ 76%]
+tests/test_reader.py ................................................... [ 79%]
+......                                                                   [ 79%]
+tests/test_rules.py .................................................... [ 83%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+..................                                                       [ 93%]
+tests/test_runner.py ..............                                      [ 94%]
+tests/test_terms.py .................................................... [ 97%]
+......                                                                   [ 98%]
+tests/test_timing.py .........                                           [ 98%]
+tests/test_tools.py .....................                                [100%]
+
+======================= 1578 passed in 635.64s (0:10:35) =======================
+functions rewritten: 402; tests run: 1578; tests still passing: 0
+clock_times: no clock time typed in a line added since b22f465
+excerpts: 1059 mutants, each occurs once
+kit: exceptions: 0
+kit: identities: 5
+kit: clean: 157 commits, 1242 files, 0 tags, 3 names
+clean_clone: commands: 11
+clean_clone: command 1: exit 0
+clean_clone: command 2: exit 0
+clean_clone: command 3: exit 0
+clean_clone: command 4: exit 0
+clean_clone: command 5: exit 0
+clean_clone: command 6: exit 0
+clean_clone: command 7: exit 0
+clean_clone: command 8: exit 0
+clean_clone: command 9: exit 0
+clean_clone: command 10: exit 0
+clean_clone: command 11: exit 0
+clean_clone: refused: no
+clean_clone: status: 0
+ci_steps: tools/ci.sh failed: exit 1
+
+[notice] A new release of pip is available: 26.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+kit: private terms: off: --no-private-terms
+cisteps exit 1
+the tree still: yes (9b4af92d70670907..., 9b4af92d70670907...)
+Wed Dec  2 06:06:11 -03 2026
+
+## 46. clean-clone-diag-1.out: The clean clone's diagnosis on ccf460e, its workdir kept: the planted commit exited 1 by the identities list missing from the index, not by the token (the kit reads the list from the index, decision 66), so no 'refused'; the report
+
+Wed Dec  2 06:06:26 -03 2026
+clean_clone: commands: 11
+clean_clone: command 1: exit 0
+clean_clone: command 2: exit 0
+clean_clone: command 3: exit 0
+clean_clone: command 4: exit 0
+clean_clone: command 5: exit 0
+clean_clone: command 6: exit 0
+clean_clone: command 7: exit 0
+clean_clone: command 8: exit 0
+clean_clone: command 9: exit 0
+clean_clone: command 10: exit 0
+clean_clone: command 11: exit 0
+clean_clone: refused: no
+clean_clone: status: 0
+exit 1
+Wed Dec  2 06:06:29 -03 2026
+
+## 47. clean-clone-diag-2.out: The README's install fixed (the identities list staged and committed first, decision 67): the clean clone, 13 commands each exit 0, 'refused: yes, by token', status 0; the report
+
+Wed Dec  2 06:06:52 -03 2026
+clean_clone: commands: 13
+clean_clone: command 1: exit 0
+clean_clone: command 2: exit 0
+clean_clone: command 3: exit 0
+clean_clone: command 4: exit 0
+clean_clone: command 5: exit 0
+clean_clone: command 6: exit 0
+clean_clone: command 7: exit 0
+clean_clone: command 8: exit 0
+clean_clone: command 9: exit 0
+clean_clone: command 10: exit 0
+clean_clone: command 11: exit 0
+clean_clone: command 12: exit 0
+clean_clone: command 13: exit 0
+clean_clone: refused: yes, by token
+clean_clone: status: 0
+exit 0
+Wed Dec  2 06:06:56 -03 2026
+
+## 48. acceptance-fix-suite.out: The README install fix, before its commit: the whole suite, 1,578 passed, the tree still; the report
+
+Wed Dec  2 06:07:13 -03 2026
+the command (fix, suite): -m pytest -q ... (5 arguments)
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 41%]
+........................................................................ [ 45%]
+........................................................................ [ 50%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 73%]
+........................................................................ [ 77%]
+........................................................................ [ 82%]
+........................................................................ [ 86%]
+........................................................................ [ 91%]
+........................................................................ [ 95%]
+..................................................................       [100%]
+1578 passed in 634.83s (0:10:34)
+suite exit 0
+the tree still: yes (364361291a683157..., 364361291a683157...)
+Wed Dec  2 06:17:48 -03 2026
