@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 06:30:30 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 17:02:53 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -1351,3 +1351,142 @@ against decision 71's date, 2026-12-05: 1 of the 4 readings past it
 P10 so far (10d309c..b4453c6, outside docs/ and reserve/): 1,593 lines, in 1 session; what is left of P10 is mostly the publication (the candidate README, the pre-mortem, the outside reading, the checks before publishing, the opening, the macOS job, the tag and the clean clones), few lines and many steps: the sessions above are its estimate
 exit 0
 Wed Dec  2 06:18:27 -03 2026
+
+## 51. dry-run-p10-s1.out: P10's first session's close, the dry run by push_close.sh of decision 97's sha256, through the kit's pre-push alone: clean, 8 commits, 67 files, 0 tags, 1 name; 76a75d1..66ea4b8; brought at P10's second session
+
+Wed Dec  2 06:37:17 -03 2026
+kit: clean: 8 commits, 67 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   76a75d1..66ea4b8  main -> main
+dry-run exit 0
+Wed Dec  2 06:37:19 -03 2026
+
+## 52. push-p10-s1.out: P10's first session's close, the push with the owner's ok (the owner's check from outside: 8 commits, 67 versions of files in 54 paths, 27 in reserve/, 0 tags, 1 author): 76a75d1..66ea4b8, push exit 0; brought at P10's second session
+
+Wed Dec  2 06:38:04 -03 2026
+kit: clean: 8 commits, 67 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   76a75d1..66ea4b8  main -> main
+push exit 0
+Wed Dec  2 06:38:08 -03 2026
+
+## 53. ci-66ea4b8.out: P10's first session's close, the CI of 66ea4b8, followed from the repository's folder: push, completed, success; both jobs, 3.13 and 3.15, 7 of 7 steps, the clean clone's first run on GitHub's Linux; brought at P10's second session
+
+Wed Dec  2 06:57:35 -03 2026
+the run of 66ea4b8363a88832eedc2f6af2b7783dd9b88592, by gh run view --json (no run id): push, completed, success
+job tests (3.13): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+job tests (3.15): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+ci_view exit 0
+
+## 54. usage-points-p10-s1.out: P10's second session's opening, step 0: P10's first session's points by the owner's /usage (decision 55's rule, opening to opening; decision 63, as information): the week 12% to 15%, 3 points; Fable 11% to 11%, 0; this opening's reading the owner's screenshot, its time in the session notes; STATUS, P10's report
+
+Wed Dec  2 17:00:14 -03 2026
+P10's first session, week (all models): 12% at its opening to 15% at the next session's opening: 3 points of the week
+P10's first session, week (Fable): 11% at its opening to 11% at the next session's opening: 0 points of the week
+the window at the next session's opening: 1% (another window; a window's points are not summed)
+the readings are the portfolio's account's, every session of it on any machine; the companion's account is not in them
+exit 0
+Wed Dec  2 17:00:14 -03 2026
+
+## 55. previous-session-p10-s1.out: P10's second session's opening, step 0: P10's first session's tokens by its whole transcript (1768540e), no context's summary, no agents: raw 208,510,188 tokens, weighted 57.10 dollars; 2 main transcripts of the account on this machine meet the window, the session measured and this one; STATUS, P10's report
+
+Wed Dec  2 17:00:14 -03 2026
+== The window: from P10's first session's first timestamp, 2026-12-02 01:48:41, to the owner's /usage at this session's opening, 2026-12-02 16:56:01 (the screenshot's time, the owner's); the prompt with its image sent at 2026-12-02 16:56:29 (local, -03) ==
+  2026-12-02 01:48:41 to 2026-12-02 07:13:30  1768540e  (folder ends ortfolio-privacy-kit)
+  2026-12-02 16:52:48 to 2026-12-02 17:00:14  47db1196  (folder ends ortfolio-privacy-kit)
+  main transcripts of the account on this machine meeting the window: 2
+== P10's first session, its main transcript, by type ==
+  its span: 2026-12-02 01:48:41 to 2026-12-02 07:13:30
+  its context's summaries: 0; assistant messages before the first 376, after it 0 (the measure reads the whole file, every part)
+  claude-opus-5-5: input 808; write_5m 0; write_1h 838,901; read 207,223,638; output 446,841 (tokens); raw 208,510,188 tokens
+  376 assistant messages; with no split of the cache's writing: 0; unpriced messages: 0; raw 208,510,188 tokens; weighted 57.10 dollars
+== Its agents, by their meta files: 0 ==
+P10's first session: main transcript raw 208,510,188 tokens, weighted 57.10 dollars; no agents
+P10's first session's points: in usage-points-p10-s1.out, by usage_points_p10_s1.py (not counted here)
+exit 0
+Wed Dec  2 17:00:15 -03 2026
+
+## 56. session-checks-start-p10-s2.out: P10's second session's opening: the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b4382247...: all pass, gitleaks' binary included; STATUS
+
+Wed Dec  2 17:00:23 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (bfd5de20275332e24b29e241bae6347fd56db49e)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+exit 0
+Wed Dec  2 17:00:25 -03 2026
+
+## 57. p10-s2-start-credential.out: P10's second session's opening: gh's and Git's credentials, ok; the login counted in the text, 0; STATUS
+
+github.com
+  ✓ Logged in to github.com account <the account> (GH_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+
+  ✓ Logged in to github.com account <the account> (keyring)
+  - Active account: false
+  - Git operations protocol: https
+gh auth status exit 0
+api privacy-kit: ok
+git ls-remote origin: ok
+
+## 58. p10-s2-start-ci-last-run.out: P10's second session's opening: the CI's last run, 66ea4b8's, push, completed, success; both jobs 7 of 7 steps; STATUS
+
+the last runs, by gh run list --json (no run id):
+  {"conclusion": "success", "createdAt": "2026-12-02T09:38:10Z", "displayTitle": "P10's first session's close: STATUS and the start page, the outbox to 50", "event": "push", "headSha": "66ea4b8363a88832eedc2f6af2b7783dd9b88592", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-01T21:36:08Z", "displayTitle": "P9's close: the records of the pin, the timing, the proof, the push a\u2026", "event": "push", "headSha": "76a75d117039bb134d91e5f101e2a6db7adfe341", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-01T20:13:04Z", "displayTitle": "P9's close: the session checker's return, word for word, and the owne\u2026", "event": "push", "headSha": "bfd5de20275332e24b29e241bae6347fd56db49e", "status": "completed"}
+the last run, by gh run view --json: 66ea4b8363a88832eedc2f6af2b7783dd9b88592 completed success
+  tests (3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+
+## 59. p10-s2-start-cc-version.out: P10's second session's opening: Claude Code 2.1.334, unchanged since P10's first session, so no CHANGELOG entry to read; the owner's /autocompact 1m at this session's start; STATUS
+
+Wed Dec  2 17:01:04 -03 2026
+2.1.334 (Claude Code)
+exit 0
+Wed Dec  2 17:01:04 -03 2026
