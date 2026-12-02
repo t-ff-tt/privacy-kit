@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 02:08:33 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 02:23:03 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -79,3 +79,36 @@ none of it changes the kit, the harness or the CI; nothing blocks
 
 Wed Dec  2 02:08:33 -03 2026
 the autocompact, changed by the owner after section 4: the owner's /autocompact 1m, its answer "Auto-compact window for Opus 5.5 set to 1m tokens"; the owner's reading before it: with the near-400K auto setting of 2.1.334 (the entry's line 132, section 4), this session's context left was near 0%; this session now runs with the auto-compact window at 1M tokens for Opus 5.5
+
+## 6. size-estimate-p10.out: P10's expectation, the size before any code, piece by piece (decision 32's unit, the reserve's 27 files left out), each range the orchestrator's estimate: 1,011 to 1,681 lines, the ceiling at 1.5 times the top 2,522; the plan's row read at P9's measured ratios, 496 to 2,724; P10's expectation
+
+A. tools/readme.py, the README's generated blocks and their check: 260 to 420 lines
+A. tests/test_p10_readme.py: 150 to 260 lines
+B. README.md, by its reader and its result: 300 to 450 lines
+D. tools/false_alarms.py, the known false alarms' rates: 40 to 80 lines
+D. tests/test_p10_false_alarms.py: 30 to 60 lines
+F. the macOS job: .github/workflows/ci.yml, tools/ci_steps.py's WORKFLOW: 6 to 14 lines
+G. tools/clean_clone.py, the clean clone by the tag: 90 to 160 lines
+G. tests/test_p10_clean_clone.py: 60 to 110 lines
+G. tools/ci.sh's step and CI3's list (the clean clone in the CI): 2 to 4 lines
+H. the version, 1.0.0: src/privacy_kit/__init__.py and the three tests that read it: 4 to 8 lines
+I. tests/test_p10_reserve.py, the reserve's 27 sha256 against decision 16: 25 to 45 lines
+L. tools/mutants.json, P10's mutants at 2.00 lines each (P9's section 6), 22 to 35: 44 to 70 lines
+the sum: 1,011 to 1,681 lines (estimate); the ceiling at 1.5 times the top: 2,522 lines
+the plan's row, 200 to 400 lines in its first unit, at P9's measured whole over the code, 2.48 to 6.81: 496 to 2,724 lines (P9's section 126)
+
+## 7. items-rehearsal.out: P10's expectation, the items script's rehearsal on fabricated input, before its first real run: a known yes (exit 0), a row matching every item (exit 1) and an item with no row beside a row with no destination (exit 1), a test id such as AP10 not taken for P10; P10's expectation
+
+items: PLAN.md, 3 2, STATUS 1; rows 3; problems 0
+yes exit 0
+a row's excerpt in 3 items: P10
+items: PLAN.md, 3 2, STATUS 1; rows 2; problems 1
+no exit 1
+no destination (STATUS): 1. **P10**, soon
+a row with no destination: the list in one file
+items: PLAN.md, 3 2, STATUS 1; rows 2; problems 2
+no2 exit 1
+
+## 8. items-expectation.out: P10's expectation, the P10 items of PLAN.md, 3 and of STATUS's next step against the expectation's table: 26 and 7 items, 33 rows, 0 problems, 0 without a destination; P10's expectation
+
+items: PLAN.md, 3 26, STATUS 7; rows 33; problems 0
