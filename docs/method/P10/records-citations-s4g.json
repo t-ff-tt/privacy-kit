@@ -1,0 +1,124 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5489,
+   "excerpt": "P10 from 10d309c to c058b4f: 1,924 lines added outside docs/ and reserve/, 18 files; the ceiling 2,522; within it, 598 left"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5669,
+   "excerpt": "788788c..c058b4f  main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5670,
+   "excerpt": "push exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5676,
+   "excerpt": "the run of c058b4f2f44a6e348f34ecc7e26a722c1d8c726d on main, by gh run view --json (no run id): push, completed, success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5739,
+   "excerpt": "gross: 1.04 + 0.22 + 4.45 = 5.71 dollars; billed 0.00"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5740,
+   "excerpt": "left of the included 18.00: 18.00 - 5.71 = 12.29 dollars; the estimate by the rates 12.17; the reading +0.12 against it"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5800,
+   "excerpt": "1\t1\tsrc/privacy_kit/__init__.py"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5817,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5807,
+   "excerpt": "the clone: HEAD c058b4f2f44a, the source's c058b4f2f44a; its branches 1 and tags 1, each equal to the source's: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5825,
+   "excerpt": "the probe to PyPI under the sandbox: exit 1 (must not be 0)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5842,
+   "excerpt": "the tag's tools/clean_clone.py under the sandbox: exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5849,
+   "excerpt": "kit: clean: 172 commits, 1359 files, 1 tag, 1 name"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5860,
+   "excerpt": " * [new tag]         v1.0.0 -> v1.0.0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5861,
+   "excerpt": "push exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5867,
+   "excerpt": "the run of c058b4f2f44a6e348f34ecc7e26a722c1d8c726d on v1.0.0, by gh run view --json (no run id): push, completed, success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5917,
+   "excerpt": "(1) the README's first command, with the session's own Git: exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5934,
+   "excerpt": "  clean_clone: refused: yes, by token"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5936,
+   "excerpt": "the tool's exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5974,
+   "excerpt": "the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5989,
+   "excerpt": "against decision 71's date, 2026-12-05: 0 of the 4 readings past it"
+  }
+ ]
+}
