@@ -155,13 +155,18 @@ def planted(root):
         if not (rule in SECRETS and place == "content")]
     cases = re.search(r"^planted: (\d+) cases", body, re.M)
     sha = re.search(r"^measured: sha256 ([0-9a-f]+) ", body, re.M)
-    if not cases or not sha:
-        raise SourceError("P10's gitleaks-plain-p10.out: its cases' or its sha256's line not found")
+    apart = re.search(r"^kit, without_word: the planted set's other cases: (\d+); with a finding of the kit's types: (\d+)$",
+                      body, re.M)  # the branch the kit ships
+    if not cases or not sha or not apart:
+        raise SourceError("P10's gitleaks-plain-p10.out: its cases', its sha256's or its other cases' line not found")
+    review = sum(int(n) for n in re.findall(r"^planted review \S+ \S+: (\d+)$", body, re.M))
+    if int(apart.group(1)) != review:  # the words "review cases" stay the record's
+        raise SourceError(f"P10's gitleaks-plain-p10.out: its other cases {apart.group(1)}, its review cases {review}")
     lines += ["", f"The planted set, {cases.group(1)} cases, was written by whoever wrote the rules, so this table favors the "
               f"kit by construction; the blind reserve's, above, is the main comparison. Every other type and place of the "
-              f"planted set but its review cases, which its record counts apart, in the branch the kit ships: "
-              f"{sum(a for a, _ in others)} of {sum(b for _, b in others)} as expected. Measured on the kit of sha256 "
-              f"`{sha.group(1)}`."]
+              f"planted set but its review cases, in the branch the kit ships: {sum(a for a, _ in others)} of "
+              f"{sum(b for _, b in others)} as expected; its {review} review cases, which its record counts apart as other "
+              f"cases: {apart.group(2)} with a finding of the kit's types. Measured on the kit of sha256 `{sha.group(1)}`."]
     return "\n".join(lines)
 
 

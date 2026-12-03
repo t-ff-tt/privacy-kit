@@ -193,6 +193,10 @@ measured: sha256 0123 (src/privacy_kit/, the runner, the reader, gitleaks' binar
 kit, without_word: the clean set: 3 files; hits: 0
 kit, with_word: the clean set: 3 files; hits: 0
 kit, planted cpf content, without_word: 2 of 2 as expected
+planted review content bin: 2
+planted review content txt: 1
+kit, without_word: the planted set's other cases: 3; with a finding of the kit's types: 1
+kit, with_word: the planted set's other cases: 3; with a finding of the kit's types: 0
 gitleaks, planted token content: 2 of 3 caught; elsewhere 0
 kit, planted token content: 3 of 3 as expected
 both, planted token content: 3 of 3
@@ -212,6 +216,18 @@ def test_the_planted_table_and_its_why(tmp_path):  # RM10
         ["| `token` | 3 of 3 | 2 of 3 | 3 of 3 |", "| `password_assignment` | 2 of 2 | 0 of 2 | 2 of 2 |"],
         ["- `password_assignment`: its generic rule's keyword missing in 2 of 2", "- `token`: no rule for the vendor in 1 of 1"],
         True)
+
+
+def test_the_planted_set_s_review_cases_said_apart(tmp_path):  # RM10b (the outside reading's second round, 1)
+    outputs(tmp_path, "P10", [("gitleaks-plain-p10.out", PLANTED)])
+    assert ("its 3 review cases, which its record counts apart as other cases: 1 with a finding of the kit's types."
+            in call("generated", tmp_path, "planted"))
+
+
+def test_other_cases_unlike_the_review_cases_are_refused(tmp_path):  # RM10c (the outside reading's second round, 1)
+    outputs(tmp_path, "P10", [("gitleaks-plain-p10.out", PLANTED.replace("content txt: 1", "content txt: 2"))])
+    assert call("generated", tmp_path, "planted") == (
+        "SourceError: planted: P10's gitleaks-plain-p10.out: its other cases 3, its review cases 4")
 
 
 MEASURE = """the corpus measure's third run, measure (decision 133), on the kit of sha256 0123

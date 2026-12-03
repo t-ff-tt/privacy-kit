@@ -2,7 +2,7 @@
 
 *The one list of what the kit does not catch, which the README's section of the same name shows whole: `tools/readme.py` generates that section from this file's items, and the suite checks that the two are equal (P10's expectation, C; decision 18; PLAN.md, 6, which names this file as the list's one place). Each item is one line, with its source in the repository; a step that finds one more adds it here.*
 
-- The deliberate bypass: `--no-verify` given at the commit and at the push skips the hooks, while a commit made with it at the commit alone is still read at the push (decision 7; `tests/test_install.py`, PM2); a text in base64 or otherwise obfuscated; a secret split over several lines or strings.
+- The deliberate bypass: `--no-verify` given at the commit and at the push skips the hooks, while a commit made with it at the commit alone is still read at the push (decision 7; `tests/test_install.py`, PM2); a text in base64 or otherwise obfuscated; a secret split over several lines or strings (docs/PLAN.md, 2.1: the gate protects against a leak by carelessness).
 - A password written without quotes outside a configuration file or a shell script, as in a README or a commit message (decision 53).
 - A password after `=>` with a bare name as its key, as in Perl's hash, which is the shape of a one-parameter arrow function (decision 60).
 - A read's default value, as `os.getenv("<KEY>", "<literal>")`, the shell's `${<KEY>:-<literal>}` or a template's default (decision 64).

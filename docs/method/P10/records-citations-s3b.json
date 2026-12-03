@@ -1,0 +1,64 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 270,
+   "excerpt": "kit, without_word: the planted set's other cases: 5; with a finding of the kit's types: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P9/notes-outputs.txt",
+   "line": 2670,
+   "excerpt": "two files under folders that differ only in case, in both orders"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P9/notes-outputs.txt",
+   "line": 2672,
+   "excerpt": "the form, the token's folder first: the side's failure 'failed: a finding not read back'; verdicts []"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/red.txt",
+   "line": 464,
+   "excerpt": "2 failed, 33 passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2448,
+   "excerpt": "1587 passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2457,
+   "excerpt": "functions rewritten: 408; tests run: 1587; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2466,
+   "excerpt": "no_red: 55 tests new or changed since the base; with no red: 0; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2507,
+   "excerpt": "mutants: 32; each at an assertion of its own case: 32"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2515,
+   "excerpt": "links: 32; of the repository: 26; problems: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2551,
+   "excerpt": "== 'proved with the real': 6 hits"
+  }
+ ]
+}

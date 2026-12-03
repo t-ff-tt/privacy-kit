@@ -2132,5 +2132,11 @@
  {"id": "readme-findings-with-doubts", "kills": "tests/test_p10_readme.py::test_the_rounds_by_severity_each_in_its_vocabulary", "file": "tools/readme.py",
   "old": "    findings = data.get(\"findings\") if isinstance(data, dict) else None", "new": "    findings = (data.get(\"findings\", []) + data.get(\"doubts\", [])) if isinstance(data, dict) else None"},
  {"id": "readme-severity-unknown-passes", "kills": "tests/test_p10_readme.py::test_a_review_s_unknown_severity_is_refused", "file": "tools/readme.py",
-  "old": "            raise SourceError(f\"{name}: a severity not known: {severity}\")", "new": "            continue"}
+  "old": "            raise SourceError(f\"{name}: a severity not known: {severity}\")", "new": "            continue"},
+ {"id": "readme-review-crossed-zero", "kills": "tests/test_p10_readme.py::test_the_planted_set_s_review_cases_said_apart", "file": "tools/readme.py",
+  "old": "f\"cases: {apart.group(2)} with a finding of the kit's types.", "new": "f\"cases: 0 with a finding of the kit's types."},
+ {"id": "readme-review-other-branch", "kills": "tests/test_p10_readme.py::test_the_planted_set_s_review_cases_said_apart", "file": "tools/readme.py",
+  "old": "    apart = re.search(r\"^kit, without_word: the planted set's other cases:", "new": "    apart = re.search(r\"^kit, with_word: the planted set's other cases:"},
+ {"id": "readme-review-sum-unchecked", "kills": "tests/test_p10_readme.py::test_other_cases_unlike_the_review_cases_are_refused", "file": "tools/readme.py",
+  "old": "    if int(apart.group(1)) != review:", "new": "    if False:"}
 ]
