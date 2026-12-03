@@ -1,0 +1,76 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5103,
+   "excerpt": "from 10d309c to 248f645: 1,916 lines added outside docs/ and reserve/, 16 files"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5105,
+   "excerpt": "the job's commit alone: 1,916 + 5 = 1,921 to 1,916 + 10 = 1,926 (a range of 5)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5106,
+   "excerpt": "with the README's line of the second push: 1,921 + 1 = 1,922 to 1,926 + 3 = 1,929 (a range of 7 = 5 + 2)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5138,
+   "excerpt": "1587 passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5140,
+   "excerpt": "the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5147,
+   "excerpt": "functions rewritten: 408; tests run: 1587; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5156,
+   "excerpt": "no_red: 55 tests new or changed since the base; with no red: 0; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5173,
+   "excerpt": "mutants: 8; each at an assertion of its own case: 8"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/red.txt",
+   "line": 497,
+   "excerpt": "FAILED tests/test_ci.py::test_the_workflow_is_its_expected_text - AssertionError"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/red.txt",
+   "line": 498,
+   "excerpt": "1 failed, 6 passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/red.txt",
+   "line": 488,
+   "excerpt": "the base: 248f645; the expectation's blob at this run: 158824b28974398f2bb5dcd4e75608f64531e5cc"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/red.txt",
+   "line": 471,
+   "excerpt": "the base: 248f645; the expectation's blob at this run: 158824b28974398f2bb5dcd4e75608f64531e5cc"
+  }
+ ]
+}

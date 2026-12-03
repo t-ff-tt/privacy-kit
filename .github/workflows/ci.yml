@@ -2,16 +2,18 @@
 # the whole history, which the whole-repository mode reads; and one command step, the CI's script, which the acceptance runs
 # too, in a throwaway clone of HEAD, before each push (tools/ci_steps.py, which also checks that this file is its expected
 # text, alone in its folder): so no step of the CI is left out of the acceptance, nor run otherwise, by construction.
+# And on macOS, with the same two Pythons, by decision 146: four jobs, each the same steps.
 name: tests
 on: [push]
 permissions:
   contents: read
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest, macos-latest]
         python-version: ["3.13", "3.15"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1

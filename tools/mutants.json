@@ -2138,5 +2138,7 @@
  {"id": "readme-review-other-branch", "kills": "tests/test_p10_readme.py::test_the_planted_set_s_review_cases_said_apart", "file": "tools/readme.py",
   "old": "    apart = re.search(r\"^kit, without_word: the planted set's other cases:", "new": "    apart = re.search(r\"^kit, with_word: the planted set's other cases:"},
  {"id": "readme-review-sum-unchecked", "kills": "tests/test_p10_readme.py::test_other_cases_unlike_the_review_cases_are_refused", "file": "tools/readme.py",
-  "old": "    if int(apart.group(1)) != review:", "new": "    if False:"}
+  "old": "    if int(apart.group(1)) != review:", "new": "    if False:"},
+ {"id": "ci-matrix-macos-off", "kills": "tests/test_ci.py::test_the_workflow_is_its_expected_text", "file": ".github/workflows/ci.yml",
+  "old": "        os: [ubuntu-latest, macos-latest]\n", "new": "        os: [ubuntu-latest]\n"}
 ]

@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; and 1 to 145 at the leak skeptic's round, with step 3's acceptance, the slices and the fabricated leaks' places, the match's rehearsals, each agent's check, the batches' sums, the triage and the owner's words counted; and 1 to 150 at P10's third session's close, with the round's record's suite and links, the size and the projection; and 1 to 163 at P10's fourth session's opening, with the third session's bundle and its upload state, then that session's points and tokens, the round's record's check by counts and the same search over it, this opening's checks, the version's change and its entry, the bundle read again and the month's billing; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec  3 15:59:42 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; and 1 to 145 at the leak skeptic's round, with step 3's acceptance, the slices and the fabricated leaks' places, the match's rehearsals, each agent's check, the batches' sums, the triage and the owner's words counted; and 1 to 150 at P10's third session's close, with the round's record's suite and links, the size and the projection; and 1 to 163 at P10's fourth session's opening, with the third session's bundle and its upload state, then that session's points and tokens, the round's record's check by counts and the same search over it, this opening's checks, the version's change and its entry, the bundle read again and the month's billing; and 1 to 168 at the macOS job's green, with the size's forecast by script and the job's acceptance before its commit; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec  3 16:33:32 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -5094,3 +5094,83 @@ decision 146, (1)'s floor 10.90 dollars: above, step 1 goes on
 after the three pushes at the estimate's top, 10.90 dollars: 5.67 dollars left (an estimate)
 exit 0
 Thu Dec  3 15:59:01 -03 2026
+
+## 164. size-forecast-p10-s4.out: P10's fourth session, the macOS job, the owner's ask: the size's forecast by script, the base measured (1,916 at 86675c8, 5e57acc and 248f645) and each end with its parts: the job's commit alone 1,921 to 1,926, with the second push's README line 1,922 to 1,929; P10's expectation, its note at the macOS job's green
+
+Thu Dec  3 16:07:57 -03 2026
+from 10d309c to 86675c8: 1,916 lines added outside docs/ and reserve/, 16 files
+from 10d309c to 5e57acc: 1,916 lines added outside docs/ and reserve/, 16 files
+from 10d309c to 248f645: 1,916 lines added outside docs/ and reserve/, 16 files
+the base, at 248f645: 1,916
+the job's commit alone: 1,916 + 5 = 1,921 to 1,916 + 10 = 1,926 (a range of 5)
+with the README's line of the second push: 1,921 + 1 = 1,922 to 1,926 + 3 = 1,929 (a range of 7 = 5 + 2)
+the ceiling 2,522; left at the top: 593
+exit 0
+Thu Dec  3 16:07:57 -03 2026
+
+## 165. acceptance-mc1-suite.out: P10's fourth session, the macOS job's acceptance before its commit: the suite, 1,587 passed, the tree still; P10's expectation
+
+Thu Dec  3 16:10:04 -03 2026
+the command (mc1, suite): -m pytest -q ... (5 arguments)
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 40%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 90%]
+........................................................................ [ 95%]
+........................................................................ [ 99%]
+...                                                                      [100%]
+1587 passed in 646.70s (0:10:46)
+suite exit 0
+the tree still: yes (39e48bc60e72a3cf..., 39e48bc60e72a3cf...)
+Thu Dec  3 16:20:51 -03 2026
+
+## 166. acceptance-mc1-none.out: P10's fourth session, the macOS job's acceptance: the None-check, 408 functions, 0 of 1,587 still passing, the tree still; P10's expectation
+
+Thu Dec  3 16:20:51 -03 2026
+the command (mc1, none): tools/none_check.py ... (1 arguments)
+functions rewritten: 408; tests run: 1587; tests still passing: 0
+none exit 0
+the tree still: yes (39e48bc60e72a3cf..., 39e48bc60e72a3cf...)
+Thu Dec  3 16:21:50 -03 2026
+
+## 167. acceptance-mc1-nored.out: P10's fourth session, the macOS job's acceptance: tools/no_red.py from 10d309c, 55 tests new or changed, 0 with no red, 0 with no mutant, the tree still; P10's expectation
+
+Thu Dec  3 16:21:50 -03 2026
+the command (mc1, nored): tools/no_red.py 10d309c docs/method/P10/red.txt ... (3 arguments)
+no_red: 55 tests new or changed since the base; with no red: 0; with no mutant: 0
+nored exit 0
+the tree still: yes (39e48bc60e72a3cf..., 39e48bc60e72a3cf...)
+Thu Dec  3 16:21:50 -03 2026
+
+## 168. acceptance-mc1-reasons.out: P10's fourth session, the macOS job's acceptance: the new mutant and the 7 whose lines the job moves, alone by tools/mutants.py --reasons --only, 8 of 8 at an assertion of their own case, the tree still; P10's expectation
+
+Thu Dec  3 16:21:51 -03 2026
+the command (mc1, reasons): tools/mutants.py --reasons --only ... (11 arguments)
+ci-matrix-newest-off: at an assertion of its own case
+ci-history-off: at an assertion of its own case
+ci-steps-failure-passes: at an assertion of its own case
+ci-steps-working-tree: at an assertion of its own case
+ci-trigger-pull-request: at an assertion of its own case
+ci-second-workflow-allowed: at an assertion of its own case
+ci-steps-ci-unset: at an assertion of its own case
+ci-matrix-macos-off: at an assertion of its own case
+mutants: 8; each at an assertion of its own case: 8
+reasons exit 0
+the tree still: yes (39e48bc60e72a3cf..., 39e48bc60e72a3cf...)
+Thu Dec  3 16:33:05 -03 2026
