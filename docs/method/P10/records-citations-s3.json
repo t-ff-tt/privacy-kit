@@ -1,0 +1,148 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2245,
+   "excerpt": "kit: clean: 5 commits, 42 files, 0 tags, 1 name"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2256,
+   "excerpt": "66ea4b8..55e7ecd  main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2257,
+   "excerpt": "push exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2263,
+   "excerpt": "on main, by gh run view --json (no run id): push, completed, success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2264,
+   "excerpt": "job tests (3.13): success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2272,
+   "excerpt": "job tests (3.15): success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2284,
+   "excerpt": "15% at its opening to 18% at the next session's opening: 3 points of the week"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2285,
+   "excerpt": "11% at its opening to 11% at the next session's opening: 0 points of the week"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2306,
+   "excerpt": "together raw 164,045,094 tokens, weighted 48.29 dollars"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2303,
+   "excerpt": "== Its agents, by their meta files: 1 =="
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2321,
+   "excerpt": "pinned commit: OK (bfd5de20275332e24b29e241bae6347fd56db49e)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2327,
+   "excerpt": "frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2332,
+   "excerpt": "gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2333,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2347,
+   "excerpt": "gh auth status exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2349,
+   "excerpt": "git ls-remote origin: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2357,
+   "excerpt": "the last run, by gh run view --json: 55e7ecd43963dfbd6a7c2abc823b488ca35c1373 completed success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2358,
+   "excerpt": "tests (3.13): completed success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2366,
+   "excerpt": "tests (3.15): completed success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2378,
+   "excerpt": "2.1.335 (Claude Code)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2399,
+   "excerpt": "its --version: 2.1.334 (Claude Code) (exit 0)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2402,
+   "excerpt": "its --version: 2.1.335 (Claude Code) (exit 0)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2403,
+   "excerpt": "this session runs the Terminal's claude: no"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2417,
+   "excerpt": "none of it changes the kit, the harness or the CI; nothing blocks"
+  }
+ ]
+}
