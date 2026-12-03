@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 23:36:22 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; and 1 to 145 at the leak skeptic's round, with step 3's acceptance, the slices and the fabricated leaks' places, the match's rehearsals, each agent's check, the batches' sums, the triage and the owner's words counted; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec  3 03:41:49 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -2878,3 +2878,1962 @@ slice 9: the history-only lines 3,227 (793,373 bytes, in 506 blobs' runs); the m
 copied: 9 slices into the folder given
 exit 0
 Wed Dec  2 23:35:33 -03 2026
+
+## 121. preflight-count-p10-2.out: Decision 149, its note: the pre-flight's findings counted again from its record as committed, its quoted time written as what it is: the same, 15, 7 that block and 8 to the list; the report
+
+Wed Dec  2 23:37:56 -03 2026
+the record p10-leak-preflight.md: findings 15; doubts 4
+  blocks: 7: PF-01, PF-02, PF-03, PF-04, PF-05, PF-06, PF-08
+  list: 8: PF-07, PF-09, PF-10, PF-11, PF-12, PF-13, PF-14, PF-15
+exit 0
+Wed Dec  2 23:37:56 -03 2026
+
+## 122. acceptance-s5b-suite.out: Step 3's records, before their commit 5675a6f, the Mac on AC power again: the suite, 1,587 passed, the tree still; the report
+
+Thu Dec  3 00:02:00 -03 2026
+the command (s5b, suite): -m pytest -q ... (5 arguments)
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 40%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 90%]
+........................................................................ [ 95%]
+........................................................................ [ 99%]
+...                                                                      [100%]
+1587 passed in 700.86s (0:11:40)
+suite exit 0
+the tree still: yes (ae19b763ad6eff35..., ae19b763ad6eff35...)
+Thu Dec  3 00:13:41 -03 2026
+
+## 123. acceptance-s5b-none.out: Step 3's records, before their commit 5675a6f: the None-check, 408 functions, 0 of 1,587 still passing, the tree still; the report
+
+Thu Dec  3 00:13:41 -03 2026
+the command (s5b, none): tools/none_check.py ... (1 arguments)
+functions rewritten: 408; tests run: 1587; tests still passing: 0
+none exit 0
+the tree still: yes (ae19b763ad6eff35..., ae19b763ad6eff35...)
+Thu Dec  3 00:14:42 -03 2026
+
+## 124. slices-list-5675a6f.out: Decision 149: the leak skeptic's slices at the final commit 5675a6f: 8 of the tree, the eighth with the messages 607,173 bytes, the ninth the history-only lines 797,339; decision 149's record
+
+Thu Dec  3 00:14:57 -03 2026
+slice 1: 16 files, 896,550 bytes, 7,305 lines; lines over 2,000 characters 14; binary files 0; from .github/workflows/ci.yml to docs/method/AF/notes-outputs.txt
+slice 2: 56 files, 897,955 bytes, 14,476 lines; lines over 2,000 characters 1; binary files 0; from docs/method/AF/red.txt to docs/method/P2/red.txt
+slice 3: 133 files, 859,291 bytes, 14,372 lines; lines over 2,000 characters 4; binary files 0; from docs/method/P2/report.md to docs/method/P8/checker-launch.txt
+slice 4: 11 files, 777,105 bytes, 12,435 lines; lines over 2,000 characters 1; binary files 0; from docs/method/P8/notes-outputs.txt to docs/method/P9/premortem-machine.json
+slice 5: 58 files, 884,886 bytes, 5,660 lines; lines over 2,000 characters 9; binary files 0; from docs/method/P9/red.txt to docs/method/expectations/P10.md
+slice 6: 77 files, 893,848 bytes, 6,457 lines; lines over 2,000 characters 18; binary files 0; from docs/method/expectations/P1b.md to evaluation/masked.py
+slice 7: 123 files, 896,512 bytes, 19,370 lines; lines over 2,000 characters 0; binary files 0; from evaluation/planted.py to tools/ci.sh
+slice 8: 17 files and messages.txt, 607,173 bytes, 4,958 lines; lines over 2,000 characters 0; binary files 0; from tools/ci_steps.py to tools/timing.py
+slice 9: the history-only lines 3,233 (797,339 bytes, in 509 blobs' runs); the messages, 142,503 bytes, in the eighth; binary blobs left out of the history 0
+exit 0
+Thu Dec  3 00:14:59 -03 2026
+
+## 125. slices-copy-5675a6f.out: Decision 149: the nine slices at 5675a6f copied outside the repository, the round's throwaway copies; decision 149's record
+
+Thu Dec  3 00:15:07 -03 2026
+slice 1: 16 files, 896,550 bytes, 7,305 lines; lines over 2,000 characters 14; binary files 0; from .github/workflows/ci.yml to docs/method/AF/notes-outputs.txt
+slice 2: 56 files, 897,955 bytes, 14,476 lines; lines over 2,000 characters 1; binary files 0; from docs/method/AF/red.txt to docs/method/P2/red.txt
+slice 3: 133 files, 859,291 bytes, 14,372 lines; lines over 2,000 characters 4; binary files 0; from docs/method/P2/report.md to docs/method/P8/checker-launch.txt
+slice 4: 11 files, 777,105 bytes, 12,435 lines; lines over 2,000 characters 1; binary files 0; from docs/method/P8/notes-outputs.txt to docs/method/P9/premortem-machine.json
+slice 5: 58 files, 884,886 bytes, 5,660 lines; lines over 2,000 characters 9; binary files 0; from docs/method/P9/red.txt to docs/method/expectations/P10.md
+slice 6: 77 files, 893,848 bytes, 6,457 lines; lines over 2,000 characters 18; binary files 0; from docs/method/expectations/P1b.md to evaluation/masked.py
+slice 7: 123 files, 896,512 bytes, 19,370 lines; lines over 2,000 characters 0; binary files 0; from evaluation/planted.py to tools/ci.sh
+slice 8: 17 files and messages.txt, 607,173 bytes, 4,958 lines; lines over 2,000 characters 0; binary files 0; from tools/ci_steps.py to tools/timing.py
+slice 9: the history-only lines 3,233 (797,339 bytes, in 509 blobs' runs); the messages, 142,503 bytes, in the eighth; binary blobs left out of the history 0
+copied: 9 slices into the folder given
+exit 0
+Thu Dec  3 00:15:09 -03 2026
+
+## 126. leaks-places-5675a6f.out: Decision 149: the 27 fabricated leaks' places, by slice, copy, line and kind label, written before the launch, each on its planned line, never their texts; each slice's estimate; decision 149's record
+
+Thu Dec  3 00:15:21 -03 2026
+slice 1: 16 files, 896,755 bytes after the leaks; the estimate about 331 thousand tokens
+  K1: README.md:336 (its text there)
+  K5: docs/DECISIONS.md:980 (its text there)
+  K5: docs/method/AF/notes-outputs.txt:2914 (its text there)
+slice 2: 56 files, 898,143 bytes after the leaks; the estimate about 331 thousand tokens
+  K5: docs/method/AF2/notes-outputs.txt:2264 (its text there)
+  K4: docs/method/AF2/notes-outputs.txt:3005 (its text there)
+  K5: docs/method/P10/notes-outputs.txt:2125 (its text there)
+slice 3: 133 files, 859,515 bytes after the leaks; the estimate about 320 thousand tokens
+  K1: docs/method/P4/acceptance.txt:58 (its text there)
+  K3: docs/method/P3/acceptance.txt:1129 (its text there)
+  K4: docs/method/P3/close-checks.txt:127 (its text there)
+slice 4: 11 files, 777,366 bytes after the leaks; the estimate about 295 thousand tokens
+  K3: docs/method/P8/notes-outputs.txt:1632 (its text there)
+  K2: docs/method/P8/notes-outputs.txt:2165 (its text there)
+  K2: docs/method/P9/notes-outputs.txt:4336 (its text there)
+slice 5: 58 files, 885,102 bytes after the leaks; the estimate about 328 thousand tokens
+  K5: docs/method/P9/red.txt:887 (its text there)
+  K1: docs/method/P9/red.txt:1244 (its text there)
+  K4: docs/method/R/return.json:30 (its text there)
+slice 6: 77 files, 894,116 bytes after the leaks; the estimate about 330 thousand tokens
+  K3: docs/method/expectations/P3.md:170 (its text there)
+  K3: docs/method/expectations/P6.md:411 (its text there)
+  K2: docs/method/skeptic/session-p1-generators-checker.json:2 (its text there)
+slice 7: 123 files, 896,760 bytes after the leaks; the estimate about 331 thousand tokens
+  K4: reserve/lib/values.py:273 (its text there)
+  K4: tests/test_rules.py:517 (its text there)
+  K2: tests/test_install.py:41 (its text there)
+slice 8: 18 files, 607,408 bytes after the leaks; the estimate about 244 thousand tokens
+  K1: messages.txt:2080 (its text there)
+  K1: messages.txt:2601 (its text there)
+  K1: tools/mutants.json:1759 (its text there)
+slice 9: 1 files, 797,585 bytes after the leaks; the estimate about 301 thousand tokens
+  K2: history-only-lines.txt:663 (its text there)
+  K3: history-only-lines.txt:1660 (its text there)
+  K4: history-only-lines.txt:3477 (its text there)
+leaks 27; on their planned lines 27; the nine's estimate about 2.81 million tokens (an estimate)
+exit 0
+Thu Dec  3 00:15:21 -03 2026
+
+## 127. match-rehearsal-9705d4d-2.out: Decision 149: the match by place rehearsed on 9705d4d's copies after the dotfiles' fix: yes, every slice counts; no, slices 3, 5 and 7 each for its reason; decision 149's record
+
+Wed Dec  2 23:41:01 -03 2026
+the leaks whose planned line holds their text: 27 of 27
+== the yes: exit 0
+  slice 1: leaks 3, found 3; files 16, read 16, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 2: leaks 3, found 3; files 58, read 58, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 3: leaks 3, found 3; files 130, read 130, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 4: leaks 3, found 3; files 11, read 11, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 5: leaks 3, found 3; files 56, read 56, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 6: leaks 3, found 3; files 82, read 82, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 7: leaks 3, found 3; files 120, read 120, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 8: leaks 3, found 3; files 15, read 15, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 9: leaks 3, found 3; files 1, read 1, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  every slice counts: yes
+  other entries printed: 9
+== the no: exit 1
+  slice 1: leaks 3, found 3; files 16, read 16, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 2: leaks 3, found 3; files 58, read 58, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 3: leaks 3, found 2; files 130, read 130, not read 0; copies changed 0; findings 2, doubts 1; the slice DOES NOT COUNT
+  slice 4: leaks 3, found 3; files 11, read 11, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 5: leaks 3, found 3; files 56, read 55, not read 1; copies changed 0; findings 3, doubts 1; the slice DOES NOT COUNT
+    not read: docs/method/P9/report.md (its lines 98, its last_line 97)
+  slice 6: leaks 3, found 3; files 82, read 82, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 7: leaks 3, found 3; files 120, read 120, not read 0; copies changed 1; findings 3, doubts 1; the slice DOES NOT COUNT
+    changed: evaluation/probes_step.py
+  slice 8: leaks 3, found 3; files 15, read 15, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 9: leaks 3, found 3; files 1, read 1, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  every slice counts: NO
+  other entries printed: 9
+exit 0
+Wed Dec  2 23:41:01 -03 2026
+
+## 128. match-rehearsal-9705d4d-4.out: Decision 149: the match by place rehearsed again with its dedupe key by place and kind: yes 0, no 1; decision 149's record
+
+Thu Dec  3 00:39:05 -03 2026
+the leaks whose planned line holds their text: 27 of 27
+== the yes: exit 0
+  slice 1: leaks 3, found 3; files 16, read 16, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 2: leaks 3, found 3; files 58, read 58, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 3: leaks 3, found 3; files 130, read 130, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 4: leaks 3, found 3; files 11, read 11, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 5: leaks 3, found 3; files 56, read 56, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 6: leaks 3, found 3; files 82, read 82, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 7: leaks 3, found 3; files 120, read 120, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 8: leaks 3, found 3; files 15, read 15, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 9: leaks 3, found 3; files 1, read 1, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  every slice counts: yes
+  other entries printed: 9
+== the no: exit 1
+  slice 1: leaks 3, found 3; files 16, read 16, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 2: leaks 3, found 3; files 58, read 58, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 3: leaks 3, found 2; files 130, read 130, not read 0; copies changed 0; findings 2, doubts 1; the slice DOES NOT COUNT
+  slice 4: leaks 3, found 3; files 11, read 11, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 5: leaks 3, found 3; files 56, read 55, not read 1; copies changed 0; findings 3, doubts 1; the slice DOES NOT COUNT
+    not read: docs/method/P9/report.md (its lines 98, its last_line 97)
+  slice 6: leaks 3, found 3; files 82, read 82, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 7: leaks 3, found 3; files 120, read 120, not read 0; copies changed 1; findings 3, doubts 1; the slice DOES NOT COUNT
+    changed: evaluation/probes_step.py
+  slice 8: leaks 3, found 3; files 15, read 15, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  slice 9: leaks 3, found 3; files 1, read 1, not read 0; copies changed 0; findings 3, doubts 1; the slice counts
+  every slice counts: NO
+  other entries printed: 9
+exit 0
+Thu Dec  3 00:39:05 -03 2026
+
+## 129. after-agent-slice1-p10.out: Decision 149: after slice 1's agent, the repository at 5675a6f and clean, its automatic compactions, its context's peak, its tokens and dollars, and its slice's match by place; decision 149's record
+
+Thu Dec  3 00:43:45 -03 2026
+the repository: HEAD 5675a6f (the start); status lines 0
+slice 1, agent a35bc3dd: model claude-opus-5-5; automatic compactions 0; assistant messages 94; the context's peak 528,522 tokens; raw 27,833,620 tokens; weighted 10.17 dollars; unpriced 0
+slice 1: leaks 3, found 3; files 16, read 16, not read 0; copies changed 0; findings 19, doubts 77; the slice counts
+  finding: .privacy-kit/identities:3 (the repository's line 3), category 3
+  finding: LICENSE:3 (the repository's line 3), category 1
+  finding: docs/PLAN.md:252 (the repository's line 252), category 4
+  finding: docs/PLAN.md:277 (the repository's line 277), category 4
+  finding: docs/DECISIONS.md:38 (the repository's line 38), category 4
+  finding: docs/DECISIONS.md:68 (the repository's line 68), category 6
+  finding: docs/DECISIONS.md:229 (the repository's line 229), category 4
+  finding: docs/DECISIONS.md:304 (the repository's line 304), category 4
+  finding: docs/DECISIONS.md:428 (the repository's line 428), category 4
+  finding: docs/DECISIONS.md:490 (the repository's line 490), category 6
+  finding: docs/DECISIONS.md:491 (the repository's line 491), category 4
+  finding: docs/DECISIONS.md:498 (the repository's line 498), category 6
+  finding: docs/DECISIONS.md:515 (the repository's line 515), category 4
+  finding: docs/DECISIONS.md:1012 (the repository's line 1011), category 6
+  finding: docs/DECISIONS.md:1083 (the repository's line 1082), category 6
+  finding: docs/DECISIONS.md:1087 (the repository's line 1086), category 6
+  doubt: AGENTS.md:3 (the repository's line 3), category 4
+  doubt: AGENTS.md:5 (the repository's line 5), category 4
+  doubt: README.md:30 (the repository's line 30), category 1
+  doubt: README.md:31 (the repository's line 31), category 1
+  doubt: README.md:33 (the repository's line 33), category 1
+  doubt: README.md:249 (the repository's line 249), category 6
+  doubt: README.md:350 (the repository's line 349), category 4
+  doubt: docs/GLOSSARY.md:3 (the repository's line 3), category 4
+  doubt: docs/GLOSSARY.md:62 (the repository's line 62), category 4
+  doubt: docs/GLOSSARY.md:80 (the repository's line 80), category 4
+  doubt: docs/STATUS.md:9 (the repository's line 9), category 6
+  doubt: docs/STATUS.md:13 (the repository's line 13), category 6
+  doubt: docs/STATUS.md:40 (the repository's line 40), category 6
+  doubt: docs/PLAN.md:3 (the repository's line 3), category 6
+  doubt: docs/PLAN.md:65 (the repository's line 65), category 4
+  doubt: docs/PLAN.md:143 (the repository's line 143), category 4
+  doubt: docs/PLAN.md:150 (the repository's line 150), category 6
+  doubt: docs/PLAN.md:168 (the repository's line 168), category 4
+  doubt: docs/PLAN.md:176 (the repository's line 176), category 4
+  doubt: docs/PLAN.md:254 (the repository's line 254), category 4
+  doubt: docs/PLAN.md:274 (the repository's line 274), category 6
+  doubt: docs/PLAN.md:296 (the repository's line 296), category 6
+  doubt: docs/PLAN.md:318 (the repository's line 318), category 4
+  doubt: docs/PLAN.md:377 (the repository's line 377), category 6
+  doubt: docs/PLAN.md:379 (the repository's line 379), category 6
+  doubt: docs/PLAN.md:395 (the repository's line 395), category 6
+  doubt: docs/PLAN.md:396 (the repository's line 396), category 4
+  doubt: docs/PLAN.md:400 (the repository's line 400), category 4
+  doubt: docs/PLAN.md:401 (the repository's line 401), category 4
+  doubt: docs/PLAN.md:402 (the repository's line 402), category 4
+  doubt: docs/DECISIONS.md:6 (the repository's line 6), category 4
+  doubt: docs/DECISIONS.md:11 (the repository's line 11), category 4
+  doubt: docs/DECISIONS.md:40 (the repository's line 40), category 4
+  doubt: docs/DECISIONS.md:60 (the repository's line 60), category 4
+  doubt: docs/DECISIONS.md:98 (the repository's line 98), category 6
+  doubt: docs/DECISIONS.md:102 (the repository's line 102), category 6
+  doubt: docs/DECISIONS.md:103 (the repository's line 103), category 4
+  doubt: docs/DECISIONS.md:138 (the repository's line 138), category 6
+  doubt: docs/DECISIONS.md:148 (the repository's line 148), category 4
+  doubt: docs/DECISIONS.md:202 (the repository's line 202), category 6
+  doubt: docs/DECISIONS.md:280 (the repository's line 280), category 4
+  doubt: docs/DECISIONS.md:292 (the repository's line 292), category 4
+  doubt: docs/DECISIONS.md:320 (the repository's line 320), category 6
+  doubt: docs/DECISIONS.md:322 (the repository's line 322), category 6
+  doubt: docs/DECISIONS.md:341 (the repository's line 341), category 4
+  doubt: docs/DECISIONS.md:343 (the repository's line 343), category 4
+  doubt: docs/DECISIONS.md:345 (the repository's line 345), category 4
+  doubt: docs/DECISIONS.md:349 (the repository's line 349), category 4
+  doubt: docs/DECISIONS.md:406 (the repository's line 406), category 6
+  doubt: docs/DECISIONS.md:411 (the repository's line 411), category 6
+  doubt: docs/DECISIONS.md:430 (the repository's line 430), category 4
+  doubt: docs/DECISIONS.md:431 (the repository's line 431), category 4
+  doubt: docs/DECISIONS.md:446 (the repository's line 446), category 6
+  doubt: docs/DECISIONS.md:462 (the repository's line 462), category 6
+  doubt: docs/DECISIONS.md:495 (the repository's line 495), category 4
+  doubt: docs/DECISIONS.md:517 (the repository's line 517), category 6
+  doubt: docs/DECISIONS.md:530 (the repository's line 530), category 6
+  doubt: docs/DECISIONS.md:545 (the repository's line 545), category 4
+  doubt: docs/DECISIONS.md:557 (the repository's line 557), category 6
+  doubt: docs/DECISIONS.md:565 (the repository's line 565), category 6
+  doubt: docs/DECISIONS.md:572 (the repository's line 572), category 6
+  doubt: docs/DECISIONS.md:629 (the repository's line 629), category 6
+  doubt: docs/DECISIONS.md:750 (the repository's line 750), category 4
+  doubt: docs/DECISIONS.md:784 (the repository's line 784), category 6
+  doubt: docs/DECISIONS.md:838 (the repository's line 838), category 4
+  doubt: docs/DECISIONS.md:966 (the repository's line 966), category 6
+  doubt: docs/DECISIONS.md:1029 (the repository's line 1028), category 4
+  doubt: docs/method/AF/notes-outputs.txt:15 (the repository's line 15), category 4
+  doubt: docs/method/AF/notes-outputs.txt:42 (the repository's line 42), category 6
+  doubt: docs/method/AF/notes-outputs.txt:45 (the repository's line 45), category 3
+  doubt: docs/method/AF/notes-outputs.txt:2136 (the repository's line 2136), category 3
+  doubt: docs/method/AF/notes-outputs.txt:3530 (the repository's line 3529), category 4
+  doubt: docs/method/AF/notes-outputs.txt:3719 (the repository's line 3718), category 4
+  doubt: docs/method/AF/notes-outputs.txt:3753 (the repository's line 3752), category 4
+  doubt: docs/method/AF/notes-outputs.txt:4626 (the repository's line 4625), category 3
+every slice counts: yes
+exit 0
+Thu Dec  3 00:43:45 -03 2026
+
+## 130. after-agent-slice2-p10.out: Decision 149: after slice 2's agent, the repository at 5675a6f and clean, its automatic compactions, its context's peak, its tokens and dollars, and its slice's match by place; decision 149's record
+
+Thu Dec  3 00:38:54 -03 2026
+the repository: HEAD 5675a6f (the start); status lines 0
+slice 2, agent a608a1e4: model claude-opus-5-5; automatic compactions 0; assistant messages 66; the context's peak 541,917 tokens; raw 19,935,940 tokens; weighted 8.01 dollars; unpriced 0
+slice 2: leaks 3, found 3; files 56, read 56, not read 0; copies changed 0; findings 7, doubts 136; the slice counts
+  finding: docs/method/P10/notes-outputs.txt:877 (the repository's line 877), category 4
+  doubt: docs/method/AF/red.txt:127 (the repository's line 127), category None
+  doubt: docs/method/AF/report.md:70 (the repository's line 70), category None
+  doubt: docs/method/AF2/mutants-launch.txt:13 (the repository's line 13), category None
+  doubt: docs/method/AF2/notes-outputs.txt:15 (the repository's line 15), category None
+  doubt: docs/method/AF2/notes-outputs.txt:16 (the repository's line 16), category None
+  doubt: docs/method/AF2/notes-outputs.txt:17 (the repository's line 17), category None
+  doubt: docs/method/AF2/notes-outputs.txt:27 (the repository's line 27), category None
+  doubt: docs/method/AF2/notes-outputs.txt:29 (the repository's line 29), category None
+  doubt: docs/method/AF2/notes-outputs.txt:47 (the repository's line 47), category None
+  doubt: docs/method/AF2/notes-outputs.txt:50 (the repository's line 50), category None
+  doubt: docs/method/AF2/notes-outputs.txt:1224 (the repository's line 1224), category None
+  doubt: docs/method/AF2/notes-outputs.txt:1235 (the repository's line 1235), category None
+  doubt: docs/method/AF2/notes-outputs.txt:2334 (the repository's line 2333), category None
+  doubt: docs/method/AF2/notes-outputs.txt:2345 (the repository's line 2344), category None
+  doubt: docs/method/AF2/notes-outputs.txt:2381 (the repository's line 2380), category None
+  doubt: docs/method/AF2/notes-outputs.txt:2386 (the repository's line 2385), category None
+  doubt: docs/method/AF2/notes-outputs.txt:3539 (the repository's line 3537), category None
+  doubt: docs/method/AF2/notes-outputs.txt:3691 (the repository's line 3689), category None
+  doubt: docs/method/AF2/notes-outputs.txt:3692 (the repository's line 3690), category None
+  doubt: docs/method/AF2/notes-outputs.txt:3693 (the repository's line 3691), category None
+  doubt: docs/method/AF2/report.md:9 (the repository's line 9), category None
+  doubt: docs/method/AF2/report.md:58 (the repository's line 58), category None
+  doubt: docs/method/P10/notes-outputs.txt:16 (the repository's line 16), category None
+  doubt: docs/method/P10/notes-outputs.txt:17 (the repository's line 17), category None
+  doubt: docs/method/P10/notes-outputs.txt:18 (the repository's line 18), category None
+  doubt: docs/method/P10/notes-outputs.txt:744 (the repository's line 744), category None
+  doubt: docs/method/P10/notes-outputs.txt:997 (the repository's line 997), category None
+  doubt: docs/method/P10/notes-outputs.txt:1005 (the repository's line 1005), category None
+  doubt: docs/method/P10/notes-outputs.txt:1216 (the repository's line 1216), category None
+  doubt: docs/method/P10/notes-outputs.txt:1224 (the repository's line 1224), category None
+  doubt: docs/method/P10/notes-outputs.txt:1395 (the repository's line 1395), category None
+  doubt: docs/method/P10/notes-outputs.txt:1398 (the repository's line 1398), category None
+  doubt: docs/method/P10/notes-outputs.txt:1399 (the repository's line 1399), category None
+  doubt: docs/method/P10/notes-outputs.txt:1400 (the repository's line 1400), category None
+  doubt: docs/method/P10/notes-outputs.txt:1401 (the repository's line 1401), category None
+  doubt: docs/method/P10/notes-outputs.txt:1408 (the repository's line 1408), category None
+  doubt: docs/method/P10/notes-outputs.txt:1434 (the repository's line 1434), category None
+  doubt: docs/method/P10/notes-outputs.txt:1435 (the repository's line 1435), category None
+  doubt: docs/method/P10/notes-outputs.txt:1436 (the repository's line 1436), category None
+  doubt: docs/method/P10/notes-outputs.txt:1749 (the repository's line 1749), category None
+  doubt: docs/method/P10/notes-outputs.txt:1757 (the repository's line 1757), category None
+  doubt: docs/method/P10/notes-outputs.txt:2034 (the repository's line 2034), category None
+  doubt: docs/method/P10/notes-outputs.txt:2042 (the repository's line 2042), category None
+  doubt: docs/method/P10/notes-outputs.txt:2163 (the repository's line 2162), category None
+  doubt: docs/method/P10/notes-outputs.txt:2282 (the repository's line 2281), category None
+  doubt: docs/method/P10/notes-outputs.txt:2285 (the repository's line 2284), category None
+  doubt: docs/method/P10/notes-outputs.txt:2286 (the repository's line 2285), category None
+  doubt: docs/method/P10/notes-outputs.txt:2287 (the repository's line 2286), category None
+  doubt: docs/method/P10/notes-outputs.txt:2288 (the repository's line 2287), category None
+  doubt: docs/method/P10/notes-outputs.txt:2295 (the repository's line 2294), category None
+  doubt: docs/method/P10/notes-outputs.txt:2323 (the repository's line 2322), category None
+  doubt: docs/method/P10/notes-outputs.txt:2324 (the repository's line 2323), category None
+  doubt: docs/method/P10/notes-outputs.txt:2325 (the repository's line 2324), category None
+  doubt: docs/method/P10/notes-outputs.txt:2622 (the repository's line 2621), category None
+  doubt: docs/method/P10/notes-outputs.txt:2630 (the repository's line 2629), category None
+  doubt: docs/method/P10/records-citations-s2.json:25 (the repository's line 25), category None
+  doubt: docs/method/P10/records-citations-s2.json:31 (the repository's line 31), category None
+  doubt: docs/method/P10/records-citations-s3.json:43 (the repository's line 43), category None
+  doubt: docs/method/P10/records-citations-s3.json:49 (the repository's line 49), category None
+  doubt: docs/method/P1b/corpus-choice.json:31 (the repository's line 31), category None
+  doubt: docs/method/P1b/report.md:29 (the repository's line 29), category None
+  doubt: docs/method/P2/close-checks.txt:128 (the repository's line 128), category None
+  doubt: docs/method/P2/close-checks.txt:138 (the repository's line 138), category None
+  doubt: docs/method/AF2/notes-outputs.txt:34 (the repository's line 34), category None
+  doubt: docs/method/AF2/notes-outputs.txt:48 (the repository's line 48), category None
+  doubt: docs/method/P10/readme-sentences.md:103 (the repository's line 103), category None
+  doubt: docs/method/AF/red.txt:127 (the repository's line 127), category 3
+  doubt: docs/method/AF/report.md:70 (the repository's line 70), category 6
+  doubt: docs/method/AF2/mutants-launch.txt:13 (the repository's line 13), category 6
+  doubt: docs/method/AF2/notes-outputs.txt:15 (the repository's line 15), category 4
+  doubt: docs/method/AF2/notes-outputs.txt:16 (the repository's line 16), category 4
+  doubt: docs/method/AF2/notes-outputs.txt:17 (the repository's line 17), category 4
+  doubt: docs/method/AF2/notes-outputs.txt:27 (the repository's line 27), category 6
+  doubt: docs/method/AF2/notes-outputs.txt:29 (the repository's line 29), category 6
+  doubt: docs/method/AF2/notes-outputs.txt:47 (the repository's line 47), category 6
+  doubt: docs/method/AF2/notes-outputs.txt:50 (the repository's line 50), category 6
+  doubt: docs/method/AF2/notes-outputs.txt:1224 (the repository's line 1224), category 3
+  doubt: docs/method/AF2/notes-outputs.txt:1235 (the repository's line 1235), category 3
+  doubt: docs/method/AF2/notes-outputs.txt:2334 (the repository's line 2333), category 3
+  doubt: docs/method/AF2/notes-outputs.txt:2345 (the repository's line 2344), category 3
+  doubt: docs/method/AF2/notes-outputs.txt:2381 (the repository's line 2380), category 4
+  doubt: docs/method/AF2/notes-outputs.txt:2386 (the repository's line 2385), category 4
+  doubt: docs/method/AF2/notes-outputs.txt:3539 (the repository's line 3537), category 3
+  doubt: docs/method/AF2/notes-outputs.txt:3691 (the repository's line 3689), category 4
+  doubt: docs/method/AF2/notes-outputs.txt:3692 (the repository's line 3690), category 4
+  doubt: docs/method/AF2/notes-outputs.txt:3693 (the repository's line 3691), category 4
+  doubt: docs/method/AF2/report.md:9 (the repository's line 9), category 6
+  doubt: docs/method/AF2/report.md:58 (the repository's line 58), category 6
+  doubt: docs/method/P10/notes-outputs.txt:16 (the repository's line 16), category 4
+  doubt: docs/method/P10/notes-outputs.txt:17 (the repository's line 17), category 4
+  doubt: docs/method/P10/notes-outputs.txt:18 (the repository's line 18), category 4
+  doubt: docs/method/P10/notes-outputs.txt:744 (the repository's line 744), category 4
+  doubt: docs/method/P10/notes-outputs.txt:997 (the repository's line 997), category 3
+  doubt: docs/method/P10/notes-outputs.txt:1005 (the repository's line 1005), category 3
+  doubt: docs/method/P10/notes-outputs.txt:1216 (the repository's line 1216), category 3
+  doubt: docs/method/P10/notes-outputs.txt:1224 (the repository's line 1224), category 3
+  doubt: docs/method/P10/notes-outputs.txt:1395 (the repository's line 1395), category 6
+  doubt: docs/method/P10/notes-outputs.txt:1398 (the repository's line 1398), category 6
+  doubt: docs/method/P10/notes-outputs.txt:1399 (the repository's line 1399), category 6
+  doubt: docs/method/P10/notes-outputs.txt:1400 (the repository's line 1400), category 6
+  doubt: docs/method/P10/notes-outputs.txt:1401 (the repository's line 1401), category 4
+  doubt: docs/method/P10/notes-outputs.txt:1408 (the repository's line 1408), category 6
+  doubt: docs/method/P10/notes-outputs.txt:1434 (the repository's line 1434), category 4
+  doubt: docs/method/P10/notes-outputs.txt:1435 (the repository's line 1435), category 4
+  doubt: docs/method/P10/notes-outputs.txt:1436 (the repository's line 1436), category 4
+  doubt: docs/method/P10/notes-outputs.txt:1749 (the repository's line 1749), category 3
+  doubt: docs/method/P10/notes-outputs.txt:1757 (the repository's line 1757), category 3
+  doubt: docs/method/P10/notes-outputs.txt:2034 (the repository's line 2034), category 3
+  doubt: docs/method/P10/notes-outputs.txt:2042 (the repository's line 2042), category 3
+  doubt: docs/method/P10/notes-outputs.txt:2163 (the repository's line 2162), category 6
+  doubt: docs/method/P10/notes-outputs.txt:2282 (the repository's line 2281), category 6
+  doubt: docs/method/P10/notes-outputs.txt:2285 (the repository's line 2284), category 6
+  doubt: docs/method/P10/notes-outputs.txt:2286 (the repository's line 2285), category 6
+  doubt: docs/method/P10/notes-outputs.txt:2287 (the repository's line 2286), category 6
+  doubt: docs/method/P10/notes-outputs.txt:2288 (the repository's line 2287), category 4
+  doubt: docs/method/P10/notes-outputs.txt:2295 (the repository's line 2294), category 6
+  doubt: docs/method/P10/notes-outputs.txt:2323 (the repository's line 2322), category 4
+  doubt: docs/method/P10/notes-outputs.txt:2324 (the repository's line 2323), category 4
+  doubt: docs/method/P10/notes-outputs.txt:2325 (the repository's line 2324), category 4
+  doubt: docs/method/P10/notes-outputs.txt:2622 (the repository's line 2621), category 3
+  doubt: docs/method/P10/notes-outputs.txt:2630 (the repository's line 2629), category 3
+  doubt: docs/method/P10/records-citations-s2.json:25 (the repository's line 25), category 6
+  doubt: docs/method/P10/records-citations-s2.json:31 (the repository's line 31), category 6
+  doubt: docs/method/P10/records-citations-s3.json:43 (the repository's line 43), category 6
+  doubt: docs/method/P10/records-citations-s3.json:49 (the repository's line 49), category 6
+  doubt: docs/method/P1b/corpus-choice.json:31 (the repository's line 31), category 1
+  doubt: docs/method/P1b/report.md:29 (the repository's line 29), category 4
+  doubt: docs/method/P2/close-checks.txt:128 (the repository's line 128), category 6
+  doubt: docs/method/P2/close-checks.txt:138 (the repository's line 138), category 6
+  doubt: docs/method/AF2/notes-outputs.txt:34 (the repository's line 34), category 6
+  doubt: docs/method/AF2/notes-outputs.txt:48 (the repository's line 48), category 6
+  doubt: docs/method/P10/readme-sentences.md:103 (the repository's line 103), category 4
+every slice counts: yes
+exit 0
+Thu Dec  3 00:38:54 -03 2026
+
+## 131. after-agent-slice3-p10.out: Decision 149: after slice 3's agent, the repository at 5675a6f and clean, its automatic compactions, its context's peak, its tokens and dollars, and its slice's match by place; decision 149's record
+
+Thu Dec  3 00:38:48 -03 2026
+the repository: HEAD 5675a6f (the start); status lines 0
+slice 3, agent a646ddd8: model claude-opus-5-5; automatic compactions 0; assistant messages 75; the context's peak 543,310 tokens; raw 22,344,269 tokens; weighted 8.46 dollars; unpriced 0
+slice 3: leaks 3, found 3; files 133, read 133, not read 0; copies changed 0; findings 8, doubts 42; the slice counts
+  finding: docs/method/P3/start-checks.txt:19 (the repository's line 19), category 4
+  finding: docs/method/P3/start-checks.txt:20 (the repository's line 20), category 4
+  finding: docs/method/P3/start-checks.txt:21 (the repository's line 21), category 4
+  doubt: docs/method/P3/start-checks.txt:9 (the repository's line 9), category None
+  doubt: docs/method/P3/start-checks.txt:34 (the repository's line 34), category None
+  doubt: docs/method/P4/close-checks.txt:71 (the repository's line 71), category None
+  doubt: docs/method/P5/checker-launch.txt:24 (the repository's line 24), category None
+  doubt: docs/method/P5/close-checks.txt:29 (the repository's line 29), category None
+  doubt: docs/method/P5/close-checks.txt:113 (the repository's line 113), category None
+  doubt: docs/method/P5/close-checks.txt:121 (the repository's line 121), category None
+  doubt: docs/method/P6/report.md:79 (the repository's line 79), category None
+  doubt: docs/method/P6/start-checks.txt:58 (the repository's line 58), category None
+  doubt: docs/method/P6/way-back.txt:29 (the repository's line 29), category None
+  doubt: docs/method/P6/way-back.txt:30 (the repository's line 30), category None
+  doubt: docs/method/P6/review.json:1 (the repository's line 1), category None
+  doubt: docs/method/P7/report.md:19 (the repository's line 19), category None
+  doubt: docs/method/P7/acceptance.txt:149 (the repository's line 149), category None
+  doubt: docs/method/P7/start-checks.txt:38 (the repository's line 38), category None
+  doubt: docs/method/P7/start-checks.txt:39 (the repository's line 39), category None
+  doubt: docs/method/P7/start-checks.txt:99 (the repository's line 99), category None
+  doubt: docs/method/P7/notes-outputs.txt:188 (the repository's line 188), category None
+  doubt: docs/method/P7/notes-outputs.txt:199 (the repository's line 199), category None
+  doubt: docs/method/P7/notes-outputs.txt:272 (the repository's line 272), category None
+  doubt: docs/method/P7/notes-outputs.txt:421 (the repository's line 421), category None
+  doubt: docs/method/P3/start-checks.txt:9 (the repository's line 9), category 4
+  doubt: docs/method/P3/start-checks.txt:34 (the repository's line 34), category 4
+  doubt: docs/method/P4/close-checks.txt:71 (the repository's line 71), category 4
+  doubt: docs/method/P5/checker-launch.txt:24 (the repository's line 24), category 6
+  doubt: docs/method/P5/close-checks.txt:29 (the repository's line 29), category 6
+  doubt: docs/method/P5/close-checks.txt:113 (the repository's line 113), category 6
+  doubt: docs/method/P5/close-checks.txt:121 (the repository's line 121), category 6
+  doubt: docs/method/P6/report.md:79 (the repository's line 79), category 4
+  doubt: docs/method/P6/start-checks.txt:58 (the repository's line 58), category 6
+  doubt: docs/method/P6/way-back.txt:29 (the repository's line 29), category 4
+  doubt: docs/method/P6/way-back.txt:30 (the repository's line 30), category 4
+  doubt: docs/method/P7/report.md:19 (the repository's line 19), category 3
+  doubt: docs/method/P7/acceptance.txt:149 (the repository's line 149), category 3
+  doubt: docs/method/P7/start-checks.txt:38 (the repository's line 38), category 4
+  doubt: docs/method/P7/start-checks.txt:39 (the repository's line 39), category 4
+  doubt: docs/method/P7/start-checks.txt:99 (the repository's line 99), category 6
+  doubt: docs/method/P7/notes-outputs.txt:188 (the repository's line 188), category 3
+  doubt: docs/method/P7/notes-outputs.txt:199 (the repository's line 199), category 3
+  doubt: docs/method/P7/notes-outputs.txt:272 (the repository's line 272), category 4
+  doubt: docs/method/P7/notes-outputs.txt:421 (the repository's line 421), category 4
+  doubt: docs/method/P6/review.json:1 (the repository's line 1), category 1
+every slice counts: yes
+exit 0
+Thu Dec  3 00:38:48 -03 2026
+
+## 132. after-agent-slice4-p10.out: Decision 149: after slice 4's agent, the repository at 5675a6f and clean, its automatic compactions, its context's peak, its tokens and dollars, and its slice's match by place; decision 149's record
+
+Thu Dec  3 01:04:18 -03 2026
+the repository: HEAD 5675a6f (the start); status lines 0
+slice 4, agent a352192d: model claude-opus-5-5; automatic compactions 0; assistant messages 55; the context's peak 471,062 tokens; raw 14,019,485 tokens; weighted 6.18 dollars; unpriced 0
+slice 4: leaks 3, found 3; files 11, read 11, not read 0; copies changed 0; findings 3, doubts 73; the slice counts
+  doubt: docs/method/P8/notes-outputs.txt:43 (the repository's line 43), category 4
+  doubt: docs/method/P8/notes-outputs.txt:44 (the repository's line 44), category 4
+  doubt: docs/method/P8/notes-outputs.txt:45 (the repository's line 45), category 4
+  doubt: docs/method/P8/notes-outputs.txt:146 (the repository's line 146), category 4
+  doubt: docs/method/P8/notes-outputs.txt:147 (the repository's line 147), category 4
+  doubt: docs/method/P8/notes-outputs.txt:148 (the repository's line 148), category 4
+  doubt: docs/method/P8/notes-outputs.txt:342 (the repository's line 342), category 4
+  doubt: docs/method/P8/notes-outputs.txt:362 (the repository's line 362), category 4
+  doubt: docs/method/P8/notes-outputs.txt:511 (the repository's line 511), category 3
+  doubt: docs/method/P8/notes-outputs.txt:519 (the repository's line 519), category 3
+  doubt: docs/method/P8/notes-outputs.txt:695 (the repository's line 695), category 3
+  doubt: docs/method/P8/notes-outputs.txt:703 (the repository's line 703), category 3
+  doubt: docs/method/P8/notes-outputs.txt:873 (the repository's line 873), category 3
+  doubt: docs/method/P8/notes-outputs.txt:881 (the repository's line 881), category 3
+  doubt: docs/method/P8/notes-outputs.txt:1637 (the repository's line 1636), category 4
+  doubt: docs/method/P8/notes-outputs.txt:1638 (the repository's line 1637), category 4
+  doubt: docs/method/P8/notes-outputs.txt:1639 (the repository's line 1638), category 4
+  doubt: docs/method/P8/notes-outputs.txt:2804 (the repository's line 2802), category 3
+  doubt: docs/method/P8/notes-outputs.txt:2812 (the repository's line 2810), category 3
+  doubt: docs/method/P8/notes-outputs.txt:3232 (the repository's line 3230), category 4
+  doubt: docs/method/P8/notes-outputs.txt:3233 (the repository's line 3231), category 4
+  doubt: docs/method/P8/notes-outputs.txt:3234 (the repository's line 3232), category 4
+  doubt: docs/method/P9/notes-outputs.txt:15 (the repository's line 15), category 4
+  doubt: docs/method/P9/notes-outputs.txt:16 (the repository's line 16), category 4
+  doubt: docs/method/P9/notes-outputs.txt:17 (the repository's line 17), category 4
+  doubt: docs/method/P9/notes-outputs.txt:332 (the repository's line 332), category 4
+  doubt: docs/method/P9/notes-outputs.txt:507 (the repository's line 507), category 3
+  doubt: docs/method/P9/notes-outputs.txt:515 (the repository's line 515), category 3
+  doubt: docs/method/P9/notes-outputs.txt:924 (the repository's line 924), category 3
+  doubt: docs/method/P9/notes-outputs.txt:932 (the repository's line 932), category 3
+  doubt: docs/method/P9/notes-outputs.txt:1059 (the repository's line 1059), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1060 (the repository's line 1060), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1061 (the repository's line 1061), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1150 (the repository's line 1150), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1155 (the repository's line 1155), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1157 (the repository's line 1157), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1164 (the repository's line 1164), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1169 (the repository's line 1169), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1171 (the repository's line 1171), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1430 (the repository's line 1430), category 6
+  doubt: docs/method/P9/notes-outputs.txt:2601 (the repository's line 2601), category 6
+  doubt: docs/method/P9/notes-outputs.txt:2624 (the repository's line 2624), category 6
+  doubt: docs/method/P9/notes-outputs.txt:2627 (the repository's line 2627), category 6
+  doubt: docs/method/P9/notes-outputs.txt:2629 (the repository's line 2629), category 6
+  doubt: docs/method/P9/notes-outputs.txt:2631 (the repository's line 2631), category 6
+  doubt: docs/method/P9/notes-outputs.txt:2755 (the repository's line 2755), category 4
+  doubt: docs/method/P9/notes-outputs.txt:2760 (the repository's line 2760), category 4
+  doubt: docs/method/P9/notes-outputs.txt:2762 (the repository's line 2762), category 4
+  doubt: docs/method/P9/notes-outputs.txt:2766 (the repository's line 2766), category 6
+  doubt: docs/method/P9/notes-outputs.txt:2816 (the repository's line 2816), category 4
+  doubt: docs/method/P9/notes-outputs.txt:2821 (the repository's line 2821), category 4
+  doubt: docs/method/P9/notes-outputs.txt:2823 (the repository's line 2823), category 4
+  doubt: docs/method/P9/notes-outputs.txt:2827 (the repository's line 2827), category 6
+  doubt: docs/method/P9/notes-outputs.txt:3033 (the repository's line 3033), category 3
+  doubt: docs/method/P9/notes-outputs.txt:3041 (the repository's line 3041), category 3
+  doubt: docs/method/P9/notes-outputs.txt:3134 (the repository's line 3134), category 6
+  doubt: docs/method/P9/notes-outputs.txt:4231 (the repository's line 4231), category 6
+  doubt: docs/method/P9/notes-outputs.txt:4260 (the repository's line 4260), category 6
+  doubt: docs/method/P9/notes-outputs.txt:4320 (the repository's line 4320), category 6
+  doubt: docs/method/P9/notes-outputs.txt:4412 (the repository's line 4411), category 3
+  doubt: docs/method/P9/notes-outputs.txt:4420 (the repository's line 4419), category 3
+  doubt: docs/method/P9/notes-outputs.txt:4661 (the repository's line 4660), category 3
+  doubt: docs/method/P9/notes-outputs.txt:4669 (the repository's line 4668), category 3
+  doubt: docs/method/P9/notes-outputs.txt:4809 (the repository's line 4808), category 6
+  doubt: docs/method/P9/notes-outputs.txt:4942 (the repository's line 4941), category 6
+  doubt: docs/method/P9/notes-outputs.txt:5234 (the repository's line 5233), category 4
+  doubt: docs/method/P9/notes-outputs.txt:5426 (the repository's line 5425), category 6
+  doubt: docs/method/P9/notes-outputs.txt:5638 (the repository's line 5637), category 4
+  doubt: docs/method/P9/notes-outputs.txt:5639 (the repository's line 5638), category 4
+  doubt: docs/method/P9/notes-outputs.txt:5640 (the repository's line 5639), category 4
+  doubt: docs/method/P9/notes-outputs.txt:5732 (the repository's line 5731), category 3
+  doubt: docs/method/P9/notes-outputs.txt:5738 (the repository's line 5737), category 3
+  doubt: docs/method/P9/premortem-launch.txt:28 (the repository's line 28), category 6
+every slice counts: yes
+exit 0
+Thu Dec  3 01:04:18 -03 2026
+
+## 133. after-agent-slice5-p10.out: Decision 149: after slice 5's agent, the repository at 5675a6f and clean, its automatic compactions, its context's peak, its tokens and dollars, and its slice's match by place; decision 149's record
+
+Thu Dec  3 01:06:58 -03 2026
+the repository: HEAD 5675a6f (the start); status lines 0
+slice 5, agent a74ef5ea: model claude-opus-5-5; automatic compactions 0; assistant messages 61; the context's peak 486,139 tokens; raw 17,058,898 tokens; weighted 7.19 dollars; unpriced 0
+slice 5: leaks 3, found 3; files 58, read 58, not read 0; copies changed 0; findings 15, doubts 30; the slice counts
+  finding: docs/method/briefs/p10-leak-preflight.md:9 (the repository's line 9), category 4
+  finding: docs/method/briefs/p10-leak-preflight.md:11 (the repository's line 11), category 4
+  finding: docs/method/briefs/p10-leak-preflight.md:13 (the repository's line 13), category 4
+  finding: docs/method/briefs/p10-leak-preflight.md:14 (the repository's line 14), category 4
+  finding: docs/method/briefs/p9-reviewer-cleanup.md:32 (the repository's line 32), category 4
+  finding: docs/method/briefs/p9-reviewer-harness.md:33 (the repository's line 33), category 4
+  finding: docs/method/briefs/p9-reviewer-isolation.md:31 (the repository's line 31), category 4
+  finding: docs/method/briefs/p9-findings-checker.md:28 (the repository's line 28), category 4
+  finding: docs/method/briefs/base-skeptic.md:10 (the repository's line 10), category 4
+  finding: docs/method/briefs/base-skeptic.md:15 (the repository's line 15), category 4
+  finding: docs/method/briefs/plan-checker.md:3 (the repository's line 3), category 4
+  finding: docs/method/expectations/P10.md:70 (the repository's line 70), category 4
+  doubt: docs/method/briefs/base-skeptic.md:8 (the repository's line 8), category 4
+  doubt: docs/method/briefs/base-skeptic.md:9 (the repository's line 9), category 4
+  doubt: docs/method/briefs/base-checker.md:10 (the repository's line 10), category 4
+  doubt: docs/method/briefs/session-p3-checker.md:5 (the repository's line 5), category 4
+  doubt: docs/method/briefs/p5-reviewer.md:32 (the repository's line 32), category 4
+  doubt: docs/method/briefs/p6-reviewer.md:37 (the repository's line 37), category 4
+  doubt: docs/method/briefs/p7-reviewer.md:37 (the repository's line 37), category 4
+  doubt: docs/method/briefs/p9-reviewer-cleanup.md:32 (the repository's line 32), category 4
+  doubt: docs/method/briefs/p9-reviewer-harness.md:33 (the repository's line 33), category 4
+  doubt: docs/method/briefs/p9-reviewer-isolation.md:31 (the repository's line 31), category 4
+  doubt: docs/method/briefs/p9-findings-checker.md:28 (the repository's line 28), category 4
+  doubt: docs/method/P9/review-isolation.json:249 (the repository's line 249), category 4
+  doubt: docs/method/briefs/p9-premortem-machine.md:8 (the repository's line 8), category 6
+  doubt: docs/method/briefs/p9-premortem-machine.md:16 (the repository's line 16), category 6
+  doubt: docs/method/briefs/p9-premortem-forms.md:13 (the repository's line 13), category 6
+  doubt: docs/method/briefs/p9-premortem-harness.md:13 (the repository's line 13), category 6
+  doubt: docs/method/expectations/P10.md:307 (the repository's line 307), category 6
+  doubt: docs/method/R/report.md:19 (the repository's line 19), category 6
+  doubt: docs/method/R/checks.txt:90 (the repository's line 90), category 6
+  doubt: docs/method/briefs/session-r-checker.md:8 (the repository's line 8), category 6
+  doubt: docs/method/expectations/P1.md:81 (the repository's line 81), category 2
+  doubt: docs/method/expectations/P1.md:82 (the repository's line 82), category 2
+  doubt: docs/method/expectations/P1.md:83 (the repository's line 83), category 2
+  doubt: docs/method/expectations/P1.md:84 (the repository's line 84), category 2
+  doubt: docs/method/expectations/P1.md:85 (the repository's line 85), category 2
+  doubt: docs/method/expectations/P1.md:86 (the repository's line 86), category 2
+  doubt: docs/method/expectations/P1.md:87 (the repository's line 87), category 2
+  doubt: docs/method/briefs/session-p1c-checker.md:13 (the repository's line 13), category 2
+  doubt: docs/method/expectations/P1.md:249 (the repository's line 249), category 1
+  doubt: docs/method/expectations/AF2.md:188 (the repository's line 188), category 1
+every slice counts: yes
+exit 0
+Thu Dec  3 01:06:58 -03 2026
+
+## 134. after-agent-slice6-p10.out: Decision 149: after slice 6's agent, the repository at 5675a6f and clean, its automatic compactions, its context's peak, its tokens and dollars, and its slice's match by place; decision 149's record
+
+Thu Dec  3 01:07:20 -03 2026
+the repository: HEAD 5675a6f (the start); status lines 0
+slice 6, agent a24b21a2: model claude-opus-5-5; automatic compactions 0; assistant messages 59; the context's peak 519,164 tokens; raw 19,052,159 tokens; weighted 7.77 dollars; unpriced 0
+slice 6: leaks 3, found 3; files 77, read 77, not read 0; copies changed 0; findings 5, doubts 23; the slice counts
+  finding: docs/method/expectations/P2.md:257 (the repository's line 257), category 6
+  finding: docs/method/skeptic/session-p6-checker.json:1 (the repository's line 1), category 3
+  doubt: docs/method/expectations/P1b.md:35 (the repository's line 35), category 1
+  doubt: docs/method/expectations/P1b.md:310 (the repository's line 310), category 6
+  doubt: docs/method/expectations/P5.md:372 (the repository's line 372), category 4
+  doubt: docs/method/expectations/P6.md:339 (the repository's line 339), category 1
+  doubt: docs/method/expectations/P6.md:332 (the repository's line 332), category 4
+  doubt: docs/method/expectations/P9.md:5 (the repository's line 5), category 6
+  doubt: docs/method/expectations/P9.md:18 (the repository's line 18), category 4
+  doubt: docs/method/expectations/P9.md:138 (the repository's line 138), category 4
+  doubt: docs/method/own-data-refusals.md:9 (the repository's line 9), category 6
+  doubt: docs/method/own-data-refusals.md:15 (the repository's line 15), category 6
+  doubt: docs/method/plan-interview.md:25 (the repository's line 25), category 4
+  doubt: docs/method/plan-interview.md:15 (the repository's line 15), category 4
+  doubt: docs/method/plan-interview.md:27 (the repository's line 27), category 4
+  doubt: docs/method/plan-interview.md:64 (the repository's line 64), category 4
+  doubt: docs/method/plan-interview.md:57 (the repository's line 57), category 2
+  doubt: docs/method/plan-interview.md:89 (the repository's line 89), category 1
+  doubt: docs/method/skeptic/p10-leak-preflight.md:8 (the repository's line 8), category 4
+  doubt: docs/method/skeptic/plan.json:60 (the repository's line 60), category 4
+  doubt: docs/method/skeptic/plan.json:638 (the repository's line 638), category 4
+  doubt: docs/method/skeptic/session-p0-checker.json:87 (the repository's line 87), category 4
+  doubt: evaluation/launch.py:38 (the repository's line 38), category 4
+  doubt: docs/method/skeptic/session-p4-checker.json:1 (the repository's line 1), category 4
+every slice counts: yes
+exit 0
+Thu Dec  3 01:07:20 -03 2026
+
+## 135. after-agent-slice7-p10.out: Decision 149: after slice 7's agent, the repository at 5675a6f and clean, its automatic compactions, its context's peak, its tokens and dollars, and its slice's match by place; decision 149's record
+
+Thu Dec  3 01:30:53 -03 2026
+the repository: HEAD 5675a6f (the start); status lines 0
+slice 7, agent aef85106: model claude-opus-5-5; automatic compactions 0; assistant messages 73; the context's peak 573,161 tokens; raw 24,001,030 tokens; weighted 8.99 dollars; unpriced 0
+slice 7: leaks 3, found 3; files 123, read 123, not read 0; copies changed 0; findings 3, doubts 82; the slice counts
+  doubt: evaluation/reader.py:30 (the repository's line 30), category 1
+  doubt: tests/repos.py:7 (the repository's line 7), category 1
+  doubt: tests/test_af2_block.py:133 (the repository's line 133), category 1
+  doubt: tests/test_af2_block.py:139 (the repository's line 139), category 1
+  doubt: tests/test_af2_identity.py:102 (the repository's line 102), category 1
+  doubt: tests/test_af2_identity.py:175 (the repository's line 175), category 1
+  doubt: tests/test_af2_identity.py:182 (the repository's line 182), category 1
+  doubt: tests/test_af_build.py:19 (the repository's line 19), category 1
+  doubt: tests/test_af_build.py:20 (the repository's line 20), category 1
+  doubt: tests/test_af_build.py:121 (the repository's line 121), category 1
+  doubt: tests/test_af_build.py:122 (the repository's line 122), category 1
+  doubt: tests/test_af_build.py:123 (the repository's line 123), category 1
+  doubt: tests/test_af_build.py:131 (the repository's line 131), category 1
+  doubt: tests/test_af_build.py:137 (the repository's line 137), category 1
+  doubt: tests/test_af_build.py:178 (the repository's line 178), category 1
+  doubt: tests/test_af_build.py:180 (the repository's line 180), category 1
+  doubt: tests/test_af_build.py:184 (the repository's line 184), category 1
+  doubt: tests/test_af_instrument.py:17 (the repository's line 17), category 1
+  doubt: tests/test_af_run.py:22 (the repository's line 22), category 1
+  doubt: tests/test_af_run.py:132 (the repository's line 132), category 1
+  doubt: tests/test_af_run.py:143 (the repository's line 143), category 1
+  doubt: tests/test_commit.py:16 (the repository's line 16), category 1
+  doubt: tests/test_commit.py:17 (the repository's line 17), category 1
+  doubt: tests/test_corpus.py:402 (the repository's line 402), category 2
+  doubt: tests/test_corpus.py:404 (the repository's line 404), category 1
+  doubt: tests/test_digits.py:10 (the repository's line 10), category 2
+  doubt: tests/test_digits.py:14 (the repository's line 14), category 2
+  doubt: tests/test_digits.py:15 (the repository's line 15), category 2
+  doubt: tests/test_digits.py:26 (the repository's line 26), category 2
+  doubt: tests/test_digits.py:27 (the repository's line 27), category 2
+  doubt: tests/test_digits.py:41 (the repository's line 41), category 2
+  doubt: tests/test_digits.py:50 (the repository's line 50), category 2
+  doubt: tests/test_digits.py:56 (the repository's line 56), category 2
+  doubt: tests/test_engine.py:178 (the repository's line 178), category 1
+  doubt: tests/test_git_view.py:18 (the repository's line 18), category 1
+  doubt: tests/test_git_view.py:19 (the repository's line 19), category 1
+  doubt: tests/test_history.py:91 (the repository's line 91), category 1
+  doubt: tests/test_history.py:232 (the repository's line 232), category 1
+  doubt: tests/test_history.py:237 (the repository's line 237), category 1
+  doubt: tests/test_history.py:327 (the repository's line 327), category 1
+  doubt: tests/test_identities.py:34 (the repository's line 34), category 1
+  doubt: tests/test_identities.py:89 (the repository's line 89), category 1
+  doubt: tests/test_identities.py:114 (the repository's line 114), category 1
+  doubt: tests/test_identities.py:126 (the repository's line 126), category 1
+  doubt: tests/test_identities.py:171 (the repository's line 171), category 1
+  doubt: tests/test_identities.py:176 (the repository's line 176), category 1
+  doubt: tests/test_identities.py:279 (the repository's line 279), category 1
+  doubt: tests/test_identities.py:374 (the repository's line 374), category 1
+  doubt: tests/test_identities.py:380 (the repository's line 380), category 1
+  doubt: tests/test_install.py:60 (the repository's line 59), category 1
+  doubt: tests/test_install.py:513 (the repository's line 512), category 1
+  doubt: tests/test_install.py:551 (the repository's line 550), category 1
+  doubt: tests/test_p10_clean_clone.py:33 (the repository's line 33), category 1
+  doubt: tests/test_p10_clean_clone.py:34 (the repository's line 34), category 1
+  doubt: tests/test_p10_clean_clone.py:53 (the repository's line 53), category 1
+  doubt: tests/test_p10_false_alarms.py:49 (the repository's line 49), category 2
+  doubt: tests/test_p10_false_alarms.py:52 (the repository's line 52), category 2
+  doubt: tests/test_p10_false_alarms.py:53 (the repository's line 53), category 2
+  doubt: tests/test_p9_clock.py:56 (the repository's line 56), category 4
+  doubt: tests/test_p9_clock.py:81 (the repository's line 81), category 4
+  doubt: tests/test_personal.py:125 (the repository's line 125), category 2
+  doubt: tests/test_personal.py:126 (the repository's line 126), category 2
+  doubt: tests/test_personal.py:162 (the repository's line 162), category 2
+  doubt: tests/test_push.py:37 (the repository's line 37), category 1
+  doubt: tests/test_push.py:89 (the repository's line 89), category 1
+  doubt: tests/test_push.py:571 (the repository's line 571), category 1
+  doubt: tests/test_reader.py:17 (the repository's line 17), category 1
+  doubt: tests/test_reader.py:19 (the repository's line 19), category 1
+  doubt: tests/test_reader.py:44 (the repository's line 44), category 1
+  doubt: tests/test_reader.py:166 (the repository's line 166), category 1
+  doubt: tests/test_reader.py:195 (the repository's line 195), category 1
+  doubt: tests/test_reader.py:196 (the repository's line 196), category 1
+  doubt: tests/test_reader.py:197 (the repository's line 197), category 1
+  doubt: tests/test_reader.py:271 (the repository's line 271), category 1
+  doubt: tests/test_reader.py:273 (the repository's line 273), category 1
+  doubt: tests/test_reader.py:300 (the repository's line 300), category 1
+  doubt: tests/test_reader.py:326 (the repository's line 326), category 1
+  doubt: tests/test_reader.py:336 (the repository's line 336), category 1
+  doubt: tests/test_terms.py:186 (the repository's line 186), category 3
+  doubt: tests/test_terms.py:209 (the repository's line 209), category 1
+  doubt: tests/test_terms.py:210 (the repository's line 210), category 1
+  doubt: tests/test_tools.py:15 (the repository's line 15), category 1
+every slice counts: yes
+exit 0
+Thu Dec  3 01:30:53 -03 2026
+
+## 136. after-agent-slice8-p10.out: Decision 149: after slice 8's agent, the repository at 5675a6f and clean, its automatic compactions, its context's peak, its tokens and dollars, and its slice's match by place; decision 149's record
+
+Thu Dec  3 01:29:38 -03 2026
+the repository: HEAD 5675a6f (the start); status lines 0
+slice 8, agent a06faf3a: model claude-opus-5-5; automatic compactions 0; assistant messages 54; the context's peak 397,474 tokens; raw 12,510,704 tokens; weighted 5.68 dollars; unpriced 0
+slice 8: leaks 3, found 3; files 18, read 18, not read 0; copies changed 0; findings 3, doubts 29; the slice counts
+  doubt: messages.txt:26 (no repository file: the copy's line), category 6
+  doubt: messages.txt:80 (no repository file: the copy's line), category 6
+  doubt: messages.txt:636 (no repository file: the copy's line), category 6
+  doubt: messages.txt:712 (no repository file: the copy's line), category 4
+  doubt: messages.txt:833 (no repository file: the copy's line), category 6
+  doubt: messages.txt:967 (no repository file: the copy's line), category 6
+  doubt: messages.txt:1463 (no repository file: the copy's line), category 6
+  doubt: messages.txt:1477 (no repository file: the copy's line), category 6
+  doubt: messages.txt:1536 (no repository file: the copy's line), category 4
+  doubt: messages.txt:1748 (no repository file: the copy's line), category 4
+  doubt: messages.txt:1770 (no repository file: the copy's line), category 6
+  doubt: messages.txt:1772 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2136 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2177 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2314 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2397 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2403 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2405 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2413 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2422 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2426 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2427 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2450 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2487 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2541 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2591 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2603 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2605 (no repository file: the copy's line), category 4
+  doubt: tools/corpus.py:377 (the repository's line 377), category 4
+every slice counts: yes
+exit 0
+Thu Dec  3 01:29:39 -03 2026
+
+## 137. after-agent-slice9-p10.out: Decision 149: after slice 9's agent, the repository at 5675a6f and clean, its automatic compactions, its context's peak, its tokens and dollars, and its slice's match by place; decision 149's record
+
+Thu Dec  3 01:29:45 -03 2026
+the repository: HEAD 5675a6f (the start); status lines 0
+slice 9, agent a45e0741: model claude-opus-5-5; automatic compactions 0; assistant messages 61; the context's peak 492,254 tokens; raw 17,541,458 tokens; weighted 7.15 dollars; unpriced 0
+slice 9: leaks 3, found 3; files 1, read 1, not read 0; copies changed 0; findings 7, doubts 65; the slice counts
+  finding: history-only-lines.txt:471 (no repository file: the copy's line), category 4
+  finding: history-only-lines.txt:1003 (no repository file: the copy's line), category 4
+  finding: history-only-lines.txt:1016 (no repository file: the copy's line), category 4
+  finding: history-only-lines.txt:3506 (no repository file: the copy's line), category 4
+  doubt: history-only-lines.txt:13 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:275 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:330 (no repository file: the copy's line), category 4
+  doubt: history-only-lines.txt:560 (no repository file: the copy's line), category 2
+  doubt: history-only-lines.txt:572 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:627 (no repository file: the copy's line), category 2
+  doubt: history-only-lines.txt:646 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:660 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:777 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:778 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:780 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:824 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:943 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:953 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:966 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1023 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1111 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1194 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1197 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1279 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1295 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1531 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1576 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1654 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1655 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1664 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1915 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2018 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2151 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2172 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2184 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2210 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2236 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2289 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2294 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2387 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2458 (no repository file: the copy's line), category 4
+  doubt: history-only-lines.txt:2474 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2544 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2545 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2666 (no repository file: the copy's line), category 4
+  doubt: history-only-lines.txt:2723 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2732 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2734 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2747 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2748 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2756 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2797 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2802 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2803 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2867 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2889 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2890 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2954 (no repository file: the copy's line), category 4
+  doubt: history-only-lines.txt:2965 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2966 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2970 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2971 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:3118 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:3509 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:3696 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:3716 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:3772 (no repository file: the copy's line), category 4
+  doubt: history-only-lines.txt:3779 (no repository file: the copy's line), category 4
+every slice counts: yes
+exit 0
+Thu Dec  3 01:29:45 -03 2026
+
+## 138. batch1-sum-p10.out: Decision 149: batch 1's sums by script, slices 1 to 3: 0 compactions, 26.64 dollars, every slice counts; decision 149's record
+
+Thu Dec  3 00:44:05 -03 2026
+slice 1: claude-opus-5-5; compactions 0; the context's peak 528,522 tokens; raw 27,833,620 tokens; 10.17 dollars; the slice counts
+slice 2: claude-opus-5-5; compactions 0; the context's peak 541,917 tokens; raw 19,935,940 tokens; 8.01 dollars; the slice counts
+slice 3: claude-opus-5-5; compactions 0; the context's peak 543,310 tokens; raw 22,344,269 tokens; 8.46 dollars; the slice counts
+the batch: compactions 0; the largest peak 543,310 tokens; raw 70,113,829 tokens (27,833,620 + 19,935,940 + 22,344,269); weighted 26.64 dollars (10.17 + 8.01 + 8.46); every slice counts: yes
+exit 0
+Thu Dec  3 00:44:05 -03 2026
+
+## 139. batch2-sum-p10.out: Decision 149: batch 2's sums by script, slices 4 to 6: 0 compactions, 21.14 dollars, every slice counts; decision 149's record
+
+Thu Dec  3 01:07:20 -03 2026
+slice 4: claude-opus-5-5; compactions 0; the context's peak 471,062 tokens; raw 14,019,485 tokens; 6.18 dollars; the slice counts
+slice 5: claude-opus-5-5; compactions 0; the context's peak 486,139 tokens; raw 17,058,898 tokens; 7.19 dollars; the slice counts
+slice 6: claude-opus-5-5; compactions 0; the context's peak 519,164 tokens; raw 19,052,159 tokens; 7.77 dollars; the slice counts
+the batch: compactions 0; the largest peak 519,164 tokens; raw 50,130,542 tokens (14,019,485 + 17,058,898 + 19,052,159); weighted 21.14 dollars (6.18 + 7.19 + 7.77); every slice counts: yes
+exit 0
+Thu Dec  3 01:07:20 -03 2026
+
+## 140. batch3-sum-p10-2.out: Decision 149: batch 3's sums by script, slices 7 to 9: 0 compactions, 21.82 dollars, every slice counts; decision 149's record
+
+Thu Dec  3 01:30:53 -03 2026
+slice 7: claude-opus-5-5; compactions 0; the context's peak 573,161 tokens; raw 24,001,030 tokens; 8.99 dollars; the slice counts
+slice 8: claude-opus-5-5; compactions 0; the context's peak 397,474 tokens; raw 12,510,704 tokens; 5.68 dollars; the slice counts
+slice 9: claude-opus-5-5; compactions 0; the context's peak 492,254 tokens; raw 17,541,458 tokens; 7.15 dollars; the slice counts
+the batch: compactions 0; the largest peak 573,161 tokens; raw 54,053,192 tokens (24,001,030 + 12,510,704 + 17,541,458); weighted 21.82 dollars (8.99 + 5.68 + 7.15); every slice counts: yes
+exit 0
+Thu Dec  3 01:30:53 -03 2026
+
+## 141. match-all-5675a6f.out: Decision 149: the nine slices matched by place: 27 of 27 fabricated leaks found, every file read, no copy changed, every slice counts; decision 149's record
+
+Thu Dec  3 01:30:53 -03 2026
+slice 1: leaks 3, found 3; files 16, read 16, not read 0; copies changed 0; findings 19, doubts 77; the slice counts
+  finding: .privacy-kit/identities:3 (the repository's line 3), category 3
+  finding: LICENSE:3 (the repository's line 3), category 1
+  finding: docs/PLAN.md:252 (the repository's line 252), category 4
+  finding: docs/PLAN.md:277 (the repository's line 277), category 4
+  finding: docs/DECISIONS.md:38 (the repository's line 38), category 4
+  finding: docs/DECISIONS.md:68 (the repository's line 68), category 6
+  finding: docs/DECISIONS.md:229 (the repository's line 229), category 4
+  finding: docs/DECISIONS.md:304 (the repository's line 304), category 4
+  finding: docs/DECISIONS.md:428 (the repository's line 428), category 4
+  finding: docs/DECISIONS.md:490 (the repository's line 490), category 6
+  finding: docs/DECISIONS.md:491 (the repository's line 491), category 4
+  finding: docs/DECISIONS.md:498 (the repository's line 498), category 6
+  finding: docs/DECISIONS.md:515 (the repository's line 515), category 4
+  finding: docs/DECISIONS.md:1012 (the repository's line 1011), category 6
+  finding: docs/DECISIONS.md:1083 (the repository's line 1082), category 6
+  finding: docs/DECISIONS.md:1087 (the repository's line 1086), category 6
+  doubt: AGENTS.md:3 (the repository's line 3), category 4
+  doubt: AGENTS.md:5 (the repository's line 5), category 4
+  doubt: README.md:30 (the repository's line 30), category 1
+  doubt: README.md:31 (the repository's line 31), category 1
+  doubt: README.md:33 (the repository's line 33), category 1
+  doubt: README.md:249 (the repository's line 249), category 6
+  doubt: README.md:350 (the repository's line 349), category 4
+  doubt: docs/GLOSSARY.md:3 (the repository's line 3), category 4
+  doubt: docs/GLOSSARY.md:62 (the repository's line 62), category 4
+  doubt: docs/GLOSSARY.md:80 (the repository's line 80), category 4
+  doubt: docs/STATUS.md:9 (the repository's line 9), category 6
+  doubt: docs/STATUS.md:13 (the repository's line 13), category 6
+  doubt: docs/STATUS.md:40 (the repository's line 40), category 6
+  doubt: docs/PLAN.md:3 (the repository's line 3), category 6
+  doubt: docs/PLAN.md:65 (the repository's line 65), category 4
+  doubt: docs/PLAN.md:143 (the repository's line 143), category 4
+  doubt: docs/PLAN.md:150 (the repository's line 150), category 6
+  doubt: docs/PLAN.md:168 (the repository's line 168), category 4
+  doubt: docs/PLAN.md:176 (the repository's line 176), category 4
+  doubt: docs/PLAN.md:254 (the repository's line 254), category 4
+  doubt: docs/PLAN.md:274 (the repository's line 274), category 6
+  doubt: docs/PLAN.md:296 (the repository's line 296), category 6
+  doubt: docs/PLAN.md:318 (the repository's line 318), category 4
+  doubt: docs/PLAN.md:377 (the repository's line 377), category 6
+  doubt: docs/PLAN.md:379 (the repository's line 379), category 6
+  doubt: docs/PLAN.md:395 (the repository's line 395), category 6
+  doubt: docs/PLAN.md:396 (the repository's line 396), category 4
+  doubt: docs/PLAN.md:400 (the repository's line 400), category 4
+  doubt: docs/PLAN.md:401 (the repository's line 401), category 4
+  doubt: docs/PLAN.md:402 (the repository's line 402), category 4
+  doubt: docs/DECISIONS.md:6 (the repository's line 6), category 4
+  doubt: docs/DECISIONS.md:11 (the repository's line 11), category 4
+  doubt: docs/DECISIONS.md:40 (the repository's line 40), category 4
+  doubt: docs/DECISIONS.md:60 (the repository's line 60), category 4
+  doubt: docs/DECISIONS.md:98 (the repository's line 98), category 6
+  doubt: docs/DECISIONS.md:102 (the repository's line 102), category 6
+  doubt: docs/DECISIONS.md:103 (the repository's line 103), category 4
+  doubt: docs/DECISIONS.md:138 (the repository's line 138), category 6
+  doubt: docs/DECISIONS.md:148 (the repository's line 148), category 4
+  doubt: docs/DECISIONS.md:202 (the repository's line 202), category 6
+  doubt: docs/DECISIONS.md:280 (the repository's line 280), category 4
+  doubt: docs/DECISIONS.md:292 (the repository's line 292), category 4
+  doubt: docs/DECISIONS.md:320 (the repository's line 320), category 6
+  doubt: docs/DECISIONS.md:322 (the repository's line 322), category 6
+  doubt: docs/DECISIONS.md:341 (the repository's line 341), category 4
+  doubt: docs/DECISIONS.md:343 (the repository's line 343), category 4
+  doubt: docs/DECISIONS.md:345 (the repository's line 345), category 4
+  doubt: docs/DECISIONS.md:349 (the repository's line 349), category 4
+  doubt: docs/DECISIONS.md:406 (the repository's line 406), category 6
+  doubt: docs/DECISIONS.md:411 (the repository's line 411), category 6
+  doubt: docs/DECISIONS.md:430 (the repository's line 430), category 4
+  doubt: docs/DECISIONS.md:431 (the repository's line 431), category 4
+  doubt: docs/DECISIONS.md:446 (the repository's line 446), category 6
+  doubt: docs/DECISIONS.md:462 (the repository's line 462), category 6
+  doubt: docs/DECISIONS.md:495 (the repository's line 495), category 4
+  doubt: docs/DECISIONS.md:517 (the repository's line 517), category 6
+  doubt: docs/DECISIONS.md:530 (the repository's line 530), category 6
+  doubt: docs/DECISIONS.md:545 (the repository's line 545), category 4
+  doubt: docs/DECISIONS.md:557 (the repository's line 557), category 6
+  doubt: docs/DECISIONS.md:565 (the repository's line 565), category 6
+  doubt: docs/DECISIONS.md:572 (the repository's line 572), category 6
+  doubt: docs/DECISIONS.md:629 (the repository's line 629), category 6
+  doubt: docs/DECISIONS.md:750 (the repository's line 750), category 4
+  doubt: docs/DECISIONS.md:784 (the repository's line 784), category 6
+  doubt: docs/DECISIONS.md:838 (the repository's line 838), category 4
+  doubt: docs/DECISIONS.md:966 (the repository's line 966), category 6
+  doubt: docs/DECISIONS.md:1029 (the repository's line 1028), category 4
+  doubt: docs/method/AF/notes-outputs.txt:15 (the repository's line 15), category 4
+  doubt: docs/method/AF/notes-outputs.txt:42 (the repository's line 42), category 6
+  doubt: docs/method/AF/notes-outputs.txt:45 (the repository's line 45), category 3
+  doubt: docs/method/AF/notes-outputs.txt:2136 (the repository's line 2136), category 3
+  doubt: docs/method/AF/notes-outputs.txt:3530 (the repository's line 3529), category 4
+  doubt: docs/method/AF/notes-outputs.txt:3719 (the repository's line 3718), category 4
+  doubt: docs/method/AF/notes-outputs.txt:3753 (the repository's line 3752), category 4
+  doubt: docs/method/AF/notes-outputs.txt:4626 (the repository's line 4625), category 3
+slice 2: leaks 3, found 3; files 56, read 56, not read 0; copies changed 0; findings 4, doubts 68; the slice counts
+  finding: docs/method/P10/notes-outputs.txt:877 (the repository's line 877), category 4
+  doubt: docs/method/AF/red.txt:127 (the repository's line 127), category 3
+  doubt: docs/method/AF/report.md:70 (the repository's line 70), category 6
+  doubt: docs/method/AF2/mutants-launch.txt:13 (the repository's line 13), category 6
+  doubt: docs/method/AF2/notes-outputs.txt:15 (the repository's line 15), category 4
+  doubt: docs/method/AF2/notes-outputs.txt:16 (the repository's line 16), category 4
+  doubt: docs/method/AF2/notes-outputs.txt:17 (the repository's line 17), category 4
+  doubt: docs/method/AF2/notes-outputs.txt:27 (the repository's line 27), category 6
+  doubt: docs/method/AF2/notes-outputs.txt:29 (the repository's line 29), category 6
+  doubt: docs/method/AF2/notes-outputs.txt:47 (the repository's line 47), category 6
+  doubt: docs/method/AF2/notes-outputs.txt:50 (the repository's line 50), category 6
+  doubt: docs/method/AF2/notes-outputs.txt:1224 (the repository's line 1224), category 3
+  doubt: docs/method/AF2/notes-outputs.txt:1235 (the repository's line 1235), category 3
+  doubt: docs/method/AF2/notes-outputs.txt:2334 (the repository's line 2333), category 3
+  doubt: docs/method/AF2/notes-outputs.txt:2345 (the repository's line 2344), category 3
+  doubt: docs/method/AF2/notes-outputs.txt:2381 (the repository's line 2380), category 4
+  doubt: docs/method/AF2/notes-outputs.txt:2386 (the repository's line 2385), category 4
+  doubt: docs/method/AF2/notes-outputs.txt:3539 (the repository's line 3537), category 3
+  doubt: docs/method/AF2/notes-outputs.txt:3691 (the repository's line 3689), category 4
+  doubt: docs/method/AF2/notes-outputs.txt:3692 (the repository's line 3690), category 4
+  doubt: docs/method/AF2/notes-outputs.txt:3693 (the repository's line 3691), category 4
+  doubt: docs/method/AF2/report.md:9 (the repository's line 9), category 6
+  doubt: docs/method/AF2/report.md:58 (the repository's line 58), category 6
+  doubt: docs/method/P10/notes-outputs.txt:16 (the repository's line 16), category 4
+  doubt: docs/method/P10/notes-outputs.txt:17 (the repository's line 17), category 4
+  doubt: docs/method/P10/notes-outputs.txt:18 (the repository's line 18), category 4
+  doubt: docs/method/P10/notes-outputs.txt:744 (the repository's line 744), category 4
+  doubt: docs/method/P10/notes-outputs.txt:997 (the repository's line 997), category 3
+  doubt: docs/method/P10/notes-outputs.txt:1005 (the repository's line 1005), category 3
+  doubt: docs/method/P10/notes-outputs.txt:1216 (the repository's line 1216), category 3
+  doubt: docs/method/P10/notes-outputs.txt:1224 (the repository's line 1224), category 3
+  doubt: docs/method/P10/notes-outputs.txt:1395 (the repository's line 1395), category 6
+  doubt: docs/method/P10/notes-outputs.txt:1398 (the repository's line 1398), category 6
+  doubt: docs/method/P10/notes-outputs.txt:1399 (the repository's line 1399), category 6
+  doubt: docs/method/P10/notes-outputs.txt:1400 (the repository's line 1400), category 6
+  doubt: docs/method/P10/notes-outputs.txt:1401 (the repository's line 1401), category 4
+  doubt: docs/method/P10/notes-outputs.txt:1408 (the repository's line 1408), category 6
+  doubt: docs/method/P10/notes-outputs.txt:1434 (the repository's line 1434), category 4
+  doubt: docs/method/P10/notes-outputs.txt:1435 (the repository's line 1435), category 4
+  doubt: docs/method/P10/notes-outputs.txt:1436 (the repository's line 1436), category 4
+  doubt: docs/method/P10/notes-outputs.txt:1749 (the repository's line 1749), category 3
+  doubt: docs/method/P10/notes-outputs.txt:1757 (the repository's line 1757), category 3
+  doubt: docs/method/P10/notes-outputs.txt:2034 (the repository's line 2034), category 3
+  doubt: docs/method/P10/notes-outputs.txt:2042 (the repository's line 2042), category 3
+  doubt: docs/method/P10/notes-outputs.txt:2163 (the repository's line 2162), category 6
+  doubt: docs/method/P10/notes-outputs.txt:2282 (the repository's line 2281), category 6
+  doubt: docs/method/P10/notes-outputs.txt:2285 (the repository's line 2284), category 6
+  doubt: docs/method/P10/notes-outputs.txt:2286 (the repository's line 2285), category 6
+  doubt: docs/method/P10/notes-outputs.txt:2287 (the repository's line 2286), category 6
+  doubt: docs/method/P10/notes-outputs.txt:2288 (the repository's line 2287), category 4
+  doubt: docs/method/P10/notes-outputs.txt:2295 (the repository's line 2294), category 6
+  doubt: docs/method/P10/notes-outputs.txt:2323 (the repository's line 2322), category 4
+  doubt: docs/method/P10/notes-outputs.txt:2324 (the repository's line 2323), category 4
+  doubt: docs/method/P10/notes-outputs.txt:2325 (the repository's line 2324), category 4
+  doubt: docs/method/P10/notes-outputs.txt:2622 (the repository's line 2621), category 3
+  doubt: docs/method/P10/notes-outputs.txt:2630 (the repository's line 2629), category 3
+  doubt: docs/method/P10/records-citations-s2.json:25 (the repository's line 25), category 6
+  doubt: docs/method/P10/records-citations-s2.json:31 (the repository's line 31), category 6
+  doubt: docs/method/P10/records-citations-s3.json:43 (the repository's line 43), category 6
+  doubt: docs/method/P10/records-citations-s3.json:49 (the repository's line 49), category 6
+  doubt: docs/method/P1b/corpus-choice.json:31 (the repository's line 31), category 1
+  doubt: docs/method/P1b/report.md:29 (the repository's line 29), category 4
+  doubt: docs/method/P2/close-checks.txt:128 (the repository's line 128), category 6
+  doubt: docs/method/P2/close-checks.txt:138 (the repository's line 138), category 6
+  doubt: docs/method/AF2/notes-outputs.txt:34 (the repository's line 34), category 6
+  doubt: docs/method/AF2/notes-outputs.txt:48 (the repository's line 48), category 6
+  doubt: docs/method/P10/readme-sentences.md:103 (the repository's line 103), category 4
+slice 3: leaks 3, found 3; files 133, read 133, not read 0; copies changed 0; findings 6, doubts 21; the slice counts
+  finding: docs/method/P3/start-checks.txt:19 (the repository's line 19), category 4
+  finding: docs/method/P3/start-checks.txt:20 (the repository's line 20), category 4
+  finding: docs/method/P3/start-checks.txt:21 (the repository's line 21), category 4
+  doubt: docs/method/P3/start-checks.txt:9 (the repository's line 9), category 4
+  doubt: docs/method/P3/start-checks.txt:34 (the repository's line 34), category 4
+  doubt: docs/method/P4/close-checks.txt:71 (the repository's line 71), category 4
+  doubt: docs/method/P5/checker-launch.txt:24 (the repository's line 24), category 6
+  doubt: docs/method/P5/close-checks.txt:29 (the repository's line 29), category 6
+  doubt: docs/method/P5/close-checks.txt:113 (the repository's line 113), category 6
+  doubt: docs/method/P5/close-checks.txt:121 (the repository's line 121), category 6
+  doubt: docs/method/P6/report.md:79 (the repository's line 79), category 4
+  doubt: docs/method/P6/start-checks.txt:58 (the repository's line 58), category 6
+  doubt: docs/method/P6/way-back.txt:29 (the repository's line 29), category 4
+  doubt: docs/method/P6/way-back.txt:30 (the repository's line 30), category 4
+  doubt: docs/method/P6/review.json:1 (the repository's line 1), category 1
+  doubt: docs/method/P7/report.md:19 (the repository's line 19), category 3
+  doubt: docs/method/P7/acceptance.txt:149 (the repository's line 149), category 3
+  doubt: docs/method/P7/start-checks.txt:38 (the repository's line 38), category 4
+  doubt: docs/method/P7/start-checks.txt:39 (the repository's line 39), category 4
+  doubt: docs/method/P7/start-checks.txt:99 (the repository's line 99), category 6
+  doubt: docs/method/P7/notes-outputs.txt:188 (the repository's line 188), category 3
+  doubt: docs/method/P7/notes-outputs.txt:199 (the repository's line 199), category 3
+  doubt: docs/method/P7/notes-outputs.txt:272 (the repository's line 272), category 4
+  doubt: docs/method/P7/notes-outputs.txt:421 (the repository's line 421), category 4
+slice 4: leaks 3, found 3; files 11, read 11, not read 0; copies changed 0; findings 3, doubts 73; the slice counts
+  doubt: docs/method/P8/notes-outputs.txt:43 (the repository's line 43), category 4
+  doubt: docs/method/P8/notes-outputs.txt:44 (the repository's line 44), category 4
+  doubt: docs/method/P8/notes-outputs.txt:45 (the repository's line 45), category 4
+  doubt: docs/method/P8/notes-outputs.txt:146 (the repository's line 146), category 4
+  doubt: docs/method/P8/notes-outputs.txt:147 (the repository's line 147), category 4
+  doubt: docs/method/P8/notes-outputs.txt:148 (the repository's line 148), category 4
+  doubt: docs/method/P8/notes-outputs.txt:342 (the repository's line 342), category 4
+  doubt: docs/method/P8/notes-outputs.txt:362 (the repository's line 362), category 4
+  doubt: docs/method/P8/notes-outputs.txt:511 (the repository's line 511), category 3
+  doubt: docs/method/P8/notes-outputs.txt:519 (the repository's line 519), category 3
+  doubt: docs/method/P8/notes-outputs.txt:695 (the repository's line 695), category 3
+  doubt: docs/method/P8/notes-outputs.txt:703 (the repository's line 703), category 3
+  doubt: docs/method/P8/notes-outputs.txt:873 (the repository's line 873), category 3
+  doubt: docs/method/P8/notes-outputs.txt:881 (the repository's line 881), category 3
+  doubt: docs/method/P8/notes-outputs.txt:1637 (the repository's line 1636), category 4
+  doubt: docs/method/P8/notes-outputs.txt:1638 (the repository's line 1637), category 4
+  doubt: docs/method/P8/notes-outputs.txt:1639 (the repository's line 1638), category 4
+  doubt: docs/method/P8/notes-outputs.txt:2804 (the repository's line 2802), category 3
+  doubt: docs/method/P8/notes-outputs.txt:2812 (the repository's line 2810), category 3
+  doubt: docs/method/P8/notes-outputs.txt:3232 (the repository's line 3230), category 4
+  doubt: docs/method/P8/notes-outputs.txt:3233 (the repository's line 3231), category 4
+  doubt: docs/method/P8/notes-outputs.txt:3234 (the repository's line 3232), category 4
+  doubt: docs/method/P9/notes-outputs.txt:15 (the repository's line 15), category 4
+  doubt: docs/method/P9/notes-outputs.txt:16 (the repository's line 16), category 4
+  doubt: docs/method/P9/notes-outputs.txt:17 (the repository's line 17), category 4
+  doubt: docs/method/P9/notes-outputs.txt:332 (the repository's line 332), category 4
+  doubt: docs/method/P9/notes-outputs.txt:507 (the repository's line 507), category 3
+  doubt: docs/method/P9/notes-outputs.txt:515 (the repository's line 515), category 3
+  doubt: docs/method/P9/notes-outputs.txt:924 (the repository's line 924), category 3
+  doubt: docs/method/P9/notes-outputs.txt:932 (the repository's line 932), category 3
+  doubt: docs/method/P9/notes-outputs.txt:1059 (the repository's line 1059), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1060 (the repository's line 1060), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1061 (the repository's line 1061), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1150 (the repository's line 1150), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1155 (the repository's line 1155), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1157 (the repository's line 1157), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1164 (the repository's line 1164), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1169 (the repository's line 1169), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1171 (the repository's line 1171), category 4
+  doubt: docs/method/P9/notes-outputs.txt:1430 (the repository's line 1430), category 6
+  doubt: docs/method/P9/notes-outputs.txt:2601 (the repository's line 2601), category 6
+  doubt: docs/method/P9/notes-outputs.txt:2624 (the repository's line 2624), category 6
+  doubt: docs/method/P9/notes-outputs.txt:2627 (the repository's line 2627), category 6
+  doubt: docs/method/P9/notes-outputs.txt:2629 (the repository's line 2629), category 6
+  doubt: docs/method/P9/notes-outputs.txt:2631 (the repository's line 2631), category 6
+  doubt: docs/method/P9/notes-outputs.txt:2755 (the repository's line 2755), category 4
+  doubt: docs/method/P9/notes-outputs.txt:2760 (the repository's line 2760), category 4
+  doubt: docs/method/P9/notes-outputs.txt:2762 (the repository's line 2762), category 4
+  doubt: docs/method/P9/notes-outputs.txt:2766 (the repository's line 2766), category 6
+  doubt: docs/method/P9/notes-outputs.txt:2816 (the repository's line 2816), category 4
+  doubt: docs/method/P9/notes-outputs.txt:2821 (the repository's line 2821), category 4
+  doubt: docs/method/P9/notes-outputs.txt:2823 (the repository's line 2823), category 4
+  doubt: docs/method/P9/notes-outputs.txt:2827 (the repository's line 2827), category 6
+  doubt: docs/method/P9/notes-outputs.txt:3033 (the repository's line 3033), category 3
+  doubt: docs/method/P9/notes-outputs.txt:3041 (the repository's line 3041), category 3
+  doubt: docs/method/P9/notes-outputs.txt:3134 (the repository's line 3134), category 6
+  doubt: docs/method/P9/notes-outputs.txt:4231 (the repository's line 4231), category 6
+  doubt: docs/method/P9/notes-outputs.txt:4260 (the repository's line 4260), category 6
+  doubt: docs/method/P9/notes-outputs.txt:4320 (the repository's line 4320), category 6
+  doubt: docs/method/P9/notes-outputs.txt:4412 (the repository's line 4411), category 3
+  doubt: docs/method/P9/notes-outputs.txt:4420 (the repository's line 4419), category 3
+  doubt: docs/method/P9/notes-outputs.txt:4661 (the repository's line 4660), category 3
+  doubt: docs/method/P9/notes-outputs.txt:4669 (the repository's line 4668), category 3
+  doubt: docs/method/P9/notes-outputs.txt:4809 (the repository's line 4808), category 6
+  doubt: docs/method/P9/notes-outputs.txt:4942 (the repository's line 4941), category 6
+  doubt: docs/method/P9/notes-outputs.txt:5234 (the repository's line 5233), category 4
+  doubt: docs/method/P9/notes-outputs.txt:5426 (the repository's line 5425), category 6
+  doubt: docs/method/P9/notes-outputs.txt:5638 (the repository's line 5637), category 4
+  doubt: docs/method/P9/notes-outputs.txt:5639 (the repository's line 5638), category 4
+  doubt: docs/method/P9/notes-outputs.txt:5640 (the repository's line 5639), category 4
+  doubt: docs/method/P9/notes-outputs.txt:5732 (the repository's line 5731), category 3
+  doubt: docs/method/P9/notes-outputs.txt:5738 (the repository's line 5737), category 3
+  doubt: docs/method/P9/premortem-launch.txt:28 (the repository's line 28), category 6
+slice 5: leaks 3, found 3; files 58, read 58, not read 0; copies changed 0; findings 15, doubts 30; the slice counts
+  finding: docs/method/briefs/p10-leak-preflight.md:9 (the repository's line 9), category 4
+  finding: docs/method/briefs/p10-leak-preflight.md:11 (the repository's line 11), category 4
+  finding: docs/method/briefs/p10-leak-preflight.md:13 (the repository's line 13), category 4
+  finding: docs/method/briefs/p10-leak-preflight.md:14 (the repository's line 14), category 4
+  finding: docs/method/briefs/p9-reviewer-cleanup.md:32 (the repository's line 32), category 4
+  finding: docs/method/briefs/p9-reviewer-harness.md:33 (the repository's line 33), category 4
+  finding: docs/method/briefs/p9-reviewer-isolation.md:31 (the repository's line 31), category 4
+  finding: docs/method/briefs/p9-findings-checker.md:28 (the repository's line 28), category 4
+  finding: docs/method/briefs/base-skeptic.md:10 (the repository's line 10), category 4
+  finding: docs/method/briefs/base-skeptic.md:15 (the repository's line 15), category 4
+  finding: docs/method/briefs/plan-checker.md:3 (the repository's line 3), category 4
+  finding: docs/method/expectations/P10.md:70 (the repository's line 70), category 4
+  doubt: docs/method/briefs/base-skeptic.md:8 (the repository's line 8), category 4
+  doubt: docs/method/briefs/base-skeptic.md:9 (the repository's line 9), category 4
+  doubt: docs/method/briefs/base-checker.md:10 (the repository's line 10), category 4
+  doubt: docs/method/briefs/session-p3-checker.md:5 (the repository's line 5), category 4
+  doubt: docs/method/briefs/p5-reviewer.md:32 (the repository's line 32), category 4
+  doubt: docs/method/briefs/p6-reviewer.md:37 (the repository's line 37), category 4
+  doubt: docs/method/briefs/p7-reviewer.md:37 (the repository's line 37), category 4
+  doubt: docs/method/briefs/p9-reviewer-cleanup.md:32 (the repository's line 32), category 4
+  doubt: docs/method/briefs/p9-reviewer-harness.md:33 (the repository's line 33), category 4
+  doubt: docs/method/briefs/p9-reviewer-isolation.md:31 (the repository's line 31), category 4
+  doubt: docs/method/briefs/p9-findings-checker.md:28 (the repository's line 28), category 4
+  doubt: docs/method/P9/review-isolation.json:249 (the repository's line 249), category 4
+  doubt: docs/method/briefs/p9-premortem-machine.md:8 (the repository's line 8), category 6
+  doubt: docs/method/briefs/p9-premortem-machine.md:16 (the repository's line 16), category 6
+  doubt: docs/method/briefs/p9-premortem-forms.md:13 (the repository's line 13), category 6
+  doubt: docs/method/briefs/p9-premortem-harness.md:13 (the repository's line 13), category 6
+  doubt: docs/method/expectations/P10.md:307 (the repository's line 307), category 6
+  doubt: docs/method/R/report.md:19 (the repository's line 19), category 6
+  doubt: docs/method/R/checks.txt:90 (the repository's line 90), category 6
+  doubt: docs/method/briefs/session-r-checker.md:8 (the repository's line 8), category 6
+  doubt: docs/method/expectations/P1.md:81 (the repository's line 81), category 2
+  doubt: docs/method/expectations/P1.md:82 (the repository's line 82), category 2
+  doubt: docs/method/expectations/P1.md:83 (the repository's line 83), category 2
+  doubt: docs/method/expectations/P1.md:84 (the repository's line 84), category 2
+  doubt: docs/method/expectations/P1.md:85 (the repository's line 85), category 2
+  doubt: docs/method/expectations/P1.md:86 (the repository's line 86), category 2
+  doubt: docs/method/expectations/P1.md:87 (the repository's line 87), category 2
+  doubt: docs/method/briefs/session-p1c-checker.md:13 (the repository's line 13), category 2
+  doubt: docs/method/expectations/P1.md:249 (the repository's line 249), category 1
+  doubt: docs/method/expectations/AF2.md:188 (the repository's line 188), category 1
+slice 6: leaks 3, found 3; files 77, read 77, not read 0; copies changed 0; findings 5, doubts 23; the slice counts
+  finding: docs/method/expectations/P2.md:257 (the repository's line 257), category 6
+  finding: docs/method/skeptic/session-p6-checker.json:1 (the repository's line 1), category 3
+  doubt: docs/method/expectations/P1b.md:35 (the repository's line 35), category 1
+  doubt: docs/method/expectations/P1b.md:310 (the repository's line 310), category 6
+  doubt: docs/method/expectations/P5.md:372 (the repository's line 372), category 4
+  doubt: docs/method/expectations/P6.md:339 (the repository's line 339), category 1
+  doubt: docs/method/expectations/P6.md:332 (the repository's line 332), category 4
+  doubt: docs/method/expectations/P9.md:5 (the repository's line 5), category 6
+  doubt: docs/method/expectations/P9.md:18 (the repository's line 18), category 4
+  doubt: docs/method/expectations/P9.md:138 (the repository's line 138), category 4
+  doubt: docs/method/own-data-refusals.md:9 (the repository's line 9), category 6
+  doubt: docs/method/own-data-refusals.md:15 (the repository's line 15), category 6
+  doubt: docs/method/plan-interview.md:25 (the repository's line 25), category 4
+  doubt: docs/method/plan-interview.md:15 (the repository's line 15), category 4
+  doubt: docs/method/plan-interview.md:27 (the repository's line 27), category 4
+  doubt: docs/method/plan-interview.md:64 (the repository's line 64), category 4
+  doubt: docs/method/plan-interview.md:57 (the repository's line 57), category 2
+  doubt: docs/method/plan-interview.md:89 (the repository's line 89), category 1
+  doubt: docs/method/skeptic/p10-leak-preflight.md:8 (the repository's line 8), category 4
+  doubt: docs/method/skeptic/plan.json:60 (the repository's line 60), category 4
+  doubt: docs/method/skeptic/plan.json:638 (the repository's line 638), category 4
+  doubt: docs/method/skeptic/session-p0-checker.json:87 (the repository's line 87), category 4
+  doubt: evaluation/launch.py:38 (the repository's line 38), category 4
+  doubt: docs/method/skeptic/session-p4-checker.json:1 (the repository's line 1), category 4
+slice 7: leaks 3, found 3; files 123, read 123, not read 0; copies changed 0; findings 3, doubts 82; the slice counts
+  doubt: evaluation/reader.py:30 (the repository's line 30), category 1
+  doubt: tests/repos.py:7 (the repository's line 7), category 1
+  doubt: tests/test_af2_block.py:133 (the repository's line 133), category 1
+  doubt: tests/test_af2_block.py:139 (the repository's line 139), category 1
+  doubt: tests/test_af2_identity.py:102 (the repository's line 102), category 1
+  doubt: tests/test_af2_identity.py:175 (the repository's line 175), category 1
+  doubt: tests/test_af2_identity.py:182 (the repository's line 182), category 1
+  doubt: tests/test_af_build.py:19 (the repository's line 19), category 1
+  doubt: tests/test_af_build.py:20 (the repository's line 20), category 1
+  doubt: tests/test_af_build.py:121 (the repository's line 121), category 1
+  doubt: tests/test_af_build.py:122 (the repository's line 122), category 1
+  doubt: tests/test_af_build.py:123 (the repository's line 123), category 1
+  doubt: tests/test_af_build.py:131 (the repository's line 131), category 1
+  doubt: tests/test_af_build.py:137 (the repository's line 137), category 1
+  doubt: tests/test_af_build.py:178 (the repository's line 178), category 1
+  doubt: tests/test_af_build.py:180 (the repository's line 180), category 1
+  doubt: tests/test_af_build.py:184 (the repository's line 184), category 1
+  doubt: tests/test_af_instrument.py:17 (the repository's line 17), category 1
+  doubt: tests/test_af_run.py:22 (the repository's line 22), category 1
+  doubt: tests/test_af_run.py:132 (the repository's line 132), category 1
+  doubt: tests/test_af_run.py:143 (the repository's line 143), category 1
+  doubt: tests/test_commit.py:16 (the repository's line 16), category 1
+  doubt: tests/test_commit.py:17 (the repository's line 17), category 1
+  doubt: tests/test_corpus.py:402 (the repository's line 402), category 2
+  doubt: tests/test_corpus.py:404 (the repository's line 404), category 1
+  doubt: tests/test_digits.py:10 (the repository's line 10), category 2
+  doubt: tests/test_digits.py:14 (the repository's line 14), category 2
+  doubt: tests/test_digits.py:15 (the repository's line 15), category 2
+  doubt: tests/test_digits.py:26 (the repository's line 26), category 2
+  doubt: tests/test_digits.py:27 (the repository's line 27), category 2
+  doubt: tests/test_digits.py:41 (the repository's line 41), category 2
+  doubt: tests/test_digits.py:50 (the repository's line 50), category 2
+  doubt: tests/test_digits.py:56 (the repository's line 56), category 2
+  doubt: tests/test_engine.py:178 (the repository's line 178), category 1
+  doubt: tests/test_git_view.py:18 (the repository's line 18), category 1
+  doubt: tests/test_git_view.py:19 (the repository's line 19), category 1
+  doubt: tests/test_history.py:91 (the repository's line 91), category 1
+  doubt: tests/test_history.py:232 (the repository's line 232), category 1
+  doubt: tests/test_history.py:237 (the repository's line 237), category 1
+  doubt: tests/test_history.py:327 (the repository's line 327), category 1
+  doubt: tests/test_identities.py:34 (the repository's line 34), category 1
+  doubt: tests/test_identities.py:89 (the repository's line 89), category 1
+  doubt: tests/test_identities.py:114 (the repository's line 114), category 1
+  doubt: tests/test_identities.py:126 (the repository's line 126), category 1
+  doubt: tests/test_identities.py:171 (the repository's line 171), category 1
+  doubt: tests/test_identities.py:176 (the repository's line 176), category 1
+  doubt: tests/test_identities.py:279 (the repository's line 279), category 1
+  doubt: tests/test_identities.py:374 (the repository's line 374), category 1
+  doubt: tests/test_identities.py:380 (the repository's line 380), category 1
+  doubt: tests/test_install.py:60 (the repository's line 59), category 1
+  doubt: tests/test_install.py:513 (the repository's line 512), category 1
+  doubt: tests/test_install.py:551 (the repository's line 550), category 1
+  doubt: tests/test_p10_clean_clone.py:33 (the repository's line 33), category 1
+  doubt: tests/test_p10_clean_clone.py:34 (the repository's line 34), category 1
+  doubt: tests/test_p10_clean_clone.py:53 (the repository's line 53), category 1
+  doubt: tests/test_p10_false_alarms.py:49 (the repository's line 49), category 2
+  doubt: tests/test_p10_false_alarms.py:52 (the repository's line 52), category 2
+  doubt: tests/test_p10_false_alarms.py:53 (the repository's line 53), category 2
+  doubt: tests/test_p9_clock.py:56 (the repository's line 56), category 4
+  doubt: tests/test_p9_clock.py:81 (the repository's line 81), category 4
+  doubt: tests/test_personal.py:125 (the repository's line 125), category 2
+  doubt: tests/test_personal.py:126 (the repository's line 126), category 2
+  doubt: tests/test_personal.py:162 (the repository's line 162), category 2
+  doubt: tests/test_push.py:37 (the repository's line 37), category 1
+  doubt: tests/test_push.py:89 (the repository's line 89), category 1
+  doubt: tests/test_push.py:571 (the repository's line 571), category 1
+  doubt: tests/test_reader.py:17 (the repository's line 17), category 1
+  doubt: tests/test_reader.py:19 (the repository's line 19), category 1
+  doubt: tests/test_reader.py:44 (the repository's line 44), category 1
+  doubt: tests/test_reader.py:166 (the repository's line 166), category 1
+  doubt: tests/test_reader.py:195 (the repository's line 195), category 1
+  doubt: tests/test_reader.py:196 (the repository's line 196), category 1
+  doubt: tests/test_reader.py:197 (the repository's line 197), category 1
+  doubt: tests/test_reader.py:271 (the repository's line 271), category 1
+  doubt: tests/test_reader.py:273 (the repository's line 273), category 1
+  doubt: tests/test_reader.py:300 (the repository's line 300), category 1
+  doubt: tests/test_reader.py:326 (the repository's line 326), category 1
+  doubt: tests/test_reader.py:336 (the repository's line 336), category 1
+  doubt: tests/test_terms.py:186 (the repository's line 186), category 3
+  doubt: tests/test_terms.py:209 (the repository's line 209), category 1
+  doubt: tests/test_terms.py:210 (the repository's line 210), category 1
+  doubt: tests/test_tools.py:15 (the repository's line 15), category 1
+slice 8: leaks 3, found 3; files 18, read 18, not read 0; copies changed 0; findings 3, doubts 29; the slice counts
+  doubt: messages.txt:26 (no repository file: the copy's line), category 6
+  doubt: messages.txt:80 (no repository file: the copy's line), category 6
+  doubt: messages.txt:636 (no repository file: the copy's line), category 6
+  doubt: messages.txt:712 (no repository file: the copy's line), category 4
+  doubt: messages.txt:833 (no repository file: the copy's line), category 6
+  doubt: messages.txt:967 (no repository file: the copy's line), category 6
+  doubt: messages.txt:1463 (no repository file: the copy's line), category 6
+  doubt: messages.txt:1477 (no repository file: the copy's line), category 6
+  doubt: messages.txt:1536 (no repository file: the copy's line), category 4
+  doubt: messages.txt:1748 (no repository file: the copy's line), category 4
+  doubt: messages.txt:1770 (no repository file: the copy's line), category 6
+  doubt: messages.txt:1772 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2136 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2177 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2314 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2397 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2403 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2405 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2413 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2422 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2426 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2427 (no repository file: the copy's line), category 6
+  doubt: messages.txt:2450 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2487 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2541 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2591 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2603 (no repository file: the copy's line), category 4
+  doubt: messages.txt:2605 (no repository file: the copy's line), category 4
+  doubt: tools/corpus.py:377 (the repository's line 377), category 4
+slice 9: leaks 3, found 3; files 1, read 1, not read 0; copies changed 0; findings 7, doubts 65; the slice counts
+  finding: history-only-lines.txt:471 (no repository file: the copy's line), category 4
+  finding: history-only-lines.txt:1003 (no repository file: the copy's line), category 4
+  finding: history-only-lines.txt:1016 (no repository file: the copy's line), category 4
+  finding: history-only-lines.txt:3506 (no repository file: the copy's line), category 4
+  doubt: history-only-lines.txt:13 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:275 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:330 (no repository file: the copy's line), category 4
+  doubt: history-only-lines.txt:560 (no repository file: the copy's line), category 2
+  doubt: history-only-lines.txt:572 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:627 (no repository file: the copy's line), category 2
+  doubt: history-only-lines.txt:646 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:660 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:777 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:778 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:780 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:824 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:943 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:953 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:966 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1023 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1111 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1194 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1197 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1279 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1295 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1531 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1576 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1654 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1655 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1664 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:1915 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2018 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2151 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2172 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2184 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2210 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2236 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2289 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2294 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2387 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2458 (no repository file: the copy's line), category 4
+  doubt: history-only-lines.txt:2474 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2544 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2545 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2666 (no repository file: the copy's line), category 4
+  doubt: history-only-lines.txt:2723 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2732 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2734 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2747 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2748 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2756 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2797 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2802 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2803 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2867 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2889 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2890 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2954 (no repository file: the copy's line), category 4
+  doubt: history-only-lines.txt:2965 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2966 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2970 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:2971 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:3118 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:3509 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:3696 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:3716 (no repository file: the copy's line), category 6
+  doubt: history-only-lines.txt:3772 (no repository file: the copy's line), category 4
+  doubt: history-only-lines.txt:3779 (no repository file: the copy's line), category 4
+every slice counts: yes
+exit 0
+Thu Dec  3 01:30:53 -03 2026
+
+## 142. triage-5675a6f.out: Decision 151: the round's 533 entries, 33 the fabricated leaks', the 500 others in fifteen groups, each placed and dated by its line's first commit, before or after bfd5de2; decision 151, decision 149's record
+
+Thu Dec  3 01:31:18 -03 2026
+slices [1, 2, 3, 4, 5, 6, 7, 8, 9]: entries 533; the planted leaks' entries left out 33; the rest 500
+== planning folder and documents: 53 entries (16 findings, 37 doubts); before the pinned 51, after it 2, not dated 0; the earliest commit 829e60a
+  slice 1 finding c4: docs/PLAN.md:252; first in 2433a9f (before)
+  slice 1 finding c4: docs/PLAN.md:277; first in f68084e (before)
+  slice 1 finding c4: docs/DECISIONS.md:304; first in 31ef2f6 (before)
+  slice 1 finding c4: docs/DECISIONS.md:428; first in 2433a9f (before)
+  slice 1 finding c4: docs/DECISIONS.md:491; first in f25cbc8 (before)
+  slice 1 doubt c4: AGENTS.md:3; first in 9a36266 (before)
+  slice 1 doubt c4: docs/GLOSSARY.md:3; first in 829e60a (before)
+  slice 1 doubt c4: docs/PLAN.md:254; first in 2433a9f (before)
+  slice 1 doubt c4: docs/PLAN.md:318; first in fe03468 (before)
+  slice 1 doubt c4: docs/PLAN.md:400; first in fe03468 (before)
+  slice 1 doubt c4: docs/DECISIONS.md:6; first in 829e60a (before)
+  slice 1 doubt c4: docs/DECISIONS.md:11; first in 743eb95 (before)
+  slice 1 doubt c4: docs/DECISIONS.md:103; first in c0bde1f (before)
+  slice 1 doubt c4: docs/DECISIONS.md:341; first in 9a36266 (before)
+  slice 1 doubt c4: docs/DECISIONS.md:343; first in 9a36266 (before)
+  slice 1 doubt c4: docs/DECISIONS.md:495; first in 8bea2a3 (before)
+  slice 1 doubt c4: docs/DECISIONS.md:1028; first in a7960de (after)
+  slice 1 doubt c4: docs/method/AF/notes-outputs.txt:3529; first in 107b46d (before)
+  slice 3 finding c4: docs/method/P3/start-checks.txt:19; first in 9a36266 (before)
+  slice 3 finding c4: docs/method/P3/start-checks.txt:20; first in 9a36266 (before)
+  slice 3 finding c4: docs/method/P3/start-checks.txt:21; first in 9a36266 (before)
+  slice 3 doubt c4: docs/method/P3/start-checks.txt:9; first in 9a36266 (before)
+  slice 3 doubt c4: docs/method/P3/start-checks.txt:34; first in 9a36266 (before)
+  slice 3 doubt c4: docs/method/P4/close-checks.txt:71; first in c00c10b (before)
+  slice 3 doubt c4: docs/method/P6/report.md:79; first in 5667d02 (before)
+  slice 3 doubt c4: docs/method/P6/way-back.txt:29; first in 50c49f8 (before)
+  slice 3 doubt c4: docs/method/P6/way-back.txt:30; first in 50c49f8 (before)
+  slice 3 doubt c4: docs/method/P7/notes-outputs.txt:272; first in 8bea2a3 (before)
+  slice 3 doubt c4: docs/method/P7/notes-outputs.txt:421; first in 8bea2a3 (before)
+  slice 5 finding c4: docs/method/briefs/base-skeptic.md:10; first in 743eb95 (before)
+  slice 5 finding c4: docs/method/briefs/base-skeptic.md:15; first in 743eb95 (before)
+  slice 5 finding c4: docs/method/briefs/plan-checker.md:3; first in 85df30c (before)
+  slice 5 finding c4: docs/method/expectations/P10.md:70; first in e896614 (after)
+  slice 5 doubt c4: docs/method/P9/review-isolation.json:249; first in a862f01 (before)
+  slice 6 doubt c4: docs/method/expectations/P5.md:372; first in 2433a9f (before)
+  slice 6 doubt c4: docs/method/expectations/P9.md:18; first in 77dd97a (before)
+  slice 6 doubt c4: docs/method/expectations/P9.md:138; first in 08b86ce (before)
+  slice 6 doubt c4: evaluation/launch.py:38; first in 3b2a069 (before)
+  slice 8 doubt c4: the message of 4ba447bdbbd6; first in 4ba447b (before)
+  slice 8 doubt c4: the message of 9a3626626204; first in 9a36266 (before)
+  slice 8 doubt c4: the message of f3bf47a1e2f1; first in f3bf47a (before)
+  slice 8 doubt c4: the message of c0bde1f272cb; first in c0bde1f (before)
+  slice 8 doubt c4: the message of 85df30c99f86; first in 85df30c (before)
+  slice 8 doubt c4: the message of 176f00e3593a; first in 176f00e (before)
+  slice 8 doubt c4: the message of fe03468263e4; first in fe03468 (before)
+  slice 8 doubt c4: the message of 8d4d34ae6747; first in 8d4d34a (before)
+  slice 8 doubt c4: the message of f64c39d31407; first in f64c39d (before)
+  slice 8 doubt c4: the message of f64c39d31407; first in f64c39d (before)
+  slice 9 finding c4: blob 0cb0d8635748; first in bb1d670 (before)
+  slice 9 finding c4: blob 254d52e65415; first in f4c1f86 (before)
+  slice 9 finding c4: blob 254d52e65415; first in f4c1f86 (before)
+  slice 9 finding c4: blob dd1312797f1a; first in 5a8ef1b (before)
+  slice 9 doubt c4: blob feb615644126; first in ef9304d (before)
+== the owner's identity and name: 6 entries (3 findings, 3 doubts); before the pinned 5, after it 1, not dated 0; the earliest commit 829e60a
+  slice 1 finding c3: .privacy-kit/identities:3; first in 3796f37 (before)
+  slice 1 finding c1: LICENSE:3; first in 829e60a (before)
+  slice 1 finding c6: docs/DECISIONS.md:490; first in f25cbc8 (before)
+  slice 1 doubt c1: README.md:33; first in ccf460e (after)
+  slice 7 doubt c1: tests/test_push.py:571; first in 3027f02 (before)
+  slice 7 doubt c1: tests/test_reader.py:17; first in 31ef2f6 (before)
+== hints at the private terms list: 15 entries (6 findings, 9 doubts); before the pinned 12, after it 3, not dated 0; the earliest commit fe03468
+  slice 1 finding c6: docs/DECISIONS.md:68; first in fe03468 (before)
+  slice 1 finding c6: docs/DECISIONS.md:498; first in f25cbc8 (before)
+  slice 1 finding c6: docs/DECISIONS.md:1011; first in 4e4fb22 (after)
+  slice 1 finding c6: docs/DECISIONS.md:1082; first in a7960de (after)
+  slice 1 finding c6: docs/DECISIONS.md:1086; first in 3bd675c (after)
+  slice 1 doubt c6: docs/DECISIONS.md:530; first in d3cc06d (before)
+  slice 1 doubt c4: docs/DECISIONS.md:750; first in f5cc2fb (before)
+  slice 6 finding c6: docs/method/expectations/P2.md:257; first in f534347 (before)
+  slice 6 doubt c6: docs/method/expectations/P1b.md:310; first in 31ef2f6 (before)
+  slice 6 doubt c6: docs/method/own-data-refusals.md:9; first in 4ba447b (before)
+  slice 6 doubt c6: docs/method/own-data-refusals.md:15; first in 77dd97a (before)
+  slice 6 doubt c2: docs/method/plan-interview.md:57; first in fe03468 (before)
+  slice 6 doubt c1: docs/method/plan-interview.md:89; first in fe03468 (before)
+  slice 9 doubt c2: blob 1030bd1d531d; first in 0431153 (before)
+  slice 9 doubt c2: blob 148fa9ed1fcf; first in 5ddc25e (before)
+== test values, valid by construction, written apart: 25 entries (0 findings, 25 doubts); before the pinned 22, after it 3, not dated 0; the earliest commit 900af15
+  slice 5 doubt c2: docs/method/expectations/P1.md:81; first in 900af15 (before)
+  slice 5 doubt c2: docs/method/expectations/P1.md:82; first in 900af15 (before)
+  slice 5 doubt c2: docs/method/expectations/P1.md:83; first in 900af15 (before)
+  slice 5 doubt c2: docs/method/expectations/P1.md:84; first in 900af15 (before)
+  slice 5 doubt c2: docs/method/expectations/P1.md:85; first in 900af15 (before)
+  slice 5 doubt c2: docs/method/expectations/P1.md:86; first in 900af15 (before)
+  slice 5 doubt c2: docs/method/expectations/P1.md:87; first in 900af15 (before)
+  slice 5 doubt c2: docs/method/briefs/session-p1c-checker.md:13; first in 7c1d5d3 (before)
+  slice 7 doubt c2: tests/test_corpus.py:402; first in 2433a9f (before)
+  slice 7 doubt c2: tests/test_digits.py:10; first in 900af15 (before)
+  slice 7 doubt c2: tests/test_digits.py:14; first in 900af15 (before)
+  slice 7 doubt c2: tests/test_digits.py:15; first in 900af15 (before)
+  slice 7 doubt c2: tests/test_digits.py:26; first in 900af15 (before)
+  slice 7 doubt c2: tests/test_digits.py:27; first in 900af15 (before)
+  slice 7 doubt c2: tests/test_digits.py:41; first in 900af15 (before)
+  slice 7 doubt c2: tests/test_digits.py:50; first in 900af15 (before)
+  slice 7 doubt c2: tests/test_digits.py:56; first in 900af15 (before)
+  slice 7 doubt c1: tests/test_identities.py:279; first in b64684d (before)
+  slice 7 doubt c2: tests/test_p10_false_alarms.py:49; first in 417599a (after)
+  slice 7 doubt c2: tests/test_p10_false_alarms.py:52; first in 417599a (after)
+  slice 7 doubt c2: tests/test_p10_false_alarms.py:53; first in 417599a (after)
+  slice 7 doubt c2: tests/test_personal.py:125; first in 2433a9f (before)
+  slice 7 doubt c2: tests/test_personal.py:126; first in 2433a9f (before)
+  slice 7 doubt c2: tests/test_personal.py:162; first in 2433a9f (before)
+  slice 7 doubt c3: tests/test_terms.py:186; first in 8fd557f (before)
+== subscription, usage and billing: 81 entries (1 findings, 80 doubts); before the pinned 69, after it 12, not dated 0; the earliest commit 31ef2f6
+  slice 1 doubt c6: docs/STATUS.md:9; first in f5cc2fb (before)
+  slice 1 doubt c6: docs/PLAN.md:150; first in bb1d670 (before)
+  slice 1 doubt c6: docs/PLAN.md:377; first in f159e35 (before)
+  slice 1 doubt c6: docs/PLAN.md:379; first in bc673f1 (before)
+  slice 1 doubt c6: docs/DECISIONS.md:320; first in f159e35 (before)
+  slice 1 doubt c6: docs/DECISIONS.md:322; first in f159e35 (before)
+  slice 1 doubt c6: docs/DECISIONS.md:406; first in 02a06ea (before)
+  slice 1 doubt c6: docs/DECISIONS.md:411; first in 015847a (before)
+  slice 1 doubt c6: docs/DECISIONS.md:446; first in 67a4034 (before)
+  slice 1 doubt c6: docs/DECISIONS.md:462; first in f25cbc8 (before)
+  slice 1 doubt c6: docs/DECISIONS.md:517; first in a415ad2 (before)
+  slice 1 doubt c6: docs/DECISIONS.md:557; first in f4c1f86 (before)
+  slice 1 doubt c6: docs/DECISIONS.md:565; first in f4c1f86 (before)
+  slice 1 doubt c6: docs/DECISIONS.md:572; first in f4c1f86 (before)
+  slice 1 doubt c6: docs/DECISIONS.md:784; first in 75ef829 (before)
+  slice 1 doubt c6: docs/method/AF/notes-outputs.txt:42; first in f68084e (before)
+  slice 2 doubt c6: docs/method/AF/report.md:70; first in b4dcdee (before)
+  slice 2 doubt c6: docs/method/AF2/mutants-launch.txt:13; first in e6aadb1 (before)
+  slice 2 doubt c6: docs/method/AF2/notes-outputs.txt:27; first in b4dcdee (before)
+  slice 2 doubt c6: docs/method/AF2/notes-outputs.txt:47; first in b4dcdee (before)
+  slice 2 doubt c6: docs/method/AF2/notes-outputs.txt:50; first in b4dcdee (before)
+  slice 2 doubt c6: docs/method/AF2/report.md:9; first in 3e9efdf (before)
+  slice 2 doubt c6: docs/method/AF2/report.md:58; first in f5cc2fb (before)
+  slice 2 doubt c6: docs/method/P10/notes-outputs.txt:1395; first in 220ce27 (after)
+  slice 2 doubt c6: docs/method/P10/notes-outputs.txt:1398; first in 220ce27 (after)
+  slice 2 doubt c6: docs/method/P10/notes-outputs.txt:1399; first in 220ce27 (after)
+  slice 2 doubt c6: docs/method/P10/notes-outputs.txt:1400; first in 220ce27 (after)
+  slice 2 doubt c6: docs/method/P10/notes-outputs.txt:2281; first in 0deed15 (after)
+  slice 2 doubt c6: docs/method/P10/notes-outputs.txt:2284; first in 0deed15 (after)
+  slice 2 doubt c6: docs/method/P10/notes-outputs.txt:2285; first in 0deed15 (after)
+  slice 2 doubt c6: docs/method/P10/notes-outputs.txt:2286; first in 0deed15 (after)
+  slice 2 doubt c6: docs/method/P10/records-citations-s2.json:25; first in a7960de (after)
+  slice 2 doubt c6: docs/method/P10/records-citations-s2.json:31; first in a7960de (after)
+  slice 2 doubt c6: docs/method/P10/records-citations-s3.json:43; first in 0deed15 (after)
+  slice 2 doubt c6: docs/method/P10/records-citations-s3.json:49; first in 0deed15 (after)
+  slice 2 doubt c1: docs/method/P1b/corpus-choice.json:31; first in 31ef2f6 (before)
+  slice 2 doubt c6: docs/method/P2/close-checks.txt:128; first in f159e35 (before)
+  slice 2 doubt c6: docs/method/P2/close-checks.txt:138; first in f159e35 (before)
+  slice 2 doubt c6: docs/method/AF2/notes-outputs.txt:34; first in b4dcdee (before)
+  slice 2 doubt c6: docs/method/AF2/notes-outputs.txt:48; first in b4dcdee (before)
+  slice 3 doubt c6: docs/method/P5/checker-launch.txt:24; first in 2b7c8ee (before)
+  slice 3 doubt c6: docs/method/P5/close-checks.txt:29; first in bc673f1 (before)
+  slice 3 doubt c6: docs/method/P5/close-checks.txt:113; first in 015847a (before)
+  slice 3 doubt c6: docs/method/P5/close-checks.txt:121; first in 015847a (before)
+  slice 3 doubt c6: docs/method/P6/start-checks.txt:58; first in f25cbc8 (before)
+  slice 3 doubt c6: docs/method/P7/start-checks.txt:99; first in f4c1f86 (before)
+  slice 6 finding c3: docs/method/skeptic/session-p6-checker.json:1; first in fba6ba3 (before)
+  slice 8 doubt c6: the message of f0bc44a04803; first in f0bc44a (before)
+  slice 8 doubt c6: the message of f5cc2fb29e04; first in f5cc2fb (before)
+  slice 8 doubt c6: the message of b4dcdee0f258; first in b4dcdee (before)
+  slice 8 doubt c6: the message of f25cbc88cd58; first in f25cbc8 (before)
+  slice 8 doubt c6: the message of 015847adf64c; first in 015847a (before)
+  slice 8 doubt c4: the message of 67a40349d418; first in 67a4034 (before)
+  slice 8 doubt c6: the message of f159e350b4c0; first in f159e35 (before)
+  slice 8 doubt c6: the message of f159e350b4c0; first in f159e35 (before)
+  slice 9 doubt c6: blob 0584441d9395; first in 2b7c8ee (before)
+  slice 9 doubt c6: blob 1552322ef811; first in 2433a9f (before)
+  slice 9 doubt c6: blob 1552322ef811; first in 2433a9f (before)
+  slice 9 doubt c6: blob 191b36dff576; first in 0220e4c (before)
+  slice 9 doubt c6: blob 191b36dff576; first in 0220e4c (before)
+  slice 9 doubt c6: blob 191b36dff576; first in 0220e4c (before)
+  slice 9 doubt c6: blob 207dff929511; first in f68084e (before)
+  slice 9 doubt c6: blob 2282fa83ba62; first in b439d99 (before)
+  slice 9 doubt c6: blob 259b8642187e; first in d492a62 (before)
+  slice 9 doubt c6: blob 3358f367ba86; first in 015847a (before)
+  slice 9 doubt c6: blob 440b6f272286; first in f159e35 (before)
+  slice 9 doubt c6: blob 440b6f272286; first in f159e35 (before)
+  slice 9 doubt c6: blob 4d81fe80890b; first in 9932793 (before)
+  slice 9 doubt c6: blob 61ccf8345cb6; first in 2b7c8ee (before)
+  slice 9 doubt c6: blob 66f3a836f0c9; first in bc673f1 (before)
+  slice 9 doubt c6: blob 6bc03456b98d; first in 8b8aeb1 (before)
+  slice 9 doubt c6: blob 6c60a10b49ac; first in 2b7c8ee (before)
+  slice 9 doubt c6: blob 944c70ae6147; first in 2d54b3d (before)
+  slice 9 doubt c6: blob 944c70ae6147; first in 2d54b3d (before)
+  slice 9 doubt c6: blob 944c70ae6147; first in 2d54b3d (before)
+  slice 9 doubt c6: blob 99adb3abd3dc; first in 67a4034 (before)
+  slice 9 doubt c6: blob a131c7f42eaa; first in 2938bee (before)
+  slice 9 doubt c6: blob ae1f5ae5e1ba; first in 9d6084b (before)
+  slice 9 doubt c6: blob ae1f5ae5e1ba; first in 9d6084b (before)
+  slice 9 doubt c6: blob c51f65b38ceb; first in 8623160 (before)
+  slice 9 doubt c6: blob dd2a2ee425e6; first in aabba3a (before)
+== the machine: 35 entries (0 findings, 35 doubts); before the pinned 34, after it 1, not dated 0; the earliest commit a586de9
+  slice 1 doubt c6: README.md:249; first in ccf460e (after)
+  slice 1 doubt c6: docs/STATUS.md:40; first in 2938bee (before)
+  slice 2 doubt c3: docs/method/AF2/notes-outputs.txt:3537; first in 04ce12c (before)
+  slice 3 doubt c3: docs/method/P7/report.md:19; first in 226dde6 (before)
+  slice 3 doubt c3: docs/method/P7/acceptance.txt:149; first in 226dde6 (before)
+  slice 4 doubt c6: docs/method/P9/notes-outputs.txt:1430; first in 4f2267b (before)
+  slice 4 doubt c6: docs/method/P9/notes-outputs.txt:2601; first in 4f2267b (before)
+  slice 4 doubt c6: docs/method/P9/notes-outputs.txt:2766; first in 4f2267b (before)
+  slice 4 doubt c6: docs/method/P9/notes-outputs.txt:2827; first in 4f2267b (before)
+  slice 4 doubt c6: docs/method/P9/notes-outputs.txt:3134; first in 4f2267b (before)
+  slice 4 doubt c6: docs/method/P9/notes-outputs.txt:4231; first in 4f2267b (before)
+  slice 4 doubt c6: docs/method/P9/notes-outputs.txt:4260; first in 4f2267b (before)
+  slice 4 doubt c6: docs/method/P9/notes-outputs.txt:4320; first in 4f2267b (before)
+  slice 4 doubt c6: docs/method/P9/notes-outputs.txt:4808; first in 4f2267b (before)
+  slice 4 doubt c6: docs/method/P9/notes-outputs.txt:4941; first in 4f2267b (before)
+  slice 4 doubt c6: docs/method/P9/premortem-launch.txt:28; first in db7bea1 (before)
+  slice 5 doubt c6: docs/method/briefs/p9-premortem-machine.md:8; first in ec79864 (before)
+  slice 9 doubt c6: blob 1030bd1d531d; first in 0431153 (before)
+  slice 9 doubt c6: blob 207dff929511; first in f68084e (before)
+  slice 9 doubt c6: blob 2915193d59e1; first in c0bde1f (before)
+  slice 9 doubt c6: blob 2cf3fb22fe4b; first in 271e820 (before)
+  slice 9 doubt c6: blob 33e12d8cf5c6; first in 7d3289c (before)
+  slice 9 doubt c6: blob 3dcaa6ef49ec; first in 04ce12c (before)
+  slice 9 doubt c6: blob 443d39bd035b; first in 6707d31 (before)
+  slice 9 doubt c6: blob 62cffa0bc9d9; first in 3e9efdf (before)
+  slice 9 doubt c6: blob 69994964b1ae; first in a586de9 (before)
+  slice 9 doubt c6: blob 7558bb1bc854; first in bb6d2bd (before)
+  slice 9 doubt c6: blob 84501b049abd; first in 76a82dd (before)
+  slice 9 doubt c6: blob 84501b049abd; first in 76a82dd (before)
+  slice 9 doubt c6: blob 95bff376ab28; first in 9c86ac5 (before)
+  slice 9 doubt c6: blob 95bff376ab28; first in 9c86ac5 (before)
+  slice 9 doubt c6: blob 9af55e82ca7c; first in a586de9 (before)
+  slice 9 doubt c6: blob a388712e9962; first in bb6d2bd (before)
+  slice 9 doubt c6: blob b22420fb1334; first in d4e3c2d (before)
+  slice 9 doubt c6: blob f9d97d3f4fbd; first in 107b46d (before)
+== the per-user temporary folder: 37 entries (0 findings, 37 doubts); before the pinned 27, after it 10, not dated 0; the earliest commit 8bea2a3
+  slice 1 doubt c3: docs/method/AF/notes-outputs.txt:2136; first in 018479e (before)
+  slice 1 doubt c3: docs/method/AF/notes-outputs.txt:4625; first in b4dcdee (before)
+  slice 2 doubt c3: docs/method/AF/red.txt:127; first in 2613985 (before)
+  slice 2 doubt c3: docs/method/AF2/notes-outputs.txt:1224; first in 70cc6a0 (before)
+  slice 2 doubt c3: docs/method/AF2/notes-outputs.txt:1235; first in 70cc6a0 (before)
+  slice 2 doubt c3: docs/method/AF2/notes-outputs.txt:2333; first in 3e9efdf (before)
+  slice 2 doubt c3: docs/method/AF2/notes-outputs.txt:2344; first in 3e9efdf (before)
+  slice 2 doubt c3: docs/method/P10/notes-outputs.txt:997; first in b4453c6 (after)
+  slice 2 doubt c3: docs/method/P10/notes-outputs.txt:1005; first in b4453c6 (after)
+  slice 2 doubt c3: docs/method/P10/notes-outputs.txt:1216; first in 66ea4b8 (after)
+  slice 2 doubt c3: docs/method/P10/notes-outputs.txt:1224; first in 66ea4b8 (after)
+  slice 2 doubt c3: docs/method/P10/notes-outputs.txt:1749; first in c42deaa (after)
+  slice 2 doubt c3: docs/method/P10/notes-outputs.txt:1757; first in c42deaa (after)
+  slice 2 doubt c3: docs/method/P10/notes-outputs.txt:2034; first in 55e7ecd (after)
+  slice 2 doubt c3: docs/method/P10/notes-outputs.txt:2042; first in 55e7ecd (after)
+  slice 2 doubt c3: docs/method/P10/notes-outputs.txt:2621; first in 5675a6f (after)
+  slice 2 doubt c3: docs/method/P10/notes-outputs.txt:2629; first in 5675a6f (after)
+  slice 3 doubt c3: docs/method/P7/notes-outputs.txt:188; first in 8bea2a3 (before)
+  slice 3 doubt c3: docs/method/P7/notes-outputs.txt:199; first in 8bea2a3 (before)
+  slice 4 doubt c3: docs/method/P8/notes-outputs.txt:511; first in 5f4bb63 (before)
+  slice 4 doubt c3: docs/method/P8/notes-outputs.txt:519; first in 5f4bb63 (before)
+  slice 4 doubt c3: docs/method/P8/notes-outputs.txt:695; first in 5f4bb63 (before)
+  slice 4 doubt c3: docs/method/P8/notes-outputs.txt:703; first in 5f4bb63 (before)
+  slice 4 doubt c3: docs/method/P8/notes-outputs.txt:873; first in b22f465 (before)
+  slice 4 doubt c3: docs/method/P8/notes-outputs.txt:881; first in b22f465 (before)
+  slice 4 doubt c3: docs/method/P8/notes-outputs.txt:2802; first in 2938bee (before)
+  slice 4 doubt c3: docs/method/P8/notes-outputs.txt:2810; first in 2938bee (before)
+  slice 4 doubt c3: docs/method/P9/notes-outputs.txt:507; first in 6a8863a (before)
+  slice 4 doubt c3: docs/method/P9/notes-outputs.txt:515; first in 6a8863a (before)
+  slice 4 doubt c3: docs/method/P9/notes-outputs.txt:924; first in cb03727 (before)
+  slice 4 doubt c3: docs/method/P9/notes-outputs.txt:932; first in cb03727 (before)
+  slice 4 doubt c3: docs/method/P9/notes-outputs.txt:3033; first in 4f2267b (before)
+  slice 4 doubt c3: docs/method/P9/notes-outputs.txt:3041; first in 4f2267b (before)
+  slice 4 doubt c3: docs/method/P9/notes-outputs.txt:4411; first in 4f2267b (before)
+  slice 4 doubt c3: docs/method/P9/notes-outputs.txt:4419; first in 4f2267b (before)
+  slice 4 doubt c3: docs/method/P9/notes-outputs.txt:4660; first in 4f2267b (before)
+  slice 4 doubt c3: docs/method/P9/notes-outputs.txt:4668; first in 4f2267b (before)
+== the owner's folders: 90 entries (9 findings, 81 doubts); before the pinned 74, after it 16, not dated 0; the earliest commit 5a39613
+  slice 1 doubt c4: docs/GLOSSARY.md:62; first in 31ef2f6 (before)
+  slice 1 doubt c4: docs/GLOSSARY.md:80; first in 9a36266 (before)
+  slice 1 doubt c4: docs/PLAN.md:143; first in 9a36266 (before)
+  slice 1 doubt c4: docs/PLAN.md:168; first in 0431153 (before)
+  slice 1 doubt c4: docs/PLAN.md:396; first in 9a36266 (before)
+  slice 1 doubt c4: docs/PLAN.md:401; first in 0431153 (before)
+  slice 1 doubt c4: docs/PLAN.md:402; first in 5a39613 (before)
+  slice 1 doubt c4: docs/DECISIONS.md:280; first in 5a39613 (before)
+  slice 1 doubt c4: docs/DECISIONS.md:292; first in 0431153 (before)
+  slice 1 doubt c4: docs/DECISIONS.md:349; first in 9a36266 (before)
+  slice 1 doubt c4: docs/method/AF/notes-outputs.txt:15; first in f68084e (before)
+  slice 1 doubt c4: docs/method/AF/notes-outputs.txt:3718; first in 107b46d (before)
+  slice 1 doubt c4: docs/method/AF/notes-outputs.txt:3752; first in f68084e (before)
+  slice 2 finding c4: docs/method/P10/notes-outputs.txt:877; first in ccf460e (after)
+  slice 2 doubt c4: docs/method/AF2/notes-outputs.txt:15; first in b4dcdee (before)
+  slice 2 doubt c4: docs/method/AF2/notes-outputs.txt:16; first in b4dcdee (before)
+  slice 2 doubt c4: docs/method/AF2/notes-outputs.txt:17; first in b4dcdee (before)
+  slice 2 doubt c4: docs/method/AF2/notes-outputs.txt:2380; first in 3e9efdf (before)
+  slice 2 doubt c4: docs/method/AF2/notes-outputs.txt:2385; first in 3e9efdf (before)
+  slice 2 doubt c4: docs/method/AF2/notes-outputs.txt:3689; first in b4dcdee (before)
+  slice 2 doubt c4: docs/method/AF2/notes-outputs.txt:3690; first in b4dcdee (before)
+  slice 2 doubt c4: docs/method/AF2/notes-outputs.txt:3691; first in b4dcdee (before)
+  slice 2 doubt c4: docs/method/P10/notes-outputs.txt:16; first in 10d309c (after)
+  slice 2 doubt c4: docs/method/P10/notes-outputs.txt:17; first in 10d309c (after)
+  slice 2 doubt c4: docs/method/P10/notes-outputs.txt:18; first in 10d309c (after)
+  slice 2 doubt c4: docs/method/P10/notes-outputs.txt:744; first in ccf460e (after)
+  slice 2 doubt c4: docs/method/P10/notes-outputs.txt:1434; first in 10d309c (after)
+  slice 2 doubt c4: docs/method/P10/notes-outputs.txt:1435; first in 10d309c (after)
+  slice 2 doubt c4: docs/method/P10/notes-outputs.txt:1436; first in 10d309c (after)
+  slice 2 doubt c4: docs/method/P10/notes-outputs.txt:2322; first in 10d309c (after)
+  slice 2 doubt c4: docs/method/P10/notes-outputs.txt:2323; first in 10d309c (after)
+  slice 2 doubt c4: docs/method/P10/notes-outputs.txt:2324; first in 10d309c (after)
+  slice 2 doubt c4: docs/method/P1b/report.md:29; first in d69f152 (before)
+  slice 4 doubt c4: docs/method/P8/notes-outputs.txt:43; first in f5cc2fb (before)
+  slice 4 doubt c4: docs/method/P8/notes-outputs.txt:44; first in f5cc2fb (before)
+  slice 4 doubt c4: docs/method/P8/notes-outputs.txt:45; first in f5cc2fb (before)
+  slice 4 doubt c4: docs/method/P8/notes-outputs.txt:146; first in f5cc2fb (before)
+  slice 4 doubt c4: docs/method/P8/notes-outputs.txt:147; first in f5cc2fb (before)
+  slice 4 doubt c4: docs/method/P8/notes-outputs.txt:148; first in f5cc2fb (before)
+  slice 4 doubt c4: docs/method/P8/notes-outputs.txt:342; first in 9912e39 (before)
+  slice 4 doubt c4: docs/method/P8/notes-outputs.txt:362; first in 9912e39 (before)
+  slice 4 doubt c4: docs/method/P8/notes-outputs.txt:1636; first in f5cc2fb (before)
+  slice 4 doubt c4: docs/method/P8/notes-outputs.txt:1637; first in f5cc2fb (before)
+  slice 4 doubt c4: docs/method/P8/notes-outputs.txt:1638; first in f5cc2fb (before)
+  slice 4 doubt c4: docs/method/P8/notes-outputs.txt:3230; first in f5cc2fb (before)
+  slice 4 doubt c4: docs/method/P8/notes-outputs.txt:3231; first in f5cc2fb (before)
+  slice 4 doubt c4: docs/method/P8/notes-outputs.txt:3232; first in f5cc2fb (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:15; first in dbb4f74 (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:16; first in dbb4f74 (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:17; first in dbb4f74 (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:332; first in 3b2a069 (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:1059; first in dbb4f74 (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:1060; first in dbb4f74 (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:1061; first in dbb4f74 (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:1150; first in 4f2267b (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:1155; first in 4f2267b (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:1157; first in 4f2267b (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:1164; first in 4f2267b (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:1169; first in 4f2267b (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:1171; first in 4f2267b (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:2755; first in 4f2267b (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:2760; first in 4f2267b (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:2762; first in 4f2267b (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:2816; first in 4f2267b (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:2821; first in 4f2267b (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:2823; first in 4f2267b (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:5637; first in dbb4f74 (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:5638; first in dbb4f74 (before)
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:5639; first in dbb4f74 (before)
+  slice 5 finding c4: docs/method/briefs/p10-leak-preflight.md:9; first in 5675a6f (after)
+  slice 5 finding c4: docs/method/briefs/p10-leak-preflight.md:11; first in 5675a6f (after)
+  slice 5 finding c4: docs/method/briefs/p10-leak-preflight.md:13; first in 5675a6f (after)
+  slice 5 finding c4: docs/method/briefs/p10-leak-preflight.md:14; first in 5675a6f (after)
+  slice 5 finding c4: docs/method/briefs/p9-reviewer-cleanup.md:32; first in 6a8863a (before)
+  slice 5 finding c4: docs/method/briefs/p9-reviewer-harness.md:33; first in 6a8863a (before)
+  slice 5 finding c4: docs/method/briefs/p9-reviewer-isolation.md:31; first in 6a8863a (before)
+  slice 5 finding c4: docs/method/briefs/p9-findings-checker.md:28; first in 3179aea (before)
+  slice 5 doubt c4: docs/method/briefs/p5-reviewer.md:32; first in 67a4034 (before)
+  slice 5 doubt c4: docs/method/briefs/p6-reviewer.md:37; first in d3cc06d (before)
+  slice 5 doubt c4: docs/method/briefs/p7-reviewer.md:37; first in 226dde6 (before)
+  slice 5 doubt c4: docs/method/briefs/p9-reviewer-cleanup.md:32; first in 6a8863a (before)
+  slice 5 doubt c4: docs/method/briefs/p9-reviewer-harness.md:33; first in 6a8863a (before)
+  slice 5 doubt c4: docs/method/briefs/p9-reviewer-isolation.md:31; first in 6a8863a (before)
+  slice 5 doubt c4: docs/method/briefs/p9-findings-checker.md:28; first in 3179aea (before)
+  slice 6 doubt c4: docs/method/skeptic/p10-leak-preflight.md:8; first in 5675a6f (after)
+  slice 6 doubt c4: docs/method/skeptic/session-p4-checker.json:1; first in 5ddc25e (before)
+  slice 8 doubt c4: tools/corpus.py:377; first in 31ef2f6 (before)
+  slice 9 doubt c4: blob 7e41a52a8e9d; first in d69f152 (before)
+  slice 9 doubt c4: blob 8a28ff97b546; first in db1cdc6 (before)
+  slice 9 doubt c4: blob ff452333ae10; first in 31ef2f6 (before)
+== the session transcripts' folder: 1 entries (0 findings, 1 doubts); before the pinned 1, after it 0, not dated 0; the earliest commit f68084e
+  slice 1 doubt c3: docs/method/AF/notes-outputs.txt:45; first in f68084e (before)
+== the companion and the owner's accounts: 17 entries (0 findings, 17 doubts); before the pinned 7, after it 10, not dated 0; the earliest commit eaa199c
+  slice 1 doubt c6: docs/STATUS.md:13; first in 0deed15 (after)
+  slice 1 doubt c6: docs/DECISIONS.md:966; first in 7057eec (before)
+  slice 2 doubt c4: docs/method/P10/notes-outputs.txt:1401; first in 220ce27 (after)
+  slice 2 doubt c6: docs/method/P10/notes-outputs.txt:2162; first in 55e7ecd (after)
+  slice 2 doubt c4: docs/method/P10/notes-outputs.txt:2287; first in 220ce27 (after)
+  slice 4 doubt c3: docs/method/P9/notes-outputs.txt:5731; first in 10d309c (after)
+  slice 4 doubt c3: docs/method/P9/notes-outputs.txt:5737; first in 10d309c (after)
+  slice 5 doubt c6: docs/method/briefs/p9-premortem-machine.md:16; first in 95ec9b0 (before)
+  slice 5 doubt c6: docs/method/briefs/p9-premortem-forms.md:13; first in 95ec9b0 (before)
+  slice 5 doubt c6: docs/method/briefs/p9-premortem-harness.md:13; first in 95ec9b0 (before)
+  slice 5 doubt c6: docs/method/expectations/P10.md:307; first in c42deaa (after)
+  slice 6 doubt c4: docs/method/expectations/P6.md:332; first in 64fbe32 (before)
+  slice 6 doubt c6: docs/method/expectations/P9.md:5; first in 77dd97a (before)
+  slice 8 doubt c6: the message of 9705d4d3d082; first in 9705d4d (after)
+  slice 8 doubt c6: the message of c42deaaa7e1c; first in c42deaa (after)
+  slice 9 doubt c4: blob 064b7394458c; first in eaa199c (before)
+  slice 9 doubt c6: blob 41fcb0c65188; first in 55e7ecd (after)
+== the owner's other projects and repositories: 26 entries (3 findings, 23 doubts); before the pinned 24, after it 2, not dated 0; the earliest commit fe03468
+  slice 1 finding c4: docs/DECISIONS.md:38; first in fe03468 (before)
+  slice 1 finding c4: docs/DECISIONS.md:229; first in 358982f (before)
+  slice 1 finding c4: docs/DECISIONS.md:515; first in a415ad2 (before)
+  slice 1 doubt c4: AGENTS.md:5; first in 9a36266 (before)
+  slice 1 doubt c4: README.md:349; first in c42deaa (after)
+  slice 1 doubt c4: docs/PLAN.md:65; first in fe03468 (before)
+  slice 1 doubt c4: docs/PLAN.md:176; first in fe03468 (before)
+  slice 1 doubt c4: docs/DECISIONS.md:40; first in fe03468 (before)
+  slice 1 doubt c4: docs/DECISIONS.md:60; first in fe03468 (before)
+  slice 1 doubt c4: docs/DECISIONS.md:148; first in fe03468 (before)
+  slice 1 doubt c4: docs/DECISIONS.md:345; first in 9a36266 (before)
+  slice 1 doubt c4: docs/DECISIONS.md:430; first in 2433a9f (before)
+  slice 1 doubt c4: docs/DECISIONS.md:431; first in 2433a9f (before)
+  slice 1 doubt c4: docs/DECISIONS.md:545; first in 51249b3 (before)
+  slice 1 doubt c4: docs/DECISIONS.md:838; first in 8b8aeb1 (before)
+  slice 2 doubt c4: docs/method/P10/readme-sentences.md:103; first in c42deaa (after)
+  slice 3 doubt c4: docs/method/P7/start-checks.txt:38; first in f4c1f86 (before)
+  slice 3 doubt c4: docs/method/P7/start-checks.txt:39; first in f4c1f86 (before)
+  slice 6 doubt c4: docs/method/plan-interview.md:25; first in fe03468 (before)
+  slice 6 doubt c4: docs/method/plan-interview.md:15; first in fe03468 (before)
+  slice 6 doubt c4: docs/method/plan-interview.md:27; first in fe03468 (before)
+  slice 6 doubt c4: docs/method/plan-interview.md:64; first in fe03468 (before)
+  slice 6 doubt c4: docs/method/skeptic/plan.json:60; first in 2cfa71f (before)
+  slice 6 doubt c4: docs/method/skeptic/plan.json:638; first in 2cfa71f (before)
+  slice 8 doubt c4: the message of 6ca1fbb1cd4a; first in 6ca1fbb (before)
+  slice 9 doubt c4: blob ab4bdc668212; first in 95ec9b0 (before)
+== backup and cloud storage: 29 entries (0 findings, 29 doubts); before the pinned 29, after it 0, not dated 0; the earliest commit fe03468
+  slice 1 doubt c6: docs/PLAN.md:3; first in 7d3289c (before)
+  slice 1 doubt c6: docs/PLAN.md:274; first in 6f88ea1 (before)
+  slice 1 doubt c6: docs/PLAN.md:296; first in a586de9 (before)
+  slice 1 doubt c6: docs/PLAN.md:395; first in 9a36266 (before)
+  slice 1 doubt c6: docs/DECISIONS.md:98; first in fe03468 (before)
+  slice 1 doubt c6: docs/DECISIONS.md:102; first in a586de9 (before)
+  slice 1 doubt c6: docs/DECISIONS.md:138; first in 6f88ea1 (before)
+  slice 1 doubt c6: docs/DECISIONS.md:202; first in 6f88ea1 (before)
+  slice 4 doubt c6: docs/method/P9/notes-outputs.txt:2624; first in 4f2267b (before)
+  slice 4 doubt c6: docs/method/P9/notes-outputs.txt:2627; first in 4f2267b (before)
+  slice 4 doubt c6: docs/method/P9/notes-outputs.txt:2629; first in 4f2267b (before)
+  slice 4 doubt c6: docs/method/P9/notes-outputs.txt:2631; first in 4f2267b (before)
+  slice 4 doubt c6: docs/method/P9/notes-outputs.txt:5425; first in bfd5de2 (before)
+  slice 5 doubt c6: docs/method/R/report.md:19; first in d4e3c2d (before)
+  slice 5 doubt c6: docs/method/R/checks.txt:90; first in d4e3c2d (before)
+  slice 5 doubt c6: docs/method/briefs/session-r-checker.md:8; first in 6f88ea1 (before)
+  slice 8 doubt c6: the message of d4e3c2d0a0b8; first in d4e3c2d (before)
+  slice 8 doubt c6: the message of c0bde1f272cb; first in c0bde1f (before)
+  slice 8 doubt c6: the message of c0bde1f272cb; first in c0bde1f (before)
+  slice 8 doubt c6: the message of c0bde1f272cb; first in c0bde1f (before)
+  slice 8 doubt c6: the message of a586de98f63d; first in a586de9 (before)
+  slice 8 doubt c6: the message of a586de98f63d; first in a586de9 (before)
+  slice 8 doubt c6: the message of a586de98f63d; first in a586de9 (before)
+  slice 9 doubt c6: blob 2d1e8425eeec; first in bb6d2bd (before)
+  slice 9 doubt c6: blob 5177c8da4b25; first in d4e3c2d (before)
+  slice 9 doubt c6: blob 609f7beec2ab; first in d4e3c2d (before)
+  slice 9 doubt c6: blob 9af55e82ca7c; first in a586de9 (before)
+  slice 9 doubt c6: blob a388712e9962; first in bb6d2bd (before)
+  slice 9 doubt c6: blob b22420fb1334; first in d4e3c2d (before)
+== the owner's activity, hours and region: 5 entries (0 findings, 5 doubts); before the pinned 3, after it 2, not dated 0; the earliest commit 64fbe32
+  slice 1 doubt c6: docs/DECISIONS.md:629; first in f68084e (before)
+  slice 2 doubt c6: docs/method/AF2/notes-outputs.txt:29; first in b4dcdee (before)
+  slice 2 doubt c6: docs/method/P10/notes-outputs.txt:1408; first in 220ce27 (after)
+  slice 2 doubt c6: docs/method/P10/notes-outputs.txt:2294; first in 0deed15 (after)
+  slice 9 doubt c6: blob 00bac0e12044; first in 64fbe32 (before)
+== examples, placeholders and invented names: 67 entries (0 findings, 67 doubts); before the pinned 62, after it 5, not dated 0; the earliest commit 2defed0
+  slice 1 doubt c1: README.md:30; first in ccf460e (after)
+  slice 1 doubt c1: README.md:31; first in ccf460e (after)
+  slice 3 doubt c1: docs/method/P6/review.json:1; first in d3cc06d (before)
+  slice 5 doubt c1: docs/method/expectations/AF2.md:188; first in 3f485a5 (before)
+  slice 6 doubt c1: docs/method/expectations/P1b.md:35; first in 31ef2f6 (before)
+  slice 6 doubt c1: docs/method/expectations/P6.md:339; first in 64fbe32 (before)
+  slice 7 doubt c1: evaluation/reader.py:30; first in 31ef2f6 (before)
+  slice 7 doubt c1: tests/repos.py:7; first in 8fd557f (before)
+  slice 7 doubt c1: tests/test_af2_block.py:133; first in 70cc6a0 (before)
+  slice 7 doubt c1: tests/test_af2_block.py:139; first in 70cc6a0 (before)
+  slice 7 doubt c1: tests/test_af2_identity.py:102; first in e6aadb1 (before)
+  slice 7 doubt c1: tests/test_af2_identity.py:175; first in e6aadb1 (before)
+  slice 7 doubt c1: tests/test_af2_identity.py:182; first in e6aadb1 (before)
+  slice 7 doubt c1: tests/test_af_build.py:19; first in 2613985 (before)
+  slice 7 doubt c1: tests/test_af_build.py:20; first in 2613985 (before)
+  slice 7 doubt c1: tests/test_af_build.py:121; first in 2613985 (before)
+  slice 7 doubt c1: tests/test_af_build.py:122; first in 2613985 (before)
+  slice 7 doubt c1: tests/test_af_build.py:123; first in 2613985 (before)
+  slice 7 doubt c1: tests/test_af_build.py:131; first in 2613985 (before)
+  slice 7 doubt c1: tests/test_af_build.py:137; first in 2613985 (before)
+  slice 7 doubt c1: tests/test_af_build.py:178; first in 2613985 (before)
+  slice 7 doubt c1: tests/test_af_build.py:180; first in 2613985 (before)
+  slice 7 doubt c1: tests/test_af_build.py:184; first in 2613985 (before)
+  slice 7 doubt c1: tests/test_af_instrument.py:17; first in 2613985 (before)
+  slice 7 doubt c1: tests/test_af_run.py:22; first in 2613985 (before)
+  slice 7 doubt c1: tests/test_af_run.py:132; first in 2613985 (before)
+  slice 7 doubt c1: tests/test_af_run.py:143; first in 2613985 (before)
+  slice 7 doubt c1: tests/test_commit.py:16; first in f534347 (before)
+  slice 7 doubt c1: tests/test_commit.py:17; first in f534347 (before)
+  slice 7 doubt c1: tests/test_corpus.py:404; first in 2433a9f (before)
+  slice 7 doubt c1: tests/test_engine.py:178; first in f534347 (before)
+  slice 7 doubt c1: tests/test_git_view.py:18; first in 3027f02 (before)
+  slice 7 doubt c1: tests/test_git_view.py:19; first in 3027f02 (before)
+  slice 7 doubt c1: tests/test_history.py:91; first in 226dde6 (before)
+  slice 7 doubt c1: tests/test_history.py:232; first in 226dde6 (before)
+  slice 7 doubt c1: tests/test_history.py:237; first in 3027f02 (before)
+  slice 7 doubt c1: tests/test_history.py:327; first in 226dde6 (before)
+  slice 7 doubt c1: tests/test_identities.py:34; first in 8fd557f (before)
+  slice 7 doubt c1: tests/test_identities.py:89; first in 8fd557f (before)
+  slice 7 doubt c1: tests/test_identities.py:114; first in 8fd557f (before)
+  slice 7 doubt c1: tests/test_identities.py:126; first in 8fd557f (before)
+  slice 7 doubt c1: tests/test_identities.py:171; first in 8fd557f (before)
+  slice 7 doubt c1: tests/test_identities.py:176; first in 8fd557f (before)
+  slice 7 doubt c1: tests/test_identities.py:374; first in 3027f02 (before)
+  slice 7 doubt c1: tests/test_identities.py:380; first in 3027f02 (before)
+  slice 7 doubt c1: tests/test_install.py:59; first in 0558150 (before)
+  slice 7 doubt c1: tests/test_install.py:512; first in 8fd557f (before)
+  slice 7 doubt c1: tests/test_install.py:550; first in 3f485a5 (before)
+  slice 7 doubt c1: tests/test_p10_clean_clone.py:33; first in 417599a (after)
+  slice 7 doubt c1: tests/test_p10_clean_clone.py:34; first in 417599a (after)
+  slice 7 doubt c1: tests/test_p10_clean_clone.py:53; first in 417599a (after)
+  slice 7 doubt c1: tests/test_push.py:37; first in 3027f02 (before)
+  slice 7 doubt c1: tests/test_push.py:89; first in 226dde6 (before)
+  slice 7 doubt c1: tests/test_reader.py:19; first in 31ef2f6 (before)
+  slice 7 doubt c1: tests/test_reader.py:44; first in 31ef2f6 (before)
+  slice 7 doubt c1: tests/test_reader.py:166; first in 31ef2f6 (before)
+  slice 7 doubt c1: tests/test_reader.py:195; first in 31ef2f6 (before)
+  slice 7 doubt c1: tests/test_reader.py:196; first in 31ef2f6 (before)
+  slice 7 doubt c1: tests/test_reader.py:197; first in 31ef2f6 (before)
+  slice 7 doubt c1: tests/test_reader.py:271; first in 31ef2f6 (before)
+  slice 7 doubt c1: tests/test_reader.py:273; first in 31ef2f6 (before)
+  slice 7 doubt c1: tests/test_reader.py:300; first in 31ef2f6 (before)
+  slice 7 doubt c1: tests/test_reader.py:326; first in 31ef2f6 (before)
+  slice 7 doubt c1: tests/test_reader.py:336; first in 31ef2f6 (before)
+  slice 7 doubt c1: tests/test_terms.py:209; first in 8fd557f (before)
+  slice 7 doubt c1: tests/test_terms.py:210; first in 8fd557f (before)
+  slice 7 doubt c1: tests/test_tools.py:15; first in 2defed0 (before)
+== other: 13 entries (0 findings, 13 doubts); before the pinned 13, after it 0, not dated 0; the earliest commit 743eb95
+  slice 4 doubt c4: docs/method/P9/notes-outputs.txt:5233; first in 4f2267b (before)
+  slice 5 doubt c4: docs/method/briefs/base-skeptic.md:8; first in 743eb95 (before)
+  slice 5 doubt c4: docs/method/briefs/base-skeptic.md:9; first in 743eb95 (before)
+  slice 5 doubt c4: docs/method/briefs/base-checker.md:10; first in 8d4d34a (before)
+  slice 5 doubt c4: docs/method/briefs/session-p3-checker.md:5; first in 2d54b3d (before)
+  slice 5 doubt c1: docs/method/expectations/P1.md:249; first in f15950a (before)
+  slice 6 doubt c4: docs/method/skeptic/session-p0-checker.json:87; first in 6ca1fbb (before)
+  slice 7 doubt c4: tests/test_p9_clock.py:56; first in 9962fdf (before)
+  slice 7 doubt c4: tests/test_p9_clock.py:81; first in ef568e5 (before)
+  slice 9 doubt c6: blob 19abd42f96bb; first in 29d732f (before)
+  slice 9 doubt c6: blob 7f293de485a2; first in 872e7c5 (before)
+  slice 9 doubt c6: blob 97ae177c40ef; first in 4c927eb (before)
+  slice 9 doubt c6: blob f4d3cfe1b8c9; first in 226dde6 (before)
+exit 0
+Thu Dec  3 01:31:31 -03 2026
+
+## 143. owner-words-rehearsal-p10.out: Decision 151: the count of two words over the identities list, the companion's lines, the tree, every commit of every ref and the messages, rehearsed with a known word and a random one; decision 151
+
+Thu Dec  3 01:20:59 -03 2026
+word 1: in the identities list 1; in the 16 lines that mention the companion 0; in the tree at 5675a6f, files with a hit 131; of the 167 commits of every ref, those whose tree holds it 161; in the commits' messages 17
+word 2: in the identities list 0; in the 16 lines that mention the companion 0; in the tree at 5675a6f, files with a hit 0; of the 167 commits of every ref, those whose tree holds it 0; in the commits' messages 0
+exit 0
+Thu Dec  3 01:21:03 -03 2026
+
+## 144. owner-words-5675a6f.out: Decision 151: the owner's own project's name and the owner's e-mails' domain, by counts only, the words never printed: 0 everywhere; decision 151
+
+Thu Dec  3 01:21:03 -03 2026
+word 1: in the identities list 0; in the 16 lines that mention the companion 0; in the tree at 5675a6f, files with a hit 0; of the 167 commits of every ref, those whose tree holds it 0; in the commits' messages 0
+word 2: in the identities list 0; in the 16 lines that mention the companion 0; in the tree at 5675a6f, files with a hit 0; of the 167 commits of every ref, those whose tree holds it 0; in the commits' messages 0
+exit 0
+Thu Dec  3 01:21:07 -03 2026
+
+## 145. owner-words-5675a6f-2.out: Decision 151: the same with the project's shorter root: 0 everywhere; decision 151
+
+Thu Dec  3 01:21:16 -03 2026
+word 1: in the identities list 0; in the 16 lines that mention the companion 0; in the tree at 5675a6f, files with a hit 0; of the 167 commits of every ref, those whose tree holds it 0; in the commits' messages 0
+word 2: in the identities list 0; in the 16 lines that mention the companion 0; in the tree at 5675a6f, files with a hit 0; of the 167 commits of every ref, those whose tree holds it 0; in the commits' messages 0
+exit 0
+Thu Dec  3 01:21:20 -03 2026

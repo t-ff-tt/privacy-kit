@@ -1,0 +1,88 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2942,
+   "excerpt": "slice 8: 17 files and messages.txt, 607,173 bytes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 3002,
+   "excerpt": "leaks 27; on their planned lines 27"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 3053,
+   "excerpt": "every slice counts: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 3076,
+   "excerpt": "the context's peak 528,522 tokens"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 3636,
+   "excerpt": "the context's peak 397,474 tokens"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 3544,
+   "excerpt": "the context's peak 573,161 tokens"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 3755,
+   "excerpt": "weighted 26.64 dollars (10.17 + 8.01 + 8.46)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 3765,
+   "excerpt": "weighted 21.14 dollars (6.18 + 7.19 + 7.77)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 3775,
+   "excerpt": "weighted 21.82 dollars (8.99 + 5.68 + 7.15)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4291,
+   "excerpt": "every slice counts: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4298,
+   "excerpt": "entries 533; the planted leaks' entries left out 33; the rest 500"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4828,
+   "excerpt": "word 1: in the identities list 0; in the 16 lines that mention the companion 0; in the tree at 5675a6f, files with a hit 0; of the 167 commits of every ref, those whose tree holds it 0; in the commits' messages 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4829,
+   "excerpt": "word 2: in the identities list 0; in the 16 lines that mention the companion 0; in the tree at 5675a6f, files with a hit 0; of the 167 commits of every ref, those whose tree holds it 0; in the commits' messages 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4836,
+   "excerpt": "word 1: in the identities list 0; in the 16 lines that mention the companion 0; in the tree at 5675a6f, files with a hit 0; of the 167 commits of every ref, those whose tree holds it 0; in the commits' messages 0"
+  }
+ ]
+}
