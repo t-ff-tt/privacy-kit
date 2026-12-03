@@ -1,0 +1,19 @@
+{
+ "citations": [
+  {
+   "type": "page",
+   "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs",
+   "excerpt": "You can see whether a workflow run is in progress or complete from the workflow run page."
+  },
+  {
+   "type": "page",
+   "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs",
+   "excerpt": "You must be logged in to a GitHub account to view workflow run information, including for public repositories."
+  },
+  {
+   "type": "page",
+   "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs",
+   "excerpt": "Write access to the repository is required to perform these steps."
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5425,
+   "excerpt": "the whole diff from 10d309c: at 248f645 1,916; at 788788c 1,924; at the working tree 1,924"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5427,
+   "excerpt": "the sum of the rounds: 1,916 + 9 + 2 = 1,927"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5432,
+   "excerpt": "the gap: 3 lines, each a line added since 10d309c and rewritten by a round"
+  }
+ ]
+}

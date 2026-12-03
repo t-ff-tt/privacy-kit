@@ -1,0 +1,88 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5181,
+   "excerpt": "P10 from 10d309c to 788788c: 1,924 lines added outside docs/ and reserve/, 18 files; the ceiling 2,522; within it, 598 left"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5191,
+   "excerpt": "tests: 952 before, 1003 after"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5203,
+   "excerpt": "ci_steps: the workflow is the expected one, alone in its folder"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5338,
+   "excerpt": "ci_steps: tools/ci.sh passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5350,
+   "excerpt": "kit: clean: 7 commits, 56 files, 0 tags, 1 name"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5361,
+   "excerpt": "55e7ecd..788788c  main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5362,
+   "excerpt": "push exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5368,
+   "excerpt": "the run of 788788c74b583be4454579af66bce6c9d056029a on main, by gh run view --json (no run id): push, completed, success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5393,
+   "excerpt": "job tests (macos-latest, 3.13): success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5369,
+   "excerpt": "job tests (macos-latest, 3.15): success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5385,
+   "excerpt": "job tests (ubuntu-latest, 3.13): success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5377,
+   "excerpt": "job tests (ubuntu-latest, 3.15): success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5410,
+   "excerpt": "this run: 0.992 + 0.992 + 0.090 + 0.114 = 2.188 dollars (an estimate by the rates; the billing page gives the sum)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5418,
+   "excerpt": "automatic compactions 0; assistant messages 19; the context's peak 99,017 tokens; raw 1,409,349 tokens; weighted 1.10 dollars; unpriced 0"
+  }
+ ]
+}

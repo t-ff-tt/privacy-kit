@@ -145,17 +145,23 @@ The push mode, which no step of section 3 held, comes in P7, beside the whole-re
 - The commits that agents make in worktrees go through the same hooks, which Git keeps in the repository's common folder: P3's case I10, `tests/test_install.py::test_the_worktrees_share_the_hooks`, shows that a linked worktree shares the common hooks folder ([method/P3/report.md](method/P3/report.md)); P6's EE1, `tests/test_install.py::test_a_commit_from_a_linked_worktree_runs_the_kit`, shows that a commit made from a linked worktree runs the kit, end to end, as `git commit -a` and `git commit <path>` do (EE2 and EE3; [method/expectations/P6.md](method/expectations/P6.md)).
 - The other repositories: on this machine, the same pinned installation serves them all; each repository's CI installs the kit from its public repository, by a tag (v1.0.0, in P10), checked by the commit's sha. Until the kit opens, no other repository of the portfolio exists.
 
+*Note of 2026-12-03, no time typed (decision 137): the other repositories' CI installs the kit by the repository's owner read at run time, GitHub Actions' `github.repository_owner`, with no name written; the README's install writes `<this repository's URL>`.*
+
 ### 2.10 The CI
 
 GitHub Actions, on Ubuntu, with Python 3.13: the tests, run with `pytest --assert=plain --tb=short` and without `--showlocals`, and the whole-repository mode, with `--no-private-terms`, on every push. It catches, after the push, what came without the hooks; with the repository public, what it catches is already out. While the repository is private, it draws from the $12 of monthly compute that GitHub Free includes, and on a public repository the standard runners are free (GitHub's page on the billing of Actions, checked on 2026-11-21). No macOS runner while the repository is private (its rate: to be validated); this is revisited when it opens. What stays out: the private terms. *Note of 2026-11-27, at 09:35, by `date` (decision 73): from P7, the tests run on Python 3.13, the floor, and 3.15, the newest, and the checkout fetches the whole history, which the whole-repository mode needs; a macOS job with the same two joins at P10, when the repository opens, and the README says macOS only after it passes; until then macOS is measured by each step's acceptance on the owner's machine. The macOS rate, checked on 2026-11-27: 0.062 dollars a minute, against 0.006 on Linux 2-core (GitHub's runner pricing page). The owner's GitHub plan includes 18 dollars of compute a month, shared by the account's private repositories, not GitHub Free's 12 this section said.* *Note of 2026-11-27, at 19:25, by `date` (decision 79): the workflow runs on `push` alone, and its one command step runs a script of the repository that the acceptance runs too, in a throwaway clone of `HEAD`; a test compares the workflow whole with its expected text and finds it alone in its folder (decision 73, its note).*
 
 *Note of 2026-12-02, no time typed (decision 146): the macOS job joins at P10 on the private repository, before the opening, its commit and the README's macOS line each with its CI green, and the tag pushed before the opening; the rate read again on 2026-12-02, the same.*
 
+*Note of 2026-12-03, no time typed (decisions 146 and 152): the macOS job joined on the private repository, before the opening: the matrix on Ubuntu and on macOS, each with Python 3.13 and 3.15, four jobs, each the same steps; its first run, `788788c`'s, the four jobs green ([method/P10/notes-outputs.txt](method/P10/notes-outputs.txt), 174), and the README says macOS from the tag's commit. After the opening, each push is checked before it by decision 152.*
+
 ### 2.11 The stack (decision 6)
 
 Python 3.13 or newer: the floor is the version tested, and it goes down only with a CI that tests the lower one. Only the standard library at run time; pytest, at an exact version, in development. Tested on macOS (this machine) and on Linux (the CI); Windows stays out, because no test runs there.
 
 The layout: `src/privacy_kit/` (the kit), `tests/`, `evaluation/` (the generators, the reserve's reader, the corpus's manifest and the freeze file), `tools/` (the mutants, the check of deleted tests and the check of citations), `.privacy-kit/` (the identities, the exceptions and the configuration), `.github/workflows/` and `docs/`.
+
+*Note of 2026-12-03, no time typed (decisions 16 and 146): tested on macOS and on Linux, both in the CI, each with 3.13 and 3.15, and on this machine; the layout gains `reserve/`, the blind reserve brought into the repository at P10, byte for byte the frozen one, outside every folder a tool walks (P10's expectation, I).*
 
 ### 2.12 The measure (decision 14; the support piece)
 
