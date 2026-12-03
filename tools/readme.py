@@ -19,9 +19,9 @@ SECRETS = ("password_assignment", "private_key", "token", "url_credentials")
 WORDS = {"password_assignment": "password assignments", "private_key": "private keys", "token": "tokens",
          "url_credentials": "URLs with credentials"}
 GATE = "A pre-commit gate that stops a commit or a push holding"  # decision 141: the one source of what the kit blocks
-WHAT = ("a private key, a token in one of six vendors' formats, a password assignment, a URL with credentials, a .env file, "
+WHAT = ("a private key, a token with one of six vendors' prefixes, a password assignment, a URL with credentials, a .env file, "
         "a CPF, a CNPJ, a Brazilian phone number, an e-mail address, a home folder's path or a term of your private list")
-WHAT_PT = ("uma chave privada, um token no formato de um de seis fornecedores, uma atribuição de senha, uma URL com credenciais, "
+WHAT_PT = ("uma chave privada, um token com o prefixo de um de seis fornecedores, uma atribuição de senha, uma URL com credenciais, "
            "um arquivo .env, um CPF, um CNPJ, um telefone brasileiro, um endereço de e-mail, o caminho de uma pasta pessoal ou "
            "um termo da sua lista privada")
 ROLES = ((("checker", "checkers"), r"-checker\.md$"), (("blind reviewer", "blind reviewers"), r"-reviewer(-[a-z]+)?\.md$"),
@@ -133,8 +133,8 @@ def reserve_gitleaks(root):
     if not needle:
         raise SourceError("P9's run-1-result.out: the no-needle line not found")
     counts = json.loads(needle.group(1))
-    lines += ["", "The cases gitleaks scanned with no value to search its report for (each case expected to pass, each near "
-              "miss, and each must-block case whose expected findings lie outside a file's content; decision 122), by rule: "
+    lines += ["", "The cases gitleaks scanned with no value to search its report for (each case and each near miss expected to "
+              "pass, and each must-block case whose expected findings lie outside a file's content; decision 122), by rule: "
               + ", ".join(f"`{rule}` {n}" for rule, n in counts.items()) + "."]
     return "\n".join(lines)
 
@@ -159,8 +159,9 @@ def planted(root):
         raise SourceError("P10's gitleaks-plain-p10.out: its cases' or its sha256's line not found")
     lines += ["", f"The planted set, {cases.group(1)} cases, was written by whoever wrote the rules, so this table favors the "
               f"kit by construction; the blind reserve's, above, is the main comparison. Every other type and place of the "
-              f"planted set, in the branch the kit ships: {sum(a for a, _ in others)} of {sum(b for _, b in others)} as "
-              f"expected. Measured on the kit of sha256 `{sha.group(1)}`."]
+              f"planted set but its review cases, which its record counts apart, in the branch the kit ships: "
+              f"{sum(a for a, _ in others)} of {sum(b for _, b in others)} as expected. Measured on the kit of sha256 "
+              f"`{sha.group(1)}`."]
     return "\n".join(lines)
 
 
@@ -217,14 +218,14 @@ def mutants(root):
     if not whole[1]:
         raise SourceError("the mutants' lines not found")
     return (f"The whole list of mutants, once on the frozen tree at P9: {whole[0]:,} of {whole[1]:,} killed, each by its own "
-            "case; the mutants of the steps after it run alone, each at its own case, in each step's report.")
+            "case; the mutants of the steps after it run alone, each at its own case, in each step's records.")
 
 
 TIMES = (("a commit of 10 files", "a commit of 10 files"), ("a commit of 1000 files", "a commit of 1,000 files"),
          ("the trap", "the trap file"), ("the largest file", "the largest of the kit's own {of} files"),
          ("the slowest search", "the slowest search over the kit's own files, in one process"),
          ("a dense file", "a dense file, every line a formatted CPF, phone and address"),
-         ("a history of 1000 commits", "a history of 1,000 commits, the push mode"),
+         ("a history of 1000 commits", "a history of 1,000 commits, the whole-repository mode"),
          ("the installed hook", "the installed hook, one commit"))  # decision 145: the record's 8 measures, in its order
 
 
@@ -269,7 +270,8 @@ def refusals(root):
     if not rows:
         raise SourceError("docs/method/own-data-refusals.md: no row")
     hooks = sum(1 for row in rows if "pre-commit" in row[2])
-    return (f"The kit's own hooks refused the owner's data {plural(hooks, 'time')} in this repository's records, each before "
+    return (f"From P6 on, the kit's own hooks refused the owner's data {plural(hooks, 'time')} in this repository's records, "
+            f"each before "
             f"its commit, the term never named; and the kit's own rule, in one of its measures, {len(rows) - hooks} more "
             f"([the record](docs/method/own-data-refusals.md)).")
 
@@ -345,7 +347,7 @@ def process(root):
     if not (decisions and expectations and briefs):
         raise SourceError("the method's records not found")
     return (f"{expectations} steps, each with its expectation written before its code ([the expectations]"
-            f"(docs/method/expectations/)); {decisions} decisions, each with its why and what would reopen it "
+            f"(docs/method/expectations/)); {decisions} decisions, each with its why and when it is closed "
             f"([DECISIONS.md](docs/DECISIONS.md)); {len(briefs)} briefs to agents ([the briefs](docs/method/briefs/)), by the "
             f"role each brief's name gives: {roles(briefs)}; {reviews} steps with a blind review's record; {checkers} session "
             f"checkers' records ([the skeptic's records](docs/method/skeptic/)).")
@@ -376,7 +378,7 @@ def rounds(root):
     reviews = sorted(p for p in method.glob("*/review*.json") if not p.name.endswith("-citations.json"))
     if not checks or not reviews:
         raise SourceError("the rounds' records not found")
-    lines = ["| The checkers' records | Findings | High | Medium | Low |", "|---|---|---|---|---|"]
+    lines = ["| The checking rounds' records | Findings | High | Medium | Low |", "|---|---|---|---|---|"]
     for path in checks:
         n, counts = severities(root, path, CHECKS)
         lines.append(f"| `{path.stem}` | {n} | " + " | ".join(str(counts[k]) for k in CHECKS) + " |")
@@ -386,11 +388,12 @@ def rounds(root):
         lines.append(f"| `{path.parent.name}/{path.stem}` | {n} | " + " | ".join(str(counts[k]) for k in REVIEWS) + " |")
     sessions = sum(path.name.startswith("session-") for path in checks)
     others = ", ".join(f"`{path.stem}`" for path in checks if not path.name.startswith("session-"))
-    return "\n".join(lines + ["", f"The checkers' {len(checks)} records, {sessions} of session checkers"
+    return "\n".join(lines + ["", f"The checking rounds' {len(checks)} records, {sessions} of session checkers"
                                + (f" and {others}" if others else "") + ", counted by their `findings` alone, never their doubts; "
                                f"the blind reviews' {len(reviews)} in their own words, `blocks` for a finding that blocks by "
-                               "the step's model and `list` for one left to the next cleanup. Each round's cost lives in its "
-                               "step's report, in prose, and is not counted here ([the method's records](docs/method/))."])
+                               "the step's model and `list` for one left to the next cleanup. Each round's cost lives in prose, "
+                               "in its step's report or in the round's own record, and is not counted here ([the method's records]"
+                               "(docs/method/))."])
 
 
 def lead(root):

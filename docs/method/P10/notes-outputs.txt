@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 19:14:35 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 21:03:07 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -1670,3 +1670,320 @@ the piece: push_tag_p10.py, sha256 1e7ac6b34ed605639a760b1fa84145aad84a4af3ff9d4
 rehearsal: every turn as expected
 exit 0
 Wed Dec  2 18:40:06 -03 2026
+
+## 72. acceptance-s2b-suite.out: P10's second half, the whole suite again before the candidate README's commit: 1,585 passed, the tree still; the report
+
+Wed Dec  2 19:15:30 -03 2026
+the command (s2b, suite): -m pytest -q ... (5 arguments)
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 40%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 90%]
+........................................................................ [ 95%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+1585 passed in 639.31s (0:10:39)
+suite exit 0
+the tree still: yes (d1e224981aa62568..., d1e224981aa62568...)
+Wed Dec  2 19:26:09 -03 2026
+
+## 73. acceptance-s2-checktests.out: After the candidate README's commit 3bd675c: tools/check_tests.py from 10d309c, nothing deleted nor weakened, 3 changed, the tree still; the report
+
+Wed Dec  2 19:26:25 -03 2026
+the command (s2, checktests): tools/check_tests.py 10d309c ... (2 arguments)
+tests: 952 before, 1001 after
+changed: tests/test_cli.py::test_kit_command_points_at_main (assertions 2 -> 2, lines 6 -> 6)
+changed: tests/test_cli.py::test_version (assertions 1 -> 1, lines 3 -> 3)
+changed: tests/test_install.py::test_the_entry_point_runs_main_only_as_main (assertions 3 -> 3, lines 11 -> 11)
+checktests exit 0
+the tree still: yes (d1e224981aa62568..., d1e224981aa62568...)
+Wed Dec  2 19:26:26 -03 2026
+
+## 74. acceptance-s2-cisteps.out: After the candidate README's commit 3bd675c: tools/ci_steps.py in a clone, every step passed, the clean clone 13 commands, refused by token, status 0; the report
+
+Wed Dec  2 19:26:26 -03 2026
+the command (s2, cisteps): tools/ci_steps.py ... (1 arguments)
+ci_steps: the workflow is the expected one, alone in its folder
+Processing ./.
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pytest==9.2.0
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest==9.2.0)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest==9.2.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest==9.2.0)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Building wheels for collected packages: privacy-kit
+  Building wheel for privacy-kit (pyproject.toml): started
+  Building wheel for privacy-kit (pyproject.toml): finished with status 'done'
+  Created wheel for privacy-kit: filename=privacy_kit-1.0.0-py3-none-any.whl size=50408 sha256=a12acc99a287cadc7c671866f9770c12ddd82e8907a1c2f5817fce430e76f49c
+  Stored in directory: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/pip-ephem-wheel-cache-5sibknj3/wheels/85/5a/04/31b55f5558b14dd5e8bff4a99bda6b2d41bf12019466989d88
+Successfully built privacy-kit
+Installing collected packages: pygments, privacy-kit, pluggy, packaging, iniconfig, pytest
+
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 privacy-kit-1.0.0 pygments-2.21.0 pytest-9.2.0
+kit 1.0.0
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/tmp6yngw94o/clone
+configfile: pyproject.toml
+testpaths: tests
+collected 1585 items
+
+tests/test_af2_block.py ..........                                       [  0%]
+tests/test_af2_harness.py ...................                            [  1%]
+tests/test_af2_identity.py ...............................               [  3%]
+tests/test_af2_instrument.py .....................                       [  5%]
+tests/test_af2_keys.py ...........................................       [  7%]
+tests/test_af2_product.py ....                                           [  8%]
+tests/test_af2_red.py .........                                          [  8%]
+tests/test_af_build.py ........................                          [ 10%]
+tests/test_af_forms.py ............                                      [ 10%]
+tests/test_af_instrument.py ............................................ [ 13%]
+.                                                                        [ 13%]
+tests/test_af_run.py ..............................................      [ 16%]
+tests/test_ci.py .......                                                 [ 17%]
+tests/test_citations.py ................................................ [ 20%]
+.........                                                                [ 20%]
+tests/test_clean.py ......                                               [ 21%]
+tests/test_cli.py ..........................                             [ 22%]
+tests/test_commit.py ...................                                 [ 23%]
+tests/test_corpus.py ................................................... [ 27%]
+...                                                                      [ 27%]
+tests/test_counts.py ........                                            [ 27%]
+tests/test_digits.py ........                                            [ 28%]
+tests/test_engine.py ......................                              [ 29%]
+tests/test_errors.py ......................                              [ 31%]
+tests/test_exceptions.py .....................                           [ 32%]
+tests/test_freeze.py ......                                              [ 32%]
+tests/test_git_view.py ....                                              [ 33%]
+tests/test_history.py .............................................      [ 35%]
+tests/test_identities.py ............................................... [ 38%]
+..                                                                       [ 38%]
+tests/test_install.py ................................................   [ 42%]
+tests/test_lists.py ...........                                          [ 42%]
+tests/test_masked.py ....                                                [ 42%]
+tests/test_no_red.py ......                                              [ 43%]
+tests/test_own_config.py .....                                           [ 43%]
+tests/test_p10_clean_clone.py ........                                   [ 44%]
+tests/test_p10_false_alarms.py .....                                     [ 44%]
+tests/test_p10_readme.py .................................               [ 46%]
+tests/test_p10_reserve.py ....                                           [ 46%]
+tests/test_p8_amendments.py ...                                          [ 47%]
+tests/test_p8_corpus.py .......                                          [ 47%]
+tests/test_p8_gitleaks.py .....................................          [ 49%]
+tests/test_p8_runner.py .........                                        [ 50%]
+tests/test_p8_start_race.py ...                                          [ 50%]
+tests/test_p8_url.py .......                                             [ 50%]
+tests/test_p9_blind.py ........................                          [ 52%]
+tests/test_p9_clock.py .........................................         [ 55%]
+tests/test_p9_excerpts.py ....                                           [ 55%]
+tests/test_p9_gitleaks.py ...............                                [ 56%]
+tests/test_p9_isolation.py ..                                            [ 56%]
+tests/test_p9_launch.py .................                                [ 57%]
+tests/test_p9_probes.py .......                                          [ 57%]
+tests/test_p9_values.py .............................                    [ 59%]
+tests/test_personal.py ................................................. [ 62%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+.........                                                                [ 72%]
+tests/test_planted.py ...........                                        [ 73%]
+tests/test_proof.py ..                                                   [ 73%]
+tests/test_push.py ..................................................    [ 76%]
+tests/test_reader.py ................................................... [ 79%]
+......                                                                   [ 80%]
+tests/test_rules.py .................................................... [ 83%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+..................                                                       [ 93%]
+tests/test_runner.py ..............                                      [ 94%]
+tests/test_terms.py .................................................... [ 97%]
+......                                                                   [ 98%]
+tests/test_timing.py .........                                           [ 98%]
+tests/test_tools.py .....................                                [100%]
+
+======================= 1585 passed in 662.37s (0:11:02) =======================
+functions rewritten: 408; tests run: 1585; tests still passing: 0
+clock_times: no clock time typed in a line added since b22f465
+excerpts: 1067 mutants, each occurs once
+kit: exceptions: 0
+kit: identities: 5
+kit: clean: 162 commits, 1269 files, 0 tags, 3 names
+clean_clone: commands: 13
+clean_clone: command 1: exit 0
+clean_clone: command 2: exit 0
+clean_clone: command 3: exit 0
+clean_clone: command 4: exit 0
+clean_clone: command 5: exit 0
+clean_clone: command 6: exit 0
+clean_clone: command 7: exit 0
+clean_clone: command 8: exit 0
+clean_clone: command 9: exit 0
+clean_clone: command 10: exit 0
+clean_clone: command 11: exit 0
+clean_clone: command 12: exit 0
+clean_clone: command 13: exit 0
+clean_clone: refused: yes, by token
+clean_clone: status: 0
+ci_steps: tools/ci.sh passed
+
+[notice] A new release of pip is available: 26.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+kit: private terms: off: --no-private-terms
+cisteps exit 0
+the tree still: yes (d1e224981aa62568..., d1e224981aa62568...)
+Wed Dec  2 19:38:54 -03 2026
+
+## 75. hook-output-2-p10.out: The outside reading's item 28: the refused commit run again with its command printed as typed, its expected the first run's three lines and exit 1, written before: as expected; the README's example
+
+Wed Dec  2 20:28:57 -03 2026
+THE EXPECTED, written before the run: ['kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt', 'planted.txt:1: token', 'kit: blocked: 1 finding'], then git commit's exit 1
+the pinned commit bfd5de2; the wheel's commit 8b8aeb1; src/ against HEAD: ['1\t1\tsrc/privacy_kit/__init__.py']
+the kit's version: kit 0.1.0.dev0
+init: exit 0
+config: exit 0
+config: exit 0
+kit install: exit 0
+git add: exit 0
+git commit: exit 0
+git add: exit 0
+the command, as typed: git commit -m "A commit holding a token"
+the refused commit: exit 1; its output, 3 lines:
+  kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+  planted.txt:1: token
+  kit: blocked: 1 finding
+as expected: yes
+exit 0
+Wed Dec  2 20:28:59 -03 2026
+
+## 76. decisions-closed-p10.out: The outside reading's item 9: the 150 decisions each carry when it is closed, 135 of them what would reopen it too, so the README and the process block say its why and when it is closed; the README's sentence table
+
+Wed Dec  2 20:30:23 -03 2026
+decisions: 150; with a line of when it is closed: 150; lacking it: []
+with what would reopen it: 135; lacking it: 15
+exit 0
+Wed Dec  2 20:30:23 -03 2026
+
+## 77. readme-links-p10.out: Decision 142: the README's links checked after the outside reading's fixes, 26 of the repository, their files and anchors, 0 problems; the README's sentence table
+
+Wed Dec  2 20:30:23 -03 2026
+links: 32; of the repository: 26; problems: 0
+exit 0
+Wed Dec  2 20:30:23 -03 2026
+
+## 78. acceptance-s3-suite.out: After the outside reading's fixes: the whole suite, 1,585 passed, the tree still; the expectation, the report
+
+Wed Dec  2 20:39:42 -03 2026
+the command (s3, suite): -m pytest -q ... (5 arguments)
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 40%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 90%]
+........................................................................ [ 95%]
+........................................................................ [ 99%]
+.                                                                        [100%]
+1585 passed in 638.19s (0:10:38)
+suite exit 0
+the tree still: yes (57723fb72d4b3f42..., 57723fb72d4b3f42...)
+Wed Dec  2 20:50:20 -03 2026
+
+## 79. acceptance-s3-none.out: After the outside reading's fixes: the None-check, 408 functions, 0 of 1,585 still passing, the tree still; the expectation, the report
+
+Wed Dec  2 20:50:20 -03 2026
+the command (s3, none): tools/none_check.py ... (1 arguments)
+functions rewritten: 408; tests run: 1585; tests still passing: 0
+none exit 0
+the tree still: yes (57723fb72d4b3f42..., 57723fb72d4b3f42...)
+Wed Dec  2 20:51:18 -03 2026
+
+## 80. acceptance-s3-nored.out: After the outside reading's fixes: tools/no_red.py from 10d309c, 53 tests new or changed, 0 with no red, 0 with no mutant; the expectation, the report
+
+Wed Dec  2 20:51:18 -03 2026
+the command (s3, nored): tools/no_red.py 10d309c docs/method/P10/red.txt ... (3 arguments)
+no_red: 53 tests new or changed since the base; with no red: 0; with no mutant: 0
+nored exit 0
+the tree still: yes (57723fb72d4b3f42..., 57723fb72d4b3f42...)
+Wed Dec  2 20:51:19 -03 2026
+
+## 81. acceptance-s3-reasons.out: After the outside reading's fixes: the 29 mutants of tools/readme.py alone, 29 at an assertion of their own case, RM14's and RM22's among them; the expectation, the report
+
+Wed Dec  2 20:51:19 -03 2026
+the command (s3, reasons): tools/mutants.py --reasons --only ... (32 arguments)
+readme-check-always-passes: at an assertion of its own case
+readme-end-optional: at an assertion of its own case
+readme-twice-first: at an assertion of its own case
+readme-unknown-name-skipped: at an assertion of its own case
+readme-missing-required-passes: at an assertion of its own case
+readme-write-outside: at an assertion of its own case
+readme-missing-output-empty: at an assertion of its own case
+readme-output-twice-first: at an assertion of its own case
+readme-zero-forced: at an assertion of its own case
+readme-sum-unchecked: at an assertion of its own case
+readme-mutants-all-killed: at an assertion of its own case
+readme-per-file-undivided: at an assertion of its own case
+readme-refusals-all-hooks: at an assertion of its own case
+readme-untested-no-names: at an assertion of its own case
+readme-not-caught-first-item: at an assertion of its own case
+readme-rate-placeholder-kept: at an assertion of its own case
+readme-corpus-unscaled: at an assertion of its own case
+readme-about-unbounded: at an assertion of its own case
+readme-prints-source: at an assertion of its own case
+readme-try-uncounted: at an assertion of its own case
+readme-measured-old-only: at an assertion of its own case
+readme-times-five-rows: at an assertion of its own case
+readme-about-own-text: at an assertion of its own case
+readme-pyproject-unchecked: at an assertion of its own case
+readme-lead-pt-english: at an assertion of its own case
+readme-briefs-readme-counted: at an assertion of its own case
+readme-role-unknown-passes: at an assertion of its own case
+readme-findings-with-doubts: at an assertion of its own case
+readme-severity-unknown-passes: at an assertion of its own case
+mutants: 29; each at an assertion of its own case: 29
+reasons exit 0
+the tree still: yes (57723fb72d4b3f42..., 57723fb72d4b3f42...)
+Wed Dec  2 21:02:42 -03 2026

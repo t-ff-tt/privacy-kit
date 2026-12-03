@@ -2,7 +2,7 @@
 
 *The one list of what the kit does not catch, which the README's section of the same name shows whole: `tools/readme.py` generates that section from this file's items, and the suite checks that the two are equal (P10's expectation, C; decision 18; PLAN.md, 6, which names this file as the list's one place). Each item is one line, with its source in the repository; a step that finds one more adds it here.*
 
-- The deliberate bypass: `git commit --no-verify` skips the hooks; a text in base64 or otherwise obfuscated; a secret split over several lines or strings (docs/PLAN.md, 6).
+- The deliberate bypass: `--no-verify` given at the commit and at the push skips the hooks, while a commit made with it at the commit alone is still read at the push (decision 7; `tests/test_install.py`, PM2); a text in base64 or otherwise obfuscated; a secret split over several lines or strings.
 - A password written without quotes outside a configuration file or a shell script, as in a README or a commit message (decision 53).
 - A password after `=>` with a bare name as its key, as in Perl's hash, which is the shape of a one-parameter arrow function (decision 60).
 - A read's default value, as `os.getenv("<KEY>", "<literal>")`, the shell's `${<KEY>:-<literal>}` or a template's default (decision 64).
@@ -11,7 +11,7 @@
 - A commit's headers other than its author and committer (its signature, its encoding), and the tag object a merge commit embeds, `mergetag`, which the push and whole-repository modes do not search (P7).
 - A shallow repository, or one with a grafts file, whose history is not all there: the push and whole-repository modes refuse it, exit 4, and do not read it in part (P7; decision 79).
 - A stash's older entries, which no ref reaches, and another worktree's detached `HEAD`; neither leaves at a push (P7's review, R-04 and R-05).
-- A history whose blobs, each within the size limit, do not fit in memory together: the push and whole-repository modes stop, exit 4 (P7's review, R-15).
+- A history whose blobs, each within the size limit, do not fit in memory together: the push and whole-repository modes would stop by their unexpected-error line, exit 4, a line pointed at in P7's review and not measured (R-15).
 - A `core.hooksPath` set for one linked worktree alone (`extensions.worktreeConfig`): only that worktree sees it, so `kit install` and `kit status` from the main one go ahead, and that worktree's commits run no hook (P3's review, R-04).
 - A merge, a cherry-pick, a rebase and `git am`, which run no pre-commit hook: the pre-push hook is the last barrier (decision 69).
 - A file the exceptions list lifts whole, which passes unread; and a UTF-16 file with no byte-order mark, which the kit does not read as UTF-16 (P4 and P5).

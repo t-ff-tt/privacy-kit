@@ -272,8 +272,8 @@ def test_the_times_and_the_time_per_file(tmp_path):  # RM13
 
 def test_the_refusals_by_what_caught_each(tmp_path):  # RM14
     assert call("generated", refusals_root(tmp_path), "refusals") == (
-        "The kit's own hooks refused the owner's data 2 times in this repository's records, each before its commit, the term "
-        "never named; and the kit's own rule, in one of its measures, 1 more "
+        "From P6 on, the kit's own hooks refused the owner's data 2 times in this repository's records, each before its commit, "
+        "the term never named; and the kit's own rule, in one of its measures, 1 more "
         "([the record](docs/method/own-data-refusals.md)).")
 
 
@@ -359,9 +359,9 @@ def test_the_measured_block_gives_both_kits_sha256(tmp_path):  # RM21
             "git diff 40cbbfb v1.0.0" in text if isinstance(text, str) else None) == (True, [True] * 4, True)
 
 
-LISTED = ("a private key, a token in one of six vendors' formats, a password assignment, a URL with credentials, a .env file, "
+LISTED = ("a private key, a token with one of six vendors' prefixes, a password assignment, a URL with credentials, a .env file, "
           "a CPF, a CNPJ, a Brazilian phone number, an e-mail address, a home folder's path or a term of your private list")
-LISTED_PT = ("uma chave privada, um token no formato de um de seis fornecedores, uma atribuição de senha, uma URL com "
+LISTED_PT = ("uma chave privada, um token com o prefixo de um de seis fornecedores, uma atribuição de senha, uma URL com "
              "credenciais, um arquivo .env, um CPF, um CNPJ, um telefone brasileiro, um endereço de e-mail, o caminho de uma "
              "pasta pessoal ou um termo da sua lista privada")
 

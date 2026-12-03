@@ -1,0 +1,52 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1879,
+   "excerpt": "the command, as typed: git commit -m \"A commit holding a token\""
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1884,
+   "excerpt": "as expected: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1891,
+   "excerpt": "decisions: 150; with a line of when it is closed: 150; lacking it: []"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/red.txt",
+   "line": 443,
+   "excerpt": "4 failed, 29 passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1930,
+   "excerpt": "1585 passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1939,
+   "excerpt": "functions rewritten: 408; tests run: 1585; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1948,
+   "excerpt": "no_red: 53 tests new or changed since the base; with no red: 0; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1986,
+   "excerpt": "mutants: 29; each at an assertion of its own case: 29"
+  }
+ ]
+}

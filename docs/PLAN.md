@@ -388,38 +388,7 @@ The reserve's agent returned 19 doubts, each a question about a rule, in words, 
 
 ## 6. What the kit does not catch (the README's list, as this plan leaves it; P10 checks it against the code; decision 18)
 
-- the deliberate bypass: `--no-verify`, which skips the three hooks; a text in base64, or obfuscated; a secret split over several lines or strings;
-- a password written without quotes outside a configuration file or a shell script, as in a README or a commit message (decision 53);
-- a password after `=>` with a bare name as its key, as in Perl's hash, which is the form of a one-parameter arrow function (decision 60);
-- a read's default value, as `os.getenv("<KEY>", "<literal>")`, the shell's `${<KEY>:-<literal>}` or a template's default (decision 64);
-- a key's value written after a space, as a command line's `--api-key` and its value, and an `Authorization: Bearer` header's token (decision 83);
-- a space between a quoted key and the `]` of an assignment by index, outside decision 64's words (P6's IX10);
-- a commit's headers other than its author and committer (its signature, its encoding), and the tag object a merge commit embeds (`mergetag`), which the push and whole-repository modes do not search (P7);
-- a shallow repository, whose history is not all there: the push and whole-repository modes refuse it, exit 4, and do not read it in part (P7); and so is a grafts file, which hides commits from Git's walk (decision 79);
-- a stash's older entries, which no ref reaches, and another worktree's detached `HEAD`: the whole-repository mode reads every ref and this worktree's `HEAD`; neither leaves at a push (P7's reviewer, R-04 and R-05);
-- a history whose blobs, each within the size limit, do not fit in memory together: the push and whole-repository modes hold them at once, and stop by the root's line, exit 4 (P7's reviewer, R-15; the review tool's T9); a cleanup reads them in bounded batches;
-- what the CI does not run: a push whose commit message holds `[skip ci]`, which skips the workflow, and a commit made in GitHub's web interface, whose committer is GitHub's pair, off the identities list, so that its run fails (the owner, 2026-11-27; both to be validated in GitHub's documentation);
-- in how the kit is tested (decision 78, its note): a test changed only through a helper, a fixture or `tests/repos.py` is not found by the check of the tests with no red; the whole list of mutants covers it when a mutant names it; measured: P7's range 0, P6's 45 of 170, to P9's item ([method/P7/notes-outputs.txt](method/P7/notes-outputs.txt), 1 and 2);
-- in the scan mode, an absolute path through a linked folder: `kit scan`'s relative path resolves a symbolic link in its folder, so the file is searched under the target's name, not the link's (P5's reviewer, R-09; decision 102, (2));
-- in the branch with the context word, which the kit does not ship, a context word written with decomposed accents 39 or 40 characters before the value may be missed: the bisection's bound assumes a word spans at most 8 raw characters (P5's reviewer, R-11; decision 102, (2));
-- a name and an address in free text, which have no reliable pattern;
-- the content of an image, a PDF or a binary: it goes to review, but is not read;
-- the session records: the kit has no session extractor, because no session transcript is published;
-- Windows, because no test runs there;
-- the private terms in the CI, which does not have the list;
-- the tokens outside the six vendors' formats: the others are the baseline's job;
-- the data invalid by construction (a wrong check digit, a reserved domain, a DDD outside the list), on purpose;
-- the landline written as ten bare digits;
-- a phone written as 11 bare digits whose number starts with 6, 7 or 8: the bare rule keeps only a DDD followed by 9;
-- a token whose body is shorter than the kit's rule (2.2);
-- a real CNPJ shaped like a date and time, written as 14 bare digits with no `cnpj` near it: the accepted loss, about 1 in 2,000 real CNPJs (estimate; decision 56);
-- a value glued to a letter or to `_`, such as `cpf` followed right by its digits (decision 56);
-- in the branch with the context word, a word in the plural (`cpfs`, `telefones`), which the fixed list does not hold, and a CSV cell between quotes with a line break inside, which shifts its row's columns (decision 56);
-- a phone with a dot as its separator, or with a carrier's trunk prefix; and the 12-digit form with no `9` after the DDD, as unofficial WhatsApp libraries also keep a Brazilian number (chosen by length, not by DDD), when its eight digits do not start 2 to 6 (decision 56, its note of 2026-11-25);
-- other countries' documents;
-- a private term whose capitals are spelled with more letters than its small letters, as German's sharp s in SS: the case is ignored letter by letter (decision 69);
-- changing a leaked key, or rewriting a history already published: the kit finds them, but neither changes nor rewrites;
-- GitHub's layers, which are partial: its block looks only at the author of a push's most recent commit, and its secret scanning holds only on a public repository, and only for vendor keys.
+*Note of 2026-12-02, no time typed (P10's expectation, C; the outside reading of P10's candidate README): the list's one place is [not-caught.md](not-caught.md), which the README shows whole and the suite checks against it; this section kept a list of its own until P10's second session, in Git's history, and holds none since, so that no second list drifts.*
 
 ## 7. What lives outside the repository
 

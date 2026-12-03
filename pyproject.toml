@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "privacy-kit"
 dynamic = ["version"]
-description = "A pre-commit gate that stops a commit or a push holding a private key, a token in one of six vendors' formats, a password assignment, a URL with credentials, a .env file, a CPF, a CNPJ, a Brazilian phone number, an e-mail address, a home folder's path or a term of your private list."
+description = "A pre-commit gate that stops a commit or a push holding a private key, a token with one of six vendors' prefixes, a password assignment, a URL with credentials, a .env file, a CPF, a CNPJ, a Brazilian phone number, an e-mail address, a home folder's path or a term of your private list."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.13"
