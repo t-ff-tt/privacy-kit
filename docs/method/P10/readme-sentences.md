@@ -117,8 +117,8 @@
 | the `pyproject`'s description | test | `tests/test_p10_readme.py`:398 |
 | `kit --help`: "Blocks secrets and personal data before they reach a repository." | v1.1 | `docs/DECISIONS.md`:1037; `src/privacy_kit/cli.py`:204 |
 | `src/privacy_kit/__init__.py`'s docstring | v1.1 | `docs/DECISIONS.md`:1037; `src/privacy_kit/__init__.py`:1 |
-| the topics | at the publication | `docs/DECISIONS.md`:1097 |
-| the release's one line | at the publication | `docs/DECISIONS.md`:1097 |
+| the topics | at the publication | `docs/DECISIONS.md`:1098 |
+| the release's one line | at the publication | `docs/DECISIONS.md`:1098 |
 
 ## The items of the standard README and of the ideal list, in order
 

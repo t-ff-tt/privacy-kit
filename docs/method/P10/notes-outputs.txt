@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 23:18:40 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec  2 23:36:22 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -2565,3 +2565,316 @@ Wed Dec  2 23:17:52 -03 2026
   docs/method/expectations/P10.md:321:- **3, P9's report** ([P9/report.md](../P9/report.md), its line on PM-H-01): the real binary proved the case form alone ([P9's outputs](../P9/notes-outputs.txt), 75); the normalization form was proved by the tests' fake gitleaks, GS13. A dated note under the line, no rewrit
 exit 0
 Wed Dec  2 23:18:03 -03 2026
+
+## 109. size-p10-s3-round2.out: The outside reading's second round's commit 9705d4d: P10 from 10d309c, 1,916 lines outside docs/ and reserve/, within 2,522; the round 36 lines of its 30 to 60; the report
+
+Wed Dec  2 23:20:00 -03 2026
+P10 from 10d309c to 9705d4d: 1,916 lines added outside docs/ and reserve/, 16 files; the ceiling 2,522; within it, 606 left
+the second half, from a7960de: 421 lines added, 5 files; its estimate 150 to 230 (decision 136's form)
+the outside reading's second round, from 0deed15: 36 lines added, 4 files; its estimate 30 to 60 (the expectation, amended at the second round); 1.5 times its top, 90
+exit 0
+Wed Dec  2 23:20:00 -03 2026
+
+## 110. acceptance-s4-checktests.out: After the second round's commit 9705d4d: tools/check_tests.py from 10d309c, nothing deleted nor weakened, the tree still; the report
+
+Wed Dec  2 23:19:52 -03 2026
+the command (s4, checktests): tools/check_tests.py 10d309c ... (2 arguments)
+tests: 952 before, 1003 after
+changed: tests/test_cli.py::test_kit_command_points_at_main (assertions 2 -> 2, lines 6 -> 6)
+changed: tests/test_cli.py::test_version (assertions 1 -> 1, lines 3 -> 3)
+changed: tests/test_install.py::test_the_entry_point_runs_main_only_as_main (assertions 3 -> 3, lines 11 -> 11)
+checktests exit 0
+the tree still: yes (5e7bf42ae432a8fc..., 5e7bf42ae432a8fc...)
+Wed Dec  2 23:19:53 -03 2026
+
+## 111. acceptance-s4-cisteps.out: After the second round's commit 9705d4d: tools/ci_steps.py in a clone, every step passed, the clean clone refused by token, status 0; the report
+
+Wed Dec  2 23:19:53 -03 2026
+the command (s4, cisteps): tools/ci_steps.py ... (1 arguments)
+ci_steps: the workflow is the expected one, alone in its folder
+Processing ./.
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pytest==9.2.0
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting iniconfig>=2 (from pytest==9.2.0)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest==9.2.0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest==9.2.0)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest==9.2.0)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Building wheels for collected packages: privacy-kit
+  Building wheel for privacy-kit (pyproject.toml): started
+  Building wheel for privacy-kit (pyproject.toml): finished with status 'done'
+  Created wheel for privacy-kit: filename=privacy_kit-1.0.0-py3-none-any.whl size=50842 sha256=def0808b39d5b165c6c2d3a213d13b2420c94e94de49e0e7449dc6b207cf438f
+  Stored in directory: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/pip-ephem-wheel-cache-5bf2wviv/wheels/65/8e/de/0e9d4ecd42772a554449b5eb3a2cb546f7a21fbe4ab0513a21
+Successfully built privacy-kit
+Installing collected packages: pygments, privacy-kit, pluggy, packaging, iniconfig, pytest
+
+Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 privacy-kit-1.0.0 pygments-2.21.0 pytest-9.2.0
+kit 1.0.0
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/tmpvvnxwhkh/clone
+configfile: pyproject.toml
+testpaths: tests
+collected 1587 items
+
+tests/test_af2_block.py ..........                                       [  0%]
+tests/test_af2_harness.py ...................                            [  1%]
+tests/test_af2_identity.py ...............................               [  3%]
+tests/test_af2_instrument.py .....................                       [  5%]
+tests/test_af2_keys.py ...........................................       [  7%]
+tests/test_af2_product.py ....                                           [  8%]
+tests/test_af2_red.py .........                                          [  8%]
+tests/test_af_build.py ........................                          [ 10%]
+tests/test_af_forms.py ............                                      [ 10%]
+tests/test_af_instrument.py ............................................ [ 13%]
+.                                                                        [ 13%]
+tests/test_af_run.py ..............................................      [ 16%]
+tests/test_ci.py .......                                                 [ 17%]
+tests/test_citations.py ................................................ [ 20%]
+.........                                                                [ 20%]
+tests/test_clean.py ......                                               [ 21%]
+tests/test_cli.py ..........................                             [ 22%]
+tests/test_commit.py ...................                                 [ 23%]
+tests/test_corpus.py ................................................... [ 27%]
+...                                                                      [ 27%]
+tests/test_counts.py ........                                            [ 27%]
+tests/test_digits.py ........                                            [ 28%]
+tests/test_engine.py ......................                              [ 29%]
+tests/test_errors.py ......................                              [ 31%]
+tests/test_exceptions.py .....................                           [ 32%]
+tests/test_freeze.py ......                                              [ 32%]
+tests/test_git_view.py ....                                              [ 33%]
+tests/test_history.py .............................................      [ 35%]
+tests/test_identities.py ............................................... [ 38%]
+..                                                                       [ 38%]
+tests/test_install.py ................................................   [ 41%]
+tests/test_lists.py ...........                                          [ 42%]
+tests/test_masked.py ....                                                [ 42%]
+tests/test_no_red.py ......                                              [ 43%]
+tests/test_own_config.py .....                                           [ 43%]
+tests/test_p10_clean_clone.py ........                                   [ 44%]
+tests/test_p10_false_alarms.py .....                                     [ 44%]
+tests/test_p10_readme.py ...................................             [ 46%]
+tests/test_p10_reserve.py ....                                           [ 46%]
+tests/test_p8_amendments.py ...                                          [ 47%]
+tests/test_p8_corpus.py .......                                          [ 47%]
+tests/test_p8_gitleaks.py .....................................          [ 49%]
+tests/test_p8_runner.py .........                                        [ 50%]
+tests/test_p8_start_race.py ...                                          [ 50%]
+tests/test_p8_url.py .......                                             [ 51%]
+tests/test_p9_blind.py ........................                          [ 52%]
+tests/test_p9_clock.py .........................................         [ 55%]
+tests/test_p9_excerpts.py ....                                           [ 55%]
+tests/test_p9_gitleaks.py ...............                                [ 56%]
+tests/test_p9_isolation.py ..                                            [ 56%]
+tests/test_p9_launch.py .................                                [ 57%]
+tests/test_p9_probes.py .......                                          [ 57%]
+tests/test_p9_values.py .............................                    [ 59%]
+tests/test_personal.py ................................................. [ 62%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+.........                                                                [ 72%]
+tests/test_planted.py ...........                                        [ 73%]
+tests/test_proof.py ..                                                   [ 73%]
+tests/test_push.py ..................................................    [ 76%]
+tests/test_reader.py ................................................... [ 79%]
+......                                                                   [ 80%]
+tests/test_rules.py .................................................... [ 83%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+..................                                                       [ 93%]
+tests/test_runner.py ..............                                      [ 94%]
+tests/test_terms.py .................................................... [ 97%]
+......                                                                   [ 98%]
+tests/test_timing.py .........                                           [ 98%]
+tests/test_tools.py .....................                                [100%]
+
+======================= 1587 passed in 671.16s (0:11:11) =======================
+functions rewritten: 408; tests run: 1587; tests still passing: 0
+clock_times: no clock time typed in a line added since b22f465
+excerpts: 1070 mutants, each occurs once
+kit: exceptions: 0
+kit: identities: 5
+kit: clean: 166 commits, 1307 files, 0 tags, 3 names
+clean_clone: commands: 13
+clean_clone: command 1: exit 0
+clean_clone: command 2: exit 0
+clean_clone: command 3: exit 0
+clean_clone: command 4: exit 0
+clean_clone: command 5: exit 0
+clean_clone: command 6: exit 0
+clean_clone: command 7: exit 0
+clean_clone: command 8: exit 0
+clean_clone: command 9: exit 0
+clean_clone: command 10: exit 0
+clean_clone: command 11: exit 0
+clean_clone: command 12: exit 0
+clean_clone: command 13: exit 0
+clean_clone: refused: yes, by token
+clean_clone: status: 0
+ci_steps: tools/ci.sh passed
+
+[notice] A new release of pip is available: 26.1 -> 26.3
+[notice] To update, run: python -m pip install --upgrade pip
+kit: private terms: off: --no-private-terms
+cisteps exit 0
+the tree still: yes (5e7bf42ae432a8fc..., 5e7bf42ae432a8fc...)
+Wed Dec  2 23:32:33 -03 2026
+
+## 112. pubcheck-rehearsal-yes-p10.out: The checks before publishing, publication_checks_p10.py rehearsed, the known yes: a fabricated repository, its refs brought, the planted token and term found, nothing else, exit 0; the expectation, the report
+
+Wed Dec  2 22:52:13 -03 2026
+the clone: HEAD d0c56b9936bc, the source's d0c56b9936bc; its branches 2 and tags 1, each equal to the source's: yes
+planted: a branch of 2 commits, the token's file in the history alone; an annotated tag; the rehearsal's unplanted token: no
+(1, the owner's terms) the kit's exit 1; its summary: kit: blocked: 1 finding
+(1, the owner's terms) the terms off: no; planted found: the token 1; other finding or review lines: 0
+(1, the owner's terms) HOLDS
+(2, a fabricated list of one invented term) the kit's exit 1; its summary: kit: blocked: 2 findings
+(2, a fabricated list of one invented term) the terms off: no; planted found: the token 1, the term 1; other finding or review lines: 0
+(2, a fabricated list of one invented term) HOLDS
+(3, gitleaks ba52fb1b..., its default configuration; a .gitleaks.toml at the clone's root: no) its exit 1; findings 1; the planted token 1; others 0
+(3) HOLDS
+the checks before publishing: every one holds
+exit 0
+Wed Dec  2 22:52:14 -03 2026
+
+## 113. pubcheck-rehearsal-no-p10.out: The checks before publishing rehearsed, the known no: an unplanted token on a second branch, each of the three runs names it and fails, exit 1; the expectation, the report
+
+Wed Dec  2 22:52:18 -03 2026
+the clone: HEAD d0c56b9936bc, the source's d0c56b9936bc; its branches 2 and tags 1, each equal to the source's: yes
+planted: a branch of 2 commits, the token's file in the history alone; an annotated tag; the rehearsal's unplanted token: yes
+(1, the owner's terms) the kit's exit 1; its summary: kit: blocked: 2 findings
+(1, the owner's terms) the terms off: no; planted found: the token 1; other finding or review lines: 1
+(1, the owner's terms)   other: d0437b09531d other/two.txt:1: token
+(1, the owner's terms) FAILS
+(2, a fabricated list of one invented term) the kit's exit 1; its summary: kit: blocked: 3 findings
+(2, a fabricated list of one invented term) the terms off: no; planted found: the token 1, the term 1; other finding or review lines: 1
+(2, a fabricated list of one invented term)   other: d0437b09531d other/two.txt:1: token
+(2, a fabricated list of one invented term) FAILS
+(3, gitleaks ba52fb1b..., its default configuration; a .gitleaks.toml at the clone's root: no) its exit 1; findings 2; the planted token 1; others 1, by rule: {"github-pat": 1}
+(3)   other: d0437b09531d other/two.txt:1: github-pat
+(3) FAILS
+the checks before publishing: NOT every one holds
+exit 1
+Wed Dec  2 22:52:20 -03 2026
+
+## 114. pubcheck-9705d4d-p10.out: The checks before publishing on 9705d4d, the README after the second round, in a throwaway clone of every branch and tag: the whole-repository mode with the owner's terms, the planted token alone; with a fabricated list, the token and the invented term in a tag; gitleaks v8.30.1 over the whole history, the planted token alone; every one holds; the expectation, the report
+
+Wed Dec  2 23:33:42 -03 2026
+the clone: HEAD 9705d4d3d082, the source's 9705d4d3d082; its branches 1 and tags 0, each equal to the source's: yes
+planted: a branch of 2 commits, the token's file in the history alone; an annotated tag; the rehearsal's unplanted token: no
+(1, the owner's terms) the kit's exit 1; its summary: kit: blocked: 1 finding
+(1, the owner's terms) the terms off: no; planted found: the token 1; other finding or review lines: 0
+(1, the owner's terms) HOLDS
+(2, a fabricated list of one invented term) the kit's exit 1; its summary: kit: blocked: 2 findings
+(2, a fabricated list of one invented term) the terms off: no; planted found: the token 1, the term 1; other finding or review lines: 0
+(2, a fabricated list of one invented term) HOLDS
+(3, gitleaks ba52fb1b..., its default configuration; a .gitleaks.toml at the clone's root: no) its exit 1; findings 1; the planted token 1; others 0
+(3) HOLDS
+the checks before publishing: every one holds
+exit 0
+Wed Dec  2 23:34:30 -03 2026
+
+## 115. claim-search-preflight-count-p10.out: The owner's answer on decision 149: the pre-flight's wrong count of blocking findings searched for over the whole repository: decision 149's note alone; decision 149's note
+
+Wed Dec  2 23:21:58 -03 2026
+== '8 that block': 1 hits
+  docs/DECISIONS.md:1095: the context.** The pre-flight, one read-only agent on Opus 5.5 at high, found 15 points, 8 that block, each excerpt checked at its line, and changed the brief and the plan before any launch (
+== '8 block': 0 hits
+== '8 blocking': 0 hits
+== 'eight that block': 0 hits
+== '15 points': 1 hits
+  docs/DECISIONS.md:1095: return and the context.** The pre-flight, one read-only agent on Opus 5.5 at high, found 15 points, 8 that block, each excerpt checked at its line, and changed the brief and the plan befor
+== '15 findings': 4 hits
+  docs/STATUS.md:13:hod/P10/notes-outputs.txt), 66 to 70, 72 to 74, 78 to 83). The leak skeptic's pre-flight: 15 findings, applied to its brief and plan, the owner's answers in decision 149's note (86). The tag'
+  docs/method/P5/citations.json:343:  "excerpt": "password_assignment: 540 files, 2015 findings"
+  docs/method/P5/corpus-secrets.txt:6:password_assignment: 540 files, 2015 findings
+  docs/method/P5/report.md:36:ed from a number seen would tune the rule to it: the password assignment in 540 files (2,015 findings), a URL with credentials in 106 (223), a token in 15 (43), a private key in 13 (17), a `.
+exit 0
+Wed Dec  2 23:22:09 -03 2026
+
+## 116. preflight-count-p10.out: The owner's answer on decision 149: the pre-flight's findings counted by script from its record, docs/method/skeptic/p10-leak-preflight.md: 15, 7 that block and 8 to the list, and 4 doubts; decision 149's note
+
+Wed Dec  2 23:35:51 -03 2026
+the record p10-leak-preflight.md: findings 15; doubts 4
+  blocks: 7: PF-01, PF-02, PF-03, PF-04, PF-05, PF-06, PF-08
+  list: 8: PF-07, PF-09, PF-10, PF-11, PF-12, PF-13, PF-14, PF-15
+exit 0
+Wed Dec  2 23:35:51 -03 2026
+
+## 117. slices-list-9705d4d.out: Decision 149: the leak skeptic's slices at 9705d4d by the script then: 8 of the tree and the ninth 934,438 bytes, history 793,373 and messages 141,065, past 900,000, so it stopped; decision 149's note
+
+Wed Dec  2 23:22:21 -03 2026
+slice 1: 16 files, 895,197 bytes, 7,304 lines; lines over 2,000 characters 14; binary files 0; from .github/workflows/ci.yml to docs/method/AF/notes-outputs.txt
+slice 2: 58 files, 899,599 bytes, 14,199 lines; lines over 2,000 characters 2; binary files 0; from docs/method/AF/red.txt to docs/method/P2/review.json
+slice 3: 130 files, 831,006 bytes, 14,248 lines; lines over 2,000 characters 3; binary files 0; from docs/method/P2/review.md to docs/method/P8/checker-launch.txt
+slice 4: 11 files, 777,105 bytes, 12,435 lines; lines over 2,000 characters 1; binary files 0; from docs/method/P8/notes-outputs.txt to docs/method/P9/premortem-machine.json
+slice 5: 56 files, 872,902 bytes, 5,539 lines; lines over 2,000 characters 9; binary files 0; from docs/method/P9/red.txt to docs/method/expectations/P10.md
+slice 6: 82 files, 898,116 bytes, 6,814 lines; lines over 2,000 characters 18; binary files 0; from docs/method/expectations/P1b.md to evaluation/probes/raises.py
+slice 7: 120 files, 894,596 bytes, 19,434 lines; lines over 2,000 characters 0; binary files 0; from evaluation/probes_step.py to tools/clean_clone.py
+slice 8: 14 files, 443,137 bytes, 4,507 lines; lines over 2,000 characters 0; binary files 0; from tools/clock_times.py to tools/timing.py
+slice 9: the history-only lines 3,227 (793,373 bytes, in 506 blobs' runs) and the messages (141,065 bytes); binary blobs left out of the history 0
+STOP: 8 tree slices, the last 934,438 bytes; decision 149 asks 8 and at most 900,000
+exit 1
+Wed Dec  2 23:22:23 -03 2026
+
+## 118. slices-rehearsal-yes-9705d4d.out: Decision 149, its note: slices_p10.py with the messages in the eighth slice, rehearsed at 9705d4d, the known yes: the eighth 584,202 bytes, the ninth 793,373, exit 0; decision 149's note
+
+Wed Dec  2 23:35:28 -03 2026
+slice 1: 16 files, 895,197 bytes, 7,304 lines; lines over 2,000 characters 14; binary files 0; from .github/workflows/ci.yml to docs/method/AF/notes-outputs.txt
+slice 2: 58 files, 899,599 bytes, 14,199 lines; lines over 2,000 characters 2; binary files 0; from docs/method/AF/red.txt to docs/method/P2/review.json
+slice 3: 130 files, 831,006 bytes, 14,248 lines; lines over 2,000 characters 3; binary files 0; from docs/method/P2/review.md to docs/method/P8/checker-launch.txt
+slice 4: 11 files, 777,105 bytes, 12,435 lines; lines over 2,000 characters 1; binary files 0; from docs/method/P8/notes-outputs.txt to docs/method/P9/premortem-machine.json
+slice 5: 56 files, 872,902 bytes, 5,539 lines; lines over 2,000 characters 9; binary files 0; from docs/method/P9/red.txt to docs/method/expectations/P10.md
+slice 6: 82 files, 898,116 bytes, 6,814 lines; lines over 2,000 characters 18; binary files 0; from docs/method/expectations/P1b.md to evaluation/probes/raises.py
+slice 7: 120 files, 894,596 bytes, 19,434 lines; lines over 2,000 characters 0; binary files 0; from evaluation/probes_step.py to tools/clean_clone.py
+slice 8: 14 files and messages.txt, 584,202 bytes, 4,507 lines; lines over 2,000 characters 0; binary files 0; from tools/clock_times.py to tools/timing.py
+slice 9: the history-only lines 3,227 (793,373 bytes, in 506 blobs' runs); the messages, 141,065 bytes, in the eighth; binary blobs left out of the history 0
+exit 0
+Wed Dec  2 23:35:30 -03 2026
+
+## 119. slices-rehearsal-no-9705d4d.out: Decision 149, its note: slices_p10.py rehearsed, the known no: the final check's limit lowered to 790,000, it stops by the ninth, exit 1; decision 149's note
+
+Wed Dec  2 23:35:30 -03 2026
+slice 1: 16 files, 895,197 bytes, 7,304 lines; lines over 2,000 characters 14; binary files 0; from .github/workflows/ci.yml to docs/method/AF/notes-outputs.txt
+slice 2: 58 files, 899,599 bytes, 14,199 lines; lines over 2,000 characters 2; binary files 0; from docs/method/AF/red.txt to docs/method/P2/review.json
+slice 3: 130 files, 831,006 bytes, 14,248 lines; lines over 2,000 characters 3; binary files 0; from docs/method/P2/review.md to docs/method/P8/checker-launch.txt
+slice 4: 11 files, 777,105 bytes, 12,435 lines; lines over 2,000 characters 1; binary files 0; from docs/method/P8/notes-outputs.txt to docs/method/P9/premortem-machine.json
+slice 5: 56 files, 872,902 bytes, 5,539 lines; lines over 2,000 characters 9; binary files 0; from docs/method/P9/red.txt to docs/method/expectations/P10.md
+slice 6: 82 files, 898,116 bytes, 6,814 lines; lines over 2,000 characters 18; binary files 0; from docs/method/expectations/P1b.md to evaluation/probes/raises.py
+slice 7: 120 files, 894,596 bytes, 19,434 lines; lines over 2,000 characters 0; binary files 0; from evaluation/probes_step.py to tools/clean_clone.py
+slice 8: 14 files and messages.txt, 584,202 bytes, 4,507 lines; lines over 2,000 characters 0; binary files 0; from tools/clock_times.py to tools/timing.py
+slice 9: the history-only lines 3,227 (793,373 bytes, in 506 blobs' runs); the messages, 141,065 bytes, in the eighth; binary blobs left out of the history 0
+STOP: 8 tree slices; the eighth with the messages 584202; the ninth 793,373 bytes; decision 149 asks 8, each at most 790,000, and no messages.txt among the eighth's files
+exit 1
+Wed Dec  2 23:35:32 -03 2026
+
+## 120. slices-rehearsal-copy-9705d4d.out: Decision 149, its note: slices_p10.py rehearsed, the copy at 9705d4d: 9 slices, messages.txt in the eighth and history-only-lines.txt in the ninth; decision 149's note
+
+Wed Dec  2 23:35:32 -03 2026
+slice 1: 16 files, 895,197 bytes, 7,304 lines; lines over 2,000 characters 14; binary files 0; from .github/workflows/ci.yml to docs/method/AF/notes-outputs.txt
+slice 2: 58 files, 899,599 bytes, 14,199 lines; lines over 2,000 characters 2; binary files 0; from docs/method/AF/red.txt to docs/method/P2/review.json
+slice 3: 130 files, 831,006 bytes, 14,248 lines; lines over 2,000 characters 3; binary files 0; from docs/method/P2/review.md to docs/method/P8/checker-launch.txt
+slice 4: 11 files, 777,105 bytes, 12,435 lines; lines over 2,000 characters 1; binary files 0; from docs/method/P8/notes-outputs.txt to docs/method/P9/premortem-machine.json
+slice 5: 56 files, 872,902 bytes, 5,539 lines; lines over 2,000 characters 9; binary files 0; from docs/method/P9/red.txt to docs/method/expectations/P10.md
+slice 6: 82 files, 898,116 bytes, 6,814 lines; lines over 2,000 characters 18; binary files 0; from docs/method/expectations/P1b.md to evaluation/probes/raises.py
+slice 7: 120 files, 894,596 bytes, 19,434 lines; lines over 2,000 characters 0; binary files 0; from evaluation/probes_step.py to tools/clean_clone.py
+slice 8: 14 files and messages.txt, 584,202 bytes, 4,507 lines; lines over 2,000 characters 0; binary files 0; from tools/clock_times.py to tools/timing.py
+slice 9: the history-only lines 3,227 (793,373 bytes, in 506 blobs' runs); the messages, 141,065 bytes, in the eighth; binary blobs left out of the history 0
+copied: 9 slices into the folder given
+exit 0
+Wed Dec  2 23:35:33 -03 2026

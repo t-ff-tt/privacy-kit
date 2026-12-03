@@ -1,0 +1,88 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2751,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2771,
+   "excerpt": "the checks before publishing: NOT every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2781,
+   "excerpt": "(1, the owner's terms) the terms off: no; planted found: the token 1; other finding or review lines: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2784,
+   "excerpt": "(2, a fabricated list of one invented term) the terms off: no; planted found: the token 1, the term 1; other finding or review lines: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2786,
+   "excerpt": "its exit 1; findings 1; the planted token 1; others 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2788,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2795,
+   "excerpt": "== '8 that block': 1 hits"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2813,
+   "excerpt": "findings 15; doubts 4"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2814,
+   "excerpt": "blocks: 7: PF-01, PF-02, PF-03, PF-04, PF-05, PF-06, PF-08"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2815,
+   "excerpt": "list: 8: PF-07, PF-09, PF-10, PF-11, PF-12, PF-13, PF-14, PF-15"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2831,
+   "excerpt": "STOP: 8 tree slices, the last 934,438 bytes; decision 149 asks 8 and at most 900,000"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2845,
+   "excerpt": "slice 8: 14 files and messages.txt, 584,202 bytes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2862,
+   "excerpt": "decision 149 asks 8, each at most 790,000"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2878,
+   "excerpt": "copied: 9 slices into the folder given"
+  }
+ ]
+}

@@ -230,6 +230,6 @@
  {"type": "repository", "file": "src/privacy_kit/cli.py", "line": 204, "excerpt": "description=\"Blocks secrets and personal data before they reach a repository.\""},
  {"type": "repository", "file": "docs/DECISIONS.md", "line": 1037, "excerpt": "141. **The README's first line, the About, the `pyproject`'s descripti"},
  {"type": "repository", "file": "src/privacy_kit/__init__.py", "line": 1, "excerpt": "a pre-commit gate that blocks secrets and personal data (PLAN.md, 1)"},
- {"type": "repository", "file": "docs/DECISIONS.md", "line": 1097, "excerpt": "150. **The About is `tools/readme.py --about`'s output, set by the own"},
- {"type": "repository", "file": "docs/DECISIONS.md", "line": 1097, "excerpt": "150. **The About is `tools/readme.py --about`'s output, set by the own"}
+ {"type": "repository", "file": "docs/DECISIONS.md", "line": 1098, "excerpt": "150. **The About is `tools/readme.py --about`'s output, set by the own"},
+ {"type": "repository", "file": "docs/DECISIONS.md", "line": 1098, "excerpt": "150. **The About is `tools/readme.py --about`'s output, set by the own"}
 ]}
