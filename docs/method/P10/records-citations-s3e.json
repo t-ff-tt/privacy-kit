@@ -1,0 +1,52 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2448,
+   "excerpt": "1587 passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2729,
+   "excerpt": "ci_steps: tools/ci.sh passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2788,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4291,
+   "excerpt": "every slice counts: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 3775,
+   "excerpt": "weighted 21.82 dollars (8.99 + 5.68 + 7.15)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4890,
+   "excerpt": "P10 from 10d309c to 86675c8: 1,916 lines added outside docs/ and reserve/, 16 files; the ceiling 2,522; within it, 606 left"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4902,
+   "excerpt": "what is left of P10: 1.25 to 2.50 sessions (estimate), so 2 to 3 whole sessions"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4908,
+   "excerpt": "against decision 71's date, 2026-12-05: 0 of the 4 readings past it"
+  }
+ ]
+}
