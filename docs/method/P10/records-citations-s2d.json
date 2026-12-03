@@ -1,0 +1,112 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1592,
+   "excerpt": "1585 passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1648,
+   "excerpt": "mutants: 29; each at an assertion of its own case: 28"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1657,
+   "excerpt": "mutants: 1; each at an assertion of its own case: 1"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1701,
+   "excerpt": "1585 passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1857,
+   "excerpt": "ci_steps: tools/ci.sh passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1986,
+   "excerpt": "mutants: 29; each at an assertion of its own case: 29"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2142,
+   "excerpt": "ci_steps: tools/ci.sh passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2154,
+   "excerpt": "P10 from 10d309c to c42deaa: 1,889 lines added outside docs/ and reserve/, 16 files; the ceiling 2,522; within it, 633 left"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2155,
+   "excerpt": "the second half, from a7960de: 392 lines added, 5 files; its estimate 150 to 230 (decision 136's form)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2174,
+   "excerpt": "against decision 71's date, 2026-12-05: 1 of the 4 readings past it"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2168,
+   "excerpt": "what is left of P10: 2.00 to 4.25 sessions (estimate), so 2 to 5 whole sessions"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2181,
+   "excerpt": "90,779 tokens by its notice, 1.30 times the estimate"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1670,
+   "excerpt": "rehearsal: every turn as expected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2188,
+   "excerpt": "the tool's environment: exit 128; heads seen 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2213,
+   "excerpt": "clean_clone: refused: yes, by token"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2223,
+   "excerpt": "STOP: the clone by the URL and the tag failed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/red.txt",
+   "line": 410,
+   "excerpt": "8 failed, 25 passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/red.txt",
+   "line": 443,
+   "excerpt": "4 failed, 29 passed"
+  }
+ ]
+}
