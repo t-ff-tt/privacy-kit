@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; and 1 to 145 at the leak skeptic's round, with step 3's acceptance, the slices and the fabricated leaks' places, the match's rehearsals, each agent's check, the batches' sums, the triage and the owner's words counted; and 1 to 150 at P10's third session's close, with the round's record's suite and links, the size and the projection; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec  3 04:10:06 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; and 1 to 145 at the leak skeptic's round, with step 3's acceptance, the slices and the fabricated leaks' places, the match's rehearsals, each agent's check, the batches' sums, the triage and the owner's words counted; and 1 to 150 at P10's third session's close, with the round's record's suite and links, the size and the projection; and 1 to 163 at P10's fourth session's opening, with the third session's bundle and its upload state, then that session's points and tokens, the round's record's check by counts and the same search over it, this opening's checks, the version's change and its entry, the bundle read again and the month's billing; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec  3 15:59:42 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -4908,3 +4908,189 @@ the pace: 23 sessions over 11 days, 2.1 a day; the slowest day, 1
 against decision 71's date, 2026-12-05: 0 of the 4 readings past it
 exit 0
 Thu Dec  3 04:09:55 -03 2026
+
+## 151. bundle-5e57acc.out: P10's third session's close, in place of a fourth push (the owner's answer): the whole repository's git bundle in the kit's iCloud folder, every ref, verified by git bundle verify, its sha256 33eb8ba2...; STATUS
+
+Thu Dec  3 04:10:58 -03 2026
+git bundle create --all: exit 0
+git bundle verify: exit 0; ~/Library/Mobile Documents/com~apple~CloudDocs/privacy-kit-reserve/privacy-kit-2026-12-03-5e57acc.bundle is okay
+the bundle's refs 4; the repository's 3; every ref of the repository in the bundle: yes
+privacy-kit-2026-12-03-5e57acc.bundle: 2,260,995 bytes, sha256 33eb8ba223296cb59a665d30a06988f109d35c50665b1494ba52037fa5ab0123
+its upload state now: {"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUploadedKey":false,"NSURLUbiquitousItemIsUploadingKey":false}
+exit 0
+Thu Dec  3 04:10:59 -03 2026
+
+## 152. bundle-state-5e57acc.out: P10's third session's close: the bundle's upload state by osascript, uploaded; STATUS
+
+Thu Dec  3 04:11:04 -03 2026
+the upload state of privacy-kit-2026-12-03-5e57acc.bundle: {"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUploadedKey":true,"NSURLUbiquitousItemIsUploadingKey":false}
+exit 0
+Thu Dec  3 04:11:05 -03 2026
+
+## 153. usage-points-p10-s3.out: P10's fourth session's opening, step 0: P10's third session's points by the owner's /usage (decision 55's rule, opening to opening; decision 63, as information): the week 18% to 27%, 9 points; Fable 11% to 11%, 0; this opening's reading the owner's print, its minute the owner's; STATUS, P10's report
+
+Thu Dec  3 15:59:01 -03 2026
+P10's third session, week (all models): 18% at its opening to 27% at the next session's opening: 9 points of the week
+P10's third session, week (Fable): 11% at its opening to 11% at the next session's opening: 0 points of the week
+the window at the next session's opening: 3% (another window; a window's points are not summed)
+the readings are the portfolio's account's, every session of it on any machine; the companion's account is not in them
+exit 0
+Thu Dec  3 15:59:01 -03 2026
+
+## 154. previous-session-p10-s4.out: P10's fourth session's opening, step 0: P10's third session's tokens by its whole transcript (afff3b3a), no context's summary, and its nine agents, the leak skeptic's slices, each by the same measure and equal to sections 129 to 137: raw 320,539,183 tokens, weighted 116.45 dollars together (the main 46.85, the nine 69.60); STATUS, P10's report
+
+Thu Dec  3 15:59:01 -03 2026
+== The window: from P10's third session's first timestamp, 2026-12-02 22:28:58, to the owner's /usage at this session's opening, 2026-12-03 15:49:00 (the owner's, to the minute); the owner's first message by image at or after it sent at 2026-12-03 15:49:02 (local, -03) ==
+  2026-12-02 22:28:58 to 2026-12-03 04:36:49  afff3b3a  (folder ends ortfolio-privacy-kit)
+  2026-12-03 15:29:58 to 2026-12-03 15:59:01  c527b36f  (folder ends ortfolio-privacy-kit)
+  main transcripts of the account on this machine meeting the window: 2
+== P10's third session, its main transcript, by type ==
+  its span: 2026-12-02 22:28:58 to 2026-12-03 04:36:49
+  its context's summaries: 0; assistant messages before the first 326, after it 0 (the measure reads the whole file, every part)
+  claude-opus-5-5: input 696; write_5m 0; write_1h 1,385,294; read 144,512,552; output 343,078 (tokens); raw 146,241,620 tokens
+  326 assistant messages; with no split of the cache's writing: 0; unpriced messages: 0; raw 146,241,620 tokens; weighted 46.85 dollars
+== Its agents, by their meta files: 9 ==
+  slice 1, a35bc3dd: raw 27,833,620 tokens (recorded 27,833,620); weighted 10.17 dollars (recorded 10.17); unpriced 0; equal to its record: yes
+  slice 2, a608a1e4: raw 19,935,940 tokens (recorded 19,935,940); weighted 8.01 dollars (recorded 8.01); unpriced 0; equal to its record: yes
+  slice 3, a646ddd8: raw 22,344,269 tokens (recorded 22,344,269); weighted 8.46 dollars (recorded 8.46); unpriced 0; equal to its record: yes
+  slice 4, a352192d: raw 14,019,485 tokens (recorded 14,019,485); weighted 6.18 dollars (recorded 6.18); unpriced 0; equal to its record: yes
+  slice 5, a74ef5ea: raw 17,058,898 tokens (recorded 17,058,898); weighted 7.19 dollars (recorded 7.19); unpriced 0; equal to its record: yes
+  slice 6, a24b21a2: raw 19,052,159 tokens (recorded 19,052,159); weighted 7.77 dollars (recorded 7.77); unpriced 0; equal to its record: yes
+  slice 7, aef85106: raw 24,001,030 tokens (recorded 24,001,030); weighted 8.99 dollars (recorded 8.99); unpriced 0; equal to its record: yes
+  slice 8, a06faf3a: raw 12,510,704 tokens (recorded 12,510,704); weighted 5.68 dollars (recorded 5.68); unpriced 0; equal to its record: yes
+  slice 9, a45e0741: raw 17,541,458 tokens (recorded 17,541,458); weighted 7.15 dollars (recorded 7.15); unpriced 0; equal to its record: yes
+  the nine: raw 174,297,563 tokens; weighted 69.60 dollars; equal to their records 9 of 9
+P10's third session: main transcript raw 146,241,620 tokens, weighted 46.85 dollars; its nine agents raw 174,297,563 tokens, weighted 69.60 dollars; together raw 320,539,183 tokens, weighted 116.45 dollars
+P10's third session's points: in usage-points-p10-s3.out, by usage_points_p10_s3.py (not counted here)
+exit 0
+Thu Dec  3 15:59:02 -03 2026
+
+## 155. record-check-counts-86675c8.out: P10's fourth session's opening, step 0: the round's record as committed at 86675c8, read from Git at the third session's close, by counts alone (the output it comes from spells the words searched and stays in the session notes, rule 4): the replacements 192 and 65 as its header says; the second check's 17 words, 7 lines with a hit, each a file's name, 0 other; STATUS
+
+Thu Dec  3 15:41:06 -03 2026
+the source: record-check-86675c8.out, P10's third session's close, kept in the session notes alone (it spells the words its second check searched for)
+its first line: at 86675c8: the category-4 and K2 text 192, the header says 192; the no-category text 65, the header says 65
+its second check: 17 words searched (English and Portuguese); lines with a hit 7; on a file's name 7; other 0
+each word's hits on a file's name or other, summed: 7 of 7 lines with a hit
+its verdict line, the record's own: the record at 86675c8: both counts as its header says, and no hit outside a file's name
+exit 0
+Thu Dec  3 15:41:06 -03 2026
+
+## 156. lock-over-counts-86675c8.out: P10's fourth session's opening, step 0, the owner's ask: the second check's same search over record-check-counts-86675c8.out itself, its words imported from the check, rehearsed on the output that spells them (a known no, 19 hits): 0 hits; STATUS
+
+Thu Dec  3 15:58:31 -03 2026
+record-check-counts-86675c8.out: 9 lines; the second check's words 17; hits 0; lines with a hit 0
+exit 0
+Thu Dec  3 15:58:31 -03 2026
+
+## 157. session-checks-start-p10-s4.out: P10's fourth session's opening: the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b4382247...: all pass, gitleaks' binary included; STATUS
+
+Thu Dec  3 15:38:58 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (bfd5de20275332e24b29e241bae6347fd56db49e)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+exit 0
+Thu Dec  3 15:39:01 -03 2026
+
+## 158. p10-s4-start-credential.out: P10's fourth session's opening: gh's and Git's credentials, ok; the login counted in the text, 0; STATUS
+
+github.com
+  ✓ Logged in to github.com account <the account> (GH_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+
+  ✓ Logged in to github.com account <the account> (keyring)
+  - Active account: false
+  - Git operations protocol: https
+gh auth status exit 0
+api privacy-kit: ok
+git ls-remote origin: ok
+
+## 159. p10-s4-start-ci-last-run.out: P10's fourth session's opening: the CI's last run, 55e7ecd's, push, completed, success; both jobs 7 of 7 steps; STATUS
+
+the last runs, by gh run list --json (no run id):
+  {"conclusion": "success", "createdAt": "2026-12-03T00:23:24Z", "displayTitle": "P10's second session's close: STATUS and the start page, the outbox t\u2026", "event": "push", "headSha": "55e7ecd43963dfbd6a7c2abc823b488ca35c1373", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-02T09:38:10Z", "displayTitle": "P10's first session's close: STATUS and the start page, the outbox to 50", "event": "push", "headSha": "66ea4b8363a88832eedc2f6af2b7783dd9b88592", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-01T21:36:08Z", "displayTitle": "P9's close: the records of the pin, the timing, the proof, the push a\u2026", "event": "push", "headSha": "76a75d117039bb134d91e5f101e2a6db7adfe341", "status": "completed"}
+the last run, by gh run view --json: 55e7ecd43963dfbd6a7c2abc823b488ca35c1373 completed success
+  tests (3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+
+## 160. p10-s4-start-cc-versions.out: P10's fourth session's opening: this session's process, by ps, runs the editor extension's binary, 2.1.335, the editor's extensions.json giving its install on 2026-12-03; the third session ran 2.1.334, so the version changed; STATUS
+
+Thu Dec  3 15:38:15 -03 2026
+this session's process, the first ancestor of this script named claude, by ps: pid 73517, started Thu Dec  3 15:29:58 2026
+  its executable: ~/.vscode/extensions/anthropic.claude-code-2.1.335-darwin-arm64/resources/native-binary/claude
+  its --version: 2.1.335 (Claude Code) (exit 0)
+the editor's extension folders of Claude Code: 1: anthropic.claude-code-2.1.335-darwin-arm64
+the editor's extensions.json, anthropic.claude-code: version 2.1.335, installed 2026-12-03 04:37:06
+the Terminal's claude, the first on the PATH: ~/.local/bin/claude, a link to ~/.local/share/claude/versions/2.1.335, the link's time 2026-12-02 21:50:16
+  its --version: 2.1.335 (Claude Code) (exit 0)
+this session runs the Terminal's claude: no
+the home folder's absolute path and the users' root folder in this output: 0
+exit 0
+Thu Dec  3 15:38:16 -03 2026
+
+## 161. p10-s4-start-changelog.out: P10's fourth session's opening: the 2.1.335 CHANGELOG entry, the same file and entry the third session read (sha256 450efaab... and 7e9f9169...), read before any run as this session's: none of it changes the kit, the harness or the CI; nothing blocks; STATUS
+
+Thu Dec  3 15:38:33 -03 2026
+the session's version, by ps: p10-s4-start-cc-versions.out
+the CHANGELOG.md, downloaded by curl -q --proto '=https' -f -L with no credential from raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md into a new empty folder: sha256 450efaab162456394034b010ee18927a542d8862d6803d6695220025defdd82d, 12,637 lines
+the 2.1.335 entry: its lines 3 to 130, 128 lines, sha256 7e9f91693a6bc08f8a984aa60a5cf91655a6131bb96b92285df0cb6ad94288f2
+the version (p10-s4-start-cc-versions.out): this session runs the editor extension's binary, 2.1.335, installed by the editor at its time in that output; P10's third session ran 2.1.334, so the version changed and its entry is read before any run, now as this session's: what it adds and changes is live here, and what it fixes no longer is; the entry is the one P10's third session read the other way round, the same lines and sha256 (p10-s3-start-changelog-3.out)
+what may touch this session's runs, in the orchestrator's words (the entry's own lines by number): the context usage indicator no longer showing full after a session went back from the 400K auto-compact window to 1M (107): the owner's reading of the context, which decides step 4's start and the stopping points, can be taken from the indicator as it shows; the Account and usage dialog no longer vanishing when a permission request arrives (117): the owner's /usage readings; clicks on a permission prompt's Yes no longer ignored in the new look (102); several worktree-isolated agents started at once no longer failing (24), and Remove at the worktree exit question no longer deleting files or commits (61): this session plans no agent with a worktree's isolation and enters no worktree by the editor's tool; a background agent no longer losing its task when woken in a session that saves no transcript (65): this session saves its transcript, and any agent's stop and cost are said before its launch; the "nice(5) failed" line no longer printed for each background job of a zsh command in the macOS sandbox (29): a background run's console reads without it; sandboxed git on macOS no longer failing on HTTPS with blank lines in NODE_EXTRA_CA_CERTS (60): this session's git ls-remote is checked at this opening (p10-s4-start-credential.out), and the clean clone by the local tag runs under sandbox-exec, not this sandbox; the git status Claude sees at the conversation's start without color codes (48): nothing reads it as a result; resumed sessions no longer showing "Background shell command didn't finish" for an expired Monitor (58): this session is not resumed; the new Interrupt hook event (15) and the session.stop mod event's fields (13): no hook or mod of this account is read by the round; the rest (the cloud, Windows, Linux, Bedrock, the mobile apps, computer use, Chrome, the plugins, the design and artifact tools, the display): nothing of the round
+none of it changes the kit, the harness or the CI; nothing blocks
+exit 0
+Thu Dec  3 15:38:33 -03 2026
+
+## 162. bundle-recheck-p10-s4.out: P10's fourth session's opening: the third session's bundle read again in the kit's iCloud folder: its sha256 and size equal to bundle-5e57acc.out's, uploaded; STATUS
+
+Thu Dec  3 15:39:32 -03 2026
+privacy-kit-2026-12-03-5e57acc.bundle: 2,260,995 bytes (recorded 2,260,995), sha256 33eb8ba223296cb59a665d30a06988f109d35c50665b1494ba52037fa5ab0123
+the sha256 equal to bundle-5e57acc.out's: yes
+its upload state now: {"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUploadedKey":true,"NSURLUbiquitousItemIsUploadingKey":false}
+uploaded: yes
+exit 0
+Thu Dec  3 15:39:32 -03 2026
+
+## 163. billing-month-p10-s4.out: P10's fourth session, step 1's first condition (decision 146, (1)): the month's metered usage on GitHub's billing page, read by the owner in the browser, the token refused (HTTP 403): 1.43 dollars gross, 0 billed; 16.57 of the 18 left, above the floor of 10.90; after the three pushes at the estimate's top, 5.67 (an estimate); STATUS, P10's report
+
+Thu Dec  3 15:59:01 -03 2026
+the month's metered usage by day, gross (dollars): 2026-12-01 1.04; 2026-12-02 0.22; 2026-12-03 0.17
+gross: 1.04 + 0.22 + 0.17 = 1.43 dollars; billed 0.00 dollars
+left of the included 18.00 dollars: 18.00 - 1.43 = 16.57 dollars
+decision 146, (1)'s floor 10.90 dollars: above, step 1 goes on
+after the three pushes at the estimate's top, 10.90 dollars: 5.67 dollars left (an estimate)
+exit 0
+Thu Dec  3 15:59:01 -03 2026

@@ -1,0 +1,178 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4916,
+   "excerpt": "git bundle verify: exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4926,
+   "excerpt": "\"NSURLUbiquitousItemIsUploadedKey\":true"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4933,
+   "excerpt": "18% at its opening to 27% at the next session's opening: 9 points of the week"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4934,
+   "excerpt": "11% at its opening to 11% at the next session's opening: 0 points of the week"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4963,
+   "excerpt": "together raw 320,539,183 tokens, weighted 116.45 dollars"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4952,
+   "excerpt": "== Its agents, by their meta files: 9 =="
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4962,
+   "excerpt": "equal to their records 9 of 9"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4972,
+   "excerpt": "the category-4 and K2 text 192, the header says 192; the no-category text 65, the header says 65"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4973,
+   "excerpt": "lines with a hit 7; on a file's name 7; other 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4982,
+   "excerpt": "hits 0; lines with a hit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4996,
+   "excerpt": "pinned commit: OK (bfd5de20275332e24b29e241bae6347fd56db49e)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5002,
+   "excerpt": "frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5007,
+   "excerpt": "gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5008,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5022,
+   "excerpt": "gh auth status exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5024,
+   "excerpt": "git ls-remote origin: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5032,
+   "excerpt": "the last run, by gh run view --json: 55e7ecd43963dfbd6a7c2abc823b488ca35c1373 completed success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5033,
+   "excerpt": "tests (3.13): completed success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5041,
+   "excerpt": "tests (3.15): completed success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5054,
+   "excerpt": "its executable: ~/.vscode/extensions/anthropic.claude-code-2.1.335-darwin-arm64/resources/native-binary/claude"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5057,
+   "excerpt": "the editor's extensions.json, anthropic.claude-code: version 2.1.335"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5060,
+   "excerpt": "this session runs the Terminal's claude: no"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5070,
+   "excerpt": "its lines 3 to 130, 128 lines, sha256 7e9f91693a6bc08f8a984aa60a5cf91655a6131bb96b92285df0cb6ad94288f2"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5073,
+   "excerpt": "none of it changes the kit, the harness or the CI; nothing blocks"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5081,
+   "excerpt": "the sha256 equal to bundle-5e57acc.out's: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5083,
+   "excerpt": "uploaded: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5091,
+   "excerpt": "gross: 1.04 + 0.22 + 0.17 = 1.43 dollars; billed 0.00 dollars"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5092,
+   "excerpt": "left of the included 18.00 dollars: 18.00 - 1.43 = 16.57 dollars"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5093,
+   "excerpt": "decision 146, (1)'s floor 10.90 dollars: above, step 1 goes on"
+  }
+ ]
+}
