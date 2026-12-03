@@ -234,5 +234,6 @@
  {"type": "repository", "file": "docs/DECISIONS.md", "line": 1038, "excerpt": "141. **The README's first line, the About, the `pyproject`'s descripti"},
  {"type": "repository", "file": "src/privacy_kit/__init__.py", "line": 1, "excerpt": "a pre-commit gate that blocks secrets and personal data (PLAN.md, 1)"},
  {"type": "repository", "file": "docs/DECISIONS.md", "line": 1100, "excerpt": "150. **The About is `tools/readme.py --about`'s output, set by the own"},
- {"type": "repository", "file": "docs/DECISIONS.md", "line": 1100, "excerpt": "150. **The About is `tools/readme.py --about`'s output, set by the own"}
+ {"type": "repository", "file": "docs/DECISIONS.md", "line": 1100, "excerpt": "150. **The About is `tools/readme.py --about`'s output, set by the own"},
+ {"type": "repository", "file": "docs/DECISIONS.md", "line": 1104, "excerpt": "the release's title and its line, which this record left unfixed."}
 ]}

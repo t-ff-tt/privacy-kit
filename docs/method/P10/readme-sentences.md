@@ -118,7 +118,7 @@
 | `kit --help`: "Blocks secrets and personal data before they reach a repository." | v1.1 | `docs/DECISIONS.md`:1038; `src/privacy_kit/cli.py`:204 |
 | `src/privacy_kit/__init__.py`'s docstring | v1.1 | `docs/DECISIONS.md`:1038; `src/privacy_kit/__init__.py`:1 |
 | the topics | at the publication | `docs/DECISIONS.md`:1100 |
-| the release's one line | at the publication | `docs/DECISIONS.md`:1100 |
+| the release: its title `privacy-kit v1.0.0` and its one line `The README at this tag: https://github.com/<the account>/privacy-kit/blob/v1.0.0/README.md` | at the publication | `docs/DECISIONS.md`:1100; `docs/DECISIONS.md`:1104 |
 
 ## The items of the standard README and of the ideal list, in order
 
