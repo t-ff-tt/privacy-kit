@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; and 1 to 145 at the leak skeptic's round, with step 3's acceptance, the slices and the fabricated leaks' places, the match's rehearsals, each agent's check, the batches' sums, the triage and the owner's words counted; and 1 to 150 at P10's third session's close, with the round's record's suite and links, the size and the projection; and 1 to 163 at P10's fourth session's opening, with the third session's bundle and its upload state, then that session's points and tokens, the round's record's check by counts and the same search over it, this opening's checks, the version's change and its entry, the bundle read again and the month's billing; and 1 to 168 at the macOS job's green, with the size's forecast by script and the job's acceptance before its commit; and 1 to 176 before the README's macOS line, with the job's commit's size and its checks after it, the first push's dry run, push, CI and minutes, and decision 152's checker's cost; and 1 to 177 with the size by both measures; and 1 to 180 with the second push's acceptance before its commit; and 1 to 205 at P10's fourth session's close, with the second push's commit's checks, its dry run, push, CI and minutes, the context's measure and the month's billing again, the tag's wheel, rehearsals, checks, local clean clone, dry run, push, CI and minutes, the clean clone by the real URL, the remote's refs and the projection; and 1 to 215 at P10's fifth session's opening, with the fourth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the version's change and its entry, and the bundle read again; and 1 to 253 at P10's fifth session's close, with the opening's step: the context at step 0's end, the token's reach, the About and the topics compared, the remote's refs, the runs against the scanned and the counts, each check rehearsed first, the earlier repository renamed, the anonymous environment's proof, the opening, the anonymous clean clone, the release and the checks after it, and the projection; and 1 to 264 at P10's sixth session's opening, with the fifth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the remote's refs, the runs against the scanned and the bundle read again; and 1 to 269 at P10's sixth session's step 1, with the Actions logs' scan's four outputs, kept in the session notes until the first push after the opening, and kit status's counts in the portfolio's repositories; and 1 to 279 there, with the mechanical checks, the rehearsals of the counts and of the names' check, that check before the bring, and the P10 items against the README; and 1 to 281 there, with the report's cost summed and the README's blocks checked; and 1 to 283 at its first part's close, with the projection and its rehearsal; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec  3 23:47:49 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; and 1 to 145 at the leak skeptic's round, with step 3's acceptance, the slices and the fabricated leaks' places, the match's rehearsals, each agent's check, the batches' sums, the triage and the owner's words counted; and 1 to 150 at P10's third session's close, with the round's record's suite and links, the size and the projection; and 1 to 163 at P10's fourth session's opening, with the third session's bundle and its upload state, then that session's points and tokens, the round's record's check by counts and the same search over it, this opening's checks, the version's change and its entry, the bundle read again and the month's billing; and 1 to 168 at the macOS job's green, with the size's forecast by script and the job's acceptance before its commit; and 1 to 176 before the README's macOS line, with the job's commit's size and its checks after it, the first push's dry run, push, CI and minutes, and decision 152's checker's cost; and 1 to 177 with the size by both measures; and 1 to 180 with the second push's acceptance before its commit; and 1 to 205 at P10's fourth session's close, with the second push's commit's checks, its dry run, push, CI and minutes, the context's measure and the month's billing again, the tag's wheel, rehearsals, checks, local clean clone, dry run, push, CI and minutes, the clean clone by the real URL, the remote's refs and the projection; and 1 to 215 at P10's fifth session's opening, with the fourth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the version's change and its entry, and the bundle read again; and 1 to 253 at P10's fifth session's close, with the opening's step: the context at step 0's end, the token's reach, the About and the topics compared, the remote's refs, the runs against the scanned and the counts, each check rehearsed first, the earlier repository renamed, the anonymous environment's proof, the opening, the anonymous clean clone, the release and the checks after it, and the projection; and 1 to 264 at P10's sixth session's opening, with the fifth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the remote's refs, the runs against the scanned and the bundle read again; and 1 to 269 at P10's sixth session's step 1, with the Actions logs' scan's four outputs, kept in the session notes until the first push after the opening, and kit status's counts in the portfolio's repositories; and 1 to 279 there, with the mechanical checks, the rehearsals of the counts and of the names' check, that check before the bring, and the P10 items against the README; and 1 to 281 there, with the report's cost summed and the README's blocks checked; and 1 to 283 at its first part's close, with the projection and its rehearsal; and 1 to 294 at P10's seventh session's opening, with the sixth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the remote's refs, the runs against the scanned and the bundle read again; these keep their numbers. The clock at this bring, by bring.py's `date`: Fri Dec  4 03:50:56 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -7007,3 +7007,179 @@ the pace: 26 sessions over 12 days, 2.2 a day; the slowest day, 1
 against decision 71's date, 2026-12-05: 0 of the 4 readings past it
 exit 0
 Thu Dec  3 23:47:40 -03 2026
+
+## 284. bundle-3cafba9.out: P10's sixth session's close, its first part, the repository public and no push at this close (decision 152; decision 26's why): the whole repository's git bundle in the kit's iCloud folder, every ref, the tag included, verified by git bundle verify, its sha256 911f8a7e...; STATUS
+
+Thu Dec  3 23:50:31 -03 2026
+git bundle create --all: exit 0
+git bundle verify: exit 0; ~/Library/Mobile Documents/com~apple~CloudDocs/privacy-kit-reserve/privacy-kit-2026-12-03-3cafba9.bundle is okay
+the bundle's refs 5; the repository's 4; every ref of the repository in the bundle: yes
+privacy-kit-2026-12-03-3cafba9.bundle: 2,332,054 bytes, sha256 911f8a7ecd56f411e255c90062b5566ebefb02d41991d6e922485636f6814673
+its upload state now: {"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUploadedKey":false,"NSURLUbiquitousItemIsUploadingKey":false}
+exit 0
+Thu Dec  3 23:50:32 -03 2026
+
+## 285. bundle-state-3cafba9.out: P10's sixth session's close, its first part: the bundle's upload state by osascript, uploaded; STATUS
+
+Thu Dec  3 23:51:49 -03 2026
+the upload state of privacy-kit-2026-12-03-3cafba9.bundle: {"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUploadedKey":true,"NSURLUbiquitousItemIsUploadingKey":false}
+exit 0
+Thu Dec  3 23:51:49 -03 2026
+
+## 286. usage-points-p10-s6.out: P10's seventh session's opening, step 0: P10's sixth session's points by the owner's /usage (decision 55's rule, opening to opening; decision 63, as information): the week 30% to 31%, 1 point; Fable 11% to 11%, 0; this opening's reading the owner's print, its time the owner's, already holding this session's start, so the difference covers both at the resolution of 1 point; STATUS, P10's report
+
+Fri Dec  4 03:50:28 -03 2026
+P10's sixth session, week (all models): 30% at its opening to 31% at the next session's opening: 1 point of the week
+P10's sixth session, week (Fable): 11% at its opening to 11% at the next session's opening: 0 points of the week
+the window at the next session's opening: 2% (another window; a window's points are not summed)
+the readings are the portfolio's account's, every session of it on any machine; the companion's account is not in them
+the next opening's reading, 03:34:36, already holds that session's start, since 03:26: the difference covers both, at the resolution of 1 point
+exit 0
+Fri Dec  4 03:50:28 -03 2026
+
+## 287. previous-session-p10-s7-b.out: P10's seventh session's opening, step 0: P10's sixth session's tokens by its whole transcript (808c24e4), no context's summary, no agent: raw 50,902,913 tokens, weighted 16.82 dollars; STATUS, P10's report
+
+Fri Dec  4 03:50:27 -03 2026
+== The window: from P10's sixth session's first timestamp, 2026-12-03 22:55:33, to the owner's /usage at this session's opening, 2026-12-04 03:34:36 (the owner's, to the second); the owner's first message by image at or after it sent at 2026-12-04 03:35:53 (local, -03) ==
+  2026-12-04 03:26:10 to 2026-12-04 03:50:27  7593267f  (folder ends ortfolio-privacy-kit)
+  2026-12-03 22:55:33 to 2026-12-04 00:01:03  808c24e4  (folder ends ortfolio-privacy-kit)
+  main transcripts of the account on this machine meeting the window: 2
+== P10's sixth session, its main transcript, by type ==
+  its span: 2026-12-03 22:55:33 to 2026-12-04 00:01:03
+  its context's summaries: 0; assistant messages before the first 188, after it 0 (the measure reads the whole file, every part)
+  claude-opus-5-5: input 386; write_5m 0; write_1h 412,936; read 50,317,179; output 172,412 (tokens); raw 50,902,913 tokens
+  188 assistant messages; with no split of the cache's writing: 0; unpriced messages: 0; raw 50,902,913 tokens; weighted 16.82 dollars
+== Its agents, by their meta files: 0 ==
+  the 0: raw 0 tokens; weighted 0.00 dollars; equal to their records 0 of 0
+P10's sixth session: main transcript raw 50,902,913 tokens, weighted 16.82 dollars; its 0 agents raw 0 tokens, weighted 0.00 dollars; together raw 50,902,913 tokens, weighted 16.82 dollars
+P10's sixth session's points: in usage-points-p10-s6.out, by usage_points_p10_s6.py (not counted here)
+exit 0
+Fri Dec  4 03:50:28 -03 2026
+
+## 288. session-checks-start-p10-s7.out: P10's seventh session's opening: the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b4382247...: all pass, gitleaks' binary included; STATUS
+
+Fri Dec  4 03:31:06 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (bfd5de20275332e24b29e241bae6347fd56db49e)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+exit 0
+Fri Dec  4 03:31:09 -03 2026
+
+## 289. p10-s7-start-credential.out: P10's seventh session's opening: gh's and Git's credentials, ok; the login counted in the text, 0; STATUS
+
+github.com
+  ✓ Logged in to github.com account <the account> (GH_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+
+  ✓ Logged in to github.com account <the account> (keyring)
+  - Active account: false
+  - Git operations protocol: https
+gh auth status exit 0
+api privacy-kit: ok
+git ls-remote origin: ok
+
+## 290. p10-s7-start-ci-last-run.out: P10's seventh session's opening: the CI's last run, the tag's, c058b4f on the ref v1.0.0, push, completed, success; the four jobs, macOS and Ubuntu with 3.13 and 3.15, 7 of 7 steps each; no run after it; STATUS
+
+the last runs, by gh run list --json (no run id):
+  {"conclusion": "success", "createdAt": "2026-12-03T21:39:31Z", "displayTitle": "P10's README says macOS; decision 152, after the opening each push a \u2026", "event": "push", "headBranch": "v1.0.0", "headSha": "c058b4f2f44a6e348f34ecc7e26a722c1d8c726d", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-03T21:05:51Z", "displayTitle": "P10's README says macOS; decision 152, after the opening each push a \u2026", "event": "push", "headBranch": "main", "headSha": "c058b4f2f44a6e348f34ecc7e26a722c1d8c726d", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-03T19:53:49Z", "displayTitle": "P10's macOS job: the CI's matrix on Ubuntu and macOS, each with 3.13 \u2026", "event": "push", "headBranch": "main", "headSha": "788788c74b583be4454579af66bce6c9d056029a", "status": "completed"}
+the last run, by gh run view --json: c058b4f2f44a6e348f34ecc7e26a722c1d8c726d completed success
+  tests (macos-latest, 3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (ubuntu-latest, 3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (ubuntu-latest, 3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (macos-latest, 3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+
+## 291. p10-s7-start-cc-versions.out: P10's seventh session's opening: this session's process, by ps, runs the editor extension's binary, 2.1.336, the sixth session's, so the version did not change and no entry is read; STATUS
+
+Fri Dec  4 03:31:16 -03 2026
+this session's process, the first ancestor of this script named claude, by ps: pid 55339, started Fri Dec  4 03:26:10 2026
+  its executable: ~/.vscode/extensions/anthropic.claude-code-2.1.336-darwin-arm64/resources/native-binary/claude
+  its --version: 2.1.336 (Claude Code) (exit 0)
+the editor's extension folders of Claude Code: 1: anthropic.claude-code-2.1.336-darwin-arm64
+the editor's extensions.json, anthropic.claude-code: version 2.1.336, installed 2026-12-03 20:21:15
+the Terminal's claude, the first on the PATH: ~/.local/bin/claude, a link to ~/.local/share/claude/versions/2.1.336, the link's time 2026-12-03 15:49:49
+  its --version: 2.1.336 (Claude Code) (exit 0)
+this session runs the Terminal's claude: no
+the home folder's absolute path and the users' root folder in this output: 0
+exit 0
+Fri Dec  4 03:31:16 -03 2026
+
+## 292. ls-remote-refs-start-p10-s7.out: P10's seventh session's opening, by ls_remote_refs_p10_s5.py as rehearsed at the fifth session: the remote's refs, the four expected, HEAD and main at c058b4f, the tag at its object, no refs/pull; STATUS
+
+Fri Dec  4 03:31:57 -03 2026
+the ls-remote text: git ls-remote origin, exit 0
+  HEAD: c058b4f2f44a (as the local)
+  refs/heads/main: c058b4f2f44a (as the local)
+  refs/tags/v1.0.0: 20104ea70376 (as the local)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as the local)
+the remote's refs 4; expected 4; problems 0
+exit 0
+Fri Dec  4 03:31:58 -03 2026
+
+## 293. runs-vs-scanned-start-p10-s7.out: P10's seventh session's opening, by runs_vs_scanned_p10_s5.py as rehearsed at the fifth session: the Actions runs the API lists, each attempt, against the official scan's 33: the same, none unfinished; STATUS
+
+Fri Dec  4 03:31:58 -03 2026
+gh auth status exit 0
+the scanned list: sha256 6714be48faee...; runs 33, attempts 33
+the API now: runs 33, attempts 33; not completed 0
+listed and not scanned: 0; scanned and not listed: 0
+the runs counted against the scanned: the same
+exit 0
+Fri Dec  4 03:32:00 -03 2026
+
+## 294. bundle-recheck-p10-s7.out: P10's seventh session's opening: the sixth session's bundle read again in the kit's iCloud folder: its sha256 and size equal to bundle-3cafba9.out's, uploaded; the comparison rehearsed first with a known no; STATUS
+
+Fri Dec  4 03:32:05 -03 2026
+privacy-kit-2026-12-03-3cafba9.bundle: 2,332,054 bytes (recorded 2,332,054), sha256 911f8a7ecd56f411e255c90062b5566ebefb02d41991d6e922485636f6814673
+the sha256 equal to bundle-3cafba9.out's: yes
+its upload state now: {"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUploadedKey":true,"NSURLUbiquitousItemIsUploadingKey":false}
+uploaded: yes
+exit 0
+Fri Dec  4 03:32:05 -03 2026
