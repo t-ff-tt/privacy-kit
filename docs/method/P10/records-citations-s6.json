@@ -1,0 +1,142 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6635,
+   "excerpt": "the bundle's refs 5; the repository's 4; every ref of the repository in the bundle: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6636,
+   "excerpt": "privacy-kit-2026-12-03-4291178.bundle: 2,313,873 bytes, sha256 71e95a009e36974b4f747838ae509f7c60008c38ed7969377387339e0d1b1a03"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6644,
+   "excerpt": "\"NSURLUbiquitousItemIsUploadedKey\":true"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6651,
+   "excerpt": "P10's fifth session, week (all models): 29% at its opening to 30% at the next session's opening: 1 point of the week"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6652,
+   "excerpt": "P10's fifth session, week (Fable): 11% at its opening to 11% at the next session's opening: 0 points of the week"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6655,
+   "excerpt": "the next opening's reading, 23:03, already holds that session's start, since 22:55: the difference covers both, at the resolution of 1 point"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6668,
+   "excerpt": "its context's summaries: 0; assistant messages before the first 173, after it 0 (the measure reads the whole file, every part)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6671,
+   "excerpt": "== Its agents, by their meta files: 0 =="
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6673,
+   "excerpt": "together raw 42,870,693 tokens, weighted 14.70 dollars"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6700,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6714,
+   "excerpt": "gh auth status exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6716,
+   "excerpt": "git ls-remote origin: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6724,
+   "excerpt": "the last run, by gh run view --json: c058b4f2f44a6e348f34ecc7e26a722c1d8c726d completed success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6725,
+   "excerpt": "tests (macos-latest, 3.15): completed success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6733,
+   "excerpt": "tests (ubuntu-latest, 3.13): completed success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6741,
+   "excerpt": "tests (ubuntu-latest, 3.15): completed success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6749,
+   "excerpt": "tests (macos-latest, 3.13): completed success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6762,
+   "excerpt": "its executable: ~/.vscode/extensions/anthropic.claude-code-2.1.336-darwin-arm64/resources/native-binary/claude"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6781,
+   "excerpt": "the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6792,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6790,
+   "excerpt": "the API now: runs 33, attempts 33; not completed 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6800,
+   "excerpt": "the sha256 equal to bundle-4291178.out's: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6802,
+   "excerpt": "uploaded: yes"
+  }
+ ]
+}
