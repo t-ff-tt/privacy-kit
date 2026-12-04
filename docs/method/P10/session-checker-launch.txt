@@ -40,3 +40,27 @@ in dollars, by P9's session checker as measured (2.23 dollars over 281,618 token
 session-p10-checker.md: 8,126 bytes; paths cited 8, missing at 4fca318 0; decisions named 8, unknown 0; PLAN sections [], absent 0; placeholders none, as expected; clock times typed 0
 problems: 0
 
+## The owner's /usage before it: the window 8%, the week (all models) 32%, the Fable week 11%
+
+## The stop (the prompt: by the line, decision 34, and by the bytes the brief lists, not by P9's 40 minutes): the session notes' checker_watch_p10_s7.py, rehearsed with a known yes and two known noes, reads the agent's context's peak in its transcript every 20 seconds and stops the round past 544,785 tokens; its own lifetime, 180 minutes, is a stop too
+
+## The launch: one agent, Sonnet 5.5, effort high, passed explicitly; read only, in the repository at 8fdda88; in the background
+
+## Its stop, while it ran (the session notes' checker_watch_p10_s7.py)
+watching agent acd498cbcd56a279b: the stop 544,785 tokens; every 20 s; lifetime 175 min
+the agent finished: its context's peak 207,214 tokens, under the stop 544,785; 128 assistant messages
+
+## Its return, after it (the session notes' extract_session_checker_p10_s7.py, by its transcript)
+the session checker: findings 4 (medium, low, low, low), doubts 7, checked 4; tool calls 67; transcript raw 9,213,492 tokens, 66 messages, weighted 1.83 dollars; notice 210,338 tokens against the estimate's top 363,190: 0.58 times; past the stop's 544,785: no
+calls naming the machine folder: 0; iCloud Drive: 0; the transcripts' folder: 0; the folder reserve/: 0; Bash commands with a redirection into a file: 1; tools other than Bash, Read, Grep and Glob: 0
+
+## Its writes, by kind (the owner's ask, AGENTS.md, 4.6; the session notes' agent_writes_p10_s7.py, its tool calls' inputs alone)
+Bash commands: 66
+the extraction's pattern matched: 1; of them, a '>' outside quotes: 0
+commands holding tee, outside quotes: 0
+commands holding cp, outside quotes: 0
+commands holding mv, outside quotes: 0
+commands holding rm, outside quotes: 0
+commands holding touch, outside quotes: 0
+commands holding mkdir, outside quotes: 0
+commands holding git that writes, outside quotes: 0

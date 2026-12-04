@@ -1,0 +1,46 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7373,
+   "excerpt": "the agent finished: its context's peak 207,214 tokens, under the stop 544,785; 128 assistant messages"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7380,
+   "excerpt": "the session checker: findings 4 (medium, low, low, low), doubts 7, checked 4; tool calls 67; transcript raw 9,213,492 tokens, 66 messages, weighted 1.83 dollars; notice 210,338 tokens against the estimate's top 363,190: 0.58 times; past the stop's 544,785: no"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7381,
+   "excerpt": "calls naming the machine folder: 0; iCloud Drive: 0; the transcripts' folder: 0; the folder reserve/: 0; Bash commands with a redirection into a file: 1; tools other than Bash, Read, Grep and Glob: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7389,
+   "excerpt": "the extraction's pattern matched: 1; of them, a '>' outside quotes: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7396,
+   "excerpt": "commands holding git that writes, outside quotes: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7407,
+   "excerpt": "citations: 4; ok: 4; failed: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7414,
+   "excerpt": "readme: process: differs from its source"
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "checked": [
+  "git log 76a75d1..HEAD (30 commits) and the filtered diff by file: README.md (read in full outside the generated blocks), docs/DECISIONS.md decisions 131 to 152 and the notes under decisions 26, 73, 127 and 128, docs/method/P10/report.md, docs/STATUS.md and docs/START-HERE.md diffs, docs/PLAN.md, not-caught.md, false-alarms.md, own-data-refusals.md, P9/report.md diff, expectations/P10.md (amendments, lines 300-419), tools/reserve_check.py, false_alarms.py, clean_clone.py, the workflow, ci_steps/ci.sh, version/test diffs, tools/readme.py (process, rounds, roles, false_alarms)",
+  "docs/method/P10/notes-outputs.txt: section titles 1-308, and the bodies of 24, 60, 61, 84, 116, 117, 141, 142, 144, 145, 175, 181, 182, 280, 307 and the agents' peaks and sums in 129-140; docs/method/P9/notes-outputs.txt diff (149-152); docs/method/P10/red.txt: section titles, counts and exits",
+  "by script-free arithmetic checked against outputs: 275.09, 856,374,894 tokens, 18 points (sum of the five sessions); 26.64+21.14+21.82=69.60; 529+... slice peaks 397,474 to 573,161; 36 mutants (34+2), 1,059/1,067/1,071 mutant counts; 139.21=104.07+35.14; 1,025-2=1,023; 2,522=1.5x1,681; 6.588=2.188+2.212+2.188; 18 checking records=16+plan+reserve-preflight; 13 commands in the README block; 28+1+1+1+2=33 rows",
+  "a subject of the owner's private life"
+ ],
+ "findings": [
+  {
+   "id": "S-01",
+   "severity": "medium",
+   "text_excerpt": "41 briefs to agents ([the briefs](docs/method/briefs/)), by the role each brief's name gives: 21 checkers",
+   "file": "README.md",
+   "citation": {
+    "type": "repository",
+    "file": "README.md",
+    "line": 259,
+    "excerpt": "41 briefs to agents ([the briefs](docs/method/briefs/)), by the role each brief's name gives: 21 checkers"
+   },
+   "source": "README.md, line 259 (generated block `process`), against tools/readme.py `process()`, which counts docs/method/briefs/*.md less README.md and counts roles by each brief's name",
+   "source_excerpt": "briefs = sorted(p.name for p in (method / \"briefs\").glob(\"*.md\") if p.name != \"README.md\")",
+   "problem": "At HEAD the briefs folder holds 42 briefs (43 entries with its README.md) and 22 whose name says checker: the commit 8fdda88 added session-p10-checker.md (this brief). The README's generated block, equal to its source at 4fca318 (output 302), is not equal to it at HEAD, so RM1's check of the blocks against their sources would fail on this tree. The README's count line is therefore stale by one brief. It is also a record contradicting its own generator; the block regenerates by `tools/readme.py --write`, and its `16 session checkers' records` and `rounds` table change again when this round's JSON record is added.",
+   "new_text": "42 briefs to agents ([the briefs](docs/method/briefs/)), by the role each brief's name gives: 22 checkers"
+  },
+  {
+   "id": "S-02",
+   "severity": "low",
+   "text_excerpt": "104 units and 237 citations",
+   "file": "docs/method/P10/report.md",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P10/report.md",
+    "line": 10,
+    "excerpt": "104 units and 237 citations"
+   },
+   "source": "docs/method/P10/readme-sentences-citations.json at commit 3cafba9 (the report's own commit) and notes-outputs.txt section 307",
+   "source_excerpt": "units 106; rows 106; outside 6; order rows 29; citations 248",
+   "problem": "No recorded output gives 237 citations. The sentence table's citations record held 237 entries at a3e8cf6 and 4291178, 240 at 3cafba9 where the report was written (3 more entries for the clean-clone row, the same table's 104 rows), and 248 with 106 units after the credit line (output 307). The report's number is another than the table's at its own commit and than the HEAD's; its README bullet should either carry the later numbers or say at which commit it counts.",
+   "new_text": "104 units and 240 citations at this part's commit, 106 units and 248 after the credit line (307)"
+  },
+  {
+   "id": "S-03",
+   "severity": "low",
+   "text_excerpt": "After `c058b4f`, every commit changed `docs/` alone.",
+   "file": "docs/method/P10/report.md",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P10/report.md",
+    "line": 21,
+    "excerpt": "After `c058b4f`, every commit changed `docs/` alone."
+   },
+   "source": "git diff --stat c058b4f HEAD -- . ':!docs' ':!reserve'",
+   "source_excerpt": "README.md | 2 ++",
+   "problem": "True at the report's commit (3cafba9) and false at HEAD: 4fca318, the credit line, added 2 lines to README.md, outside docs/. The report is to be completed in this part, so the sentence and the size line beside it (1,924 at c058b4f) need the credit line's 2 lines, 1,926, that the expectation's last amendment forecasts.",
+   "new_text": "After `c058b4f`, every commit changed `docs/` alone but the credit line's, 2 lines of the README (the seventh session)."
+  },
+  {
+   "id": "S-04",
+   "severity": "low",
+   "text_excerpt": "v1.0.0 differs from it in its version's line alone",
+   "file": "README.md",
+   "citation": {
+    "type": "repository",
+    "file": "README.md",
+    "line": 13,
+    "excerpt": "v1.0.0 differs from it in its version's line alone"
+   },
+   "source": "docs/method/P10/notes-outputs.txt section 194 and decision 131",
+   "source_excerpt": "git diff --numstat 40cbbfb v1.0.0 over src/, the runner and the reader: one line changed, the version's in src/privacy_kit/__init__.py",
+   "problem": "The one-line difference was measured over src/, the runner and the reader alone (output 194, the README's own diff command in 'What was measured'). Between 40cbbfb and v1.0.0 the pyproject's description, the tests, tools, the CI and the docs also changed (decision 141; diff stat of this range), so the first-screen sentence, read as the kit's whole tree, says more than was measured. Its scope should be in the sentence.",
+   "new_text": "v1.0.0 differs from it, in the code the measures read (`src/`, the runner and the reader), in its version's line alone"
+  }
+ ],
+ "doubts": [
+  "STATUS.md and START-HERE.md at HEAD still list the credit line (row 29) as next, while 4fca318 made it; the notes say STATUS is redone at the close, so this is read as in flight, not a finding.",
+  "Claims with no recorded output behind them, taken from the owner or a browser and not checkable here: secret scanning's alerts 0 open and 0 closed at the sixth and seventh openings; the earlier repository's address answering 404 with no login (decision 147's note); decision 148's '29 runs, 26 green and 3 failed'; the month's billing figures beyond output 189. Marked as the owner's or as estimates in the text; not counted as findings.",
+  "The README's credit line names a real person's talk and a manifesto with links, by the owner's recommended words; read as an owner decision, not a leak. The README also says 'the owner's reading', a wording the README otherwise does not use for the author ('I' in the last section).",
+  "Decision 139, precision (1), says reserve_check prints 'names, sha256 and counts alone'; the code prints names with differs/missing/not-in-the-block and counts, never a sha256. Read as a ceiling ('alone'), so not a finding.",
+  "Output 175 estimates 10.01 dollars left after two more pushes, under decision 146's floor of 10.90 for the first push; the floor was applied before the first push (16.57 left, section 163), and the later reading (189) was 12.29, so no contradiction, but the estimate is a different quantity than the floor.",
+  "The statements about what the session notes' scripts do (rehearsals, checks of names) are checked only against the recorded outputs, as the brief says; their code was not read.",
+  "I did not read the sentence table's rows beyond those cited, the citation JSON records (script-checked) or the new tests' bodies and tools/readme.py beyond process, rounds, roles and false_alarms; the suite, mutants and CI cover them."
+ ]
+}
