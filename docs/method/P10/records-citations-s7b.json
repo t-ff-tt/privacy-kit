@@ -1,0 +1,142 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7223,
+   "excerpt": "yes: exit 0: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7224,
+   "excerpt": "no (another channel): exit 1: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7225,
+   "excerpt": "no (another title): exit 1: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7237,
+   "excerpt": "talk: status 200: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7238,
+   "excerpt": "talk: the channel as STATUS says: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7239,
+   "excerpt": "talk: the name in its title or its description: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7240,
+   "excerpt": "manifesto: status 200: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7241,
+   "excerpt": "manifesto: the title as STATUS says: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7250,
+   "excerpt": "talk: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7260,
+   "excerpt": "talk: FAILED"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7268,
+   "excerpt": "talk: the README https://www.youtube.com/watch?v=-NFMsM2y0Vk (43 characters); STATUS https://www.youtube.com/watch?v=-NFMsM2y0Vk (43 characters); equal, character by character"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7269,
+   "excerpt": "manifesto: the README https://www.slopmanifesto.com (29 characters); STATUS https://www.slopmanifesto.com (29 characters); equal, character by character"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7278,
+   "excerpt": "readme: 19 blocks, each equal to its source"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7285,
+   "excerpt": "readme: 0 blocks rewritten: none"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7293,
+   "excerpt": "readme: 19 blocks, each equal to its source"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7324,
+   "excerpt": "1587 passed in 651.46s (0:10:51)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7326,
+   "excerpt": "the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7333,
+   "excerpt": "functions rewritten: 408; tests run: 1587; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7342,
+   "excerpt": "no_red: 55 tests new or changed since the base; with no red: 0; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7350,
+   "excerpt": "excerpts: 1071 mutants, each occurs once"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7357,
+   "excerpt": "units 106; rows 106; outside 6; order rows 29; citations 248"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7358,
+   "excerpt": "citations: 248; ok: 248; failed: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7365,
+   "excerpt": "links: 34; of the repository: 26; problems: 0"
+  }
+ ]
+}

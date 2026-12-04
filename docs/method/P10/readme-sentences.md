@@ -105,9 +105,11 @@
 | 99 | License and third parties | The alphanumeric CNPJ's letters and check digits, and a phone number's first digits by Anatel's Resolution 74… | record | `docs/method/facts-before-reserve.md`:8; `docs/method/facts-before-reserve.md`:30; `docs/PLAN.md`:65 |
 | 100 | License and third parties | What the README says of gitleaks' release rests on decision 99; | decision | `docs/DECISIONS.md`:758 |
 | 101 | License and third parties | Meta's and GitHub's pages are cited where they are used, each with the date it was read. | page | [docs/method/P10/readme-citations.json:12](../../../docs/method/P10/readme-citations.json#L12) |
-| 102 | Resumo em português | the block `lead-pt` | block | [tests/test_p10_readme.py:410](../../../tests/test_p10_readme.py#L410) |
-| 103 | Resumo em português | Ele lê o conteúdo, os caminhos, as mensagens, as tags e as identidades, no commit e no push, e o histórico in… | decision | `docs/PLAN.md`:117 |
-| 104 | Resumo em português | Foi medido numa reserva às cegas, escrita antes de qualquer código por um agente que nunca viu o código, e ro… | record | `docs/DECISIONS.md`:97; [docs/method/P9/notes-outputs.txt:4908](../../../docs/method/P9/notes-outputs.txt#L4908) |
+| 102 | License and third parties | This README's order follows the owner's reading of two sources, credited here with no quote and no claim made… | record | `docs/STATUS.md`:43; `docs/STATUS.md`:42 |
+| 103 | License and third parties | Dex Horthy's talk on the AI Engineer channel and "No AI Slop: A Manifesto". | record | `docs/STATUS.md`:43; `docs/STATUS.md`:42; [docs/method/P10/notes-outputs.txt:7238](../../../docs/method/P10/notes-outputs.txt#L7238); [docs/method/P10/notes-outputs.txt:7241](../../../docs/method/P10/notes-outputs.txt#L7241); [docs/method/P10/notes-outputs.txt:7270](../../../docs/method/P10/notes-outputs.txt#L7270); [docs/method/P10/notes-outputs.txt:7271](../../../docs/method/P10/notes-outputs.txt#L7271) |
+| 104 | Resumo em português | the block `lead-pt` | block | [tests/test_p10_readme.py:410](../../../tests/test_p10_readme.py#L410) |
+| 105 | Resumo em português | Ele lê o conteúdo, os caminhos, as mensagens, as tags e as identidades, no commit e no push, e o histórico in… | decision | `docs/PLAN.md`:117 |
+| 106 | Resumo em português | Foi medido numa reserva às cegas, escrita antes de qualquer código por um agente que nunca viu o código, e ro… | record | `docs/DECISIONS.md`:97; [docs/method/P9/notes-outputs.txt:4908](../../../docs/method/P9/notes-outputs.txt#L4908) |
 
 ## What GitHub and the package show beside it
 

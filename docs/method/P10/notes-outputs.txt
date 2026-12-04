@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; and 1 to 145 at the leak skeptic's round, with step 3's acceptance, the slices and the fabricated leaks' places, the match's rehearsals, each agent's check, the batches' sums, the triage and the owner's words counted; and 1 to 150 at P10's third session's close, with the round's record's suite and links, the size and the projection; and 1 to 163 at P10's fourth session's opening, with the third session's bundle and its upload state, then that session's points and tokens, the round's record's check by counts and the same search over it, this opening's checks, the version's change and its entry, the bundle read again and the month's billing; and 1 to 168 at the macOS job's green, with the size's forecast by script and the job's acceptance before its commit; and 1 to 176 before the README's macOS line, with the job's commit's size and its checks after it, the first push's dry run, push, CI and minutes, and decision 152's checker's cost; and 1 to 177 with the size by both measures; and 1 to 180 with the second push's acceptance before its commit; and 1 to 205 at P10's fourth session's close, with the second push's commit's checks, its dry run, push, CI and minutes, the context's measure and the month's billing again, the tag's wheel, rehearsals, checks, local clean clone, dry run, push, CI and minutes, the clean clone by the real URL, the remote's refs and the projection; and 1 to 215 at P10's fifth session's opening, with the fourth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the version's change and its entry, and the bundle read again; and 1 to 253 at P10's fifth session's close, with the opening's step: the context at step 0's end, the token's reach, the About and the topics compared, the remote's refs, the runs against the scanned and the counts, each check rehearsed first, the earlier repository renamed, the anonymous environment's proof, the opening, the anonymous clean clone, the release and the checks after it, and the projection; and 1 to 264 at P10's sixth session's opening, with the fifth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the remote's refs, the runs against the scanned and the bundle read again; and 1 to 269 at P10's sixth session's step 1, with the Actions logs' scan's four outputs, kept in the session notes until the first push after the opening, and kit status's counts in the portfolio's repositories; and 1 to 279 there, with the mechanical checks, the rehearsals of the counts and of the names' check, that check before the bring, and the P10 items against the README; and 1 to 281 there, with the report's cost summed and the README's blocks checked; and 1 to 283 at its first part's close, with the projection and its rehearsal; and 1 to 294 at P10's seventh session's opening, with the sixth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the remote's refs, the runs against the scanned and the bundle read again; these keep their numbers. The clock at this bring, by bring.py's `date`: Fri Dec  4 03:50:56 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; and 1 to 145 at the leak skeptic's round, with step 3's acceptance, the slices and the fabricated leaks' places, the match's rehearsals, each agent's check, the batches' sums, the triage and the owner's words counted; and 1 to 150 at P10's third session's close, with the round's record's suite and links, the size and the projection; and 1 to 163 at P10's fourth session's opening, with the third session's bundle and its upload state, then that session's points and tokens, the round's record's check by counts and the same search over it, this opening's checks, the version's change and its entry, the bundle read again and the month's billing; and 1 to 168 at the macOS job's green, with the size's forecast by script and the job's acceptance before its commit; and 1 to 176 before the README's macOS line, with the job's commit's size and its checks after it, the first push's dry run, push, CI and minutes, and decision 152's checker's cost; and 1 to 177 with the size by both measures; and 1 to 180 with the second push's acceptance before its commit; and 1 to 205 at P10's fourth session's close, with the second push's commit's checks, its dry run, push, CI and minutes, the context's measure and the month's billing again, the tag's wheel, rehearsals, checks, local clean clone, dry run, push, CI and minutes, the clean clone by the real URL, the remote's refs and the projection; and 1 to 215 at P10's fifth session's opening, with the fourth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the version's change and its entry, and the bundle read again; and 1 to 253 at P10's fifth session's close, with the opening's step: the context at step 0's end, the token's reach, the About and the topics compared, the remote's refs, the runs against the scanned and the counts, each check rehearsed first, the earlier repository renamed, the anonymous environment's proof, the opening, the anonymous clean clone, the release and the checks after it, and the projection; and 1 to 264 at P10's sixth session's opening, with the fifth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the remote's refs, the runs against the scanned and the bundle read again; and 1 to 269 at P10's sixth session's step 1, with the Actions logs' scan's four outputs, kept in the session notes until the first push after the opening, and kit status's counts in the portfolio's repositories; and 1 to 279 there, with the mechanical checks, the rehearsals of the counts and of the names' check, that check before the bring, and the P10 items against the README; and 1 to 281 there, with the report's cost summed and the README's blocks checked; and 1 to 283 at its first part's close, with the projection and its rehearsal; and 1 to 294 at P10's seventh session's opening, with the sixth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the remote's refs, the runs against the scanned and the bundle read again; and 1 to 302 at P10's seventh session's step 1 (a), with the credit line's two pages opened and their rehearsal, the two addresses compared and their rehearsals, and the README's blocks checked before and after it; and 1 to 306 there, with the acceptance of the credit line before its commit; and 1 to 308 there, with the sentence table and the README's links after it; these keep their numbers. The clock at this bring, by bring.py's `date`: Fri Dec  4 04:34:22 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -7183,3 +7183,185 @@ its upload state now: {"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUpl
 uploaded: yes
 exit 0
 Fri Dec  4 03:32:05 -03 2026
+
+## 295. link-pages-rehearsal-p10-s7.out: P10's seventh session, step 1 (a): the credit line's two pages, the check's script rehearsed by --from on fabricated pages: a known yes, exit 0; two known noes, another channel and another title, each exit 1; P10's expectation, the sentence table
+
+Fri Dec  4 04:06:29 -03 2026
+--- yes: exit 0
+talk: https://example.test/watch?v=abc; status 200; final host (from a file); 179 characters
+  its title: A talk - YouTube
+  its channel: Some Channel
+manifesto: https://manifesto.example.test; status 200; final host (from a file); 52 characters
+  its title: A Manifesto
+talk: status 200: ok
+talk: the channel as STATUS says: ok
+talk: the name in its title or its description: ok
+manifesto: status 200: ok
+manifesto: the title as STATUS says: ok
+--- no-channel: exit 1
+talk: https://example.test/watch?v=abc; status 200; final host (from a file); 182 characters
+  its title: A talk - YouTube
+  its channel: Another Channel
+manifesto: https://manifesto.example.test; status 200; final host (from a file); 52 characters
+  its title: A Manifesto
+talk: status 200: ok
+talk: the channel as STATUS says: FAILED
+talk: the name in its title or its description: ok
+manifesto: status 200: ok
+manifesto: the title as STATUS says: ok
+--- no-title: exit 1
+talk: https://example.test/watch?v=abc; status 200; final host (from a file); 179 characters
+  its title: A talk - YouTube
+  its channel: Some Channel
+manifesto: https://manifesto.example.test; status 200; final host (from a file); 55 characters
+  its title: Something Else
+talk: status 200: ok
+talk: the channel as STATUS says: ok
+talk: the name in its title or its description: ok
+manifesto: status 200: ok
+manifesto: the title as STATUS says: FAILED
+yes: exit 0: ok
+no (another channel): exit 1: ok
+no (another title): exit 1: ok
+exit 0
+Fri Dec  4 04:06:29 -03 2026
+
+## 296. link-pages-p10-s7.out: P10's seventh session, step 1 (a): the credit line's two pages opened by script with no credential, their addresses taken from STATUS's lines: the talk, status 200, its channel and the name as STATUS gives them; the manifesto, status 200, its title as STATUS gives it; P10's expectation, the sentence table
+
+Fri Dec  4 04:06:33 -03 2026
+talk: https://www.youtube.com/watch?v=-NFMsM2y0Vk; status 200; final host www.youtube.com; 1,657,762 characters
+  its title: 12 Rules for a Software Factory That Doesn't Ship Slop — Dex Horthy, Factory - YouTube
+  its channel: AI Engineer
+manifesto: https://www.slopmanifesto.com; status 200; final host www.slopmanifesto.com; 90,072 characters
+  its title: No AI Slop: A Manifesto
+talk: status 200: ok
+talk: the channel as STATUS says: ok
+talk: the name in its title or its description: ok
+manifesto: status 200: ok
+manifesto: the title as STATUS says: ok
+exit 0
+Fri Dec  4 04:06:34 -03 2026
+
+## 297. links-compare-rehearsal-yes-p10-s7.out: P10's seventh session, step 1 (a): the two addresses' comparison rehearsed on fabricated files, the known yes: equal, exit 0; P10's expectation
+
+Fri Dec  4 04:18:51 -03 2026
+talk: the README https://ex.test/watch?v=A1 (26 characters); STATUS https://ex.test/watch?v=A1 (26 characters); equal, character by character
+manifesto: the README https://m.example.test (22 characters); STATUS https://m.example.test (22 characters); equal, character by character
+talk: ok
+manifesto: ok
+exit 0
+Fri Dec  4 04:18:51 -03 2026
+
+## 298. links-compare-rehearsal-no-p10-s7.out: P10's seventh session, step 1 (a): the two addresses' comparison rehearsed, the known no: one character changed, the index named, exit 1; P10's expectation
+
+Fri Dec  4 04:18:51 -03 2026
+talk: the README https://ex.test/watch?v=A2 (26 characters); STATUS https://ex.test/watch?v=A1 (26 characters); they differ at index 25
+manifesto: the README https://m.example.test (22 characters); STATUS https://m.example.test (22 characters); equal, character by character
+talk: FAILED
+manifesto: ok
+exit 1
+Fri Dec  4 04:18:51 -03 2026
+
+## 299. links-compare-p10-s7.out: P10's seventh session, step 1 (a): the README's two addresses of the credit line against STATUS's, character by character: both equal; P10's expectation, the sentence table
+
+Fri Dec  4 04:18:55 -03 2026
+talk: the README https://www.youtube.com/watch?v=-NFMsM2y0Vk (43 characters); STATUS https://www.youtube.com/watch?v=-NFMsM2y0Vk (43 characters); equal, character by character
+manifesto: the README https://www.slopmanifesto.com (29 characters); STATUS https://www.slopmanifesto.com (29 characters); equal, character by character
+talk: ok
+manifesto: ok
+exit 0
+Fri Dec  4 04:18:55 -03 2026
+
+## 300. readme-check-p10-s7-a.out: P10's seventh session, at the opening, before the README changed: tools/readme.py's check, 19 blocks each equal to its source, the pin of a change with no red (AGENTS.md, 3.2); P10's expectation
+
+Fri Dec  4 03:52:49 -03 2026
+readme: 19 blocks, each equal to its source
+exit 0
+Fri Dec  4 03:52:49 -03 2026
+
+## 301. readme-write-p10-s7-a.out: P10's seventh session, step 1 (a), after the credit line: tools/readme.py --write, 0 blocks rewritten; P10's expectation
+
+Fri Dec  4 04:19:01 -03 2026
+readme: 0 blocks rewritten: none
+readme: 19 blocks, each equal to its source
+exit 0
+Fri Dec  4 04:19:01 -03 2026
+
+## 302. readme-check-p10-s7-b.out: P10's seventh session, step 1 (a), after the credit line: tools/readme.py's check, 19 blocks each equal to its source; P10's expectation
+
+Fri Dec  4 04:19:01 -03 2026
+readme: 19 blocks, each equal to its source
+exit 0
+Fri Dec  4 04:19:01 -03 2026
+
+## 303. acceptance-s7a-suite.out: P10's seventh session, step 1 (a), the credit line before its commit, on AC power: the suite, 1,587 passed, the tree still; P10's expectation, P10's report
+
+Fri Dec  4 04:20:24 -03 2026
+the command (s7a, suite): -m pytest -q ... (5 arguments)
+........................................................................ [  4%]
+........................................................................ [  9%]
+........................................................................ [ 13%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 40%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+........................................................................ [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 86%]
+........................................................................ [ 90%]
+........................................................................ [ 95%]
+........................................................................ [ 99%]
+...                                                                      [100%]
+1587 passed in 651.46s (0:10:51)
+suite exit 0
+the tree still: yes (d81e423d4de95e2a..., d81e423d4de95e2a...)
+Fri Dec  4 04:31:15 -03 2026
+
+## 304. acceptance-s7a-none.out: P10's seventh session, step 1 (a), before its commit: the None-check, 408 functions rewritten, 0 of 1,587 tests still passing, the tree still; P10's expectation, P10's report
+
+Fri Dec  4 04:32:46 -03 2026
+the command (s7a, none): tools/none_check.py ... (1 arguments)
+functions rewritten: 408; tests run: 1587; tests still passing: 0
+none exit 0
+the tree still: yes (d81e423d4de95e2a..., d81e423d4de95e2a...)
+Fri Dec  4 04:33:43 -03 2026
+
+## 305. acceptance-s7a-nored.out: P10's seventh session, step 1 (a), before its commit: tools/no_red.py from 10d309c, 55 tests new or changed, 0 with no red and 0 with no mutant, the tree still; P10's expectation, P10's report
+
+Fri Dec  4 04:33:43 -03 2026
+the command (s7a, nored): tools/no_red.py 10d309c docs/method/P10/red.txt ... (3 arguments)
+no_red: 55 tests new or changed since the base; with no red: 0; with no mutant: 0
+nored exit 0
+the tree still: yes (d81e423d4de95e2a..., d81e423d4de95e2a...)
+Fri Dec  4 04:33:44 -03 2026
+
+## 306. excerpts-p10-s7-a.out: P10's seventh session, step 1 (a), before its commit: tools/excerpts.py, 1,071 mutants, each excerpt once; P10's expectation, P10's report
+
+Fri Dec  4 04:34:01 -03 2026
+excerpts: 1071 mutants, each occurs once
+exit 0
+Fri Dec  4 04:34:01 -03 2026
+
+## 307. readme-table-r32.out: P10's seventh session, step 1 (a): the sentence table rebuilt with the credit line, its two units each proved by STATUS's two lines that credit the sources: 106 units, 248 citations, each ok; P10's expectation, P10's report
+
+Fri Dec  4 04:19:53 -03 2026
+units 106; rows 106; outside 6; order rows 29; citations 248
+citations: 248; ok: 248; failed: 0
+exit 0
+Fri Dec  4 04:19:53 -03 2026
+
+## 308. readme-links-p10-s7-a.out: P10's seventh session, step 1 (a): the README's links after the credit line, by the session notes' check of decision 142: 34 links, 26 of the repository, 0 problems; P10's expectation
+
+Fri Dec  4 04:20:13 -03 2026
+links: 34; of the repository: 26; problems: 0
+exit 0
+Fri Dec  4 04:20:14 -03 2026
