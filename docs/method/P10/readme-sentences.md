@@ -50,7 +50,7 @@
 | 44 | The choices, and what was dis… | **gitleaks as the baseline** (decision 15): | decision | `docs/DECISIONS.md`:90 |
 | 45 | The choices, and what was dis… | MIT, like the kit, its version pinned by its binary's checksums. | decision | `docs/DECISIONS.md`:91 |
 | 46 | The choices, and what was dis… | Discarded: trufflehog, which verifies a secret with its vendor unless told not to, and so would send the plan… | decision | `docs/DECISIONS.md`:92; `docs/method/plan-interview.md`:77 |
-| 47 | The choices, and what was dis… | **What waits for v1.1:** `kit --help`'s sentence and the package's docstring, narrowed as this README's first… | decision | `docs/DECISIONS.md`:1038; `docs/DECISIONS.md`:1045; `docs/STATUS.md`:38 |
+| 47 | The choices, and what was dis… | **What waits for v1.1:** `kit --help`'s sentence and the package's docstring, narrowed as this README's first… | decision | `docs/DECISIONS.md`:1038; `docs/DECISIONS.md`:1045; `docs/STATUS.md`:39 |
 | 48 | The blind reserve, the main m… | Before any code existed, one agent (Claude Opus 5.5, at its highest effort) read only three files of this rep… | record | `docs/DECISIONS.md`:97; `docs/DECISIONS.md`:98; [docs/method/R/checks.txt:14](../../../docs/method/R/checks.txt#L14); [docs/method/R/checks.txt:15](../../../docs/method/R/checks.txt#L15); [docs/method/R/checks.txt:16](../../../docs/method/R/checks.txt#L16) |
 | 49 | The blind reserve, the main m… | Every value of the reserve, the planted and the clean sets is synthetic, built at run time; the corpus is pub… | decision | `docs/DECISIONS.md`:97; `AGENTS.md`:405 |
 | 50 | The blind reserve, the main m… | The reserve froze by the sha256 of each of its files (decision 16), nobody read it until the code froze, and … | record | `docs/DECISIONS.md`:97; [docs/method/P9/notes-outputs.txt:4845](../../../docs/method/P9/notes-outputs.txt#L4845); `docs/PLAN.md`:280 |
@@ -117,8 +117,8 @@
 | the `pyproject`'s description | test | `tests/test_p10_readme.py`:398 |
 | `kit --help`: "Blocks secrets and personal data before they reach a repository." | v1.1 | `docs/DECISIONS.md`:1038; `src/privacy_kit/cli.py`:204 |
 | `src/privacy_kit/__init__.py`'s docstring | v1.1 | `docs/DECISIONS.md`:1038; `src/privacy_kit/__init__.py`:1 |
-| the topics | at the publication | `docs/DECISIONS.md`:1100 |
-| the release: its title `privacy-kit v1.0.0` and its one line `The README at this tag: https://github.com/<the account>/privacy-kit/blob/v1.0.0/README.md` | at the publication | `docs/DECISIONS.md`:1100; `docs/DECISIONS.md`:1104 |
+| the topics | at the publication | `docs/DECISIONS.md`:1102 |
+| the release: its title `privacy-kit v1.0.0` and its one line `The README at this tag: https://github.com/<the account>/privacy-kit/blob/v1.0.0/README.md` | at the publication | `docs/DECISIONS.md`:1102; `docs/DECISIONS.md`:1106 |
 
 ## The items of the standard README and of the ideal list, in order
 

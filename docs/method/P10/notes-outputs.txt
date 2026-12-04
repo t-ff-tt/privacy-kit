@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; and 1 to 145 at the leak skeptic's round, with step 3's acceptance, the slices and the fabricated leaks' places, the match's rehearsals, each agent's check, the batches' sums, the triage and the owner's words counted; and 1 to 150 at P10's third session's close, with the round's record's suite and links, the size and the projection; and 1 to 163 at P10's fourth session's opening, with the third session's bundle and its upload state, then that session's points and tokens, the round's record's check by counts and the same search over it, this opening's checks, the version's change and its entry, the bundle read again and the month's billing; and 1 to 168 at the macOS job's green, with the size's forecast by script and the job's acceptance before its commit; and 1 to 176 before the README's macOS line, with the job's commit's size and its checks after it, the first push's dry run, push, CI and minutes, and decision 152's checker's cost; and 1 to 177 with the size by both measures; and 1 to 180 with the second push's acceptance before its commit; and 1 to 205 at P10's fourth session's close, with the second push's commit's checks, its dry run, push, CI and minutes, the context's measure and the month's billing again, the tag's wheel, rehearsals, checks, local clean clone, dry run, push, CI and minutes, the clean clone by the real URL, the remote's refs and the projection; and 1 to 215 at P10's fifth session's opening, with the fourth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the version's change and its entry, and the bundle read again; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec  3 20:41:06 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; and 1 to 145 at the leak skeptic's round, with step 3's acceptance, the slices and the fabricated leaks' places, the match's rehearsals, each agent's check, the batches' sums, the triage and the owner's words counted; and 1 to 150 at P10's third session's close, with the round's record's suite and links, the size and the projection; and 1 to 163 at P10's fourth session's opening, with the third session's bundle and its upload state, then that session's points and tokens, the round's record's check by counts and the same search over it, this opening's checks, the version's change and its entry, the bundle read again and the month's billing; and 1 to 168 at the macOS job's green, with the size's forecast by script and the job's acceptance before its commit; and 1 to 176 before the README's macOS line, with the job's commit's size and its checks after it, the first push's dry run, push, CI and minutes, and decision 152's checker's cost; and 1 to 177 with the size by both measures; and 1 to 180 with the second push's acceptance before its commit; and 1 to 205 at P10's fourth session's close, with the second push's commit's checks, its dry run, push, CI and minutes, the context's measure and the month's billing again, the tag's wheel, rehearsals, checks, local clean clone, dry run, push, CI and minutes, the clean clone by the real URL, the remote's refs and the projection; and 1 to 215 at P10's fifth session's opening, with the fourth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the version's change and its entry, and the bundle read again; and 1 to 253 at P10's fifth session's close, with the opening's step: the context at step 0's end, the token's reach, the About and the topics compared, the remote's refs, the runs against the scanned and the counts, each check rehearsed first, the earlier repository renamed, the anonymous environment's proof, the opening, the anonymous clean clone, the release and the checks after it, and the projection; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec  3 21:45:32 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -6154,3 +6154,475 @@ its upload state now: {"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUpl
 uploaded: yes
 exit 0
 Thu Dec  3 20:30:03 -03 2026
+
+## 216. context-end-step0-p10-s5.out: P10's fifth session, step 0's end: this session's context by its transcript, 230,281 of 1,000,000 tokens (23.0%), no summary; the owner's line for step 1: at (d)'s question the context up to 50% and the window up to 80%; STATUS
+
+Thu Dec  3 20:44:03 -03 2026
+the last answer (2026-12-03T23:43:45.593Z, claude-opus-5-5): input 2 + cache read 229,409 + cache write 870 = 230,281 tokens
+the session's largest context: 230,281 tokens; its context's summaries: 0
+the account's settings on the auto-compaction, as read: modelSettings.claude-opus-5-5.autoCompactWindow = 1000000
+the last answer's context against that window: 230,281 of 1,000,000 tokens, 23.0%
+exit 0
+Thu Dec  3 20:44:03 -03 2026
+
+## 217. reach-probe-p10-s5.out: P10's fifth session, before step 1 (a), a read-only pre-flight: what the session's token reaches, counts only: the repository private, its wiki, issues and projects on, discussions off, its older description 239 characters and 10 topics; issues refused (403); pull requests, releases and commit comments 0; STATUS
+
+Thu Dec  3 20:50:49 -03 2026
+the repository: exit 0; private True; visibility private; has_wiki True; has_issues True; has_projects True; has_discussions False; the description's length 239; topics in its fields 10
+issues, state all (pull requests among them): exit 1; gh: Resource not accessible by personal access token (HTTP 403)
+pull requests, state all: exit 0; 0
+releases (drafts included for an account that can push): exit 0; 0
+commit comments: exit 0; 0
+the topics' endpoint: exit 0; 10 names
+the login in this output, case ignored: 0
+exit 0
+Thu Dec  3 20:50:52 -03 2026
+
+## 218. about-topics-rehearsal-p10-s5.out: P10's fifth session, step 1 (a)'s comparison rehearsed before its run: a known yes and three known noes (the About short by one character, lgpd added, the description and topics as they stood), each exit as expected; STATUS
+
+Thu Dec  3 20:57:10 -03 2026
+yes: exit 0 (expected 0): as expected
+  the About: --about's output 331 characters; the description 331; equal character by character: yes
+  missing 0; more 0; lgpd among them: no
+no-about: exit 1 (expected 1): as expected
+  the About: --about's output 331 characters; the description 330; equal character by character: NO, the first difference at position 330
+  missing 0; more 0; lgpd among them: no
+no-lgpd: exit 1 (expected 1): as expected
+  the About: --about's output 331 characters; the description 331; equal character by character: yes
+  missing 0; more 1: lgpd; lgpd among them: YES
+no-as-it-stood: exit 1 (expected 1): as expected
+  the About: --about's output 331 characters; the description 239; equal character by character: NO, the first difference at position 23
+  missing 0; more 1: lgpd; lgpd among them: YES
+cases 4; not as expected 0
+exit 0
+Thu Dec  3 20:57:11 -03 2026
+
+## 219. about-topics-p10-s5.out: P10's fifth session, step 1 (a) (decision 150): the About and the topics the owner set in the browser while private, by gh api: the description equal to tools/readme.py --about's output character by character, 331 of 331; the nine topics of decision 150, lgpd out; STATUS
+
+Thu Dec  3 21:02:50 -03 2026
+gh auth status exit 0; git ls-remote origin exit 0
+the repository: private True, visibility private
+the About: --about's output 331 characters; the description 331; equal character by character: yes
+decision 150's topics, read from its title line: 9: pre-commit, git-hooks, privacy, pii-detection, secret-scanning, cpf, cnpj, brazil, python
+the repository's topics: 9: brazil, cnpj, cpf, git-hooks, pii-detection, pre-commit, privacy, python, secret-scanning
+missing 0; more 0; lgpd among them: no
+the About and the topics equal to their sources: yes
+exit 0
+Thu Dec  3 21:02:52 -03 2026
+
+## 220. ls-remote-rehearsal-yes-p10-s5.out: P10's fifth session, step 1 (b): the ls-remote check's copy, HEAD and main expected at c058b4f, rehearsed by --from: the known yes, 0 problems; STATUS
+
+Thu Dec  3 21:03:18 -03 2026
+the ls-remote text: from the file given (a rehearsal)
+  HEAD: c058b4f2f44a (as the local)
+  refs/heads/main: c058b4f2f44a (as the local)
+  refs/tags/v1.0.0: 20104ea70376 (as the local)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as the local)
+the remote's refs 4; expected 4; problems 0
+exit 0
+Thu Dec  3 21:03:18 -03 2026
+
+## 221. ls-remote-rehearsal-no-main-sha-p10-s5.out: P10's fifth session, step 1 (b): the ls-remote check's copy rehearsed: a known no, main at another sha, exit 1; STATUS
+
+Thu Dec  3 21:03:18 -03 2026
+the ls-remote text: from the file given (a rehearsal)
+  HEAD: c058b4f2f44a (as the local)
+  refs/heads/main: a3e8cf62896d
+  refs/tags/v1.0.0: 20104ea70376 (as the local)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as the local)
+the remote's refs 4; expected 4; problems 1
+  another sha: refs/heads/main remote a3e8cf62896d, local c058b4f2f44a
+exit 1
+Thu Dec  3 21:03:18 -03 2026
+
+## 222. ls-remote-rehearsal-no-pull-p10-s5.out: P10's fifth session, step 1 (b): the ls-remote check's copy rehearsed: a known no, a refs/pull/ more, exit 1; STATUS
+
+Thu Dec  3 21:03:18 -03 2026
+the ls-remote text: from the file given (a rehearsal)
+  HEAD: c058b4f2f44a (as the local)
+  refs/heads/main: c058b4f2f44a (as the local)
+  refs/pull/1/head: c058b4f2f44a
+  refs/tags/v1.0.0: 20104ea70376 (as the local)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as the local)
+the remote's refs 5; expected 4; problems 1
+  a ref more: refs/pull/1/head
+exit 1
+Thu Dec  3 21:03:18 -03 2026
+
+## 223. runs-rehearsal-yes-p10-s5.out: P10's fifth session, step 1 (b): the runs counted against the scanned, rehearsed by --from: the known yes, the 33 the same; STATUS
+
+Thu Dec  3 21:04:07 -03 2026
+the API's side: from the file given (a rehearsal); GitHub not reached
+the scanned list: sha256 6714be48faee...; runs 33, attempts 33
+the API now: runs 33, attempts 33; not completed 0
+listed and not scanned: 0; scanned and not listed: 0
+the runs counted against the scanned: the same
+exit 0
+Thu Dec  3 21:04:07 -03 2026
+
+## 224. runs-rehearsal-no-run-more-p10-s5.out: P10's fifth session, step 1 (b): the runs' count rehearsed: a known no, a run more, exit 1; STATUS
+
+Thu Dec  3 21:04:07 -03 2026
+the API's side: from the file given (a rehearsal); GitHub not reached
+the scanned list: sha256 6714be48faee...; runs 33, attempts 33
+the API now: runs 34, attempts 34; not completed 0
+listed and not scanned: 1 [(47999999999, 1)]; scanned and not listed: 0
+the runs counted against the scanned: NOT THE SAME: the scan again, decision 148
+exit 1
+Thu Dec  3 21:04:07 -03 2026
+
+## 225. runs-rehearsal-no-attempt-more-p10-s5.out: P10's fifth session, step 1 (b): the runs' count rehearsed: a known no, an attempt more, exit 1; STATUS
+
+Thu Dec  3 21:04:07 -03 2026
+the API's side: from the file given (a rehearsal); GitHub not reached
+the scanned list: sha256 6714be48faee...; runs 33, attempts 33
+the API now: runs 33, attempts 34; not completed 0
+listed and not scanned: 1 [(47208961175, 2)]; scanned and not listed: 0
+the runs counted against the scanned: NOT THE SAME: the scan again, decision 148
+exit 1
+Thu Dec  3 21:04:07 -03 2026
+
+## 226. runs-rehearsal-no-unfinished-p10-s5.out: P10's fifth session, step 1 (b): the runs' count rehearsed: a known no, a run not completed, exit 1; STATUS
+
+Thu Dec  3 21:04:07 -03 2026
+the API's side: from the file given (a rehearsal); GitHub not reached
+the scanned list: sha256 6714be48faee...; runs 33, attempts 33
+the API now: runs 33, attempts 33; not completed 1
+listed and not scanned: 0; scanned and not listed: 0
+the runs counted against the scanned: NOT THE SAME: the scan again, decision 148
+exit 1
+Thu Dec  3 21:04:07 -03 2026
+
+## 227. runs-vs-scanned-b-p10-s5.out: P10's fifth session, step 1 (b) (decision 148): the runs the API lists, each attempt, against the official scan's 33: the same, none unfinished; STATUS
+
+Thu Dec  3 21:04:31 -03 2026
+gh auth status exit 0
+the scanned list: sha256 6714be48faee...; runs 33, attempts 33
+the API now: runs 33, attempts 33; not completed 0
+listed and not scanned: 0; scanned and not listed: 0
+the runs counted against the scanned: the same
+exit 0
+Thu Dec  3 21:04:34 -03 2026
+
+## 228. ls-remote-refs-b-p10-s5.out: P10's fifth session, step 1 (b): the remote's refs by the copy: HEAD and main at c058b4f, the tag and its peeled line, 4 refs, 0 problems; STATUS
+
+Thu Dec  3 21:04:34 -03 2026
+the ls-remote text: git ls-remote origin, exit 0
+  HEAD: c058b4f2f44a (as the local)
+  refs/heads/main: c058b4f2f44a (as the local)
+  refs/tags/v1.0.0: 20104ea70376 (as the local)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as the local)
+the remote's refs 4; expected 4; problems 0
+exit 0
+Thu Dec  3 21:04:34 -03 2026
+
+## 229. ls-remote-original-live-p10-s5.out: P10's fifth session, step 1 (b): the original ls-remote check run once on the live remote, to show it stops by construction: exit 1, 2 problems, HEAD and main against the local main the session's commits put ahead; STATUS
+
+Thu Dec  3 21:04:34 -03 2026
+the ls-remote text: git ls-remote origin, exit 0
+  HEAD: c058b4f2f44a
+  refs/heads/main: c058b4f2f44a
+  refs/tags/v1.0.0: 20104ea70376 (as the local)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as the local)
+the remote's refs 4; expected 4; problems 2
+  another sha: HEAD remote c058b4f2f44a, local a3e8cf62896d
+  another sha: refs/heads/main remote c058b4f2f44a, local a3e8cf62896d
+exit 1
+Thu Dec  3 21:04:35 -03 2026
+
+## 230. counts-b-p10-s5.out: P10's fifth session, step 1 (b): by gh api, pull requests 0, releases 0, commit comments 0, rulesets 0 (parents included), rules on main 0; issues refused (403), counted by the owner in the browser; STATUS
+
+Thu Dec  3 21:04:18 -03 2026
+gh auth status exit 0
+the repository: exit 0; private True; visibility private; has_wiki True; has_issues True; has_projects True; has_discussions False; the description's length 331; topics in its fields 9
+issues, state all (pull requests among them): exit 1; gh: Resource not accessible by personal access token (HTTP 403)
+pull requests, state all: exit 0; 0
+releases (drafts included for an account that can push): exit 0; 0
+commit comments: exit 0; 0
+rulesets, parents included: exit 0; 0
+the rules that apply to main: exit 0; 0
+the topics' endpoint: exit 0; 9 names
+the login in this output, case ignored: 0
+exit 0
+Thu Dec  3 21:04:22 -03 2026
+
+## 231. this-repo-after-c-2-p10-s5.out: P10's fifth session, step 1 (c) (decision 147): after the owner renamed the earlier repository, this one by gh api: its name kept, private, not archived; STATUS
+
+Thu Dec  3 21:16:37 -03 2026
+gh api on this repository: exit 0; its name and full name kept: True; private True; visibility private; archived False
+the expected state (private, the name kept, not archived): yes
+exit 0
+Thu Dec  3 21:16:38 -03 2026
+
+## 232. anon-proof-rehearsal-swap-p10-s5.out: P10's fifth session, before (d)'s question: the anonymous environment's proof rehearsed, its known no: a public repository in this one's place, the verdict no, exit 1; STATUS
+
+Thu Dec  3 21:16:59 -03 2026
+the environment: tools/clean_clone.py's KEPT (PATH, LANG, LC_ALL, TMPDIR, PIP_NO_INDEX, PIP_FIND_LINKS), those set here passed, a throwaway HOME; --swap: the public repository in this one place (a rehearsal)
+this repository's side: git ls-remote exit 0; its error's classes: none
+the public repository's side (gitleaks): git ls-remote exit 0; its error's classes: none
+no credential reaches GitHub in the tool's environment, and the network does: NO
+exit 1
+Thu Dec  3 21:17:01 -03 2026
+
+## 233. anon-proof-d-p10-s5.out: P10's fifth session, right before (d)'s question (the owner's precision): git ls-remote in tools/clean_clone.py's own environment: this repository, still private, exit 128; a public repository, exit 0; no credential reaches GitHub there, and the network does; STATUS
+
+Thu Dec  3 21:18:51 -03 2026
+the environment: tools/clean_clone.py's KEPT (PATH, LANG, LC_ALL, TMPDIR, PIP_NO_INDEX, PIP_FIND_LINKS), those set here passed, a throwaway HOME; this repository
+this repository's side: git ls-remote exit 128; its error's classes: could not read Username
+the public repository's side (gitleaks): git ls-remote exit 0; its error's classes: none
+no credential reaches GitHub in the tool's environment, and the network does: yes
+exit 0
+Thu Dec  3 21:18:52 -03 2026
+
+## 234. ls-remote-refs-d-p10-s5.out: P10's fifth session, right before (d)'s question: the remote's refs again, 4, 0 problems; STATUS
+
+Thu Dec  3 21:18:52 -03 2026
+the ls-remote text: git ls-remote origin, exit 0
+  HEAD: c058b4f2f44a (as the local)
+  refs/heads/main: c058b4f2f44a (as the local)
+  refs/tags/v1.0.0: 20104ea70376 (as the local)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as the local)
+the remote's refs 4; expected 4; problems 0
+exit 0
+Thu Dec  3 21:18:53 -03 2026
+
+## 235. runs-vs-scanned-d-p10-s5.out: P10's fifth session, right before (d)'s question (decision 148): the runs against the scanned again, 33 and 33, the same; STATUS
+
+Thu Dec  3 21:18:53 -03 2026
+gh auth status exit 0
+the scanned list: sha256 6714be48faee...; runs 33, attempts 33
+the API now: runs 33, attempts 33; not completed 0
+listed and not scanned: 0; scanned and not listed: 0
+the runs counted against the scanned: the same
+exit 0
+Thu Dec  3 21:18:55 -03 2026
+
+## 236. this-repo-d-p10-s5.out: P10's fifth session, right before (d)'s question: this repository private, its name kept; STATUS
+
+Thu Dec  3 21:18:55 -03 2026
+gh api on this repository: exit 0; its name and full name kept: True; private True; visibility private; archived False
+the expected state (private, the name kept, not archived): yes
+exit 0
+Thu Dec  3 21:18:56 -03 2026
+
+## 237. context-d-p10-s5.out: P10's fifth session, right before (d)'s question: the context by the transcript, 315,843 of 1,000,000 tokens (31.6%), within the owner's line; STATUS
+
+Thu Dec  3 21:18:56 -03 2026
+the last answer (2026-12-04T00:18:51.300Z, claude-opus-5-5): input 4 + cache read 313,893 + cache write 1,946 = 315,843 tokens
+the session's largest context: 315,843 tokens; its context's summaries: 0
+the account's settings on the auto-compaction, as read: modelSettings.claude-opus-5-5.autoCompactWindow = 1000000
+the last answer's context against that window: 315,843 of 1,000,000 tokens, 31.6%
+exit 0
+Thu Dec  3 21:18:56 -03 2026
+
+## 238. this-repo-after-d-p10-s5.out: P10's fifth session, step 1 (d) (decisions 20 and 147): after the owner opened it, this repository by gh api: public, its name kept, not archived; STATUS
+
+Thu Dec  3 21:28:29 -03 2026
+gh api on this repository: exit 0; its name and full name kept: True; private False; visibility public; archived False
+the expected state (public, the name kept, not archived): yes
+exit 0
+Thu Dec  3 21:28:30 -03 2026
+
+## 239. ls-remote-refs-after-d-p10-s5.out: P10's fifth session, right after the opening: the remote's refs, 4, 0 problems; STATUS
+
+Thu Dec  3 21:28:30 -03 2026
+the ls-remote text: git ls-remote origin, exit 0
+  HEAD: c058b4f2f44a (as the local)
+  refs/heads/main: c058b4f2f44a (as the local)
+  refs/tags/v1.0.0: 20104ea70376 (as the local)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as the local)
+the remote's refs 4; expected 4; problems 0
+exit 0
+Thu Dec  3 21:28:31 -03 2026
+
+## 240. anon-clone-v1.0.0-p10-s5.out: P10's fifth session, step 1 (f): the anonymous clean clone, tools/clean_clone.py --source <the real URL> in its own environment, the tree's README and tool the tag's: 13 commands each exit 0, refused by token, status 0; the clone's HEAD the tag's commit; STATUS
+
+Thu Dec  3 21:36:40 -03 2026
+the tree's README.md and tools/clean_clone.py against v1.0.0's: git diff --quiet exit 0 (the same)
+gh auth status exit 0; git ls-remote origin exit 0
+  clean_clone: commands: 13
+  clean_clone: command 1: exit 0
+  clean_clone: command 2: exit 0
+  clean_clone: command 3: exit 0
+  clean_clone: command 4: exit 0
+  clean_clone: command 5: exit 0
+  clean_clone: command 6: exit 0
+  clean_clone: command 7: exit 0
+  clean_clone: command 8: exit 0
+  clean_clone: command 9: exit 0
+  clean_clone: command 10: exit 0
+  clean_clone: command 11: exit 0
+  clean_clone: command 12: exit 0
+  clean_clone: command 13: exit 0
+  clean_clone: refused: yes, by token
+  clean_clone: status: 0
+the tool's exit 0
+the anonymous clone's HEAD c058b4f2f44a; v1.0.0's commit c058b4f2f44a: the same
+the login in the tool's output, case ignored: 0
+exit 0
+Thu Dec  3 21:36:47 -03 2026
+
+## 241. release-rehearsal-yes-p10-s5.out: P10's fifth session, step 1 (g): the release's comparison rehearsed on a fabricated release: the known yes; STATUS
+
+Thu Dec  3 21:37:19 -03 2026
+the table's row: the title 'privacy-kit v1.0.0'; the line 'The README at this tag: https://github.com/<the account>/privacy-kit/blob/v1.0.0/README.md'
+the release: from the file given (a rehearsal)
+  the tag v1.0.0: yes
+  the name is the title: yes
+  the body is the line, character by character: yes
+  not a draft: yes
+  not a prerelease: yes
+  the body 95 characters, the line 95
+exit 0
+Thu Dec  3 21:37:19 -03 2026
+
+## 242. release-rehearsal-no-body-p10-s5.out: P10's fifth session, step 1 (g): the release's comparison rehearsed: a known no, the body changed, exit 1; STATUS
+
+Thu Dec  3 21:37:19 -03 2026
+the table's row: the title 'privacy-kit v1.0.0'; the line 'The README at this tag: https://github.com/<the account>/privacy-kit/blob/v1.0.0/README.md'
+the release: from the file given (a rehearsal)
+  the tag v1.0.0: yes
+  the name is the title: yes
+  the body is the line, character by character: NO
+  not a draft: yes
+  not a prerelease: yes
+  the body 95 characters, the line 95; the first difference at position 92
+exit 1
+Thu Dec  3 21:37:19 -03 2026
+
+## 243. release-rehearsal-no-draft-p10-s5.out: P10's fifth session, step 1 (g): the release's comparison rehearsed: a known no, a draft, exit 1; STATUS
+
+Thu Dec  3 21:37:19 -03 2026
+the table's row: the title 'privacy-kit v1.0.0'; the line 'The README at this tag: https://github.com/<the account>/privacy-kit/blob/v1.0.0/README.md'
+the release: from the file given (a rehearsal)
+  the tag v1.0.0: yes
+  the name is the title: yes
+  the body is the line, character by character: yes
+  not a draft: NO
+  not a prerelease: yes
+  the body 95 characters, the line 95
+exit 1
+Thu Dec  3 21:37:19 -03 2026
+
+## 244. release-rehearsal-no-name-p10-s5.out: P10's fifth session, step 1 (g): the release's comparison rehearsed: a known no, another title, exit 1; STATUS
+
+Thu Dec  3 21:37:19 -03 2026
+the table's row: the title 'privacy-kit v1.0.0'; the line 'The README at this tag: https://github.com/<the account>/privacy-kit/blob/v1.0.0/README.md'
+the release: from the file given (a rehearsal)
+  the tag v1.0.0: yes
+  the name is the title: NO
+  the body is the line, character by character: yes
+  not a draft: yes
+  not a prerelease: yes
+  the body 95 characters, the line 95
+exit 1
+Thu Dec  3 21:37:19 -03 2026
+
+## 245. release-rehearsal-no-generated-p10-s5.out: P10's fifth session, step 1 (g): the release's comparison rehearsed: a known no, generated notes after the line, exit 1; STATUS
+
+Thu Dec  3 21:37:19 -03 2026
+the table's row: the title 'privacy-kit v1.0.0'; the line 'The README at this tag: https://github.com/<the account>/privacy-kit/blob/v1.0.0/README.md'
+the release: from the file given (a rehearsal)
+  the tag v1.0.0: yes
+  the name is the title: yes
+  the body is the line, character by character: NO
+  not a draft: yes
+  not a prerelease: yes
+  the body 118 characters, the line 95; the first difference at position 95
+exit 1
+Thu Dec  3 21:37:19 -03 2026
+
+## 246. release-dry-p10-s5.out: P10's fifth session, step 1 (g): the release's dry run: the title and the line read from the sentence table's row, the remote's tag present, nothing created; STATUS
+
+Thu Dec  3 21:37:19 -03 2026
+the table's row: the title 'privacy-kit v1.0.0'; the line 'The README at this tag: https://github.com/<the account>/privacy-kit/blob/v1.0.0/README.md'
+gh auth status exit 0; git ls-remote origin refs/tags/v1.0.0: exit 0, present
+the command: gh release create v1.0.0 --verify-tag --title <the title> --notes <the line>
+--dry: nothing created
+exit 0
+Thu Dec  3 21:37:21 -03 2026
+
+## 247. readme-link-anon-p10-s5.out: P10's fifth session, step 1 (g): the README at the tag, fetched with no credential: HTTP 200; STATUS
+
+Thu Dec  3 21:37:30 -03 2026
+the README at the tag, fetched with no credential (curl, no netrc): exit 0 ; HTTP 200
+exit 0
+Thu Dec  3 21:37:31 -03 2026
+
+## 248. release-create-p10-s5.out: P10's fifth session, step 1 (g) (decision 150, its note of 2026-12-03): the release v1.0.0 created with the owner's ok and read back: the tag, the title, the body equal to the table's line character by character, not a draft, not a prerelease; STATUS
+
+Thu Dec  3 21:40:36 -03 2026
+the table's row: the title 'privacy-kit v1.0.0'; the line 'The README at this tag: https://github.com/<the account>/privacy-kit/blob/v1.0.0/README.md'
+gh auth status exit 0; git ls-remote origin refs/tags/v1.0.0: exit 0, present
+the command: gh release create v1.0.0 --verify-tag --title <the title> --notes <the line>
+gh release create: exit 0
+the release published, read back by gh api:
+  the tag v1.0.0: yes
+  the name is the title: yes
+  the body is the line, character by character: yes
+  not a draft: yes
+  not a prerelease: yes
+  the body 84 characters, the line 84
+the release equal to the table's row: yes
+exit 0
+Thu Dec  3 21:40:39 -03 2026
+
+## 249. ls-remote-refs-after-g-p10-s5.out: P10's fifth session, after the release: the remote's refs, the same 4, 0 problems; STATUS
+
+Thu Dec  3 21:40:45 -03 2026
+the ls-remote text: git ls-remote origin, exit 0
+  HEAD: c058b4f2f44a (as the local)
+  refs/heads/main: c058b4f2f44a (as the local)
+  refs/tags/v1.0.0: 20104ea70376 (as the local)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as the local)
+the remote's refs 4; expected 4; problems 0
+exit 0
+Thu Dec  3 21:40:45 -03 2026
+
+## 250. runs-vs-scanned-after-g-p10-s5.out: P10's fifth session, after the release: the runs, 33 and 33, the same: the release made no run; STATUS
+
+Thu Dec  3 21:40:45 -03 2026
+gh auth status exit 0
+the scanned list: sha256 6714be48faee...; runs 33, attempts 33
+the API now: runs 33, attempts 33; not completed 0
+listed and not scanned: 0; scanned and not listed: 0
+the runs counted against the scanned: the same
+exit 0
+Thu Dec  3 21:40:48 -03 2026
+
+## 251. about-topics-after-g-p10-s5.out: P10's fifth session, after the release (decision 150): the About and the topics published, public, equal to their sources; STATUS
+
+Thu Dec  3 21:40:48 -03 2026
+gh auth status exit 0; git ls-remote origin exit 0
+the repository: private False, visibility public
+the About: --about's output 331 characters; the description 331; equal character by character: yes
+decision 150's topics, read from its title line: 9: pre-commit, git-hooks, privacy, pii-detection, secret-scanning, cpf, cnpj, brazil, python
+the repository's topics: 9: brazil, cnpj, cpf, git-hooks, pii-detection, pre-commit, privacy, python, secret-scanning
+missing 0; more 0; lgpd among them: no
+the About and the topics equal to their sources: yes
+exit 0
+Thu Dec  3 21:40:51 -03 2026
+
+## 252. context-after-step1-p10-s5.out: P10's fifth session, step 1's end: the context by the transcript, 340,896 of 1,000,000 tokens (34.1%); the owner's cut here, step 2 in a new session; STATUS
+
+Thu Dec  3 21:41:14 -03 2026
+the last answer (2026-12-04T00:41:14.645Z, claude-opus-5-5): input 2 + cache read 339,651 + cache write 1,243 = 340,896 tokens
+the session's largest context: 340,896 tokens; its context's summaries: 0
+the account's settings on the auto-compaction, as read: modelSettings.claude-opus-5-5.autoCompactWindow = 1000000
+the last answer's context against that window: 340,896 of 1,000,000 tokens, 34.1%
+exit 0
+Thu Dec  3 21:41:14 -03 2026
+
+## 253. p10-session5-projection.out: P10's fifth session's close: the projection against decision 71's date by what is left in steps (estimates): 1 to 2 sessions from 2026-12-04, 0 of the 4 readings past 2026-12-05; STATUS
+
+Thu Dec  3 21:45:24 -03 2026
+P10's and v1.0's close: the report, the session checker, the pin, the timing, the proof, the pushes as publications, the CIs, kit status in the other repositories: 0.75 to 1.5 sessions (estimate)
+what is left of P10: 0.75 to 1.50 sessions (estimate), so 1 to 2 whole sessions
+the pace: 25 sessions over 12 days, 2.1 a day; the slowest day, 1
+   at the slowest day's pace, 1.0 a day, the low, 1 sessions: to 2026-12-04
+   at the slowest day's pace, 1.0 a day, the top, 2 sessions: to 2026-12-05
+   at the mean pace, 2.1 a day, the low, 1 sessions: to 2026-12-04
+   at the mean pace, 2.1 a day, the top, 2 sessions: to 2026-12-04
+against decision 71's date, 2026-12-05: 0 of the 4 readings past it
+exit 0
+Thu Dec  3 21:45:24 -03 2026

@@ -1,0 +1,232 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6196,
+   "excerpt": "cases 4; not as expected 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6205,
+   "excerpt": "the About: --about's output 331 characters; the description 331; equal character by character: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6221,
+   "excerpt": "the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6234,
+   "excerpt": "another sha: refs/heads/main remote a3e8cf62896d, local c058b4f2f44a"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6248,
+   "excerpt": "a ref more: refs/pull/1/head"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6259,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6270,
+   "excerpt": "the runs counted against the scanned: NOT THE SAME: the scan again, decision 148"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6281,
+   "excerpt": "the runs counted against the scanned: NOT THE SAME: the scan again, decision 148"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6292,
+   "excerpt": "the runs counted against the scanned: NOT THE SAME: the scan again, decision 148"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6301,
+   "excerpt": "the API now: runs 33, attempts 33; not completed 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6303,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6315,
+   "excerpt": "the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6339,
+   "excerpt": "pull requests, state all: exit 0; 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6340,
+   "excerpt": "releases (drafts included for an account that can push): exit 0; 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6341,
+   "excerpt": "commit comments: exit 0; 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6342,
+   "excerpt": "rulesets, parents included: exit 0; 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6353,
+   "excerpt": "the expected state (private, the name kept, not archived): yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6363,
+   "excerpt": "no credential reaches GitHub in the tool's environment, and the network does: NO"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6371,
+   "excerpt": "this repository's side: git ls-remote exit 128; its error's classes: could not read Username"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6372,
+   "excerpt": "the public repository's side (gitleaks): git ls-remote exit 0; its error's classes: none"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6385,
+   "excerpt": "the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6396,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6422,
+   "excerpt": "the expected state (public, the name kept, not archived): yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6443,
+   "excerpt": "clean_clone: commands: 13"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6457,
+   "excerpt": "clean_clone: refused: yes, by token"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6458,
+   "excerpt": "clean_clone: status: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6460,
+   "excerpt": "the anonymous clone's HEAD c058b4f2f44a; v1.0.0's commit c058b4f2f44a: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6475,
+   "excerpt": "the body 95 characters, the line 95"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6489,
+   "excerpt": "the first difference at position 92"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6501,
+   "excerpt": "not a draft: NO"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6513,
+   "excerpt": "the name is the title: NO"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6531,
+   "excerpt": "the body 118 characters, the line 95; the first difference at position 95"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6566,
+   "excerpt": "the release equal to the table's row: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6563,
+   "excerpt": "not a draft: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6578,
+   "excerpt": "the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6589,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6602,
+   "excerpt": "the About and the topics equal to their sources: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6626,
+   "excerpt": "against decision 71's date, 2026-12-05: 0 of the 4 readings past it"
+  }
+ ]
+}

@@ -109,7 +109,7 @@
  {"type": "repository", "file": "docs/method/plan-interview.md", "line": 77, "excerpt": "trufflehog, AGPL-3.0, v3.100.0 of 2026-11-19"},
  {"type": "repository", "file": "docs/DECISIONS.md", "line": 1038, "excerpt": "141. **The README's first line, the About, the `pyproject`'s descripti"},
  {"type": "repository", "file": "docs/DECISIONS.md", "line": 1045, "excerpt": "142. **A decision is cited by the file and its number in v1.0.0: the R"},
- {"type": "repository", "file": "docs/STATUS.md", "line": 38, "excerpt": "**For v1.1, after v1.0** (the owner, at P8's close): a linter with a complexity rule and a type checker in the CI"},
+ {"type": "repository", "file": "docs/STATUS.md", "line": 39, "excerpt": "**For v1.1, after v1.0** (the owner, at P8's close): a linter with a complexity rule and a type checker in the CI"},
  {"type": "repository", "file": "docs/DECISIONS.md", "line": 97, "excerpt": "16. **The blind reserve: written before P0 by an agent that reads only"},
  {"type": "repository", "file": "docs/DECISIONS.md", "line": 98, "excerpt": "So one agent, Opus 5.5 at effort max"},
  {"type": "repository", "file": "docs/method/R/checks.txt", "line": 14, "excerpt": "Read   repo     AGENTS.md  (x1)"},
@@ -233,7 +233,7 @@
  {"type": "repository", "file": "src/privacy_kit/cli.py", "line": 204, "excerpt": "description=\"Blocks secrets and personal data before they reach a repository.\""},
  {"type": "repository", "file": "docs/DECISIONS.md", "line": 1038, "excerpt": "141. **The README's first line, the About, the `pyproject`'s descripti"},
  {"type": "repository", "file": "src/privacy_kit/__init__.py", "line": 1, "excerpt": "a pre-commit gate that blocks secrets and personal data (PLAN.md, 1)"},
- {"type": "repository", "file": "docs/DECISIONS.md", "line": 1100, "excerpt": "150. **The About is `tools/readme.py --about`'s output, set by the own"},
- {"type": "repository", "file": "docs/DECISIONS.md", "line": 1100, "excerpt": "150. **The About is `tools/readme.py --about`'s output, set by the own"},
- {"type": "repository", "file": "docs/DECISIONS.md", "line": 1104, "excerpt": "the release's title and its line, which this record left unfixed."}
+ {"type": "repository", "file": "docs/DECISIONS.md", "line": 1102, "excerpt": "150. **The About is `tools/readme.py --about`'s output, set by the own"},
+ {"type": "repository", "file": "docs/DECISIONS.md", "line": 1102, "excerpt": "150. **The About is `tools/readme.py --about`'s output, set by the own"},
+ {"type": "repository", "file": "docs/DECISIONS.md", "line": 1106, "excerpt": "the release's title and its line, which this record left unfixed."}
 ]}
