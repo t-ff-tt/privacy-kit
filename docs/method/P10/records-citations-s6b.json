@@ -1,0 +1,466 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6850,
+   "excerpt": "with the three hooks active, by kit status: 1 of 1"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6851,
+   "excerpt": "the portfolio's other repositories: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6872,
+   "excerpt": "with the three hooks active, by kit status: 1 of 1"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6882,
+   "excerpt": "with the three hooks active, by kit status: 1 of 2"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6892,
+   "excerpt": "the files: clean"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6901,
+   "excerpt": "the files with hits: 1: stop, no bring"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6915,
+   "excerpt": "the files: clean"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6812,
+   "excerpt": "the scan: NOT clean: to the owner"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6822,
+   "excerpt": "the scan: clean but for the classes decision 148 accepts, both planted ones as expected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6832,
+   "excerpt": "the scan: clean but for the classes decision 148 accepts, both planted ones as expected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6842,
+   "excerpt": "the scan: clean but for the classes decision 148 accepts, both planted ones as expected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6839,
+   "excerpt": "runs 33; attempts scanned 33"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6863,
+   "excerpt": "checktests exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6859,
+   "excerpt": "tests: 952 before, 1003 after"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6952,
+   "excerpt": "by kind: conditional 1; gap 2; other 1; readme 28; step 1"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6951,
+   "excerpt": "the table's rows: 33; the mapping's entries: 33"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6967,
+   "excerpt": "P10's five measured sessions: 18 points of the week (3 + 3 + 9 + 2 + 1), 0 of the Fable week; 856,374,894 tokens raw; 275.09 dollars weighted (57.10 + 48.29 + 116.45 + 38.55 + 14.70)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6971,
+   "excerpt": "the three runs while private: 6.588 dollars (2.188 + 2.212 + 2.188; estimates by the rates)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6978,
+   "excerpt": "readme: 19 blocks, each equal to its source"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7007,
+   "excerpt": "against decision 71's date, 2026-12-05: 0 of the 4 readings past it"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7006,
+   "excerpt": "at the mean pace, 2.2 a day, the top, 1 sessions: to 2026-12-04"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 97,
+   "excerpt": "the sum: 1,011 to 1,681 lines (estimate); the ceiling at 1.5 times the top: 2,522 lines"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 114,
+   "excerpt": "items: PLAN.md, 3 26, STATUS 7; rows 33; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 683,
+   "excerpt": "the machine folder, before the copy: shasum -c OK 27 of 27, exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 690,
+   "excerpt": "the committed blobs at HEAD: sha256 equal to decision 16's 27 of 27; the paths under reserve/ in HEAD's tree 27"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 701,
+   "excerpt": "functions rewritten: 361; tests run: 1576; tests still passing: 4"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 781,
+   "excerpt": "1578 passed in 649.63s (0:10:49)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 790,
+   "excerpt": "functions rewritten: 402; tests run: 1578; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 799,
+   "excerpt": "no_red: 46 tests new or changed since the base; with no red: 0; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 856,
+   "excerpt": "mutants: 36; each at an assertion of its own case: 36"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1112,
+   "excerpt": "the planted commit exited 1 by the identities list missing from the index, not by the token"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1149,
+   "excerpt": "clean_clone: refused: yes, by token"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1592,
+   "excerpt": "1585 passed in 663.48s (0:11:03)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1601,
+   "excerpt": "functions rewritten: 408; tests run: 1585; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1610,
+   "excerpt": "no_red: 53 tests new or changed since the base; with no red: 0; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1648,
+   "excerpt": "mutants: 29; each at an assertion of its own case: 28"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1657,
+   "excerpt": "mutants: 1; each at an assertion of its own case: 1"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 1986,
+   "excerpt": "mutants: 29; each at an assertion of its own case: 29"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2155,
+   "excerpt": "the second half, from a7960de: 392 lines added, 5 files; its estimate 150 to 230 (decision 136's form)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2448,
+   "excerpt": "1587 passed in 671.91s (0:11:11)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2457,
+   "excerpt": "functions rewritten: 408; tests run: 1587; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2466,
+   "excerpt": "no_red: 55 tests new or changed since the base; with no red: 0; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2507,
+   "excerpt": "mutants: 32; each at an assertion of its own case: 32"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2781,
+   "excerpt": "(1, the owner's terms) the terms off: no; planted found: the token 1; other finding or review lines: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 2786,
+   "excerpt": "(3, gitleaks ba52fb1b..., its default configuration; a .gitleaks.toml at the clone's root: no) its exit 1; findings 1; the planted token 1; others 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5810,
+   "excerpt": "(1, the owner's terms) the terms off: no; planted found: the token 1; other finding or review lines: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5815,
+   "excerpt": "(3, gitleaks ba52fb1b..., its default configuration; a .gitleaks.toml at the clone's root: no) its exit 1; findings 1; the planted token 1; others 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 3755,
+   "excerpt": "weighted 26.64 dollars"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 3765,
+   "excerpt": "weighted 21.14 dollars"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 3775,
+   "excerpt": "weighted 21.82 dollars"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4291,
+   "excerpt": "every slice counts: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 4298,
+   "excerpt": "slices [1, 2, 3, 4, 5, 6, 7, 8, 9]: entries 533; the planted leaks' entries left out 33; the rest 500"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5173,
+   "excerpt": "mutants: 8; each at an assertion of its own case: 8"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5425,
+   "excerpt": "the whole diff from 10d309c: at 248f645 1,916; at 788788c 1,924; at the working tree 1,924"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5489,
+   "excerpt": "P10 from 10d309c to c058b4f: 1,924 lines added outside docs/ and reserve/, 18 files; the ceiling 2,522; within it, 598 left"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5490,
+   "excerpt": "the second half, from a7960de: 429 lines added, 7 files; its estimate 150 to 230 (decision 136's form)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5740,
+   "excerpt": "left of the included 18.00: 18.00 - 5.71 = 12.29 dollars; the estimate by the rates 12.17; the reading +0.12 against it"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5791,
+   "excerpt": "the tag v1.0.0, annotated, made locally on c058b4f"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5800,
+   "excerpt": "1\t1\tsrc/privacy_kit/__init__.py"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5842,
+   "excerpt": "the tag's tools/clean_clone.py under the sandbox: exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5840,
+   "excerpt": "clean_clone: refused: yes, by token"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5868,
+   "excerpt": "job tests (macos-latest, 3.15): success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5876,
+   "excerpt": "job tests (ubuntu-latest, 3.13): success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 5936,
+   "excerpt": "the tool's exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6209,
+   "excerpt": "the About and the topics equal to their sources: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6303,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6396,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6422,
+   "excerpt": "the expected state (public, the name kept, not archived): yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6460,
+   "excerpt": "the anonymous clone's HEAD c058b4f2f44a; v1.0.0's commit c058b4f2f44a: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6566,
+   "excerpt": "the release equal to the table's row: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6563,
+   "excerpt": "not a draft: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6589,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6602,
+   "excerpt": "the About and the topics equal to their sources: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 6792,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/red.txt",
+   "line": 324,
+   "excerpt": "RS1 to RS4, their check moved into tools/reserve_check"
+  },
+  {
+   "type": "repository",
+   "file": "README.md",
+   "line": 76,
+   "excerpt": "A `core.hooksPath` set for one linked worktree alone (`extensions.worktreeConfig`)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P5/report.md",
+   "line": 64,
+   "excerpt": "this report did not say so at the step's commit (the blind reviewer's R-10, to the list)"
+  }
+ ]
+}

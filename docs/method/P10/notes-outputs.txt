@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; and 1 to 145 at the leak skeptic's round, with step 3's acceptance, the slices and the fabricated leaks' places, the match's rehearsals, each agent's check, the batches' sums, the triage and the owner's words counted; and 1 to 150 at P10's third session's close, with the round's record's suite and links, the size and the projection; and 1 to 163 at P10's fourth session's opening, with the third session's bundle and its upload state, then that session's points and tokens, the round's record's check by counts and the same search over it, this opening's checks, the version's change and its entry, the bundle read again and the month's billing; and 1 to 168 at the macOS job's green, with the size's forecast by script and the job's acceptance before its commit; and 1 to 176 before the README's macOS line, with the job's commit's size and its checks after it, the first push's dry run, push, CI and minutes, and decision 152's checker's cost; and 1 to 177 with the size by both measures; and 1 to 180 with the second push's acceptance before its commit; and 1 to 205 at P10's fourth session's close, with the second push's commit's checks, its dry run, push, CI and minutes, the context's measure and the month's billing again, the tag's wheel, rehearsals, checks, local clean clone, dry run, push, CI and minutes, the clean clone by the real URL, the remote's refs and the projection; and 1 to 215 at P10's fifth session's opening, with the fourth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the version's change and its entry, and the bundle read again; and 1 to 253 at P10's fifth session's close, with the opening's step: the context at step 0's end, the token's reach, the About and the topics compared, the remote's refs, the runs against the scanned and the counts, each check rehearsed first, the earlier repository renamed, the anonymous environment's proof, the opening, the anonymous clean clone, the release and the checks after it, and the projection; and 1 to 264 at P10's sixth session's opening, with the fifth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the remote's refs, the runs against the scanned and the bundle read again; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec  3 23:13:38 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; and 1 to 145 at the leak skeptic's round, with step 3's acceptance, the slices and the fabricated leaks' places, the match's rehearsals, each agent's check, the batches' sums, the triage and the owner's words counted; and 1 to 150 at P10's third session's close, with the round's record's suite and links, the size and the projection; and 1 to 163 at P10's fourth session's opening, with the third session's bundle and its upload state, then that session's points and tokens, the round's record's check by counts and the same search over it, this opening's checks, the version's change and its entry, the bundle read again and the month's billing; and 1 to 168 at the macOS job's green, with the size's forecast by script and the job's acceptance before its commit; and 1 to 176 before the README's macOS line, with the job's commit's size and its checks after it, the first push's dry run, push, CI and minutes, and decision 152's checker's cost; and 1 to 177 with the size by both measures; and 1 to 180 with the second push's acceptance before its commit; and 1 to 205 at P10's fourth session's close, with the second push's commit's checks, its dry run, push, CI and minutes, the context's measure and the month's billing again, the tag's wheel, rehearsals, checks, local clean clone, dry run, push, CI and minutes, the clean clone by the real URL, the remote's refs and the projection; and 1 to 215 at P10's fifth session's opening, with the fourth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the version's change and its entry, and the bundle read again; and 1 to 253 at P10's fifth session's close, with the opening's step: the context at step 0's end, the token's reach, the About and the topics compared, the remote's refs, the runs against the scanned and the counts, each check rehearsed first, the earlier repository renamed, the anonymous environment's proof, the opening, the anonymous clean clone, the release and the checks after it, and the projection; and 1 to 264 at P10's sixth session's opening, with the fifth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the remote's refs, the runs against the scanned and the bundle read again; and 1 to 269 at P10's sixth session's step 1, with the Actions logs' scan's four outputs, kept in the session notes until the first push after the opening, and kit status's counts in the portfolio's repositories; and 1 to 279 there, with the mechanical checks, the rehearsals of the counts and of the names' check, that check before the bring, and the P10 items against the README; and 1 to 281 there, with the report's cost summed and the README's blocks checked; and 1 to 283 at its first part's close, with the projection and its rehearsal; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec  3 23:47:49 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -6802,3 +6802,208 @@ its upload state now: {"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUpl
 uploaded: yes
 exit 0
 Thu Dec  3 22:59:53 -03 2026
+
+## 265. logs-scan-preview-p10.out: P10's second session (decision 148): the Actions logs' scan, its first preview, 29 runs, each attempt, by the kit with the terms beside a planted value: by class, the address 196, the runner's home 0, the planted value 1, other 120, all e-mails, so not clean and to the owner, whose answer gave the class of the identities list's print (decision 148, its note of 2026-12-02); kept in the session notes until the first push after the opening, which carries it (decisions 148 and 152); STATUS
+
+Wed Dec  2 18:41:27 -03 2026
+runs 29; attempts scanned 29; logs 29 and the planted one; 1,553,637 bytes
+the kit's scan exit 1; findings by class: {'the address': 196, "the runner's home": 0, 'the planted value': 1, 'other': 120}; other findings by type: {'email': 120}
+the kit's summary: kit: blocked: 293 findings
+the scan: NOT clean: to the owner
+exit 1
+Wed Dec  2 18:42:41 -03 2026
+
+## 266. logs-scan-preview-2-p10.out: P10's second session (decision 148, its note of 2026-12-02): the scan's second preview, 29 runs, with the identities list's print as a class and a planted stranger outside it: the address 196, the identities list's print 120, the planted value 1, the planted stranger 1, other 0: clean but for the classes decision 148 accepts, both planted ones as expected; kept in the session notes until the first push after the opening (decisions 148 and 152); STATUS
+
+Wed Dec  2 18:46:35 -03 2026
+runs 29; attempts scanned 29; logs 29 and the two planted; 1,553,713 bytes; the identities list's addresses: 2
+the kit's scan exit 1; findings by class: {'the address': 196, "the runner's home": 0, "the identities list's print": 120, 'the planted value': 1, 'the planted stranger, outside the class': 1, 'other': 0}; other findings by type: {}
+the kit's summary: kit: blocked: 294 findings
+the scan: clean but for the classes decision 148 accepts, both planted ones as expected
+exit 0
+Wed Dec  2 18:47:19 -03 2026
+
+## 267. logs-scan-preview-3-p10.out: P10's fourth session (decision 148): the scan's third preview, 32 runs: the address 246, the identities list's print 170, the planted value 1, the planted stranger 1, other 0: clean but for the classes decision 148 accepts, both planted ones as expected; kept in the session notes until the first push after the opening (decisions 148 and 152); STATUS
+
+Thu Dec  3 18:29:24 -03 2026
+runs 32; attempts scanned 32; logs 32 and the two planted; 2,038,535 bytes; the identities list's addresses: 2
+the kit's scan exit 1; findings by class: {'the address': 246, "the runner's home": 0, "the identities list's print": 170, 'the planted value': 1, 'the planted stranger, outside the class': 1, 'other': 0}; other findings by type: {}
+the kit's summary: kit: blocked: 384 findings
+the scan: clean but for the classes decision 148 accepts, both planted ones as expected
+exit 0
+Thu Dec  3 18:30:17 -03 2026
+
+## 268. logs-scan-official-p10.out: P10's fourth session (decision 148): the official scan, after the last push before the opening, the tag's run awaited, 33 runs, each attempt: the address 266, the runner's home 0, the identities list's print 190, the planted value 1, the planted stranger 1, other 0: clean but for the classes decision 148 accepts, both planted ones as expected; its runs counted against the API's at the opening and after the release, the same 33; kept in the session notes until the first push after the opening, which carries it (decisions 148 and 152); STATUS
+
+Thu Dec  3 18:58:20 -03 2026
+runs 33; attempts scanned 33; logs 33 and the two planted; 2,277,941 bytes; the identities list's addresses: 2
+the kit's scan exit 1; findings by class: {'the address': 266, "the runner's home": 0, "the identities list's print": 190, 'the planted value': 1, 'the planted stranger, outside the class': 1, 'other': 0}; other findings by type: {}
+the kit's summary: kit: blocked: 420 findings
+the scan: clean but for the classes decision 148 accepts, both planted ones as expected
+exit 0
+Thu Dec  3 18:59:10 -03 2026
+
+## 269. kit-status-counts-p10-s6.out: P10's sixth session, step 1 (P10's expectation, J; the owner's answer: record 0 others): kit status by the pinned installation's Python in the portfolio's repositories on this machine, counts alone, its listing kept in the session notes: the portfolio's repositories on this machine 1, with the three hooks active 1 of 1, the portfolio's other repositories 0, as PLAN.md, 2.9 says; the counting rehearsed first with a known yes and a known no; STATUS, P10's report
+
+Thu Dec  3 23:33:09 -03 2026
+the portfolio's repositories on this machine: 1
+with the three hooks active, by kit status: 1 of 1
+the portfolio's other repositories: 0
+exit 0
+Thu Dec  3 23:33:09 -03 2026
+
+## 270. acceptance-s6close-checktests.out: P10's sixth session, step 1, the mechanical checks (AGENTS.md, 4.7): tools/check_tests.py from 10d309c to HEAD, the Mac on AC power: 952 tests before, 1,003 after, nothing deleted nor weakened, no new skip, the three version tests changed with the same assertions, the tree still; P10's report
+
+Thu Dec  3 23:34:14 -03 2026
+the command (s6close, checktests): tools/check_tests.py 10d309c ... (2 arguments)
+tests: 952 before, 1003 after
+changed: tests/test_cli.py::test_kit_command_points_at_main (assertions 2 -> 2, lines 6 -> 6)
+changed: tests/test_cli.py::test_version (assertions 1 -> 1, lines 3 -> 3)
+changed: tests/test_install.py::test_the_entry_point_runs_main_only_as_main (assertions 3 -> 3, lines 11 -> 11)
+checktests exit 0
+the tree still: yes (bec95f785219b4d2..., bec95f785219b4d2...)
+Thu Dec  3 23:34:15 -03 2026
+
+## 271. kit-status-rehearsal-yes-p10-s6.out: P10's sixth session, step 1: the kit status counts rehearsed, the known yes: a fabricated portfolio folder holding this repository alone, by a link, no kit install anywhere: 1, 1 of 1, 0 others, exit 0; P10's report
+
+Thu Dec  3 23:33:06 -03 2026
+the portfolio's folder: the one given (a rehearsal)
+the portfolio's repositories on this machine: 1
+with the three hooks active, by kit status: 1 of 1
+the portfolio's other repositories: 0
+exit 0
+Thu Dec  3 23:33:06 -03 2026
+
+## 272. kit-status-rehearsal-no-p10-s6.out: P10's sixth session, step 1: the kit status counts rehearsed, the known no: a fabricated folder with an unhooked repository more, and a folder named as the earlier attempt's, left out: 2, 1 of 2, 1 other, exit 1; P10's report
+
+Thu Dec  3 23:33:06 -03 2026
+the portfolio's folder: the one given (a rehearsal)
+the portfolio's repositories on this machine: 2
+with the three hooks active, by kit status: 1 of 2
+the portfolio's other repositories: 1
+exit 1
+Thu Dec  3 23:33:06 -03 2026
+
+## 273. names-check-rehearsal-yes-p10-s6.out: P10's sixth session, step 1: the check of names and paths before the bring, rehearsed, the known yes: a file of counts alone, 0 hits, exit 0; P10's report
+
+Thu Dec  3 23:33:24 -03 2026
+terms: 6 (the token's other repositories 1, the earlier attempt's two names, three paths)
+yes.txt: hits 0
+the files: clean
+exit 0
+Thu Dec  3 23:33:24 -03 2026
+
+## 274. names-check-rehearsal-no-p10-s6.out: P10's sixth session, step 1: the check of names and paths before the bring, rehearsed, the known no: a file naming another repository, 1 hit by its term's number, exit 1; P10's report
+
+Thu Dec  3 23:33:24 -03 2026
+terms: 6 (the token's other repositories 1, the earlier attempt's two names, three paths)
+no.txt: hits 1, by term number {1: 1}
+the files with hits: 1: stop, no bring
+exit 1
+Thu Dec  3 23:33:24 -03 2026
+
+## 275. names-check-p10-s6.out: P10's sixth session, step 1: before the bring, the kit status counts, the outbox's manifest, every description included, and the logs' scan's four outputs checked by code against each other repository's name, the earlier attempt's two names and three paths: 0 hits each; P10's report
+
+Thu Dec  3 23:33:46 -03 2026
+terms: 6 (the token's other repositories 1, the earlier attempt's two names, three paths)
+kit-status-counts-p10-s6.out: hits 0
+manifest.tsv: hits 0
+logs-scan-official-p10.out: hits 0
+logs-scan-preview-p10.out: hits 0
+logs-scan-preview-2-p10.out: hits 0
+logs-scan-preview-3-p10.out: hits 0
+the files: clean
+exit 0
+Thu Dec  3 23:33:46 -03 2026
+
+## 276. readme-items-rehearsal-yes-p10-s6.out: P10's sixth session, step 1: the P10 items against the README, rehearsed on a fabricated table and README, the known yes: each excerpt once, exit 0; P10's report
+
+Thu Dec  3 23:37:39 -03 2026
+the table's rows: 2; the mapping's entries: 2
+by kind: readme 2
+problems: 0
+exit 0
+Thu Dec  3 23:37:39 -03 2026
+
+## 277. readme-items-rehearsal-no-absent-p10-s6.out: P10's sixth session, step 1: the P10 items against the README, rehearsed, a known no: an excerpt absent, exit 1; P10's report
+
+Thu Dec  3 23:37:39 -03 2026
+the table's rows: 2; the mapping's entries: 2
+by kind: readme 2
+row 2 (readme): its excerpt 0 times in readme.md, 1 expected
+problems: 1
+exit 1
+Thu Dec  3 23:37:39 -03 2026
+
+## 278. readme-items-rehearsal-no-gap-p10-s6.out: P10's sixth session, step 1: the P10 items against the README, rehearsed, a known no: a gap, exit 1; P10's report
+
+Thu Dec  3 23:37:39 -03 2026
+the table's rows: 2; the mapping's entries: 2
+by kind: gap 1; readme 1
+row 2: a gap: not there
+problems: 1
+exit 1
+Thu Dec  3 23:37:39 -03 2026
+
+## 279. readme-items-p10-s6.out: P10's sixth session, step 1 (P10's expectation, What the report checks): the 33 P10 items against the README, each row of the expectation's table by an excerpt found once: 28 in the README, 1 in section 269, 1 conditional whose condition the README does not meet, 1 the whole step, and 2 gaps, rows 24 and 29, each answered by the owner (P10's expectation, its amendment at the close); P10's report
+
+Thu Dec  3 23:37:42 -03 2026
+the table's rows: 33; the mapping's entries: 33
+by kind: conditional 1; gap 2; other 1; readme 28; step 1
+row 24: a gap: the README holds neither of decision 56's two planned sentences (WhatsApp's number forms; GitHub's runners' paths); it makes neither claim, so none stands unchecked
+row 29: a gap: the first screen by the reader and the result holds (decision 140), but the README cites neither of the item's two sources, the talk and the manifesto
+problems: 2
+exit 1
+Thu Dec  3 23:37:42 -03 2026
+
+## 280. cost-sums-p10-s6.out: P10's sixth session, the report's cost: P10's five measured sessions summed by script, each part as its section recorded it: 18 points of the week, 0 of the Fable week, 856,374,894 tokens raw, 275.09 dollars weighted; the three runs of the four jobs while private, 6.588 dollars (estimates by the rates); P10's report
+
+Thu Dec  3 23:45:16 -03 2026
+P10's first session (54, 55): 3 points of the week, 0 of the Fable week, 208,510,188 tokens raw, 57.10 dollars weighted
+P10's second session (94, 95): 3 points of the week, 0 of the Fable week, 164,045,094 tokens raw, 48.29 dollars weighted
+P10's third session (153, 154): 9 points of the week, 0 of the Fable week, 320,539,183 tokens raw, 116.45 dollars weighted
+P10's fourth session (208, 209): 2 points of the week, 0 of the Fable week, 120,409,736 tokens raw, 38.55 dollars weighted
+P10's fifth session (256, 257): 1 points of the week, 0 of the Fable week, 42,870,693 tokens raw, 14.70 dollars weighted
+P10's five measured sessions: 18 points of the week (3 + 3 + 9 + 2 + 1), 0 of the Fable week; 856,374,894 tokens raw; 275.09 dollars weighted (57.10 + 48.29 + 116.45 + 38.55 + 14.70)
+the four jobs' run of 788788c on main (175): 2.188 dollars (an estimate by the rates)
+the four jobs' run of c058b4f on main (187): 2.212 dollars (an estimate by the rates)
+the four jobs' run of c058b4f on v1.0.0 (200): 2.188 dollars (an estimate by the rates)
+the three runs while private: 6.588 dollars (2.188 + 2.212 + 2.188; estimates by the rates)
+exit 0
+Thu Dec  3 23:45:16 -03 2026
+
+## 281. readme-check-p10-s6-b.out: P10's sixth session, the report: tools/readme.py's check, the README's generated blocks against their sources: 19 blocks, each equal; P10's report
+
+Thu Dec  3 23:45:48 -03 2026
+readme: 19 blocks, each equal to its source
+exit 0
+Thu Dec  3 23:45:48 -03 2026
+
+## 282. p10-session6-projection-rehearsal-no.out: P10's sixth session's close, its first part: the projection's copy rehearsed, the known no: the date set to 2026-12-03, 4 of the 4 readings past it; STATUS
+
+Thu Dec  3 23:47:40 -03 2026
+the date: the one given (a rehearsal)
+P10's close, its second part: the credit line, the session checker, the pin, the timing, the proof, the push as a publication, its CI: 0.5 to 1.0 sessions (estimate)
+what is left of P10: 0.50 to 1.00 sessions (estimate), so 1 to 1 whole sessions
+the pace: 26 sessions over 12 days, 2.2 a day; the slowest day, 1
+   at the slowest day's pace, 1.0 a day, the low, 1 sessions: to 2026-12-04: PAST 2026-12-03
+   at the slowest day's pace, 1.0 a day, the top, 1 sessions: to 2026-12-04: PAST 2026-12-03
+   at the mean pace, 2.2 a day, the low, 1 sessions: to 2026-12-04: PAST 2026-12-03
+   at the mean pace, 2.2 a day, the top, 1 sessions: to 2026-12-04: PAST 2026-12-03
+against decision 71's date, 2026-12-03: 4 of the 4 readings past it
+exit 0
+Thu Dec  3 23:47:40 -03 2026
+
+## 283. p10-session6-projection.out: P10's sixth session's close, its first part: the projection against decision 71's date by what is left in steps (estimates): the close's second part, 0.5 to 1 session, 1 session from 2026-12-04, 0 of the 4 readings past 2026-12-05; STATUS
+
+Thu Dec  3 23:47:40 -03 2026
+P10's close, its second part: the credit line, the session checker, the pin, the timing, the proof, the push as a publication, its CI: 0.5 to 1.0 sessions (estimate)
+what is left of P10: 0.50 to 1.00 sessions (estimate), so 1 to 1 whole sessions
+the pace: 26 sessions over 12 days, 2.2 a day; the slowest day, 1
+   at the slowest day's pace, 1.0 a day, the low, 1 sessions: to 2026-12-04
+   at the slowest day's pace, 1.0 a day, the top, 1 sessions: to 2026-12-04
+   at the mean pace, 2.2 a day, the low, 1 sessions: to 2026-12-04
+   at the mean pace, 2.2 a day, the top, 1 sessions: to 2026-12-04
+against decision 71's date, 2026-12-05: 0 of the 4 readings past it
+exit 0
+Thu Dec  3 23:47:40 -03 2026
