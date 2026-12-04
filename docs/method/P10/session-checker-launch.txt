@@ -1,0 +1,42 @@
+# P10: the session checker's launch; its parts below are written before the agent starts, its return after it
+
+## The expected cost, from the bytes its brief lists, between 76a75d1 and 4fca318 with the brief (the session notes' checker_bytes_p10_s7.py and checker_ratio_p10_s7.py: decision 19's line times the median of the checkers' measured ratios, decision 34, its note of 2026-11-25; the dollars by P9's session checker as measured)
+the log: 35,531 bytes
+the diff, less the exclusions: 369,269 bytes
+docs/method/P10/notes-outputs.txt, by P9's grep: 483,687 bytes
+docs/method/P10/red.txt, by P9's grep: 9,451 bytes
+the brief: 8,126 bytes
+in all: 906,064 bytes
+the exclusions, each one's diff in bytes:
+  docs/method/P10/*.txt: 605,805 bytes (the outputs and the red record, read by grep (P9's rule))
+  docs/method/P10/*.json: 123,736 bytes (the citation records, checked by tools/citations.py)
+  docs/method/briefs/p10-*: 18,520 bytes (the agents' briefs (P9's rule))
+  tools/mutants.json: 14,432 bytes (the mutants' list (P9's rule))
+  reserve: 120,773 bytes (the blind reserve, never read (the prompt))
+  docs/method/skeptic/p10-leak-skeptic.md: 139,526 bytes (the leak skeptic's returns, recorded whole by script (decision 151))
+  docs/method/skeptic/p10-leak-preflight.md: 19,433 bytes (the pre-flight's return, recorded whole)
+  docs/method/skeptic/p10-decision-152-checker.md: 12,171 bytes (decision 152's checker's return, recorded whole)
+  docs/method/P10/readme-sentences.md: 30,233 bytes (the sentence table, written by script, its citations checked)
+session-af-checker.md: 195,881 tokens used, against an estimate's top of 234,834 tokens: 0.83 times
+session-af2-checker.md: 202,207 tokens used, against an estimate's top of 197,977 tokens: 1.02 times
+session-p0-checker.md: 123,777 tokens used, against an estimate's top of 91,000 tokens: 1.36 times
+session-p1-checker.md: 88,989 tokens used, against an estimate's top of 88,000 tokens: 1.01 times
+session-p1-generators-checker.md: 165,995 tokens used, against an estimate's top of 107,445 tokens: 1.54 times
+session-p1b-checker.md: 150,966 tokens used, against an estimate's top of 124,049 tokens: 1.22 times
+session-p1c-checker.md: 96,937 tokens used, against an estimate's top of 91,533 tokens: 1.06 times
+session-p2-checker.md: 166,272 tokens used, against an estimate's top of 127,207 tokens: 1.31 times
+session-p3-checker.md: 159,639 tokens used, against an estimate's top of 136,145 tokens: 1.17 times
+session-p4-checker.md: 184,207 tokens used, against an estimate's top of 131,368 tokens: 1.40 times
+session-p5-checker.md: 249,365 tokens used, against an estimate's top of 232,289 tokens: 1.07 times
+session-p6-checker.md: 265,203 tokens used, against an estimate's top of 274,519 tokens: 0.97 times
+session-p7-checker.md: 234,385 tokens used, against an estimate's top of 242,352 tokens: 0.97 times
+session-p8-checker.md: 238,206 tokens used, against an estimate's top of 217,255 tokens: 1.10 times
+session-p9-checker.md: 281,618 tokens used, against an estimate's top of 284,426 tokens: 0.99 times
+checkers: 15; the median of their ratios: 1.074
+a brief of 906,064 bytes: by the line, 333,819 to 338,319 tokens; times the median, 358,359 to 363,190 tokens; the stop rule, 1.5 times that top: 544,785 tokens
+in dollars, by P9's session checker as measured (2.23 dollars over 281,618 tokens, Sonnet 5.5): 2.84 to 2.88 dollars (estimate); the stop: 4.31
+
+## The brief: docs/method/briefs/session-p10-checker.md, sha256 37840153dee888e9064f86add205dc36b7052e0cef3bb463a20af2296e5101b1, 8,126 bytes; every path and decision it cites checked at 4fca318 by the session notes' brief_paths_session_p10_s7.py, rehearsed with a known yes and a known no, no placeholder and no clock time typed in it
+session-p10-checker.md: 8,126 bytes; paths cited 8, missing at 4fca318 0; decisions named 8, unknown 0; PLAN sections [], absent 0; placeholders none, as expected; clock times typed 0
+problems: 0
+
