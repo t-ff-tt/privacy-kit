@@ -1,0 +1,124 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7755,
+   "excerpt": "the new first commit: 704b0cde0f81f7b146daeb4f14294aecd20063fd"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7757,
+   "excerpt": "after: its diff against the first: the two files alone: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7770,
+   "excerpt": "after: the staged files: the old second's but the two: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7786,
+   "excerpt": "files changed 6; unexpected 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7817,
+   "excerpt": "1587 passed in 656.79s (0:10:56)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7826,
+   "excerpt": "functions rewritten: 408; tests run: 1587; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7835,
+   "excerpt": "no_red: 55 tests new or changed since the base; with no red: 0; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7844,
+   "excerpt": "tests: 952 before, 1003 after"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7996,
+   "excerpt": "cisteps exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7975,
+   "excerpt": "clean_clone: commands: 13"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8008,
+   "excerpt": "by decision 32's measure, P10 at 10821d0: 1,927, within 2,522: yes (595 left)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8026,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8070,
+   "excerpt": "kit: clean: 11 commits, 61 files, 0 tags, 1 name"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8082,
+   "excerpt": "push exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8081,
+   "excerpt": "c058b4f..10821d0  main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8088,
+   "excerpt": "the run of 10821d0015c0f2183b89b189e201d9378bbcdf39 on main, by gh run view --json (no run id): push, completed, success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8130,
+   "excerpt": "the pushed commit 10821d0015c0; the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8140,
+   "excerpt": "the scan: clean but for the classes decision 148 accepts, both planted ones as expected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8149,
+   "excerpt": "the API now: runs 34, attempts 34; not completed 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8151,
+   "excerpt": "the runs counted against the scanned: the same"
+  }
+ ]
+}

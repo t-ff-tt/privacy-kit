@@ -42,7 +42,7 @@ problems: 0
 
 ## The owner's /usage before it: the window 8%, the week (all models) 32%, the Fable week 11%
 
-## The stop (the prompt: by the line, decision 34, and by the bytes the brief lists, not by P9's 40 minutes): the session notes' checker_watch_p10_s7.py, rehearsed with a known yes and two known noes, reads the agent's context's peak in its transcript every 20 seconds and stops the round past 544,785 tokens; its own lifetime, 180 minutes, is a stop too
+## The stop (the prompt: by the line, decision 34, and by the bytes the brief lists, not by P9's 40 minutes): the session notes' checker_watch_p10_s7.py, rehearsed with a known yes and two known noes, reads the agent's context's peak in its transcript every 20 seconds and stops the round past 544,785 tokens; its own lifetime, 175 minutes, is a stop too
 
 ## The launch: one agent, Sonnet 5.5, effort high, passed explicitly; read only, in the repository at 8fdda88; in the background
 
