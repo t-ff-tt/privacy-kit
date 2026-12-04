@@ -1,0 +1,166 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7173,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7324,
+   "excerpt": "1587 passed in 651.46s (0:10:51)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7446,
+   "excerpt": "1587 passed in 659.52s (0:10:59)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7333,
+   "excerpt": "functions rewritten: 408; tests run: 1587; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7455,
+   "excerpt": "functions rewritten: 408; tests run: 1587; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7342,
+   "excerpt": "no_red: 55 tests new or changed since the base; with no red: 0; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7464,
+   "excerpt": "no_red: 55 tests new or changed since the base; with no red: 0; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7350,
+   "excerpt": "excerpts: 1071 mutants, each occurs once"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7472,
+   "excerpt": "excerpts: 1071 mutants, each occurs once"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7479,
+   "excerpt": "units 106; rows 106; outside 6; order rows 29; citations 248"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7480,
+   "excerpt": "citations: 248; ok: 248; failed: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7487,
+   "excerpt": "readme: 19 blocks, each equal to its source"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7495,
+   "excerpt": "by kind: conditional 1; gap 1; other 1; readme 29; step 1"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7510,
+   "excerpt": "P10's six measured sessions: 19 points of the week (3 + 3 + 9 + 2 + 1 + 1), 0 of the Fable week; 907,277,807 tokens raw; 291.91 dollars weighted (57.10 + 48.29 + 116.45 + 38.55 + 14.70 + 16.82)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7514,
+   "excerpt": "the three runs while private: 6.588 dollars (2.188 + 2.212 + 2.188; estimates by the rates)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7523,
+   "excerpt": "wheel exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7532,
+   "excerpt": "the commit recorded beside the venv: 704b0cde0f81f7b146daeb4f14294aecd20063fd"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7544,
+   "excerpt": "a history of 1000 commits: 46.967 s, exit 0; limit 60 s: within"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7546,
+   "excerpt": "timing: 8 measures; within their limits: 8"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7668,
+   "excerpt": "attempts: 28; as expected: 28; not: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7694,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7702,
+   "excerpt": "the whole diff, 10d309c to 4fca318: 1,926 lines added outside docs/ and reserve/"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7715,
+   "excerpt": "the whole diff, 10d309c to 704b0cde0f81f7b146daeb4f14294aecd20063fd: 1,927 lines added outside docs/ and reserve/"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7719,
+   "excerpt": "the sum, the whole diff at c058b4f and the rounds: 1,924 + 8 = 1,932; it differs from the whole diff"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7727,
+   "excerpt": "tests: 952 before, 1003 after"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 7739,
+   "excerpt": "tests: 952 before, 1003 after"
+  },
+  {
+   "type": "repository",
+   "file": "docs/DECISIONS.md",
+   "line": 254,
+   "excerpt": "the plan's sum is redone at each close"
+  }
+ ]
+}

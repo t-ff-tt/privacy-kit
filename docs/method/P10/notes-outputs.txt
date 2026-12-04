@@ -1,6 +1,6 @@
 # P10's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; and 1 to 145 at the leak skeptic's round, with step 3's acceptance, the slices and the fabricated leaks' places, the match's rehearsals, each agent's check, the batches' sums, the triage and the owner's words counted; and 1 to 150 at P10's third session's close, with the round's record's suite and links, the size and the projection; and 1 to 163 at P10's fourth session's opening, with the third session's bundle and its upload state, then that session's points and tokens, the round's record's check by counts and the same search over it, this opening's checks, the version's change and its entry, the bundle read again and the month's billing; and 1 to 168 at the macOS job's green, with the size's forecast by script and the job's acceptance before its commit; and 1 to 176 before the README's macOS line, with the job's commit's size and its checks after it, the first push's dry run, push, CI and minutes, and decision 152's checker's cost; and 1 to 177 with the size by both measures; and 1 to 180 with the second push's acceptance before its commit; and 1 to 205 at P10's fourth session's close, with the second push's commit's checks, its dry run, push, CI and minutes, the context's measure and the month's billing again, the tag's wheel, rehearsals, checks, local clean clone, dry run, push, CI and minutes, the clean clone by the real URL, the remote's refs and the projection; and 1 to 215 at P10's fifth session's opening, with the fourth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the version's change and its entry, and the bundle read again; and 1 to 253 at P10's fifth session's close, with the opening's step: the context at step 0's end, the token's reach, the About and the topics compared, the remote's refs, the runs against the scanned and the counts, each check rehearsed first, the earlier repository renamed, the anonymous environment's proof, the opening, the anonymous clean clone, the release and the checks after it, and the projection; and 1 to 264 at P10's sixth session's opening, with the fifth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the remote's refs, the runs against the scanned and the bundle read again; and 1 to 269 at P10's sixth session's step 1, with the Actions logs' scan's four outputs, kept in the session notes until the first push after the opening, and kit status's counts in the portfolio's repositories; and 1 to 279 there, with the mechanical checks, the rehearsals of the counts and of the names' check, that check before the bring, and the P10 items against the README; and 1 to 281 there, with the report's cost summed and the README's blocks checked; and 1 to 283 at its first part's close, with the projection and its rehearsal; and 1 to 294 at P10's seventh session's opening, with the sixth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the remote's refs, the runs against the scanned and the bundle read again; and 1 to 302 at P10's seventh session's step 1 (a), with the credit line's two pages opened and their rehearsal, the two addresses compared and their rehearsals, and the README's blocks checked before and after it; and 1 to 306 there, with the acceptance of the credit line before its commit; and 1 to 308 there, with the sentence table and the README's links after it; and 1 to 313 there, with the session checker's watcher, its return's extraction, its writes counted, its citations checked and its first finding checked; and 1 to 321 there, with the checker's answers' acceptance, the sentence table and the README's blocks after them, the P10 items against the README again and the cost's sums; these keep their numbers. The clock at this bring, by bring.py's `date`: Fri Dec  4 05:10:44 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-02, sections 1 to 4 at P10's opening, with the start's checks (the session checks, the credential, the CI's last run and Claude Code's version), then 1 to 5 with the owner's change of the autocompact; and 1 to 8 at P10's expectation, with its size by piece and the P10 items' count against its table, its rehearsal first; and 1 to 25 at P10's green, with decisions 131 and 133's runs again and their comparison, the why of gitleaks' misses, the false alarms' rate and the machine; and 1 to 41 before the green's commit, with Meta's expected and output, the citations' check, the reserve's copy and blobs, the mutants' addition, the acceptance made again (decision 139) and the guards' rehearsals; and 1 to 43 with the citations' two checks; and 1 to 47 after the green's commit, with its checks, the README install's red and its fix; and 1 to 48 with the suite before the fix's commit; and 1 to 50 at the first session's close, with the CI's steps on the fix and the projection; and 1 to 59 at P10's second session's opening, with the first session's dry run, push and CI, then that session's points and tokens and this opening's checks; and 1 to 61 at the publication's pre-mortem, with its scope and its costs; and 1 to 65 at the candidate README, with the correction of 60's and 61's titles, the refused commit's recorded output, the README's two facts and the second half's mutants; and 1 to 71 at the candidate README's acceptance, with the tag's push piece's rehearsal; and 1 to 75 at the outside reading's application, with the candidate commit's checks and the refused commit's command; and 1 to 77 with the decisions' closing count and the links' check; and 1 to 81 with the acceptance after the outside reading's fixes; and 1 to 90 at the second session's close, with its checks, size, projection, the pre-flight's cost and the publication's rehearsals; and 1 to 102 at P10's third session's opening, with the second session's dry run, push and CI, then that session's points and tokens and this opening's checks, the version's first reading and its correction; and 1 to 108 with the outside reading's second round's acceptance, its links and the search of decision 127's claim; and 1 to 120 with the second round's checks after its commit, the checks before publishing and their rehearsals, the pre-flight's count and the slices' new composition with its rehearsals; and 1 to 145 at the leak skeptic's round, with step 3's acceptance, the slices and the fabricated leaks' places, the match's rehearsals, each agent's check, the batches' sums, the triage and the owner's words counted; and 1 to 150 at P10's third session's close, with the round's record's suite and links, the size and the projection; and 1 to 163 at P10's fourth session's opening, with the third session's bundle and its upload state, then that session's points and tokens, the round's record's check by counts and the same search over it, this opening's checks, the version's change and its entry, the bundle read again and the month's billing; and 1 to 168 at the macOS job's green, with the size's forecast by script and the job's acceptance before its commit; and 1 to 176 before the README's macOS line, with the job's commit's size and its checks after it, the first push's dry run, push, CI and minutes, and decision 152's checker's cost; and 1 to 177 with the size by both measures; and 1 to 180 with the second push's acceptance before its commit; and 1 to 205 at P10's fourth session's close, with the second push's commit's checks, its dry run, push, CI and minutes, the context's measure and the month's billing again, the tag's wheel, rehearsals, checks, local clean clone, dry run, push, CI and minutes, the clean clone by the real URL, the remote's refs and the projection; and 1 to 215 at P10's fifth session's opening, with the fourth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the version's change and its entry, and the bundle read again; and 1 to 253 at P10's fifth session's close, with the opening's step: the context at step 0's end, the token's reach, the About and the topics compared, the remote's refs, the runs against the scanned and the counts, each check rehearsed first, the earlier repository renamed, the anonymous environment's proof, the opening, the anonymous clean clone, the release and the checks after it, and the projection; and 1 to 264 at P10's sixth session's opening, with the fifth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the remote's refs, the runs against the scanned and the bundle read again; and 1 to 269 at P10's sixth session's step 1, with the Actions logs' scan's four outputs, kept in the session notes until the first push after the opening, and kit status's counts in the portfolio's repositories; and 1 to 279 there, with the mechanical checks, the rehearsals of the counts and of the names' check, that check before the bring, and the P10 items against the README; and 1 to 281 there, with the report's cost summed and the README's blocks checked; and 1 to 283 at its first part's close, with the projection and its rehearsal; and 1 to 294 at P10's seventh session's opening, with the sixth session's bundle and its upload state, then that session's points and tokens, this opening's checks, the remote's refs, the runs against the scanned and the bundle read again; and 1 to 302 at P10's seventh session's step 1 (a), with the credit line's two pages opened and their rehearsal, the two addresses compared and their rehearsals, and the README's blocks checked before and after it; and 1 to 306 there, with the acceptance of the credit line before its commit; and 1 to 308 there, with the sentence table and the README's links after it; and 1 to 313 there, with the session checker's watcher, its return's extraction, its writes counted, its citations checked and its first finding checked; and 1 to 321 there, with the checker's answers' acceptance, the sentence table and the README's blocks after them, the P10 items against the README again and the cost's sums; and 1 to 326 there, with the pin of 704b0cd, the wheel before it kept, the timing, the proof and the session checks with the new pin; and 1 to 330 there, with P10's size and tools/check_tests.py after each commit outside docs/; these keep their numbers. The clock at this bring, by bring.py's `date`: Fri Dec  4 05:41:45 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p10.out: P10's opening, the session checks with the pinned commit bfd5de2 and the freeze file's sha256 b438224729b0..., gitleaks' binary included: all pass; STATUS
 
@@ -7515,3 +7515,231 @@ the three runs while private: 6.588 dollars (2.188 + 2.212 + 2.188; estimates by
 the session checker, 310: 9,213,492 tokens raw, 1.83 dollars weighted, inside the seventh session, which is measured at the next opening
 exit 0
 Fri Dec  4 04:58:38 -03 2026
+
+## 322. pin-wheel-bfd5de2.out: P10's close, the pin (decision 48): the wheel of the pin before, bfd5de2, built and kept, its sha256 recorded beside it; wheel exit 0; STATUS, P10's report
+
+Fri Dec  4 05:11:26 -03 2026
+pin: wheel of bfd5de20275332e24b29e241bae6347fd56db49e built: privacy_kit-0.1.0.dev0-py3-none-any.whl; sha256 d197c85f914fdcd37af707a5df4e3f149c596098d9137d50117490fa485cbad6 (recorded beside it); the venv untouched
+wheel exit 0
+Fri Dec  4 05:11:27 -03 2026
+
+## 323. pin-close-p10-r.out: P10's close, the pin (decision 48), again by the owner's path (1), the session checker's record's commit made again: 704b0cd, the commit after the checker's records, pinned with the network; the commit recorded beside the venv 704b0cd; pin exit 0; STATUS, P10's report
+
+Fri Dec  4 05:37:47 -03 2026
+before: fa73333fb00c5f1ec47341d281d057618d91dfb0
+pin: kit 1.0.0; pinned commit: 704b0cde0f81f7b146daeb4f14294aecd20063fd
+pin exit 0
+the commit recorded beside the venv: 704b0cde0f81f7b146daeb4f14294aecd20063fd
+
+## 324. timing-pin-p10-r.out: P10's close, the timing through the pinned Python at 704b0cd, on AC power, no pytest nor gitleaks of another process: 8 measures within their limits; a history of 1,000 commits 46.967 s against 60 s; STATUS, P10's report
+
+Fri Dec  4 05:37:48 -03 2026
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.513 s, exit 0; limit 1 s: within
+a commit of 1000 files: 6.735 s, exit 0; limit 10 s: within
+the trap: 2.183 s, exit 3; limit 5 s: within
+the largest file: 530283 bytes, of 513; limit 1048576 bytes: within
+the slowest search: 0.281 s, in this process; limit 2 s: within
+a dense file: 0.705 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 46.967 s, exit 0; limit 60 s: within
+the installed hook: 0.515 s, exit 0; limit 1 s: within
+timing: 8 measures; within their limits: 8
+timing exit 0
+Fri Dec  4 05:38:53 -03 2026
+
+## 325. proof-close-p10-r.out: P10's close, the proof in a throwaway clone at 704b0cd with the pinned Python: the 3 hooks active; 28 attempts, 28 as expected; STATUS, P10's report
+
+Fri Dec  4 05:38:53 -03 2026
+the clone at 704b0cde0f81; the pinned commit 704b0cde0f81; the same; the Python: the pinned one
+the remote seeded with the clone's history, before any hook: exit 0
+kit install exit 0; kit status exit 0: kit: the 3 hooks are active
+the categories, by their whole names: leak_check.sh's 10 in a content and the message and 1 in a file's name; this script's 10, and the file's name: the same
+
+## a clean push: exit 0; as expected
+   kit: clean: 1 commit, 1 file, 0 tags, 1 name
+
+## absolute home paths, in a content: exit 1; as expected
+   8c16090faefa proof-content-0.txt:2: home_path
+   kit: blocked: 1 finding
+
+## absolute home paths, in the message: exit 1; as expected
+   6153c3768e33 message:3: home_path
+   kit: blocked: 1 finding
+
+## private key blocks, in a content: exit 1; as expected
+   7d31af69707a proof-content-1.txt:2: private_key
+   kit: blocked: 1 finding
+
+## private key blocks, in the message: exit 1; as expected
+   6d37d914e33d message:3: private_key
+   kit: blocked: 1 finding
+
+## token formats, in a content: exit 1; as expected
+   41459b4be56e proof-content-2.txt:2: token
+   kit: blocked: 1 finding
+
+## token formats, in the message: exit 1; as expected
+   6333661c2b67 message:3: token
+   kit: blocked: 1 finding
+
+## assignments with a value, in a content: exit 1; as expected
+   17c561f27268 proof-content-4.yaml:2: password_assignment
+   kit: blocked: 1 finding
+
+## assignments with a value, in the message: exit 1; as expected
+   f624281b610e message:3: password_assignment
+   kit: blocked: 1 finding
+
+## URLs with credentials, in a content: exit 1; as expected
+   107c6b05d7ba proof-content-4.txt:2: url_credentials
+   kit: blocked: 1 finding
+
+## URLs with credentials, in the message: exit 1; as expected
+   870a97247263 message:3: url_credentials
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in a content: exit 1; as expected
+   00590508c324 proof-content-5.txt:2: cpf
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in the message: exit 1; as expected
+   f7b78940f59b message:3: cpf
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in a content: exit 1; as expected
+   79f60c94261b proof-content-6.txt:2: cnpj_numeric
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in the message: exit 1; as expected
+   bcdd07fb4c4c message:3: cnpj_numeric
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in a content: exit 1; as expected
+   230bc38ed2be proof-content-7.txt:2: phone
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in the message: exit 1; as expected
+   07cc27c1af90 message:3: phone
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in a content: exit 1; as expected
+   745709fdfef4 proof-content-8.txt:2: email
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in the message: exit 1; as expected
+   1bbaa59fab85 message:3: email
+   kit: blocked: 1 finding
+
+## private terms, in a content: exit 1; as expected
+   197f70cbc7d3 proof-content-9.txt:2: private_term
+   kit: blocked: 1 finding
+
+## private terms, in the message: exit 1; as expected
+   8bb452502880 message:3: private_term
+   kit: blocked: 1 finding
+
+## private terms, in a file's name: exit 1; as expected
+   2d419e0ee976 notes-[private_term].txt: in the path: private_term
+   kit: blocked: 1 finding
+
+## an author off the list: exit 1; as expected
+   d607926b60a4 author: identity
+   kit: blocked: 1 finding
+
+## a tagger off the list: exit 1; as expected
+   tag proof-tagged: tagger: identity
+   kit: blocked: 1 finding
+
+## a branch's name: exit 1; as expected
+   ref proof-[cpf]: in the name: cpf
+   kit: blocked: 1 finding
+
+## a tag's name: exit 1; as expected
+   ref proof-[cpf]: in the name: cpf
+   kit: blocked: 1 finding
+
+## a deletion of a ref whose name holds a value (made with the hooks off): exit 0; as expected
+   kit: clean: 0 commits, 0 files, 0 tags, 0 names
+
+## a clean push, at the end: exit 0; as expected
+   kit: clean: 1 commit, 1 file, 0 tags, 1 name
+
+the remote's refs at the end: 1 (refs/heads/main)
+attempts: 28; as expected: 28; not: 0
+proof exit 0
+Fri Dec  4 05:40:16 -03 2026
+
+## 326. session-checks-close-p10-r.out: P10's close, the session checks with the new pin, 704b0cd, and the freeze file's sha256 b4382247..., gitleaks' binary included: all pass; the next session's checks use this pin; STATUS, P10's report
+
+Fri Dec  4 05:40:16 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (704b0cde0f81f7b146daeb4f14294aecd20063fd)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+checks exit 0
+
+## 327. size-p10-s7-a.out: P10's seventh session, after the credit line's commit: P10's size, decision 32's measure, the whole diff from 10d309c outside docs/ and reserve/: 1,924 at c058b4f and ba5df48, 1,926 at 4fca318, within 2,522; the round, README.md +2; the sum of the rounds the same; P10's expectation, P10's report
+
+Fri Dec  4 04:35:28 -03 2026
+the whole diff, 10d309c to c058b4f: 1,924 lines added outside docs/ and reserve/
+the whole diff, 10d309c to ba5df48: 1,924 lines added outside docs/ and reserve/
+the whole diff, 10d309c to 4fca318: 1,926 lines added outside docs/ and reserve/
+the round c058b4f to ba5df48: 0 lines added; none
+the round ba5df48 to 4fca318: 2 lines added; README.md: +2 -0
+by decision 32's measure, P10 at 4fca318: 1,926, within 2,522: yes (596 left)
+the sum, the whole diff at c058b4f and the rounds: 1,924 + 2 = 1,926; the same as the whole diff
+exit 0
+Fri Dec  4 04:35:28 -03 2026
+
+## 328. size-p10-s7-r.out: P10's seventh session, after the checker's answers' commit made again: P10's size, decision 32's measure: 1,927 at 704b0cd, within 2,522; the round, README.md +6 -5; the sum of the rounds 1,932, which differs: README lines P10 had added, rewritten by the round; P10's report
+
+Fri Dec  4 05:40:33 -03 2026
+the whole diff, 10d309c to c058b4f: 1,924 lines added outside docs/ and reserve/
+the whole diff, 10d309c to 4fca318: 1,926 lines added outside docs/ and reserve/
+the whole diff, 10d309c to 704b0cde0f81f7b146daeb4f14294aecd20063fd: 1,927 lines added outside docs/ and reserve/
+the round c058b4f to 4fca318: 2 lines added; README.md: +2 -0
+the round 4fca318 to 704b0cde0f81f7b146daeb4f14294aecd20063fd: 6 lines added; README.md: +6 -5
+by decision 32's measure, P10 at 704b0cde0f81f7b146daeb4f14294aecd20063fd: 1,927, within 2,522: yes (595 left)
+the sum, the whole diff at c058b4f and the rounds: 1,924 + 8 = 1,932; it differs from the whole diff
+exit 0
+Fri Dec  4 05:40:33 -03 2026
+
+## 329. acceptance-s7a-checktests.out: P10's seventh session, after the credit line's commit: tools/check_tests.py from 10d309c, 952 tests before and 1,003 after, 3 changed with the same assertions, exit 0, the tree still; P10's report
+
+Fri Dec  4 04:35:33 -03 2026
+the command (s7a, checktests): tools/check_tests.py 10d309c ... (2 arguments)
+tests: 952 before, 1003 after
+changed: tests/test_cli.py::test_kit_command_points_at_main (assertions 2 -> 2, lines 6 -> 6)
+changed: tests/test_cli.py::test_version (assertions 1 -> 1, lines 3 -> 3)
+changed: tests/test_install.py::test_the_entry_point_runs_main_only_as_main (assertions 3 -> 3, lines 11 -> 11)
+checktests exit 0
+the tree still: yes (d81e423d4de95e2a..., d81e423d4de95e2a...)
+Fri Dec  4 04:35:34 -03 2026
+
+## 330. acceptance-s7b-checktests.out: P10's seventh session, after the checker's answers' commit: tools/check_tests.py from 10d309c, 952 tests before and 1,003 after, 3 changed with the same assertions, exit 0, the tree still; P10's report
+
+Fri Dec  4 05:11:13 -03 2026
+the command (s7b, checktests): tools/check_tests.py 10d309c ... (2 arguments)
+tests: 952 before, 1003 after
+changed: tests/test_cli.py::test_kit_command_points_at_main (assertions 2 -> 2, lines 6 -> 6)
+changed: tests/test_cli.py::test_version (assertions 1 -> 1, lines 3 -> 3)
+changed: tests/test_install.py::test_the_entry_point_runs_main_only_as_main (assertions 3 -> 3, lines 11 -> 11)
+checktests exit 0
+the tree still: yes (ab67cbd085f8fcae..., ab67cbd085f8fcae...)
+Fri Dec  4 05:11:14 -03 2026
