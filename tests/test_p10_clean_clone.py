@@ -5,6 +5,7 @@ build a source repository of their own and a fake `kit` first on the PATH, whose
 is installed and nothing reaches the network. The tool is reached at the call, by `caught` (decision 86)."""
 import importlib
 import os
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -17,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MISSING = (ModuleNotFoundError, AttributeError, ImportError)
 FENCE = "`" * 3
 MARK = "<!-- the clean clone runs this block -->"
-PLACE = "<this repository's URL>"
+PLACE = "<repository-url>"  # no apostrophe: a quote left open would keep the block from pasting (decision 137, its note)
 
 
 def tool():
@@ -104,6 +105,12 @@ def test_the_placeholder_is_replaced_by_the_source(tmp_path):  # CC6
     checkout = caught(MISSING, lambda: tool().script(commands, "/a/checkout", from_checkout=True))
     assert ("git clone --branch v9.9.9 /a/source privacy-kit" in script, PLACE in script,
             "git clone /a/checkout privacy-kit" in checkout, "v9.9.9" in checkout) == (True, False, True, False)
+
+
+def test_this_repository_s_block_pastes_into_a_shell():  # CC9 (P10b)
+    commands = caught(MISSING, lambda: tool().block((ROOT / "README.md").read_text(encoding="utf-8")))
+    split = [caught((ValueError,), lambda: shlex.split(command)) for command in commands]
+    assert ([s for s in split if isinstance(s, str)], [n for n, c in enumerate(commands) if PLACE in c]) == ([], [0])
 
 
 def test_the_planted_value_is_never_printed(world, capsys):  # CC7

@@ -4,7 +4,7 @@
 
 | # | Section | The sentence | Kind | Proof |
 |---|---|---|---|---|
-| 1 | Privacy kit | the block `lead` | block | [tests/test_p10_readme.py:390](../../../tests/test_p10_readme.py#L390); `docs/DECISIONS.md`:1041; [docs/method/P9/notes-outputs.txt:4908](../../../docs/method/P9/notes-outputs.txt#L4908) |
+| 1 | Privacy kit | the block `lead` | block | [tests/test_p10_readme.py:392](../../../tests/test_p10_readme.py#L392); `docs/DECISIONS.md`:1041; [docs/method/P9/notes-outputs.txt:4908](../../../docs/method/P9/notes-outputs.txt#L4908) |
 | 2 | Privacy kit | the block `headline` | block | [tests/test_p10_readme.py:72](../../../tests/test_p10_readme.py#L72); [docs/method/P9/notes-outputs.txt:4908](../../../docs/method/P9/notes-outputs.txt#L4908) |
 | 3 | Privacy kit | Python 3.13 or newer, the standard library alone at run time, no AI, and no network connection of its own: on… | record | `docs/DECISIONS.md`:37; `docs/DECISIONS.md`:579; [pyproject.toml:11](../../../pyproject.toml#L11); [pyproject.toml:12](../../../pyproject.toml#L12); [docs/method/P10/notes-outputs.txt:1551](../../../docs/method/P10/notes-outputs.txt#L1551) |
 | 4 | Privacy kit | It guards against carelessness, a person's or an agent's, not against someone who means to leak; the blind nu… | decision | `docs/PLAN.md`:26; `docs/PLAN.md`:274; `docs/DECISIONS.md`:758 |
@@ -12,7 +12,7 @@
 | 6 | Privacy kit | Every measured number in this README is a block that `tools/readme.py` writes from a committed record, and th… | test | [tools/readme.py:2](../../../tools/readme.py#L2); [tests/test_p10_readme.py:72](../../../tests/test_p10_readme.py#L72) |
 | 7 | Privacy kit | The kit measured is the code of `40cbbfb`, frozen before the blind reserve was read; v1.0.0 differs from it, … | record | `docs/DECISIONS.md`:975; `docs/DECISIONS.md`:980; [docs/method/P10/notes-outputs.txt:1553](../../../docs/method/P10/notes-outputs.txt#L1553) |
 | 8 | Privacy kit | Resumo em português | context | — |
-| 9 | Try it | the block `try` | block | [tests/test_p10_readme.py:355](../../../tests/test_p10_readme.py#L355); [tools/clean_clone.py:3](../../../tools/clean_clone.py#L3); [tools/ci.sh:16](../../../tools/ci.sh#L16) |
+| 9 | Try it | the block `try` | block | [tests/test_p10_readme.py:358](../../../tests/test_p10_readme.py#L358); [tools/clean_clone.py:3](../../../tools/clean_clone.py#L3); [tools/ci.sh:16](../../../tools/ci.sh#L16) |
 | 10 | Try it | ```sh / git clone --branch v1.0.0 <this repository's URL> privacy-kit / python3 -m venv ~/.privacy-kit / ~/.p… | clean clone | [docs/method/P10/notes-outputs.txt:1841](../../../docs/method/P10/notes-outputs.txt#L1841); [docs/method/P10/notes-outputs.txt:1377](../../../docs/method/P10/notes-outputs.txt#L1377); `docs/DECISIONS.md`:1072; [docs/method/P10/notes-outputs.txt:5842](../../../docs/method/P10/notes-outputs.txt#L5842); [docs/method/P10/notes-outputs.txt:5918](../../../docs/method/P10/notes-outputs.txt#L5918); [docs/method/P10/notes-outputs.txt:6460](../../../docs/method/P10/notes-outputs.txt#L6460) |
 | 11 | Try it | The kit lives in a virtual environment outside your repositories, and `kit install` writes the three hooks to… | test | `docs/DECISIONS.md`:42; [tests/test_install.py:114](../../../tests/test_install.py#L114); [tests/test_install.py:124](../../../tests/test_install.py#L124); [tests/test_install.py:139](../../../tests/test_install.py#L139) |
 | 12 | Try it | The identities list comes before the first commit, with your own name and e-mail, and the kit reads it from t… | decision | `docs/DECISIONS.md`:499; `docs/DECISIONS.md`:510; [docs/method/P10/notes-outputs.txt:1322](../../../docs/method/P10/notes-outputs.txt#L1322) |
@@ -74,14 +74,14 @@
 | 68 | The clean set | the block `clean` | block | [tests/test_p10_readme.py:72](../../../tests/test_p10_readme.py#L72) |
 | 69 | A public corpus | The kit's alarms on three public Python repositories, pinned by commit; a count of alarms, not of errors, sin… | decision | `docs/DECISIONS.md`:83; `docs/PLAN.md`:247 |
 | 70 | A public corpus | the block `corpus` | block | [tests/test_p10_readme.py:245](../../../tests/test_p10_readme.py#L245) |
-| 71 | What was measured | the block `measured` | block | [tests/test_p10_readme.py:368](../../../tests/test_p10_readme.py#L368) |
+| 71 | What was measured | the block `measured` | block | [tests/test_p10_readme.py:371](../../../tests/test_p10_readme.py#L371) |
 | 72 | Time and cost | the block `times` | block | [tests/test_p10_readme.py:277](../../../tests/test_p10_readme.py#L277) |
 | 73 | Time and cost | The kit costs nothing to run: no AI and no service, and no network connection of its own but the pre-push's q… | record | [docs/method/P10/notes-outputs.txt:1551](../../../docs/method/P10/notes-outputs.txt#L1551); `docs/DECISIONS.md`:37; `docs/DECISIONS.md`:579 |
 | 74 | Time and cost | The CI runs the tests and the whole-repository mode on Ubuntu and on macOS, each with Python 3.13 and 3.15, o… | test | [.github/workflows/ci.yml:16](../../../.github/workflows/ci.yml#L16); [.github/workflows/ci.yml:16](../../../.github/workflows/ci.yml#L16); [.github/workflows/ci.yml:17](../../../.github/workflows/ci.yml#L17); [tools/ci.sh:14](../../../tools/ci.sh#L14); [docs/method/P10/notes-outputs.txt:5393](../../../docs/method/P10/notes-outputs.txt#L5393); [docs/method/P10/notes-outputs.txt:5369](../../../docs/method/P10/notes-outputs.txt#L5369) |
 | 75 | How it was made | Claude Code wrote the kit by a written method (AGENTS.md): each step's expectation before its code, a red run… | decision | `AGENTS.md`:75; `docs/DECISIONS.md`:152 |
 | 76 | How it was made | A blind reviewer read the risky steps' patches with no sight of the author's report; a checker read each sess… | decision | `docs/DECISIONS.md`:152; `docs/DECISIONS.md`:941; `docs/method/briefs/reserve-preflight.md`:5; `docs/method/skeptic/session-p10-checker.md`:1 |
-| 77 | How it was made | the block `process` | block | [tests/test_p10_readme.py:426](../../../tests/test_p10_readme.py#L426); `docs/DECISIONS.md`:1054 |
-| 78 | How it was made | the block `rounds` | block | [tests/test_p10_readme.py:447](../../../tests/test_p10_readme.py#L447); `docs/DECISIONS.md`:1054 |
+| 77 | How it was made | the block `process` | block | [tests/test_p10_readme.py:430](../../../tests/test_p10_readme.py#L430); `docs/DECISIONS.md`:1054 |
+| 78 | How it was made | the block `rounds` | block | [tests/test_p10_readme.py:451](../../../tests/test_p10_readme.py#L451); `docs/DECISIONS.md`:1054 |
 | 79 | What the checks caught | Each with the test that proved its fix, red first: | record | [docs/method/P9/red.txt:617](../../../docs/method/P9/red.txt#L617); [docs/method/P9/red.txt:978](../../../docs/method/P9/red.txt#L978); [docs/method/P9/red.txt:1351](../../../docs/method/P9/red.txt#L1351); [docs/method/P9/notes-outputs.txt:4526](../../../docs/method/P9/notes-outputs.txt#L4526) |
 | 80 | What the checks caught | **The independent pre-mortem, before the single run:** on a disk that ignores case or Unicode's normalization… | test | `docs/DECISIONS.md`:960; `docs/method/P9/report.md`:72; [docs/method/P9/notes-outputs.txt:2672](../../../docs/method/P9/notes-outputs.txt#L2672); [tests/test_p9_gitleaks.py:209](../../../tests/test_p9_gitleaks.py#L209) |
 | 81 | What the checks caught | `tests/test_p9_gitleaks.py`, GS12 and GS13. | test | [tests/test_p9_gitleaks.py:204](../../../tests/test_p9_gitleaks.py#L204); [tests/test_p9_gitleaks.py:209](../../../tests/test_p9_gitleaks.py#L209) |
@@ -107,7 +107,7 @@
 | 101 | License and third parties | Meta's and GitHub's pages are cited where they are used, each with the date it was read. | page | [docs/method/P10/readme-citations.json:12](../../../docs/method/P10/readme-citations.json#L12) |
 | 102 | License and third parties | This README's order follows my reading of two sources, credited here with no quote and no claim made for them: | record | `docs/STATUS.md`:45; `docs/STATUS.md`:44 |
 | 103 | License and third parties | Dex Horthy's talk on the AI Engineer channel and "No AI Slop: A Manifesto". | record | `docs/STATUS.md`:45; `docs/STATUS.md`:44; [docs/method/P10/notes-outputs.txt:7238](../../../docs/method/P10/notes-outputs.txt#L7238); [docs/method/P10/notes-outputs.txt:7241](../../../docs/method/P10/notes-outputs.txt#L7241); [docs/method/P10/notes-outputs.txt:7270](../../../docs/method/P10/notes-outputs.txt#L7270); [docs/method/P10/notes-outputs.txt:7271](../../../docs/method/P10/notes-outputs.txt#L7271) |
-| 104 | Resumo em português | the block `lead-pt` | block | [tests/test_p10_readme.py:410](../../../tests/test_p10_readme.py#L410) |
+| 104 | Resumo em português | the block `lead-pt` | block | [tests/test_p10_readme.py:414](../../../tests/test_p10_readme.py#L414) |
 | 105 | Resumo em português | Ele lê o conteúdo, os caminhos, as mensagens, as tags e as identidades, no commit e no push, e o histórico in… | decision | `docs/PLAN.md`:117 |
 | 106 | Resumo em português | Foi medido numa reserva às cegas, escrita antes de qualquer código por um agente que nunca viu o código, e ro… | record | `docs/DECISIONS.md`:97; [docs/method/P9/notes-outputs.txt:4908](../../../docs/method/P9/notes-outputs.txt#L4908) |
 
@@ -115,8 +115,8 @@
 
 | What | Kind | Proof |
 |---|---|---|
-| the About, `tools/readme.py --about` | test | `tests/test_p10_readme.py`:390; `tests/test_p10_readme.py`:331 |
-| the `pyproject`'s description | test | `tests/test_p10_readme.py`:398 |
+| the About, `tools/readme.py --about` | test | `tests/test_p10_readme.py`:392; `tests/test_p10_readme.py`:333 |
+| the `pyproject`'s description | test | `tests/test_p10_readme.py`:402 |
 | `kit --help`: "Blocks secrets and personal data before they reach a repository." | v1.1 | `docs/DECISIONS.md`:1041; `src/privacy_kit/cli.py`:204 |
 | `src/privacy_kit/__init__.py`'s docstring | v1.1 | `docs/DECISIONS.md`:1041; `src/privacy_kit/__init__.py`:1 |
 | the topics | at the publication | `docs/DECISIONS.md`:1105 |

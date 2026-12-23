@@ -1,0 +1,202 @@
+# P10b's red run: the new and changed tests on the code before P10b's green (its expectation, "The red run"; decisions 86 and 107)
+
+*Each section is one run of red_run_p10b.py, in the order run, masked by the notes' mask and its worktree's path written as a mark; each records the expectation's blob beside its date (decision 107).*
+
+## 1. P10b's new cases (PG1 to PG6, FN1 to FN8 but FN5, AR1 to AR6, CC9) and the changed ones (RM1b, RM16, RM17, RM22a to RM22c, CC6 and what its placeholder reaches), on 8f7a2fd
+
+Wed Dec 23 03:44:01 -03 2026
+the base: 8f7a2fd; the expectation's blob at this run: 0ad69082c4d3b856a67cb06b0960636cde936be8
+FFFFFFFFFFF.FFFFFFFFF.....................FF..F..FFF....FFFF..FFF                                                                                                                                                                                                                                                                                                                                                                                                                                            [100%]
+===================================================================================================================================================================================================================================================== FAILURES =====================================================================================================================================================================================================================================================
+_________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_this_repository_s_pages_equal_their_records _________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_pages.py:22: in test_this_repository_s_pages_equal_their_records
+    assert call("check_pages", ROOT) == []
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_block_on_another_page_is_named_with_its_own ________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_pages.py:28: in test_a_block_on_another_page_is_named_with_its_own
+    assert f"refusals: its page is {MADE}" in call("check", root, path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_____________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_page_that_does_not_exist_is_named _____________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_pages.py:32: in test_a_page_that_does_not_exist_is_named
+    assert f"{MADE}: not found" in call("check_pages", tmp_path)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+__________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_block_s_links_are_written_for_its_page ___________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_pages.py:37: in test_a_block_s_links_are_written_for_its_page
+    assert ("([the record](method/own-data-refusals.md))" in on_page(root, "refusals", MADE),
+E   AssertionError
+__________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_an_address_on_the_web_and_an_anchor_stay ___________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_pages.py:44: in test_an_address_on_the_web_and_an_anchor_stay
+    assert call("relinked", text, MADE) == text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_write_pages_rewrites_each_page_and_no_other_byte _______________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_pages.py:54: in test_write_pages_rewrites_each_page_and_no_other_byte
+    assert (names, page.read_text() == "# Made\n\nProse.\n\n" + block("refusals", on_page(root, "refusals", MADE))
+E   AssertionError
+_________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_changed_digit_in_a_marked_number_is_named _________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_pages.py:62: in test_a_changed_digit_in_a_marked_number_is_named
+    assert (right, wrong) == ([], ["number own-refusals: differs from its source"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_________________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_an_unknown_number_is_named __________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_pages.py:67: in test_an_unknown_number_is_named
+    assert call("check", tmp_path, path, required=[]) == ["number nonesuch: an unknown name"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_________________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_mark_with_no_end_is_named _________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_pages.py:72: in test_a_mark_with_no_end_is_named
+    assert call("check", tmp_path, path, required=[]) == ["number own-refusals: no end mark"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_____________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_write_fills_the_stale_number_alone ______________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_pages.py:80: in test_write_fills_the_stale_number_alone
+    assert (call("write", root, path), path.read_text() == before.replace(mark("own-refusals", 9), mark("own-refusals", 2))) == (
+E   AssertionError
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_number_typed_in_the_prose_is_named_by_its_line _______________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_pages.py:86: in test_a_number_typed_in_the_prose_is_named_by_its_line
+    assert call("check", tmp_path, path, required=[]) == ["line 5: a number typed by hand"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+___________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_decision_that_does_not_exist_is_named ___________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_pages.py:103: in test_a_decision_that_does_not_exist_is_named
+    assert call("check", tmp_path, path, required=[]) == ["line 5: a decision that does not exist"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+____________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_the_number_behind_all_is_refused_with_one_not_killed _____________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_pages.py:110: in test_the_number_behind_all_is_refused_with_one_not_killed
+    assert (some, call("number", tmp_path, "planted-defects")) == (
+E   AssertionError
+________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_the_run_s_the_times_and_the_corpus_s_numbers _________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_pages.py:119: in test_the_run_s_the_times_and_the_corpus_s_numbers
+    assert [call("number", tmp_path, name) for name in names] == [
+E   AssertionError
+__________________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_this_repository_s_drawing __________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_architecture.py:53: in test_this_repository_s_drawing
+    assert (sorted(hooks) == hooks and -1 not in hooks, "with 12 rules" in text, "passes 2 s" in text,
+E   AssertionError
+________________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_module_with_no_row_is_named ________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_architecture.py:61: in test_a_module_with_no_row_is_named
+    assert drawn(root) == "SourceError: the table of the pieces: no row, or a row too many, for: extra"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+________________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_row_with_no_module_is_named ________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_architecture.py:67: in test_a_row_with_no_module_is_named
+    assert drawn(root) == "SourceError: the table of the pieces: no row, or a row too many, for: lists"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_______________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_mode_with_no_words_is_refused _______________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_architecture.py:72: in test_a_mode_with_no_words_is_refused
+    assert drawn(root) == "SourceError: cli.py: a hook runs a mode this drawing has no words for: history"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+___________________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_the_time_limit_is_read ____________________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_architecture.py:78: in test_the_time_limit_is_read
+    assert ("passes 3 s" in text, "passes 2 s" in text) == (True, False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+___________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_ci_with_the_private_terms_is_refused ____________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10b_architecture.py:83: in test_a_ci_with_the_private_terms_is_refused
+    assert drawn(root) == "SourceError: tools/ci.sh: not one `kit --no-private-terms repository`"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_____________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_the_not_caught_list_drifting_from_its_file_is_named _____________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10_readme.py:316: in test_the_not_caught_list_drifting_from_its_file_is_named
+    assert call("check", tmp_path, path, required=[]) == ["number limits: differs from its source"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_the_false_alarms_with_their_rates ______________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10_readme.py:326: in test_the_false_alarms_with_their_rates
+    assert (written, text, call("number", tmp_path, "rate-bare-id")) == (
+E   AssertionError
+_____________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_the_readme_s_blocks_are_known_names _____________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10_readme.py:355: in test_the_readme_s_blocks_are_known_names
+    assert (sorted(names) == known, len(names) > 0) == (True, True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_the_lead_and_the_about_say_the_listed_shapes _________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10_readme.py:396: in test_the_lead_and_the_about_say_the_listed_shapes
+    assert (lead, about.startswith(f"A pre-commit gate that stops a commit or a push holding a shape it knows: {LISTED}."),
+E   AssertionError
+__________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_the_pyproject_s_description_is_the_lead_s __________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10_readme.py:411: in test_the_pyproject_s_description_is_the_lead_s
+    assert (wrong, right) == (["pyproject: its description differs from the lead"], [])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+__________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_the_summary_s_lead_lists_the_same_shapes ___________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10_readme.py:416: in test_the_summary_s_lead_lists_the_same_shapes
+    assert (f"que traga uma forma que ele conhece: {LISTED_PT}." in text, "dados pessoais" in text) == (True, False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_______________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_the_block_runs_and_the_planted_value_is_refused _______________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10_clean_clone.py:72: in test_the_block_runs_and_the_planted_value_is_refused
+    assert (code, lines) == (0, ["clean_clone: commands: 7"] + [f"clean_clone: command {n}: exit 0" for n in range(1, 8)]
+E   AssertionError
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_failing_command_stops_the_block ______________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10_clean_clone.py:79: in test_a_failing_command_stops_the_block
+    assert (code, lines) == (1, ["clean_clone: commands: 8", "clean_clone: command 1: exit 0", "clean_clone: command 2: exit 1"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+__________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_planted_value_that_passes_fails_the_run __________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10_clean_clone.py:85: in test_a_planted_value_that_passes_fails_the_run
+    assert (code, lines[-2:]) == (1, ["clean_clone: refused: no", "clean_clone: status: 0"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+______________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_a_status_that_fails_fails_the_run ______________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10_clean_clone.py:91: in test_a_status_that_fails_fails_the_run
+    assert (code, lines[-2:]) == (1, ["clean_clone: command 7: exit 1", "clean_clone: status: 1"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+__________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_the_placeholder_is_replaced_by_the_source __________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10_clean_clone.py:106: in test_the_placeholder_is_replaced_by_the_source
+    assert ("git clone --branch v9.9.9 /a/source privacy-kit" in script, PLACE in script,
+E   AssertionError
+_________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_this_repository_s_block_pastes_into_a_shell _________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10_clean_clone.py:113: in test_this_repository_s_block_pastes_into_a_shell
+    assert ([s for s in split if isinstance(s, str)], [n for n, c in enumerate(commands) if PLACE in c]) == ([], [0])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+_____________________________________________________________________________________________________________________________________________________________________________________________________________________________________ test_the_planted_value_is_never_printed ______________________________________________________________________________________________________________________________________________________________________________________________________________________________________
+<the red's worktree>/tests/test_p10_clean_clone.py:120: in test_the_planted_value_is_never_printed
+    assert (code, len(planted) > 20, planted in everything if planted else None) == (0, True, False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError
+============================================================================================================================================================================================================================================= short test summary info ==============================================================================================================================================================================================================================================
+FAILED tests/test_p10b_pages.py::test_this_repository_s_pages_equal_their_records - AssertionError
+FAILED tests/test_p10b_pages.py::test_a_block_on_another_page_is_named_with_its_own - AssertionError
+FAILED tests/test_p10b_pages.py::test_a_page_that_does_not_exist_is_named - AssertionError
+FAILED tests/test_p10b_pages.py::test_a_block_s_links_are_written_for_its_page - AssertionError
+FAILED tests/test_p10b_pages.py::test_an_address_on_the_web_and_an_anchor_stay - AssertionError
+FAILED tests/test_p10b_pages.py::test_write_pages_rewrites_each_page_and_no_other_byte - AssertionError
+FAILED tests/test_p10b_pages.py::test_a_changed_digit_in_a_marked_number_is_named - AssertionError
+FAILED tests/test_p10b_pages.py::test_an_unknown_number_is_named - AssertionError
+FAILED tests/test_p10b_pages.py::test_a_mark_with_no_end_is_named - AssertionError
+FAILED tests/test_p10b_pages.py::test_write_fills_the_stale_number_alone - AssertionError
+FAILED tests/test_p10b_pages.py::test_a_number_typed_in_the_prose_is_named_by_its_line - AssertionError
+FAILED tests/test_p10b_pages.py::test_a_decision_that_does_not_exist_is_named - AssertionError
+FAILED tests/test_p10b_pages.py::test_the_number_behind_all_is_refused_with_one_not_killed - AssertionError
+FAILED tests/test_p10b_pages.py::test_the_run_s_the_times_and_the_corpus_s_numbers - AssertionError
+FAILED tests/test_p10b_architecture.py::test_this_repository_s_drawing - AssertionError
+FAILED tests/test_p10b_architecture.py::test_a_module_with_no_row_is_named - AssertionError
+FAILED tests/test_p10b_architecture.py::test_a_row_with_no_module_is_named - AssertionError
+FAILED tests/test_p10b_architecture.py::test_a_mode_with_no_words_is_refused - AssertionError
+FAILED tests/test_p10b_architecture.py::test_the_time_limit_is_read - AssertionError
+FAILED tests/test_p10b_architecture.py::test_a_ci_with_the_private_terms_is_refused - AssertionError
+FAILED tests/test_p10_readme.py::test_the_not_caught_list_drifting_from_its_file_is_named - AssertionError
+FAILED tests/test_p10_readme.py::test_the_false_alarms_with_their_rates - AssertionError
+FAILED tests/test_p10_readme.py::test_the_readme_s_blocks_are_known_names - AssertionError
+FAILED tests/test_p10_readme.py::test_the_lead_and_the_about_say_the_listed_shapes - AssertionError
+FAILED tests/test_p10_readme.py::test_the_pyproject_s_description_is_the_lead_s - AssertionError
+FAILED tests/test_p10_readme.py::test_the_summary_s_lead_lists_the_same_shapes - AssertionError
+FAILED tests/test_p10_clean_clone.py::test_the_block_runs_and_the_planted_value_is_refused - AssertionError
+FAILED tests/test_p10_clean_clone.py::test_a_failing_command_stops_the_block - AssertionError
+FAILED tests/test_p10_clean_clone.py::test_a_planted_value_that_passes_fails_the_run - AssertionError
+FAILED tests/test_p10_clean_clone.py::test_a_status_that_fails_fails_the_run - AssertionError
+FAILED tests/test_p10_clean_clone.py::test_the_placeholder_is_replaced_by_the_source - AssertionError
+FAILED tests/test_p10_clean_clone.py::test_this_repository_s_block_pastes_into_a_shell - AssertionError
+FAILED tests/test_p10_clean_clone.py::test_the_planted_value_is_never_printed - AssertionError
+33 failed, 32 passed in 1.57s
+exit 1
+Wed Dec 23 03:44:01 -03 2026
