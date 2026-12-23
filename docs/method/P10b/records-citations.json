@@ -1,0 +1,274 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8182,
+   "excerpt": "1587 passed in 662.95s (0:11:02)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8191,
+   "excerpt": "functions rewritten: 408; tests run: 1587; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8200,
+   "excerpt": "no_red: 55 tests new or changed since the base; with no red: 0; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8213,
+   "excerpt": "checktests exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8356,
+   "excerpt": "ci_steps: tools/ci.sh passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8371,
+   "excerpt": "by decision 32's measure, P10 at 2869e260d490de7881909b7ae05dc3848e217963: 1,927, within 2,522: yes (595 left)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8389,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8403,
+   "excerpt": "gh auth status exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8415,
+   "excerpt": "the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8426,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8436,
+   "excerpt": "dry-run exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8444,
+   "excerpt": "10821d0..2869e26  main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8445,
+   "excerpt": "push exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8451,
+   "excerpt": "the run of 2869e260d490de7881909b7ae05dc3848e217963 on main, by gh run view --json (no run id): push, completed, success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8452,
+   "excerpt": "job tests (ubuntu-latest, 3.15): success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8460,
+   "excerpt": "job tests (macos-latest, 3.13): success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8468,
+   "excerpt": "job tests (macos-latest, 3.15): success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8476,
+   "excerpt": "job tests (ubuntu-latest, 3.13): success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8490,
+   "excerpt": "refs/heads/main: 2869e260d490 (as expected)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8491,
+   "excerpt": "refs/tags/v1.0.0: 20104ea70376 (as expected)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8492,
+   "excerpt": "refs/tags/v1.0.0^{}: c058b4f2f44a (as expected)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8500,
+   "excerpt": "runs 35; attempts scanned 35; logs 35 and the two planted"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8503,
+   "excerpt": "the scan: clean but for the classes decision 148 accepts, both planted ones as expected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8514,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8521,
+   "excerpt": "nothing left of P10 in steps: closed on 2026-12-04, by date"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8529,
+   "excerpt": "billed 0.00 dollars"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10/notes-outputs.txt",
+   "line": 8531,
+   "excerpt": "left of the included 18.00 dollars: 9.98 dollars"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 10,
+   "excerpt": "rehearsal: 2 runs, wrong 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 17,
+   "excerpt": "guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 24,
+   "excerpt": "pinned commit: OK (704b0cde0f81f7b146daeb4f14294aecd20063fd)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 36,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 50,
+   "excerpt": "gh auth status exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 52,
+   "excerpt": "git ls-remote origin: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 60,
+   "excerpt": "the last run, by gh run view --json: 2869e260d490de7881909b7ae05dc3848e217963 completed success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 61,
+   "excerpt": "tests (ubuntu-latest, 3.15): completed success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 69,
+   "excerpt": "tests (macos-latest, 3.13): completed success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 77,
+   "excerpt": "tests (macos-latest, 3.15): completed success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 85,
+   "excerpt": "tests (ubuntu-latest, 3.13): completed success; steps 7 of 7 success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 100,
+   "excerpt": "the last version recorded: 2.1.336; this session's: 2.1.356; CHANGED"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 110,
+   "excerpt": "the entries after 2.1.336, up to 2.1.356: 16, 2.1.337 to 2.1.356"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 117,
+   "excerpt": "None of the lines read changes the kit, the harness or the CI."
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 126,
+   "excerpt": "refs/heads/main: 2869e260d490 (as expected)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 129,
+   "excerpt": "the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 138,
+   "excerpt": "the API now: runs 35, attempts 35; not completed 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 140,
+   "excerpt": "the runs counted against the scanned: the same"
+  }
+ ]
+}

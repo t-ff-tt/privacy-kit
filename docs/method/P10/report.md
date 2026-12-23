@@ -58,5 +58,5 @@ The expectation's amendments say each change where it happened ([the expectation
 
 ## The cost
 
-- **P10's six measured sessions:** 19 points of the week for all models, 0 of the Fable week, 907,277,807 tokens raw, 291.91 dollars weighted (321), the third's nine agents of the leak skeptic, 69.60 dollars, among them (138 to 140; 154). The seventh session is measured at the next opening; its session checker, 1.83 dollars, among it (310).
+- **P10's six measured sessions:** 19 points of the week for all models, 0 of the Fable week, 907,277,807 tokens raw, 291.91 dollars weighted (321), the third's nine agents of the leak skeptic, 69.60 dollars, among them (138 to 140; 154). The seventh session's points and tokens are not measured: the session notes' script that measures a session reads every session of the account, another project's among them, and this record is public (the owner, at v1.1's opening); its session checker's cost is, 1.83 dollars (310).
 - **The CI while private:** three runs of the four jobs, 6.588 dollars (estimates by the rates; 280 and 321); the month's billing, read by the owner after the second push's run: 12.29 of the plan's 18 dollars left (189). On the public repository the standard runners are free (decision 73).
