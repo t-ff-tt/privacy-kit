@@ -1,0 +1,58 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 147,
+   "excerpt": "the kit: kit 1.0.0, of this repository's pinned installation"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 225,
+   "excerpt": "password: 24 of 24 forms as expected; controls 3 of 3"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 232,
+   "excerpt": "forms and controls: 77; not as expected: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 278,
+   "excerpt": "decisions 32, passages of AGENTS.md, PLAN.md and the glossary 7"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 281,
+   "excerpt": "(b): decisions with a dated note 24; passages 3"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 288,
+   "excerpt": "README.md at a7abc7c: 5,636 visible words"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 302,
+   "excerpt": "P10b, an estimate: 473 to 676 lines, the ceiling 1.5 times the top: 1014"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 303,
+   "excerpt": "forms that pass with no alarm: 52: {'password': 24, 'after an escape': 20, 'e-mail in a CSV': 3, \"GitHub's installation token\": 1, 'a file not read': 2, 'documents in part': 2}"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 304,
+   "excerpt": "forms stopped by mistake: 8"
+  }
+ ]
+}

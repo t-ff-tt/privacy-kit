@@ -1,6 +1,6 @@
 # P10b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 03:19:05 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 03:41:06 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-guide-rehearsal-p10b.out: P10b's first session's opening: the session checks' one changed line, the guide's, now compared with the revision AGENTS.md cites, on a known yes and a known no; STATUS
 
@@ -140,3 +140,169 @@ listed and not scanned: 0; scanned and not listed: 0
 the runs counted against the scanned: the same
 exit 0
 Wed Dec 23 03:16:25 -03 2026
+
+## 9. silent-forms-p10b.out: P10b, before any code: what passes with no alarm in v1.0.0 and what it stops by mistake, 77 files built at run time and read by this repository's pinned kit, each as expected: 52 forms that pass, 8 stopped by mistake, 4 that block right after a written escape, a control in each group; decision 155, P10b's expectation
+
+Wed Dec 23 03:29:01 -03 2026
+the kit: kit 1.0.0, of this repository's pinned installation
+ok | password | control: a quoted value | exit 1, password_assignment
+ok | password | a type annotation, Python | exit 0
+ok | password | a type annotation, TypeScript | exit 0
+ok | password | a type annotation, Rust | exit 0
+ok | password | a type annotation, Go | exit 0
+ok | password | an array's brackets, C | exit 0
+ok | password | a prefix, f | exit 0
+ok | password | a prefix, b | exit 0
+ok | password | a prefix, r | exit 0
+ok | password | a prefix, C#'s @ | exit 0
+ok | password | triple quotes | exit 0
+ok | password | JavaScript's backtick | exit 0
+ok | password | parentheses before the quotes | exit 0
+ok | password | escaped quotes, a notebook | exit 0
+ok | password | control: a notebook, single quotes | exit 1, password_assignment
+ok | password | escaped quotes, JSON inside JSON | exit 0
+ok | password | an escaped quote within its first 8 characters | exit 0
+ok | password | the key at the name's start | exit 0
+ok | password | a comparison | exit 0
+ok | password | a call's argument | exit 0
+ok | password | a name and a value on two lines, Kubernetes | exit 0
+ok | password | an XML element | exit 0
+ok | password | control: unquoted, in a .ini | exit 1, password_assignment
+ok | password | unquoted, a short first word and more words, in a .ini | exit 0
+ok | password | unquoted, in prod.env | exit 0
+ok | password | unquoted, in a Dockerfile | exit 0
+ok | password | unquoted, in a .cfg | exit 0
+ok | after an escape | control: a token after a space | exit 1, token
+ok | after an escape | a token right after a written \n | exit 0
+ok | after an escape | a token right after a written \t | exit 0
+ok | after an escape | a token right after a written \r\n | exit 0
+ok | after an escape | a token right after a written %20 | exit 0
+ok | after an escape | control: a CPF after a space | exit 1, cpf
+ok | after an escape | a CPF right after a written \n | exit 0
+ok | after an escape | a CPF right after a written \t | exit 0
+ok | after an escape | a CPF right after a written \r\n | exit 0
+ok | after an escape | a CPF right after a written %20 | exit 0
+ok | after an escape | control: a CNPJ after a space | exit 1, cnpj_numeric
+ok | after an escape | a CNPJ right after a written \n | exit 0
+ok | after an escape | a CNPJ right after a written \t | exit 0
+ok | after an escape | a CNPJ right after a written \r\n | exit 0
+ok | after an escape | a CNPJ right after a written %20 | exit 0
+ok | after an escape | control: a phone after a space | exit 1, phone
+ok | after an escape | a phone right after a written \n | exit 0
+ok | after an escape | a phone right after a written \t | exit 0
+ok | after an escape | a phone right after a written \r\n | exit 0
+ok | after an escape | a phone right after a written %20 | exit 0
+ok | after an escape | control: a home path after a space | exit 1, home_path
+ok | after an escape | a home path right after a written \n | exit 0
+ok | after an escape | a home path right after a written \t | exit 0
+ok | after an escape | a home path right after a written \r\n | exit 0
+ok | after an escape | a home path right after a written %20 | exit 0
+ok | after an escape | an e-mail right after a written \n: it blocks | exit 1, email
+ok | after an escape | a URL with credentials right after a written \n: it blocks | exit 1, url_credentials
+ok | after an escape | a password assignment right after a written \n: it blocks | exit 1, password_assignment
+ok | after an escape | a private key's header right after a written \n: it blocks | exit 1, private_key
+ok | e-mail in a CSV | control: the site ends in a slash | exit 1, email
+ok | e-mail in a CSV | right after a site and a comma | exit 0
+ok | e-mail in a CSV | right after a site and a semicolon | exit 0
+ok | e-mail in a CSV | right after a site and a vertical bar | exit 0
+ok | GitHub's installation token | control: the older form | exit 1, token
+ok | GitHub's installation token | the form with an id and a JWT | exit 0
+ok | a file not read | control: a PDF with a NUL byte | exit 3
+ok | a file not read | a PDF with no NUL byte, a CPF compressed in it | exit 0
+ok | a file not read | a Git LFS pointer | exit 0
+ok | documents in part | control: a whole CPF | exit 1, cpf
+ok | documents in part | a CPF as nine digits, a hyphen and two | exit 0
+ok | documents in part | a CNPJ with its slash and hyphen alone | exit 0
+ok | stopped by mistake | an unquoted read with a space, in a .sh | exit 1, password_assignment
+ok | stopped by mistake | the same read between quotes: it passes | exit 0
+ok | stopped by mistake | an unquoted ${NAME:?text}, in a .yml | exit 1, password_assignment
+ok | stopped by mistake | a retina image's name, in a content | exit 1, email
+ok | stopped by mistake | a package's archive, [email] | exit 1, email
+ok | stopped by mistake | a systemd unit's instance | exit 1, email
+ok | stopped by mistake | a URL built from fields, an f-string | exit 1, url_credentials
+ok | stopped by mistake | a URL built from fields, %s | exit 1, url_credentials
+ok | stopped by mistake | a CSS class that starts with sk- | exit 1, token
+password: 24 of 24 forms as expected; controls 3 of 3
+after an escape: 24 of 24 forms as expected; controls 5 of 5
+e-mail in a CSV: 3 of 3 forms as expected; controls 1 of 1
+GitHub's installation token: 1 of 1 forms as expected; controls 1 of 1
+a file not read: 2 of 2 forms as expected; controls 1 of 1
+documents in part: 2 of 2 forms as expected; controls 1 of 1
+stopped by mistake: 9 of 9 forms as expected; controls 0 of 0
+forms and controls: 77; not as expected: 0
+exit 0
+Wed Dec 23 03:29:14 -03 2026
+
+## 10. readme-mandates-p10b.out: P10b, before any code: the decisions and the passages that send a content to the README, each checked at its line: 32 and 7, by destination; decision 154, P10b's expectation
+
+Wed Dec 23 03:29:14 -03 2026
+decision 15 (l. 94): the planted set's table beside gitleaks -> measured
+decision 16 (l. 139): how the blind run was isolated -> measured
+decision 57 (l. 433): each number of PLAN.md, 1 -> measured
+decision 84 (l. 652): the reserve by type, measured over the total, and how its cases are counted -> measured
+decision 99 (l. 759): what the check of gitleaks' binary proves -> measured
+decision 100 (l. 766): the corpus's secrets, as alarms, beside the bare digits' 0 -> measured
+decision 104 (l. 797): the runner's residual, and env_file's floor -> measured
+decision 109 (l. 824): what the check of gitleaks' report promises -> measured
+decision 122 (l. 914): the cases gitleaks scanned with no needle -> measured
+decision 127 (l. 950): a case whose two paths differ only in case -> measured
+decision 128 (l. 959): what the blind measure does not catch of a path's display -> measured
+decision 129 (l. 968): how a gitleaks miss is counted -> measured
+decision 131 (l. 979): the two sha256, and the kit the blind number belongs to -> measured
+decision 138 (l. 1017): why gitleaks misses on the planted set -> measured
+decision 145 (l. 1064): the 8 times of the record -> measured
+decision 78 (l. 598): what the check of the tests with no red proves and leaves out -> made
+decision 101 (l. 773): the kit's own refusals of the owner's data -> made
+decision 113 (l. 850): the 67 tests, with their list -> made
+decision 118 (l. 884): pytest's version and its dependencies' -> made
+decision 132 (l. 986): the last whole list of mutants -> made
+decision 143 (l. 1053): the briefs by role and the findings by severity -> made
+decision 18 (l. 147): the list of what the kit does not catch -> not-caught
+decision 43 (l. 316): a file excepted whole passes unread -> not-caught
+decision 56 (l. 417): what the bare and the formatted numbers lose -> not-caught
+decision 60 (l. 457): a bare key before => -> not-caught
+decision 69 (l. 531): the message mode's and the terms' limits -> not-caught
+decision 102 (l. 779): P5's R-09 and R-11 -> not-caught
+decision 81 (l. 623): the known false alarms, whole -> false-alarms
+decision 134 (l. 997): the translation label's bound -> false-alarms
+decision 140 (l. 1029): the README's order -> the README, a dated note
+decision 137 (l. 1012): the install's placeholder, with no apostrophe -> the README, a dated note
+decision 141 (l. 1038): the first line's source, if question 4 changes it -> the README, a dated note
+AGENTS.md, 12 (l. 394): that session records stay out -> not-caught
+AGENTS.md, 12 (l. 397): the rest of what the kit does not catch -> not-caught
+AGENTS.md, 12 (l. 399): the definition of done: each number of PLAN.md, 1 -> measured
+docs/PLAN.md, 1 (l. 11): the numbers the README carries -> measured
+docs/PLAN.md, 2.13 (l. 180): the README's section -> measured and made
+docs/PLAN.md, 6 (l. 395): the README's list -> not-caught
+docs/GLOSSARY.md (l. 97): a known false alarm, which the README lists -> false-alarms
+decisions 32, passages of AGENTS.md, PLAN.md and the glossary 7
+by destination, the decisions: {'measured': 15, 'made': 6, 'not-caught': 6, 'false-alarms': 2, 'the README, a dated note': 3}
+(a): decisions with a dated note 32; passages 7
+(b): decisions with a dated note 24; passages 3
+exit 0
+Wed Dec 23 03:29:14 -03 2026
+
+## 11. words-before-p10b.out: P10b, before any code: the README of a7abc7c by decision 154's ruler, 5,636 visible words; decision 154, P10b's expectation
+
+Wed Dec 23 03:40:43 -03 2026
+README.md at a7abc7c: 5,636 visible words
+exit 0
+Wed Dec 23 03:40:43 -03 2026
+
+## 12. step1-numbers-p10b.out: P10b, before any code: the size by piece, an estimate, 473 to 676 lines and the ceiling of 1,014, and the numbers of the owner's block of questions; P10b's expectation
+
+Wed Dec 23 03:29:14 -03 2026
+  70 to 90: README.md: 69 lines of the draft are not in today's
+  150 to 200: tools/readme.py: the drawing, read from the code
+  60 to 90: tools/readme.py: the prose's numbers
+  30 to 50: tools/readme.py: the blocks that live in docs/
+  130 to 190: the tests
+  3 to 6: the clone's marker, its tool and its test
+  30 to 50: tools/mutants.json, 15 to 25 at 2 lines
+P10b, an estimate: 473 to 676 lines, the ceiling 1.5 times the top: 1014
+forms that pass with no alarm: 52: {'password': 24, 'after an escape': 20, 'e-mail in a CSV': 3, "GitHub's installation token": 1, 'a file not read': 2, 'documents in part': 2}
+forms stopped by mistake: 8
+the context now: 500,606 of 1,000,000 (50.1%)
+P10's second session grew 453,579 from its opening's commit to its end; the same from this one's: 851,498 (85%)
+exit 0
+Wed Dec 23 03:29:14 -03 2026
