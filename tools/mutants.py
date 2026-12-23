@@ -9,7 +9,10 @@ anything else, reaches another mutant's (decision 51), checks that its excerpt o
 exactly once in its file and, in a .py file, that the mutant compiles; applies it and runs
 its named case: exit 1 is "killed" when the case fell at its own assertions and nothing died on the way that the
 unmutated run does not die of, beyond what the mutant declares; exit 0 runs the whole suite, where a failure is "killed by
-another case" (a finding) and none is "survived"; any other exit is an error. Only verdicts are printed.
+another case" (a finding) and none is "survived"; any other exit, of the case or of the suite, is an error. Only verdicts are printed.
+What stops the tool from judging (P11's expectation, C): a verdict that is no judgement is asked once more, in fresh copies, since what
+comes from outside does not come twice alike and the mutant's own error does; the second stands, the first beside it when they differ. A step
+of the tool's own that fails, a copy that cannot be written, leaves that mutant "not judged" and the run going on.
 The judgement (AF's expectation, A): before a .py mutant runs, its new text is swept for a name it adds that its module does
 not bind (an error, with no run); the copy then gets the observer, appended to `src/privacy_kit/cli.py` and
 `src/privacy_kit/engine.py` when they exist, which notes each exception that escapes `run`, by its class and where it was
@@ -31,6 +34,7 @@ Usage: python tools/mutants.py [--root DIR] [--list FILE] [--only ID ...] [--rea
 import argparse
 import ast
 import builtins
+import importlib.util
 import json
 import os
 import re
@@ -44,11 +48,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from tools import measured  # noqa: E402  the line by which an output names its kit (P11, E)
 from tools.broad_except import OBSERVED, handlers, watched  # noqa: E402  the form check's own finding of a door (decision 89)
 
 OWN_CONFIG = ".privacy-kit/"  # the repository's own configuration, with the owner's identity: no file of the kit's (P6, F11)
 OWN_ASSERTION = "at an assertion of its own case"
 DECLARED_FALL = "at its declared fall"  # a fall the mutant declares, its purpose (decision 88)
+JUDGED = ("killed", "killed by another case", "survived", OWN_ASSERTION, DECLARED_FALL)  # any other verdict is asked once more (P11, C)
+FIRST = "; at first: "  # what goes between the second verdict and the first one's cause
 NOTES = ".mutant-observed"  # the observer's notes, at a copy's root; no file of the kit's, since a copy lists its own
 LIMITS = {"case": 300.0, "suite": 1800.0}  # seconds for one pytest run of a case, and of the whole suite
 GRACE = 2.0  # seconds a run past its limit waits for its pipe once its group is ended, or its child killed (decision 96)
@@ -220,13 +227,16 @@ UNMUTATED_RUNS = {}  # each case's run alone, with no mutant, once a run of the 
 
 def unmutated(root, case, limit):
     """The same case's run alone in an observed copy with no mutant: the unmutated record of its exit, its notes and its failure lines;
-    one run for each case, kept for the run."""
+    one run for each case, kept for the run; one that fell is told to its mutant and never kept for the next (P11, C)."""
     if (root, case) not in UNMUTATED_RUNS:
         with tempfile.TemporaryDirectory() as folder:
             copy = Path(folder).resolve()
             copy_repository(root, copy)
             observe(copy)
-            UNMUTATED_RUNS[root, case] = trial(copy, case, limit)
+            run = trial(copy, case, limit)
+        if run[0] != 0:
+            return run
+        UNMUTATED_RUNS[root, case] = run
     return UNMUTATED_RUNS[root, case]
 
 
@@ -379,6 +389,8 @@ def verdict(root, mutant, limits=LIMITS):
         suite = pytest(copy, limit=limits["suite"])
         if suite is None:
             return "error (past its limit)"
+        if suite not in (0, 1):  # a suite that died, or stopped, judged nothing (P11, C)
+            return f"error (the suite exited {suite})"
         return "killed by another case" if suite == 1 else "survived"
 
 
@@ -404,6 +416,17 @@ def reason(root, mutant, limits=LIMITS):
     return OWN_ASSERTION if at_own and not why else f"not at its own assertion (exit {code})"
 
 
+def asked(judge, root, mutant, limits):
+    """A mutant's verdict by `judge`, asked once more, in fresh copies, when the first judged nothing (P11, C)."""
+    said = []
+    while len(said) < 2 and (not said or said[0] not in JUDGED):
+        try:
+            said.append(judge(root, mutant, limits))
+        except (OSError, subprocess.SubprocessError) as error:  # the tool's own step, by its class alone
+            said.append(f"not judged ({type(error).__name__})")
+    return said[-1] if said[0] == said[-1] else said[-1] + FIRST + said[0]
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="mutants")
     parser.add_argument("--root", type=Path, default=ROOT)
@@ -414,6 +437,11 @@ def main(argv=None):
     parser.add_argument("--suite-limit", type=float, default=LIMITS["suite"], help="seconds for one run of the whole suite")
     args = parser.parse_args(argv)
     limits = {"case": args.case_limit, "suite": args.suite_limit}
+    if importlib.util.find_spec("pytest") is None:
+        print("this Python has no pytest: no mutant can be judged")
+        return 1
+    if named := measured.line(args.root):  # a stand-in's root holds no kit
+        print(named, flush=True)
     listed = json.loads((args.list or args.root / "tools" / "mutants.json").read_text())
     unknown = [name for name in args.only or [] if name not in {m["id"] for m in listed}]
     if unknown:  # a choice never smaller in silence (the expectation of P6, F12)
@@ -442,8 +470,8 @@ def main(argv=None):
         judge = reason if args.reasons else verdict
         results = []
         for m in chosen:  # each verdict written as it comes, so that a run stopped midway keeps what it judged (AF2's item 9)
-            result = judge(still, m, limits)
-            results.append(result)
+            result = asked(judge, still, m, limits)
+            results.append(result.split(FIRST)[0])
             print(f"{m['id']}: {result}", flush=True)
     if args.reasons:
         fine = sum(result in (OWN_ASSERTION, DECLARED_FALL) for result in results)

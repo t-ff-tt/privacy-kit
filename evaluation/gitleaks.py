@@ -3,12 +3,14 @@ fix it, its report checked to carry no value before any field of it is read, the
 
 The run: `gitleaks dir`, its configuration given whole (`--config`, the default rules extended by an explicit file),
 `--redact=100` with its `=`, a JSON report beside, never in, the scanned folder, an empty ignore folder, no banner, the log at
-error, never verbose; from an empty folder, with an environment by allow-list, so no `GITLEAKS_` variable reaches it; its exit
-0 (clean) or 1 (findings), any other a failure. A case's files are written under `c<n>/<its path>`.
+error, never verbose, an exit for findings that nothing else has; from an empty folder, with an environment by allow-list, so no
+`GITLEAKS_` variable reaches it; its exit 0 (clean) or that one, any other a failure, and so a word on its standard error. A case's
+files are written under `c<n>/<its path>`, each with a canary's line after its own bytes, so that one run gives both the findings and the
+proof that each file was read (P11's expectation, G; decision 160): a finding on the canary's own line is that proof, and never the case's.
 
 The criterion, fixed before any run (P8's expectation, D): a planted case of the four content rules both tools cover is caught
 when gitleaks reports a finding in its expected file whose lines hold its expected line; a finding there at another line is
-"elsewhere". A place that is no file's content, and a file a probe run shows gitleaks does not read, are counted apart, never
+"elsewhere". A place that is no file's content, and a file whose canary gitleaks does not report, never read, are counted apart, never
 its miss. A case the runner did not measure leaves both sides; a failure of gitleaks marks its side failed and never takes a
 case out of the kit's count (decision 84).
 
@@ -31,6 +33,7 @@ KEPT = ("PATH", "HOME", "TMPDIR", "LANG", "LC_ALL")  # the environment gitleaks 
 CONTENT_RULES = ("private_key", "token", "password_assignment", "url_credentials")
 CANARY_PREFIX = "gh" + "p_"  # a token shape gitleaks' default rules catch; its body drawn at run time
 LIMIT = 600  # seconds for one run of gitleaks over a set
+FOUND = 9  # its exit when it finds, by --exit-code: its own, 1, is also that of a configuration that does not parse (decision 160)
 WINDOW = 8
 ESCAPES = ((b"\\u003c", b"<"), (b"\\u003e", b">"), (b"\\u0026", b"&"))  # Go's HTML escapes in a JSON string
 KEY = re.compile(r"(?:senha|password|passwd|pwd|token|secret|api[_.-]?key|client[_.-]?secret"
@@ -61,7 +64,7 @@ class Unreadable(Exception):
 
 def arguments(config, report, ignore, scanned):
     return ["dir", f"--config={config}", "--redact=100", "--report-format=json", f"--report-path={report}",
-            f"--gitleaks-ignore-path={ignore}", "--no-banner", "--log-level=error", str(scanned)]
+            f"--gitleaks-ignore-path={ignore}", "--no-banner", "--log-level=error", f"--exit-code={FOUND}", str(scanned)]
 
 
 def environment():
@@ -214,8 +217,10 @@ def scan(binary, scanned, values, config=CONFIG, limit=LIMIT, written=(), found=
                                   capture_output=True, timeout=limit)
         except subprocess.TimeoutExpired:
             raise Failed("failed: its time limit") from None
-        if done.returncode not in (0, 1):
+        if done.returncode not in (0, FOUND):
             raise Failed(f"failed: exit {done.returncode}")
+        if done.stderr.strip():  # with the log at error, a word there is an error, whatever its exit; never printed
+            raise Failed("failed: a word on its standard error")
         if not report.is_file():
             raise Failed("failed: no report")
         data = report.read_bytes()
@@ -230,8 +235,8 @@ def scan(binary, scanned, values, config=CONFIG, limit=LIMIT, written=(), found=
             raise Failed("failed: a report that is not JSON") from None
     if not isinstance(findings, list) or not all(isinstance(f, dict) for f in findings):
         raise Failed("failed: a report that is not a list")
-    if done.returncode == 1 and not findings:
-        raise Failed("failed: exit 1 with no finding")
+    if done.returncode == FOUND and not findings:
+        raise Failed(f"failed: exit {FOUND} with no finding")
     if done.returncode == 0 and findings:
         raise Failed("failed: exit 0 with findings")
     return findings
@@ -270,20 +275,17 @@ def files_of(case):
     return [(entry["path"].reveal(), entry["data"].reveal()) for entry in case["files"]]
 
 
-def read_files(sets, binary, values, config, found=None):
-    """The probe (P8's expectation, D): each file again with its own bytes and, after a line feed, a canary line; the files whose
-    canary gitleaks does not report, as (set, file). With the reserve's needles, the canaries join them by their runs."""
-    with tempfile.TemporaryDirectory() as work:
-        probes = [[(raw, (data if isinstance(data, bytes) else data.encode()) + b"\n" + canary(n, k).encode() + b"\n")
-                   for k, (raw, data) in enumerate(files)] for n, files in enumerate(sets)]
-        where = write(probes, work)
-        canaries = [canary(n, k) for n, files in enumerate(sets) for k in range(len(files))]
-        if found is None:
-            report = scan(binary, work, values + [_Shown(c) for c in canaries], config, written=list(where))
-        else:
-            report = scan(binary, work, [], config, written=list(where), found=found + [("windows", c) for c in canaries])
-        seen = {(n, k) for n, k, _, _, _ in placed(report, work, where)}
-    return {(n, k) for n, files in enumerate(sets) for k in range(len(files))} - seen
+def with_canary(data, n, k):
+    """A file's own bytes and, after a line feed, its canary's line."""
+    return (data if isinstance(data, bytes) else data.encode()) + b"\n" + canary(n, k).encode() + b"\n"
+
+
+def read_back(hits, sets):
+    """One run's findings, `placed`, told apart (P11, G): those of the files' own lines; and the files never read, (set, file), whose canary,
+    on the line after their own, it does not report."""
+    lines = {(n, k): (data if isinstance(data, bytes) else data.encode()).count(b"\n") + 2 for n, files in enumerate(sets) for k, (_, data) in enumerate(files)}
+    seen = {(n, k) for n, k, start, _, _ in hits if start == lines[n, k]}
+    return [hit for hit in hits if hit[2] != lines[hit[0], hit[1]]], set(lines) - seen
 
 
 class _Shown:
@@ -312,7 +314,7 @@ def against(wanted, mine, unread):
 
 def verdict(case, got, mine, unread):
     """One case's verdict on gitleaks' side, by P8's criterion: `mine` its findings as (file, start, end, rule), `unread` its
-    files the probe shows gitleaks does not read."""
+    files whose canary gitleaks does not report."""
     wanted = expected(case)
     if got.get("outcome") == "not_measured":
         return {"verdict": "not measured"}
@@ -332,11 +334,12 @@ def measured(cases, kit, clean, binary, values, config=CONFIG):
     allow comments counted; or its failure, with no verdict (decision 84)."""
     sets = [files_of(case) for case in cases] + [files_of(clean)]
     allow = sum(b"gitleaks" + b":allow" in (data if isinstance(data, bytes) else data.encode()) for files in sets for _, data in files)
+    shown = [_Shown(canary(n, k)) for n, files in enumerate(sets) for k in range(len(files))]
     try:
         with tempfile.TemporaryDirectory() as work:
-            where = write(sets, work)
-            found = placed(scan(binary, work, list(values), config, written=list(where)), work, where)
-        unread = read_files(sets, binary, list(values), config)
+            where = write([[(raw, with_canary(data, n, k)) for k, (raw, data) in enumerate(files)] for n, files in enumerate(sets)], work)
+            hits = placed(scan(binary, work, list(values) + shown, config, written=list(where)), work, where)
+        found, unread = read_back(hits, sets)
     except Failed as failure:
         return {"failed": str(failure), "cases": [], "clean": [], "allow comments": allow}
     verdicts = [verdict(case, got, [f[1:] for f in found if f[0] == n], {k for m, k in unread if m == n})
@@ -405,7 +408,7 @@ def reserve_measured(cases, kit, binary, config=CONFIG):
                     for k, (raw, data) in enumerate(files_of(cases[n])):
                         target = Path(work, f"c{len(kept)}", raw)
                         target.parent.mkdir(parents=True, exist_ok=True)
-                        target.write_bytes(data)
+                        target.write_bytes(with_canary(data, len(kept), k))
                         where[f"c{len(kept)}/{raw}"] = (len(kept), k)
                 except OSError as error:  # a file the disk refuses: that case's alone (R4)
                     shutil.rmtree(Path(work, f"c{len(kept)}"), ignore_errors=True)
@@ -418,8 +421,9 @@ def reserve_measured(cases, kit, binary, config=CONFIG):
                     verdicts[n] = {"verdict": "not measured", "why": "file: collision"}
                     continue
                 kept.append(n)
+            found += [("windows", canary(n, k)) for n, k in where.values()]  # the canaries join the needles, by their runs
             hits = placed(scan(binary, work, [], config, written=list(where), found=found), work, where)
-        unread = read_files([files_of(cases[n]) for n in kept], binary, [], config, found=found)
+        hits, unread = read_back(hits, [files_of(cases[n]) for n in kept])
     except Failed as failure:
         return {"failed": str(failure), "cases": [], "no needle": no_needle}
     for m, n in enumerate(kept):

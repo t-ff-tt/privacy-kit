@@ -1,0 +1,46 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 205,
+   "excerpt": "cases 191 and 191; with another verdict: 0; the heads the same: True"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 208,
+   "excerpt": "the rulers: the same verdict on every case, and the new one never calls a file it did not read a miss"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 217,
+   "excerpt": "gone 0; the others the same, in the same order: True; the tool's exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 215,
+   "excerpt": "RC1, as expected: kit, planted review content, without_word: 5 of 5 as expected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 225,
+   "excerpt": "quick: mutants 87, in 5 parts; at an assertion of its own case: 87"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 245,
+   "excerpt": "passed 1701 of the 1701 collected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 253,
+   "excerpt": "within its ceiling"
+  }
+ ]
+}

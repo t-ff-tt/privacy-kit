@@ -107,9 +107,9 @@ def fetch(url, what="the page", sink=None, headers=None, limit=None, cap=None):
                 else:
                     sink.write(chunk)
     except urllib.error.HTTPError as error:
-        raise Fail(f"HTTP {error.code}")
+        raise Fail(f"HTTP {error.code}") from None
     except (OSError, ValueError) as error:
-        raise Fail(f"not downloaded: {type(error).__name__}")
+        raise Fail(f"not downloaded: {type(error).__name__}") from None
     if size > cap:
         raise Fail(f"over {cap} bytes")
     return kind, charset, digest.hexdigest(), b"".join(parts)
@@ -135,7 +135,7 @@ def download(citation, root):
     try:
         digest = fetch(citation["url"], "the download")[2]
     except Fail as reason:
-        raise Fail(f"not downloaded: {str(reason).removeprefix('not downloaded: ')}")
+        raise Fail(f"not downloaded: {str(reason).removeprefix('not downloaded: ')}") from None
     if digest != citation["sha256"]:
         raise Fail(f"another file downloaded: its sha256 is {digest}")
 
@@ -144,7 +144,7 @@ def record(citation, root):
     try:
         records = json.loads(inside(root, citation["file"]).read_text(encoding="utf-8"))
     except ValueError:
-        raise Fail("not JSON")
+        raise Fail("not JSON") from None
     if not isinstance(records, list):
         raise Fail("not a list of records")
     found = [one for one in records if isinstance(one, dict)
@@ -167,7 +167,7 @@ def number(citation, root):
         done = subprocess.run([sys.executable, str(script), *map(str, citation.get("args", []))], cwd=root,
                               capture_output=True, text=True, timeout=TIMEOUT)
     except subprocess.TimeoutExpired:
-        raise Fail(f"the tool ran past its limit of {TIMEOUT} s")
+        raise Fail(f"the tool ran past its limit of {TIMEOUT} s") from None
     if done.returncode:
         raise Fail(f"the tool exited {done.returncode}")
     found = re.findall(citation["pattern"], done.stdout, re.M)

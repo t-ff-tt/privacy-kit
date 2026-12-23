@@ -5,7 +5,6 @@ wrapper and a fake sandbox, written by the test, stand for R's wrapper and `sand
 default path is a folder of the test's own; the real run of the probes is the run's step, outside the suite.
 """
 import importlib
-import os
 import sys
 from pathlib import Path
 

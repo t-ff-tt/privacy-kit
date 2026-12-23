@@ -5,12 +5,15 @@
 # own `bash -e` would. The tests run with plain assertions and short tracebacks, and no --showlocals, so that no planted
 # value reaches the log; the whole-repository mode runs without the private terms, which the CI does not have.
 set -euo pipefail
-python -m pip install . "pytest==9.2.0"
+python -m pip install ".[dev]"
 kit --version
-python -m pytest --assert=plain --tb=short
-python tools/none_check.py
+# What fails in seconds comes before the suite (P11's F): the linter, the times typed, the mutants' excerpts, the README's numbers
+ruff check src tests tools evaluation
 python tools/clock_times.py
 python tools/excerpts.py
+python tools/readme.py
+python -m pytest --assert=plain --tb=short
+python tools/none_check.py
 kit --no-private-terms repository
 # The README's install, to the letter, from this checkout (P10's G)
 python tools/clean_clone.py --from-checkout .

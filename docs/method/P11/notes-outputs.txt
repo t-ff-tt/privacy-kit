@@ -1,6 +1,6 @@
 # P11's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P11's expectation, with part A's results on v1.0.0, its defects planted in the suite of that night, an outside check's findings proved again, the size and the tools as they were; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 16:45:18 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P11's expectation, with part A's results on v1.0.0, its defects planted in the suite of that night, an outside check's findings proved again, the size and the tools as they were; and 1 to 13 at P11's green, with the two rulers of gitleaks' side, the planted set's tables, the step's mutants, the suite and the size; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 17:41:27 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. after-today-p11.out: P11, before its expectation: each result under "After" in its part A, run on v1.0.0 by this repository's pinned installation, on repositories built at run time: 54 checks, 0 not as said; P11's expectation
 
@@ -196,3 +196,60 @@ ok: VS5, the reasons over another total than the table's: exit 0; the block prin
 before: not as the table says 0
 exit 0
 Wed Dec 23 16:11:20 -03 2026
+
+## 9. ruler-both-green-1.out: P11, at its green, part G: gitleaks' side over the planted and the clean sets by the ruler of before and by the new one, case by case, and both beside a gitleaks whose first run reads nothing; P11's report; docs/how-it-was-measured.md; STATUS
+
+Wed Dec 23 17:33:33 -03 2026
+the ruler of d2de05f, two runs: {'caught': 25, 'missed': 27, "not read: not a file's content": 14, 'quiet': 125}; the clean set's hits 0
+the ruler of the working tree, one run: {'caught': 25, 'missed': 27, "not read: not a file's content": 14, 'quiet': 125}; the clean set's hits 0
+cases 191 and 191; with another verdict: 0; the heads the same: True
+the known no, a first run that reads nothing: by the old ruler {'missed': 52, "not read: not a file's content": 14, 'quiet': 125}
+the known no, by the new one {'not read: its file': 52, "not read: not a file's content": 14, 'quiet': 125}
+the rulers: the same verdict on every case, and the new one never calls a file it did not read a miss
+exit 0
+Wed Dec 23 17:33:39 -03 2026
+
+## 10. planted-tables-green-1.out: P11, at its green, part G: the planted set's tables by the changed tool, line by line against P10's record of the same set and the same kit: the same lines but RC1's two; P11's report; docs/how-it-was-measured.md; STATUS
+
+Wed Dec 23 17:33:39 -03 2026
+RC1, as expected: kit, planted review content, without_word: 5 of 5 as expected
+RC1, as expected: kit, planted review content, with_word: 5 of 5 as expected
+the lines of P10's record 183; now 185; new 2, of them RC1's 2; gone 0; the others the same, in the same order: True; the tool's exit 0
+exit 0
+Wed Dec 23 17:39:13 -03 2026
+
+## 11. quick-mutants-green-1.out: P11, at its green: the 87 mutants new or changed, by the instrument itself, each on a copy whose tests are cut to the files that they name: 87 at an assertion of their own case; P11's report
+
+Wed Dec 23 17:33:39 -03 2026
+
+quick: mutants 87, in 5 parts; at an assertion of its own case: 87
+exit 0
+Wed Dec 23 17:41:17 -03 2026
+
+## 12. suite-green-p11.out: P11, at its green, on the tree of its code: the whole suite, in five parts and the clock's tests alone: 1,701 of 1,701; P11's report
+
+Wed Dec 23 17:24:04 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 372.12s (0:06:12); expected 257 s of tests
+  no failure
+part 2, 284 functions: exit 0; 423 passed in 347.16s (0:05:47); expected 217 s of tests
+  no failure
+part 3, 265 functions: exit 0; 396 passed in 320.90s (0:05:20); expected 217 s of tests
+  no failure
+part 4, 266 functions: exit 0; 431 passed in 329.06s (0:05:29); expected 217 s of tests
+  no failure
+part 5, 266 functions: exit 0; 447 passed in 333.56s (0:05:33); expected 217 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 1698 deselected in 5.04s
+the longest files: test_counts.py 373 s; test_af_instrument.py 226 s; test_timing.py 226 s; test_rules.py 148 s; test_af2_instrument.py 112 s; test_tools.py 92 s; test_push.py 67 s; test_install.py 47 s
+the longest tests: test_counts_with_the_kit 372 s; test_timing_takes_a_dense_file 48 s; test_timing_times_a_hook_by_its_python 27 s; test_timing_runs_the_kits_rules 26 s; test_timing_passes_within_its_limits 26 s; test_timing_fails_past_a_limit 25 s; test_the_history_s_limit_is_a_limit 25 s; test_timing_fails_a_hook_that_fails 24 s
+passed 1701 of the 1701 collected; the tree still: yes (67e2fcb5e9a6e259); 378 s
+exit 0
+Wed Dec 23 17:30:22 -03 2026
+
+## 13. size-green-p11.out: P11, at its green: its size in decision 32's unit; P11's report
+
+Wed Dec 23 17:32:49 -03 2026
+evaluation 46; tests 641; the root 18; tools 451
+P11's size since d2de05f: 1,156 lines added outside docs/, 107 deleted, in 34 files; estimate 1,100 to 1,615, ceiling 2,423: within its ceiling
+exit 0
+Wed Dec 23 17:32:49 -03 2026

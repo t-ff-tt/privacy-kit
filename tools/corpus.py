@@ -54,7 +54,7 @@ def get(api, path, query=""):
     try:
         return json.loads(citations.fetch(f"{api}{path}{query}", "the API", headers=headers, cap=API_BYTES)[3])
     except citations.Fail as reason:
-        raise Refused(f"the API refused: {reason}")
+        raise Refused(f"the API refused: {reason}") from None
 
 
 def judge(api, item, kind, since):
@@ -183,7 +183,7 @@ def download(api, record, folder, manifest):
                 digest = citations.fetch(url, "the download", sink=sink, limit=ARCHIVE_TIME, cap=ARCHIVE_BYTES)[2]
         except citations.Fail as reason:
             archive.unlink()
-            raise Refused(f"{full}: not downloaded: {str(reason).removeprefix('not downloaded: ')}")
+            raise Refused(f"{full}: not downloaded: {str(reason).removeprefix('not downloaded: ')}") from None
         if full in known and known[full]["archive_sha256"] != digest:
             archive.unlink()
             raise Refused(f"{full}: another file downloaded: its sha256 is {digest}")

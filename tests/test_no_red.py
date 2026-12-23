@@ -5,7 +5,6 @@ records at run time, in the test's own folder.
 """
 import json
 import subprocess
-from pathlib import Path
 
 
 def tool():

@@ -218,4 +218,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    import measured  # beside this script
+    print(measured.line(ROOT), flush=True)  # the kit its times are of, first (P11's expectation, E)
     sys.exit(main())

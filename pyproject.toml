@@ -12,7 +12,7 @@ requires-python = ">=3.13"
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest==9.2.0"]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]  # each tool's version pinned here alone (P11's expectation, F)
 
 [project.scripts]
 kit = "privacy_kit.cli:main"
@@ -30,3 +30,20 @@ addopts = "--assert=plain --tb=short"
 testpaths = ["tests"]
 pythonpath = ["src", "."]
 markers = ["clock: a test that fails by the machine's time; a mutant's death at it counts only when its unmutated case passes right after (decision 88)"]
+
+# The linter (P11's expectation, F), a step of tools/ci.sh and never of a test: errors, unused names, likely bugs, and no function past a
+# complexity of 20. zip's `strict` is left out: a default that every call here has chosen. The exemptions live here, so that no file's bytes change for them.
+[tool.ruff]
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E9", "F", "B", "C90"]
+ignore = ["B905"]
+mccabe = { max-complexity = 20 }
+
+[tool.ruff.lint.per-file-ignores]
+"tests/caught.py" = ["B030"]  # it reads its types at the exception, by a call: a name the code lacks fails there, never at the import
+"tests/proof/proof_fails_on_purpose.py" = ["B011"]  # a proof that must fail
+"evaluation/clean.py" = ["C901"]  # frozen (decision 57)
+"evaluation/runner.py" = ["C901"]  # its bytes are the measured ones until its own step changes them (P13)
+"evaluation/reader.py" = ["F401", "B904"]  # the same

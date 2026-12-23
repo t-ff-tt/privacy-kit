@@ -569,9 +569,11 @@ def test_a_new_version_s_outputs_name_the_kit_of_the_record(tmp_path):  # VS6: t
 
 
 def test_the_tools_that_measure_name_their_kit(tmp_path):  # VS7: by their first line; the timing's before a flag it refuses, so that no measure runs
-    names = [path.relative_to(ROOT).as_posix() for path in (ROOT / "src" / "privacy_kit").rglob("*.py")]
-    own = KIT.format(files_digest(ROOT, [*names, "evaluation/runner.py", "evaluation/reader.py"])[1])
-    small = kit_root(tmp_path, "1.0.0")
+    names = [path.relative_to(ROOT).as_posix() for path in (ROOT / "src" / "privacy_kit").rglob("*.py")] + ["evaluation/runner.py", "evaluation/reader.py"]
+    for name in names:  # a copy of this repository's kit as the record's version, whatever its own is by now
+        (tmp_path / "own" / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / "own" / name).write_bytes(re.sub(rb'(?m)^__version__ = ".*"$', b'__version__ = "1.0.0"', (ROOT / name).read_bytes()))
+    own, small = KIT.format(files_digest(tmp_path / "own", names)[1]), kit_root(tmp_path / "small", "1.1.0.dev0")
     (small / "tools").mkdir()
     (small / "tools" / "mutants.json").write_text(json.dumps([{"id": "m", "kills": "test_a.py::test_a", "file": "evaluation/runner.py", "old": "r", "new": "x"}]))
     (small / "test_a.py").write_text("def test_a():\n    assert open('evaluation/runner.py').read() == 'r\\n'\n")

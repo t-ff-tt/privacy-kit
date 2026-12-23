@@ -1,7 +1,8 @@
 """The known false alarm of the bare 11 digits' rule (decision 81; P10's expectation, D): an id of 11 digits, such as a CI run's,
 read as a phone or as a CPF by the kit's own detector, in the branch it ships, with no context word. Its rate is measured on a
 seeded sample of 11-digit ids, the first digit not 0, each read by the kit's detector alone, so that the rate is the kit's and
-no copy of its area codes or check digits; the sample's size and its seed are printed with it. Prints one line.
+no copy of its area codes or check digits; the sample's size and its seed are printed with it. Prints one line, after the kit's own (P11's
+expectation, E).
 Usage: python tools/false_alarms.py [--seed N] [--sample N]   (exit 1 on an empty sample)"""
 import argparse
 import random
@@ -49,4 +50,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    import measured  # beside this script
+    print(measured.line(measured.ROOT), flush=True)
     sys.exit(main())

@@ -5,7 +5,8 @@ finds the test functions new or changed since a base commit, by their own body o
 that they read; takes out those that failed in the step's red record (its `FAILED` and `ERROR` lines, a parametrized test by
 its function); asks the list of mutants for one that names each of the rest; and runs `tools/mutants.py --reasons` on every
 mutant that names them, each of which must die at an assertion of its own case. A test with no mutant, a mutant that dies
-elsewhere, or a red record with no failure fails it, with exit 1. Prints test names and counts, never a value.
+elsewhere, or a red record with no failure fails it, with exit 1, and so does a test it does not read, one in a class or in a
+subfolder of tests/, by its file (P11's expectation, D). Prints test names and counts, never a value.
 Several red records count as one, an earlier step's ended at its own commit, `--head` (decision 78, (b)).
 Usage: python tools/no_red.py <base commit> <red record>... [--head COMMIT] [--root DIR]
 """
@@ -41,12 +42,24 @@ def functions(folder):
     return bodies, constants, readers
 
 
-def at(root, commit):
-    """The tests' functions, constants and readers as a commit holds them."""
+def unread(folder):
+    """The test files that `functions` does not read whole: in a subfolder of tests/, or with their tests in a class."""
+    tests, found = Path(folder) / "tests", []
+    for path in sorted(tests.rglob("test_*.py")):
+        name = path.relative_to(folder).as_posix()
+        if path.parent != tests:
+            found.append(f"{name}: in a subfolder")
+        elif any(isinstance(node, ast.ClassDef) and node.name.startswith("Test") for node in ast.parse(path.read_text()).body):
+            found.append(f"{name}: in a class")
+    return found
+
+
+def at(root, commit, read=functions):
+    """The tests' functions, constants and readers, or what another reader of the folder gives, as a commit holds them."""
     with tempfile.TemporaryDirectory() as folder:
         archive = subprocess.run(["git", "-C", str(root), "archive", commit, "tests"], capture_output=True, check=True).stdout
         subprocess.run(["tar", "-x", "-C", folder], input=archive, check=True)
-        return functions(folder)
+        return read(folder)
 
 
 def touched(root, base, head=None):
@@ -81,6 +94,10 @@ def main(argv=None):
     empty = [record.name for record, found in reds if not found]  # each record, never their union alone (decision 79)
     if empty:
         print("\n".join(f"no_red: a red record lists no failure: {name}" for name in empty))
+        return 1
+    hidden = at(args.root, args.head, unread) if args.head else unread(args.root)
+    if hidden:
+        print("\n".join(f"no_red: tests this tool does not read: {name}" for name in hidden))
         return 1
     failed = set().union(*(found for _, found in reds))
     changed = touched(args.root, args.base, args.head)

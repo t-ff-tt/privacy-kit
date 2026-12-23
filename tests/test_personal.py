@@ -575,7 +575,7 @@ def test_a_domain_with_no_dot(here, capsys, domain):  # EM4: localhost, the rese
 def test_a_urls_user_is_no_email(here, capsys, form):  # EM5
     g = rng(f"EM5{form}")
     user = word(g) + (":" + "changeme" if form == "password" else "")
-    assert one(capsys, f"url = postgres:" + f"//{user}{AT}{word(g)}.com.br/x\n") == CLEAN
+    assert one(capsys, "url = postgres:" + f"//{user}{AT}{word(g)}.com.br/x\n") == CLEAN
 
 
 @pytest.mark.parametrize("user, tail, blocks", [("git", ":org/repo.git", False), ("git", ": the sentence", True), ("other", ":org/repo", True)])

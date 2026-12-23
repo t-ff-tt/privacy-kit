@@ -7,9 +7,9 @@ digests, never a value. With --kit (P4), the kit's outcome on both sets, by the 
 case of the kit's rules in a content or a path against its expected result, the other cases with no
 finding of those types, and each clean hit by its position, in each branch of the context word (P5); from P6, by the runner
 of the places that are not a file, P9's, the message, the trailers, the author, the committer and the terms too, and from
-P7 the tag's, its tagger and its message, by the push mode; in P8, gitleaks's.
-Exits 1 when the freeze does not hold, or, with --kit, on a case not as expected or a clean hit in either branch.
-Usage: python tools/counts.py [--seed N] [--kit]
+P7 the tag's, its tagger and its message, by the push mode; in P8, gitleaks's; from P11, the review cases too, judged by their own expected
+result beside their count as other cases. Exits 1 when the freeze does not hold, or, with --kit, on a case not as expected or a clean hit in either branch.
+Usage: python tools/counts.py [--seed N] [--kit [--gitleaks BINARY]]
 """
 import argparse
 import hashlib
@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from evaluation import clean, planted, reader  # noqa: E402
 from freeze import LIST, problems  # noqa: E402
+from measured import files as measured_files  # noqa: E402
 
 
 def digest(fields):
@@ -105,6 +106,13 @@ def kit_report(built, outcomes, made, clean_outcome, branch="without_word"):
             elif any(kind in TYPES for finding in got.get("findings", []) for kind in finding["types"]):
                 crossed += 1
                 lines.append(f"kit, a finding of the kit's types in another case, {branch}: {case['id']}")
+            if case["rule"] == "review":  # judged by its own expected result too, and not only counted (P11, G)
+                total["review content"] += 1
+                checked["review content"] += 1
+                if not why and reader.same(expected, got):
+                    kept["review content"] += 1
+                elif not why:
+                    lines.append(f"kit, not as expected, {branch}: {case['id']}")
     lines += [f"kit, planted {where}, {branch}: {kept[where]} of {checked[where]} as expected"
               + (f"; of {total[where]} cases, not measured: {apart[where]}" if apart[where] else "")
               + "".join(f"; {kind}: {n}" for kind, n in sorted(classes.get(where, {}).items())) for where in sorted(total)]
@@ -127,9 +135,7 @@ def measured_by(root, binary, config):
     """One sha256 over what a table measured (decision 102, (4)): the sorted lines `<name>\t<sha256>` of every file of
     src/privacy_kit/, the runner, the reader, gitleaks' binary and its configuration; P9's freeze computes it again."""
     root, digest_of = Path(root), lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
-    names = [p.relative_to(root).as_posix() for p in (root / "src" / "privacy_kit").glob("*.py")]
-    names += ["evaluation/runner.py", "evaluation/reader.py"]
-    lines = [f"{name}\t{digest_of(root / name)}" for name in names]
+    lines = [f"{name}\t{digest_of(root / name)}" for name in measured_files(root)]  # one list, in every folder of the kit (P11, E)
     lines += [f"gitleaks' binary\t{digest_of(binary)}", f"gitleaks' configuration\t{digest_of(config)}"]
     return hashlib.sha256("\n".join(sorted(lines)).encode()).hexdigest()
 

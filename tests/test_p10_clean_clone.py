@@ -109,7 +109,7 @@ def test_the_placeholder_is_replaced_by_the_source(tmp_path):  # CC6
 
 def test_this_repository_s_block_pastes_into_a_shell():  # CC9 (P10b)
     commands = caught(MISSING, lambda: tool().block((ROOT / "README.md").read_text(encoding="utf-8")))
-    split = [caught((ValueError,), lambda: shlex.split(command)) for command in commands]
+    split = [caught((ValueError,), lambda command=command: shlex.split(command)) for command in commands]
     assert ([s for s in split if isinstance(s, str)], [n for n, c in enumerate(commands) if PLACE in c]) == ([], [0])
 
 

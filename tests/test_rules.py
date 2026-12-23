@@ -596,7 +596,7 @@ def test_these_forms_by_index_pass(here, capsys, line):  # IX5, IX6, IX7, IX10
 
 def whole_gate(*args):
     """The least of two runs of the kit, in process, in seconds, and the last run's exit code."""
-    best, code, reviews = float("inf"), None, None
+    best, code = float("inf"), None
     for _ in range(2):
         start = time.perf_counter()
         code = main(list(args))

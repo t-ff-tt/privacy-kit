@@ -100,7 +100,7 @@ def main(argv=None):
     except ValueError as error:
         print(f"clean_clone: {error}")
         return 1
-    workdir = Path(args.workdir) if args.workdir else Path(tempfile.mkdtemp(prefix="clean-clone-"))
+    workdir = Path(args.workdir).resolve() if args.workdir else Path(tempfile.mkdtemp(prefix="clean-clone-"))
     try:
         source = args.source or str(Path(args.from_checkout).resolve())
         commands, exits, commit, tokens = run(text, source, workdir, from_checkout=bool(args.from_checkout))
