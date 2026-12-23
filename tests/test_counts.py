@@ -66,7 +66,7 @@ def test_counts_with_the_kit():  # CT1, the expectation of P4: the kit on both s
                      ("home_path message", 1), ("identity author", 3), ("identity committer", 3), ("identity tagger", 2),
                      ("identity trailer", 4),
                      ("password_assignment content", 12), ("phone content", 13), ("phone message", 2), ("private_key content", 16),
-                     ("private_term content", 5), ("private_term message", 3), ("private_term path", 3), ("token content", 14),
+                     ("private_term content", 5), ("private_term message", 3), ("private_term path", 3), ("review content", 5), ("token content", 14),
                      ("token message", 2), ("url_credentials content", 10), ("url_credentials message", 2)]  # P6: every place; P7: the tag's too
     assert [line for line in done.stdout.splitlines() if line.startswith("kit")] == [  # the expectation of P5: both branches
         line for branch in ("without_word", "with_word") for line in [
@@ -112,3 +112,14 @@ def test_the_tags_places_are_planted_places():  # RP4, in process (the expectati
     lines, code = tool.kit_report([case], [{"outcome": "pass"}], [], {"outcome": "pass"})
     assert (code, [line for line in lines if "tagger" in line or "not as expected" in line]) == (
         1, ["kit, not as expected, without_word: identity-07", "kit, planted identity tagger, without_word: 0 of 1 as expected"])
+
+
+def test_counts_judge_the_review_cases_too():  # RC1 (the expectation of P11, G), in process: one of the five given as a pass
+    sys.path.insert(0, str(ROOT / "tools"))
+    import counts as tool
+    built = [planted.build(case_id) for case_id in planted.cases() if case_id.startswith("review")]
+    outcomes = [case["expected"]["without_word"] for case in built]
+    outcomes[2] = {"outcome": "pass"}
+    lines, code = tool.kit_report(built, outcomes, [], {"outcome": "pass"})
+    assert (code, [line for line in lines if "review" in line]) == (
+        1, ["kit, not as expected, without_word: review-03", "kit, planted review content, without_word: 4 of 5 as expected"])

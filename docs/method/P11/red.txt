@@ -1,0 +1,154 @@
+# P11's red run: the new and changed tests on the code before P11's green (its expectation, "The red run"; decisions 86 and 107)
+
+*Each section is one run of red_run_p11.py, in the order run, its parts at the same time, masked by the notes' mask and its worktree's path written as a mark; each records the expectation's blob beside its date (decision 107).*
+
+## 1. P11's cases, on 1d60165: part A's, each `no red:` and so passing (MP1 to MP15 and MP17 to MP29); B's to G's, each `red:`, but VS2; and the older cases that the expectation lists (COMMANDS, GL1, GL13, GL15 and the counts with the kit)
+
+Wed Dec 23 17:20:03 -03 2026
+the base: 1d60165; the expectation's blob at this run: a2b1ced3d845bee85463effd39ed30a3e8736944
+
+part A's cases, each `no red:`:
+................................................                                                                                                                                                                                                                                                                                                                                                                                                                                                             [100%]
+48 passed in 17.19s
+exit 0
+
+the check of deleted tests, the mutants' instrument and the None-check:
+.....................FFFFFFFFFFFFFF                                                                                                                                                                                                                                                                                                                                                                                                                                                                          [100%]
+===================================================================================================================================================================================================================================================== FAILURES =====================================================================================================================================================================================================================================================
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:234: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:240: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:240: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:249: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:249: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:290: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:295: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:300: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:306: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:320: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:325: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:336: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:345: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:352: AssertionError
+============================================================================================================================================================================================================================================= short test summary info ==============================================================================================================================================================================================================================================
+FAILED tests/test_tools.py::test_check_tests_says_a_base_that_is_no_commit - AssertionError
+FAILED tests/test_tools.py::test_check_tests_says_its_usage[none] - AssertionError
+FAILED tests/test_tools.py::test_check_tests_says_its_usage[help] - AssertionError
+FAILED tests/test_tools.py::test_check_tests_names_each_test_of_a_file_skipped_whole[mark] - AssertionError
+FAILED tests/test_tools.py::test_check_tests_names_each_test_of_a_file_skipped_whole[call] - AssertionError
+FAILED tests/test_tools.py::test_a_suite_ended_from_outside_is_asked_again - AssertionError
+FAILED tests/test_tools.py::test_a_suite_that_stops_is_an_error_never_a_survivor - AssertionError
+FAILED tests/test_tools.py::test_a_case_ended_from_outside_is_asked_again - AssertionError
+FAILED tests/test_tools.py::test_an_unmutated_run_that_fell_is_not_kept - AssertionError
+FAILED tests/test_tools.py::test_a_step_of_the_tool_s_own_that_fails_judges_nothing_and_goes_on - AssertionError
+FAILED tests/test_tools.py::test_a_python_with_no_pytest_is_said - AssertionError
+FAILED tests/test_tools.py::test_the_shared_copy_s_mutant_dies_and_leaves_nothing - AssertionError
+FAILED tests/test_tools.py::test_none_check_reads_no_switch_of_the_machine - AssertionError
+FAILED tests/test_tools.py::test_none_check_fails_when_pytest_stops_midway - AssertionError
+14 failed, 21 passed in 58.51s
+exit 1
+
+the other tools, the numbers, the CI, gitleaks' side:
+......F..F....F.........F....F...................................FFFFF.FFFFFFF...........FF.......................FFF...............F                                                                                                                                                                                                                                                                                                                                                                        [100%]
+===================================================================================================================================================================================================================================================== FAILURES =====================================================================================================================================================================================================================================================
+E   AssertionError
+<the red's worktree>/tests/test_no_red.py:99: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_ci.py:53: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_ci.py:86: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_clean_clone.py:129: AssertionError
+E   AssertionError
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- Captured stdout call -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+excerpts: 3 mutants, each occurs once
+<the red's worktree>/tests/test_p9_excerpts.py:73: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:471: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:477: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:516: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:516: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:516: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:531: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:545: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:545: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:554: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:566: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:581: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p8_gitleaks.py:128: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p8_gitleaks.py:198: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p8_gitleaks.py:198: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p8_gitleaks.py:368: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p8_gitleaks.py:374: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p8_gitleaks.py:380: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p9_gitleaks.py:222: AssertionError
+============================================================================================================================================================================================================================================= short test summary info ==============================================================================================================================================================================================================================================
+FAILED tests/test_no_red.py::test_a_test_in_a_class_or_in_a_subfolder_is_refused_by_its_file - AssertionError
+FAILED tests/test_ci.py::test_the_script_runs_the_ci_s_steps_and_stops_at_an_error - AssertionError
+FAILED tests/test_ci.py::test_a_tool_s_version_is_pinned_in_one_place - AssertionError
+FAILED tests/test_p10_clean_clone.py::test_a_relative_work_folder_is_read_whole - AssertionError
+FAILED tests/test_p9_excerpts.py::test_a_mutant_whose_case_no_test_holds_is_named - AssertionError
+FAILED tests/test_p10_readme.py::test_a_block_to_print_is_one_the_tool_knows - AssertionError
+FAILED tests/test_p10_readme.py::test_the_judged_review_cases_are_summed_once - AssertionError
+FAILED tests/test_p10_readme.py::test_a_version_with_the_numbers_of_another_kit_is_refused[changed] - AssertionError
+FAILED tests/test_p10_readme.py::test_a_version_with_the_numbers_of_another_kit_is_refused[more] - AssertionError
+FAILED tests/test_p10_readme.py::test_a_version_with_the_numbers_of_another_kit_is_refused[less] - AssertionError
+FAILED tests/test_p10_readme.py::test_a_readme_that_installs_another_version_is_refused - AssertionError
+FAILED tests/test_p10_readme.py::test_the_outputs_of_two_kits_are_never_joined[corpus] - AssertionError
+FAILED tests/test_p10_readme.py::test_the_outputs_of_two_kits_are_never_joined[measured] - AssertionError
+FAILED tests/test_p10_readme.py::test_the_reasons_are_counted_over_their_table_s_total - AssertionError
+FAILED tests/test_p10_readme.py::test_a_new_version_s_outputs_name_the_kit_of_the_record - AssertionError
+FAILED tests/test_p10_readme.py::test_the_tools_that_measure_name_their_kit - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_gitleaks_gets_the_owner_s_flags - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_failure_of_gitleaks_is_its_side_s_alone[plan1-no report] - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_failure_of_gitleaks_is_its_side_s_alone[plan2-exit 9 with no finding] - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_run_that_read_nothing_is_never_a_miss - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_run_that_stops_halfway_fails_its_side - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_word_on_its_standard_error_fails_its_side - AssertionError
+FAILED tests/test_p9_gitleaks.py::test_a_run_that_read_nothing_is_never_the_reserve_s_miss - AssertionError
+23 failed, 110 passed in 19.83s
+exit 1
+
+the counts:
+FF                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           [100%]
+===================================================================================================================================================================================================================================================== FAILURES =====================================================================================================================================================================================================================================================
+E   AssertionError
+<the red's worktree>/tests/test_counts.py:124: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_counts.py:71: AssertionError
+============================================================================================================================================================================================================================================= short test summary info ==============================================================================================================================================================================================================================================
+FAILED tests/test_counts.py::test_counts_judge_the_review_cases_too - AssertionError
+FAILED tests/test_counts.py::test_counts_with_the_kit - AssertionError
+2 failed in 195.93s (0:03:15)
+exit 1
+Wed Dec 23 17:23:20 -03 2026

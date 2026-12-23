@@ -7,6 +7,7 @@ The workflow's and the script's cases read this repository's own files (a mutant
 repositories of the test's own, with no hook and no signing.
 """
 import sys
+import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,10 +21,11 @@ def tool():
     import ci_steps
     return ci_steps
 
-COMMANDS = ['python -m pip install . "pytest==9.2.0"', "kit --version", "python -m pytest --assert=plain --tb=short",
-            "python tools/none_check.py", "python tools/clock_times.py",  # decision 110's check (P9's CT6)
+COMMANDS = ['python -m pip install ".[dev]"', "kit --version",  # each pin in the `dev` extra alone; what fails in seconds, first (P11's F)
+            "ruff check src tests tools evaluation", "python tools/clock_times.py",  # decision 110's check (P9's CT6)
             "python tools/excerpts.py",  # decision 112's check over this repository's own list (P9's B)
-            "kit --no-private-terms repository",
+            "python tools/readme.py",  # its numbers against their records and the kit measured (P11's E)
+            "python -m pytest --assert=plain --tb=short", "python tools/none_check.py", "kit --no-private-terms repository",
             "python tools/clean_clone.py --from-checkout ."]  # the README's install, to the letter (P10's CC8)
 
 
@@ -76,3 +78,11 @@ def test_the_script_stops_at_a_failing_command_as_actions_bash_e_does(tmp_path, 
 def test_the_ci_s_script_runs_with_the_runner_s_switches():  # EC1 (decision 91): CI and GITHUB_ACTIONS, as Actions sets them
     env = tool().runner_environment(Path("/v"))
     assert (env.get("CI"), env.get("GITHUB_ACTIONS")) == ("true", "true")
+
+
+def test_a_tool_s_version_is_pinned_in_one_place():  # LN2 (the expectation of P11, F): the `dev` extra; and the linter's rules, whole
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text())
+    lint = project["tool"].get("ruff", {}).get("lint", {})
+    assert (project["project"]["optional-dependencies"]["dev"], [c for c in tool().commands((ROOT / "tools" / "ci.sh").read_text()) if "==" in c],
+            lint.get("select"), lint.get("ignore"), lint.get("mccabe")) == (
+        ["pytest==9.2.0", "ruff==0.17.8"], [], ["E9", "F", "B", "C90"], ["B905"], {"max-complexity": 20})

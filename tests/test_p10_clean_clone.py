@@ -118,3 +118,12 @@ def test_the_planted_value_is_never_printed(world, capsys):  # CC7
     code, _, everything = run(world, block_text(*STEPS), capsys)
     planted = (world[0] / "work" / "demo" / "planted.txt").read_text() if (world[0] / "work" / "demo" / "planted.txt").exists() else ""
     assert (code, len(planted) > 20, planted in everything if planted else None) == (0, True, False)
+
+
+def test_a_relative_work_folder_is_read_whole(world, capsys, monkeypatch):  # NE4 (the expectation of P11, D)
+    root, source = world
+    fake_kit(root / "bin")
+    (root / "README.md").write_text("# Try it\n\n" + block_text(*STEPS))
+    monkeypatch.chdir(root)
+    code = caught(MISSING, lambda: tool().main(["--readme", "README.md", "--source", str(source), "--workdir", "work"]))
+    assert (code, capsys.readouterr().out.splitlines()[-2:]) == (0, ["clean_clone: refused: yes, by token", "clean_clone: status: 0"])

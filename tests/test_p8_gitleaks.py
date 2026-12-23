@@ -26,6 +26,8 @@ ignore = next((a.split("=", 1)[1] for a in args if a.startswith("--gitleaks-igno
 with open(here.with_suffix(".calls"), "a") as handle:
     handle.write(json.dumps({{"args": args, "cwd": os.getcwd(), "cwd_items": os.listdir("."), "env": sorted(os.environ),
                              "ignore_items": os.listdir(ignore) if ignore and os.path.isdir(ignore) else None}}) + "\\n")
+if len(here.with_suffix(".calls").read_text().splitlines()) == 1:  # what the plan says of the first run alone (P11's GK1 to GK3)
+    plan.update(plan.get("first", {{}}))
 scanned = args[-1]
 report = next((a.split("=", 1)[1] for a in args if a.startswith("--report-path=")), None)
 found, mark = [], "RED" + "ACTED"
@@ -42,7 +44,9 @@ for root, _, names in os.walk(scanned):
 found += plan.get("extra", [])
 if report and not plan.get("no_report"):
     Path(report).write_text(json.dumps(found))
-sys.exit(plan.get("exit", 1 if found else 0))
+print(plan.get("stderr", ""), end="", file=sys.stderr)
+asked = next((int(a.split("=", 1)[1]) for a in args if a.startswith("--exit-code=")), 1)  # its exit for findings, by the flag
+sys.exit(plan.get("exit", asked if found else 0))
 '''
 
 
@@ -124,7 +128,7 @@ def test_gitleaks_gets_the_owner_s_flags(fake):  # GL1
     assert (shapes(first["args"][:-1]) + ["<scanned>"],
             first["args"][-1] not in first["args"][1:-1] and "--report-path=" + first["args"][-1] not in first["args"]) == (
         ["dir", f"--config={config}", "--redact=100", "--report-format=json", "--report-path=<aside>",
-         "--gitleaks-ignore-path=<aside>", "--no-banner", "--log-level=error", "<scanned>"], True)
+         "--gitleaks-ignore-path=<aside>", "--no-banner", "--log-level=error", "--exit-code=9", "<scanned>"], True)
 
 
 def test_gitleaks_runs_from_an_empty_folder_with_no_gitleaks_variable(fake):  # GL2
@@ -186,8 +190,8 @@ def test_a_case_not_measured_leaves_both_sides(fake):  # GL11, decision 84
     assert verdicts(got) == [{"verdict": "not measured"}]
 
 
-@pytest.mark.parametrize("plan, why", [({"exit": 2}, "exit 2"), ({"exit": 1, "no_report": True}, "no report"),
-                                       ({"exit": 1, "triggers": []}, "exit 1 with no finding")])
+@pytest.mark.parametrize("plan, why", [({"exit": 2}, "exit 2"), ({"exit": 9, "no_report": True}, "no report"),
+                                       ({"exit": 9, "triggers": []}, "exit 9 with no finding")])
 def test_a_failure_of_gitleaks_is_its_side_s_alone(fake, plan, why):  # GL12, GL13, GL15
     fake[1](**plan)
     got = measured(fake, [stand("token", [("a.txt", content(2))], line=2)])
@@ -355,3 +359,22 @@ def test_a_copy_of_a_written_path_is_no_carried_value():  # RV11, decision 109: 
                   lambda data=data: module().carries(data, [MaskedValue("value", value)], ["/w/" + written, written]))
            for data in (only_path, outside)]
     assert got == [0, 1]
+
+
+# One run gives the verdict and the proof that each file was read (the expectation of P11, G; decision 160)
+
+def test_a_run_that_read_nothing_is_never_a_miss(fake):  # GK1
+    fake[1](first={"triggers": [], "exit": 0})
+    assert verdicts(measured(fake, [stand("token", [("a.txt", content(2))], line=2)])) == [{"verdict": "not read", "why": "its file"}]
+
+
+def test_a_run_that_stops_halfway_fails_its_side(fake):  # GK2: with the exit it gives to an error, once some of its findings are written
+    fake[1](first={"skip": ["late.txt"], "exit": 1})
+    got = measured(fake, [stand("token", [(name, content(2))], line=2) for name in ("a.txt", "late.txt")])
+    assert (got["failed"], got["cases"]) == ("failed: exit 1", [])
+
+
+def test_a_word_on_its_standard_error_fails_its_side(fake):  # GK3: its zero is not a clean set's
+    fake[1](first={"triggers": [], "exit": 0, "stderr": "a word"})
+    got = measured(fake, [stand("token", [("a.txt", content(2))], line=2)])
+    assert (got["failed"], got["cases"]) == ("failed: a word on its standard error", [])

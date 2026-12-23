@@ -86,3 +86,16 @@ def test_each_red_record_must_list_a_failure(tmp_path, capsys):  # NR6 (decision
     (tmp_path / "tools" / "mutants.json").write_text("[]")  # so that a mutant past the empty record dies at the assertion
     code = tool().main([base, str(tmp_path / "red.txt"), str(tmp_path / "red-empty.txt"), "--root", str(tmp_path)])
     assert (code, capsys.readouterr().out.splitlines()) == (1, ["no_red: a red record lists no failure: red-empty.txt"])
+
+
+def test_a_test_in_a_class_or_in_a_subfolder_is_refused_by_its_file(tmp_path, capsys):  # NE3 (the expectation of P11, D)
+    base = repository(tmp_path, BEFORE, BEFORE + "\n\nclass TestGroup:\n    def test_inside(self):\n        assert 1\n")
+    (tmp_path / "tests" / "sub").mkdir()
+    (tmp_path / "tests" / "sub" / "test_b.py").write_text("def test_below():\n    assert 1\n")
+    (tmp_path / "red.txt").write_text("FAILED tests/test_a.py::test_changed - AssertionError\n")
+    (tmp_path / "tools").mkdir()
+    (tmp_path / "tools" / "mutants.json").write_text("[]")
+    code = tool().main([base, str(tmp_path / "red.txt"), "--root", str(tmp_path)])
+    assert (code, capsys.readouterr().out.splitlines()) == (1, [
+        "no_red: tests this tool does not read: tests/sub/test_b.py: in a subfolder",
+        "no_red: tests this tool does not read: tests/test_a.py: in a class"])

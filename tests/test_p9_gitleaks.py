@@ -28,6 +28,8 @@ scanned = args[-1]
 names = sorted(os.path.relpath(os.path.join(r, n), scanned) for r, _, ns in os.walk(scanned) for n in ns)
 with open(here.with_suffix(".calls"), "a") as handle:
     handle.write(json.dumps({{"scanned": names}}) + "\\n")
+if len(here.with_suffix(".calls").read_text().splitlines()) == 1:  # what the plan says of the first run alone (P11's GK1)
+    plan.update(plan.get("first", {{}}))
 report = next((a.split("=", 1)[1] for a in args if a.startswith("--report-path=")), None)
 found, mark = [], "RED" + "ACTED"
 for name in names:
@@ -38,7 +40,8 @@ for name in names:
                 found.append({{"RuleID": "fake-rule", "StartLine": number, "EndLine": number, "File": path, "Secret": mark,
                               "Match": re.sub(re.escape(trigger) + r"\\S*", mark, line)}})
 Path(report).write_text(json.dumps(found))
-sys.exit(plan.get("exit", 1 if found else 0))
+asked = next((int(a.split("=", 1)[1]) for a in args if a.startswith("--exit-code=")), 1)  # its exit for findings, by the flag
+sys.exit(plan.get("exit", asked if found else 0))
 '''
 G = random.Random("P9:gitleaks")
 
@@ -211,3 +214,9 @@ def test_folders_that_differ_only_in_normalization_are_the_case_s_own(fake):  # 
     decomposed = unicodedata.normalize("NFD", composed)
     got = full_side(fake, [twins(composed, decomposed, True), secret("r-good")])
     assert (got["cases"] if isinstance(got, dict) else got) == expected_twins(merged(composed, decomposed))
+
+
+def test_a_run_that_read_nothing_is_never_the_reserve_s_miss(fake):  # GK1 (the expectation of P11, G), on this side
+    plan = json.loads(fake.with_suffix(".json").read_text())
+    fake.with_suffix(".json").write_text(json.dumps({**plan, "first": {"triggers": [], "exit": 0}}))
+    assert side(fake, [secret("r-one")]) == [{"verdict": "not read", "why": "its file"}]

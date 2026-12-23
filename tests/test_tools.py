@@ -3,13 +3,16 @@ import json
 import os
 import pwd
 import py_compile
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
+from caught import caught
 from tools import mutants
+from venvs import make_venv
 
 ROOT = Path(__file__).resolve().parent.parent
 GIT = ["git", "-c", "user.name=Kit Test", "-c", "user.email=kit@example.invalid",
@@ -220,3 +223,130 @@ def test_a_run_refuses_an_id_not_on_the_list(project):  # KR3
 def test_reasons_names_a_mutant_its_case_does_not_kill(project):  # KR4
     done = tool("mutants.py", "--root", str(project), "--list", str(project / "mutants.json"), "--reasons", "--only", "survived", cwd=project)
     assert (done.returncode, done.stdout) == (1, "survived: not at its own assertion (exit 0)\nmutants: 1; each at an assertion of its own case: 0\n")
+
+
+# What stops a tool from judging is said, and is never a pass (the expectation of P11, B, C and D)
+
+def test_check_tests_says_a_base_that_is_no_commit(history):  # ZB1: the zeros GitHub gives a branch's first push
+    repo, base = history
+    zero = "0" * 40
+    done = tool("check_tests.py", zero, base, cwd=repo)
+    assert (done.returncode, done.stdout.splitlines()) == (1, [f"no commit {zero} in this clone: nothing to compare is a failure"])
+
+
+@pytest.mark.parametrize("args", [(), ("--help",)], ids=["none", "help"])
+def test_check_tests_says_its_usage(history, args):  # ZB2
+    done = tool("check_tests.py", *args, cwd=history[0])
+    assert (done.returncode, done.stdout, done.stderr) == (2, "", "usage: python tools/check_tests.py <base> [<head>]\n")
+
+
+@pytest.mark.parametrize("skipped", ['pytestmark = pytest.mark.skip(reason="x")', 'pytest.skip("x", allow_module_level=True)'],
+                         ids=["mark", "call"])
+def test_check_tests_names_each_test_of_a_file_skipped_whole(history, skipped):  # ZB3
+    repo, base = history
+    head = commit(repo, {"tests/test_a.py": f"import pytest\n\n{skipped}\n\n\n{BEFORE}"})
+    done = tool("check_tests.py", base, head, cwd=repo)
+    assert (done.returncode, done.stdout.splitlines()) == (1, ["tests: 3 before, 3 after"] + [
+        f"new skip: tests/test_a.py::test_{name}" for name in ("gone", "kept", "marked")])
+
+
+ONCE = '''import os
+import signal
+from pathlib import Path
+
+
+def once(when):
+    """Ends this pytest from outside, the first time alone that `when` holds."""
+    mark = Path({mark!r})
+    if when and not mark.exists():
+        mark.write_text("")
+        os.kill(os.getpid(), signal.SIGKILL)
+'''
+EVEN = "from pkg import double\n\n\ndef test_even():\n    assert double(2) % 2 == 0\n"  # the one case that the defect lets by
+ENDED = "from once import once\nfrom pkg import double\n\n\ndef test_double(request):\n    once({when})\n    assert double(2) == 4\n"
+OUTSIDE = "from once import once\nfrom pkg import double\n\n\ndef test_outside():\n    once(double(2) != 4)\n"
+STOPPED = "import pytest\n\nfrom pkg import double\n\n\ndef test_stopped():\n    if double(2) != 4:\n        pytest.exit('x', returncode=3)\n"
+
+
+def doubled(folder, tests, *listed):
+    """A project of one function, with these test files and a list of mutants, each (its id, its case), all of the same defect."""
+    subprocess.run([*GIT, "init", "-q", str(folder)], check=True)
+    files = {"pkg.py": "def double(x):\n    return x * 2\n", "once.py": ONCE.format(mark=str(folder.parent / "once")), **tests}
+    for name, text in files.items():
+        (folder / name).write_text(text)
+    (folder / "mutants.json").write_text(json.dumps(
+        [{"id": i, "kills": k, "file": "pkg.py", "old": "x * 2", "new": "x * 3"} for i, k in listed]))
+    return folder
+
+
+def judged(folder, python=sys.executable):
+    done = subprocess.run([str(python), str(ROOT / "tools" / "mutants.py"), "--root", str(folder), "--list", str(folder / "mutants.json")],
+                          capture_output=True, text=True)
+    return done.returncode, done.stdout.splitlines()
+
+
+def test_a_suite_ended_from_outside_is_asked_again(tmp_path):  # MD1
+    folder = doubled(tmp_path / "p", {"test_a.py": EVEN, "test_b.py": ENDED.format(when=False), "test_c.py": OUTSIDE}, ("m", "test_a.py::test_even"))
+    assert judged(folder) == (1, ["m: killed by another case; at first: error (the suite exited -9)", "mutants: 1; killed by their case: 0"])
+
+
+def test_a_suite_that_stops_is_an_error_never_a_survivor(tmp_path):  # MD2
+    folder = doubled(tmp_path / "p", {"test_a.py": EVEN, "test_c.py": STOPPED}, ("m", "test_a.py::test_even"))
+    assert judged(folder) == (1, ["m: error (the suite exited 3)", "mutants: 1; killed by their case: 0"])
+
+
+def test_a_case_ended_from_outside_is_asked_again(tmp_path):  # MD3
+    folder = doubled(tmp_path / "p", {"test_a.py": ENDED.format(when="double(2) != 4")}, ("m", "test_a.py::test_double"))
+    assert judged(folder) == (0, ["m: killed; at first: error (its case exited -9)", "mutants: 1; killed by their case: 1"])
+
+
+def test_an_unmutated_run_that_fell_is_not_kept(tmp_path):  # MD4: ended where the case runs alone and unmutated, never in the first check
+    folder = doubled(tmp_path / "p", {"test_a.py": ENDED.format(when="double(2) == 4 and len(request.session.items) == 1"), "test_b.py": EVEN},
+                     ("one", "test_a.py::test_double"), ("two", "test_a.py::test_double"))
+    assert judged(folder) == (0, ["one: killed; at first: error (its case fails unmutated, alone)", "two: killed",
+                                  "mutants: 2; killed by their case: 2"])
+
+
+def test_a_step_of_the_tool_s_own_that_fails_judges_nothing_and_goes_on(tmp_path, monkeypatch, capsys):  # MD5, in process
+    folder = doubled(tmp_path / "p", {"test_a.py": ENDED.format(when=False)}, ("one", "test_a.py::test_double"), ("two", "test_a.py::test_double"))
+    real = mutants.mutated_copy
+
+    def refused(root, mutant, copy):
+        if mutant["id"] == "one":
+            raise OSError(28, "no space left")
+        return real(root, mutant, copy)
+    monkeypatch.setattr(mutants, "mutated_copy", refused)
+    code = caught((OSError,), lambda: mutants.main(["--root", str(folder), "--list", str(folder / "mutants.json")]))
+    assert (code, capsys.readouterr().out.splitlines()) == (1, ["one: not judged (OSError)", "two: killed", "mutants: 2; killed by their case: 1"])
+
+
+def test_a_python_with_no_pytest_is_said(tmp_path):  # MD6
+    folder = doubled(tmp_path / "p", {"test_a.py": EVEN}, ("m", "test_a.py::test_even"))
+    assert judged(folder, make_venv(tmp_path / "venv")) == (1, ["this Python has no pytest: no mutant can be judged"])
+
+
+def test_the_shared_copy_s_mutant_dies_and_leaves_nothing(child_project, tmp_path_factory):  # MD7: M1's case under the mutant that it kills
+    mutant = next(m for m in json.loads((ROOT / "tools" / "mutants.json").read_text()) if m["id"] == "mutants-shared-copy")
+    planted, machine = tmp_path_factory.mktemp("planted"), tmp_path_factory.mktemp("machine")
+    shutil.copytree(ROOT / "tools", planted / "tools", ignore=shutil.ignore_patterns("__pycache__"))
+    text = (planted / mutant["file"]).read_text()
+    (planted / mutant["file"]).write_text(text.replace(mutant["old"], mutant["new"]))
+    done = subprocess.run([sys.executable, str(planted / mutant["file"]), "--root", str(child_project), "--list",
+                           str(child_project / "mutants.json")], env={**os.environ, "TMPDIR": str(machine)}, capture_output=True, text=True)
+    assert (text.count(mutant["old"]), done.stdout == "six: killed\nten: killed\nmutants: 2; killed by their case: 2\n",
+            sorted(path.name for path in machine.iterdir())) == (1, False, [])
+
+
+def test_none_check_reads_no_switch_of_the_machine(checked, monkeypatch):  # NE1
+    with (checked / "test_pkg.py").open("a") as handle:
+        handle.write("\n\ndef test_runs():\n    double(2)\n")
+    monkeypatch.setenv("PYTEST_ADDOPTS", "-x")
+    done = none_check(checked, "pkg.py")
+    assert (done.returncode, done.stdout.splitlines()) == (1, [
+        "functions rewritten: 1; tests run: 2; tests still passing: 1", "test_pkg.py::test_runs"])
+
+
+def test_none_check_fails_when_pytest_stops_midway(checked):  # NE2
+    (checked / "test_stops.py").write_text("def test_stops():\n    raise KeyboardInterrupt\n")
+    done = none_check(checked, "pkg.py")
+    assert (done.returncode, done.stdout) == (1, "the suite did not reach its end, pytest's exit 2: nothing to check is a failure\n")

@@ -105,3 +105,18 @@ class Marks:
         with open(self.path, "a"):
             pass
         return []
+
+
+def ended():
+    raise SystemExit(1)
+
+
+class Unborn:
+    """A detector that no child can receive: its unpickling, in the child alone, ends it before it is ready (P11's MP12)."""
+    type = "unborn"
+
+    def __call__(self, text, *_):
+        return [Hit(0, 1, self.type)]
+
+    def __reduce__(self):
+        return ended, ()

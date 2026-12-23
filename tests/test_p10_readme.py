@@ -3,10 +3,15 @@ against it (P10's expectation, A; decisions 80, 81, 101, 113, 134 and 136). RM1 
 records; the other cases build roots of their own, a fabricated record for each block they read. The tool is reached at the
 call, by `caught`, so that the red is an assertion's (decision 86); every value is a count or a name, never a planted value.
 """
+import hashlib
 import importlib
+import json
 import re
+import subprocess
 import sys
 from pathlib import Path
+
+import pytest
 
 from caught import caught
 
@@ -459,3 +464,118 @@ def test_a_review_s_unknown_severity_is_refused(tmp_path):  # RM23d (decision 14
     rounds_root(tmp_path, '{"findings": [{"severity": "maybe"}]}')
     found = call("generated", tmp_path, "rounds") if known("rounds") else "no rounds block"
     assert found == "SourceError: rounds: docs/method/P2/review.json: a severity not known: maybe"
+
+
+def test_a_block_to_print_is_one_the_tool_knows(capsys):  # NE5 (the expectation of P11, D)
+    code = caught((SystemExit, KeyError), lambda: tool().main(["--print", "nonesuch"]))
+    assert (code, "nonesuch" in capsys.readouterr().err) == ("SystemExit: 2", True)
+
+
+def test_the_judged_review_cases_are_summed_once(tmp_path):  # RC2 (the expectation of P11, G): a record that holds RC1's line
+    judged = PLANTED.replace("kit, planted cpf", "kit, planted review content, without_word: 3 of 3 as expected\nkit, planted cpf")
+    outputs(tmp_path, "P10", [("gitleaks-plain-p10.out", judged)])
+    assert "ships: 2 of 2 as expected; its 3 review cases, " in call("generated", tmp_path, "planted")
+
+
+# The numbers and the kit they were measured on (the expectation of P11, E)
+
+RECORD = "evaluation/measured.sha256"
+KIT = "the kit: sha256 {} (src/privacy_kit/, the runner and the reader)"
+
+
+def files_digest(root, names):
+    """The sha256 of what `shasum -a 256` prints for these files, by the test's own hand."""
+    text = "".join(f"{hashlib.sha256((root / name).read_bytes()).hexdigest()}  {name}\n" for name in sorted(names))
+    return text, hashlib.sha256(text.encode()).hexdigest()
+
+
+def kit_root(root, version, changes=()):
+    """A root of the test's own: a kit of two files, the runner and the reader, recorded as 1.0.0's; then its version changed to this one, and
+    each of these files written, or taken away where its text is None."""
+    files = {"src/privacy_kit/__init__.py": '__version__ = "1.0.0"\n', "src/privacy_kit/rules.py": "RULES = 1\n",
+             "evaluation/runner.py": "r\n", "evaluation/reader.py": "d\n"}
+    for name, text in files.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).write_text(text)
+    (root / RECORD).write_text(files_digest(root, files)[0])
+    for name, text in {"src/privacy_kit/__init__.py": f'__version__ = "{version}"\n', **dict(changes)}.items():
+        (root / name).parent.mkdir(parents=True, exist_ok=True)
+        (root / name).unlink() if text is None else (root / name).write_text(text)
+    return root
+
+
+def said(root, capsys, start):
+    """The tool's own run on this root: its lines that start so, its exit beside each run apart."""
+    code = caught(errors, lambda: tool().main(["--root", str(root)]))
+    return code, [line for line in capsys.readouterr().out.splitlines() if line.startswith(f"readme: {start}")]
+
+
+@pytest.mark.parametrize("change", [("src/privacy_kit/rules.py", "RULES = 2\n"), ("src/privacy_kit/sub/more.py", "MORE = 1\n"),
+                                    ("src/privacy_kit/rules.py", None)], ids=["changed", "more", "less"])
+def test_a_version_with_the_numbers_of_another_kit_is_refused(tmp_path, capsys, change):  # VS1
+    assert said(kit_root(tmp_path, "1.1.0", [change]), capsys, "measured") == (1, ["readme: measured: 1 file differs from the kit measured"])
+
+
+def test_a_version_in_development_and_a_version_s_own_line_pass(tmp_path, capsys):  # VS2
+    changed = kit_root(tmp_path / "dev", "1.1.0.dev0", [("src/privacy_kit/rules.py", "RULES = 2\n")])
+    assert [said(root, capsys, "measured")[1] for root in (changed, kit_root(tmp_path / "new", "1.1.0"))] == [[], []]
+
+
+def test_a_readme_that_installs_another_version_is_refused(tmp_path, capsys):  # VS3
+    fence, pages = "`" * 3, []
+    for tag in ("v1.0.0", "v1.1.0"):
+        root = kit_root(tmp_path / tag, "1.1.0")
+        (root / "README.md").write_text(f"<!-- the clean clone runs this block -->\n{fence}sh\ngit clone --branch {tag} <repository-url> privacy-kit\n"
+                                        f"~/x/bin/kit status\n{fence}\n")
+        pages.append(said(root, capsys, "try")[1])
+    assert pages == [["readme: try: the first command does not install v1.1.0"], []]
+
+
+@pytest.mark.parametrize("name, one, two", [("corpus", "corpus-measure-p10.out", "corpus-secrets-p10.out"),
+                                            ("measured", "gitleaks-plain-p10.out", "corpus-measure-p10.out")], ids=["corpus", "measured"])
+def test_the_outputs_of_two_kits_are_never_joined(tmp_path, name, one, two):  # VS4
+    first, other = "c" * 64, "e" * 64
+    bodies = {"gitleaks-plain-p10.out": PLANTED.replace("0123", first), "harness-sha-p10.out": f"the harness: {'d' * 64} 20",
+              "corpus-measure-p10.out": MEASURE.replace("0123", first), "corpus-secrets-p10.out": SECRETS.replace("0123", first)}
+    outputs(tmp_path, "P9", [("freeze-sha-p9-last.out", FREEZE.format(kit="a" * 64, harness="b" * 64))])
+    got = []
+    for body in (bodies, {**bodies, two: bodies[two].replace(first, other)}):
+        outputs(tmp_path, "P10", list(body.items()))
+        got.append(call("generated", tmp_path, name))
+    assert (got[0].startswith("SourceError"), got[1]) == (False, f"SourceError: {name}: P10's {one} and {two}: measured on two kits")
+
+
+def test_the_reasons_are_counted_over_their_table_s_total(tmp_path):  # VS5
+    got = []
+    for read in (3, 4):
+        outputs(tmp_path, "P10", [("gitleaks-plain-p10.out", PLANTED),
+                                  ("gitleaks-why-p10.out", f"token: must-block cases gitleaks read {read}; caught 2\n{WHY}")])
+        got.append(call("generated", tmp_path, "planted-why"))
+    assert (got[0].startswith("Why gitleaks"), got[1]) == (
+        True, "SourceError: planted-why: P10's gitleaks-why-p10.out: token 2 of 4, its table's 2 of 3")
+
+
+def test_a_new_version_s_outputs_name_the_kit_of_the_record(tmp_path):  # VS6: the times, the mutants and the false alarms
+    root = kit_root(tmp_path, "1.1.0")
+    right, got = hashlib.sha256((root / RECORD).read_bytes()).hexdigest(), []
+    for line in ("", KIT.format("0" * 64) + "\n", KIT.format(right) + "\n"):
+        outputs(root, "P9", [("timing-pin-p9.out", line + TIMING), ("whole-list-p9-freeze-last.out", line + WHOLE)])
+        outputs(root, "P10", [("machine-p10.out", "the machine: a model"), ("false-alarms-p10.out", line + "bare-id: 8.4% of 100,000 ids, seed 1")])
+        got.append([call("generated", root, "times"), call("generated", root, "mutants"), call("number", root, "rate-bare-id")])
+    who = ("times: P9's timing-pin-p9.out", "mutants: P9's whole-list-p9-freeze-last.out", "number rate-bare-id: P10's false-alarms-p10.out")
+    assert (got[:2], [text.startswith("SourceError") for text in got[2]]) == (
+        [[f"SourceError: {name}: it names no kit" for name in who], [f"SourceError: {name}: it names another kit than the record's" for name in who]],
+        [False] * 3)
+
+
+def test_the_tools_that_measure_name_their_kit(tmp_path):  # VS7: by their first line; the timing's before a flag it refuses, so that no measure runs
+    names = [path.relative_to(ROOT).as_posix() for path in (ROOT / "src" / "privacy_kit").rglob("*.py")]
+    own = KIT.format(files_digest(ROOT, [*names, "evaluation/runner.py", "evaluation/reader.py"])[1])
+    small = kit_root(tmp_path, "1.0.0")
+    (small / "tools").mkdir()
+    (small / "tools" / "mutants.json").write_text(json.dumps([{"id": "m", "kills": "test_a.py::test_a", "file": "evaluation/runner.py", "old": "r", "new": "x"}]))
+    (small / "test_a.py").write_text("def test_a():\n    assert open('evaluation/runner.py').read() == 'r\\n'\n")
+    subprocess.run(["git", "init", "-q", str(small)], check=True)
+    firsts = [subprocess.run([sys.executable, str(ROOT / "tools" / name), *args], capture_output=True, text=True).stdout.split("\n")[0]
+              for name, args in (("timing.py", ["--nonesuch"]), ("false_alarms.py", ["--sample", "9"]), ("mutants.py", ["--root", str(small)]))]
+    assert firsts == [own, own, KIT.format(hashlib.sha256((small / RECORD).read_bytes()).hexdigest())]
