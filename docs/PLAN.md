@@ -29,7 +29,7 @@ The baseline is gitleaks, on the same sets. What the kit adds is the Brazilian p
 
 ### 2.2 The rules, type by type (decision 10)
 
-Each rule reads the content, the commit message and the file paths; 2.6 says which mode reads what. "Bare" digits have no digit right before or after them.
+Each rule reads the content, the commit message and the file paths; 2.6 says which mode reads what. "Bare" digits have no digit, no letter and no `_` right before or after them, nor a decimal point with a digit beyond it (decision 56).
 
 **The secrets** (step P4):
 
@@ -187,7 +187,7 @@ The layout: `src/privacy_kit/` (the kit), `tests/`, `evaluation/` (the generator
 - Each example is written so that the gate passes it: a wrong check digit, a reserved domain, a DDD outside the list, `/home/<user>`, `<password>` or `changeme`; a migration name and equal digits pass.
 - "How it was made" tells why the earlier attempt's reserve was archived (4.2).
 - A claim about a third party (the MEI, the regulator's lists, GitHub's layers) is checked at its source before it goes in.
-- *Note of 2026-12-23, no time typed (decisions 154 to 156):* the README holds at most 1,200 visible words; the measure, the process, how each command is used, the choices and the two lists live whole on the pages of `docs/` it links; and its top says what v1.0.0 lets through with no alarm.
+- *Note of 2026-12-23, no time typed (decisions 154 to 157):* the README holds about 1,200 visible words, a ruler that a needed sentence may take to about 1,300; the measure, the process, how each command is used, the choices and the two lists live whole on the pages of `docs/` it links; and its top says what v1.0.0 lets through with no alarm.
 
 ## 3. The steps (decision 24)
 

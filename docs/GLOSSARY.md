@@ -71,7 +71,7 @@
 | trap file | a file built to stall the search; it has to end in review within 5 s | ReDoS file |
 | baseline scanner | gitleaks, the open-source secret scanner the kit is measured against, on the same sets | competitor |
 | private terms list | the owner's terms that must never reach a repository, read from a file outside every repository, matched as a substring ignoring case and accents | blocklist |
-| blind reserve | the evaluation cases and their generator, written before any code by an agent that never sees the code, frozen by sha256, kept outside the repository and run once | reserve 2 (the interview's working name), test set, holdout |
+| blind reserve | the evaluation cases and their generator, written before any code by an agent that never sees the code, frozen by sha256, kept outside the repository until its one run, and in [reserve/](../reserve/) since | reserve 2 (the interview's working name), test set, holdout |
 | earlier reserve | the reserve of the attempt of 2026-11-17, archived there, unread and uncopied | reserve 1 |
 | divergence | a case of the blind reserve where the kit's outcome differs from the expected result; the owner writes its reason | failure, miss |
 | after seeing the reserve | the mark on any run of the blind reserve made after its divergences were looked at | rerun |

@@ -2180,5 +2180,11 @@
  {"id": "drawing-limit-typed", "kills": "tests/test_p10b_architecture.py::test_the_time_limit_is_read", "file": "tools/architecture.py",
   "old": "f\"killed when a search passes {limit:g} s\"", "new": "\"killed when a search passes 2 s\""},
  {"id": "drawing-ci-any", "kills": "tests/test_p10b_architecture.py::test_a_ci_with_the_private_terms_is_refused", "file": "tools/architecture.py",
-  "old": "    if [line for line in lines if re.fullmatch(r\"kit( --[a-z-]+)* repository\", line)] != [\"kit --no-private-terms repository\"]:\n", "new": "    if not [line for line in lines if re.fullmatch(r\"kit( --[a-z-]+)* repository\", line)]:\n"}
+  "old": "    if [line for line in lines if re.fullmatch(r\"kit( --[a-z-]+)* repository\", line)] != [\"kit --no-private-terms repository\"]:\n", "new": "    if not [line for line in lines if re.fullmatch(r\"kit( --[a-z-]+)* repository\", line)]:\n"},
+ {"id": "near-misses-caught-alone", "kills": "tests/test_p10b_pages.py::test_the_near_misses_that_must_block", "file": "tools/readme.py",
+  "old": "gitleaks read {caught + missed} of them", "new": "gitleaks read {caught} of them"},
+ {"id": "near-misses-every-type", "kills": "tests/test_p10b_pages.py::test_the_near_misses_that_must_block", "file": "tools/readme.py",
+  "old": " if rule in SECRETS and \"near miss\" in kinds]", "new": " if \"near miss\" in kinds]"},
+ {"id": "longer-ids-first-alone", "kills": "tests/test_p10b_pages.py::test_the_numbers_read_from_a_step_s_outputs", "file": "tools/readme.py",
+  "old": " for size, n, share in longer),", "new": " for size, n, share in longer[:1]),"}
 ]

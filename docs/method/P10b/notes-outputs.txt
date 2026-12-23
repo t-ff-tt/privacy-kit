@@ -1,6 +1,6 @@
 # P10b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 04:50:00 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 04:55:47 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-guide-rehearsal-p10b.out: P10b's first session's opening: the session checks' one changed line, the guide's, now compared with the revision AGENTS.md cites, on a known yes and a known no; STATUS
 
@@ -490,3 +490,45 @@ ok: an id of 14 digits, read as cnpj_numeric: exit 1; with its exception, 0
 steps 3; not as expected 0
 exit 0
 Wed Dec 23 04:45:21 -03 2026
+
+## 23. moved-check-p10b-2.out: P10b, the proof of the move, after the corrections of the owner's second audit: the 285 lines with text of the README of a7abc7c, 0 not found, 14 changed by the expectation's exceptions, the 7 of its amendment among them; decision 157
+
+Wed Dec 23 04:51:51 -03 2026
+README.md: 28 lines
+docs/how-it-was-measured.md: 107 lines
+docs/usage.md: 13 lines
+docs/not-caught.md: 34 lines
+docs/false-alarms.md: 2 lines
+docs/ARCHITECTURE.md: 8 lines
+docs/STATUS.md: 1 lines
+docs/how-it-was-made.md: 81 lines
+lines with text 285; with no destination 0; rewritten 5; a list's heading or marks, now its page's title 6; changed by the exceptions 14; not found 0
+exit 0
+Wed Dec 23 04:51:51 -03 2026
+
+## 24. moved-rehearsal-p10b-3.out: P10b, that proof's rehearsal, with one round more: a line that the audit corrects, left as it was, fails too; 7 rounds, 0 wrong
+
+Wed Dec 23 04:51:51 -03 2026
+ok: yes: the pages as they are: exit 0, expected 0
+ok: no: a limit deleted: exit 1, expected 1
+ok: no: a word changed: exit 1, expected 1
+ok: no: two lines swapped: exit 1, expected 1
+ok: no: an address to another file: exit 1, expected 1
+ok: no: a line the audit corrects, left as it was: exit 1, expected 1
+ok: no: a page that is gone: exit 1, expected 1
+rehearsal: 7 rounds, wrong 0
+exit 0
+Wed Dec 23 04:51:51 -03 2026
+
+## 25. words-green2-p10b.out: P10b, after the corrections: the visible words of the README, 1,267, within the about 1,300 of the owner's change, and of each page it links; decision 154, its note
+
+Wed Dec 23 04:51:51 -03 2026
+README.md: 1,267 visible words
+docs/usage.md: 635 visible words
+docs/not-caught.md: 1,824 visible words
+docs/false-alarms.md: 1,024 visible words
+docs/how-it-was-measured.md: 2,225 visible words
+docs/how-it-was-made.md: 1,332 visible words
+docs/ARCHITECTURE.md: 382 visible words
+exit 0
+Wed Dec 23 04:51:52 -03 2026

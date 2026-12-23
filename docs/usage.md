@@ -8,11 +8,15 @@
 13 commands, on a machine with Git and Python 3.13 or newer; on every push, the CI's `tools/clean_clone.py` runs each as written but the first, which clones the checkout itself, with no tag, then commits a token built at run time, which the kit must refuse.
 <!-- end: try -->
 
-The kit lives in a virtual environment outside your repositories, and `kit install` writes the three hooks to run it; it never writes over a hook nor under a `core.hooksPath`. The identities list comes before the first commit, with your own name and e-mail, and the kit reads it from the index: the first commit holds it, and already goes through the hooks. `kit status` says whether the three hooks are the kit's and would run.
+The kit lives in a virtual environment outside your repositories, and `kit install` writes the three hooks to run it; it never writes over a hook nor under a `core.hooksPath`. The identities list comes before the first commit, with your own name and e-mail, and the kit reads it from the index: the first commit holds it, and already goes through the hooks. A line that Git would write otherwise, as a name that ends in a comma, is refused, exit 4, and named by its number (decision 85). `kit status` says whether the three hooks are the kit's and would run.
 
 Then commit as usual. A commit holding a secret or a personal datum stops, and the kit names the place and the type, never the value: for a content, the file and the line. The README shows one: a file holding a planted token, committed in a home with no private terms list.
 
 The commit exits 1. Before you publish, `kit repository` reads the whole history, every branch and tag.
+
+Past a thousand commits, run `git fetch` before the first push of a new branch or tag: the kit leaves out only what the destination has and your clone knows, and otherwise reads the whole history, other people's commits included (decision 76).
+
+The private terms cost in proportion to their list: with 500 terms, a file of 1 MiB comes near the 2 s limit, and past it the file goes to review (decision 69; [P10b's outputs](method/P10b/notes-outputs.txt), 18).
 
 ## What it blocks
 
@@ -24,4 +28,4 @@ The commit exits 1. Before you publish, `kit repository` reads the whole history
 
 ## The exit codes
 
-The exit codes: 0, clean; 1, blocked; 2, a usage error; 3, review (a file too big, binary or unreadable); 4, a configuration error. A finding wins over review. The data a test writes on purpose invalid passes: a wrong check digit, a reserved domain such as `example.com`, an area code outside the kit's list.
+The exit codes: 0, clean; 1, blocked; 2, a usage error; 3, review (a file too big, binary or unreadable; a search past 2 s; a private terms list that is empty, unreadable, or required and missing; a trailer the kit cannot place; a pushed ref that names no commit); 4, a configuration error. A finding wins over review. The data a test writes on purpose invalid passes: a wrong check digit, a reserved domain such as `example.com`, an area code outside the kit's list.
