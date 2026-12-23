@@ -1,6 +1,6 @@
 # P10b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 03:41:06 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 04:10:54 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-guide-rehearsal-p10b.out: P10b's first session's opening: the session checks' one changed line, the guide's, now compared with the revision AGENTS.md cites, on a known yes and a known no; STATUS
 
@@ -306,3 +306,60 @@ the context now: 500,606 of 1,000,000 (50.1%)
 P10's second session grew 453,579 from its opening's commit to its end; the same from this one's: 851,498 (85%)
 exit 0
 Wed Dec 23 03:29:14 -03 2026
+
+## 13. ways-out-p10b.out: P10b, for the two lists: the way out of each shape stopped by mistake, run on v1.0.0 by this repository's pinned kit, the exception's sha256 taken by the very command the list gives: 6 of 6 stop and then pass, 2 more pass written otherwise; and a partial clone, whose 5 missing contents Git itself fetches for `kit repository`; docs/false-alarms.md, docs/not-caught.md
+
+Wed Dec 23 04:10:19 -03 2026
+ok: an unquoted read with a space: exit 1; with its exception, 0
+ok: a retina image's name: exit 1; with its exception, 0
+ok: a package's archive: exit 1; with its exception, 0
+ok: a systemd unit's instance: exit 1; with its exception, 0
+ok: a URL built from fields: exit 1; with its exception, 0
+ok: a class that starts with sk-: exit 1; with its exception, 0
+ok: the read between quotes: exit 0, with no exception
+ok: the URL with its host a field too: exit 0, with no exception
+ok: a partial clone: contents lacking 5; `kit repository` exit 0; lacking after it 0
+steps 9; not as expected 0
+exit 0
+Wed Dec 23 04:10:24 -03 2026
+
+## 14. moved-check-p10b.out: P10b, the proof of the move: each of the 285 lines with text of the README of a7abc7c in its page, whole and in order, but for the expectation's exceptions; 0 not found; P10b's expectation
+
+Wed Dec 23 04:10:19 -03 2026
+README.md: 28 lines
+docs/how-it-was-measured.md: 107 lines
+docs/usage.md: 13 lines
+docs/not-caught.md: 34 lines
+docs/false-alarms.md: 2 lines
+docs/ARCHITECTURE.md: 8 lines
+docs/STATUS.md: 1 lines
+docs/how-it-was-made.md: 81 lines
+lines with text 285; with no destination 0; rewritten 5; a list's heading or marks, now its page's title 6; changed by the exceptions 7; not found 0
+exit 0
+Wed Dec 23 04:10:19 -03 2026
+
+## 15. moved-rehearsal-p10b.out: P10b, that proof's rehearsal: the pages as they are pass, and a limit deleted, a word changed, two lines swapped, an address to another file and a page gone each fail, by the line's number
+
+Wed Dec 23 04:10:19 -03 2026
+ok: yes: the pages as they are: exit 0, expected 0
+ok: no: a limit deleted: exit 1, expected 1
+ok: no: a word changed: exit 1, expected 1
+ok: no: two lines swapped: exit 1, expected 1
+ok: no: an address to another file: exit 1, expected 1
+ok: no: a page that is gone: exit 1, expected 1
+rehearsal: 6 rounds, wrong 0
+exit 0
+Wed Dec 23 04:10:19 -03 2026
+
+## 16. words-green-p10b.out: P10b, at the green: the visible words of the README, 1,199 within 1,200, and of each page it links; decision 154
+
+Wed Dec 23 04:10:19 -03 2026
+README.md: 1,199 visible words
+docs/usage.md: 501 visible words
+docs/how-it-was-measured.md: 1,969 visible words
+docs/how-it-was-made.md: 1,282 visible words
+docs/ARCHITECTURE.md: 382 visible words
+docs/not-caught.md: 1,623 visible words
+docs/false-alarms.md: 882 visible words
+exit 0
+Wed Dec 23 04:10:19 -03 2026

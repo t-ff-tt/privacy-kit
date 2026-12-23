@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MARK = "<!-- the clean clone runs this block -->"
-PLACEHOLDER = "<this repository's URL>"
+PLACEHOLDER = "<repository-url>"  # no apostrophe, so that the block pastes into a shell (decision 137, its note)
 FENCE = "`" * 3
 PLANTED = "planted.txt"
 KEPT = ("PATH", "LANG", "LC_ALL", "TMPDIR", "PIP_NO_INDEX", "PIP_FIND_LINKS")  # the run's environment, by an allow-list

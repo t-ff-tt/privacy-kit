@@ -1,0 +1,34 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 322,
+   "excerpt": "steps 9; not as expected 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 321,
+   "excerpt": "ok: a partial clone: contents lacking 5; `kit repository` exit 0; lacking after it 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 337,
+   "excerpt": "lines with text 285; with no destination 0; rewritten 5; a list's heading or marks, now its page's title 6; changed by the exceptions 7; not found 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 350,
+   "excerpt": "rehearsal: 6 rounds, wrong 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 357,
+   "excerpt": "README.md: 1,199 visible words"
+  }
+ ]
+}

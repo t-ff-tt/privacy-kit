@@ -3,7 +3,7 @@ number inside the README's prose stands between two marks and is computed from i
 expectation; decision 154). PG1 reads this repository's own pages; the other cases build roots of their own, with the records
 test_p10_readme.py fabricates. The tool is reached at the call, by `call` (decision 86); every value is a count or a name."""
 from caught import caught
-from test_p10_readme import RESULT, ROOT, SECRETS, TIMING, WHOLE, block, call, errors, outputs, readme, refusals_root, tool
+from test_p10_readme import RESULT, ROOT, SECRETS, TIMING, WHOLE, block, call, errors, known, outputs, readme, refusals_root, tool
 
 MADE = "docs/how-it-was-made.md"
 MORE = "\nthe secrets' must-block cases gitleaks read, beta: read 3; the kit 3; gitleaks 0; both together 3"
@@ -118,3 +118,9 @@ def test_the_run_s_the_times_and_the_corpus_s_numbers(tmp_path):  # FN8
              "time-ten-thousand-commits", "machine", "corpus-files", "corpus-passwords", "corpus-passwords-in-tests")
     assert [call("number", tmp_path, name) for name in names] == [
         "7 of 7", "5", "5", "1", "0.46 s", "6.4 s", "42 s", "7 minutes", "a fabricated model", "1,500", "30", "20"]
+
+
+def test_the_table_of_the_secrets_by_type(tmp_path):  # SB1
+    outputs(tmp_path, "P9", [("run-1-result.out", RESULT.replace("gitleaks read, alpha", "gitleaks read, url_credentials"))])
+    text = call("generated", tmp_path, "secrets") if known("secrets") else "no secrets block"
+    assert text.splitlines()[2:] == ["| URLs with credentials | 2 | 2 | 1 | 2 |"]

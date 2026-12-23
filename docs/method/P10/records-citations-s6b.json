@@ -452,8 +452,8 @@
   },
   {
    "type": "repository",
-   "file": "README.md",
-   "line": 76,
+   "file": "docs/not-caught.md",
+   "line": 15,
    "excerpt": "A `core.hooksPath` set for one linked worktree alone (`extensions.worktreeConfig`)"
   },
   {

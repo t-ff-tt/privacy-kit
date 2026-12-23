@@ -1,6 +1,6 @@
 # What the kit does not catch
 
-*The one list of what the kit does not catch, which the README's section of the same name shows whole: `tools/readme.py` generates that section from this file's items, and the suite checks that the two are equal (P10's expectation, C; decision 18; PLAN.md, 6, which names this file as the list's one place). Each item is one line, with its source in the repository; a step that finds one more adds it here.*
+*The one list of what the kit does not catch (decisions 18 and 154; PLAN.md, 6). The README shows five of its items, the shapes decision 155 puts at its top and the list's count, which `tools/readme.py` reads here. Each item is one line, with its source in the repository; a step that finds one more adds it here, and a step that fixes one takes it out. Each form of decision 155 was proved on v1.0.0 ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 9 and 13).*
 
 - The deliberate bypass: `--no-verify` given at the commit and at the push skips the hooks, while a commit made with it at the commit alone is still read at the push (decision 7; `tests/test_install.py`, PM2); a text in base64 or otherwise obfuscated; a secret split over several lines or strings (docs/PLAN.md, 2.1: the gate protects against a leak by carelessness).
 - A password written without quotes outside a configuration file or a shell script, as in a README or a commit message (decision 53).
@@ -19,7 +19,19 @@
 - In the scan mode, an absolute path through a linked folder: `kit scan` resolves the link, so the file is searched under the target's name, not the link's (P5's review, R-09).
 - In the branch with the context word, which the kit does not ship: a context word written with decomposed accents 39 or 40 characters before the value; a context word in the plural; a CSV cell between quotes with a line break inside (P5's review, R-11; decision 56).
 - A name and an address in free text, which have no reliable pattern.
-- The content of an image, a PDF or another binary: it goes to review, unread.
+- The content of an image, a PDF or another binary with a NUL byte: it goes to review, unread.
+- A PDF with no NUL byte, as one whose streams are in ASCII85: the kit takes it for text, finds nothing in its compressed content and calls it clean (decision 155).
+- A file that a clean filter rewrites on its way into Git, as Git LFS does: the kit reads the pointer that the index holds, never the file, and calls it clean (decision 155).
+- A password whose key, sign and quoted value do not stand right beside each other, or whose quotes are not plain: a type annotation, as in typed Python, TypeScript, Rust or Go, or an array's brackets in C; a prefix before the quotes, as `f`, `b`, `r` or C#'s `@`; triple quotes; JavaScript's backticks; parentheses; and the escaped quotes of JSON inside JSON or of a notebook's cell (decision 155).
+- A password whose value holds an escaped quote within its first 8 characters: the kit reads it up to that quote (decision 155).
+- A password whose key only starts the name, as `senha_banco` or `token_telegram`: the key has to end it (decision 155).
+- A password given another way than by `=` or `:` right after its key: a comparison, a call's argument, as PHP's `define`, a name and a value on two lines, as in Kubernetes, or an XML element (decision 155).
+- A password with no quotes in a file the kit does not take for configuration, as `prod.env`, a Dockerfile or a `.cfg`: it takes a name that starts with `.env`, `.ini`, `.yaml`, `.yml`, `.toml`, `.properties`, `.conf`, `.sh`, `.bash` and `.zsh`; and there the value ends at its first space, so a short first word lets the whole pass (decisions 53 and 155).
+- A token, a CPF, a CNPJ, a phone number or a home folder's path right after a written escape, `\n`, `\t`, `\r\n` or `%20`, as in JSON, a log or a link: the escape's last character counts as glued to the value. An e-mail address, a URL with credentials, a password assignment and a private key right after a written `\n` do block (decision 155).
+- An e-mail address right after a web address with no slash after its host and a comma, a semicolon or a vertical bar, as in a CSV whose site column comes before the e-mail's (decision 155).
+- GitHub's newest installation token: `ghs_`, an id, `_` and a JWT (decision 155).
+- A CPF or a CNPJ in part of its format, as nine digits, a hyphen and two, or a CNPJ with its slash and its hyphen alone (decision 155).
+- In a partial clone, made with `--filter=blob:none`, the old contents the kit reads are fetched by Git itself from the clone's remote: a use of the network that is not the kit's own and that it does not announce (decision 155).
 - Session records: the kit has no session extractor.
 - Windows: no test runs there.
 - The private terms in the CI, which does not have the owner's list.
@@ -35,3 +47,5 @@
 - A commit made in GitHub's web interface: none of the kit's hooks runs there, since they live in your clone (decision 7).
 - What GitHub's own layers catch is GitHub's, not the kit's, which neither relies on them nor measured them: on a public repository, secret scanning runs on its own and scans the whole history for hardcoded credentials, and push protection for users, on by default, stops a push of secrets to a public repository ([secret scanning](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning) and [push protection](https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection), GitHub's pages, read on 2026-12-02).
 - Changing a leaked key, or rewriting a history already published: the kit finds them, and neither changes nor rewrites.
+
+The blocking tests exercise each rule on its own cases, through `kit scan`, and the blocking at the commit and at the push with some of the types; the barrier stands at those two moments, and no guarantee is universal: what the hooks never see, or a datum no rule matches and that is not on your terms list, passes. The kit carries no guard for an agent's tool. This page is the list's one place.

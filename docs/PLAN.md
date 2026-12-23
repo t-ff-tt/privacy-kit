@@ -8,7 +8,7 @@ The decisions, with the why, are in [DECISIONS.md](DECISIONS.md), from decision 
 
 Whoever works with agents and publishes repositories decides, at each commit and each push, whether what leaves the machine is safe. The kit turns that decision into a rule that the code applies: it blocks what may be a secret or a personal datum, Brazilian documents included, before it reaches a repository.
 
-The numbers the README carries, each from a script and from one deterministic run, with the seed and the code's sha256 said (decision 14):
+The numbers the README carries, with the page it links for them, [how-it-was-measured.md](how-it-was-measured.md) (decision 154), each from a script and from one deterministic run, with the seed and the code's sha256 said (decision 14):
 - the blind reserve's count by type, from its single run, such as "9 of 10" (decision 16);
 - on the blind reserve's secrets, in the same single run, what the kit catches, what gitleaks catches, and both together: the README's main comparison; and the same on the planted set, said to be that of a set written by whoever wrote the rules (decision 15);
 - the false alarms on the synthetic clean set, where every trap that passes has to give 0;
@@ -187,6 +187,7 @@ The layout: `src/privacy_kit/` (the kit), `tests/`, `evaluation/` (the generator
 - Each example is written so that the gate passes it: a wrong check digit, a reserved domain, a DDD outside the list, `/home/<user>`, `<password>` or `changeme`; a migration name and equal digits pass.
 - "How it was made" tells why the earlier attempt's reserve was archived (4.2).
 - A claim about a third party (the MEI, the regulator's lists, GitHub's layers) is checked at its source before it goes in.
+- *Note of 2026-12-23, no time typed (decisions 154 to 156):* the README holds at most 1,200 visible words; the measure, the process, how each command is used, the choices and the two lists live whole on the pages of `docs/` it links; and its top says what v1.0.0 lets through with no alarm.
 
 ## 3. The steps (decision 24)
 
@@ -396,6 +397,8 @@ The reserve's agent returned 19 doubts, each a question about a rule, in words, 
 ## 6. What the kit does not catch (the README's list, as this plan leaves it; P10 checks it against the code; decision 18)
 
 *Note of 2026-12-02, no time typed (P10's expectation, C; the outside reading of P10's candidate README): the list's one place is [not-caught.md](not-caught.md), which the README shows whole and the suite checks against it; this section kept a list of its own until P10's second session, in Git's history, and holds none since, so that no second list drifts.*
+
+*Note of 2026-12-23, no time typed (decision 154): the README shows five of the list's items and its count, and links it.*
 
 ## 7. What lives outside the repository
 
