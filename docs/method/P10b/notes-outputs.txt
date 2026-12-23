@@ -1,6 +1,6 @@
 # P10b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; and 1 to 41 at the corrections those returns asked for, with the move's proof and its rehearsal once more and the visible words; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 05:53:22 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; and 1 to 41 at the corrections those returns asked for, with the move's proof and its rehearsal once more and the visible words; and 1 to 51 at the report's completion, with the drawing's parse, the acceptance on 06ace51, the counts and the cost; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 06:22:34 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-guide-rehearsal-p10b.out: P10b's first session's opening: the session checks' one changed line, the guide's, now compared with the revision AGENTS.md cites, on a known yes and a known no; STATUS
 
@@ -906,3 +906,205 @@ docs/ARCHITECTURE.md: 382 visible words
     327 ## The choices, and what was discarded
 exit 0
 Wed Dec 23 05:53:22 -03 2026
+
+## 42. drawing-parse-p10b-2.out: P10b, the README's drawing after its box on the lists changed: taken by Mermaid's own parser, 11.17.2, in the same sandbox, and two broken copies of it refused; P10b's report
+
+Wed Dec 23 05:57:01 -03 2026
+ok: the README's drawing: parsed as flowchart-v2
+ok: a copy with a quote left open (the known no): refused: Parse error on line 6:
+ok: a copy with a subgraph never closed (the known no): refused: Parse error on line 15:
+exit 0
+Wed Dec 23 05:57:02 -03 2026
+
+## 43. clean-clone-p10b-2.out: P10b's acceptance on 06ace51: the README's 13 commands from this checkout, in a throwaway home, each exit 0, the planted token refused, `kit status` 0; P10b's report
+
+Wed Dec 23 06:05:47 -03 2026
+clean_clone: commands: 13
+clean_clone: command 1: exit 0
+clean_clone: command 2: exit 0
+clean_clone: command 3: exit 0
+clean_clone: command 4: exit 0
+clean_clone: command 5: exit 0
+clean_clone: command 6: exit 0
+clean_clone: command 7: exit 0
+clean_clone: command 8: exit 0
+clean_clone: command 9: exit 0
+clean_clone: command 10: exit 0
+clean_clone: command 11: exit 0
+clean_clone: command 12: exit 0
+clean_clone: command 13: exit 0
+clean_clone: refused: yes, by token
+clean_clone: status: 0
+exit 0
+Wed Dec 23 06:05:56 -03 2026
+
+## 44. suite-green3-p10b.out: P10b's acceptance: the whole suite in five parts and the clock's tests alone, on the tree of 06ace51 but for one phrase of the checker's return and its record: 1,617 of 1,617, the tree still; P10b's report
+
+Wed Dec 23 05:56:44 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 456.60s (0:07:36); expected 275 s of tests
+  no failure
+part 2, 255 functions: exit 0; 427 passed in 345.85s (0:05:45); expected 247 s of tests
+  no failure
+part 3, 257 functions: exit 0; 345 passed in 345.84s (0:05:45); expected 247 s of tests
+  no failure
+part 4, 258 functions: exit 0; 462 passed in 335.24s (0:05:35); expected 247 s of tests
+  no failure
+part 5, 259 functions: exit 0; 379 passed in 349.86s (0:05:49); expected 247 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 1614 deselected in 5.45s
+the longest files: test_counts.py 457 s; test_timing.py 258 s; test_af_instrument.py 218 s; test_rules.py 173 s; test_af2_instrument.py 88 s; test_push.py 85 s; test_history.py 55 s; test_install.py 53 s
+the longest tests: test_counts_with_the_kit 455 s; test_timing_takes_a_dense_file 57 s; test_timing_times_a_hook_by_its_python 30 s; test_timing_fails_past_a_limit 29 s; test_timing_fails_a_program_that_is_not_the_kit 29 s; test_timing_fails_a_hook_that_fails 29 s; test_the_history_s_limit_is_a_limit 28 s; test_past_1000_commits_the_push_s_destination_is_asked 28 s
+passed 1617 of the 1617 collected; the tree still: yes (910fb04d40baec1c); 464 s
+exit 0
+Wed Dec 23 06:04:27 -03 2026
+
+## 45. none-check-p10b-2.out: P10b's acceptance on 06ace51: the None-check, 435 functions rewritten, 1,617 tests, 0 still passing; P10b's report
+
+Wed Dec 23 06:05:47 -03 2026
+functions rewritten: 435; tests run: 1617; tests still passing: 0
+exit 0
+Wed Dec 23 06:07:36 -03 2026
+
+## 46. untouched-p10b-3.out: P10b's acceptance on 06ace51: nothing the measures read has changed since v1.0.0; P10b's report
+
+Wed Dec 23 06:05:47 -03 2026
+ok: lines of the diff of src/, the runner and the reader against v1.0.0: 0
+ok: the tree's src/ and evaluation/ as committed: 0
+ok: the harness's sha256 the one P10 recorded: True
+ok: the measured kit's sha256 the one on the page: True
+ok: the freeze file's sha256: b4382247
+ok: v1.0.0 still on its commit: c058b4f
+at 06ace51; wrong 0
+exit 0
+Wed Dec 23 06:05:48 -03 2026
+
+## 47. acceptance-mutants-p10b-2.out: P10b's acceptance on 06ace51: every mutant of tools/readme.py, tools/architecture.py and tools/clean_clone.py by --reasons, after the whole suite unmutated; P10b's report
+
+Wed Dec 23 06:05:47 -03 2026
+the mutants of tools/readme.py, tools/architecture.py, tools/clean_clone.py: 66
+readme-check-always-passes: at an assertion of its own case
+readme-end-optional: at an assertion of its own case
+readme-twice-first: at an assertion of its own case
+readme-unknown-name-skipped: at an assertion of its own case
+readme-missing-required-passes: at an assertion of its own case
+readme-write-outside: at an assertion of its own case
+readme-missing-output-empty: at an assertion of its own case
+readme-output-twice-first: at an assertion of its own case
+readme-zero-forced: at an assertion of its own case
+readme-sum-unchecked: at an assertion of its own case
+readme-mutants-all-killed: at an assertion of its own case
+readme-per-file-undivided: at an assertion of its own case
+readme-refusals-all-hooks: at an assertion of its own case
+readme-untested-no-names: at an assertion of its own case
+readme-corpus-unscaled: at an assertion of its own case
+readme-about-unbounded: at an assertion of its own case
+readme-prints-source: at an assertion of its own case
+readme-try-uncounted: at an assertion of its own case
+readme-measured-old-only: at an assertion of its own case
+clean-clone-goes-on: at an assertion of its own case
+clean-clone-refusal-unchecked: at an assertion of its own case
+clean-clone-status-zero: at an assertion of its own case
+clean-clone-second-block: at an assertion of its own case
+clean-clone-placeholder-kept: at an assertion of its own case
+clean-clone-prints-value: at an assertion of its own case
+readme-times-five-rows: at an assertion of its own case
+readme-about-own-text: at an assertion of its own case
+readme-pyproject-unchecked: at an assertion of its own case
+readme-lead-pt-english: at an assertion of its own case
+readme-briefs-readme-counted: at an assertion of its own case
+readme-role-unknown-passes: at an assertion of its own case
+readme-findings-with-doubts: at an assertion of its own case
+readme-severity-unknown-passes: at an assertion of its own case
+readme-review-crossed-zero: at an assertion of its own case
+readme-review-other-branch: at an assertion of its own case
+readme-review-sum-unchecked: at an assertion of its own case
+pages-any-page: at an assertion of its own case
+pages-missing-passes: at an assertion of its own case
+pages-links-from-root: at an assertion of its own case
+pages-web-turned: at an assertion of its own case
+pages-write-readme-alone: at an assertion of its own case
+numbers-unchecked: at an assertion of its own case
+numbers-unknown-passes: at an assertion of its own case
+numbers-open-passes: at an assertion of its own case
+numbers-first-alone: at an assertion of its own case
+numbers-typed-pass: at an assertion of its own case
+numbers-version-refused: at an assertion of its own case
+numbers-any-decision: at an assertion of its own case
+numbers-some-killed: at an assertion of its own case
+numbers-estimate-unscaled: at an assertion of its own case
+secrets-both-dropped: at an assertion of its own case
+limits-one-less: at an assertion of its own case
+rates-line-missing-passes: at an assertion of its own case
+drawing-module-more: at an assertion of its own case
+drawing-module-less: at an assertion of its own case
+drawing-mode-guessed: at an assertion of its own case
+drawing-limit-typed: at an assertion of its own case
+drawing-ci-any: at an assertion of its own case
+near-misses-caught-alone: at an assertion of its own case
+near-misses-every-type: at an assertion of its own case
+longer-ids-first-alone: at an assertion of its own case
+numbers-decimal-passes: at an assertion of its own case
+pages-mark-unheld: at an assertion of its own case
+defects-counted-twice: at an assertion of its own case
+defects-of-any-list: at an assertion of its own case
+drawing-code-unseen: at an assertion of its own case
+mutants: 66; each at an assertion of its own case: 66
+
+mutants exit 0
+exit 0
+Wed Dec 23 06:22:20 -03 2026
+
+## 48. no-red-p10b-2.out: P10b's acceptance on 06ace51: the tests new or changed since 8f7a2fd with no red, each with a mutant that dies at its own assertion; P10b's report
+
+Wed Dec 23 06:05:47 -03 2026
+readme-prints-source: at an assertion of its own case
+numbers-version-refused: at an assertion of its own case
+mutants: 2; each at an assertion of its own case: 2
+no_red: 39 tests new or changed since the base; with no red: 2; with no mutant: 0
+exit 0
+Wed Dec 23 06:20:54 -03 2026
+
+## 49. check-tests-p10b-2.out: P10b's acceptance on 06ace51: the tests deleted or changed since 8f7a2fd; P10b's report
+
+Wed Dec 23 06:05:47 -03 2026
+tests: 1003 before, 1033 after
+changed: tests/test_p10_readme.py::test_a_problem_names_no_source_line (assertions 1 -> 1, lines 9 -> 8)
+changed: tests/test_p10_readme.py::test_the_false_alarms_with_their_rates (assertions 1 -> 1, lines 10 -> 12)
+changed: tests/test_p10_readme.py::test_the_lead_and_the_about_say_the_listed_shapes (assertions 1 -> 1, lines 6 -> 8)
+changed: tests/test_p10_readme.py::test_the_not_caught_list_drifting_from_its_file_is_named (assertions 1 -> 1, lines 5 -> 5)
+changed: tests/test_p10_readme.py::test_the_pyproject_s_description_is_the_lead_s (assertions 1 -> 1, lines 10 -> 10)
+changed: tests/test_p10_readme.py::test_the_readme_s_blocks_are_known_names (assertions 1 -> 1, lines 4 -> 6)
+changed: tests/test_p10_readme.py::test_the_refusals_by_what_caught_each (assertions 1 -> 1, lines 5 -> 5)
+changed: tests/test_p10_readme.py::test_the_summary_s_lead_lists_the_same_shapes (assertions 1 -> 1, lines 3 -> 3)
+exit 0
+Wed Dec 23 06:05:52 -03 2026
+
+## 50. counts-p10b.out: P10b, the numbers its report writes that no other output held (its checker's S-22), counted from 06ace51: the lines outside docs/ since 8f7a2fd, the blocks and the marked numbers, the mutants, the sentence table, the two lists, the About and the dated notes
+
+Wed Dec 23 06:21:11 -03 2026
+lines outside docs/ since 8f7a2fd: added 884, taken out 416, in 11 files: tools/readme.py 275; tests/test_p10b_pages.py 193; tools/architecture.py 131; tests/test_p10b_architecture.py 90; README.md 83; tools/mutants.json 63; tests/test_p10_readme.py 35; tests/test_p10_clean_clone.py 8; AGENTS.md 4; pyproject.toml 1; tools/clean_clone.py 1
+pages 5; generated blocks 19; marked numbers 29, of them on the README 20
+mutants: 1071 at 8f7a2fd, 1099 now: new 30, out 2, rewritten 2
+the sentence table: units 209, citations 484
+docs/not-caught.md: items 33 at a7abc7c, 49 now
+docs/false-alarms.md: items 2 at a7abc7c, 7 now
+the About: 347 characters of 350
+dated notes of 2026-12-23: by decision 153: 2, by decision 154: 32, by decision 157: 9, by decision 158: 1
+exit 0
+Wed Dec 23 06:21:11 -03 2026
+
+## 51. session-cost-p10b-3.out: P10b's cost up to its report's completion, by this session's transcripts alone, at the list prices: the main session, the owner's second audit's agents, P10b's checker and its first-time reader; P10b's report
+
+Wed Dec 23 06:22:24 -03 2026
+the main session: claude-opus-5-6; 196,162,156 tokens in 405 messages, of them output 844,669; 72.32 dollars
+the audit, the planted defects and the tests: claude-opus-5-6; 25,212,218 tokens in 78 messages, of them output 155,211; 11.44 dollars
+the audit, the measure: claude-opus-5-6; 7,284,841 tokens in 27 messages, of them output 110,494; 5.45 dollars
+the audit, the hooks: claude-opus-5-6; 7,570,105 tokens in 33 messages, of them output 127,856; 5.58 dollars
+the audit, the documents: claude-opus-5-6; 15,197,294 tokens in 43 messages, of them output 140,809; 8.36 dollars
+the audit's skeptic, stopped: claude-fable-5-2; 268,912 tokens in 3 messages, of them output 14,264; 1.66 dollars
+the audit's skeptic: claude-fable-5-2; 8,761,066 tokens in 50 messages, of them output 150,970; 10.24 dollars
+P10b's checker: claude-opus-5-6; 13,087,184 tokens in 40 messages, of them output 151,194; 8.02 dollars
+the first-time reader: claude-fable-5-2; 618,187 tokens in 10 messages, of them output 75,829; 4.14 dollars
+in all: 274,161,963 tokens; 127.22 dollars (list prices)
+exit 0
+Wed Dec 23 06:22:24 -03 2026

@@ -212,8 +212,8 @@
 | 31 | License and third parties | The alphanumeric CNPJ's letters and check digits, and a phone number's first digits by Anatel's Resolution 74… | record | `docs/method/facts-before-reserve.md`:8; `docs/method/facts-before-reserve.md`:30; `docs/PLAN.md`:65 |
 | 32 | License and third parties | What how-it-was-measured.md says of gitleaks' release rests on decision 99; | decision | `docs/DECISIONS.md`:778; `docs/how-it-was-measured.md`:46 |
 | 33 | License and third parties | Meta's and GitHub's pages are cited where they are used, each with the date it was read. | page | [docs/method/P10/readme-citations.json:12](../../../docs/method/P10/readme-citations.json#L12) |
-| 34 | License and third parties | The README's order follows my reading of two sources, credited here with no quote and no claim made for them: | record | `docs/STATUS.md`:50; `docs/STATUS.md`:45 |
-| 35 | License and third parties | Dex Horthy's talk on the AI Engineer channel and "No AI Slop: A Manifesto". | record | `docs/STATUS.md`:50; `docs/STATUS.md`:45; [docs/method/P10/notes-outputs.txt:7238](../../../docs/method/P10/notes-outputs.txt#L7238); [docs/method/P10/notes-outputs.txt:7241](../../../docs/method/P10/notes-outputs.txt#L7241); [docs/method/P10/notes-outputs.txt:7270](../../../docs/method/P10/notes-outputs.txt#L7270); [docs/method/P10/notes-outputs.txt:7271](../../../docs/method/P10/notes-outputs.txt#L7271) |
+| 34 | License and third parties | The README's order follows my reading of two sources, credited here with no quote and no claim made for them: | record | `docs/STATUS.md`:51; `docs/STATUS.md`:45 |
+| 35 | License and third parties | Dex Horthy's talk on the AI Engineer channel and "No AI Slop: A Manifesto". | record | `docs/STATUS.md`:51; `docs/STATUS.md`:45; [docs/method/P10/notes-outputs.txt:7238](../../../docs/method/P10/notes-outputs.txt#L7238); [docs/method/P10/notes-outputs.txt:7241](../../../docs/method/P10/notes-outputs.txt#L7241); [docs/method/P10/notes-outputs.txt:7270](../../../docs/method/P10/notes-outputs.txt#L7270); [docs/method/P10/notes-outputs.txt:7271](../../../docs/method/P10/notes-outputs.txt#L7271) |
 
 ## `docs/ARCHITECTURE.md`
 

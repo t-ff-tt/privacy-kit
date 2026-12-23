@@ -1,0 +1,70 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 913,
+   "excerpt": "ok: the README's drawing: parsed as flowchart-v2"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 936,
+   "excerpt": "clean_clone: refused: yes, by token"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 957,
+   "excerpt": "passed 1617 of the 1617 collected; the tree still: yes (910fb04d40baec1c); 464 s"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 964,
+   "excerpt": "functions rewritten: 435; tests run: 1617; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 977,
+   "excerpt": "at 06ace51; wrong 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1051,
+   "excerpt": "mutants: 66; each at an assertion of its own case: 66"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1063,
+   "excerpt": "no_red: 39 tests new or changed since the base; with no red: 2; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1070,
+   "excerpt": "tests: 1003 before, 1033 after"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1087,
+   "excerpt": "mutants: 1071 at 8f7a2fd, 1099 now: new 30, out 2, rewritten 2"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1088,
+   "excerpt": "the sentence table: units 209, citations 484"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1108,
+   "excerpt": "in all: 274,161,963 tokens; 127.22 dollars (list prices)"
+  }
+ ]
+}

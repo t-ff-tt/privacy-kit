@@ -28,3 +28,15 @@ the estimate: a third to a half of it, 3 to 5 dollars; the two agents together, 
 the ceiling: 45 minutes; the stop: that ceiling, a context of 600,000 tokens, another model, a path outside its folder, or the guide's text in its transcript, which a first-time reader must not know; the same watcher, rehearsed on 6 paths outside, each found, on 7 calls inside, none taken as outside, and on its exits
 
 ## The brief: docs/method/briefs/p10b-reader.md, sha256 fde07d9980a398ce84a0c10619b9711847cc0ed575e13c8db9793a656beafc08, 5,427 bytes
+
+# Their stop, while they ran (the session notes' checker_watch_p10b.py)
+the checker: the stop 600,000 tokens of context, every 15 seconds, lifetime 45 minutes; the agent finished, under the stop: the context's peak 502,019 tokens, 159 assistant messages, 118 calls, model claude-opus-5-6
+the first-time reader: the watch stopped once, by its own mistake: a call that only counted the reader's excerpts in its folder held the text of a path of a home folder, between quotes, and was taken for a path it opened. The call was read whole, the rule corrected and rehearsed with that call and five that do open one, and the watch begun again over every call; the agent finished, under the stop: the context's peak 101,844 tokens, 23 assistant messages, 13 calls, model claude-fable-5-2
+both transcripts judged once more after their end, cut at the line feed alone, since one line of theirs holds a line separator that the first reading cut at: nothing outside either brief
+
+# Their returns, after them (the session notes' agent_return_p10b.py, by their transcripts)
+the checker: findings 34 (medium 9, low 25), doubts 10; each excerpt once in its file, each citation ok by tools/citations.py; 19 minutes; 8.02 dollars, against 5 to 9 expected
+the first-time reader: findings 23 (high 3, medium 13, low 7); each excerpt once in its page; 12 minutes; 4.14 dollars, against 3 to 5 expected
+
+# What reached them besides their briefs
+four messages that the owner had written to the orchestrator during the session, which the tool that launches an agent attached to each, and which neither brief mentions; the guide's text, 0 times in the first-time reader's
