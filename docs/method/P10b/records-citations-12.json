@@ -1,0 +1,70 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1299,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1315,
+   "excerpt": "git ls-remote origin: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1323,
+   "excerpt": "the last run, by gh run view --json: f7f8a8d7f9a584b117bf8dd58269f6ecf580f410 completed success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1363,
+   "excerpt": "the last version recorded: 2.1.356; this session's: 2.1.356; unchanged"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1376,
+   "excerpt": "the pushed commit f7f8a8d7f9a5; the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1387,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1397,
+   "excerpt": "uploaded: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1410,
+   "excerpt": "rehearsal: rounds 6, wrong 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1501,
+   "excerpt": "every part: 5, each in its own throwaway home; steps 95; not as said 0; parts that failed 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1519,
+   "excerpt": "drawing_widths: drawings 7; wrong 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1085,
+   "excerpt": "lines outside docs/ since 8f7a2fd: added 884"
+  }
+ ]
+}

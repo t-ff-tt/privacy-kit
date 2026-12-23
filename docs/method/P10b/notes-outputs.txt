@@ -1,6 +1,6 @@
 # P10b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; and 1 to 41 at the corrections those returns asked for, with the move's proof and its rehearsal once more and the visible words; and 1 to 51 at the report's completion, with the drawing's parse, the acceptance on 06ace51, the counts and the cost; and 1 to 53 right after, with the move's proof and its rehearsal on the report's own tree; and 1 to 62 after P10b's push, with its checks, its dry run, the push, its CI, the refs and the logs' scan; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 11:08:08 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; and 1 to 41 at the corrections those returns asked for, with the move's proof and its rehearsal once more and the visible words; and 1 to 51 at the report's completion, with the drawing's parse, the acceptance on 06ace51, the counts and the cost; and 1 to 53 right after, with the move's proof and its rehearsal on the report's own tree; and 1 to 62 after P10b's push, with its checks, its dry run, the push, its CI, the refs and the logs' scan; and 1 to 72 at the small push's amendment, with its session's start, every step of the four texts run on v1.0.0 and its rehearsal, and the drawing in GitHub's own frame; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 12:40:09 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-guide-rehearsal-p10b.out: P10b's first session's opening: the session checks' one changed line, the guide's, now compared with the revision AGENTS.md cites, on a known yes and a known no; STATUS
 
@@ -1273,3 +1273,249 @@ listed and not scanned: 0; scanned and not listed: 0
 the runs counted against the scanned: the same
 exit 0
 Wed Dec 23 11:07:25 -03 2026
+
+## 63. session-checks-start-p10b-s2.out: P10b's second session's opening: the session checks with the pinned commit 704b0cd and the freeze file's sha256 b4382247...: all pass, gitleaks' binary included; STATUS
+
+Wed Dec 23 12:15:39 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (704b0cde0f81f7b146daeb4f14294aecd20063fd)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (b438224729b0effa62db80486bdd942d1759d4033da609df69092e27baac350e)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+exit 0
+Wed Dec 23 12:15:44 -03 2026
+
+## 64. p10b-s2-start-credential.out: P10b's second session's opening: gh's and Git's credentials, ok; the login counted in the text, 0; STATUS
+
+github.com
+  ✓ Logged in to github.com account <the account> (GH_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+
+  ✓ Logged in to github.com account <the account> (keyring)
+  - Active account: false
+  - Git operations protocol: https
+gh auth status exit 0
+api privacy-kit: ok
+git ls-remote origin: ok
+
+## 65. p10b-s2-start-ci-last-run.out: P10b's second session's opening: the CI's last run, f7f8a8d on main, push, completed, success; the four jobs, 7 of 7 steps each; no run after it; STATUS
+
+the last runs, by gh run list --json (no run id):
+  {"conclusion": "success", "createdAt": "2026-12-23T13:44:47Z", "displayTitle": "P10b: the move's proof on the report's own tree, and one more excepti\u2026", "event": "push", "headBranch": "main", "headSha": "f7f8a8d7f9a584b117bf8dd58269f6ecf580f410", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-04T10:20:42Z", "displayTitle": "P10's records after the first push: its outputs, the owner's record f\u2026", "event": "push", "headBranch": "main", "headSha": "2869e260d490de7881909b7ae05dc3848e217963", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-04T09:16:03Z", "displayTitle": "P10's close, its second part: the report completed, STATUS and the st\u2026", "event": "push", "headBranch": "main", "headSha": "10821d0015c0f2183b89b189e201d9378bbcdf39", "status": "completed"}
+the last run, by gh run view --json: f7f8a8d7f9a584b117bf8dd58269f6ecf580f410 completed success
+  tests (ubuntu-latest, 3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (macos-latest, 3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (macos-latest, 3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (ubuntu-latest, 3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+
+## 66. p10b-s2-start-cc-version.out: P10b's second session's opening: this session's process, by ps, runs the editor extension's binary, 2.1.356, unchanged; STATUS
+
+Wed Dec 23 12:15:44 -03 2026
+this session's process, the first ancestor of this script named claude, by ps: pid 78770, started Wed Dec 23 12:07:49 2026
+  its executable: ~/.vscode/extensions/anthropic.claude-code-2.1.356-darwin-arm64/resources/native-binary/claude
+  its --version: 2.1.356 (Claude Code) (exit 0)
+the last version recorded: 2.1.356; this session's: 2.1.356; unchanged
+the home folder's absolute path and the users' root folder in this output: 0
+exit 0
+Wed Dec 23 12:15:44 -03 2026
+
+## 67. ls-remote-refs-start-p10b-s2.out: P10b's second session's opening: the remote's refs, the four expected, HEAD and main at f7f8a8d, the tag at its object and its commit; STATUS
+
+Wed Dec 23 12:15:49 -03 2026
+the ls-remote text: git ls-remote origin, exit 0
+  HEAD: f7f8a8d7f9a5 (as expected)
+  refs/heads/main: f7f8a8d7f9a5 (as expected)
+  refs/tags/v1.0.0: 20104ea70376 (as expected)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as expected)
+the pushed commit f7f8a8d7f9a5; the remote's refs 4; expected 4; problems 0
+exit 0
+Wed Dec 23 12:15:50 -03 2026
+
+## 68. runs-vs-scanned-start-p10b-s2.out: P10b's second session's opening: the Actions runs the API lists, each attempt, against the scanned 36: the same, none unfinished; STATUS
+
+Wed Dec 23 12:15:50 -03 2026
+gh auth status exit 0
+the scanned list: sha256 7a94269a2b19...; runs 36, attempts 36
+the API now: runs 36, attempts 36; not completed 0
+listed and not scanned: 0; scanned and not listed: 0
+the runs counted against the scanned: the same
+exit 0
+Wed Dec 23 12:15:52 -03 2026
+
+## 69. bundle-recheck-start-p10b-s2.out: P10b's second session's opening: the bundle of every ref made at the last close, at b4f7902, read again: its size and its sha256 its record's, and uploaded; STATUS
+
+Wed Dec 23 12:15:52 -03 2026
+privacy-kit-2026-12-23-b4f7902.bundle: 2,553,397 bytes (recorded 2,553,397), sha256 5327b8bb75325d268f4b5771ac7b120aedb23b27393900015a3c0902f42dbcd6
+the sha256 equal to bundle-b4f7902.out's: yes
+its upload state now: {"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUploadedKey":true,"NSURLUbiquitousItemIsUploadingKey":false}
+uploaded: yes
+exit 0
+Wed Dec 23 12:15:52 -03 2026
+
+## 70. adopt-rehearsal-p10b.out: P10b's small push, before any text: the script that runs the four texts' steps, on a wrong step planted in each: 6 rounds, 0 wrong; P10b's expectation
+
+Wed Dec 23 12:36:16 -03 2026
+ok: the texts as they are: exit 0; lines not as said 0
+ok: the whole file: another sum in the page's command: exit 1; lines not as said 6, the first: NOT AS SAID, expected (0, True): the page's command prints the file's own sha256: (0, False); git cat-file blob :logo.png | shasum -a 512
+ok: the private list: the whole word's mark gone: exit 1; lines not as said 1, the first: NOT AS SAID, expected 0: with the page's list: a word: term inside a longer word: 1; a.txt:1: private_term
+ok: the private list: the CI's command with the list still asked for: exit 1; lines not as said 1, the first: NOT AS SAID, expected (3, 0): a CI with no list, where the list is required: `kit repository`, then the page's command: (3, 3); kit: review: 1 place
+ok: the hooks: pre-push's line without its exit: exit 1; lines not as said 3, the first: NOT AS SAID, expected True: a pre-push that reads the list too, the kit first: a push with a token: False; kit: blocked: 1 finding
+ok: taking out: one hook left: exit 1; lines not as said 1, the first: NOT AS SAID, expected (0, [], False): the page's first block, as written: (0, ['pre-push'], False); The privacy kit out
+rehearsal: rounds 6, wrong 0
+exit 0
+Wed Dec 23 12:37:01 -03 2026
+
+## 71. adopt-steps-p10b.out: P10b's small push, before any text: every step that the four texts tell a reader to take, run on v1.0.0 as the texts write it, in throwaway homes inside a sandbox: a whole file's exception, the private terms list, a hook that is already there, husky 9 and the pre-commit framework included, and taking the kit out: 95 steps, 0 not as said; P10b's expectation
+
+Wed Dec 23 12:37:01 -03 2026
+ok: the sandbox: a write outside the throwaway folder: True; refused
+ok: the sandbox: a read under the users' folder: True; refused
+ok: the sandbox: the throwaway home is `~`: True
+ok: the README's Try it, 13 commands, from the tag: 0; kit: the 3 hooks are active
+ok: its files equal to this repository's pinned kit's, byte by byte: True; 13 files
+ok: the page's three lines are the ones the kit's own hooks run: [True, True, True]
+--- a whole file
+ok: an image, with no exception: git's exit, and the line as the page shows it: (1, True); logo.png: review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json
+ok: the page's command prints the file's own sha256: (0, True); git cat-file blob :logo.png | shasum -a 256
+ok: the page's entry, with that sha256, staged; the same commit again: 0
+ok: a new version of the image, with the old entry alone: 1
+ok: the new version, its entry in the old one's place: the commit: 0
+ok: and then the whole history, which holds the old version: 3; c962661e2152 logo.png: review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json / kit: review: 1 place
+ok: with one entry more, and the old one kept: 0; kit: clean: 4 commits, 6 files, 0 tags, 1 name
+ok: a file over 1 MiB: 1; big.txt: review: over 1 MiB; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json
+ok: where Git changes the line ends: the sha256 of the file on the disk, then the page's, of the file as staged: (True, 1, 0)
+adopt_steps: steps 15; not as said 0
+--- the private terms list
+ok: with no list: the commit goes on, and the run says so: (0, 'kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt')
+ok: with the page's list: the term: 1; a.txt:1: private_term
+ok: with the page's list: the term in another case: 1; a.txt:1: private_term
+ok: with the page's list: the term with accents: 1; a.txt:1: private_term
+ok: with the page's list: the term inside a longer word: 1; a.txt:1: private_term
+ok: with the page's list: a word: term, whole: 1; a.txt:1: private_term
+ok: with the page's list: a word: term inside a longer word: 0
+ok: with the page's list: the comment's own words: 0
+ok: no term printed in any of these, nor by the scan mode: False
+ok: a term's hit, as the kit prints it: 1; a.txt:1: private_term / kit: blocked: 1 finding
+ok: an exception for a term is refused: 4; kit: .privacy-kit/exceptions.json: exception 1: of the type private_term, which no exception lifts (PLAN.md, 2.5)
+ok: an empty list, with nothing required: 3; kit: review: 1 file; ~/.config/privacy-kit/private-terms.txt: review: the private terms list is empty; write one term a line
+ok: the page's line in the configuration, staged, and no list: 3; kit: review: 1 file; ~/.config/privacy-kit/private-terms.txt: review: the private terms list is missing, and this repository requires it; write it, one term a line
+ok: the same, by git commit: 1
+ok: the same, with the list back: 0
+ok: a CI with no list, where the list is required: `kit repository`, then the page's command: (3, 0); kit: clean: 5 commits, 5 files, 0 tags, 1 name
+adopt_steps: steps 22; not as said 0
+--- beside a hook that is already there
+    the page's line in pre-commit: ~/.privacy-kit/bin/python -I -m privacy_kit hook pre-commit -- "$@"
+    the page's line in commit-msg: ~/.privacy-kit/bin/python -I -m privacy_kit hook commit-msg -- "$@"
+    the page's line in pre-push: ~/.privacy-kit/bin/python -I -m privacy_kit hook pre-push -- "$@" || exit 1
+ok: kit install where a pre-commit exists: its exit, and the hooks written: (4, [False, False]); kit: pre-commit: already exists: the kit never overwrites a hook; move it away, then run kit install again
+ok: the old hook moved away, kit install again: 0; kit: 3 hooks installed
+ok: the old hook back in the kit's place, with the page's line last: kit status: 1; pre-commit: not the kit's; kit: 2 of 3 hooks active
+ok: that hook beside the kit's two: an empty .env, a message and a push with a token; then a clean commit and a clean push: (1, 1, True, 0, 0); [env_file]: in the path: env_file / 01a76feaa708 c.txt:1: token
+ok: that hook beside the kit's two: the kit's last line in git push --dry-run, with two commits to send: True; kit: clean: 2 commits, 0 files, 0 tags, 1 name
+ok: and the old hook's own work was done: (False, True)
+ok: a hook that stages a file with a token: the kit after it, and the kit before it: [1, 0]; last, as the page says, and not first
+ok: a hook that writes a token in the message: the kit after it, and the kit before it: [1, 0]; last, as the page says, and not first
+ok: a pre-push that reads the list too, the kit after another reader: a push with a token: False; kit: clean: 0 commits, 0 files, 0 tags, 0 names
+ok: a pre-push that reads the list too, the kit first: a push with a token: True; kit: blocked: 1 finding
+ok: a pre-push that reads the list too, the kit first, each handed the list: a push with a token: True; kit: blocked: 1 finding
+ok: the last form on a clean push: its exit, and the other reader's lines: (0, 4); kit: clean: 3 commits, 0 files, 0 tags, 1 name
+ok: the three written by hand: an empty .env, a message and a push with a token; then a clean commit and a clean push: (1, 1, True, 0, 0); [env_file]: in the path: env_file / f1e61a18cbf8 c.txt:1: token
+ok: the three written by hand: the kit's last line in git push --dry-run, with two commits to send: True; kit: clean: 2 commits, 0 files, 0 tags, 1 name
+adopt_steps: steps 20; not as said 0
+--- beside a tool that writes the hooks
+ok: kit install where a core.hooksPath is set: (4, []); kit: core.hooksPath is set: Git would not run the kit's hooks; unset it, then run kit install again
+ok: the three lines in the folder of a core.hooksPath: an empty .env, a message and a push with a token; then a clean commit and a clean push: (1, 1, True, 0, 0); [env_file]: in the path: env_file / bfda76d89b03 c.txt:1: token
+ok: the three lines in the folder of a core.hooksPath: the kit's last line in git push --dry-run, with two commits to send: True; kit: clean: 2 commits, 0 files, 0 tags, 1 name
+ok: husky 9.1.7 installed: the core.hooksPath it sets: (0, '.husky/_')
+ok: kit install there: 4
+ok: the three lines in husky's own files, .husky/pre-commit, .husky/commit-msg, .husky/pre-push: an empty .env, a message and a push with a token; then a clean commit and a clean push: (1, 1, True, 0, 0); [env_file]: in the path: env_file / c41b6a08c910 c.txt:1: token
+ok: the three lines in husky's own files, .husky/pre-commit, .husky/commit-msg, .husky/pre-push: the kit's last line in git push --dry-run, with two commits to send: True; kit: clean: 2 commits, 0 files, 0 tags, 1 name
+ok: the pre-commit framework installed, with no network: 0; pre-commit 4.7.0
+ok: kit install beside its hook: 4
+ok: its hook ends by an exec, so a line after it never runs: True
+ok: the page's line last in that hook: a commit of an empty .env: 0; it passes: the line is never reached, and the page's trial shows it
+ok: the page's order for the framework: kit install, then pre-commit install: 0; Running in migration mode with existing hooks at .git/hooks/pre-commit.legacy / pre-commit installed at .git/hooks/pre-commit
+ok: the framework's hook and the kit's kept as its legacy one: an empty .env, a message and a push with a token; then a clean commit and a clean push: (1, 1, True, 0, 0); [env_file]: in the path: env_file / de8b2ee75021 c.txt:1: token
+ok: the framework's hook and the kit's kept as its legacy one: the kit's last line in git push --dry-run, with two commits to send: True; kit: clean: 2 commits, 0 files, 0 tags, 1 name
+ok: and the framework's own hook ran too: True
+ok: the kit's kept hook, pre-commit.legacy, taken out: a commit of an empty .env: 0; the framework's own goes on alone
+adopt_steps: steps 22; not as said 0
+--- taking the kit out
+ok: the folder cloned to install the kit deleted: kit status: (False, 0); kit: the 3 hooks are active
+ok: the lists taken out while the hooks are in place: 1; kit: .privacy-kit/identities: missing
+ok: the kit's folder gone while the hooks are in place: 1; blocked: the kit's Python is gone
+ok: kit status in the repository the kit leaves: (0, 3); kit: the 3 hooks are active
+ok: the page's first block, as written: (0, [], False); The privacy kit out
+ok: a commit with a token after it: the kit no longer runs: 0
+ok: a CI that still calls the kit there: 4
+ok: the history still holds the identities list: 0
+ok: the page's second block, as written: (0, False, False)
+ok: a commit there with the kit's folder gone: 0
+adopt_steps: steps 16; not as said 0
+every part: 5, each in its own throwaway home; steps 95; not as said 0; parts that failed 0
+exit 0
+Wed Dec 23 12:38:04 -03 2026
+
+## 72. drawing-widths-p10b.out: P10b's small push, before the drawing's code: today's drawing on GitHub's page, the known no, 4 lines of text under GitHub's own buttons; the new one, drawn in the same frame in the local browser alone, none at 838 pixels, and what the buttons cover in narrower windows; P10b's expectation
+
+Wed Dec 23 12:38:21 -03 2026
+GitHub's buttons at the top: 2, 76 by 34, 8 from the right edge, 8 from the top
+GitHub's buttons at the bottom: 7, 101 by 101, 12 from the right edge, 12 from the bottom
+ok: the drawing GitHub shows at f7f8a8d, the known no, in a window of 1400: the frame 838 by 558, letters 10.9 px; lines under the buttons 4: "never the value; and exits", "0 clean: goes on", "1 blocked, 2 usage error, 3 review,", "4 configuration error: stops"
+GitHub's buttons at the top: 2, 76 by 34, 8 from the right edge, 8 from the top
+GitHub's buttons at the bottom: 7, 101 by 101, 12 from the right edge, 12 from the bottom
+ok: the drawing given, in the same frame, in a window of 1400: the frame 838 by 834, letters 13.1 px; lines under the buttons 0
+    said, not judged, in a window of 1024: the frame 582 by 579, letters 9.1 px; lines under the buttons 0
+    said, not judged, in a window of 768: the frame 406 by 404, letters 6.4 px; lines under the buttons 0
+    said, not judged, in a window of 500: the frame 434 by 432, letters 6.8 px; lines under the buttons 0
+    said, not judged, in a window of 430: the frame 364 by 362, letters 5.7 px; lines under the buttons 0
+    said, not judged, in a window of 390: the frame 324 by 322, letters 5.1 px; lines under the buttons 1: "which excerpt or whole file passes"
+drawing_widths: drawings 7; wrong 0
+exit 0
+Wed Dec 23 12:38:45 -03 2026
