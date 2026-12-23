@@ -1,0 +1,20 @@
+# P11: the launch of its checker; this part is written before it is asked for, its return after it
+
+## What its brief lists, in bytes, by git's own diff and the files' sizes
+the step's code, less the list of mutants: 109,189
+the step's mutants: 30,819
+the expectation: 27,215
+the report: 6,448
+the step's words outside docs/method: 12,412
+P11's outputs: 17,775
+the red: 13,693
+the brief: 7,974
+in all: 225,525, and the functions that the diff touches in four files, the lines of the kit that part A's cases speak of, and what a text cites
+
+## The expected cost: by the two rounds of the same model at the same effort on this repository that read a step whole or a part of one, each by its transcript, at the list prices of the price page
+P10b's checker: 19 minutes; its context's peak 502,019 tokens; 8.02 dollars
+the small push's: 15 minutes; its context's peak 216,194 tokens; 4.15 dollars
+the estimate: 5 to 9 dollars, 15 to 25 minutes
+the ceiling: 45 minutes and 12 dollars; the stop: that ceiling, a context of 600,000 tokens, another model, or a call outside its brief, read in its transcript by the session notes' checker_watch_p10b.py
+
+## The brief: docs/method/briefs/session-p11-checker.md, sha256 3bd39594676d23a71a9745c8553baae22fe280d08b8524e038d8d418de7d5112, 7,974 bytes
