@@ -123,3 +123,15 @@ def test_counts_judge_the_review_cases_too():  # RC1 (the expectation of P11, G)
     lines, code = tool.kit_report(built, outcomes, [], {"outcome": "pass"})
     assert (code, [line for line in lines if "review" in line]) == (
         1, ["kit, not as expected, without_word: review-03", "kit, planted review content, without_word: 4 of 5 as expected"])
+
+
+def test_counts_say_apart_a_review_case_not_measured():  # RC3 (the expectation of P11, G; decision 84): never a miss
+    sys.path.insert(0, str(ROOT / "tools"))
+    import counts as tool
+    built = [planted.build(case_id) for case_id in planted.cases() if case_id.startswith("review")]
+    outcomes = [case["expected"]["without_word"] for case in built]
+    outcomes[2] = {"outcome": "not_measured", "why": "a stand-in"}
+    lines, code = tool.kit_report(built, outcomes, [], {"outcome": "pass"})
+    assert (code, [line for line in lines if "review" in line]) == (1, [
+        "kit, another case not measured, without_word: review-03: a stand-in",
+        "kit, planted review content, without_word: 4 of 4 as expected; of 5 cases, not measured: 1"])

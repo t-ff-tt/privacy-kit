@@ -7,6 +7,7 @@ import hashlib
 import importlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -209,7 +210,9 @@ gitleaks, planted password_assignment content: 0 of 2 caught; elsewhere 0
 kit, planted password_assignment content: 2 of 2 as expected
 both, planted password_assignment content: 2 of 2
 gitleaks, the clean set: hits 0; inline allow comments: 0"""
-WHY = """why, password_assignment: its generic rule's keyword missing in 2 of 2
+WHY = """token: must-block cases gitleaks read 3; caught 2
+password_assignment: must-block cases gitleaks read 2; caught 0
+why, password_assignment: its generic rule's keyword missing in 2 of 2
 why, token: no rule for the vendor in 1 of 1"""
 
 
@@ -344,7 +347,8 @@ def test_the_about_and_its_limit(tmp_path):  # RM18
 
 def test_a_problem_names_no_source_line(tmp_path):  # RM19
     shape = "".join(("tok", "en", "-", "shaped"))  # built at run time, a fabricated text and no value
-    outputs(tmp_path, "P10", [("gitleaks-why-p10.out", f"why, token: {shape} [email] here.")])
+    why = f"token: must-block cases gitleaks read 3; caught 2\nwhy, token: {shape} [email] here."
+    outputs(tmp_path, "P10", [("gitleaks-plain-p10.out", PLANTED), ("gitleaks-why-p10.out", why)])
     path = readme(tmp_path, block("planted-why", "something else."))
     found = call("check", tmp_path, path, required=["planted-why"])
     text = call("generated", tmp_path, "planted-why")
@@ -471,10 +475,30 @@ def test_a_block_to_print_is_one_the_tool_knows(capsys):  # NE5 (the expectation
     assert (code, "nonesuch" in capsys.readouterr().err) == ("SystemExit: 2", True)
 
 
-def test_the_judged_review_cases_are_summed_once(tmp_path):  # RC2 (the expectation of P11, G): a record that holds RC1's line
-    judged = PLANTED.replace("kit, planted cpf", "kit, planted review content, without_word: 3 of 3 as expected\nkit, planted cpf")
-    outputs(tmp_path, "P10", [("gitleaks-plain-p10.out", judged)])
-    assert "ships: 2 of 2 as expected; its 3 review cases, " in call("generated", tmp_path, "planted")
+def test_the_judged_review_cases_are_summed_once(tmp_path):  # RC2 (the expectation of P11, G): a record that holds RC1's line, said as it came out
+    got = []
+    for kept in ("3 of 3", "2 of 3"):
+        judged = PLANTED.replace("kit, planted cpf", f"kit, planted review content, without_word: {kept} as expected\nkit, planted cpf")
+        outputs(tmp_path, "P10", [("gitleaks-plain-p10.out", judged)])
+        text = call("generated", tmp_path, "planted")
+        got.append(("ships: 2 of 2 as expected; its 3 review cases, " in text, f"of the kit's types, {kept} as expected. Measured" in text))
+    assert got == [(True, True)] * 2
+
+
+def test_a_planted_case_not_measured_is_refused(tmp_path):  # RC2: never left out of the sum with no word
+    outputs(tmp_path, "P10", [("gitleaks-plain-p10.out", PLANTED.replace("2 of 2 as expected\nplanted", "1 of 1 as expected; of 2 cases, not measured: 1\nplanted"))])
+    assert call("generated", tmp_path, "planted") == "SourceError: planted: P10's gitleaks-plain-p10.out: a planted case not measured, or failed by its class"
+
+
+def test_a_clean_set_that_gitleaks_did_not_read_whole_is_refused(tmp_path):  # GK1, on the page: its zero is of the files read alone
+    outputs(tmp_path, "P10", [("gitleaks-plain-p10.out", PLANTED.replace("hits 0; inline", "hits 0; files not read: 2; inline"))])
+    assert call("generated", tmp_path, "clean") == "SourceError: clean: P10's gitleaks-plain-p10.out: the clean set's lines not found"
+
+
+def test_a_mutant_asked_once_more_counts_by_its_second_verdict(tmp_path):  # VS12
+    outputs(tmp_path, "P9", [("whole-list-p9-freeze-last.out", "a-one: killed\nb-two: killed; at first: error (past its limit)\n"
+                              "c-three: killed by another case; at first: error (past its limit)")])
+    assert "2 of 3 killed" in call("generated", tmp_path, "mutants")
 
 
 # The numbers and the kit they were measured on (the expectation of P11, E)
@@ -521,14 +545,46 @@ def test_a_version_in_development_and_a_version_s_own_line_pass(tmp_path, capsys
     assert [said(root, capsys, "measured")[1] for root in (changed, kit_root(tmp_path / "new", "1.1.0"))] == [[], []]
 
 
-def test_a_readme_that_installs_another_version_is_refused(tmp_path, capsys):  # VS3
-    fence, pages = "`" * 3, []
-    for tag in ("v1.0.0", "v1.1.0"):
-        root = kit_root(tmp_path / tag, "1.1.0")
-        (root / "README.md").write_text(f"<!-- the clean clone runs this block -->\n{fence}sh\ngit clone --branch {tag} <repository-url> privacy-kit\n"
+def test_a_readme_that_installs_another_version_is_refused(tmp_path, capsys):  # VS3: its first command read as a shell reads it, at the version measured too
+    fence, pages, no = "`" * 3, [], "readme: try: the first command does not install v{}".format
+    for n, (version, tag, after) in enumerate((("1.1.0", " v1.0.0", ""), ("1.1.0", " v1.1.0", ""), ("1.0.0", " v0.9.0", ""),
+                                               ("1.1.0", " v1.0.0", "  # once --branch v1.1.0 is out"), ("1.1.0", "=v1.1.0", ""))):
+        root = kit_root(tmp_path / str(n), version)
+        (root / "README.md").write_text(f"<!-- the clean clone runs this block -->\n{fence}sh\ngit clone --branch{tag} <repository-url> privacy-kit{after}\n"
                                         f"~/x/bin/kit status\n{fence}\n")
         pages.append(said(root, capsys, "try")[1])
-    assert pages == [["readme: try: the first command does not install v1.1.0"], []]
+    assert pages == [[no("1.1.0")], [], [no("1.0.0")], [no("1.1.0")], []]
+
+
+def test_the_readme_alone_owes_what_the_whole_run_says(tmp_path, capsys):  # VS11
+    root = kit_root(tmp_path, "1.1.0", [("src/privacy_kit/rules.py", "RULES = 2\n")])
+    (root / "README.md").write_text("A page.\n")
+    code = caught(errors, lambda: tool().main(["--root", str(root), "--readme", str(root / "README.md")]))
+    assert (code, [line for line in capsys.readouterr().out.splitlines() if line.startswith(("readme: measured", "readme: try"))]) == (
+        1, ["readme: measured: 1 file differs from the kit measured", "readme: try: the first command does not install v1.1.0"])
+
+
+@pytest.mark.parametrize("line", ['__version__: str = "1.1.0"', "__version__ = '1.1.0'", '__version__ = "1.1.0"  # out'], ids=["typed", "single-quotes", "commented"])
+def test_a_version_s_line_in_another_form_is_said(tmp_path, capsys, line):  # VS10: never taken for a version in development
+    root = kit_root(tmp_path, "1.1.0", [("src/privacy_kit/__init__.py", line + "\n")])
+    assert said(root, capsys, "measured: the version") == (1, ["readme: measured: the version's line is in a form that this tool does not read"])
+
+
+MEASURES = {"P9's timing-pin-p9.out", "P9's whole-list-p9-freeze-last.out", "P10's false-alarms-p10.out", "P10's gitleaks-plain-p10.out", "P10's corpus-measure-p10.out",
+            "P10's corpus-secrets-p10.out", "P10b's ids-and-commit-p10b.out"}  # of the outputs that the pages read, those that measure the kit
+
+
+@pytest.mark.parametrize("read_as", ["1.0.0", "1.1.0"], ids=["as-it-is", "moved"])
+def test_every_output_of_a_measure_names_a_later_version_s_kit(tmp_path, monkeypatch, read_as):  # VS8, by this repository's own records; VS9: the constant by which the
+    #   version's own line is read, moved with a new record
+    root = kit_root(tmp_path, "1.1.0")
+    for step in ("P9", "P10", "P10b"):
+        (root / "docs/method" / step).mkdir(parents=True)
+        shutil.copy(ROOT / "docs/method" / step / "notes-outputs.txt", root / "docs/method" / step)
+    monkeypatch.setattr(tool().measured_files, "VERSION", read_as)
+    texts = [str(caught(lambda: errors() + (OSError,), lambda what=what, name=name: getattr(tool(), what)(root, name)))  # what reads another page stops there
+             for what, names in (("generated", tool().BLOCKS), ("number", tool().NUMBERS)) for name in names]
+    assert {name for text in texts for name in re.findall(r"(P\w+'s \S+): it names ", text)} == MEASURES
 
 
 @pytest.mark.parametrize("name, one, two", [("corpus", "corpus-measure-p10.out", "corpus-secrets-p10.out"),
@@ -545,14 +601,14 @@ def test_the_outputs_of_two_kits_are_never_joined(tmp_path, name, one, two):  # 
     assert (got[0].startswith("SourceError"), got[1]) == (False, f"SourceError: {name}: P10's {one} and {two}: measured on two kits")
 
 
-def test_the_reasons_are_counted_over_their_table_s_total(tmp_path):  # VS5
+def test_the_reasons_are_counted_over_their_table_s_total(tmp_path):  # VS5: each rule's, which its record has to hold
     got = []
-    for read in (3, 4):
-        outputs(tmp_path, "P10", [("gitleaks-plain-p10.out", PLANTED),
-                                  ("gitleaks-why-p10.out", f"token: must-block cases gitleaks read {read}; caught 2\n{WHY}")])
+    for why in (WHY, WHY.replace("read 3", "read 4"), WHY.split("\n", 1)[1], "\n".join(line for line in WHY.splitlines() if line.startswith("why, "))):
+        outputs(tmp_path, "P10", [("gitleaks-plain-p10.out", PLANTED), ("gitleaks-why-p10.out", why)])
         got.append(call("generated", tmp_path, "planted-why"))
-    assert (got[0].startswith("Why gitleaks"), got[1]) == (
-        True, "SourceError: planted-why: P10's gitleaks-why-p10.out: token 2 of 4, its table's 2 of 3")
+    who = "SourceError: planted-why: P10's gitleaks-why-p10.out: "
+    assert (got[0].startswith("Why gitleaks"), got[1:]) == (
+        True, [f"{who}token 2 of 4, its table's 2 of 3", f"{who}token: a reason with no total", f"{who}password_assignment: a reason with no total"])
 
 
 def test_a_new_version_s_outputs_name_the_kit_of_the_record(tmp_path):  # VS6: the times, the mutants and the false alarms
@@ -573,11 +629,30 @@ def test_the_tools_that_measure_name_their_kit(tmp_path):  # VS7: by their first
     for name in names:  # a copy of this repository's kit as the record's version, whatever its own is by now
         (tmp_path / "own" / name).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / "own" / name).write_bytes(re.sub(rb'(?m)^__version__ = ".*"$', b'__version__ = "1.0.0"', (ROOT / name).read_bytes()))
-    own, small = KIT.format(files_digest(tmp_path / "own", names)[1]), kit_root(tmp_path / "small", "1.1.0.dev0")
-    (small / "tools").mkdir()
-    (small / "tools" / "mutants.json").write_text(json.dumps([{"id": "m", "kills": "test_a.py::test_a", "file": "evaluation/runner.py", "old": "r", "new": "x"}]))
-    (small / "test_a.py").write_text("def test_a():\n    assert open('evaluation/runner.py').read() == 'r\\n'\n")
-    subprocess.run(["git", "init", "-q", str(small)], check=True)
-    firsts = [subprocess.run([sys.executable, str(ROOT / "tools" / name), *args], capture_output=True, text=True).stdout.split("\n")[0]
-              for name, args in (("timing.py", ["--nonesuch"]), ("false_alarms.py", ["--sample", "9"]), ("mutants.py", ["--root", str(small)]))]
-    assert firsts == [own, own, KIT.format(hashlib.sha256((small / RECORD).read_bytes()).hexdigest())]
+    own, small, none = KIT.format(files_digest(tmp_path / "own", names)[1]), small_kit(tmp_path / "small"), str(tmp_path / "none")
+    lines = [subprocess.run([sys.executable, str(ROOT / "tools" / name), *args], capture_output=True, text=True).stdout.splitlines()
+             for name, args in (("timing.py", ["--nonesuch"]), ("false_alarms.py", ["--sample", "9"]), ("corpus.py", ["measure", "--manifest", none]),
+                                ("corpus.py", ["secrets", "--manifest", none]), ("mutants.py", ["--root", str(small)]), ("counts.py", ["--kit", "--gitleaks", none]))]
+    assert ([found[:1] for found in lines[:5]], own in lines[5]) == ([[own]] * 4 + [[recorded(small)]], True)
+
+
+def small_kit(folder):
+    """A root of a kit in development, one test and one mutant, for the mutants' instrument."""
+    root = kit_root(folder, "1.1.0.dev0")
+    (root / "tools").mkdir()
+    (root / "tools" / "mutants.json").write_text(json.dumps([{"id": "m", "kills": "test_a.py::test_a", "file": "evaluation/runner.py", "old": "r", "new": "x"}]))
+    (root / "test_a.py").write_text("def test_a():\n    assert open('evaluation/runner.py').read() == 'r\\n'\n")
+    subprocess.run(["git", "init", "-q", str(root)], check=True)
+    return root
+
+
+def recorded(root):
+    return KIT.format(hashlib.sha256((root / RECORD).read_bytes()).hexdigest())
+
+
+def test_the_mutants_name_the_kit_of_their_copies(tmp_path):  # MD9 (the expectation of P11, C): a module that Git ignores is in none
+    small = small_kit(tmp_path)
+    (small / ".gitignore").write_text("left.py\n")
+    (small / "src/privacy_kit/left.py").write_text("LEFT = 1\n")
+    done = subprocess.run([sys.executable, str(ROOT / "tools" / "mutants.py"), "--root", str(small)], capture_output=True, text=True)
+    assert done.stdout.splitlines()[:2] == [recorded(small), "m: killed"]

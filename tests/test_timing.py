@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
 import timing  # noqa: E402
-from venvs import make_venv  # noqa: E402
+from venvs import SRC, make_venv  # noqa: E402
 
 LABELS = ["detectors", "a commit of 2 files", "a commit of 5 files", "the trap", "the largest file", "the slowest search",
           "a dense file", "a history of 20 commits", "timing"]  # the dense file, from P5; the history, from P7
@@ -87,3 +87,19 @@ def test_the_history_s_summary_is_compared_whole():  # TH4 (decision 79; the rev
     right = [f"kit: clean: 3 commits, {6 + 1 + 5 * 2} files, 0 tags, 1 name"]  # the first commit's files and the list, then five a commit
     wrong = ["kit: clean: 3 commits, 999 files, 0 tags, 1 name"]
     assert (timing.read_whole(right, files, 3), timing.read_whole(wrong, files, 3)) == (True, False)
+
+
+def test_the_installed_hook_of_another_kit_is_said(tmp_path, capsys, monkeypatch):  # TM1 (the expectation of P11, E); the other measures stand in, so
+    #   that the hook's alone runs
+    monkeypatch.setattr(timing, "commit_time", lambda files: (0.0, 0, []))
+    monkeypatch.setattr(timing, "history_time", lambda files, commits: (0.0, 0, []))
+    monkeypatch.setattr(timing, "own_files", lambda: [SRC / "privacy_kit" / name for name in ("__init__.py", "cli.py")])
+    got = []
+    for name, more in (("same", ""), ("other", "# another\n")):
+        shutil.copytree(SRC / "privacy_kit", tmp_path / name / "privacy_kit", ignore=shutil.ignore_patterns("__pycache__"))
+        with (tmp_path / name / "privacy_kit" / "rules.py").open("a") as handle:
+            handle.write(more)
+        timing.main(["--small", "--limits", "60", "60", "60", "--python", str(make_venv(tmp_path / f"venv-{name}", tmp_path / name))])
+        got.append(capsys.readouterr().out.splitlines()[-2:])
+    assert ([line.rpartition(": ")[2] for line, _ in got], [last.rpartition(" ")[2] for _, last in got]) == (
+        ["within", "within; its kit is not the one named above"], ["3", "2"])

@@ -2,8 +2,8 @@
 each is proved by its mutants, the defects that the suite of before let by, or caught at a case of something else.
 
 Each case runs the kit in process, from a folder or a repository of its own (tests/repos.py), but the two that need the installed hooks, whose
-kit runs from a venv of the test's; each checks the exit code and every line of the output. Every planted value is built at run time from a
-seeded generator and none is printed; no line here spells a value that the rules look for.
+kit runs from a venv of the test's; each checks the exit code and every line of the output, but MP17, its exits and its three files. Every planted
+value is built at run time from a seeded generator and none is printed; no line here spells a value that the rules look for.
 """
 import hashlib
 import io
@@ -185,7 +185,7 @@ def test_a_child_that_cannot_start_sends_to_review(here, capsys):  # MP12
         3, ["[a path whose search failed]: review: its path's search failed; rename it", "kit: review: 1 file"], [])
 
 
-# The rules' forms: {v} a drawn value, {w} the end of a key's name, {u} what follows a URL's scheme, {at} an at sign
+# The rules' forms: {v} a drawn value, {w} the end of a key's name, {u} what follows a URL's scheme, {at} an at sign, {o} a drawn domain's name
 
 BLOCKS = {
     "url-digit-host": ("a.txt", "u postgres{u}app:{v}{at}10.0.0.7/x\n", "url_credentials"),  # MP13
@@ -194,10 +194,10 @@ BLOCKS = {
     **{name: (name, "pass{w} = {v}\n", "password_assignment")  # MP14
        for name in ("a.ini", "a.yaml", "a.yml", "a.toml", "a.properties", "a.conf", "A.INI")},
     **{f"email-{name}": ("a.txt", f"by {text} here\n", "email") for name, text in {  # MP15
-        "underscore": "ana_maria{at}empresa.com.br", "hyphen": "ana-maria{at}empresa.com.br", "plus": "ana+lista{at}empresa.com.br",
-        "percent": "ana%maria{at}empresa.com.br", "digit": "ana7{at}empresa.com.br", "capital": "Ana{at}empresa.com.br",
-        "domain-digit": "ana{at}empresa7.com.br", "domain-hyphen": "ana{at}minha-empresa.com.br", "domain-capital": "ana{at}Empresa.com.br",
-        "long-top": "ana{at}empresa.technology", "local": "ana{at}empresa.local"}.items()},
+        "underscore": "ana_maria{at}{o}.com.br", "hyphen": "ana-maria{at}{o}.com.br", "plus": "ana+lista{at}{o}.com.br",
+        "percent": "ana%maria{at}{o}.com.br", "digit": "ana7{at}{o}.com.br", "capital": "Ana{at}{o}.com.br",
+        "domain-digit": "ana{at}{o}7.com.br", "domain-hyphen": "ana{at}minha-{o}.com.br", "domain-capital": "ana{at}E{o}.com.br",
+        "long-top": "ana{at}{o}.technology", "local": "ana{at}{o}.local"}.items()},
     "json-glued": ("a.json", '{{"pass{w}":"{v}"}}\n', "password_assignment"),  # MP19
     "landline-six": ("a.txt", "n 55116{n}7 here\n", "phone"),  # MP29
 }
@@ -211,7 +211,8 @@ PASSES = {
 
 def scan(capsys, name, form):
     """A file of this name and form, its values drawn, read by the scan mode."""
-    Path(name).write_text(form.format(v=drawn(form), w="word", t="tok", u="://", at=AT, d=DASHES, n=drawn(form, string.digits, 6)))
+    Path(name).write_text(form.format(v=drawn(form), w="word", t="tok", u="://", at=AT, d=DASHES, n=drawn(form, string.digits, 6),
+                                      o=drawn(form, string.ascii_lowercase, 14)))
     return run(capsys, NO_TERMS, "scan", name)
 
 

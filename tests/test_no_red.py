@@ -98,3 +98,16 @@ def test_a_test_in_a_class_or_in_a_subfolder_is_refused_by_its_file(tmp_path, ca
     assert (code, capsys.readouterr().out.splitlines()) == (1, [
         "no_red: tests this tool does not read: tests/sub/test_b.py: in a subfolder",
         "no_red: tests this tool does not read: tests/test_a.py: in a class"])
+
+
+def test_a_test_in_another_form_is_refused_and_a_helper_s_class_is_not(tmp_path, capsys):  # NE3: what a test is comes from pytest's own collection
+    base = repository(tmp_path, BEFORE, BEFORE + "\n\nclass Tested:\n    value = 1\n")
+    for name, text in (("kit_test.py", "def test_named():\n    assert 1\n"), ("test_b.py", "def testkit():\n    assert 1\n"),
+                       ("test_c.py", "import unittest\n\n\nclass Kit(unittest.TestCase):\n    def test_inside(self):\n        assert 1\n")):
+        (tmp_path / "tests" / name).write_text(text)
+    (tmp_path / "red.txt").write_text("FAILED tests/test_a.py::test_changed - AssertionError\n")
+    (tmp_path / "tools").mkdir()
+    (tmp_path / "tools" / "mutants.json").write_text("[]")
+    code = tool().main([base, str(tmp_path / "red.txt"), "--root", str(tmp_path)])
+    assert (code, capsys.readouterr().out.splitlines()) == (1, [f"no_red: tests this tool does not read: tests/{name}" for name in (
+        "kit_test.py: in another form", "test_b.py: in another form", "test_c.py: in a class")])

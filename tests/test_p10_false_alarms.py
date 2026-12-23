@@ -4,6 +4,7 @@ CPF's check digits come from the planted generator's own code, never the detecto
 `caught`, so that the red is an assertion's (decision 86)."""
 import importlib
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -67,3 +68,8 @@ def test_the_same_seed_gives_the_same_rate():  # FA4
 def test_the_sample_is_of_11_digit_ids():  # FA5
     ids = call("sample", 2026, 500)
     assert (isinstance(ids, list), all(len(i) == 11 and i.isdigit() and i[0] != "0" for i in ids), len(ids)) == (True, True, 500)
+
+
+def test_the_tool_runs_by_its_module_s_name_too():  # NE9 (the expectation of P11, D)
+    done = subprocess.run([sys.executable, "-m", "tools.false_alarms", "--sample", "9"], cwd=ROOT, capture_output=True, text=True)
+    assert (done.returncode, [line.split(":")[0] for line in done.stdout.splitlines()]) == (0, ["the kit", "bare-id"])

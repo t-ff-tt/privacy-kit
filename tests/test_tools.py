@@ -240,14 +240,30 @@ def test_check_tests_says_its_usage(history, args):  # ZB2
     assert (done.returncode, done.stdout, done.stderr) == (2, "", "usage: python tools/check_tests.py <base> [<head>]\n")
 
 
-@pytest.mark.parametrize("skipped", ['pytestmark = pytest.mark.skip(reason="x")', 'pytest.skip("x", allow_module_level=True)'],
-                         ids=["mark", "call"])
+@pytest.mark.parametrize("skipped", ['pytestmark = pytest.mark.skip(reason="x")', 'pytest.skip("x", allow_module_level=True)',
+                                     'from pytest import skip\n\nskip("x", allow_module_level=True)'], ids=["mark", "call", "imported"])
 def test_check_tests_names_each_test_of_a_file_skipped_whole(history, skipped):  # ZB3
     repo, base = history
     head = commit(repo, {"tests/test_a.py": f"import pytest\n\n{skipped}\n\n\n{BEFORE}"})
     done = tool("check_tests.py", base, head, cwd=repo)
     assert (done.returncode, done.stdout.splitlines()) == (1, ["tests: 3 before, 3 after"] + [
         f"new skip: tests/test_a.py::test_{name}" for name in ("gone", "kept", "marked")])
+
+
+def test_check_tests_names_a_mark_made_a_skip(tmp_path):  # ZB3: the marks are as many as before, and one of them is another
+    subprocess.run([*GIT, "init", "-q", str(tmp_path)], check=True)
+    base, head = (commit(tmp_path, {"tests/test_a.py": f"import pytest\n\npytestmark = pytest.mark.{mark}\n\n\n{BEFORE}"})
+                  for mark in ('skipif(False, reason="x")', 'skip(reason="x")'))
+    done = tool("check_tests.py", base, head, cwd=tmp_path)
+    assert (done.returncode, done.stdout.splitlines()[1:]) == (1, [f"new skip: tests/test_a.py::test_{name}" for name in ("gone", "kept", "marked")])
+
+
+def test_check_tests_names_only_the_tests_that_read_a_skipped_parameter(history):  # ZB4
+    repo, _ = history
+    text = "import pytest\n\nCASES = [1, {}]\n\n\n" "@pytest.mark.parametrize('n', CASES)\ndef test_reads(n):\n    assert n\n\n\n" + BEFORE
+    base, head = (commit(repo, {"tests/test_a.py": text.format(two)}) for two in ("2", 'pytest.param(2, marks=pytest.mark.skip(reason="x"))'))
+    done = tool("check_tests.py", base, head, cwd=repo)
+    assert (done.returncode, done.stdout.splitlines()[1:]) == (1, ["new skip: tests/test_a.py::test_reads"])
 
 
 ONCE = '''import os
@@ -333,8 +349,18 @@ def test_the_shared_copy_s_mutant_dies_and_leaves_nothing(child_project, tmp_pat
     (planted / mutant["file"]).write_text(text.replace(mutant["old"], mutant["new"]))
     done = subprocess.run([sys.executable, str(planted / mutant["file"]), "--root", str(child_project), "--list",
                            str(child_project / "mutants.json")], env={**os.environ, "TMPDIR": str(machine)}, capture_output=True, text=True)
-    assert (text.count(mutant["old"]), done.stdout == "six: killed\nten: killed\nmutants: 2; killed by their case: 2\n",
-            sorted(path.name for path in machine.iterdir())) == (1, False, [])
+    assert (text.count(mutant["old"]), done.stdout.splitlines()[-1:], sorted(path.name for path in machine.iterdir())) == (
+        1, ["mutants: 2; killed by their case: 1"], [])  # it ran to its end, and one of the two is no longer killed by its case
+
+
+LATE = "from pathlib import Path\n\nfrom pkg import double\n\nMARK = Path({mark!r})\n\n\ndef test_double():\n    seen = MARK.exists()\n    if double(2) != 4:\n" \
+       "        MARK.write_text('')\n    assert double(2) == 4 or not seen\n"
+
+
+def test_a_survivor_is_asked_once_with_its_reasons_too(tmp_path):  # MD8: a case that passes under its mutant, and would fall at a second asking
+    folder = doubled(tmp_path / "p", {"test_a.py": LATE.format(mark=str(tmp_path / "seen"))}, ("m", "test_a.py::test_double"))
+    done = tool("mutants.py", "--root", str(folder), "--list", str(folder / "mutants.json"), "--reasons", cwd=folder)
+    assert (done.returncode, done.stdout.splitlines()) == (1, ["m: not at its own assertion (exit 0)", "mutants: 1; each at an assertion of its own case: 0"])
 
 
 def test_none_check_reads_no_switch_of_the_machine(checked, monkeypatch):  # NE1

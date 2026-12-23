@@ -1,0 +1,125 @@
+# P11's second red run: the fixes after its two reviews (its expectation's last amendment; decisions 86 and 107)
+
+*One run of red_run_review_p11.py, its parts at the same time, masked by the notes' mask and its worktree's path written as a mark; it records the expectation's blob beside its date (decision 107). In a file of its own, so that a failure's name stands once in each.*
+
+## 1. The fixes after P11's checker and the outside review tool, on df069b4 (the expectation's last amendment): their cases, each `red:`; MD7, whose assertion is stronger, and part A's, whose addresses' domains are drawn, with no red and so passing
+
+Wed Dec 23 18:59:06 -03 2026
+the base: df069b4; the expectation's blob at this run: 2a399027b7f1b4f051a0a4e1cefe1a58325a0528
+
+part A's cases, their addresses' domains drawn, with no red:
+................................................                                                                                                                                                                                                                                                                                                                                                                                                                                                             [100%]
+48 passed in 46.55s
+exit 0
+
+the README's tool and its numbers' kit, the false alarms, the counts, the times:
+....................................FFFF....FFFFFFF..F.FF.....F.FF                                                                                                                                                                                                                                                                                                                                                                                                                                           [100%]
+===================================================================================================================================================================================================================================================== FAILURES =====================================================================================================================================================================================================================================================
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:485: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:490: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:495: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:501: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:556: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:563: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:570: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:570: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:570: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:587: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:587: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:610: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:636: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_readme.py:658: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p10_false_alarms.py:75: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_counts.py:135: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_timing.py:104: AssertionError
+============================================================================================================================================================================================================================================= short test summary info ==============================================================================================================================================================================================================================================
+FAILED tests/test_p10_readme.py::test_the_judged_review_cases_are_summed_once - AssertionError
+FAILED tests/test_p10_readme.py::test_a_planted_case_not_measured_is_refused - AssertionError
+FAILED tests/test_p10_readme.py::test_a_clean_set_that_gitleaks_did_not_read_whole_is_refused - AssertionError
+FAILED tests/test_p10_readme.py::test_a_mutant_asked_once_more_counts_by_its_second_verdict - AssertionError
+FAILED tests/test_p10_readme.py::test_a_readme_that_installs_another_version_is_refused - AssertionError
+FAILED tests/test_p10_readme.py::test_the_readme_alone_owes_what_the_whole_run_says - AssertionError
+FAILED tests/test_p10_readme.py::test_a_version_s_line_in_another_form_is_said[typed] - AssertionError
+FAILED tests/test_p10_readme.py::test_a_version_s_line_in_another_form_is_said[single-quotes] - AssertionError
+FAILED tests/test_p10_readme.py::test_a_version_s_line_in_another_form_is_said[commented] - AssertionError
+FAILED tests/test_p10_readme.py::test_every_output_of_a_measure_names_a_later_version_s_kit[as-it-is] - AssertionError
+FAILED tests/test_p10_readme.py::test_every_output_of_a_measure_names_a_later_version_s_kit[moved] - AssertionError
+FAILED tests/test_p10_readme.py::test_the_reasons_are_counted_over_their_table_s_total - AssertionError
+FAILED tests/test_p10_readme.py::test_the_tools_that_measure_name_their_kit - AssertionError
+FAILED tests/test_p10_readme.py::test_the_mutants_name_the_kit_of_their_copies - AssertionError
+FAILED tests/test_p10_false_alarms.py::test_the_tool_runs_by_its_module_s_name_too - AssertionError
+FAILED tests/test_counts.py::test_counts_say_apart_a_review_case_not_measured - AssertionError
+FAILED tests/test_timing.py::test_the_installed_hook_of_another_kit_is_said - AssertionError
+17 failed, 49 passed in 18.65s
+exit 1
+
+gitleaks' side, what a test is:
+.....................................FFFF..F...............F.......F....F                                                                                                                                                                                                                                                                                                                                                                                                                                    [100%]
+===================================================================================================================================================================================================================================================== FAILURES =====================================================================================================================================================================================================================================================
+E   AssertionError
+<the red's worktree>/tests/test_p8_gitleaks.py:369: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p8_gitleaks.py:376: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p8_gitleaks.py:386: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p8_gitleaks.py:392: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p8_gitleaks.py:410: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_p9_gitleaks.py:222: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_no_red.py:112: AssertionError
+E   AssertionError
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- Captured stdout call -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+excerpts: m-gone: its case is no test of tests/test_a.py
+excerpts: m-file: its case is no test of tests/test_b.py
+<the red's worktree>/tests/test_p9_excerpts.py:93: AssertionError
+============================================================================================================================================================================================================================================= short test summary info ==============================================================================================================================================================================================================================================
+FAILED tests/test_p8_gitleaks.py::test_a_run_that_read_nothing_is_never_a_miss - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_counts_say_what_gitleaks_never_read - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_the_planted_line_is_no_value_of_the_file_s_last_key - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_finding_that_runs_into_the_planted_line_fails_its_side - AssertionError
+FAILED tests/test_p8_gitleaks.py::test_a_tree_with_no_reader_gives_no_sha256 - AssertionError
+FAILED tests/test_p9_gitleaks.py::test_a_run_that_read_nothing_is_never_the_reserve_s_miss - AssertionError
+FAILED tests/test_no_red.py::test_a_test_in_another_form_is_refused_and_a_helper_s_class_is_not - AssertionError
+FAILED tests/test_p9_excerpts.py::test_a_mutant_whose_case_no_test_holds_is_named - AssertionError
+8 failed, 65 passed in 13.85s
+exit 1
+
+the check of deleted tests, the mutants' instrument:
+..FFF.F                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      [100%]
+===================================================================================================================================================================================================================================================== FAILURES =====================================================================================================================================================================================================================================================
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:249: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:258: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:266: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:363: AssertionError
+============================================================================================================================================================================================================================================= short test summary info ==============================================================================================================================================================================================================================================
+FAILED tests/test_tools.py::test_check_tests_names_each_test_of_a_file_skipped_whole[imported] - AssertionError
+FAILED tests/test_tools.py::test_check_tests_names_a_mark_made_a_skip - AssertionError
+FAILED tests/test_tools.py::test_check_tests_names_only_the_tests_that_read_a_skipped_parameter - AssertionError
+FAILED tests/test_tools.py::test_a_survivor_is_asked_once_with_its_reasons_too - AssertionError
+4 failed, 3 passed in 33.02s
+exit 1
+Wed Dec 23 18:59:53 -03 2026

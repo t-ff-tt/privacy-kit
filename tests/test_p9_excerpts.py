@@ -65,10 +65,30 @@ def test_an_empty_list_is_named(tmp_path, capsys):  # EX5 (decision 121, C-12)
         ["excerpts: the list: it holds no mutant", "excerpts: 1 mutants, each occurs once"])
 
 
-def test_a_mutant_whose_case_no_test_holds_is_named(tmp_path):  # NE6 (the expectation of P11, D): a root with its tests, as this one
-    root = listed(tmp_path, {"a.py": "one\n", "tests/test_a.py": "def test_kept(x):\n    assert x\n"}, [])
-    cases = {"m-kept": "test_a.py::test_kept[one]", "m-gone": "test_a.py::test_gone", "m-file": "test_b.py::test_kept"}
+TESTS = """import pytest
+
+
+@pytest.fixture
+def made():
+    return 1
+
+
+@pytest.mark.parametrize("x", ["one"])
+def test_kept(x, made):
+    assert x
+
+
+class TestGroup:
+    def test_moved(self):
+        assert 1
+"""
+
+
+def test_a_mutant_whose_case_no_test_holds_is_named(tmp_path):  # NE6 (the expectation of P11, D): a root with its tests, as this one, by pytest's own collection
+    root = listed(tmp_path, {"a.py": "one\n", "tests/test_a.py": TESTS}, [])
+    cases = {"m-kept": "test_a.py::test_kept[one]", "m-whole": "test_a.py::test_kept", "m-gone": "test_a.py::test_gone", "m-file": "test_b.py::test_kept",
+             "m-parameter": "test_a.py::test_kept[two]", "m-fixture": "test_a.py::made", "m-moved": "test_a.py::test_moved"}
     (root / "tools" / "mutants.json").write_text(json.dumps([{"id": i, "kills": f"tests/{case}", "file": "a.py", "old": "one", "new": "x"}
                                                              for i, case in cases.items()]))
     assert (problems(root), tool_main(root)) == (
-        [("m-gone", "its case is no test of tests/test_a.py"), ("m-file", "its case is no test of tests/test_b.py")], 1)
+        [(name, f"its case is no test of tests/{cases[name].split('::')[0]}") for name in ("m-gone", "m-file", "m-parameter", "m-fixture", "m-moved")], 1)

@@ -363,9 +363,33 @@ def test_a_copy_of_a_written_path_is_no_carried_value():  # RV11, decision 109: 
 
 # One run gives the verdict and the proof that each file was read (the expectation of P11, G; decision 160)
 
-def test_a_run_that_read_nothing_is_never_a_miss(fake):  # GK1
+def test_a_run_that_read_nothing_is_never_a_miss(fake):  # GK1: nor a quiet near miss, nor another rule's quiet case, nor a clean file
     fake[1](first={"triggers": [], "exit": 0})
-    assert verdicts(measured(fake, [stand("token", [("a.txt", content(2))], line=2)])) == [{"verdict": "not read", "why": "its file"}]
+    got = measured(fake, [stand("token", [("a.txt", content(2))], line=2), stand("token", [("a.txt", content(2))], near=True), stand("cpf", [("a.txt", b"one\n")], line=1)])
+    assert (verdicts(got), got.get("clean not read")) == ([{"verdict": "not read", "why": "its file"}] * 3, [0])
+
+
+def test_counts_say_what_gitleaks_never_read():  # GK1, in the table: a near miss is no row of the secrets, and the clean set's zero says of how many
+    built = [stand("token", [("a.txt", b"one\n")], line=1), stand("token", [("a.txt", b"one\n")], near=True)]
+    kit = [{"outcome": "block", "findings": [{"types": ["token"], "place": "content", "file": 0, "line": 1}]}, {"outcome": "pass"}]
+    side = {"failed": None, "cases": [{"verdict": "not read", "why": "its file"}] * 2, "clean": [], "clean not read": [0, 3], "allow comments": 0}
+    assert counts().gitleaks_lines(built, kit, side) == [
+        "gitleaks, planted token content: 0 of 0 caught; elsewhere 0", "kit, planted token content: 1 of 1 as expected", "both, planted token content: 1 of 1",
+        "gitleaks, not read: not a file's content 0, its file 2",
+        "gitleaks, the planted set's near misses: alarms 0; other rules' cases with a finding: 0",
+        "gitleaks, the clean set: hits 0; files not read: 2; inline allow comments: 0"]
+
+
+def test_the_planted_line_is_no_value_of_the_file_s_last_key():  # GK4: by what gitleaks' generic rule lets stand between an operator and its value
+    data = b"one\nkey ="
+    written = attempt(lambda: module().with_canary(data, 3, 1))
+    assert (written.startswith(data), re.search(rb"[=:][\x60'\"\s=]{0,5}gh", written), written.split(b"\n")[-2]) == (True, None, module().canary(3, 1).encode())
+
+
+def test_a_finding_that_runs_into_the_planted_line_fails_its_side(fake):  # GK5: neither the file's own nor the proof that it was read
+    fake[1](span=2)
+    got = measured(fake, [stand("token", [("a.txt", f"one\n{TRIGGER} here".encode())], line=2)])
+    assert (got["failed"], got["cases"]) == ("failed: a finding that runs into the planted line", [])
 
 
 def test_a_run_that_stops_halfway_fails_its_side(fake):  # GK2: with the exit it gives to an error, once some of its findings are written
@@ -378,3 +402,9 @@ def test_a_word_on_its_standard_error_fails_its_side(fake):  # GK3: its zero is 
     fake[1](first={"triggers": [], "exit": 0, "stderr": "a word"})
     got = measured(fake, [stand("token", [("a.txt", content(2))], line=2)])
     assert (got["failed"], got["cases"]) == ("failed: a word on its standard error", [])
+
+
+def test_a_tree_with_no_reader_gives_no_sha256(tmp_path):  # SK4 (the expectation of P11, E): an error, never the sha256 of less
+    binary, config = copy_of(tmp_path)
+    (tmp_path / "evaluation/reader.py").unlink()
+    assert caught((FileNotFoundError,), lambda: counts().measured_by(tmp_path, binary, config)).split(":")[0] == "FileNotFoundError"

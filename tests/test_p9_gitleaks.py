@@ -219,4 +219,4 @@ def test_folders_that_differ_only_in_normalization_are_the_case_s_own(fake):  # 
 def test_a_run_that_read_nothing_is_never_the_reserve_s_miss(fake):  # GK1 (the expectation of P11, G), on this side
     plan = json.loads(fake.with_suffix(".json").read_text())
     fake.with_suffix(".json").write_text(json.dumps({**plan, "first": {"triggers": [], "exit": 0}}))
-    assert side(fake, [secret("r-one")]) == [{"verdict": "not read", "why": "its file"}]
+    assert side(fake, [secret("r-one"), secret("r-near", near=True)]) == [{"verdict": "not read", "why": "its file"}] * 2
