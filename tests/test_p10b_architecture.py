@@ -52,7 +52,8 @@ def test_this_repository_s_drawing(tmp_path):  # AR1
     hooks = [text.find(f'"{name}<br/>') for name in ("pre-commit", "commit-msg", "pre-push")]
     assert (sorted(hooks) == hooks and -1 not in hooks, "with 12 rules" in text, "passes 2 s" in text,
             "0 clean: goes on" in text and "1 blocked, 2 usage error, 3 review," in text and "4 configuration error: stops" in text,
-            "who may commit; and, in files alone," in text, text.count("\n| `")) == (True, True, True, True, True, 6)
+            "Two more lists a person writes:<br/>who may commit; and, in files alone," in text, text.count("\n| `")) == (
+                True, True, True, True, True, 6)
 
 
 def test_a_module_with_no_row_is_named(copy):  # AR2
@@ -70,6 +71,12 @@ def test_a_row_with_no_module_is_named(copy):  # AR3
 def test_a_mode_with_no_words_is_refused(copy):  # AR4
     root = copy("src/privacy_kit/cli.py", '"pre-push": "push"}', '"pre-push": "history"}')
     assert drawn(root) == "SourceError: cli.py: a hook runs a mode this drawing has no words for: history"
+
+
+def test_an_exit_code_with_no_words_is_refused(copy):  # AR7 (decision 158)
+    root = copy("src/privacy_kit/findings.py", "CLEAN, BLOCKED, USAGE, REVIEW, CONFIG = 0, 1, 2, 3, 4\n",
+                "CLEAN, BLOCKED, USAGE, REVIEW, CONFIG = 0, 1, 2, 3, 4\nSTALE = 5\n")
+    assert drawn(root) == "SourceError: findings.py: an exit code with no words, or words with no code: STALE"
 
 
 def test_the_time_limit_is_read(copy):  # AR5

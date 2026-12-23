@@ -1,8 +1,13 @@
 """P10b's D and E: the generated blocks live on more than one page, each on one alone, its links written for its page; and a
 number inside the README's prose stands between two marks and is computed from its record, so that none is typed (P10b's
-expectation; decisions 154 and 157). PG1 reads this repository's own pages; the other cases build roots of their own, with the records
+expectation; decisions 154, 157 and 158). PG1 reads this repository's own pages; the other cases build roots of their own, with the records
 test_p10_readme.py fabricates. The tool is reached at the call, by `call` (decision 86); every value is a count or a name."""
+import re
+
+import pytest
+
 from caught import caught
+from privacy_kit.cli import main
 from test_p10_readme import (RESULT, ROOT, SECRETS, TIMING, WHOLE, block, call, errors, known, method_root, outputs, readme,
                              refusals_root, tool)
 
@@ -61,6 +66,22 @@ def test_write_pages_rewrites_each_page_and_no_other_byte(tmp_path):  # PG6
             + "\n", path.read_bytes() == before) == ([f"{MADE}: refusals"], True, True)
 
 
+def test_a_page_with_a_number_of_its_own_unmarked_is_named(tmp_path):  # PG7 (decision 158)
+    root = refusals_root(tmp_path)
+    page = root / "docs" / "how-it-was-measured.md"
+    page.write_text(f"# Measured\n\nAt most 3.418, and {mark('whole-commit', 1.5)} times.\n")
+    found = call("check", root, page)
+    assert ("number planted-entropy: missing" in found, "number whole-commit: missing" in found) == (True, False)
+
+
+def test_the_page_of_use_names_each_command_of_the_kit(capsys):  # US1 (decision 158)
+    with pytest.raises(SystemExit):
+        main(["--help"])
+    modes = re.search(r"\{([a-z,]+)\}", capsys.readouterr().out).group(1).split(",")
+    page = (ROOT / "docs" / "usage.md").read_text()
+    assert (sorted(re.findall(r"^- `kit ([a-z]+)", page, re.M)), "those of [Try it](../README.md#try-it)" in page) == (sorted(modes), True)
+
+
 def test_a_changed_digit_in_a_marked_number_is_named(tmp_path):  # FN1
     root = refusals_root(tmp_path)
     right, wrong = (readme(root, f"The kit stopped my data {mark('own-refusals', n)} times.") and call("check", root, root / "README.md",
@@ -92,6 +113,11 @@ def test_a_number_typed_in_the_prose_is_named_by_its_line(tmp_path):  # FN4
     assert call("check", tmp_path, path, required=[]) == ["line 5: a number typed by hand"]
 
 
+def test_a_decimal_typed_in_the_prose_is_named_by_its_line(tmp_path):  # FN9 (decision 158)
+    path = readme(tmp_path, "It took 0.46 s, and 8.5% of them.")
+    assert call("check", tmp_path, path, required=[]) == ["line 5: a number typed by hand"]
+
+
 def decided(root):
     (root / "docs").mkdir(exist_ok=True)
     (root / "docs" / "DECISIONS.md").write_text("# Decisions\n\n1. **One.**\n\n2. **Two.**\n")
@@ -109,12 +135,17 @@ def test_a_decision_that_does_not_exist_is_named(tmp_path):  # FN6
     assert call("check", tmp_path, path, required=[]) == ["line 5: a decision that does not exist"]
 
 
-def test_the_number_behind_all_is_refused_with_one_not_killed(tmp_path):  # FN7
+def test_the_number_behind_all_is_refused_with_one_not_killed(tmp_path):  # FN7 (decision 158: each defect once)
+    distinct = "ok: the list at the freeze: entries, distinct defects, and more: ({}, 2, 1, 1)"
+    outputs(tmp_path, "P10b", [("checker-proofs-p10b-2.out", distinct.format(3))])
     outputs(tmp_path, "P9", [("whole-list-p9-freeze-last.out", WHOLE)])
     some = call("number", tmp_path, "planted-defects")
     outputs(tmp_path, "P9", [("whole-list-p9-freeze-last.out", WHOLE.replace("error: the case fell by an exception", "killed"))])
-    assert (some, call("number", tmp_path, "planted-defects")) == (
-        "SourceError: number planted-defects: 2 of 3 killed, where its sentence says all", "3")
+    every = call("number", tmp_path, "planted-defects")
+    outputs(tmp_path, "P10b", [("checker-proofs-p10b-2.out", distinct.format(4))])
+    assert (some, every, call("number", tmp_path, "planted-defects")) == (
+        "SourceError: number planted-defects: 2 of 3 killed, where its sentence says all", "2",
+        "SourceError: number planted-defects: P10b's checker-proofs-p10b-2.out: no count of the distinct defects of a list of 3")
 
 
 def test_the_run_s_the_times_and_the_corpus_s_numbers(tmp_path):  # FN8
@@ -138,7 +169,8 @@ def test_the_near_misses_that_must_block(tmp_path):  # NM1 (decision 157)
              '"quiet": 4}\ngitleaks, url_credentials: must block {}; must pass {}; near miss {"missed": 3}')
     outputs(tmp_path, "P9", [("run-1-result.out", RESULT.replace("alpha: measured", "token: measured") + sides)])
     assert ("gitleaks read 6 of them and caught 1; the kit gave the expected result on 1 of the 1 near misses of these types"
-            in call("generated", tmp_path, "reserve-gitleaks"))
+            in call("generated", tmp_path, "reserve-gitleaks"),
+            "on the reserve's must-block secrets it read" in call("generated", tmp_path, "headline")) == (True, True)  # NM2 (decision 158)
 
 
 def test_the_numbers_read_from_a_step_s_outputs(tmp_path):  # RN1, RN2 (decision 157)
