@@ -2186,5 +2186,15 @@
  {"id": "near-misses-every-type", "kills": "tests/test_p10b_pages.py::test_the_near_misses_that_must_block", "file": "tools/readme.py",
   "old": " if rule in SECRETS and \"near miss\" in kinds]", "new": " if \"near miss\" in kinds]"},
  {"id": "longer-ids-first-alone", "kills": "tests/test_p10b_pages.py::test_the_numbers_read_from_a_step_s_outputs", "file": "tools/readme.py",
-  "old": " for size, n, share in longer),", "new": " for size, n, share in longer[:1]),"}
+  "old": " for size, n, share in longer),", "new": " for size, n, share in longer[:1]),"},
+ {"id": "numbers-decimal-passes", "kills": "tests/test_p10b_pages.py::test_a_decimal_typed_in_the_prose_is_named_by_its_line", "file": "tools/readme.py",
+  "old": "|\\bv\\d+\\.\\d+(?:\\.\\d+)?\\b|", "new": "|\\bv?\\d+\\.\\d+(?:\\.\\d+)?\\b|"},
+ {"id": "pages-mark-unheld", "kills": "tests/test_p10b_pages.py::test_a_page_with_a_number_of_its_own_unmarked_is_named", "file": "tools/readme.py",
+  "old": "        problems += [f\"number {name}: missing\" for name in HELD.get(page, ()) if f\"<!-- n: {name} -->\" not in text]\n", "new": "        pass\n"},
+ {"id": "defects-counted-twice", "kills": "tests/test_p10b_pages.py::test_the_number_behind_all_is_refused_with_one_not_killed", "file": "tools/readme.py",
+  "old": "    return f\"{int(found.group(2)):,}\"\n", "new": "    return listed\n"},
+ {"id": "defects-of-any-list", "kills": "tests/test_p10b_pages.py::test_the_number_behind_all_is_refused_with_one_not_killed", "file": "tools/readme.py",
+  "old": "    if not found or f\"{int(found.group(1)):,}\" != listed:\n", "new": "    if not found:\n"},
+ {"id": "drawing-code-unseen", "kills": "tests/test_p10b_architecture.py::test_an_exit_code_with_no_words_is_refused", "file": "tools/architecture.py",
+  "old": "    if named != set(CODES):\n", "new": "    if set(CODES) - named:\n"}
 ]

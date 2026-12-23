@@ -1,6 +1,6 @@
 # P10b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 05:47:46 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; and 1 to 41 at the corrections those returns asked for, with the move's proof and its rehearsal once more and the visible words; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 05:53:22 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-guide-rehearsal-p10b.out: P10b's first session's opening: the session checks' one changed line, the guide's, now compared with the revision AGENTS.md cites, on a known yes and a known no; STATUS
 
@@ -824,3 +824,85 @@ ok: a translation label: exit 1; with its exception, 0
 steps 3; not as expected 0
 exit 0
 Wed Dec 23 05:45:28 -03 2026
+
+## 39. moved-check-p10b-4.out: P10b, the proof of the move, after the corrections of the checker and of the first-time reader: the 285 lines with text of the README of a7abc7c, 0 not found, 19 changed by the expectation's exceptions, the list's items looked for whole and each once, whatever their order; P10b's expectation
+
+Wed Dec 23 05:51:09 -03 2026
+README.md: 28 lines
+docs/how-it-was-measured.md: 107 lines
+docs/usage.md: 13 lines
+docs/not-caught.md: 34 lines
+docs/false-alarms.md: 2 lines
+docs/ARCHITECTURE.md: 8 lines
+docs/STATUS.md: 1 lines
+docs/how-it-was-made.md: 81 lines
+lines with text 285; with no destination 0; rewritten 5; a list's heading or marks, now its page's title 6; changed by the exceptions 19; not found 0
+exit 0
+Wed Dec 23 05:51:09 -03 2026
+
+## 40. moved-rehearsal-p10b-5.out: P10b, that proof's rehearsal, with one round more: a limit gone and another written twice, the count the same, fails too; 8 rounds, 0 wrong
+
+Wed Dec 23 05:51:09 -03 2026
+ok: yes: the pages as they are: exit 0, expected 0
+ok: no: a limit deleted: exit 1, expected 1
+ok: no: a word changed: exit 1, expected 1
+ok: no: two lines swapped: exit 1, expected 1
+ok: no: an address to another file: exit 1, expected 1
+ok: no: a line the audit corrects, left as it was: exit 1, expected 1
+ok: no: a limit gone and another written twice, the count the same: exit 1, expected 1
+ok: no: a page that is gone: exit 1, expected 1
+rehearsal: 8 rounds, wrong 0
+exit 0
+Wed Dec 23 05:51:10 -03 2026
+
+## 41. words-returns-p10b.out: P10b, after those corrections: the visible words of the README, 1,300, the most the owner's rule allows, and of each page it links; decision 154, its note; decision 158
+
+Wed Dec 23 05:53:22 -03 2026
+README.md: 1,300 visible words
+    301 # Privacy kit
+    120 ## Try it
+    228 ## Architecture
+     42 ## What it blocks
+     59 ## What it does not catch
+     48 ## Known false alarms
+    119 ## Why it is built this way
+     69 ## How it was measured
+    167 ## How it was made
+     68 ## The kit with agents
+     79 ## Resumo em português
+docs/usage.md: 923 visible words
+     40 # Using the kit
+    534 ## The commands
+    252 ## What it blocks
+     97 ## The exit codes
+docs/not-caught.md: 1,931 visible words
+    122 # What the kit does not catch
+    353 ## Passwords
+    607 ## Tokens, numbers, addresses and names
+    145 ## Files
+    381 ## Git
+    323 ## Outside the kit
+docs/false-alarms.md: 1,133 visible words
+   1133 # The known false alarms
+docs/how-it-was-measured.md: 2,268 visible words
+    304 # How it was measured
+    728 ## The blind reserve, the main measure
+    291 ## gitleaks beside the kit
+    377 ## The planted set
+     74 ## The clean set
+    159 ## A public corpus
+     72 ## What was measured
+    263 ## Time and cost
+docs/how-it-was-made.md: 1,391 visible words
+    484 # How it was made
+    172 ## What the checks caught
+    314 ## Mutants and tests
+     89 ## What else the records hold
+    120 ## What the AI wrote and what I decided
+     97 ## The kit with agents
+    115 ## License and third parties
+docs/ARCHITECTURE.md: 382 visible words
+     55 # Architecture: the choices
+    327 ## The choices, and what was discarded
+exit 0
+Wed Dec 23 05:53:22 -03 2026

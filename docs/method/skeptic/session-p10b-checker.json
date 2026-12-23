@@ -1,0 +1,605 @@
+{
+ "checked": [
+  "Item 1. README.md, whole, sentence by sentence, with the drawing's boxes and the tables' cells: against the modules of src/privacy_kit/, read whole; P9's outputs 115 and 143; P10's 13, 14, 23, 24, 25 and 63; P10b's 1 to 35; and the decisions the README cites. The refused commit's three lines, the blind counts, the times, the corpus's numbers, the 12 rules, the 2 s and the five exit codes equal their records or the code.",
+  "Item 2. The two lists: every line that git diff -U0 a7abc7c HEAD shows, against the rules' patterns and the output each cites. The four pages: every line with no line in the earlier README, against its source. The one changed line between 40cbbfb and v1.0.0, and no line in src/, the runner and the reader between v1.0.0 and HEAD, seen by git diff.",
+  "Item 3. The texts against each other: the README, the four pages, the two lists, decisions 153 to 157 and the notes of 2026-12-23, AGENTS.md, 12, PLAN.md, 1, 2.1 to 2.9 and 2.13 and its other lines that name the README, the glossary's two changed rows, STATUS and the start page.",
+  "Item 4. The first screen, read as someone who stops there would.",
+  "Item 5. The report, whole, each number against P10b's outputs and red.txt (40 exception lines, all AssertionError). By read-only commands, as the report says: 820 lines added, 19 blocks, 29 marks, the limits from 33 to 49, the false alarms from 2 to 7, the mutants from 1,071 to 1,094, 32 and 9 dated notes, 190 units and 435 citations. STATUS's items from the owner's second audit, against the tests, tools/mutants.json, evaluation/gitleaks.py, tools/counts.py and src/: none contradicted; what needs a run was not run, and the two marked to be validated stay so.",
+  "Item 6. tools/readme.py, tools/architecture.py and tools/clean_clone.py, whole.",
+  "Item 7. The changed tests, against the expectation's table: the eight that changed are the listed ones; none proves less outside what the table says; RM19's change is not the one described (S-32).",
+  "Item 8. The leak read, on the added lines of the whole diff, by counts: the owner's name, 0; the owner's own project, 0; home folders with a user name, 0; tokens, private keys, CPF, CNPJ, formatted phones, bare 11- and 14-digit runs and URLs with a user, 0; a subject of the owner's private life, 0 (the words found are the brief's own sentence and a record's use of another sense); e-mail addresses, only the models' no-reply address; the account's name masked where a login's output stands.",
+  "Read less closely: P10's new outputs, 350 to 367, by their titles and two sections whole; the sentence table past the README's rows; the citations' files, only their excerpts. Not read, as the brief leaves out: the moved lines, the reserve, any agent's transcript."
+ ],
+ "findings": [
+  {
+   "id": "S-01",
+   "severity": "medium",
+   "file": "README.md",
+   "text_excerpt": "GitHub's newest installation token; and two kinds of file it takes for text",
+   "source": "docs/method/P10b/notes-outputs.txt:209",
+   "source_excerpt": "ok | GitHub's installation token | the form with an id and a JWT | exit 0",
+   "problem": "The record proves only that a text in that form passes. No record holds a page of GitHub's for the form, nor that it is the newest: docs/method/facts-before-reserve.md, 2, cites GitHub for the prefixes alone, and the sentence table's proof is this same output. AGENTS.md, 6 asks that a claim about a third party be checked at its source, and docs/how-it-was-made.md says that GitHub's pages are cited where they are used. It stands on the first screen.",
+   "new_text": "a token with GitHub's `ghs_` prefix, an id and a JWT; and two kinds of file it takes for text",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P10b/notes-outputs.txt",
+    "line": 209,
+    "excerpt": "ok | GitHub's installation token | the form with an id and a JWT | exit 0"
+   }
+  },
+  {
+   "id": "S-02",
+   "severity": "medium",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "- GitHub's newest installation token: `ghs_`, an id, `_` and a JWT (decision 155).",
+   "source": "docs/method/P10b/notes-outputs.txt:209",
+   "source_excerpt": "ok | GitHub's installation token | the form with an id and a JWT | exit 0",
+   "problem": "The same claim as S-01, at the list: decision 155 gives no source for the form nor for \"newest\". The other lines here on GitHub cite its page and the day it was read.",
+   "new_text": "- A token in the form `ghs_`, an id, `_` and a JWT (decision 155); that GitHub issues installation tokens so, and that this is its newest form, is to be validated at GitHub's page.",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P10b/notes-outputs.txt",
+    "line": 209,
+    "excerpt": "ok | GitHub's installation token | the form with an id and a JWT | exit 0"
+   }
+  },
+  {
+   "id": "S-03",
+   "severity": "medium",
+   "file": "README.md",
+   "text_excerpt": "is not taken for \"clean\", but for the two files above.",
+   "source": "docs/method/P10b/notes-outputs.txt:382",
+   "source_excerpt": "ok: a submodule's commit with a token, and the superproject's clean: (0, 0, True)",
+   "problem": "The exceptions are said as two and closed; the kit's own list holds more. The superproject's hooks read a submodule's path alone and say clean (docs/not-caught.md, line 38; this step's own output), and a crafted UTF-16 file with no byte-order mark is read as text and passes (docs/method/P2/review.md, line 19; docs/not-caught.md, line 17). It is the sentence on the trade that weighs most.",
+   "new_text": "is not taken for \"clean\", but for the two files above and what [the list](docs/not-caught.md) says passes unread.",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P10b/notes-outputs.txt",
+    "line": 382,
+    "excerpt": "ok: a submodule's commit with a token, and the superproject's clean: (0, 0, True)"
+   }
+  },
+  {
+   "id": "S-04",
+   "severity": "medium",
+   "file": "README.md",
+   "text_excerpt": "A CI that rereads ten thousand at every push would take about <!-- n: time-ten-thousand-commits -->7 minutes<!-- /n --> (estimate).",
+   "source": "docs/method/P9/notes-outputs.txt:5498",
+   "source_excerpt": "a history of 1000 commits: 41.631 s, exit 0; limit 60 s: within",
+   "problem": "The estimate is ten times the MacBook's 41.631 s (tools/readme.py, time_numbers), and the sentence gives it to a CI. No record times the whole-repository mode on a CI's runner, and STATUS says that a slower machine may not keep the limit. A team would size its CI by this number.",
+   "new_text": "A CI that rereads ten thousand at every push would take about <!-- n: time-ten-thousand-commits -->7 minutes<!-- /n --> at this Mac's speed (estimate).",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P9/notes-outputs.txt",
+    "line": 5498,
+    "excerpt": "a history of 1000 commits: 41.631 s, exit 0; limit 60 s: within"
+   }
+  },
+  {
+   "id": "S-05",
+   "severity": "medium",
+   "file": "tools/readme.py",
+   "text_excerpt": "MAY = re.compile(r\"\\bv?\\d+\\.\\d+(?:\\.\\d+)?\\b|\\b[A-Z]{2}\\d+\\b|\\b\\d+-digit\\b\")",
+   "source": "tools/readme.py:45",
+   "source_excerpt": "MAY = re.compile(r\"\\bv?\\d+\\.\\d+(?:\\.\\d+)?\\b|\\b[A-Z]{2}\\d+\\b|\\b\\d+-digit\\b\")",
+   "problem": "The `v` is optional, so any decimal is taken for a version and removed before the check: `0.46 s`, `6.4 s` or `8.5%` typed by hand in the README's prose raises no problem, and those are its measured decimals. FN4 tries only `15,734`, so no test sees it. The tool's docstring (\"no number is typed in the README's prose\") and the report (\"a digit typed in the README's prose [...] is refused\") say more than the code does. Today's README holds no such number. It asks for a case of its own, red first.",
+   "new_text": "MAY = re.compile(r\"\\bPython \\d+\\.\\d+\\b|\\bv\\d+\\.\\d+(?:\\.\\d+)?\\b|\\b[A-Z]{2}\\d+\\b|\\b\\d+-digit\\b\")",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "tools/readme.py",
+    "line": 45,
+    "excerpt": "MAY = re.compile(r\"\\bv?\\d+\\.\\d+(?:\\.\\d+)?\\b|\\b[A-Z]{2}\\d+\\b|\\b\\d+-digit\\b\")"
+   }
+  },
+  {
+   "id": "S-06",
+   "severity": "medium",
+   "file": "docs/usage.md",
+   "text_excerpt": "Then commit as usual. A commit holding a secret or a personal datum stops,",
+   "source": "docs/DECISIONS.md:546",
+   "source_excerpt": "the message mode also reads Git's comment lines of an editor's template and the diff of `git commit -v`, which fails closed, and `-m` or `-F` avoid",
+   "problem": "A stop by mistake that the kit knows and no page a reader opens says: neither the README, usage.md, not-caught.md nor false-alarms.md holds it. The code reads the message file whole (src/privacy_kit/cli.py, message()), so `git commit -v` on a change that removes a secret or an address is refused. This step's own search sent this content to not-caught.md (P10b's outputs, 10, decision 69), where it is not.",
+   "new_text": "Then commit as usual, with `-m` or `-F` for the message: from an editor, the commit-msg hook also reads the template's comment lines and, with `git commit -v`, the diff, so a value on a line you remove stops the commit too (decision 69). A commit holding a secret or a personal datum stops,",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/DECISIONS.md",
+    "line": 546,
+    "excerpt": "the message mode also reads Git's comment lines of an editor's template and the diff of `git commit -v`, which fails closed, and `-m` or `-F` avoid"
+   }
+  },
+  {
+   "id": "S-07",
+   "severity": "low",
+   "file": "docs/DECISIONS.md",
+   "text_excerpt": "the message mode's and the terms' limits: the README no longer shows the list whole; its one place is [not-caught.md](not-caught.md), which the README counts and links.",
+   "source": "docs/DECISIONS.md:546",
+   "source_excerpt": "the message mode also reads Git's comment lines of an editor's template and the diff of `git commit -v`, which fails closed, and `-m` or `-F` avoid",
+   "problem": "The dated note under decision 69 says that both limits live in not-caught.md. The message mode's is on no page (S-06), and the terms' cost is in usage.md. Decision 154 says that a content sent to the README that neither it nor its page holds reopens it.",
+   "new_text": "the message mode's limit and the terms' cost are in [usage.md](usage.md); the terms' capitals and the commits that run no pre-commit hook, in [not-caught.md](not-caught.md); the README links both.",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/DECISIONS.md",
+    "line": 546,
+    "excerpt": "the message mode also reads Git's comment lines of an editor's template and the diff of `git commit -v`, which fails closed, and `-m` or `-F` avoid"
+   }
+  },
+  {
+   "id": "S-08",
+   "severity": "medium",
+   "file": "tools/readme.py",
+   "text_excerpt": "gitleaks, beside the kit on the reserve's secrets it read, caught {caught}",
+   "source": "docs/method/P10b/notes-outputs.txt:409",
+   "source_excerpt": "must block: read 44, caught 20; near misses that must block: read 7, caught 3",
+   "problem": "The README was corrected to say that the 44 are the must-block secrets; the block `headline`, the first paragraph of docs/how-it-was-measured.md, still calls them the reserve's secrets that gitleaks read. It read 51 that must block, as line 58 of the same page says: two sentences of one page disagree. After the edit, `--write` rewrites the page.",
+   "new_text": "gitleaks, beside the kit on the reserve's must-block secrets it read, caught {caught}",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P10b/notes-outputs.txt",
+    "line": 409,
+    "excerpt": "must block: read 44, caught 20; near misses that must block: read 7, caught 3"
+   }
+  },
+  {
+   "id": "S-09",
+   "severity": "medium",
+   "file": "docs/false-alarms.md",
+   "text_excerpt": "The ways out of the second item and of the last four were run on v1.0.0",
+   "source": "docs/method/P10b/notes-outputs.txt:379",
+   "source_excerpt": "ok: and not a message's: (True, True)",
+   "problem": "This step's own output shows that an exception does not lift a hit in a message, and the code lifts none in a tag or a name either (src/privacy_kit/cli.py, judged() and history()). Only two words of the README's drawing say it. This page's first item is a CI run's id, which people cite in a commit message, where the exception it offers does nothing.",
+   "new_text": "An exception holds for a file's path and content alone: in a message, a tag or a branch's name, the way out is to change the text. The ways out of the second item and of the last four were run on v1.0.0",
+   "blocks": false,
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P10b/notes-outputs.txt",
+    "line": 379,
+    "excerpt": "ok: and not a message's: (True, True)"
+   }
+  },
+  {
+   "id": "S-10",
+   "severity": "medium",
+   "file": "README.md",
+   "text_excerpt": "Algumas formas comuns de senha ainda passam caladas na v1.0.0.",
+   "source": "docs/DECISIONS.md:1190",
+   "source_excerpt": "52 forms pass with exit 0 (24 of a password, 20 of a value right after a written escape, 3 of an e-mail in a CSV, 1 of a token, 2 files taken for text, 2 documents in part)",
+   "problem": "Whoever reads only the summary believes that passwords alone pass in silence. 28 of the 52 forms are something else, a CPF, a CNPJ and a phone among them, which are what a Brazilian reader comes for. The English first screen says so; the summary does not, and it links no list.",
+   "new_text": "Entre o que ainda passa calado na v1.0.0: algumas formas comuns de senha, e um token, um CPF, um CNPJ ou um telefone logo depois de um `\\n` escrito ([a lista inteira](docs/not-caught.md), em inglês).",
+   "blocks": false,
+   "citation": {
+    "type": "repository",
+    "file": "docs/DECISIONS.md",
+    "line": 1190,
+    "excerpt": "52 forms pass with exit 0 (24 of a password, 20 of a value right after a written escape, 3 of an e-mail in a CSV, 1 of a token, 2 files taken for text, 2 documents in part)"
+   }
+  },
+  {
+   "id": "S-11",
+   "severity": "low",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "it takes a name that starts with `.env`, `.ini`, `.yaml`, `.yml`, `.toml`, `.properties`, `.conf`, `.sh`, `.bash` and `.zsh`;",
+   "source": "src/privacy_kit/rules.py:54",
+   "source_excerpt": "(name.startswith(\".env\") or name.endswith(CONFIGURATION + SHELL))",
+   "problem": "As written, a name has to start with `.yaml` or `.ini`, so a reader concludes that `config.yaml` is not covered. The code asks for a name that starts with `.env` or ends in one of the others.",
+   "new_text": "it takes a name that starts with `.env` or ends in `.ini`, `.yaml`, `.yml`, `.toml`, `.properties`, `.conf`, `.sh`, `.bash` or `.zsh`;",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 54,
+    "excerpt": "(name.startswith(\".env\") or name.endswith(CONFIGURATION + SHELL))"
+   }
+  },
+  {
+   "id": "S-12",
+   "severity": "low",
+   "file": "tools/architecture.py",
+   "text_excerpt": "\"\"\"Each exit code with its words, in order.\"\"\"",
+   "source": "tools/architecture.py:78",
+   "source_excerpt": "return sorted((ast.literal_eval(assigned(root, \"findings\", name)), words) for name, words in CODES.items())",
+   "problem": "The docstring (line 5) and the expectation say that an exit code with no words is a problem, never a guess. The function walks its own table alone, so a sixth code added to findings.py leaves the drawing at five, with no problem raised; AR1 still passes. No case nor mutant tries it. It asks for one, red first.",
+   "new_text": "\"\"\"Each exit code with its words, in order; a code of findings.py with no words, or words with no code, is a problem.\"\"\"\n    found = {n.id for node in module(root, \"findings\").body if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Tuple)\n             for n in node.targets[0].elts}\n    if found != set(CODES):\n        raise SourceError(f\"findings.py: an exit code with no words, or words with no code: {', '.join(sorted(found ^ set(CODES)))}\")",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "tools/architecture.py",
+    "line": 78,
+    "excerpt": "return sorted((ast.literal_eval(assigned(root, \"findings\", name)), words) for name, words in CODES.items())"
+   }
+  },
+  {
+   "id": "S-13",
+   "severity": "low",
+   "file": "docs/how-it-was-made.md",
+   "text_excerpt": "What the README says of gitleaks' release rests on decision 99;",
+   "source": "docs/how-it-was-measured.md:46",
+   "source_excerpt": "the release carries no signature nor attestation and its tag is lightweight",
+   "problem": "The README says nothing of gitleaks' release since the move: the sentence went to how-it-was-measured.md, and this one stayed as it was. The expectation's pairs of sentences that speak of the README do not list it.",
+   "new_text": "What [how-it-was-measured.md](how-it-was-measured.md) says of gitleaks' release rests on decision 99;",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/how-it-was-measured.md",
+    "line": 46,
+    "excerpt": "the release carries no signature nor attestation and its tag is lightweight"
+   }
+  },
+  {
+   "id": "S-14",
+   "severity": "low",
+   "file": "README.md",
+   "text_excerpt": "planted defects were caught, each by its own test;",
+   "source": "docs/how-it-was-made.md:62",
+   "source_excerpt": "so its 1,025 pairs hold 1,020 distinct defects",
+   "problem": "The README counts 1,025 planted defects; the page it links says that the list's 1,025 entries hold 1,020 distinct ones. The audit's correction reached the page alone.",
+   "new_text": "entries of the list of planted defects were caught, each by its own test;",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/how-it-was-made.md",
+    "line": 62,
+    "excerpt": "so its 1,025 pairs hold 1,020 distinct defects"
+   }
+  },
+  {
+   "id": "S-15",
+   "severity": "low",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "([AGENTS.md](../AGENTS.md), 7) do not apply, and the README says so.",
+   "source": "docs/how-it-was-measured.md:40",
+   "source_excerpt": "The kit has no AI model, so the deletion test and the average of 5 runs of the method",
+   "problem": "The README no longer says it: the sentence is on how-it-was-measured.md. The search behind decision 154 changed line 11 of this same section and missed this one.",
+   "new_text": "([AGENTS.md](../AGENTS.md), 7) do not apply, and [how-it-was-measured.md](how-it-was-measured.md), which the README links, says so.",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/how-it-was-measured.md",
+    "line": 40,
+    "excerpt": "The kit has no AI model, so the deletion test and the average of 5 runs of the method"
+   }
+  },
+  {
+   "id": "S-16",
+   "severity": "low",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "and the README says that the blind number does not cover it;",
+   "source": "docs/how-it-was-measured.md:9",
+   "source_excerpt": "the blind number covers the reserve's cases alone, not the whole-repository mode nor another disk or system",
+   "problem": "As S-15: the README no longer says that the blind number leaves the whole-repository mode out; the page does.",
+   "new_text": "and [how-it-was-measured.md](how-it-was-measured.md) says that the blind number does not cover it;",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/how-it-was-measured.md",
+    "line": 9,
+    "excerpt": "the blind number covers the reserve's cases alone, not the whole-repository mode nor another disk or system"
+   }
+  },
+  {
+   "id": "S-17",
+   "severity": "low",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "the README's install writes `<this repository's URL>`.",
+   "source": "README.md:24",
+   "source_excerpt": "git clone --branch v1.0.0 <repository-url> privacy-kit",
+   "problem": "The placeholder changed in this step. Decision 137 got its note, and this line of the plan still gives the old one as the README's.",
+   "new_text": "the README's install writes `<this repository's URL>`, and `<repository-url>` since 2026-12-23 (decision 137, its note).",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "README.md",
+    "line": 24,
+    "excerpt": "git clone --branch v1.0.0 <repository-url> privacy-kit"
+   }
+  },
+  {
+   "id": "S-18",
+   "severity": "low",
+   "file": "docs/method/P10b/report.md",
+   "text_excerpt": "each with its rate or its bound and a way out that was run (13, 19 and 22).",
+   "source": "docs/false-alarms.md:3",
+   "source_excerpt": "The ways out of the second item and of the last four were run on v1.0.0",
+   "problem": "Five of the seven ways out were run. Those of the 11-digit id and of the translation label were not, by the page's own head and by outputs 13 and 22.",
+   "new_text": "each with its rate or its bound and a way out, five of the seven run (13, 19 and 22).",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/false-alarms.md",
+    "line": 3,
+    "excerpt": "The ways out of the second item and of the last four were run on v1.0.0"
+   }
+  },
+  {
+   "id": "S-19",
+   "severity": "low",
+   "file": "docs/method/P10b/report.md",
+   "text_excerpt": "the ways out, 9 of 9 and 3 of 3 (13 and 22)",
+   "source": "docs/method/P10b/notes-outputs.txt:321",
+   "source_excerpt": "ok: a partial clone: contents lacking 5; `kit repository` exit 0; lacking after it 0",
+   "problem": "The ninth step of output 13 is the partial clone, which is no way out: the ways out there are six exceptions and two texts written otherwise.",
+   "new_text": "the ways out, 8 of 8 and 3 of 3, and the partial clone's step (13 and 22)",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P10b/notes-outputs.txt",
+    "line": 321,
+    "excerpt": "ok: a partial clone: contents lacking 5; `kit repository` exit 0; lacking after it 0"
+   }
+  },
+  {
+   "id": "S-20",
+   "severity": "low",
+   "file": "docs/method/P10b/report.md",
+   "text_excerpt": "285 of 285: 280 there, 5 rewritten as decision 156 says; 14 of the 280 changed by the exceptions it lists (23)",
+   "source": "docs/method/P10b/notes-outputs.txt:505",
+   "source_excerpt": "rewritten 5; a list's heading or marks, now its page's title 6; changed by the exceptions 14; not found 0",
+   "problem": "Six of the 280 are not there: they are the headings and marks of the two lists, which gave way to a page's title. The record counts them apart, and its lines by page add to 274.",
+   "new_text": "285 of 285: 274 there, 14 of them changed by the exceptions it lists; 6 of a list's heading or marks, now its page's title; 5 rewritten as decision 156 says (23)",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P10b/notes-outputs.txt",
+    "line": 505,
+    "excerpt": "rewritten 5; a list's heading or marks, now its page's title 6; changed by the exceptions 14; not found 0"
+   }
+  },
+  {
+   "id": "S-21",
+   "severity": "low",
+   "file": "docs/method/P10b/report.md",
+   "text_excerpt": "52 forms, each beside a control that blocks",
+   "source": "docs/DECISIONS.md:1190",
+   "source_excerpt": "each group beside a control that blocks",
+   "problem": "The controls are one or a few a group, not one a form, as decision 155 and output 9 say.",
+   "new_text": "52 forms, each group beside a control that blocks",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/DECISIONS.md",
+    "line": 1190,
+    "excerpt": "each group beside a control that blocks"
+   }
+  },
+  {
+   "id": "S-22",
+   "severity": "low",
+   "file": "docs/method/P10b/report.md",
+   "text_excerpt": "820 lines added outside `docs/`, against 473 to 676 foreseen and a ceiling of 1,014",
+   "source": "docs/method/P10b/report.md:3",
+   "source_excerpt": "Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named.",
+   "problem": "No recorded output holds the 820, and the row cites none. The same goes for the 19 blocks and 29 marks, the mutants' 1,071, 1,094, 25, 2 and 2, the sentence table's 190 and 435 and the About's 347. All but the 347, the 25 and the two 2s were seen right here by read-only commands. An output that prints them all, cited in each place, closes it better than this edit, which only names the command.",
+   "new_text": "820 lines added outside `docs/`, by `git diff --shortstat 8f7a2fd HEAD -- . ':!docs'`, against 473 to 676 foreseen and a ceiling of 1,014",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P10b/report.md",
+    "line": 3,
+    "excerpt": "Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named."
+   }
+  },
+  {
+   "id": "S-23",
+   "severity": "low",
+   "file": "docs/method/P10b/report.md",
+   "text_excerpt": "| the suite | 1,612 of 1,612 (28) |",
+   "source": "docs/method/P10b/red.txt:257",
+   "source_excerpt": "## 4. The first-time reader's role: RD1, on 1ca5093",
+   "problem": "The suite, the None-check, the mutants and the checks of the tests ran before RD1 and its line in tools/readme.py, which came in with the report's own commit, so its tree holds one test more than any number of the table. The report names RD1 further down and does not say this.",
+   "new_text": "| the suite | 1,612 of 1,612, before RD1 joined it, as the rows on the mutants, the tests and the None-check (28) |",
+   "blocks": false,
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P10b/red.txt",
+    "line": 257,
+    "excerpt": "## 4. The first-time reader's role: RD1, on 1ca5093"
+   }
+  },
+  {
+   "id": "S-24",
+   "severity": "low",
+   "file": "docs/usage.md",
+   "text_excerpt": "3, review (a file too big, binary or unreadable; a search past 2 s;",
+   "source": "src/privacy_kit/cli.py:148",
+   "source_excerpt": "\"failed\": \"its search failed\", \"unreadable\": \"unreadable\"}[why]",
+   "problem": "The causes read as a closed list, and two of the code's are missing: a search that fails, and a message with a NUL byte (cli.py, line 309).",
+   "new_text": "3, review (a file too big, binary or unreadable; a search that fails or passes 2 s; a message with a NUL byte;",
+   "blocks": false,
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/cli.py",
+    "line": 148,
+    "excerpt": "\"failed\": \"its search failed\", \"unreadable\": \"unreadable\"}[why]"
+   }
+  },
+  {
+   "id": "S-25",
+   "severity": "low",
+   "file": "docs/usage.md",
+   "text_excerpt": "The commit exits 1. Before you publish, `kit repository` reads the whole history, every branch and tag.",
+   "source": "src/privacy_kit/cli.py:487",
+   "source_excerpt": "[f\"kit: identity: {show(line)}\" for line in order]",
+   "problem": "The README's drawing says of the four runs, the CI's among them, that they print the place and the type, never the value. That holds for a finding; but `kit repository` ends by printing the exceptions and every name and e-mail of the identities list, and no page a reader opens says so (PLAN.md, 2.7 does).",
+   "new_text": "The commit exits 1. Before you publish, `kit repository` reads the whole history, every branch and tag. It ends by printing the exceptions and the identities list whole, each name and e-mail, so its log, a CI's too, shows them (docs/PLAN.md, 2.7).",
+   "blocks": false,
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/cli.py",
+    "line": 487,
+    "excerpt": "[f\"kit: identity: {show(line)}\" for line in order]"
+   }
+  },
+  {
+   "id": "S-26",
+   "severity": "low",
+   "file": "docs/usage.md",
+   "text_excerpt": "how each command is used, each shape the kit blocks and where it looks for it, and the exit codes.",
+   "source": "src/privacy_kit/cli.py:210",
+   "source_excerpt": "modes.add_parser(\"scan\", help=\"check the named files, as they are on disk\")",
+   "problem": "The page explains the README's commands only: `kit scan` is not on it, nor where the private terms list lives and how it is written.",
+   "new_text": "how the README's commands are used, each shape the kit blocks and where it looks for it, and the exit codes; `kit --help` names the other commands, `kit scan <path>` among them.",
+   "blocks": false,
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/cli.py",
+    "line": 210,
+    "excerpt": "modes.add_parser(\"scan\", help=\"check the named files, as they are on disk\")"
+   }
+  },
+  {
+   "id": "S-27",
+   "severity": "low",
+   "file": "docs/how-it-was-measured.md",
+   "text_excerpt": "times the pre-commit hook's time, on ten files",
+   "source": "docs/method/P10b/notes-outputs.txt:428",
+   "source_excerpt": "the pre-commit hook, 10 files, the median of 9: 0.195 s",
+   "problem": "The ratio comes from a measure whose pre-commit hook took 0.195 s on ten files; the table right above gives 0.463 s for a commit of 10 files. A reader who multiplies the table's time by 1.50 gets a time that no record holds.",
+   "new_text": "times the pre-commit hook's time, on ten files, in a measure of its own, apart from the table's",
+   "blocks": false,
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P10b/notes-outputs.txt",
+    "line": 428,
+    "excerpt": "the pre-commit hook, 10 files, the median of 9: 0.195 s"
+   }
+  },
+  {
+   "id": "S-28",
+   "severity": "low",
+   "file": "docs/false-alarms.md",
+   "text_excerpt": "or a compose file's `${NAME:?text}`:",
+   "source": "src/privacy_kit/rules.py:35",
+   "source_excerpt": "PASSES = re.compile(r\"\\$(?:[A-Za-z_]\\w*|\\{[^}\\n]*\\}|",
+   "problem": "The item is about a read with a space in it, and the example as printed has none: the rule takes `${NAME:?text}` whole as a read, and it passes.",
+   "new_text": "or a compose file's `${NAME:?a text}`:",
+   "blocks": false,
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 35,
+    "excerpt": "PASSES = re.compile(r\"\\$(?:[A-Za-z_]\\w*|\\{[^}\\n]*\\}|"
+   }
+  },
+  {
+   "id": "S-29",
+   "severity": "low",
+   "file": "docs/false-alarms.md",
+   "text_excerpt": "goes on for 20 letters, digits or hyphens or more",
+   "source": "src/privacy_kit/rules.py:21",
+   "source_excerpt": "(sk-)([A-Za-z0-9_-]{20,})",
+   "problem": "The rule's body takes `_` too, so a name with an underscore is stopped as well, and the item leaves it out.",
+   "new_text": "goes on for 20 or more letters, digits, hyphens or `_`",
+   "blocks": false,
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 21,
+    "excerpt": "(sk-)([A-Za-z0-9_-]{20,})"
+   }
+  },
+  {
+   "id": "S-30",
+   "severity": "low",
+   "file": "tools/architecture.py",
+   "text_excerpt": "\"Two lists a person writes:\"",
+   "source": "README.md:77",
+   "source_excerpt": "A person decides in three lists: who may commit, what passes, the private terms.",
+   "problem": "The drawing says two lists, and the sentence right under the table says three: the private terms, in the drawing's box before, are a list a person writes too. A newcomer stops to count.",
+   "new_text": "\"Two more lists a person writes:\"",
+   "blocks": false,
+   "citation": {
+    "type": "repository",
+    "file": "README.md",
+    "line": 77,
+    "excerpt": "A person decides in three lists: who may commit, what passes, the private terms."
+   }
+  },
+  {
+   "id": "S-31",
+   "severity": "low",
+   "file": "docs/DECISIONS.md",
+   "text_excerpt": "what decisions 2, 6, 10, 48, 67, 73, 142, 144 and 146 send there stays.",
+   "source": "docs/DECISIONS.md:65",
+   "source_excerpt": "and the README says that they pass",
+   "problem": "Decision 10's note sends to the README that equal digits pass, and the README does not say it: line 85 names a wrong check digit and `example.com` alone. not-caught.md says it, in its line on data invalid by construction.",
+   "new_text": "what decisions 2, 6, 10, 48, 67, 73, 142, 144 and 146 send there stays, but that equal digits pass (10, its note on them), which [not-caught.md](not-caught.md) says.",
+   "blocks": true,
+   "citation": {
+    "type": "repository",
+    "file": "docs/DECISIONS.md",
+    "line": 65,
+    "excerpt": "and the README says that they pass"
+   }
+  },
+  {
+   "id": "S-32",
+   "severity": "low",
+   "file": "docs/method/expectations/P10b.md",
+   "text_excerpt": "its fabricated source is the refusals' record, in place of the list's file",
+   "source": "tests/test_p10_readme.py:342",
+   "source_excerpt": "outputs(tmp_path, \"P10\", [(\"gitleaks-why-p10.out\", f\"why, token: {shape} [email] here.\")])",
+   "problem": "RM19 is on the list of what may change, but its new source is P10's output on why gitleaks misses, with the block `planted-why`, and not the refusals' record. The test proves the same as before.",
+   "new_text": "its fabricated source is P10's output on why gitleaks misses, in place of the list's file",
+   "blocks": false,
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_p10_readme.py",
+    "line": 342,
+    "excerpt": "outputs(tmp_path, \"P10\", [(\"gitleaks-why-p10.out\", f\"why, token: {shape} [email] here.\")])"
+   }
+  },
+  {
+   "id": "S-33",
+   "severity": "low",
+   "file": "tools/readme.py",
+   "text_excerpt": "return problems + number_problems(root, text) + (typed(root, text) if page == \"README.md\" else [])",
+   "source": "tools/readme.py:40",
+   "source_excerpt": "\"docs/false-alarms.md\": ()}",
+   "problem": "On the pages, a mark that is taken out goes unseen: no page has a list of the numbers it must hold, and the check of a typed number reads the README alone. A rate typed by hand on false-alarms.md, whose head says that each rate stands between two marks and that the suite checks it, would pass. RM17 tries a fabricated page. It asks for a case of its own, red first.",
+   "new_text": "marks = {\"docs/false-alarms.md\": (\"rate-bare-id\", \"rate-longer-ids\", \"bound-passwords\", \"bound-emails\", \"bound-urls\", \"bound-tokens\"),\n             \"docs/how-it-was-measured.md\": (\"planted-entropy\", \"whole-commit\")}  # pages whose prose may hold digits: the marks each must hold\n    problems += [f\"number {name}: missing\" for name in (marks.get(page, ()) if required is None else ()) if f\"<!-- n: {name} -->\" not in text]\n    return problems + number_problems(root, text) + (typed(root, text) if page == \"README.md\" else [])",
+   "blocks": false,
+   "citation": {
+    "type": "repository",
+    "file": "tools/readme.py",
+    "line": 40,
+    "excerpt": "\"docs/false-alarms.md\": ()}"
+   }
+  },
+  {
+   "id": "S-34",
+   "severity": "low",
+   "file": "README.md",
+   "text_excerpt": "The fixes are proposed for v1.1.",
+   "source": "docs/method/P10b/report.md:48",
+   "source_excerpt": "which ones the kit will stop is v1.1's block of questions, after P11 (decision 153)",
+   "problem": "A newcomer reads that v1.1 will stop all of these. By the report and decision 153, which of them it stops is still a question for the owner.",
+   "new_text": "Which of them v1.1 will stop is still to be decided.",
+   "blocks": false,
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P10b/report.md",
+    "line": 48,
+    "excerpt": "which ones the kit will stop is v1.1's block of questions, after P11 (decision 153)"
+   }
+  }
+ ],
+ "doubts": [
+  "Two rates for one thing: the README and false-alarms.md give 8.5% of 11-digit ids, by tools/false_alarms.py, and output 19 of P10b, which the page's next item links, gives 8.26%, seed 2026 in both. Two samples of the same size may differ so by chance; no page says that there are two.",
+  "What passes on purpose (`changeme`, the `your-...-key` family, a token whose body holds EXAMPLE or eight equal characters, the shared home folders, `.env.example`) is in PLAN.md, 2.2 and on no page a reader opens, while usage.md says that what passes with no alarm is in not-caught.md. No output of the step tried them, so this is a doubt and not a finding.",
+  "how-it-was-made.md says that five defects are on the list twice, each time with another case. The output it cites gives 1,020 distinct defects of 1,025, and neither that it is five twice nor that the cases differ.",
+  "The note under decision 57 says that each number of PLAN.md, 1 is whole in how-it-was-measured.md. The mutants killed are in the README and in how-it-was-made.md, not there.",
+  "usage.md's 500 terms near the 2 s limit rest on 1.90 s for the whole run, the process's start included, on this Mac; the search's own time is not in the output.",
+  "The credit line says that the README's order follows the owner's reading of two sources. Decision 154 changed the order: whether the line still holds is the owner's to say.",
+  "STATUS's line on P10b cites the amendment's commit and its red for the audit's correction, and not its green, 1ca5093.",
+  "After the README's block, `kit` is not on the PATH: `kit install` and `kit repository` in its prose work only as `~/.privacy-kit/bin/kit`. The first-time reader may say whether it stops anyone.",
+  "not-caught.md and ARCHITECTURE.md are not among the pages tools/readme.py reads: a block or a mark put there would go unread. Neither holds one today.",
+  "P10's new outputs hold two paths of the system's temporary folder, with no user name in them: outside the brief's model of a leak, said here for completeness."
+ ]
+}

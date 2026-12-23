@@ -1,0 +1,291 @@
+{
+ "before": "I did not arrive as fresh as a stranger. From the launch I knew: the project is called privacy-kit and lives in a folder portfolio/privacy-kit, a Git repository; it has a v1.0.0, a src/, a runner and a reader, frozen generators, a docs/DECISIONS.md of numbered decisions (the brief cites decision 110), and pages named usage, not-caught, false-alarms, ARCHITECTURE, how-it-was-measured and how-it-was-made. From the brief: it stops something and lets something through, for people who publish code. From messages of the owner to the orchestrating session, copied in with me (in Portuguese): this step is called P10b; a second audit gave 45 findings and 21 of them, all text, go in now; the README has a ruler of about 1,200 words that may stretch to about 1,300; three sentences were put back on the owner's word ('Code decides, by fixed rules. A person decides in three lists…', 'It costs a stop with no finding', 'for the next project' in what is planned for agents); a checker reads the same text for truth while I read it; nothing goes to GitHub without the owner's ok. So those three sentences were not new to me and I knew the owner cares for them; I read them as written and say below where each worked or stopped me. From the name alone I guessed a tool that looks for private data before code is published. I did not know what it blocks, how it installs, any number, nor a line of the pages. I was loaded as a read-only search agent, with general instructions that say nothing of this kit.",
+ "rounds": [
+  {
+   "round": 1,
+   "understood": "A Git hook (a 'pre-commit gate') that refuses a commit or a push holding one of a fixed set of patterns: private keys, tokens of six vendors (not named), password assignments, URLs with credentials, .env files, Brazil's CPF and CNPJ, Brazilian phones, e-mail addresses, home-folder paths, and words from a list of my own. It prints the file, the line and the type, then a count. For whom: someone who publishes code from a Mac or Linux with Python 3.13 or newer, a Brazilian most of all. What it does not do: v1.0.0 lets a list of known forms through (fixes proposed for v1.1), and it does not stop someone who means to leak. Its proof: 372 of 372 cases of a test an AI agent wrote blind, and 44 against gitleaks' 20 on 44 secrets, with the warning that the cases favor the kit. No dependency, no AI at run time, no service, no cost.",
+   "stuck": "(1) The paragraph of what passes: one sentence close to ninety words. I parsed its password part only by inventing examples, and 'two kinds of file it takes for text' read backwards (a file taken for text is a file that gets read). (2) The gitleaks sentence: 'in them', 'also read', 'it'; I read it twice to know who caught 20. (3) The sample's first output line, 'private terms: off: no list at…', looks like an error and comes before I know what the list is. (4) 'a shape it knows' and 'a written \\n' each cost a second look, then held.",
+   "distrusted": "A perfect 372 of 372 beside a long list of what passes: the screen does not say how both are true (I guessed that the cases were written from the kit's own promise and the gaps found later). And 'why gitleaks caught no password was not recorded': a zero for a well-known scanner, in a subordinate clause, its reason unknown, made me suspect how gitleaks was run more than it made me admire the kit. The plainness of the paragraph on what passes worked the other way: it is what made me go on.",
+   "looked_for": "How to try it (no command, and no link to one; the screen's only link is the Portuguese summary); what 'your private list' is, in a clause; which six vendors; whether it reads only what I commit now or the history too; what I do when it is wrong; a link from 'Among what v1.0.0 lets through' to the whole list.",
+   "would_install": "Not from this screen alone, but I would scroll: it fits my case (I publish code and handle Brazilian data), it costs nothing, and it says what it misses."
+  },
+  {
+   "round": 2,
+   "understood": "Three hooks (pre-commit, commit-msg, pre-push) and a CI run of `kit repository`. Each run searches with 12 rules and my private terms in a child process killed past 2 s, filters the hits by lists I write, prints the place and the type and never the value, and exits 0 to 4. It reads contents, paths, messages, tags and branch names. It lives in a venv outside my repositories; `kit install` goes in each one, after a committed `.privacy-kit/identities`. The pre-commit hook takes 0.46 s on ten files and 6.4 s on a thousand; a first push of a new branch rereads its history, 42 s for a thousand commits. A file it cannot read stops the commit. It does not catch names and addresses in free text, what is inside binaries, other vendors' tokens, a double `--no-verify`, nor Windows; 49 limits are listed elsewhere. About one file in thirty of three Python repositories raised a password alarm, and 8.5% of random 11-digit ids read as a phone or a CPF; the way out is an exception. gitleaks' 24 misses are 11 passwords, 10 URLs with credentials and 3 tokens. Claude Code wrote it under the author's method and decisions. MIT. The sentence under the table ('Code decides, by fixed rules. A person decides in three lists…') is where the drawing fell into place for me, and 'It costs a stop with no finding' told me the price at once.",
+   "stuck": "(1) 'that list says who may commit': a list of people, first met inside the install notes of a privacy tool, with no why. (2) 'a file the kit knows it cannot read, too big, binary or too slow, stops the commit': does every image stop my commit? (3) 'but for the two files above': I read 'not for clean, but for the two files', then went hunting for the two files, three sections up. (4) 'Past that … (76)': past what, and 76 what? The key to the numbers comes five sections later. (5) 'One or two cases may be chance.': of which rows, when they read 11 to 0 and 10 to 0? (6) The drawing says 'Two lists a person writes' and the text 'three lists'; they agree (the terms are in the drawing's first box), but I had to reconcile them, and the drawing's 'in files alone' I did not understand. (7) 'made every decision but the license': then who chose it? (8) 'The blind test' of the top becomes 'a blind reserve' below; I took them for one thing. (9) The roles ('pre-flights', 'skeptics', 'designer of mutants') and GS12, LA5: an inventory I skipped.",
+   "distrusted": "gitleaks at zero on two whole kinds, with a word on one zero (passwords) and none on the other (URLs with credentials). Two perfect counts, 372 of 372 and 1,025 of 1,025, each followed by an honest sentence that kept me reading. A section headed 'Known false alarms' whose first number is of alarms that 'nobody checked'. And 'no cost' at the top of a page that then lists three costs (it means money).",
+   "looked_for": "What the identities list protects, and whether my own e-mail inside it raises the e-mail alarm; what I should see at the end of Try it, and how to see one block myself (the steps plant nothing); the six vendors' names; how a legitimate binary, an image, gets through; how to write the private list (its path is only inside the sample's output); what to do if I already have a hook; how to set the CI run that 'a team needs'; how to take the kit out again; whether it reads repositories in other languages than Python (the requirement, the corpus and the examples are all Python).",
+   "would_install": "I would run the thirteen lines in the demo repository: they are short and I believe what they say they touch. In a repository of mine, not yet: first I would need to know that an image does not stop every commit, and what the list of who may commit is for."
+  },
+  {
+   "round": 3,
+   "understood": "Order: usage.md, false-alarms.md, not-caught.md, ARCHITECTURE.md, how-it-was-measured.md, how-it-was-made.md; DECISIONS.md only for 76, 21 and 3, each cited by a sentence. Why: I left the README with questions of use, so the page of use first; then the way out when blocked; then what it misses, to weigh the risk; then the short page of choices; then the measure, to settle my doubt on gitleaks; how it was made last, as curiosity. What I learned. usage.md: the six vendors (GitHub, Anthropic, OpenAI, AWS, Slack, HubSpot); a password assignment is a key such as password, senha, token or api_key given a literal of 8 characters or more; any e-mail address blocks unless its domain is reserved; each author, committer, tagger and trailer must be a pair of the identities list; exit 3, review, is a file too big, binary or unreadable, or a search past 2 s. false-alarms.md: seven shapes, each with a bound and an exception written as a path, a type, the excerpt's sha256 and a reason. not-caught.md: 49 lines, and more everyday password forms pass than the first screen shows. ARCHITECTURE.md: the README's five choices with a few more words, and one more. how-it-was-measured.md: Claude Opus 5.5 wrote the reserve from the plan's promise, near misses included; it ran once, on commit 40cbbfb, which differs from v1.0.0 in the version's line; the count was shown able to see a divergence; gitleaks v8.30.1 misses the planted passwords by an entropy floor and has no rule for a URL's user and password; the sets cannot tell how wide a rule is. how-it-was-made.md: 16 steps, 157 decisions, 44 briefs; the license was 'the orchestrator's' decision. Decision 76 confirmed that the README's 'Past that' means past 1,000 commits.",
+   "stuck": "usage.md: '13 commands' and none shown (I counted the README's lines to find them), and its first sentence is about the kit's own CI. false-alarms.md: seven paragraphs of over a hundred words, the recipe at the end of each and never whole; 'an unquoted read' ('read' as a noun, the author's word, also on not-caught.md); 'The rate is a bound, not a rate'. not-caught.md: one flat list; two lines that are not about what passes (the kit's own tests; 'the branch with the context word, which the kit does not ship'); 'Session records: the kit has no session extractor', which I did not understand. 'branch' for a form of a rule, on pages about Git. P6, P7, P9, P10b, R-04, IX10, PM2 everywhere and explained nowhere. how-it-was-measured.md's paragraph 'How the run reads its cases', which I gave up on ('bracket'; 'the reader' as a program). ARCHITECTURE.md: the README's link promises 'the choices, whole' and the page is nearly the README's list; 'wait for v1.1's next block of questions'.",
+   "distrusted": "Less than before: the measure page settled most of it (the swapped cases that the count did see; plain reasons for gitleaks' zeros on the planted set; 'this table favors the kit by construction'). What stayed: the README's times are the first measure's, and a later one on the same machine 'came out longer' by an amount the page does not give; a whole `git commit` took 1.50 times the README's 0.46 s; false-alarms.md says the ways out 'of the second item and of the last four were run', which leaves the first and the third unspoken; the README's 1,025 planted defects are, on the made page, 1,025 pairs holding 1,020 distinct defects; the corpus's three repositories are never named.",
+   "looked_for": "The entry that lets a whole file pass (I found only that it exists: 'A file the exceptions list lifts whole', and two test names) and the size that is 'too big' (only as a limit in the times' table, 1,048,576 bytes); the private list's form and what makes it 'required'; a list of the kit's commands (`kit scan` shows only on not-caught.md; a test named `test_reveal_is_the_only_way_out` hints at one more); the outer form of exceptions.json; how I learn the exact excerpt to hash when the kit never prints the value; what `kit install` does on finding a hook or a `core.hooksPath`, and what I do then; the CI's set-up; how to take the hooks out; why the identities list exists (the nearest is a line on GitHub's e-mail block, near the end of not-caught.md; decision 21 does not say it either); whether an address on the list, or one meant to be public, passes the e-mail rule; the corpus's three names; what the steps are called.",
+   "would_install": "Yes for a trial, beside gitleaks and GitHub's push protection, as the pages themselves advise. In a real repository only after the two answers no page gave me: how an image or another binary gets through, and how to write the private list. The pages earned my trust on what the kit misses, and lost me on how to use it."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F01",
+   "round": 2,
+   "page": "README.md",
+   "excerpt": "a file the kit knows it cannot read, too big, binary or too slow, stops the commit",
+   "kind": "missing",
+   "severity": "high",
+   "problem": "I read: every image, font or PDF I add stops my commit. That is where I would have left, since most repositories hold binaries. The drawing hints at a way ('which excerpt or whole file passes') and the text gives none. Round 3 did not solve it: docs/usage.md lists the case under exit 3 with no way out; docs/false-alarms.md shows only exceptions for an excerpt; docs/not-caught.md says 'A file the exceptions list lifts whole' and not how; the size that is 'too big' appears only as a limit in the times' table of docs/how-it-was-measured.md.",
+   "smallest_fix": "A clause after 'stops the commit' saying that an exception for the whole file lets it pass, linked to the page that shows it; and on docs/false-alarms.md that entry as a ready line beside the seven for excerpts.",
+   "needs_a_fact": "The form of the entry that lets a whole file pass, and the size past which a file is too big, in plain words: no page gives either."
+  },
+  {
+   "id": "F02",
+   "round": 2,
+   "page": "README.md",
+   "excerpt": "that list says who may commit",
+   "kind": "misread",
+   "severity": "high",
+   "problem": "A list of people, met for the first time inside the install notes of a privacy tool. I read it as access control (who is allowed to commit), which a hook in my own clone cannot be, and 'a commit by anyone off your list' under What it blocks confirmed the wrong reading. No page says in plain words which leak it stops. In round 3 I inferred it from docs/usage.md ('each commit's author and committer … must be a pair of') and from a line on GitHub's e-mail block near the end of docs/not-caught.md: it is about the name and the e-mail that each commit publishes. Still open after every page: the kit blocks e-mail addresses and asks me to commit a file holding mine.",
+   "smallest_fix": "A clause at this first mention saying what the list is about: the name and the e-mail that a commit shows, in docs/usage.md's own terms (author, committer, tagger, trailer).",
+   "needs_a_fact": "Why the list exists (the leak it stops), and whether an address on it passes the e-mail rule inside files: neither is on a page."
+  },
+  {
+   "id": "F03",
+   "round": 3,
+   "page": "docs/usage.md",
+   "excerpt": "13 commands, on a machine with Git and Python 3.13 or newer",
+   "kind": "missing",
+   "severity": "high",
+   "problem": "The page promises 'how each command is used', its first section is 'The commands', and it shows none. After counting I understood that the 13 are the lines of the README's Try it. The sentence then speaks of the kit's own CI (`tools/clean_clone.py`) before it says anything to me. The kit's commands come only in passing (`kit install`, `kit status`, `kit repository`); `kit scan` appears only on docs/not-caught.md; nothing says how to take the hooks out.",
+   "smallest_fix": "'The README's 13 commands', linked to Try it, with the CI's clause moved to the paragraph's end; then one line for each command of the kit.",
+   "needs_a_fact": "The list of the kit's commands with their arguments (`kit scan` above all), and how to uninstall: no page gives them."
+  },
+  {
+   "id": "F04",
+   "round": 3,
+   "page": "docs/usage.md",
+   "excerpt": "a private terms list that lives outside the repository, read by the hooks and never printed",
+   "kind": "missing",
+   "severity": "medium",
+   "problem": "The private list is in the README's first sentence and is one of the three lists a person writes, and no page says how to write it. Its path shows only inside the README's sample output; nothing gives its form (one term a line?), an example of what a term is for, nor what makes it 'required and missing' (exit 3). All this page says of using it is what it costs.",
+   "smallest_fix": "One sentence here with the list's path and form, and the README's first mention linked to it.",
+   "needs_a_fact": "The list's form, and what makes it required: no page gives them."
+  },
+  {
+   "id": "F05",
+   "round": 3,
+   "page": "docs/false-alarms.md",
+   "excerpt": "the way out as a ready command",
+   "kind": "missing",
+   "severity": "medium",
+   "problem": "I came from the README's 'an exception for one excerpt' with a blocked commit in mind and wanted the recipe. It sits at the end of each of seven long paragraphs and never once whole: I do not know what `.privacy-kit/exceptions.json` looks like around the entry (a list? one object?), and since the kit prints the place and the type, never the value, I do not know how to learn the exact excerpt to hash (with its quotes or without? which one, when a line holds two?).",
+   "smallest_fix": "Before the list: the file once, whole, with one entry in it, and one sentence on how to find the excerpt.",
+   "needs_a_fact": "The outer form of exceptions.json, and how a user learns the exact excerpt (a test named `test_reveal_is_the_only_way_out`, on docs/how-it-was-made.md, hints at a way that no page describes)."
+  },
+  {
+   "id": "F06",
+   "round": 2,
+   "page": "README.md",
+   "excerpt": "but for the two files above",
+   "kind": "misread",
+   "severity": "medium",
+   "problem": "After 'is not taken for clean' I read 'but for the two files above' as the second half of 'not for this, but for that'. Once I saw that it means 'except', I went looking for the two files: they are in the top's third paragraph, three sections up, and 'above' did not take me there. The cost before it, 'It costs a stop with no finding', was clear at once.",
+   "smallest_fix": "'except for' in place of 'but for', and the two named: the PDF and the LFS pointer of the top.",
+   "needs_a_fact": ""
+  },
+  {
+   "id": "F07",
+   "round": 2,
+   "page": "README.md",
+   "excerpt": "Past that, the kit asks the push's destination what it already has (76)",
+   "kind": "stuck",
+   "severity": "medium",
+   "problem": "Two stops in one sentence. 'Past that': past the first push, past 42 s, past a thousand commits? docs/how-it-was-measured.md says it plainly ('past 1,000 commits on a new ref'). And '(76)' is the page's first bare number, five sections before 'The numbers are decisions': I took it for a measure and looked for its unit.",
+   "smallest_fix": "'Past a thousand commits' and '(decision 76)' at this first use.",
+   "needs_a_fact": ""
+  },
+  {
+   "id": "F08",
+   "round": 1,
+   "page": "first-screen.md",
+   "excerpt": "and two kinds of file it takes for text, a PDF with no NUL byte and a Git LFS pointer",
+   "kind": "misread",
+   "severity": "medium",
+   "problem": "In a list of what passes with no alarm, 'files it takes for text' read backwards: a file taken for text is a file that gets read. What passes is what is inside, the PDF's compressed content and the real file behind the pointer, and I understood that only on docs/not-caught.md ('finds nothing in its compressed content and calls it clean'; 'reads the pointer … never the file').",
+   "smallest_fix": "'the content of' before 'two kinds of file', and 'and calls clean' after 'takes for text': both are docs/not-caught.md's own words.",
+   "needs_a_fact": ""
+  },
+  {
+   "id": "F09",
+   "round": 1,
+   "page": "first-screen.md",
+   "excerpt": "Among what v1.0.0 lets through with no alarm:",
+   "kind": "stuck",
+   "severity": "medium",
+   "problem": "One sentence close to ninety words. Its password part ('with a type annotation, or a prefix such as `f`, before its quotes, or inside triple or escaped quotes') I parsed only by inventing examples, and nothing told me these are everyday forms: the Portuguese summary says so in one word ('formas comuns de senha') and the English does not. 'Among' has nowhere to go: the paragraph has no link, and the whole list is linked five sections down. On docs/not-caught.md I then found password forms I write more often than any named here (a key that only starts the name, as `token_telegram`; a password with no quotes in a Dockerfile), so I had left the first screen believing the gaps narrower than they are.",
+   "smallest_fix": "A link from these bold words to docs/not-caught.md; and the Portuguese summary's word, 'common', for the password forms.",
+   "needs_a_fact": ""
+  },
+  {
+   "id": "F10",
+   "round": 1,
+   "page": "first-screen.md",
+   "excerpt": "also read, it caught 20 and the kit 44",
+   "kind": "stuck",
+   "severity": "medium",
+   "problem": "Read twice. 'in them', 'also read' and 'it' all point back within one sentence, and 'it' can be the kit until the sentence ends. 'that gitleaks … also read' made me ask what it did not read; by my sum of the measure page's table it read 44 of the 52 must-block secrets, the others lying outside a file's content.",
+   "smallest_fix": "'gitleaks caught 20' in place of 'it caught 20'.",
+   "needs_a_fact": ""
+  },
+  {
+   "id": "F11",
+   "round": 1,
+   "page": "first-screen.md",
+   "excerpt": "why gitleaks caught no password was not recorded",
+   "kind": "distrusted",
+   "severity": "medium",
+   "problem": "The news that gitleaks caught no password at all arrives inside a subordinate clause, its reason unknown; the README's table then shows a second zero, URLs with credentials, with no word on it. I suspected the way gitleaks was run. docs/how-it-was-measured.md has plain reasons, given for the planted set: a rule with an entropy floor that passwords made of words do not reach, and no rule in its default configuration for a URL's user and password. Nothing at this clause sends me there.",
+   "smallest_fix": "A link from this clause to the part of docs/how-it-was-measured.md that gives the planted set's reasons.",
+   "needs_a_fact": ""
+  },
+  {
+   "id": "F12",
+   "round": 2,
+   "page": "README.md",
+   "excerpt": "One or two cases may be chance.",
+   "kind": "stuck",
+   "severity": "medium",
+   "problem": "I could not tell what it speaks of: the rows above it read 11 to 0, 14 to 11 and 10 to 0, so which one or two cases? The measure page's sentence is clear: 'With so few cases a row, a difference of one or two cases may be chance.'",
+   "smallest_fix": "The words it lost: 'With so few cases a row, a difference of one or two may be chance.'",
+   "needs_a_fact": ""
+  },
+  {
+   "id": "F13",
+   "round": 2,
+   "page": "README.md",
+   "excerpt": "The rest try it in an empty one.",
+   "kind": "missing",
+   "severity": "medium",
+   "problem": "The thirteen lines end at `kit status` with no word of what I should see, and they plant nothing: the block shown at the top (`planted.txt:1: token`) is not something the steps reproduce. I would finish Try it without having seen the kit stop anything, and without knowing whether it works.",
+   "smallest_fix": "After this sentence, what `kit status` says when all is well (docs/usage.md has the words: 'whether the three hooks are the kit's and would run'), and one sentence on how to make the top's block happen.",
+   "needs_a_fact": "What `kit status` prints, and a line a reader can type that the kit refuses (docs/usage.md says only that the CI 'commits a token built at run time')."
+  },
+  {
+   "id": "F14",
+   "round": 2,
+   "page": "README.md",
+   "excerpt": "A token of any other vendor: a general scanner belongs beside it.",
+   "kind": "missing",
+   "severity": "medium",
+   "problem": "The README says 'six vendors' at the top, 'any other vendor' here and 'seis fornecedores' in the summary, and never names the six. Whether mine is one of them is the first thing I need to tell if the kit is for me. I found them on docs/usage.md: GitHub, Anthropic, OpenAI, AWS, Slack, HubSpot.",
+   "smallest_fix": "The six names, in parentheses, at 'tokens of six vendors' or in this line.",
+   "needs_a_fact": ""
+  },
+  {
+   "id": "F15",
+   "round": 3,
+   "page": "docs/usage.md",
+   "excerpt": "it never writes over a hook nor under a `core.hooksPath`",
+   "kind": "missing",
+   "severity": "medium",
+   "problem": "Many repositories already have a hook or a hooks path (husky, the pre-commit framework). The README and this page both say that the kit will not write over one, and neither says what happens then, nor what I do: does `kit install` stop? which line do I add to my own hook?",
+   "smallest_fix": "One sentence after this one: what `kit install` does when it finds one, and the line that calls the kit from a hook of mine.",
+   "needs_a_fact": "Both: no page gives them."
+  },
+  {
+   "id": "F16",
+   "round": 3,
+   "page": "docs/not-caught.md",
+   "excerpt": "A password whose key only starts the name, as `senha_banco` or `token_telegram`: the key has to end it",
+   "kind": "stuck",
+   "severity": "medium",
+   "problem": "49 lines in one list, in what seems the order they were found. This line, which matters more to my own code than any on the README's first screen, sits at the 23rd place, after lines on a commit's headers, shallow clones, stashes, the kit's own tests and a branch 'which the kit does not ship'. Looking for 'is my case here?', I had to read all 49.",
+   "smallest_fix": "Lines moved, none rewritten: four or five headings (passwords; other shapes; Git; files; outside the kit), the passwords first.",
+   "needs_a_fact": ""
+  },
+  {
+   "id": "F17",
+   "round": 3,
+   "page": "docs/usage.md",
+   "excerpt": "[P10b's outputs](method/P10b/notes-outputs.txt), 18",
+   "kind": "stuck",
+   "severity": "low",
+   "problem": "P6, P7, P9, P10b, 'P7's review, R-04', 'P6's IX10', 'PM2': the pages of docs/ cite these everywhere and none says what they are. I guessed steps of the work; docs/how-it-was-made.md says '16 steps' and never that a P and a number names one.",
+   "smallest_fix": "There, the steps' names in a clause after '16 steps'; on the other pages, 'step' before each page's first P.",
+   "needs_a_fact": "How the 16 steps are named, in one clause."
+  },
+  {
+   "id": "F18",
+   "round": 3,
+   "page": "docs/how-it-was-measured.md",
+   "excerpt": "0 hits in the branch it ships and 0 in the other",
+   "kind": "misread",
+   "severity": "low",
+   "problem": "On pages about Git, 'branch' reads as a Git branch. It is one of two forms of the bare-digits rule, with or without a context word, which only docs/ARCHITECTURE.md explains. Whoever comes here by the README's link meets 'the branch the kit ships' more than once with no key.",
+   "smallest_fix": "At the page's first 'branch', a link to docs/ARCHITECTURE.md's choice 'The bare digits with no context word'.",
+   "needs_a_fact": ""
+  },
+  {
+   "id": "F19",
+   "round": 2,
+   "page": "README.md",
+   "excerpt": "all 1,025 planted defects were caught, each by its own test",
+   "kind": "distrusted",
+   "severity": "low",
+   "problem": "I read 1,025 different defects. docs/how-it-was-made.md says the 1,025 are pairs of a defect and a case, holding 1,020 distinct defects. Which is true is the checker's matter; mine is that one number means two things on two pages.",
+   "smallest_fix": "'(1,020 distinct)' after the number, as the made page has it.",
+   "needs_a_fact": ""
+  },
+  {
+   "id": "F20",
+   "round": 2,
+   "page": "README.md",
+   "excerpt": "made every decision but the license",
+   "kind": "stuck",
+   "severity": "low",
+   "problem": "It stops the eye: then who chose the license? docs/how-it-was-made.md answers in words I read three times ('the orchestrator's and mine to change'), and no page says who the orchestrator is.",
+   "smallest_fix": "Here, who chose it, in three or four words.",
+   "needs_a_fact": "Who 'the orchestrator' is, said once on a page."
+  },
+  {
+   "id": "F21",
+   "round": 1,
+   "page": "first-screen.md",
+   "excerpt": "kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt",
+   "kind": "stuck",
+   "severity": "low",
+   "problem": "The first thing the kit prints in the page's first example looks like an error, and it is about a list I have not been told how to make. docs/usage.md explains the scene ('committed in a home with no private terms list').",
+   "smallest_fix": "A clause under the block: its first line says that this home has no private terms list yet.",
+   "needs_a_fact": ""
+  },
+  {
+   "id": "F22",
+   "round": 2,
+   "page": "README.md",
+   "excerpt": "At what size it slows down.",
+   "kind": "stuck",
+   "severity": "low",
+   "problem": "The two paragraphs that weigh most on daily use, what the kit costs in time and what stops a commit with no finding, live under 'Architecture', after a table of source files. Deciding whether to install, I would have skipped that section as internals; I read them only because I was reading everything.",
+   "smallest_fix": "The two paragraphs moved below 'Known false alarms', or given a heading of their own.",
+   "needs_a_fact": ""
+  },
+  {
+   "id": "F23",
+   "round": 2,
+   "page": "README.md",
+   "excerpt": "Planned, for the next project:",
+   "kind": "stuck",
+   "severity": "low",
+   "problem": "The phrase did its work: I did not take the list for a promise of this kit. But 'the next project' has no owner on this page, and I asked whose. docs/how-it-was-made.md says it: 'the portfolio's next project'.",
+   "smallest_fix": "'the portfolio's next project', as on the made page.",
+   "needs_a_fact": ""
+  }
+ ],
+ "keep": [
+  "The first sentence and the four-line sample under it ('Whoever publishes code decides, at each commit, whether it is safe to show.'; the place and the type, never the value): in ten seconds I knew what the kit is.",
+  "The paragraph of what v1.0.0 lets through, on the first screen and before any install line. Its form can be eased; its place and its plainness are what made me believe the 372.",
+  "'It guards against carelessness, not against someone who means to leak.' One line that sets the whole scope.",
+  "'Discarded:' at the end of each choice, with one reason I could repeat to someone else (trufflehog 'checks a secret with its vendor unless told not to'; a context word 'misses a bare column').",
+  "The limit said right beside each number: 'which favors the kit', 'nobody checked which were real', '(estimate)', 'Now public, the set measures no later version blind', '67 early tests have neither…', and on the measure page 'So that row says nothing of gitleaks on a random password.'"
+ ]
+}

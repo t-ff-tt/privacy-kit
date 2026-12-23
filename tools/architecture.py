@@ -74,7 +74,11 @@ def rules(root):
 
 
 def codes(root):
-    """Each exit code with its words, in order."""
+    """Each exit code with its words, in order; a number that findings.py names with no words here, or words with no number, is refused."""
+    named = {name.id for node in module(root, "findings").body if isinstance(node, ast.Assign) for target in node.targets
+             for name in ast.walk(target) if isinstance(name, ast.Name) and name.id.isupper()}
+    if named != set(CODES):
+        raise SourceError(f"findings.py: an exit code with no words, or words with no code: {', '.join(sorted(named ^ set(CODES)))}")
     return sorted((ast.literal_eval(assigned(root, "findings", name)), words) for name, words in CODES.items())
 
 
@@ -106,7 +110,7 @@ def drawing(root):
         f'  subgraph C["What each of the {WORDS[len(run) + 1]} runs (the CI, without your private terms)"]', "    direction LR",
         "    " + box("engine", "One child process searches", f"with {rules(root)} rules and your private terms,",
                      f"killed when a search passes {limit:g} s")
-        + ' -->|"hits"| ' + box("lists", "Two lists a person writes:", "who may commit; and, in files alone,", "which excerpt or whole file passes")
+        + ' -->|"hits"| ' + box("lists", "Two more lists a person writes:", "who may commit; and, in files alone,", "which excerpt or whole file passes")
         + ' -->|"what is left"| ' + box("out", "Prints the place and the type,", "never the value; and exits", f"{first}: goes on",
                                        ", ".join(others[:-1]) + ",", f"{others[-1]}: stops"),
         "  end", '  A -->|"what was committed"| B', "  B ~~~ C"])

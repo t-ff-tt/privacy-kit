@@ -11,9 +11,9 @@ planted.txt:1: token
 kit: blocked: 1 finding
 ```
 
-**The blind test: <!-- n: blind -->372 of 372<!-- /n --> cases came out as expected.** An AI agent that never saw the code wrote them before the code existed, and they ran once, after it froze. Of the <!-- n: secrets-read -->44<!-- /n --> must-block secrets in them that gitleaks, an open-source scanner, also read, it caught <!-- n: secrets-gitleaks -->20<!-- /n --> and the kit <!-- n: secrets-kit -->44<!-- /n -->. The cases come from the kit's own promise, which favors the kit; why gitleaks caught no password was not recorded.
+**The blind test: <!-- n: blind -->372 of 372<!-- /n --> cases came out as expected.** An AI agent that never saw the code wrote them before the code existed, and they ran once, after it froze. Of the <!-- n: secrets-read -->44<!-- /n --> must-block secrets that both tools read, gitleaks, an open-source scanner, caught <!-- n: secrets-gitleaks -->20<!-- /n --> and the kit <!-- n: secrets-kit -->44<!-- /n -->. The cases come from the kit's own promise, which favors the kit; why [gitleaks caught no password](docs/how-it-was-measured.md#the-planted-set) was not recorded.
 
-**Among what v1.0.0 lets through with no alarm:** a password with a type annotation, or a prefix such as `f`, before its quotes, or inside triple or escaped quotes; a token, a CPF, a CNPJ, a phone number or a home path right after a written `\n`; an e-mail right after a bare web address and a comma; a URL with credentials whose host is a variable; GitHub's newest installation token; and two kinds of file it takes for text, a PDF with no NUL byte and a Git LFS pointer. The fixes are proposed for v1.1.
+**Among [what v1.0.0 lets through](docs/not-caught.md) with no alarm:** common password forms, with a type annotation or a prefix such as `f` before the quotes, or with triple or escaped quotes; a token, a CPF, a CNPJ, a phone number or a home path right after a written `\n`; an e-mail right after a bare web address and a comma; a URL with credentials whose host is a variable; GitHub's newest installation token; and the real content of two kinds of file it calls clean, a PDF with no NUL byte and a Git LFS pointer. Fixes are proposed for v1.1, not decided.
 
 It guards against carelessness, not against someone who means to leak. Python 3.13 or newer, on macOS or Linux; no dependency, no AI at run time, no service, no cost. A script writes every measured number here from a committed record. [Resumo em português](#resumo-em-português)
 
@@ -36,7 +36,7 @@ git commit -m "The identities list"
 ~/.privacy-kit/bin/kit status
 ```
 
-Put this page's address in place of `<repository-url>`. The first three install it, outside your repositories. The rest try it in an empty one. In your own, before the next commit, start at `mkdir`, with your name and e-mail: that list says who may commit. `kit install` never writes over a hook you have. Before you publish, `kit repository` reads the whole history.
+Replace `<repository-url>` with this page's address. The first three install it, outside your repositories. The rest try it in an empty one, where an empty `.env` is refused. In your own, before the next commit, start at `mkdir`, with your name and e-mail: that list keeps a personal address out of the history. `kit install` never writes over a hook you have. Before you publish, `~/.privacy-kit/bin/kit repository` reads the whole history.
 
 ## Architecture
 
@@ -58,7 +58,7 @@ flowchart TB
   end
   subgraph C["What each of the four runs (the CI, without your private terms)"]
     direction LR
-    engine["One child process searches<br/>with 12 rules and your private terms,<br/>killed when a search passes 2 s"] -->|"hits"| lists["Two lists a person writes:<br/>who may commit; and, in files alone,<br/>which excerpt or whole file passes"] -->|"what is left"| out["Prints the place and the type,<br/>never the value; and exits<br/>0 clean: goes on<br/>1 blocked, 2 usage error, 3 review,<br/>4 configuration error: stops"]
+    engine["One child process searches<br/>with 12 rules and your private terms,<br/>killed when a search passes 2 s"] -->|"hits"| lists["Two more lists a person writes:<br/>who may commit; and, in files alone,<br/>which excerpt or whole file passes"] -->|"what is left"| out["Prints the place and the type,<br/>never the value; and exits<br/>0 clean: goes on<br/>1 blocked, 2 usage error, 3 review,<br/>4 configuration error: stops"]
   end
   A -->|"what was committed"| B
   B ~~~ C
@@ -76,19 +76,19 @@ flowchart TB
 
 Code decides, by fixed rules. A person decides in three lists: who may commit, what passes, the private terms.
 
-**At what size it slows down.** On <!-- n: machine -->a MacBook Air, Apple M4<!-- /n -->, the pre-commit hook alone takes <!-- n: time-ten-files -->0.46 s<!-- /n --> for ten files and <!-- n: time-thousand-files -->6.4 s<!-- /n --> for a thousand. The first push of a new branch or tag rereads its whole history, as `kit repository` does: <!-- n: time-history -->42 s<!-- /n --> for a thousand commits. Past that, the kit asks the push's destination what it already has (76): the kit's one use of the network. A CI that rereads ten thousand at every push would take about <!-- n: time-ten-thousand-commits -->7 minutes<!-- /n --> (estimate). A team needs that run as its gate, since a new clone has no hook.
+**At what size it slows down.** On <!-- n: machine -->a MacBook Air, Apple M4<!-- /n -->, the pre-commit hook alone takes <!-- n: time-ten-files -->0.46 s<!-- /n --> for ten files and <!-- n: time-thousand-files -->6.4 s<!-- /n --> for a thousand. The first push of a new branch or tag rereads its whole history, as `kit repository` does: <!-- n: time-history -->42 s<!-- /n --> for a thousand commits. Past a thousand, the kit asks the push's destination what it already has: its one use of the network. At this speed, a CI rereading ten thousand takes about <!-- n: time-ten-thousand-commits -->7 minutes<!-- /n --> a push (estimate). A team needs it as its gate: a new clone has no hook.
 
-**The trade that weighs most:** a file the kit knows it cannot read, too big, binary or too slow, stops the commit. It costs a stop with no finding, and buys that "not read" is not taken for "clean", but for the two files above.
+**The trade that weighs most:** a file the kit knows it cannot read, too big, binary or too slow, stops the commit until an exception names it. It costs a stop with no finding, and buys that "not read" is not taken for "clean", except where [the list](docs/not-caught.md) says so.
 
 ## What it blocks
 
-The shapes at the top, in contents, paths, messages, tags and branch names; and a commit by anyone off your list. Data invented to be invalid passes: a wrong check digit, `example.com`. [Each shape and the exit codes](docs/usage.md).
+The shapes at the top, in contents, paths, messages, tags and branch names; and a commit by an identity off your list. Data invented to be invalid passes: a wrong check digit, `example.com`. [Each shape and the exit codes](docs/usage.md).
 
 ## What it does not catch
 
 - A name or an address in free text.
 - What is inside an image, a PDF or another binary.
-- A token of any other vendor: a general scanner belongs beside it.
+- Tokens of vendors other than GitHub, Anthropic, OpenAI, AWS, Slack and HubSpot: a general scanner belongs beside it.
 - A commit and a push both made with `--no-verify`.
 - Windows: no test runs there.
 
@@ -119,11 +119,11 @@ The numbers are [decisions](docs/DECISIONS.md); [the choices, whole](docs/ARCHIT
 | URLs with credentials | 10 | 10 | 0 | 10 |
 <!-- end: secrets -->
 
-One or two cases may be chance. Now public, the set measures no later version blind. [The method, the other sets and the times](docs/how-it-was-measured.md).
+A gap of one or two cases may be chance. Now public, the set measures no later version blind. [The method, the other sets and the times](docs/how-it-was-measured.md).
 
 ## How it was made
 
-Claude Code wrote the code, the tests and the records. I set the method, made every decision but the license, and let no push go without my ok. The briefs to its agents, by role: <!-- n: briefs-by-role -->23 checkers, 8 blind reviewers, 3 pre-mortem readers, 3 skeptics, 2 fact researchers, 2 pre-flights, 1 designer of mutants, 1 first-time reader, 1 writer of the blind reserve<!-- /n -->. On the frozen code, all <!-- n: planted-defects -->1,025<!-- /n --> planted defects were caught, each by its own test; <!-- n: early-tests -->67<!-- /n --> early tests have neither a planted defect nor a proven first failure. The kit's hooks refused my own records <!-- n: own-refusals -->9<!-- /n --> times. Caught before the blind run, each with its fix's test:
+Claude Code wrote the code, the tests and the records. I set the method, made every decision but the license, and let no push go without my ok. The briefs to its agents, by role: <!-- n: briefs-by-role -->23 checkers, 8 blind reviewers, 3 pre-mortem readers, 3 skeptics, 2 fact researchers, 2 pre-flights, 1 designer of mutants, 1 first-time reader, 1 writer of the blind reserve<!-- /n -->. On the frozen code, all <!-- n: planted-defects -->1,020<!-- /n --> planted defects were caught, each by its own test; <!-- n: early-tests -->67<!-- /n --> early tests have neither a planted defect nor a proven first failure. The kit's hooks refused my own records <!-- n: own-refusals -->9<!-- /n --> times. Caught before the blind run, each with its fix's test:
 
 - The pre-mortem: two folders merged on a disk that ignores case, and gitleaks' side failed (GS12, GS13).
 - A blind review: a relative result folder would have spent the one run with no result (LA5, LA6).
@@ -133,7 +133,7 @@ Claude Code wrote the code, the tests and the records. I set the method, made ev
 
 ## The kit with agents
 
-An agent's commits, from a linked worktree too, go through the same hooks. Give each agent a worktree of its own: in a shared one, what another process stages while the hooks run enters unread, until the push. Planned, for the next project: minimal access per agent, a read-only token, a log of the calls, one agent's credential shut down alone (18).
+An agent's commits, from a linked worktree too, go through the same hooks. Give each agent its own worktree: in a shared one, what another process stages while the hooks run enters unread, until the push. Planned, for the next project: minimal access per agent, a read-only token, a log of the calls, one agent's credential shut down alone (18).
 
 [MIT](LICENSE). [Sources and credits](docs/how-it-was-made.md#license-and-third-parties).
 
@@ -143,4 +143,4 @@ An agent's commits, from a linked worktree too, go through the same hooks. Give 
 Um portão de pré-commit que barra o commit ou o push que traga uma forma que ele conhece: chaves privadas, tokens de seis fornecedores, atribuições de senha, URLs com credenciais, arquivos .env, CPF e CNPJ, telefones brasileiros, endereços de e-mail, caminhos de pastas pessoais e os termos da sua lista privada.
 <!-- end: lead-pt -->
 
-Medido às cegas: <!-- n: blind-pt -->372 de 372<!-- /n -->. Algumas formas comuns de senha ainda passam caladas na v1.0.0.
+Medido às cegas: <!-- n: blind-pt -->372 de 372<!-- /n -->. Ainda passam calados na v1.0.0, [entre outros](docs/not-caught.md): formas comuns de senha; CPF, CNPJ e telefone logo após um `\n`.

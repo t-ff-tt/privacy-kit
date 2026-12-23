@@ -16,7 +16,7 @@ The numbers the README carries, with the page it links for them, [how-it-was-mea
 - the mutants killed, out of how many;
 - the trap file's outcome and time, and the time per commit and per file, measured on the kit's repository.
 
-The baseline is gitleaks, on the same sets. What the kit adds is the Brazilian personal data, the identity check and the owner's private terms. The kit has no AI model: the deletion test and the average of 5 runs ([AGENTS.md](../AGENTS.md), 7) do not apply, and the README says so.
+The baseline is gitleaks, on the same sets. What the kit adds is the Brazilian personal data, the identity check and the owner's private terms. The kit has no AI model: the deletion test and the average of 5 runs ([AGENTS.md](../AGENTS.md), 7) do not apply, and [how-it-was-measured.md](how-it-was-measured.md), which the README links, says so.
 
 ## 2. The pieces and the model of each one
 
@@ -145,7 +145,7 @@ The push mode, which no step of section 3 held, comes in P7, beside the whole-re
 - The commits that agents make in worktrees go through the same hooks, which Git keeps in the repository's common folder: P3's case I10, `tests/test_install.py::test_the_worktrees_share_the_hooks`, shows that a linked worktree shares the common hooks folder ([method/P3/report.md](method/P3/report.md)); P6's EE1, `tests/test_install.py::test_a_commit_from_a_linked_worktree_runs_the_kit`, shows that a commit made from a linked worktree runs the kit, end to end, as `git commit -a` and `git commit <path>` do (EE2 and EE3; [method/expectations/P6.md](method/expectations/P6.md)).
 - The other repositories: on this machine, the same pinned installation serves them all; each repository's CI installs the kit from its public repository, by a tag (v1.0.0, in P10), checked by the commit's sha. Until the kit opens, no other repository of the portfolio exists.
 
-*Note of 2026-12-03, no time typed (decision 137): the other repositories' CI installs the kit by the repository's owner read at run time, GitHub Actions' `github.repository_owner`, with no name written; the README's install writes `<this repository's URL>`.*
+*Note of 2026-12-03, no time typed (decision 137): the other repositories' CI installs the kit by the repository's owner read at run time, GitHub Actions' `github.repository_owner`, with no name written; the README's install writes `<this repository's URL>`, and `<repository-url>` since 2026-12-23 (decision 137, its note).*
 
 ### 2.10 The CI
 
@@ -272,7 +272,7 @@ The order's reasons: the reserve comes before P0, so that its agent sees no code
   - each type of 2.2, the identity check and the private terms: at least 10 cases that must block, 5 that must pass and 5 near misses, each with its expected result. A near miss sits one detail from a rule's edge, on either side, such as an address at example.com.br or at test.com, which block, next to one at example.com, which passes, or equal digits, which pass;
   - about 5 review cases: too big, at 16 MiB or more (2.3), and binary; the slow file stays out, since whether a file passes its timeout depends on the patterns, which do not exist yet, and P2's trap file measures it (the owner, 2026-11-21, at R's pre-flight);
   - the places: the content, in several kinds of file (code, configuration, CSV, JSON, Markdown, a long minified line); the file path; the commit message; the identity of the author, of the committer and of a tag; and the trailers;
-  - one commit per case, with its tag, read by the three hooks (2.6); the whole-repository mode stays out of the reserve, and the README says that the blind number does not cover it;
+  - one commit per case, with its tag, read by the three hooks (2.6); the whole-repository mode stays out of the reserve, and [how-it-was-measured.md](how-it-was-measured.md) says that the blind number does not cover it;
   - the private terms, measured with a fake list that the generator itself brings; the owner's list never comes in;
   - about 300 cases (estimate).
 - **The generator:** deterministic by the seed; the standard library only; no literal value, everything built at run time, so that its files pass the gate when they come into the repository. It also carries a self-check that compares each built case with its own expected result and prints only PASS or FAIL (section 9).
