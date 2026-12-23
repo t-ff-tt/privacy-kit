@@ -52,7 +52,7 @@ def test_this_repository_s_drawing(tmp_path):  # AR1
     hooks = [text.find(f'"{name}<br/>') for name in ("pre-commit", "commit-msg", "pre-push")]
     assert (sorted(hooks) == hooks and -1 not in hooks, "with 12 rules" in text, "passes 2 s" in text,
             "0 clean: goes on" in text and "1 blocked, 2 usage error, 3 review," in text and "4 configuration error: stops" in text,
-            text.count("\n| `")) == (True, True, True, True, 6)
+            "who may commit; and, in files alone," in text, text.count("\n| `")) == (True, True, True, True, True, 6)
 
 
 def test_a_module_with_no_row_is_named(copy):  # AR2

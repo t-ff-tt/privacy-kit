@@ -1,6 +1,6 @@
 """P10b's D and E: the generated blocks live on more than one page, each on one alone, its links written for its page; and a
 number inside the README's prose stands between two marks and is computed from its record, so that none is typed (P10b's
-expectation; decision 154). PG1 reads this repository's own pages; the other cases build roots of their own, with the records
+expectation; decisions 154 and 157). PG1 reads this repository's own pages; the other cases build roots of their own, with the records
 test_p10_readme.py fabricates. The tool is reached at the call, by `call` (decision 86); every value is a count or a name."""
 from caught import caught
 from test_p10_readme import RESULT, ROOT, SECRETS, TIMING, WHOLE, block, call, errors, known, outputs, readme, refusals_root, tool
@@ -16,6 +16,11 @@ def mark(name, value):
 def on_page(root, name, page):
     """A block written for a page; a tool that takes no page gives a value here, never an exception (decision 86)."""
     return str(caught(lambda: errors() + (TypeError,), lambda: tool().generated(root, name, page=page)))
+
+
+def of(root, name):
+    """A number of the prose; a name the tool does not know gives a value here, never an exception (decision 86)."""
+    return str(caught(lambda: errors() + (KeyError,), lambda: tool().number(root, name)))
 
 
 def test_this_repository_s_pages_equal_their_records():  # PG1
@@ -123,4 +128,27 @@ def test_the_run_s_the_times_and_the_corpus_s_numbers(tmp_path):  # FN8
 def test_the_table_of_the_secrets_by_type(tmp_path):  # SB1
     outputs(tmp_path, "P9", [("run-1-result.out", RESULT.replace("gitleaks read, alpha", "gitleaks read, url_credentials"))])
     text = call("generated", tmp_path, "secrets") if known("secrets") else "no secrets block"
-    assert text.splitlines()[2:] == ["| URLs with credentials | 2 | 2 | 1 | 2 |"]
+    assert (text.startswith("| Must-block secrets of the blind reserve |"), text.splitlines()[2:]) == (
+        True, ["| URLs with credentials | 2 | 2 | 1 | 2 |"])
+
+
+def test_the_near_misses_that_must_block(tmp_path):  # NM1 (decision 157)
+    sides = ('\ngitleaks, token: must block {"caught": 1, "missed": 1}; must pass {"quiet": 1}; near miss {"caught": 1, "missed": 2, '
+             '"quiet": 4}\ngitleaks, url_credentials: must block {}; must pass {}; near miss {"missed": 3}')
+    outputs(tmp_path, "P9", [("run-1-result.out", RESULT.replace("alpha: measured", "token: measured") + sides)])
+    assert ("gitleaks read 6 of them and caught 1; the kit gave the expected result on 1 of the 1 near misses of these types"
+            in call("generated", tmp_path, "reserve-gitleaks"))
+
+
+def test_the_numbers_read_from_a_step_s_outputs(tmp_path):  # RN1, RN2 (decision 157)
+    outputs(tmp_path, "P10b", [
+        ("ids-and-commit-p10b.out", "ids of 11 digits: 80 of 1,000 read as a datum, 8.00%: phone 80\nids of 12 digits: 5 of 1,000 read as a "
+         "datum, 0.50%: phone 5\nids of 14 digits: 20 of 1,000 read as a datum, 2.00%: cnpj_numeric 20\n"
+         "the whole commit against the pre-commit hook alone: 1.25 times"),
+        ("audit-proofs-2-p10b.out", "    the highest entropy in 10 drawn: 3.000; the highest such a word can have: 3.100")])
+    names = ("rate-longer-ids", "whole-commit", "planted-entropy")
+    found = [of(tmp_path, name) for name in names]
+    outputs(tmp_path, "P10b", [("ids-and-commit-p10b.out", "another line"), ("audit-proofs-2-p10b.out", "another line")])
+    assert (found, [of(tmp_path, name) for name in names]) == (
+        ["0.50% of 1,000 12-digit ids, 2.00% of 1,000 14-digit ids", "1.25", "3.100"],
+        [f"SourceError: number {name}: its line not found" for name in names])

@@ -288,8 +288,8 @@ def test_the_times_and_the_time_per_file(tmp_path):  # RM13
 
 def test_the_refusals_by_what_caught_each(tmp_path):  # RM14
     assert call("generated", refusals_root(tmp_path), "refusals") == (
-        "From P6 on, the kit's own hooks refused the owner's data 2 times in this repository's records, each before its commit, "
-        "the term never named; and the kit's own rule, in one of its measures, 1 more "
+        "From P6 on, the kit's own hooks refused the owner's records 2 times, each before its commit, for a datum of the owner's or a "
+        "label that matched a term of the owner's list, the term never named; and the kit's own rule, in one of its measures, 1 more "
         "([the record](docs/method/own-data-refusals.md)).")
 
 
