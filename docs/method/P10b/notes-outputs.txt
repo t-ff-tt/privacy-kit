@@ -1,6 +1,6 @@
 # P10b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 05:12:45 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 05:47:46 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-guide-rehearsal-p10b.out: P10b's first session's opening: the session checks' one changed line, the guide's, now compared with the revision AGENTS.md cites, on a known yes and a known no; STATUS
 
@@ -728,3 +728,99 @@ docs/how-it-was-made.md: 1,335 visible words
 docs/ARCHITECTURE.md: 382 visible words
 exit 0
 Wed Dec 23 05:11:50 -03 2026
+
+## 36. reader-proofs-p10b.out: P10b, after its first-time reader's return: the facts its findings need, run on v1.0.0 by this repository's pinned kit: what `kit status` says at the end of Try it, an empty .env refused there, where a listed address passes, a binary and a file past 1 MiB let through by a whole-file exception, an existing hook, the exceptions file's form, the excerpt of six types, and the kit's own help; decision 158
+
+Wed Dec 23 05:34:11 -03 2026
+ok: kit status at the end of Try it: exit 0; its last line: kit: the 3 hooks are active
+ok: an empty .env committed there: exit 1; it prints: kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt / [env_file]: in the path: env_file / kit: blocked: 1 finding
+ok: an address on the identities list, in the list's own line: exit 0
+ok: the same, in a listed trailer: exit 0
+ok: the same address in another file: exit 1; it prints: README.md:1: email
+ok: image.png, 72 bytes, with no exception: exit 1; it prints: image.png: review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json
+ok: image.png, the kit's own exit 3; with a whole-file exception, type review: exit 0
+ok: large.txt, 1,260,000 bytes, with no exception: exit 1; it prints: large.txt: review: over 1 MiB; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json
+ok: large.txt, the kit's own exit 3; with a whole-file exception, type review: exit 0
+ok: kit install where a pre-commit hook exists: exit 4; it prints: kit: pre-commit: already exists: the kit never overwrites a hook; move it away, then run kit install again; hooks written: 0
+ok: password_assignment: blocked 1; with an exception for the value alone: exit 0
+ok: token: blocked 1; with an exception for the value alone: exit 0
+ok: url_credentials: blocked 1; with an exception for the value alone: exit 0
+ok: email: blocked 1; with an exception for the value alone: exit 0
+ok: cpf: blocked 1; with an exception for the value alone: exit 0
+ok: home_path: blocked 1; with an exception for the value alone: exit 0
+ok: an exceptions file that is one object and not a list: exit 4; it prints: kit: .privacy-kit/exceptions.json: not a list
+ok: kit --help: exit 0
+    usage: kit [-h] [--version] [--terms FILE | --no-private-terms]
+               {scan,commit,install,status,repository,hook} ...
+    
+    Blocks secrets and personal data before they reach a repository.
+    
+    positional arguments:
+      {scan,commit,install,status,repository,hook}
+        scan                check the named files, as they are on disk
+        commit              check what the next commit holds: the index's paths
+                            and contents, and its identities
+        install             install the kit's three hooks in this repository,
+                            never over a hook
+        status              say whether the kit's three hooks are installed and
+                            would run
+        repository          check the whole repository: every ref's history, each
+                            content once, its messages, identities, tags and
+                            names; then print the exceptions and the identities
+                            lists
+        hook                what each of the kit's hooks runs
+    
+    options:
+      -h, --help            show this help message and exit
+      --version             show program's version number and exit
+      --terms FILE          read the private terms from FILE, not from
+                            ~/.config/privacy-kit/private-terms.txt
+      --no-private-terms    check no private term, and say so
+reader_proofs: not as said: 0
+exit 0
+Wed Dec 23 05:34:28 -03 2026
+
+## 37. checker-proofs-p10b-2.out: P10b, after its checker's return: its findings run again on v1.0.0 by the same kit: `git commit -v`, what `kit repository` prints at its end, a message with a NUL, a read with a space, the names taken for configuration, an exception and a message, what passes on purpose; and the frozen list's entries, 1,020 distinct defects of 1,025, five of them twice, each time with another case; decision 158
+
+Wed Dec 23 05:41:13 -03 2026
+ok: a commit that removes an address, its message from an editor, with -v: 1; it prints: message:18: email
+ok: a commit that removes an address, its message from an editor, with no -v: 0; it prints: 
+ok: a commit that removes an address, its message with -m: 0; it prints: 
+ok: kit repository, clean, prints the identities list whole: (0, 1); its last lines: kit: exceptions: 0 / kit: identities: 1 / kit: identity: Ana Example / kit: clean: 1 commit, 1 file, 0 tags, 1 name
+ok: a message with a NUL byte: review: 3
+ok: a compose file's read with a space in it: blocks: 1
+ok: the same with no space: passes: 0
+ok: a name that starts as a token, with an underscore: blocks: 1
+ok: a password with no quotes in a file whose name ends in .yaml: blocks: 1
+ok: the same in a Dockerfile: passes: 0
+ok: an exception lifts the file's hit: 0
+ok: and not the same address in a message: 1
+ok: nor in a branch's name, at the push: 1
+ok: passes on purpose: changeme: 0
+ok: passes on purpose: a value between < and >: 0
+ok: passes on purpose: your-...-key: 0
+ok: passes on purpose: one character repeated: 0
+ok: passes on purpose: a token that holds EXAMPLE: 0
+ok: passes on purpose: a token with eight equal characters: 0
+ok: passes on purpose: a shared home folder: 0
+ok: passes on purpose: .env.example: 0
+ok: passes on purpose: a password under 8 characters: 0
+    twice: password-marker-inside, at test_a_marker_inside_a_longer_value_blocks[marker and digits]; password-actions-anywhere, at test_an_actions_expression_inside_a_longer_value_blocks
+    twice: password-your-ambiguous, at test_a_long_your_value_ends_in_time; password-your-ambiguous-hostile, at test_every_rule_ends_on_hostile_lines[underscore]
+    twice: template-read-off, at test_a_templates_expression_passes[quoted]; url-template-blocks, at test_a_url_password_that_is_an_expression_passes
+    twice: trailers-divider, at test_a_trailer_off_the_list_after_a_line_of_hyphens_is_refused; listed-trailer-divider-stops, at test_a_listed_trailer_after_a_line_of_hyphens_passes
+    twice: push-failed-passes, at test_a_failed_search_refuses_the_push; history-review-uncounted, at test_the_trap_in_an_old_commit_ends_in_review
+ok: the list at the freeze: entries, distinct defects, defects on it more than once, of these on it exactly twice and with another case: (1025, 1020, 5, 5)
+checker_proofs: not as said: 0
+exit 0
+Wed Dec 23 05:41:34 -03 2026
+
+## 38. ways-out-3-p10b.out: P10b, the ways out of the first and the third false alarms, the two not run before, on v1.0.0 as the others: 3 of 3 stop and then pass; docs/false-alarms.md
+
+Wed Dec 23 05:45:25 -03 2026
+ok: an id of 11 digits, read as a phone: exit 1; with its exception, 0
+ok: an id of 11 digits, read as a CPF: exit 1; with its exception, 0
+ok: a translation label: exit 1; with its exception, 0
+steps 3; not as expected 0
+exit 0
+Wed Dec 23 05:45:28 -03 2026
