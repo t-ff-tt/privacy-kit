@@ -1,0 +1,94 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 62,
+   "excerpt": "after_today_p11: not as said: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 70,
+   "excerpt": "the first copy: collected 1610, passed 1603, failed 7"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 79,
+   "excerpt": "the second copy: collected 1610, passed 1608, failed 2"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 89,
+   "excerpt": "push-required-off: ['test_a_malformed_configuration_refuses_the_push']"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 109,
+   "excerpt": "configuration-no-conf: ['test_counts_with_the_kit']"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 127,
+   "excerpt": "ok: E02, the linter's requests in tests/ and tools/: 17"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 128,
+   "excerpt": "ok: E02, of these, in a file of the harness: []"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 137,
+   "excerpt": "ok: E08, today's flags: a finding, and a configuration that does not parse, give one exit (exit, a word on the standard error): ((1, False), (1, True))"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 138,
+   "excerpt": "ok: E08, with --exit-code=9: a finding; clean; a bad configuration; an unknown flag: ((9, False), (0, False), (1, True), (126, True))"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 136,
+   "excerpt": "ok: E08, GL1 pins the whole list of flags: its exit today, and with --exit-code=9 given too: ((0, False), (1, True))"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 139,
+   "excerpt": "ok: G, a file gitleaks cannot open, and a folder that is not there: clean, with no word (only a canary tells): ((0, False), (0, False))"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 159,
+   "excerpt": "declared: not as expected 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 167,
+   "excerpt": "P11: 1,100 to 1,615 lines; the ceiling, 1.5 times the top, 2,423"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 174,
+   "excerpt": "with NE1 to NE3, NE6, ZB3 and MD7 (100 to 150), 605 to 870"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 196,
+   "excerpt": "before: not as the table says 0"
+  }
+ ]
+}

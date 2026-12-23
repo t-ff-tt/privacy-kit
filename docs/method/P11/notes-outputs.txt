@@ -1,0 +1,198 @@
+# P11's outputs from the session notes: the numbers its records cite (decision 80)
+
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P11's expectation, with part A's results on v1.0.0, its defects planted in the suite of that night, an outside check's findings proved again, the size and the tools as they were; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 16:45:18 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+
+## 1. after-today-p11.out: P11, before its expectation: each result under "After" in its part A, run on v1.0.0 by this repository's pinned installation, on repositories built at run time: 54 checks, 0 not as said; P11's expectation
+
+Wed Dec 23 05:30:50 -03 2026
+ok: MP1 the required terms list missing, in a push: exit 3
+ok: MP2 the same, in the whole-repository mode: exit 3
+ok: MP3 the terms list a link to nothing, not required: exit 3
+ok: MP4 a branch's name whose search fails: exit 3
+ok: MP5 a message whose search fails: exit 3
+ok: MP5 a message past its 2 s: exit 3
+ok: MP6 a commit's message with a NUL, in the history: exit 3
+ok: MP7 a tag's message in UTF-16, in a push: exit 3
+ok: MP8 a link that becomes a file with a token: exit 1
+ok: MP9 a binary with its whole-file exception, whole repository: exit 0
+ok: MP10 the same bytes, the exception at another path: exit 3
+ok: MP10 the same bytes, the exception of another type: exit 3
+ok: MP11 git commit -a that lists an identity and names it: exit 0
+ok: MP12 a child that cannot start: exit 3
+ok: MP13 a URL's password, a host that starts with a digit: exit 1
+ok: MP13 a URL's password, an IPv6 host: exit 1
+ok: MP13 a URL's password, a scheme with + and a digit: exit 1
+ok: MP14 an unquoted password in a.ini: exit 1
+ok: MP14 an unquoted password in a.yaml: exit 1
+ok: MP14 an unquoted password in a.yml: exit 1
+ok: MP14 an unquoted password in a.toml: exit 1
+ok: MP14 an unquoted password in a.properties: exit 1
+ok: MP14 an unquoted password in a.conf: exit 1
+ok: MP14 an unquoted password in A.INI: exit 1
+ok: MP15 an address with _: exit 1
+ok: MP15 an address with a hyphen: exit 1
+ok: MP15 an address with +: exit 1
+ok: MP15 an address with %: exit 1
+ok: MP15 an address with a digit: exit 1
+ok: MP15 an address with a capital: exit 1
+ok: MP15 an address with a digit in the domain: exit 1
+ok: MP15 an address with a hyphen in the domain: exit 1
+ok: MP15 an address with a capital in the domain: exit 1
+ok: MP15 an address with a top level of ten letters: exit 1
+ok: MP15 an address with .local: exit 1
+ok: MP16 Windows' Default User folder: exit 0
+ok: MP17 kit install with no hooks folder: exit 0
+ok: MP18 SHA-256 objects, a clean push: exit 0
+ok: MP18 the same, a push with a token: exit 1
+ok: MP18 the same, a branch deleted: exit 0
+ok: MP19 a JSON key and its value glued: exit 1
+ok: MP20 git interpret-trailers fails, at the message: exit 4
+ok: MP20 the same, in a push: exit 4
+ok: MP21 git rev-parse fails at the configuration, in a push: exit 4
+ok: MP21 the same, at a commit: exit 4
+ok: MP22 a message with a NUL, in the commit-msg hook: exit 3
+ok: MP23 a malformed exceptions list, in a push: exit 4
+ok: MP23 the same, in the whole-repository mode: exit 4
+ok: MP24 a token in a line of the identities list: exit 1
+ok: MP25 a PGP public key: exit 0
+ok: MP26 a .gitignore whose whole content is .env: exit 0
+ok: MP27 a comparison in a shell script: exit 0
+ok: MP28 55 glued to a number of one repeated digit: exit 0
+ok: MP29 55 glued to a landline that starts with 6: exit 1
+after_today_p11: not as said: 0
+exit 0
+Wed Dec 23 05:31:03 -03 2026
+
+## 2. gap-p11.out: P11, before its expectation: part A's defects planted in two copies, 41 and 8, and the whole suite run on each, 1,610 tests: the nine that fall; P11's expectation
+
+Wed Dec 23 05:33:47 -03 2026
+the first copy: planted 41, not planted []
+the first copy: collected 1610, passed 1603, failed 7; 227 s
+FAILED tests/test_af_run.py::test_the_push_mode_s_summary_counts_places - Ass...
+FAILED tests/test_counts.py::test_counts_with_the_kit - AssertionError
+FAILED tests/test_install.py::test_a_malformed_configuration_refuses_the_push
+FAILED tests/test_personal.py::test_windows_names_that_pass[Default User-False]
+FAILED tests/test_personal.py::test_windows_names_that_pass[Default-False] - ...
+FAILED tests/test_terms.py::test_a_listed_identity_on_an_ordinary_line_blocks
+FAILED tests/test_terms.py::test_a_term_outside_a_listed_identity_blocks - As...
+the second copy: planted 8, not planted []
+the second copy: collected 1610, passed 1608, failed 2; 259 s
+FAILED tests/test_counts.py::test_counts_with_the_kit - AssertionError
+FAILED tests/test_rules.py::test_every_rule_is_linear_in_its_hits[email-line-shipped]
+exit 0
+Wed Dec 23 05:41:53 -03 2026
+
+## 3. who-p11.out: P11, before its expectation: the defects behind those falls, each planted alone against the tests that fell. The last two names fell at a test of time by the machine's load, which passed with both planted (section 2); ended by hand at the counts' test, which section 4 runs apart; P11's expectation
+
+Wed Dec 23 05:42:53 -03 2026
+no defect: []
+push-required-off: ['test_a_malformed_configuration_refuses_the_push']
+message-binary-uncounted: ['test_the_push_mode_s_summary_counts_places']
+tag-review-uncounted: ['test_the_push_mode_s_summary_counts_places']
+email-user-no-digit: ['test_every_rule_is_linear_in_its_hits[email-line-shipped]']
+email-user-no-capital: ['test_every_rule_is_linear_in_its_hits[email-line-shipped]']
+email-domain-no-digit: ['test_every_rule_is_linear_in_its_hits[email-line-shipped]']
+email-domain-no-hyphen: ['test_a_listed_identity_on_an_ordinary_line_blocks', 'test_a_term_outside_a_listed_identity_blocks']
+email-domain-no-capital: ['test_every_rule_is_linear_in_its_hits[email-line-shipped]']
+windows-default-off: ['test_windows_names_that_pass[Default User-False]', 'test_windows_names_that_pass[Default-False]']
+indexed-failure-none: ['test_every_rule_is_linear_in_its_hits[bare_alnum_cnpj-line-word]']
+message-nul-clean: ['test_every_rule_is_linear_in_its_hits[bare_alnum_cnpj-line-word]']
+exit -15
+Wed Dec 23 06:04:42 -03 2026
+
+## 4. who-p11-counts.out: P11, before its expectation: the counts over the planted set, each defect alone: the three configuration names that fall there; P11's expectation
+
+Wed Dec 23 06:45:23 -03 2026
+no defect: []
+configuration-no-yml: ['test_counts_with_the_kit']
+configuration-no-properties: ['test_counts_with_the_kit']
+configuration-no-conf: ['test_counts_with_the_kit']
+done
+exit 0
+Wed Dec 23 07:15:03 -03 2026
+
+## 5. findings-p11-3.out: P11, before its expectation: the facts that the fifteen findings of an outside check rest on, proved again on 1809626: the comparison's form, the linter's 17 requests, the five mutants of today that change, gitleaks' exits and the test that pins its options; P11's expectation; decision 15
+
+Wed Dec 23 16:11:08 -03 2026
+on 1809626, a copy of its files
+ok: E01, a comparison in a shell script, on today's rules: {'with spaces, no quotes': [], 'with spaces, quoted': [], 'glued, no quotes': []}
+ok: E01, the same with `comparison-blocks` planted: the glued form alone falls: {'with spaces, no quotes': [], 'with spaces, quoted': [], 'glued, no quotes': ['password_assignment']}
+ok: E02, tools/counts.py and evaluation/gitleaks.py are of the harness: True
+ok: E02, the measured files are looked for in one folder alone: 1
+the linter: ruff 0.17.8, E9, F, B but B905, C90 to 20
+  src: 0
+  tests: 10: tests/caught.py:11 B030; tests/proof/proof_fails_on_purpose.py:35 B011; tests/test_install.py:17 F401; tests/test_no_red.py:8 F401; tests/test_p10_clean_clone.py:112 B023; tests/test_p9_blind.py:12 F401; tests/test_p9_blind.py:14 F401; tests/test_p9_probes.py:8 F401; tests/test_personal.py:578 F541; tests/test_rules.py:599 F841
+  tools: 7: tools/citations.py:110 B904; tools/citations.py:112 B904; tools/citations.py:138 B904; tools/citations.py:147 B904; tools/citations.py:170 B904; tools/corpus.py:57 B904; tools/corpus.py:186 B904
+  evaluation: 4: evaluation/clean.py:142 C901; evaluation/reader.py:15 F401; evaluation/reader.py:74 B904; evaluation/runner.py:240 C901
+ok: E02, the linter's requests in tests/ and tools/: 17
+ok: E02, of these, in a file of the harness: []
+ok: E06, the word sha256 in the three tools whose outputs name no kit: {'timing.py': 0, 'mutants.py': 0, 'false_alarms.py': 0}
+ok: E07, gitleaks-probe-off: its excerpt holds what P11 changes: True
+ok: E07, gitleaks-exit-2-clean: its excerpt holds what P11 changes: True
+ok: E07, same-kit-fixed-list: its excerpt holds what P11 changes: True
+ok: E07, ci-script-set-late: its excerpt holds what P11 changes: True
+ok: E07, mutants-shared-copy: its excerpt holds what P11 changes: True
+ok: E08, today's flags or their test name an exit for findings: False
+ok: E08, GL1 pins the whole list of flags: its exit today, and with --exit-code=9 given too: ((0, False), (1, True))
+ok: E08, today's flags: a finding, and a configuration that does not parse, give one exit (exit, a word on the standard error): ((1, False), (1, True))
+ok: E08, with --exit-code=9: a finding; clean; a bad configuration; an unknown flag: ((9, False), (0, False), (1, True), (126, True))
+ok: G, a file gitleaks cannot open, and a folder that is not there: clean, with no word (only a canary tells): ((0, False), (0, False))
+ok: E09, no line on the planted review cases judged by themselves: False
+ok: E10, the page says nothing of a file that one of gitleaks' two runs missed: False
+ok: E12, the scan mode's words for a path whose search failed: True
+ok: E13, lines of docs/PLAN.md that name P11: 0
+findings: not as expected 0
+exit 0
+Wed Dec 23 16:11:11 -03 2026
+
+## 6. declared-p11-2.out: P11, before its expectation: the two defects that stop the kit before their case's assertion, by the mutants' instrument, with no field `declared` and with it; P11's expectation
+
+Wed Dec 23 16:11:17 -03 2026
+with no field `declared`: exit 1
+  push-line-40: not at its own assertion (the kit stopped: Stop at cli.pushed)
+  zero-40-alone: not at its own assertion (the kit stopped: GitError at gitindex.kinds)
+  mutants: 2; each at an assertion of its own case: 0
+with field `declared`: exit 0
+  push-line-40: at an assertion of its own case
+  zero-40-alone: at an assertion of its own case
+  mutants: 2; each at an assertion of its own case: 2
+declared: not as expected 0
+exit 0
+Wed Dec 23 16:11:29 -03 2026
+
+## 7. size-p11.out: P11, before its expectation: its size by part, the order of a cut and the first half if it splits; P11's expectation; docs/PLAN.md, 3; decision 160
+
+Wed Dec 23 12:57:41 -03 2026
+A 560 to 780; B 60 to 90; C 115 to 180; D 100 to 155; E 110 to 170; F 60 to 90; G 95 to 150
+P11: 1,100 to 1,615 lines; the ceiling, 1.5 times the top, 2,423
+cut: E, whole, to before v1.1's measures: 110 to 170; so far 110 to 170; left 990 to 1,445
+cut: the eight doors that only P13 changes (MP1 to MP3, MP9, MP10, MP17, MP18, MP23), ten mutants, to P13's start: 150 to 210; so far 260 to 380; left 840 to 1,235
+cut: NE4 and NE5: 35 to 55; so far 295 to 435; left 805 to 1,180
+cut: F, whole: 60 to 90; so far 355 to 525; left 745 to 1,090
+cut: ZB1 and ZB2: 35 to 55; so far 390 to 580; left 710 to 1,035
+cut: C but MD7, whole: 105 to 165; so far 495 to 745; left 605 to 870
+the first half, if P11 splits: part A's twenty rows that P12 changes or that live in a file it edits, thirty-nine mutants: 410 to 570; with G, 505 to 720; with NE1 to NE3, NE6, ZB3 and MD7 (100 to 150), 605 to 870
+exit 0
+Wed Dec 23 12:57:41 -03 2026
+
+## 8. before-p11-3.out: P11, before its expectation: the results under "Before" that a small root reaches, on the tools of 1809626; P11's expectation
+
+Wed Dec 23 16:11:17 -03 2026
+on 1809626, a copy of its files
+ok: the copy itself, unchanged: the README's tool: readme: every block and every number of the prose equal to its source, on 5 pages
+ok: ZB1, a base of 40 zeros: exit 1; subprocess.CalledProcessError: Command '['git', 'ls-tree', '-r', '--name-only', '0000000000000000000000000000000000000000', '--', 'tests']' returned non-zero exit status 128.
+ok: ZB2, no argument: exit 1; IndexError: list index out of range
+ok: ZB3, a module's pytestmark: exit 0; tests: 2 before, 2 after
+ok: ZB3, a module-level skip: exit 0; tests: 2 before, 2 after
+ok: the None-check alone names the test that cannot fail: exit 1; functions rewritten: 1; tests run: 2; tests still passing: 1 / tests/test_a.py::test_cannot_fail
+ok: NE1, the same under PYTEST_ADDOPTS=-x: exit 0; functions rewritten: 1; tests run: 1; tests still passing: 0
+ok: NE2, pytest interrupted: exit 0; functions rewritten: 1; tests run: 1; tests still passing: 0
+ok: NE3, a new test in a class and one in a subfolder: exit 0; no_red: 0 tests new or changed since the base; with no red: 0; with no mutant: 0
+ok: NE6, a mutant whose case no test holds: exit 0; excerpts: 1 mutants, each occurs once
+ok: VS1 and VS3, version 1.1.0, a rule's line changed, the README cloning v1.0.0: exit 0; readme: every block and every number of the prose equal to its source, on 5 pages
+ok: VS4, the corpus's two outputs name one kit today: 2 lines, 1 sha256
+ok: VS4, one of the two on another kit: exit 0; readme: every block and every number of the prose equal to its source, on 5 pages
+ok: VS5, the reasons over another total than the table's: exit 0; the block printed
+before: not as the table says 0
+exit 0
+Wed Dec 23 16:11:20 -03 2026

@@ -159,7 +159,7 @@
   {
    "type": "repository",
    "file": "docs/DECISIONS.md",
-   "line": 261,
+   "line": 262,
    "excerpt": "the plan's sum is redone at each close"
   }
  ]
