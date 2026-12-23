@@ -1,6 +1,6 @@
 # P10b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; and 1 to 41 at the corrections those returns asked for, with the move's proof and its rehearsal once more and the visible words; and 1 to 51 at the report's completion, with the drawing's parse, the acceptance on 06ace51, the counts and the cost; and 1 to 53 right after, with the move's proof and its rehearsal on the report's own tree; and 1 to 62 after P10b's push, with its checks, its dry run, the push, its CI, the refs and the logs' scan; and 1 to 72 at the small push's amendment, with its session's start, every step of the four texts run on v1.0.0 and its rehearsal, and the drawing in GitHub's own frame; and 1 to 77 at the small push's green, with the four texts' steps run from the pages, the README's drawing in GitHub's own frame, the move's proof and its rehearsal and the visible words; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 12:47:16 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; and 1 to 41 at the corrections those returns asked for, with the move's proof and its rehearsal once more and the visible words; and 1 to 51 at the report's completion, with the drawing's parse, the acceptance on 06ace51, the counts and the cost; and 1 to 53 right after, with the move's proof and its rehearsal on the report's own tree; and 1 to 62 after P10b's push, with its checks, its dry run, the push, its CI, the refs and the logs' scan; and 1 to 72 at the small push's amendment, with its session's start, every step of the four texts run on v1.0.0 and its rehearsal, and the drawing in GitHub's own frame; and 1 to 77 at the small push's green, with the four texts' steps run from the pages, the README's drawing in GitHub's own frame, the move's proof and its rehearsal and the visible words; and 1 to 81 after the small push's checker, with its excerpts, the four texts' steps written again and their rehearsal, and a first acceptance's suite; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 13:35:07 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-guide-rehearsal-p10b.out: P10b's first session's opening: the session checks' one changed line, the guide's, now compared with the revision AGENTS.md cites, on a known yes and a known no; STATUS
 
@@ -1672,3 +1672,151 @@ docs/not-caught.md: 1,931 visible words
 docs/false-alarms.md: 1,259 visible words
 exit 0
 Wed Dec 23 12:45:51 -03 2026
+
+## 78. excerpts-small-p10b.out: P10b's small push, after its checker's return: its 18 findings, each excerpt once in its file and each source on its line, by a script; the checker's record
+
+Wed Dec 23 13:33:40 -03 2026
+on 3e204b6: findings 18, {'high': 1, 'medium': 12, 'low': 5}, blocking 12; doubts 10; an excerpt or a source not as cited: 0
+exit 0
+Wed Dec 23 13:33:41 -03 2026
+
+## 79. adopt-rehearsal-2-p10b.out: P10b's small push: the second script of the four texts' steps, on a wrong step planted in each text: 7 rounds, 0 wrong; P10b's expectation
+
+Wed Dec 23 13:31:51 -03 2026
+ok: the texts as they are: exit 0; lines not as said 0
+ok: the whole file: another sum: exit 1; lines not as said 7, the first: NOT AS SAID, expected (0, True): the page's command prints the file's own sha256: (0, False); git cat-file blob ":logo.png" | shasum -a 512
+ok: the private list: the whole word's mark gone: exit 1; lines not as said 1, the first: NOT AS SAID, expected 0: with the page's list: a word: term inside a longer word: 1; a.txt:1: private_term
+ok: the block: the reader's own failure forgotten: exit 1; lines not as said 4, the first: NOT AS SAID, expected (True, True, True): S-01: a pre-commit of one's own that fails; that ends by `exit 0`, and by an exec, with a token staged by it: (False, True, True
+ok: the block: the list not handed to the kit: exit 1; lines not as said 3, the first: NOT AS SAID, expected (1, True, 1, True, False): one hook of one's own: the page's trials: the first stops, the second stops, the third ends: (1, True, 1, True, True); ki
+ok: husky's loop: no line end before the line: exit 1; lines not as said 2, the first: NOT AS SAID, expected (1, True, 1, True, False): husky's own files: the page's trials: the first stops, the second stops, the third ends: (1, False, 1, False, False); kit
+ok: taking out: any hook of the three deleted: exit 1; lines not as said 1, the first: NOT AS SAID, expected ['pre-commit']: a hook of one's own that calls the kit by hand is not deleted: []
+rehearsal: rounds 7, wrong 0
+exit 0
+Wed Dec 23 13:32:57 -03 2026
+
+## 80. adopt-steps-2-p10b.out: P10b's small push, before its texts changed again: every step of the four texts as written after the checker, with each case it raised, run on v1.0.0 in throwaway homes: 104 steps, 0 not as said; the checker's record; P10b's expectation
+
+Wed Dec 23 13:33:41 -03 2026
+ok: the sandbox: a write outside the throwaway folder: True; refused
+ok: the sandbox: a read under the users' folder: True; refused
+ok: the sandbox: the throwaway home is `~`: True
+ok: the README's Try it, 13 commands, from the tag: 0; kit: the 3 hooks are active
+ok: its files equal to this repository's pinned kit's, byte by byte: True; 13 files
+--- a whole file
+ok: an image, with no exception: git's exit, and the line as the page shows it: (1, True); logo.png: review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json
+ok: the page's command prints the file's own sha256: (0, True); git cat-file blob ":logo.png" | shasum -a 256
+ok: the page's entry, with that sha256, staged; the same commit again: 0
+ok: a new version of the image, with the old entry alone: 1
+ok: the new version, its entry in the old one's place: the commit: 0
+ok: and then the whole history, which holds the old version: 3; 99736d0d1328 logo.png: review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json / kit: review: 1 place
+ok: with one entry more, and the old one kept: 0; kit: clean: 4 commits, 6 files, 0 tags, 1 name
+ok: S-18: a path with a space, by the page's quotes: True
+ok: S-05: sha256sum in the place of shasum -a 256: the same digits: True
+ok: a file over 1 MiB: 1; big.txt: review: over 1 MiB; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json
+ok: where Git changes the line ends: the sha256 of the file on the disk, then the page's, of the file as staged: (True, 1, 0)
+adopt_steps: steps 16; not as said 0
+--- the private terms list
+ok: with no list: the commit goes on, and the run says so: (0, 'kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt')
+ok: the page's command makes the list's folder: (False, 0, True); mkdir -p ~/.config/privacy-kit
+ok: with the page's list: the term as code may write it, blue-heron: 0
+ok: with the page's list: and BlueHeron, and blue_heron: 0
+ok: with the page's list: the term: 1; a.txt:1: private_term
+ok: with the page's list: the term in another case: 1; a.txt:1: private_term
+ok: with the page's list: the term with accents: 1; a.txt:1: private_term
+ok: with the page's list: the term inside a longer word: 1; a.txt:1: private_term
+ok: with the page's list: a word: term, whole: 1; a.txt:1: private_term
+ok: with the page's list: a word: term inside a longer word: 0
+ok: with the page's list: the comment's own words: 0
+ok: is a term printed in any of these, or by the scan mode: False
+ok: a term's hit, as the kit prints it: 1; a.txt:1: private_term / kit: blocked: 1 finding
+ok: an exception for a term is refused: 4; kit: .privacy-kit/exceptions.json: exception 1: of the type private_term, which no exception lifts (PLAN.md, 2.5)
+ok: S-13: a file let through whole passes with a term in it: 0
+ok: and a term in an exception's reason is stopped as any other: 1; .privacy-kit/exceptions.json:1: private_term
+ok: an empty list, with nothing required: 3; kit: review: 1 file; ~/.config/privacy-kit/private-terms.txt: review: the private terms list is empty; write one term a line
+ok: the page's line in the configuration, staged, and no list: 3; kit: review: 1 file; ~/.config/privacy-kit/private-terms.txt: review: the private terms list is missing, and this repository requires it; write it, one term a line
+ok: the same, by git commit: 1
+ok: the same, with the list back: 0
+ok: a CI with no list, where the list is required: `kit repository`, then the page's command: (3, 0); kit: clean: 7 commits, 7 files, 0 tags, 1 name
+adopt_steps: steps 26; not as said 0
+--- beside a hook that is already there
+ok: kit install where a pre-commit exists: its exit, and the hooks written: (4, [False, False])
+ok: the page's block, as written: the three names, and the old hook beside, byte for byte: (0, [True, True, True], True)
+ok: one hook of one's own: the page's trials: the first stops, the second stops, the third ends: (1, True, 1, True, False); kit: clean: 1 commit, 1 file, 0 tags, 1 name
+ok: one hook of one's own: a token in a file, in a message, in a push; then a clean commit and push: (1, 1, True, 0, 0)
+ok: and the old hook's own work was done: True
+ok: the block run a second time changes nothing: (True, True); /bin/sh: line 5: pre-commit: cannot overwrite existing file
+ok: S-01: a pre-commit of one's own that fails; that ends by `exit 0`, and by an exec, with a token staged by it: (True, True, True); each stops the commit
+ok: a commit-msg of one's own that writes a token in the message; that fails: (True, True)
+ok: S-11: a hook in Python: one that fails, one that passes: (True, False)
+ok: S-02: a pre-push of one's own whose loop reads the list and stops at `exit 1`; the same with `exit 0`: (True, False)
+ok: and it got the list: 40
+ok: one whose child reads the list, as Git LFS's own does: the push goes, and the child has its four fields: (False, 4)
+ok: S-07: the block run in a subfolder of a linked worktree, its path with a space: (0, ['commit-msg', 'commit-msg.mine', 'pre-commit', 'pre-push'])
+ok: in that linked worktree: the page's trials: the first stops, the second stops, the third ends: (1, True, 1, True, False); kit: clean: 1 commit, 1 file, 0 tags, 1 name
+ok: in that linked worktree: a token in a file, in a message, in a push; then a clean commit and push: (1, 1, True, 0, 0)
+ok: and its commit's message holds what the old hook adds: True
+ok: the block pasted at the prompt of an interactive /bin/zsh: the three files as the block writes them: True
+ok: the block pasted at the prompt of an interactive /bin/bash: the three files as the block writes them: True
+adopt_steps: steps 23; not as said 0
+--- beside a tool that writes the hooks
+ok: kit install where a core.hooksPath is set: 4; kit: core.hooksPath is set: Git would not run the kit's hooks; unset it, then run kit install again
+ok: the page's block in a folder of one's own, by core.hooksPath: 0
+ok: a core.hooksPath of one's own: the page's trials: the first stops, the second stops, the third ends: (1, True, 1, True, False); kit: clean: 3 commits, 6 files, 0 tags, 1 name
+ok: a core.hooksPath of one's own: a token in a file, in a message, in a push; then a clean commit and push: (1, 1, True, 0, 0)
+ok: husky 9.1.7 installed: the core.hooksPath it sets: (0, '.husky/_')
+ok: the page's loop for husky, as written: 0
+ok: husky's own files: the page's trials: the first stops, the second stops, the third ends: (1, True, 1, True, False); kit: clean: 2 commits, 5 files, 0 tags, 1 name
+ok: husky's own files: a token in a file, in a message, in a push; then a clean commit and push: (1, 1, True, 0, 0)
+ok: and the reader's own command before the line still stops the commit: 1
+ok: husky's pre-push that reads the list, kept and handed to both: a token stops, and the reader's command had the list: (True, 4)
+ok: the pre-commit framework installed, with no network: 0; pre-commit 4.7.0
+ok: S-16: the page's block beside the framework's three hooks: (0, ['commit-msg.mine', 'pre-commit.mine', 'pre-push.mine'])
+ok: the framework's three hooks: the page's trials: the first stops, the second stops, the third ends: (1, True, 1, True, False); kit: clean: 2 commits, 2 files, 0 tags, 1 name
+ok: the framework's three hooks: a token in a file, in a message, in a push; then a clean commit and push: (1, 1, True, 0, 0)
+ok: and each of the framework's own ran: ['commit-msg', 'pre-commit', 'pre-push']
+ok: S-15: a core.hooksPath for the whole machine: the kit's exit in a repository with no identities list: (0, 1)
+adopt_steps: steps 21; not as said 0
+--- taking the kit out
+ok: the folder cloned to install the kit deleted: kit status: (False, 0); kit: the 3 hooks are active
+ok: the lists taken out while the hooks are in place: (1, True)
+ok: the kit's folder gone while the hooks are in place: (1, True)
+ok: the page's block after kit install, another file staged: the hooks left; the commit's files; what stays staged: (0, [], ['.privacy-kit/identities'], ['other.txt'])
+ok: a commit with a token after it: the kit no longer runs: 0
+ok: does the history still hold the identities list: True
+ok: S-03: after the block beside a hook of one's own: that hook back, byte for byte, and no other touched: (0, ['pre-commit', 'pre-rebase'], True, True)
+ok: a hook of one's own that calls the kit by hand is not deleted: ['pre-commit']
+ok: S-07: the page's block at the top of a linked worktree: (0, [])
+ok: the kit's folder deleted, by the page's command: (0, False)
+ok: S-04: the page's two commands for the list, another file beside it: what is left: (['another-list.txt'], True)
+ok: and with nothing else there: (0, False)
+ok: a commit there with the kit's folder gone: 0
+adopt_steps: steps 18; not as said 0
+every part: 5, each in its own throwaway home; steps 104; not as said 0; parts that failed 0
+exit 0
+Wed Dec 23 13:34:54 -03 2026
+
+## 81. suite-small-1.out: P10b's small push, a first acceptance on 3e204b6, stopped when the checker returned: the suite beside three more runs and another session's tests: 1,608 of 1,618, the 10 that fell each one that measures time; P10b's expectation
+
+Wed Dec 23 13:00:20 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 603.01s (0:10:03); expected 350 s of tests
+  no failure
+part 2, 256 functions: exit 1; 4 failed, 445 passed in 436.18s (0:07:16); expected 288 s of tests
+FAILED tests/test_rules.py::test_every_rule_is_linear_in_its_hits[bare_cpf-line-word]
+FAILED tests/test_rules.py::test_every_rule_is_linear_in_its_hits[stamp_cnpj-line-shipped]
+FAILED tests/test_rules.py::test_every_rule_is_linear_in_its_hits[bare_alnum_cnpj-line-word]
+FAILED tests/test_rules.py::test_every_rule_is_linear_in_its_hits[stamp_cnpj-header-shipped]
+part 3, 257 functions: exit 1; 2 failed, 369 passed in 471.92s (0:07:51); expected 288 s of tests
+FAILED tests/test_timing.py::test_timing_fails_a_hook_that_fails - AssertionE...
+FAILED tests/test_timing.py::test_the_history_s_limit_is_a_limit - AssertionE...
+part 4, 259 functions: exit 1; 1 failed, 401 passed in 476.98s (0:07:56); expected 288 s of tests
+FAILED tests/test_timing.py::test_timing_runs_the_kits_rules - AssertionError
+part 5, 258 functions: exit 1; 3 failed, 389 passed in 464.66s (0:07:44); expected 288 s of tests
+FAILED tests/test_timing.py::test_timing_times_a_hook_by_its_python - Asserti...
+FAILED tests/test_timing.py::test_timing_fails_a_program_that_is_not_the_kit
+FAILED tests/test_af2_block.py::test_an_unmutated_run_past_its_limit_is_named_as_such
+the clock's tests alone, turn 1: exit 0; 3 passed, 1615 deselected in 5.92s
+the longest files: test_counts.py 605 s; test_timing.py 366 s; test_af_instrument.py 307 s; test_rules.py 201 s; test_af2_instrument.py 137 s; test_push.py 114 s; test_install.py 74 s; test_history.py 69 s
+the longest tests: test_counts_with_the_kit 603 s; test_timing_takes_a_dense_file 80 s; test_timing_fails_a_hook_that_fails 43 s; test_past_1000_commits_the_push_s_destination_is_asked 43 s; test_timing_fails_a_program_that_is_not_the_kit 43 s; test_timing_fails_past_a_limit 42 s; test_timing_times_a_hook_by_its_python 41 s; test_the_history_s_limit_is_a_limit 40 s
+passed 1608 of the 1618 collected; the tree still: yes (1b36d44777bbed23); 611 s
+exit 1
+Wed Dec 23 13:10:32 -03 2026

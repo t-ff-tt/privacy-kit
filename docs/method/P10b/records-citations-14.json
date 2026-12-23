@@ -1,0 +1,34 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1679,
+   "excerpt": "findings 18, {'high': 1, 'medium': 12, 'low': 5}, blocking 12; doubts 10; an excerpt or a source not as cited: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1693,
+   "excerpt": "rehearsal: rounds 7, wrong 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1794,
+   "excerpt": "every part: 5, each in its own throwaway home; steps 104; not as said 0; parts that failed 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1734,
+   "excerpt": "ok: and a term in an exception's reason is stopped as any other: 1"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1820,
+   "excerpt": "passed 1608 of the 1618 collected"
+  }
+ ]
+}

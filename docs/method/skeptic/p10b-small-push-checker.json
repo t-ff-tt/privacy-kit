@@ -1,0 +1,225 @@
+{
+ "checked": [
+  "Item 1: the four texts followed by reading, line by line, for macOS (zsh) and Linux (bash), from the repository's top and from a linked worktree. No command of the texts was run, as the brief says. The one command that belongs to one system: S-05. The step that deletes more than it says: S-04.",
+  "Item 2: each sentence against terms.py, exceptions.py and install.py, read whole, cli.py, and outputs 71 and 73. As said: the three hook lines (install.py:26), the terms' cost (output 18: 500 terms, 1.90 s), the link to `a-whole-file`, the whole-file entry, the refusals of `kit install`, what the history keeps.",
+  "Item 3: each command read as a shell reads it: S-04, S-07, S-17, S-18.",
+  "Item 4: a linked worktree S-07; a path with a space S-18; a hook that is not a shell script S-11; a core.hooksPath for the whole machine S-06 and S-15; a home with another name: nothing found, since every path starts at `~`.",
+  "Item 5: the texts against each other, the README and docs/not-caught.md: S-03, S-08, S-13, S-14.",
+  "Item 6, the leak read, by shape and by counts, over docs/usage.md, docs/false-alarms.md 1-31, docs/how-it-was-made.md 100-111 and outputs 71 and 73: home paths, e-mail addresses, phone and tax numbers, vendor tokens and machine paths, 0 lines each. The page's two sample terms read as invented; only the owner can confirm that.",
+  "The credit line against decision 159: it says what was asked and only that. docs/usage.md's first paragraph against its sections: as said. Nothing found in either.",
+  "Read beyond the list: cli.py whole, where the brief names parts of it; outputs 18, 36 and 37; the start of decisions 7, 50, 69, 76 and 85; the launch record. Nothing outside the repository, nor in reserve/, .git/ or .venv was opened; no file written, no network, no agent.",
+  "Every excerpt below was checked by awk: each text_excerpt occurs once in its file, each source_excerpt stands at its line."
+ ],
+ "findings": [
+  {
+   "id": "S-01",
+   "severity": "high",
+   "blocks": true,
+   "file": "docs/usage.md",
+   "text_excerpt": "The first two go last, after whatever changes the staged files or the message, so that the kit reads what will be committed.",
+   "source": "docs/method/P10b/notes-outputs.txt:1570",
+   "source_excerpt": "ok: and the old hook's own work was done: (False, True)",
+   "problem": "A shell hook exits with its last command's status. Once the kit's line is last, a hook of the reader's own that was one command, such as `npm test`, no longer stops the commit when that command fails: the kit passes after it and the hook exits 0. The reader follows the text and loses their own gate, with no message. The run shows the old hook's work done, never a check of it that fails. The opposite case is missing too: a hook that ends by `exec` or `exit 0` never reaches the kit's line, which the page says of the framework's hook alone.",
+   "new_text": "The first two go last, after whatever changes the staged files or the message, so that the kit reads what will be committed. The hook's exit is then the kit's, so end each check of yours before that line with `|| exit 1`: without it, one that fails no longer stops the commit. An `exec`, or an `exit 0`, before the kit's line keeps the line from running."
+  },
+  {
+   "id": "S-02",
+   "severity": "medium",
+   "blocks": true,
+   "file": "docs/usage.md",
+   "text_excerpt": "hand it to each reader, `printf '%s\\n' \"$refs\" |` before the kit's line and before yours.",
+   "source": "docs/method/P10b/notes-outputs.txt:1576",
+   "source_excerpt": "ok: the last form on a clean push: its exit, and the other reader's lines: (0, 4)",
+   "problem": "When the reader's own check is a `while read` loop, the form of Git's own sample, the pipe puts the loop in a subshell: its `exit 1` ends the loop, the hook goes on to its last line, often `exit 0`, and the push leaves. The reader's own check stops blocking, with no message. The run tried this form with the kit refusing and with a clean push, never with the other reader refusing.",
+   "new_text": "hand it to each reader, `printf '%s\\n' \"$refs\" |` before the kit's line and before yours, with `|| exit 1` after yours too: behind a pipe, an `exit 1` inside a `while read` loop ends the loop, not the hook."
+  },
+  {
+   "id": "S-03",
+   "severity": "medium",
+   "blocks": true,
+   "file": "docs/usage.md",
+   "text_excerpt": "If a hook of yours or your CI calls the kit, take that line out too.",
+   "source": "docs/method/P10b/notes-outputs.txt:1597",
+   "source_excerpt": "ok: the kit's kept hook, pre-commit.legacy, taken out: a commit of an empty .env: 0; the framework's own goes on alone",
+   "problem": "The block above applies only where the three hooks are the kit's. After two of the four cases of `Beside a hook you already have`, a hook of one's own and the pre-commit framework's, `kit status` says 2 of 3 (notes-outputs.txt:1567), and for these the page gives only this sentence, about a line. Followed to the letter, the kit's `commit-msg` and `pre-push` stay, and beside the framework `pre-commit.legacy` too, which the run took out and this section never names. Then `~/.privacy-kit` is deleted and every commit stops (notes-outputs.txt:1602), which is what the section's first sentence warns of. A reader who runs the block all the same deletes their own `pre-commit`, which no history holds.",
+   "new_text": "Where `kit status` says that one is not the kit's, that one is yours: delete only those it calls the kit's, take the kit's line out of yours, and run the two `git` commands above. Beside the pre-commit framework, the kit's is `.git/hooks/pre-commit.legacy`: delete it and leave `pre-commit`. Where the lines stand in a tool's hooks or in your CI, take them out before that commit."
+  },
+  {
+   "id": "S-04",
+   "severity": "medium",
+   "blocks": true,
+   "file": "docs/usage.md",
+   "text_excerpt": "rm -r ~/.config/privacy-kit",
+   "source": "docs/usage.md:93",
+   "source_excerpt": "delete its folder and, if you no longer want it, your private terms list:",
+   "problem": "The sentence speaks of the list; the command deletes the folder with all it holds, such as a second list kept for `--terms <file>` (docs/usage.md:20). And the condition, `if you no longer want it`, stands only in the sentence: the two commands are one block, so whoever copies it whole, as GitHub's copy button does, loses the list, which no repository holds. The new text closes the block after the first command and opens another; the sentence before can then end at `delete its folder:`. No trailing comment is proposed, since macOS's zsh does not take `#` as a comment when typed, and `rm` would get its words as file names.",
+   "new_text": "```\n\nAnd, only if you no longer want your list, which no repository holds, this; `rmdir` refuses while the folder holds anything else of yours:\n\n```sh\nrm ~/.config/privacy-kit/private-terms.txt\nrmdir ~/.config/privacy-kit"
+  },
+  {
+   "id": "S-05",
+   "severity": "medium",
+   "blocks": true,
+   "file": "docs/false-alarms.md",
+   "text_excerpt": "in a message, a tag or a branch's name, the way out is to change the text ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 36 and 37).",
+   "source": "README.md:18",
+   "source_excerpt": "Python 3.13 or newer, on macOS or Linux",
+   "problem": "The page gives only `shasum -a 256`, at docs/false-alarms.md:20 and in each way out under `The shapes`. macOS ships it; on Linux it comes with Perl's full package, and the system's own command is `sha256sum`, which none of the four pages names. Where `shasum` is missing, the step prints no digits and the way out cannot be taken. One sentence before the section covers every use on the page. Which Linux systems lack it: first doubt.",
+   "new_text": "in a message, a tag or a branch's name, the way out is to change the text ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 36 and 37). The commands below use `shasum`, which macOS has; on a Linux without it, `sha256sum` takes the place of `shasum -a 256` and prints the same digits."
+  },
+  {
+   "id": "S-06",
+   "severity": "medium",
+   "blocks": true,
+   "file": "docs/usage.md",
+   "text_excerpt": "move it away, or `git config --unset core.hooksPath`, and run `kit install` again.",
+   "source": "src/privacy_kit/install.py:58",
+   "source_excerpt": "return git(\"config\", \"--get\", \"core.hooksPath\") is not None  # any scope Git reads",
+   "problem": "`git config --unset` with no scope changes this repository's own file; the kit refuses a `core.hooksPath` set in any scope. With one set for the whole machine, the command changes nothing and says nothing, and `kit install` refuses again with the same line. What a reader tries next, `--global --unset`, turns those hooks off in every other repository. The run tried only this repository's own setting (notes-outputs.txt:1584). And where a tool set it, husky for one (notes-outputs.txt:1585), its next install sets it again: Git then runs none of the kit's hooks, and no commit says so.",
+   "new_text": "move it away and run `kit install` again. For a `core.hooksPath`, `git config --show-scope --get core.hooksPath` says first where it is set. If `local`: take out the tool that set it, which would set it again at its next install, then `git config --unset core.hooksPath`, then `kit install`. If `global` or `system`, it serves every repository of this machine, and taking it out turns its hooks off in all of them: see the last case instead."
+  },
+  {
+   "id": "S-07",
+   "severity": "medium",
+   "blocks": true,
+   "file": "docs/usage.md",
+   "text_excerpt": "rm .git/hooks/pre-commit .git/hooks/commit-msg .git/hooks/pre-push",
+   "source": "src/privacy_kit/install.py:50",
+   "source_excerpt": "return Path(git(\"rev-parse\", \"--path-format=absolute\", \"--git-common-dir\")) / \"hooks\"",
+   "problem": "In a linked worktree, which README.md:137 recommends for each agent, and in a submodule, `.git` is a file, so `rm` fails. The section's condition still holds there, since `kit status` reads the common folder and says that the three are the kit's. The block goes on: `git rm` takes the lists out, and the commit stops for the missing identities list (notes-outputs.txt:1601), with the hooks still in place.",
+   "new_text": "hooks=$(git rev-parse --git-common-dir)/hooks\nrm \"$hooks/pre-commit\" \"$hooks/commit-msg\" \"$hooks/pre-push\""
+  },
+  {
+   "id": "S-08",
+   "severity": "low",
+   "blocks": true,
+   "file": "docs/usage.md",
+   "text_excerpt": "the kit's last line must count the commits you would send.",
+   "source": "docs/method/P10b/notes-outputs.txt:394",
+   "source_excerpt": "a new branch, one commit past what the remote has: read: 62",
+   "problem": "On a branch the remote does not have, the kit reads the whole history the branch reaches, not what would leave: 62 for one commit to send. A reader who tries it there takes a working hook for a broken one. docs/usage.md:30 says as much of a new branch. And with nothing to send, 0 is right, and is also what a hook that lost the list prints. The run tried two commits where the two counts are the same (notes-outputs.txt:1569).",
+   "new_text": "the kit's last line must count the commits you would send, so have at least one to send: `0 commits` then means that another reader took the list first. On a branch the remote does not have yet, it counts the branch's whole history, up to a thousand commits."
+  },
+  {
+   "id": "S-09",
+   "severity": "medium",
+   "blocks": true,
+   "file": "docs/usage.md",
+   "text_excerpt": "a commit of an empty `.env` must stop",
+   "source": "docs/method/P10b/notes-outputs.txt:1568",
+   "source_excerpt": "[env_file]: in the path: env_file",
+   "problem": "In a repository that ignores `.env`, as many do, `git add .env` refuses it, the commit has nothing to commit, and it stops with or without the kit: the trial says yes in the very case it is there to reveal. Where a real `.env` is already there, an empty one means emptying the reader's own, and `git add -f` stages its secrets for a hook that may not run. The text gives neither condition, nor the kit's line to look for, which the run printed.",
+   "new_text": "a commit of an empty `.env` in a new folder, staged by `git add -f`, must stop at `kit: blocked: 1 finding` (then take it out of the index, `git rm --cached`)"
+  },
+  {
+   "id": "S-10",
+   "severity": "medium",
+   "blocks": false,
+   "file": "docs/usage.md",
+   "text_excerpt": "`kit status` knows only the hooks that `kit install` wrote, so try yours:",
+   "source": "docs/method/P10b/notes-outputs.txt:1577",
+   "source_excerpt": "ok: the three written by hand: an empty .env, a message and a push with a token;",
+   "problem": "Two trials for three hooks: the run tried the message too, and the page leaves it out. A `commit-msg` line that never runs, after an `exec` or in a file made by hand with no execute bit, passes both trials. It does not block, since the pre-push hook still reads the message before it leaves.",
+   "new_text": "`kit status` knows only the hooks that `kit install` wrote, so try all three: a commit whose message holds an e-mail address, `--allow-empty` is enough, must stop at `message:1: email`;"
+  },
+  {
+   "id": "S-11",
+   "severity": "medium",
+   "blocks": true,
+   "file": "docs/usage.md",
+   "text_excerpt": "put it back in the place of the kit's, and add to it the kit's line, below.",
+   "source": "docs/usage.md:60",
+   "source_excerpt": "~/.privacy-kit/bin/python -I -m privacy_kit hook pre-commit -- \"$@\"",
+   "problem": "The line is a shell's. Added to a hook written in Python, Node or Ruby it is a syntax error, and that hook then fails at every commit; a compiled one has no place for it. The text gives no way for a hook that is not a shell script, and no run tried one.",
+   "new_text": "put it back in the place of the kit's, and add to it the kit's line, below. The line is a shell's: if your hook is in another language, keep it beside under another name, such as `pre-commit.mine`, and write in its place a `#!/bin/sh` script, made executable, that calls it, `\"$(dirname \"$0\")/pre-commit.mine\" \"$@\" || exit 1`, and then the kit; for `pre-push`, the kit first."
+  },
+  {
+   "id": "S-12",
+   "severity": "low",
+   "blocks": false,
+   "file": "docs/usage.md",
+   "text_excerpt": "one term a line, in `~/.config/privacy-kit/private-terms.txt`, outside every repository:",
+   "source": "src/privacy_kit/terms.py:21",
+   "source_excerpt": "return Path.home() / \".config\" / \"privacy-kit\" / \"private-terms.txt\"",
+   "problem": "Neither the README's commands nor the kit makes `~/.config/privacy-kit`: the modules read create no folder but the hooks' (install.py:94), and on a new Mac `~/.config` itself may be missing. An editor opened in a terminal, or an `echo` with `>>`, fails to save at this text's first step, on both systems. It does not block: the failure shows, and each commit goes on saying that there is no list.",
+   "new_text": "one term a line, in `~/.config/privacy-kit/private-terms.txt`, outside every repository; nothing makes its folder for you, `mkdir -p ~/.config/privacy-kit` does:"
+  },
+  {
+   "id": "S-13",
+   "severity": "low",
+   "blocks": true,
+   "file": "docs/usage.md",
+   "text_excerpt": "the kit never prints the term, and no exception lets it through.",
+   "source": "src/privacy_kit/cli.py:191",
+   "source_excerpt": "text, hits, why = \"\", [], None  # a whole-file exception: the file passes unread",
+   "problem": "Two statements wider than the code. A file over 1 MiB, or a binary, that holds a term gets through by a whole-file exception, unread, as docs/not-caught.md:42 says. And the whole-repository mode prints each exception's path and reason, and each identity, as written (cli.py:485 and 487), so a term in a reason is printed there. The run looked for a printed term in its commits and in the scan mode alone (notes-outputs.txt:1552).",
+   "new_text": "the line it prints never holds the term, and no exception lifts it. A file let through whole passes unread, its terms too; and `kit repository` prints each exception's path and reason as you wrote them, so write no term there."
+  },
+  {
+   "id": "S-14",
+   "severity": "medium",
+   "blocks": false,
+   "file": "docs/usage.md",
+   "text_excerpt": "A term is found wherever it stands, inside a longer word too, ignoring case and accents;",
+   "source": "src/privacy_kit/terms.py:52",
+   "source_excerpt": "pattern = f\"(?=({re.escape(term)}))\" if whole else re.escape(term)",
+   "problem": "The match is the term's own characters, spaces included. The page's own example, `Blue Heron`, does not find `blue-heron`, `blue_heron` or `BlueHeron`, the ways a folder, a branch, a package or a domain writes a project's name, so the reader believes covered a name that passes with no alarm. Neither this page nor docs/not-caught.md, the one list of what is not caught, says it; an item added there would change the README's generated count.",
+   "new_text": "A term is found wherever it stands as you wrote it, inside a longer word too, ignoring case and accents; a space is matched as a space, so `Blue Heron` finds neither `blue-heron`, `blue_heron` nor `BlueHeron`, and each way your code writes it asks for a line of its own;"
+  },
+  {
+   "id": "S-15",
+   "severity": "medium",
+   "blocks": false,
+   "file": "docs/usage.md",
+   "text_excerpt": "**A tool set `core.hooksPath`:** add the three lines to that tool's own hooks;",
+   "source": "docs/method/P10b/notes-outputs.txt:1601",
+   "source_excerpt": "ok: the lists taken out while the hooks are in place: 1; kit: .privacy-kit/identities: missing",
+   "problem": "The lines run wherever that folder serves. Set for the whole machine, it serves every repository, and each one with no `.privacy-kit/identities` stops at every commit, exit 4. husky's `.husky/` is committed with the repository, so whoever clones it without the kit at `~/.privacy-kit` stops too. The text says neither. And `A tool set` leaves out the reader who set the folder themselves: the second case does not serve them, since `kit install` goes on refusing. It does not block: nothing passes unread, but the reader is not told.",
+   "new_text": "**A `core.hooksPath` is set, by a tool or by you:** add the three lines to the hooks of that folder, making the file, with `#!/bin/sh` and `chmod +x`, where one is missing. They run wherever that folder serves: set for the whole machine, they stop every commit of a repository with no `.privacy-kit/identities`; in a folder that the repository holds, as husky's, they stop whoever clones it without the kit;"
+  },
+  {
+   "id": "S-16",
+   "severity": "medium",
+   "blocks": true,
+   "file": "docs/usage.md",
+   "text_excerpt": "move it away, run `kit install`, then `pre-commit install`, which keeps the kit's, as `pre-commit.legacy`, and runs both.",
+   "source": "docs/method/P10b/notes-outputs.txt:1593",
+   "source_excerpt": "pre-commit installed at .git/hooks/pre-commit",
+   "problem": "`pre-commit install` writes back one hook, as the run shows, unless the framework's own configuration names more. `kit install` refuses each taken name (install.py:85), so a reader whose `commit-msg` or `pre-push` the framework wrote too moves them all away and gets one back: their own check of the message, or of the push, is gone, and the text does not say so. No run tried a second hook of the framework's.",
+   "new_text": "move it away, run `kit install`, then `pre-commit install`, and once more with `--hook-type commit-msg` or `--hook-type pre-push` for each of those that it had written; it keeps the kit's, as `pre-commit.legacy`, and runs both."
+  },
+  {
+   "id": "S-17",
+   "severity": "low",
+   "blocks": false,
+   "file": "docs/usage.md",
+   "text_excerpt": "git commit -m \"The privacy kit out\"",
+   "source": "docs/usage.md:85",
+   "source_excerpt": "The hooks go first: once the kit's folder is gone, a hook left behind stops every commit.",
+   "problem": "The commit takes whatever else is staged, under this message, and nothing reads it: the hooks are already gone, for the commit and for the push.",
+   "new_text": "git commit -m \"The privacy kit out\" -- .privacy-kit"
+  },
+  {
+   "id": "S-18",
+   "severity": "low",
+   "blocks": false,
+   "file": "docs/false-alarms.md",
+   "text_excerpt": "its sha256 is the staged file's own:",
+   "source": "docs/false-alarms.md:20",
+   "source_excerpt": "git cat-file blob :logo.png | shasum -a 256",
+   "problem": "With a space in the path, `:my logo.png` is two words: Git fails, and the pipe still prints 64 digits, the sum of nothing. The entry is then well formed and lifts nothing, so the file stays in review with no hint of why.",
+   "new_text": "its sha256 is the staged file's own, by the path as the kit prints it, between quotes where it holds a space, `\":my logo.png\"`; if Git prints an error, the digits after it are not the file's:"
+  }
+ ],
+ "doubts": [
+  "To be validated (S-05): which Linux systems have no `shasum`. From my knowledge, with no source here: Debian and Ubuntu have it through Perl, which their Git package brings; Fedora, RHEL and Alpine do not by default. Outputs 71 and 73 do not say which system they ran on, and no run of these steps on Linux is recorded. One run in a Linux container, with the kit from the tag, settles it.",
+  "To be validated (S-01 and S-02): both rest on how a POSIX shell gives a script's exit and runs a pipe, and were not run, since the brief forbids it. The two cases to run: a `pre-commit` whose own command fails, with the kit's line last; and a `pre-push` whose `while read` loop exits 1 behind the pipe, with `exit 0` as its last line. From my knowledge, husky 9 runs its files with `sh -e`, so S-01 would not reach them.",
+  "To be validated: Git LFS's own `pre-push` is `git lfs pre-push \"$@\"`, which reads the same list from the standard input with no `read` in sight. With the kit's line first and nothing handed on, it would upload no file. It is a common hook to find already there, so the sentence on a hook that reads the list too could name it.",
+  "To be validated: where the framework already keeps an older hook of the reader's as `pre-commit.legacy`, a new `pre-commit install` moves the kit's over it, and the reader's is lost. And `pre-commit install -f`, which I recall the framework's own message suggesting, deletes the kit's. The run had neither case.",
+  "To be validated: the framework runs the kept hook before its own, so there the kit reads first, against this page's `go last`. A framework hook that rewrites a file fails the commit by itself; one that stages by itself would enter unread until the push.",
+  "To be validated (S-06): that `git config --unset` ends with no message when the key is not in this repository's file. From Git's documented exit codes, not run.",
+  "To be validated (S-09): that the kit's rule takes a `.env` in a new folder as it takes one at the top; the rules' module is not on the brief's list and was not read.",
+  "To be validated (S-13): that `show` prints a reason whole. Inferred from cli.py:485 and docs/usage.md:17; its module was not read.",
+  "None of the new texts was run. Decision 159 asks that each step be run on v1.0.0 before it enters; S-01, S-02, S-03, S-04, S-07 and S-17 change commands or their order.",
+  "Out by the model (v1.1's block), noted only: for a version that only the history holds, `:logo.png` gives the wrong file's sum or none; `git cat-file blob <commit>:<path>`, with the commit and the path that the kit prints, would give it."
+ ]
+}

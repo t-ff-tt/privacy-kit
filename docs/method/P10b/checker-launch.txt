@@ -40,3 +40,13 @@ the first-time reader: findings 23 (high 3, medium 13, low 7); each excerpt once
 
 # What reached them besides their briefs
 four messages that the owner had written to the orchestrator during the session, which the tool that launches an agent attached to each, and which neither brief mentions; the guide's text, 0 times in the first-time reader's
+
+# The small push's checker (decision 159), launched beside a first acceptance, by the owner's word
+
+what it reads: four short texts and one line, three modules whole and parts of a fourth, three sections of these outputs
+the estimate: 2.5 to 5 dollars, 10 to 20 minutes; the ceiling, the owner's: 30 minutes and 8 dollars; the stop: that ceiling, a context of 600,000 tokens, another model, or a call outside its brief, read in its transcript by the session notes' checker_watch_p10b.py, which gained the dollars, rehearsed on the last checker's transcript, 8.02
+the brief: docs/method/briefs/p10b-small-push-checker.md, handed whole, word for word, in its first message
+the watch stopped three times, each by its own mistake: `git tag --list` and `git config -h`, which only print, taken for commands that write, and a page's commands inside the checker's own excerpts. Each call was read whole, the rule corrected and rehearsed on what it must let by and on what it must stop, and the watch begun again over every call, until the same ceiling
+the agent finished, under the stop: the context's peak 216,194 tokens, 30 calls, model claude-opus-5-6; 15 minutes; 4.15 dollars, against 2.5 to 5 expected
+its return: findings 18 (high 1, medium 12, low 5), doubts 10
+what reached it besides its brief: two messages that the owner had written to the orchestrator during the session
