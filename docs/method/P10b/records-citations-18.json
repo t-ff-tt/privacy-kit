@@ -1,0 +1,94 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2273,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2280,
+   "excerpt": "kit: clean: 8 commits, 62 files, 0 tags, 1 name"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2302,
+   "excerpt": "passed 1618 of the 1618 collected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2309,
+   "excerpt": "functions rewritten: 435; tests run: 1618; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2319,
+   "excerpt": "with no red: 2; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2334,
+   "excerpt": "mutants: 7; each at an assertion of its own case: 7"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2345,
+   "excerpt": "f7f8a8d..1809626  main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2352,
+   "excerpt": "push, completed, success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2394,
+   "excerpt": "the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2401,
+   "excerpt": "runs 37; attempts scanned 37; logs 37"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2404,
+   "excerpt": "the scan: clean but for the classes decision 148 accepts, both planted ones as expected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2415,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2426,
+   "excerpt": "lines of text 36; under the buttons 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2439,
+   "excerpt": "lines of text 36; under the buttons 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2452,
+   "excerpt": "lines of text 36; under the buttons 1: "
+  }
+ ]
+}

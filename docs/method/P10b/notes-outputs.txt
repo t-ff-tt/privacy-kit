@@ -1,6 +1,6 @@
 # P10b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; and 1 to 41 at the corrections those returns asked for, with the move's proof and its rehearsal once more and the visible words; and 1 to 51 at the report's completion, with the drawing's parse, the acceptance on 06ace51, the counts and the cost; and 1 to 53 right after, with the move's proof and its rehearsal on the report's own tree; and 1 to 62 after P10b's push, with its checks, its dry run, the push, its CI, the refs and the logs' scan; and 1 to 72 at the small push's amendment, with its session's start, every step of the four texts run on v1.0.0 and its rehearsal, and the drawing in GitHub's own frame; and 1 to 77 at the small push's green, with the four texts' steps run from the pages, the README's drawing in GitHub's own frame, the move's proof and its rehearsal and the visible words; and 1 to 81 after the small push's checker, with its excerpts, the four texts' steps written again and their rehearsal, and a first acceptance's suite; and 1 to 84 at the small push's texts written again, with their steps run from the pages, the move's proof and the visible words; and 1 to 86 at the amendment after a proof from outside, with the four texts' steps run on the pages as they were, each block twice, and their rehearsal; and 1 to 87 at the small push's texts written a third time, with their steps run from the pages; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 14:01:39 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; and 1 to 41 at the corrections those returns asked for, with the move's proof and its rehearsal once more and the visible words; and 1 to 51 at the report's completion, with the drawing's parse, the acceptance on 06ace51, the counts and the cost; and 1 to 53 right after, with the move's proof and its rehearsal on the report's own tree; and 1 to 62 after P10b's push, with its checks, its dry run, the push, its CI, the refs and the logs' scan; and 1 to 72 at the small push's amendment, with its session's start, every step of the four texts run on v1.0.0 and its rehearsal, and the drawing in GitHub's own frame; and 1 to 77 at the small push's green, with the four texts' steps run from the pages, the README's drawing in GitHub's own frame, the move's proof and its rehearsal and the visible words; and 1 to 81 after the small push's checker, with its excerpts, the four texts' steps written again and their rehearsal, and a first acceptance's suite; and 1 to 84 at the small push's texts written again, with their steps run from the pages, the move's proof and the visible words; and 1 to 86 at the amendment after a proof from outside, with the four texts' steps run on the pages as they were, each block twice, and their rehearsal; and 1 to 87 at the small push's texts written a third time, with their steps run from the pages; and 1 to 101 after the small push, with its checks, its dry run, the push, its CI, the refs, the logs' scan and the drawing on GitHub's own page; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 16:29:10 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-guide-rehearsal-p10b.out: P10b's first session's opening: the session checks' one changed line, the guide's, now compared with the revision AGENTS.md cites, on a known yes and a known no; STATUS
 
@@ -2256,3 +2256,201 @@ ok: the texts' blocks of commands: 8; steps that run one a second time: 8
 every part: 6, each in its own throwaway home; steps 139; not as said 0; parts that failed 0
 exit 0
 Wed Dec 23 14:01:16 -03 2026
+
+## 88. publication-checks-small-3.out: P10b's small push, on its last commit 1809626: the whole history in a throwaway clone, by the kit's whole-repository mode with the owner's terms, by it with one invented term, and by gitleaks: each finds what was planted and nothing else; P10b's report; STATUS
+
+Wed Dec 23 14:03:42 -03 2026
+the clone: HEAD 18096266ab1d, the source's 18096266ab1d; its branches 1 and tags 1, each equal to the source's: yes
+planted: a branch of 2 commits, the token's file in the history alone; an annotated tag; the rehearsal's unplanted token: no
+(1, the owner's terms) the kit's exit 1; its summary: kit: blocked: 1 finding
+(1, the owner's terms) the terms off: no; planted found: the token 1; other finding or review lines: 0
+(1, the owner's terms) HOLDS
+(2, a fabricated list of one invented term) the kit's exit 1; its summary: kit: blocked: 2 findings
+(2, a fabricated list of one invented term) the terms off: no; planted found: the token 1, the term 1; other finding or review lines: 0
+(2, a fabricated list of one invented term) HOLDS
+(3, gitleaks ba52fb1b..., its default configuration; a .gitleaks.toml at the clone's root: no) its exit 1; findings 1; the planted token 1; others 0
+(3) HOLDS
+the checks before publishing: every one holds
+exit 0
+Wed Dec 23 14:04:53 -03 2026
+
+## 89. dry-run-small-3.out: P10b's small push, on its last commit 1809626: the dry run by push_close.sh of decision 97's sha256, through the kit's own pre-push: 8 commits, 62 files, clean; P10b's report; STATUS
+
+Wed Dec 23 14:04:53 -03 2026
+kit: clean: 8 commits, 62 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   f7f8a8d..1809626  main -> main
+dry-run exit 0
+Wed Dec 23 14:04:55 -03 2026
+
+## 90. suite-small-3.out: P10b's small push, on its last commit 1809626: the whole suite with nothing of the session beside it, in five parts and the clock's tests alone: 1,618 of 1,618, the tree still; P10b's report; STATUS
+
+Wed Dec 23 14:04:55 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 257.96s (0:04:17); expected 350 s of tests
+  no failure
+part 2, 256 functions: exit 0; 449 passed in 213.24s (0:03:33); expected 288 s of tests
+  no failure
+part 3, 257 functions: exit 0; 371 passed in 223.76s (0:03:43); expected 288 s of tests
+  no failure
+part 4, 259 functions: exit 0; 402 passed in 217.30s (0:03:37); expected 288 s of tests
+  no failure
+part 5, 258 functions: exit 0; 392 passed in 217.31s (0:03:37); expected 288 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 1615 deselected in 4.90s
+the longest files: test_counts.py 258 s; test_timing.py 173 s; test_af_instrument.py 139 s; test_rules.py 107 s; test_af2_instrument.py 62 s; test_push.py 52 s; test_install.py 33 s; test_history.py 32 s
+the longest tests: test_counts_with_the_kit 257 s; test_timing_takes_a_dense_file 36 s; test_timing_fails_a_hook_that_fails 21 s; test_timing_fails_a_program_that_is_not_the_kit 21 s; test_timing_fails_past_a_limit 20 s; test_the_history_s_limit_is_a_limit 20 s; test_timing_passes_within_its_limits 19 s; test_timing_runs_the_kits_rules 19 s
+passed 1618 of the 1618 collected; the tree still: yes (012589f4f6c55a92); 264 s
+exit 0
+Wed Dec 23 14:09:19 -03 2026
+
+## 91. none-check-small-3.out: P10b's small push, on its last commit 1809626: every test on the kit's functions returning None: 0 of 1,618 still pass; P10b's report; STATUS
+
+Wed Dec 23 14:09:19 -03 2026
+functions rewritten: 435; tests run: 1618; tests still passing: 0
+exit 0
+Wed Dec 23 14:10:41 -03 2026
+
+## 92. no-red-small-3.out: P10b's small push, on its last commit 1809626: the tests new or changed since 8f7a2fd with no red, 2, each with a mutant that dies at its own assertion; P10b's report; STATUS
+
+Wed Dec 23 14:09:19 -03 2026
+readme-prints-source: at an assertion of its own case
+numbers-version-refused: at an assertion of its own case
+mutants: 2; each at an assertion of its own case: 2
+no_red: 40 tests new or changed since the base; with no red: 2; with no mutant: 0
+exit 0
+Wed Dec 23 14:34:52 -03 2026
+
+## 93. mutants-small-3.out: P10b's small push, on its last commit 1809626: the drawing's 7 mutants, each at an assertion of its own case; P10b's report; STATUS
+
+Wed Dec 23 14:10:41 -03 2026
+the mutants of tools/architecture.py: 7
+drawing-module-more: at an assertion of its own case
+drawing-module-less: at an assertion of its own case
+drawing-mode-guessed: at an assertion of its own case
+drawing-limit-typed: at an assertion of its own case
+drawing-ci-any: at an assertion of its own case
+drawing-code-unseen: at an assertion of its own case
+drawing-last-box-linked-inside: at an assertion of its own case
+mutants: 7; each at an assertion of its own case: 7
+
+mutants exit 0
+exit 0
+Wed Dec 23 14:37:40 -03 2026
+
+## 94. push-1809626.out: P10b, after its small push: the push itself, with the owner's ok, by the same script: f7f8a8d..1809626, exit 0; P10b's report; STATUS
+
+Wed Dec 23 16:08:16 -03 2026
+kit: clean: 8 commits, 62 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   f7f8a8d..1809626  main -> main
+push exit 0
+Wed Dec 23 16:08:20 -03 2026
+
+## 95. ci-1809626.out: P10b, after its small push: its CI, the run of 1809626 on main, completed, success; the four jobs, 7 of 7 steps each; P10b's report; STATUS
+
+Wed Dec 23 16:27:54 -03 2026
+the run of 18096266ab1d9f1118cb5a9aa5dc0d9f2d3837eb on main, by gh run view --json (no run id): push, completed, success
+job tests (macos-latest, 3.15): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+job tests (ubuntu-latest, 3.13): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+job tests (macos-latest, 3.13): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+job tests (ubuntu-latest, 3.15): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+
+## 96. ls-remote-refs-1809626.out: P10b, after its small push: the remote's refs, the four expected, the tag unmoved; P10b's report; STATUS
+
+Wed Dec 23 16:08:26 -03 2026
+the ls-remote text: git ls-remote origin, exit 0
+  HEAD: 18096266ab1d (as expected)
+  refs/heads/main: 18096266ab1d (as expected)
+  refs/tags/v1.0.0: 20104ea70376 (as expected)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as expected)
+the pushed commit 18096266ab1d; the remote's refs 4; expected 4; problems 0
+exit 0
+Wed Dec 23 16:08:26 -03 2026
+
+## 97. logs-scan-small-p10b.out: P10b, after its small push: the logs of the 37 runs scanned, by decision 148: clean but for the classes it accepts, both planted lines as expected; P10b's report; STATUS
+
+Wed Dec 23 16:27:58 -03 2026
+runs 37; attempts scanned 37; logs 37 and the two planted; 3,223,117 bytes; the identities list's addresses: 2
+the kit's scan exit 1; findings by class: {'the address': 346, "the runner's home": 0, "the identities list's print": 286, 'the planted value': 1, 'the planted stranger, outside the class': 1, 'other': 0}; other findings by type: {}
+the kit's summary: kit: blocked: 580 findings
+the scan: clean but for the classes decision 148 accepts, both planted ones as expected
+exit 0
+Wed Dec 23 16:28:59 -03 2026
+
+## 98. runs-vs-scanned-small-p10b.out: P10b, after its small push: the runs the API lists against the scanned, 37 and 37, the same; P10b's report; STATUS
+
+Wed Dec 23 16:29:06 -03 2026
+gh auth status exit 0
+the scanned list: sha256 f0b36eca6cb4...; runs 37, attempts 37
+the API now: runs 37, attempts 37; not completed 0
+listed and not scanned: 0; scanned and not listed: 0
+the runs counted against the scanned: the same
+exit 0
+Wed Dec 23 16:29:08 -03 2026
+
+## 99. github-drawing-1809626.out: P10b, after its small push: the README's drawing on GitHub's own page, in real time, in a window of 1400 pixels: 36 lines of text, none under GitHub's buttons; P10b's report; STATUS
+
+Wed Dec 23 16:08:35 -03 2026
+the page: GitHub - <the account>/privacy-kit: A pre-commit gate that stops a commit or a push holdin; at main; a window of 1400
+the frame 838 by 834; the drawing from 0 0 838 1017, at 0.8200 of its 1022.0 by 1017.1; its letters 13.1 px, 16 px of "trebuchet ms", verdana, arial, sans-serif, line 24px
+GitHub's buttons at the top: 2, 76 by 34, 8 from the right edge, 8 from the top
+GitHub's buttons at the bottom: 7, 101 by 101, 12 from the right edge, 12 from the bottom
+lines of text 36; under the buttons 0
+the lanes: [[123,451,715,591],[39,278,799,418],[61,39,777,193]]
+the photograph: 838 by 834
+exit 0
+Wed Dec 23 16:08:44 -03 2026
+
+## 100. github-drawing-1809626-430.out: P10b, after its small push: the same, in a window of 430 pixels: none under the buttons; P10b's report; STATUS
+
+Wed Dec 23 16:08:35 -03 2026
+the page: GitHub - <the account>/privacy-kit: A pre-commit gate that stops a commit or a push holdin; at main; a window of 430
+the frame 364 by 362; the drawing from 0 0 364 1017, at 0.3562 of its 1022.0 by 1017.1; its letters 5.7 px, 16 px of "trebuchet ms", verdana, arial, sans-serif, line 24px
+GitHub's buttons at the top: 2, 76 by 34, 8 from the right edge, 8 from the top
+GitHub's buttons at the bottom: 7, 101 by 101, 12 from the right edge, 12 from the bottom
+lines of text 36; under the buttons 0
+the lanes: [[53,196,311,257],[17,121,347,182],[26,17,338,84]]
+the photograph: 364 by 362
+exit 0
+Wed Dec 23 16:08:44 -03 2026
+
+## 101. github-drawing-1809626-390.out: P10b, after its small push: the same, in a window of 390 pixels: one line under the buttons, the limit said; P10b's report; STATUS
+
+Wed Dec 23 16:08:35 -03 2026
+the page: GitHub - <the account>/privacy-kit: A pre-commit gate that stops a commit or a push holdin; at main; a window of 390
+the frame 324 by 322; the drawing from 0 0 324 1017, at 0.3170 of its 1022.0 by 1017.1; its letters 5.1 px, 16 px of "trebuchet ms", verdana, arial, sans-serif, line 24px
+GitHub's buttons at the top: 2, 76 by 34, 8 from the right edge, 8 from the top
+GitHub's buttons at the bottom: 7, 101 by 101, 12 from the right edge, 12 from the bottom
+lines of text 36; under the buttons 1: "which excerpt or whole file passes"
+the lanes: [[48,174,276,229],[15,108,309,162],[24,15,300,75]]
+the photograph: 324 by 322
+exit 1
+Wed Dec 23 16:08:44 -03 2026
