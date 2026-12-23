@@ -37,3 +37,5 @@
 **What it would keep**, and what was kept: the first sentence and the refused commit; the paragraph on what passes, before any install; the line on carelessness; what each choice discarded; and the limit said beside each number.
 
 **Its own limits:** read only, in a folder of its own: 13 calls, each judged against the brief, 0 outside it. The watcher stopped once by its own mistake, an excerpt of the README that holds a path of a home folder taken for a path it opened; the call was read whole, the rule corrected and rehearsed, and the watch begun again over every call. Its context's peak, 101,844 tokens; about 12 minutes; 4.14 dollars at the list prices, against 3 to 5 expected.
+
+**Since the small push before P11** ([decision 159](../../DECISIONS.md)), F01, F03, F04 and F15 are answered whole: [false-alarms.md](../../false-alarms.md) says how a whole file gets through, and [usage.md](../../usage.md) how the private terms list is written, what to do beside a hook that is already there, and how the kit is taken out ([P10b's outputs](../P10b/notes-outputs.txt), 73).

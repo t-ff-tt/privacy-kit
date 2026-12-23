@@ -1,6 +1,6 @@
 # P10b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; and 1 to 41 at the corrections those returns asked for, with the move's proof and its rehearsal once more and the visible words; and 1 to 51 at the report's completion, with the drawing's parse, the acceptance on 06ace51, the counts and the cost; and 1 to 53 right after, with the move's proof and its rehearsal on the report's own tree; and 1 to 62 after P10b's push, with its checks, its dry run, the push, its CI, the refs and the logs' scan; and 1 to 72 at the small push's amendment, with its session's start, every step of the four texts run on v1.0.0 and its rehearsal, and the drawing in GitHub's own frame; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 12:40:09 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; and 1 to 41 at the corrections those returns asked for, with the move's proof and its rehearsal once more and the visible words; and 1 to 51 at the report's completion, with the drawing's parse, the acceptance on 06ace51, the counts and the cost; and 1 to 53 right after, with the move's proof and its rehearsal on the report's own tree; and 1 to 62 after P10b's push, with its checks, its dry run, the push, its CI, the refs and the logs' scan; and 1 to 72 at the small push's amendment, with its session's start, every step of the four texts run on v1.0.0 and its rehearsal, and the drawing in GitHub's own frame; and 1 to 77 at the small push's green, with the four texts' steps run from the pages, the README's drawing in GitHub's own frame, the move's proof and its rehearsal and the visible words; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 12:47:16 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-guide-rehearsal-p10b.out: P10b's first session's opening: the session checks' one changed line, the guide's, now compared with the revision AGENTS.md cites, on a known yes and a known no; STATUS
 
@@ -1519,3 +1519,156 @@ ok: the drawing given, in the same frame, in a window of 1400: the frame 838 by 
 drawing_widths: drawings 7; wrong 0
 exit 0
 Wed Dec 23 12:38:45 -03 2026
+
+## 73. adopt-steps-p10b-3.out: P10b's small push, at its green: the same steps, run on v1.0.0 as the two pages of the repository write them: 96 steps, 0 not as said; docs/usage.md, docs/false-alarms.md, P10b's report
+
+Wed Dec 23 12:44:40 -03 2026
+ok: the sandbox: a write outside the throwaway folder: True; refused
+ok: the sandbox: a read under the users' folder: True; refused
+ok: the sandbox: the throwaway home is `~`: True
+ok: the README's Try it, 13 commands, from the tag: 0; kit: the 3 hooks are active
+ok: its files equal to this repository's pinned kit's, byte by byte: True; 13 files
+ok: the page's three lines are the ones the kit's own hooks run: [True, True, True]
+--- a whole file
+ok: an image, with no exception: git's exit, and the line as the page shows it: (1, True); logo.png: review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json
+ok: the page's command prints the file's own sha256: (0, True); git cat-file blob :logo.png | shasum -a 256
+ok: the page's entry, with that sha256, staged; the same commit again: 0
+ok: a new version of the image, with the old entry alone: 1
+ok: the new version, its entry in the old one's place: the commit: 0
+ok: and then the whole history, which holds the old version: 3; 86bdbf0916a4 logo.png: review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json / kit: review: 1 place
+ok: with one entry more, and the old one kept: 0; kit: clean: 4 commits, 6 files, 0 tags, 1 name
+ok: a file over 1 MiB: 1; big.txt: review: over 1 MiB; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json
+ok: where Git changes the line ends: the sha256 of the file on the disk, then the page's, of the file as staged: (True, 1, 0)
+adopt_steps: steps 15; not as said 0
+--- the private terms list
+ok: with no list: the commit goes on, and the run says so: (0, 'kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt')
+ok: with the page's list: the term: 1; a.txt:1: private_term
+ok: with the page's list: the term in another case: 1; a.txt:1: private_term
+ok: with the page's list: the term with accents: 1; a.txt:1: private_term
+ok: with the page's list: the term inside a longer word: 1; a.txt:1: private_term
+ok: with the page's list: a word: term, whole: 1; a.txt:1: private_term
+ok: with the page's list: a word: term inside a longer word: 0
+ok: with the page's list: the comment's own words: 0
+ok: is a term printed in any of these, or by the scan mode: False
+ok: a term's hit, as the kit prints it: 1; a.txt:1: private_term / kit: blocked: 1 finding
+ok: an exception for a term is refused: 4; kit: .privacy-kit/exceptions.json: exception 1: of the type private_term, which no exception lifts (PLAN.md, 2.5)
+ok: an empty list, with nothing required: 3; kit: review: 1 file; ~/.config/privacy-kit/private-terms.txt: review: the private terms list is empty; write one term a line
+ok: the page's line in the configuration, staged, and no list: 3; kit: review: 1 file; ~/.config/privacy-kit/private-terms.txt: review: the private terms list is missing, and this repository requires it; write it, one term a line
+ok: the same, by git commit: 1
+ok: the same, with the list back: 0
+ok: a CI with no list, where the list is required: `kit repository`, then the page's command: (3, 0); kit: clean: 5 commits, 5 files, 0 tags, 1 name
+adopt_steps: steps 22; not as said 0
+--- beside a hook that is already there
+    the page's line in pre-commit: ~/.privacy-kit/bin/python -I -m privacy_kit hook pre-commit -- "$@"
+    the page's line in commit-msg: ~/.privacy-kit/bin/python -I -m privacy_kit hook commit-msg -- "$@"
+    the page's line in pre-push: ~/.privacy-kit/bin/python -I -m privacy_kit hook pre-push -- "$@" || exit 1
+ok: kit install where a pre-commit exists: its exit, and the hooks written: (4, [False, False]); kit: pre-commit: already exists: the kit never overwrites a hook; move it away, then run kit install again
+ok: the old hook moved away, kit install again: 0; kit: 3 hooks installed
+ok: the old hook back in the kit's place, with the page's line last: kit status: 1; pre-commit: not the kit's; kit: 2 of 3 hooks active
+ok: that hook beside the kit's two: an empty .env, a message and a push with a token; then a clean commit and a clean push: (1, 1, True, 0, 0); [env_file]: in the path: env_file / 28a4280db14c c.txt:1: token
+ok: that hook beside the kit's two: the kit's last line in git push --dry-run, with two commits to send: True; kit: clean: 2 commits, 0 files, 0 tags, 1 name
+ok: and the old hook's own work was done: (False, True)
+ok: a hook that stages a file with a token: the kit after it, and the kit before it: [1, 0]; last, as the page says, and not first
+ok: a hook that writes a token in the message: the kit after it, and the kit before it: [1, 0]; last, as the page says, and not first
+ok: a pre-push that reads the list too, the kit after another reader: is a push with a token refused: False; kit: clean: 0 commits, 0 files, 0 tags, 0 names
+ok: a pre-push that reads the list too, the kit first: is a push with a token refused: True; kit: blocked: 1 finding
+ok: a pre-push that reads the list too, the kit first, each handed the list: is a push with a token refused: True; kit: blocked: 1 finding
+ok: the last form on a clean push: its exit, and the other reader's lines: (0, 4); kit: clean: 3 commits, 0 files, 0 tags, 1 name
+ok: the three written by hand: an empty .env, a message and a push with a token; then a clean commit and a clean push: (1, 1, True, 0, 0); [env_file]: in the path: env_file / 85dd6376306c c.txt:1: token
+ok: the three written by hand: the kit's last line in git push --dry-run, with two commits to send: True; kit: clean: 2 commits, 0 files, 0 tags, 1 name
+adopt_steps: steps 20; not as said 0
+--- beside a tool that writes the hooks
+ok: kit install where a core.hooksPath is set: (4, []); kit: core.hooksPath is set: Git would not run the kit's hooks; unset it, then run kit install again
+ok: the three lines in the folder of a core.hooksPath: an empty .env, a message and a push with a token; then a clean commit and a clean push: (1, 1, True, 0, 0); [env_file]: in the path: env_file / 4fb5f1aa5729 c.txt:1: token
+ok: the three lines in the folder of a core.hooksPath: the kit's last line in git push --dry-run, with two commits to send: True; kit: clean: 2 commits, 0 files, 0 tags, 1 name
+ok: the page's command to unset it, and kit install again: 0; kit: the 3 hooks are active
+ok: husky 9.1.7 installed: the core.hooksPath it sets: (0, '.husky/_')
+ok: kit install there: 4
+ok: the three lines in husky's own files, .husky/pre-commit, .husky/commit-msg, .husky/pre-push: an empty .env, a message and a push with a token; then a clean commit and a clean push: (1, 1, True, 0, 0); [env_file]: in the path: env_file / d28e4c4a625e c.txt:1: token
+ok: the three lines in husky's own files, .husky/pre-commit, .husky/commit-msg, .husky/pre-push: the kit's last line in git push --dry-run, with two commits to send: True; kit: clean: 2 commits, 0 files, 0 tags, 1 name
+ok: the pre-commit framework installed, with no network: 0; pre-commit 4.7.0
+ok: kit install beside its hook: 4
+ok: its hook ends by an exec, so a line after it never runs: True
+ok: the page's line last in that hook: a commit of an empty .env: 0; it passes: the line is never reached, and the page's trial shows it
+ok: the page's order for the framework: kit install, then pre-commit install: 0; Running in migration mode with existing hooks at .git/hooks/pre-commit.legacy / pre-commit installed at .git/hooks/pre-commit
+ok: the framework's hook and the kit's kept as its legacy one: an empty .env, a message and a push with a token; then a clean commit and a clean push: (1, 1, True, 0, 0); [env_file]: in the path: env_file / 2d4a2bbc54cf c.txt:1: token
+ok: the framework's hook and the kit's kept as its legacy one: the kit's last line in git push --dry-run, with two commits to send: True; kit: clean: 2 commits, 0 files, 0 tags, 1 name
+ok: and the framework's own hook ran too: True
+ok: the kit's kept hook, pre-commit.legacy, taken out: a commit of an empty .env: 0; the framework's own goes on alone
+adopt_steps: steps 23; not as said 0
+--- taking the kit out
+ok: the folder cloned to install the kit deleted: kit status: (False, 0); kit: the 3 hooks are active
+ok: the lists taken out while the hooks are in place: 1; kit: .privacy-kit/identities: missing
+ok: the kit's folder gone while the hooks are in place: 1; blocked: the kit's Python is gone
+ok: kit status in the repository the kit leaves: (0, 3); kit: the 3 hooks are active
+ok: the page's first block, as written: (0, [], False); The privacy kit out
+ok: a commit with a token after it: the kit no longer runs: 0
+ok: a CI that still calls the kit there: 4
+ok: does the history still hold the identities list: True
+ok: the page's second block, as written: (0, False, False)
+ok: a commit there with the kit's folder gone: 0
+adopt_steps: steps 16; not as said 0
+every part: 5, each in its own throwaway home; steps 96; not as said 0; parts that failed 0
+exit 0
+Wed Dec 23 12:45:39 -03 2026
+
+## 74. drawing-widths-p10b-2.out: P10b's small push, at its green: the README's own drawing in GitHub's own frame, in the local browser alone: no line of text under GitHub's buttons at 838 pixels, the published one, with 4, as the known no; P10b's report
+
+Wed Dec 23 12:45:51 -03 2026
+GitHub's buttons at the top: 2, 76 by 34, 8 from the right edge, 8 from the top
+GitHub's buttons at the bottom: 7, 101 by 101, 12 from the right edge, 12 from the bottom
+ok: the drawing GitHub shows at f7f8a8d, the known no, in a window of 1400: the frame 838 by 558, letters 10.9 px; lines under the buttons 4: "never the value; and exits", "0 clean: goes on", "1 blocked, 2 usage error, 3 review,", "4 configuration error: stops"
+GitHub's buttons at the top: 2, 76 by 34, 8 from the right edge, 8 from the top
+GitHub's buttons at the bottom: 7, 101 by 101, 12 from the right edge, 12 from the bottom
+ok: the drawing given, in the same frame, in a window of 1400: the frame 838 by 834, letters 13.1 px; lines under the buttons 0
+    said, not judged, in a window of 1024: the frame 582 by 579, letters 9.1 px; lines under the buttons 0
+    said, not judged, in a window of 768: the frame 406 by 404, letters 6.4 px; lines under the buttons 0
+    said, not judged, in a window of 500: the frame 434 by 432, letters 6.8 px; lines under the buttons 0
+    said, not judged, in a window of 430: the frame 364 by 362, letters 5.7 px; lines under the buttons 0
+    said, not judged, in a window of 390: the frame 324 by 322, letters 5.1 px; lines under the buttons 1: "which excerpt or whole file passes"
+drawing_widths: drawings 7; wrong 0
+exit 0
+Wed Dec 23 12:46:15 -03 2026
+
+## 75. moved-check-p10b-6.out: P10b's small push, at its green: the proof of the move again, with the credits' line corrected by its own pair: the 285 lines with text of the README of a7abc7c, 0 not found; P10b's report
+
+Wed Dec 23 12:45:51 -03 2026
+README.md: 28 lines
+docs/how-it-was-measured.md: 107 lines
+docs/usage.md: 13 lines
+docs/not-caught.md: 34 lines
+docs/false-alarms.md: 2 lines
+docs/ARCHITECTURE.md: 8 lines
+docs/STATUS.md: 1 lines
+docs/how-it-was-made.md: 81 lines
+lines with text 285; with no destination 0; rewritten 5; a list's heading or marks, now its page's title 6; changed by the exceptions 19; not found 0
+exit 0
+Wed Dec 23 12:45:51 -03 2026
+
+## 76. moved-rehearsal-p10b-7.out: P10b's small push, at its green: that proof's rehearsal, 8 rounds, 0 wrong; P10b's report
+
+Wed Dec 23 12:45:51 -03 2026
+ok: yes: the pages as they are: exit 0, expected 0
+ok: no: a limit deleted: exit 1, expected 1
+ok: no: a word changed: exit 1, expected 1
+ok: no: two lines swapped: exit 1, expected 1
+ok: no: an address to another file: exit 1, expected 1
+ok: no: a line the audit corrects, left as it was: exit 1, expected 1
+ok: no: a limit gone and another written twice, the count the same: exit 1, expected 1
+ok: no: a page that is gone: exit 1, expected 1
+rehearsal: 8 rounds, wrong 0
+exit 0
+Wed Dec 23 12:45:53 -03 2026
+
+## 77. words-small-p10b.out: P10b's small push, at its green: the visible words of the README, 1,300, as before, and of each page it links; P10b's report
+
+Wed Dec 23 12:45:51 -03 2026
+README.md: 1,300 visible words
+docs/usage.md: 1,504 visible words
+docs/how-it-was-measured.md: 2,268 visible words
+docs/how-it-was-made.md: 1,411 visible words
+docs/ARCHITECTURE.md: 382 visible words
+docs/not-caught.md: 1,931 visible words
+docs/false-alarms.md: 1,259 visible words
+exit 0
+Wed Dec 23 12:45:51 -03 2026

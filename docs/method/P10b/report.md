@@ -51,7 +51,7 @@
 - **No rule changed:** every form said to pass still passes; which ones the kit will stop is v1.1's block of questions, after P11 (decision 153).
 - **The blind reserve was not measured again** to learn why gitleaks caught none of its passwords (decision 157).
 - **What the audit left for P11 and for the rules**, each in [STATUS](../../STATUS.md)'s open items.
-- **What the first-time reader looked for and the owner had left for v1.1's block:** how to write a whole-file exception and the private terms list, what to do beside a hook that is already there, and how to take the kit out. And what it asked that is the owner's to change: where the paragraphs on size and on the trade stand, and three words of the agents' section.
+- **What the first-time reader looked for and the owner had left for v1.1's block:** how to write a whole-file exception and the private terms list, what to do beside a hook that is already there, and how to take the kit out; the four came in the small push, below. And what it asked that is the owner's to change: where the paragraphs on size and on the trade stand, and three words of the agents' section.
 - **The rest of the architecture's page:** v1.1's block.
 - **The About** is the owner's to change on GitHub, after the push: `tools/readme.py --about` prints it, 347 characters.
 
@@ -64,3 +64,13 @@ The two were expected to cost 8 to 14 dollars together, and to stay under the ow
 ## After its push
 
 Pushed (`2869e26..f7f8a8d`) with the owner's ok, by `push_close.sh` of decision 97's sha256, through the kit's own pre-push alone: 13 commits and 137 files, clean (58). On its last commit, before it: the suite, 1,617 of 1,617 (56); the tests with no red, 2, each with its mutant (57); the two checks before publishing, each zero beside its planted one (54); and the dry run (55). After it: the CI green, four jobs of four, 7 of 7 steps each (59); the remote's refs as expected, the tag unmoved (60); the logs of the 36 runs scanned, clean but for the classes decision 148 accepts (61), and the runs counted against the scanned, the same (62). The owner set the About, and it equals the tool's, character by character, 347. GitHub draws the architecture, and its own zoom buttons cover the end of the last box: a small push before P11 changes the drawing ([decision 159](../../DECISIONS.md)).
+
+## The small push before P11
+
+[Decision 159](../../DECISIONS.md)'s, in P10b's second session, by the last amendment of [its expectation](../expectations/P10b.md). Nothing in `src/`, the runner nor the reader; the README's prose as it was.
+
+- **The four texts** that the first-time reader looked for: how a whole file gets through, how the private terms list is written, what to do beside a hook that is already there, and how the kit is taken out. Every step they tell a reader to take runs on v1.0.0, as the pages write it, 96 of 96 (73), by a script that fails on a wrong step planted in each text (70); 95 of them ran before a page had the text (71), and one, the command that unsets a `core.hooksPath`, came at the green and ran from the page before its commit. The runs changed what the pages say: a line put after the pre-commit framework's hook never runs, since that hook ends by an exec, so the page gives another way; and after another reader of its standard input the kit's pre-push finds nothing and passes, so the page says which line goes first and how to try it.
+- **The credit line:** the README's order started from the owner's reading of two sources, and no longer follows it whole.
+- **The drawing:** the exit codes' box stands in a row of its own, under the lanes. Drawn by GitHub's own code in GitHub's own frame of 838 pixels, no line of text is under GitHub's buttons, where the drawing published has 4, and its letters have 13.1 pixels, where they had 10.9 (74). Its limit: in a window of 390 pixels one line is covered, and none in one of 430.
+- **Against the expectation:** AR8, red by its `AssertionError` ([red.txt](red.txt), 6), and its mutant; the move's proof again, 285 lines with text, 0 not found (75), and its rehearsal, 8 rounds, 0 wrong (76); the README's 1,300 visible words (77); 894 lines added outside `docs/` since the step's base, 10 of them here, within 1,014. No older test changed.
+- **Its acceptance** is of the push's last commit, so its outputs, and the push's own, come with the next one ([decision 152](../../DECISIONS.md)).

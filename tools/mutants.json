@@ -2196,5 +2196,7 @@
  {"id": "defects-of-any-list", "kills": "tests/test_p10b_pages.py::test_the_number_behind_all_is_refused_with_one_not_killed", "file": "tools/readme.py",
   "old": "    if not found or f\"{int(found.group(1)):,}\" != listed:\n", "new": "    if not found:\n"},
  {"id": "drawing-code-unseen", "kills": "tests/test_p10b_architecture.py::test_an_exit_code_with_no_words_is_refused", "file": "tools/architecture.py",
-  "old": "    if named != set(CODES):\n", "new": "    if set(CODES) - named:\n"}
+  "old": "    if named != set(CODES):\n", "new": "    if set(CODES) - named:\n"},
+ {"id": "drawing-last-box-linked-inside", "kills": "tests/test_p10b_architecture.py::test_the_last_box_stands_under_the_lanes", "file": "tools/architecture.py",
+  "old": "        '  C -->|\"what is left\"| ' + box(\"out\",", "new": "        '  lists -->|\"what is left\"| ' + box(\"out\","}
 ]

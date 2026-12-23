@@ -1,6 +1,6 @@
 # Using the kit
 
-*What the README leaves to this page (decision 154): how each command is used, each shape the kit blocks and where it looks for it, and the exit codes. What passes with no alarm is in [not-caught.md](not-caught.md).*
+*What the README leaves to this page (decisions 154 and 159): how each command is used, the private terms list, what to do beside a hook you already have, each shape the kit blocks and where it looks for it, the exit codes, and how to take the kit out. What passes with no alarm is in [not-caught.md](not-caught.md).*
 
 ## The commands
 
@@ -29,7 +29,42 @@ Give the message with `-m` or `-F`. From an editor, the commit-msg hook also rea
 
 Past a thousand commits, run `git fetch` before the first push of a new branch or tag: the kit leaves out only what the destination has and your clone knows, and otherwise reads the whole history, other people's commits included (decision 76).
 
+## The private terms list
+
+Write the words that only you know to be private, such as a client's name or a project's code name, one term a line, in `~/.config/privacy-kit/private-terms.txt`, outside every repository:
+
+```
+# a line that starts so is a comment
+Blue Heron
+word:Iris
+```
+
+A term is found wherever it stands, inside a longer word too, ignoring case and accents; `word:` before it asks for the whole word, so `word:Iris` leaves `Irish` alone. What holds one stops as `private_term`; the kit never prints the term, and no exception lets it through.
+
+With no list, each run says so and goes on. To stop instead, stage `.privacy-kit/config.toml` with one line, `private_terms = "required"`: a run that finds no list then ends in review, exit 3. An empty list ends there always. A CI has no list, so its command is `kit --no-private-terms repository`.
+
 The private terms cost in proportion to their list: with 500 terms, a run over one file of 1 MiB took 1.90 s on a MacBook Air M4, its start included, and a search past its 2 s limit sends the file to review (decision 69; [P10b's outputs](method/P10b/notes-outputs.txt), 18).
+
+## Beside a hook you already have
+
+`kit install` writes none of its three hooks where one of their names is taken or a `core.hooksPath` is set. What to do then depends on the old hook:
+
+- **You no longer need it:** move it away, or `git config --unset core.hooksPath`, and run `kit install` again.
+- **It is yours:** move it away, run `kit install`, put it back in the place of the kit's, and add to it the kit's line, below.
+- **The pre-commit framework wrote it:** move it away, run `kit install`, then `pre-commit install`, which keeps the kit's, as `pre-commit.legacy`, and runs both. A line added to its own hook never runs.
+- **A tool set `core.hooksPath`:** add the three lines to that tool's own hooks; with husky 9, `.husky/pre-commit`, `.husky/commit-msg` and `.husky/pre-push`.
+
+The lines are those the kit's own hooks run:
+
+```sh
+~/.privacy-kit/bin/python -I -m privacy_kit hook pre-commit -- "$@"          # in pre-commit, last
+~/.privacy-kit/bin/python -I -m privacy_kit hook commit-msg -- "$@"          # in commit-msg, last
+~/.privacy-kit/bin/python -I -m privacy_kit hook pre-push -- "$@" || exit 1  # in pre-push, first
+```
+
+The first two go last, after whatever changes the staged files or the message, so that the kit reads what will be committed. The third goes first, since Git gives `pre-push` the list of what it sends only once, on the standard input: after another reader, the kit finds an empty list and passes. If your hook reads that list too, keep it, `refs=$(cat)`, and hand it to each reader, `printf '%s\n' "$refs" |` before the kit's line and before yours.
+
+`kit status` knows only the hooks that `kit install` wrote, so try yours: a commit of an empty `.env` must stop, and in `git push --dry-run` the kit's last line must count the commits you would send.
 
 ## What it blocks
 
@@ -42,3 +77,24 @@ The private terms cost in proportion to their list: with 500 terms, a run over o
 ## The exit codes
 
 The exit codes: 0, clean; 1, blocked; 2, a usage error; 3, review (a file too big, binary or unreadable; a search that fails or passes 2 s; a message with a NUL byte; a private terms list that is empty, unreadable, or required and missing; a trailer the kit cannot place; a pushed ref that names no commit); 4, a configuration error. A finding wins over review. The data a test writes on purpose invalid passes: a wrong check digit, a reserved domain such as `example.com`, an area code outside the kit's list.
+
+A file too big, binary or too slow to search gets through by [a whole-file exception](false-alarms.md#a-whole-file).
+
+## Taking the kit out
+
+The hooks go first: once the kit's folder is gone, a hook left behind stops every commit. In each repository where `kit status` says that the three are the kit's:
+
+```sh
+rm .git/hooks/pre-commit .git/hooks/commit-msg .git/hooks/pre-push
+git rm -r .privacy-kit
+git commit -m "The privacy kit out"
+```
+
+If a hook of yours or your CI calls the kit, take that line out too. When no repository uses the kit any more, delete its folder and, if you no longer want it, your private terms list:
+
+```sh
+rm -r ~/.privacy-kit
+rm -r ~/.config/privacy-kit
+```
+
+The history keeps what it holds of `.privacy-kit/`, the identities list among it. The `privacy-kit` folder you cloned served only to install the kit.

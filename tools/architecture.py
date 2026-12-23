@@ -110,10 +110,11 @@ def drawing(root):
         f'  subgraph C["What each of the {WORDS[len(run) + 1]} runs (the CI, without your private terms)"]', "    direction LR",
         "    " + box("engine", "One child process searches", f"with {rules(root)} rules and your private terms,",
                      f"killed when a search passes {limit:g} s")
-        + ' -->|"hits"| ' + box("lists", "Two more lists a person writes:", "who may commit; and, in files alone,", "which excerpt or whole file passes")
-        + ' -->|"what is left"| ' + box("out", "Prints the place and the type,", "never the value; and exits", f"{first}: goes on",
-                                       ", ".join(others[:-1]) + ",", f"{others[-1]}: stops"),
-        "  end", '  A -->|"what was committed"| B', "  B ~~~ C"])
+        + ' -->|"hits"| ' + box("lists", "Two more lists a person writes:", "who may commit; and, in files alone,", "which excerpt or whole file passes"),
+        "  end", '  A -->|"what was committed"| B', "  B ~~~ C",
+        # the last box stands alone under the lanes, away from the bottom right corner, which GitHub's own buttons cover (decision 159)
+        '  C -->|"what is left"| ' + box("out", "Prints the place and the type,", "never the value; and exits", f"{first}: goes on",
+                                         ", ".join(others[:-1]) + ",", f"{others[-1]}: stops")])
 
 
 def table(root):

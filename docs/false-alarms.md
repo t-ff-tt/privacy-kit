@@ -1,6 +1,6 @@
 # The known false alarms
 
-*The one list of the kit's known false alarms (decisions 81, 134, 154, 155, 157 and 158). Each item gives the shape, its rate, what the measures do not cover and the way out as a ready command; each rate stands between two marks that `tools/readme.py` fills from a recorded output, and the suite checks it. Each way out was run on v1.0.0 ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 13, 22 and 38).*
+*The one list of the kit's known false alarms (decisions 81, 134, 154, 155 and 157 to 159). Each item gives the shape, its rate, what the measures do not cover and the way out as a ready command; each rate stands between two marks that `tools/readme.py` fills from a recorded output, and the suite checks it. Each way out was run on v1.0.0 ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 13, 22, 38 and 73).*
 
 An exception is one entry of `.privacy-kit/exceptions.json`, a list, staged as any file is:
 
@@ -11,6 +11,24 @@ An exception is one entry of `.privacy-kit/exceptions.json`, a list, staged as a
 ```
 
 The excerpt is what the rule takes, never the whole line, and the kit does not print it: a password without its quotes; the password alone of a URL; a token, an address or a number, as written; a home folder's path, up to its user's name; a private key's block, whole. An exception holds for a file's path and its content alone: in a message, a tag or a branch's name, the way out is to change the text ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 36 and 37).
+
+## A whole file
+
+A file the kit cannot read stops in review: a binary, such as an image; one over 1 MiB; one whose search takes more than 2 s. The kit names it, as `logo.png: review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json`. That exception has the type `review`, and its sha256 is the staged file's own:
+
+```sh
+git cat-file blob :logo.png | shasum -a 256
+```
+
+```json
+[
+  {"path": "logo.png", "type": "review", "sha256": "<the 64 digits this prints>", "reason": "<why>"}
+]
+```
+
+Stage the list and commit again. The file then passes unread, so look at it yourself first. A new version of the file asks for one entry more, and the old one stays, since the history still holds the old version.
+
+## The shapes
 
 - **An id of 11 digits, such as a CI run's, read as a phone or a CPF.** The shape: 11 bare digits that start with a valid area code and then 9, or whose last two digits happen to be a CPF's check digits; the rule has no check digit for a phone. The rate, by `tools/false_alarms.py`: <!-- n: rate-bare-id -->8.5% of 100,000 11-digit ids, seed 2026 (the kit's bare 11 digits' rule, read as a phone or a CPF)<!-- /n -->. What the measures do not cover: the clean set's ids avoid the shape by construction, and the public corpus is code, with no records holding ids; sequential ids, such as a CI's runs, all fall under the rule while their range starts with a valid area code and 9. The way out: cite the run by its other fields, or add an exception for the excerpt, its sha256 from `printf '%s' '<the 11 digits>' | shasum -a 256`, as `{"path": "<the file>", "type": "phone", "sha256": "<the sha256>", "reason": "<why>"}` in `.privacy-kit/exceptions.json` (`"type": "cpf"` when the kit names the CPF).
 - **An id of 12, 13 or 14 digits, read as a phone or a CNPJ.** The shape: 12 or 13 bare digits that start with 55, a valid area code and a phone's first digit; or 14 whose last two happen to be a CNPJ's check digits. The rate, by a script of the step P10b on random ids, seed 2026: <!-- n: rate-longer-ids -->0.34% of 100,000 12-digit ids, 0.08% of 100,000 13-digit ids, 1.02% of 100,000 14-digit ids<!-- /n --> ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 19). What the measures do not cover: as for the ids of 11 digits. The way out: cite the run by its other fields, or add an exception for the excerpt, its sha256 from `printf '%s' '<the digits>' | shasum -a 256`, as `{"path": "<the file>", "type": "phone", "sha256": "<the sha256>", "reason": "<why>"}` in `.privacy-kit/exceptions.json` (`"type": "cnpj_numeric"` for 14 digits).

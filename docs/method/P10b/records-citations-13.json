@@ -1,0 +1,70 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1611,
+   "excerpt": "every part: 5, each in its own throwaway home; steps 96; not as said 0; parts that failed 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1591,
+   "excerpt": "ok: its hook ends by an exec, so a line after it never runs: True"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1573,
+   "excerpt": "the kit after another reader: is a push with a token refused: False"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1623,
+   "excerpt": "ok: the drawing given, in the same frame, in a window of 1400: the frame 838 by 834, letters 13.1 px; lines under the buttons 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1620,
+   "excerpt": "the known no, in a window of 1400: the frame 838 by 558, letters 10.9 px; lines under the buttons 4"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1627,
+   "excerpt": "in a window of 430: the frame 364 by 362, letters 5.7 px; lines under the buttons 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1628,
+   "excerpt": "in a window of 390: the frame 324 by 322, letters 5.1 px; lines under the buttons 1"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1644,
+   "excerpt": "lines with text 285; with no destination 0;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1659,
+   "excerpt": "rehearsal: 8 rounds, wrong 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1666,
+   "excerpt": "README.md: 1,300 visible words"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/red.txt",
+   "line": 335,
+   "excerpt": "FAILED tests/test_p10b_architecture.py::test_the_last_box_stands_under_the_lanes - AssertionError"
+  }
+ ]
+}

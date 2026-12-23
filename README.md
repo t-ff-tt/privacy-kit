@@ -58,10 +58,11 @@ flowchart TB
   end
   subgraph C["What each of the four runs (the CI, without your private terms)"]
     direction LR
-    engine["One child process searches<br/>with 12 rules and your private terms,<br/>killed when a search passes 2 s"] -->|"hits"| lists["Two more lists a person writes:<br/>who may commit; and, in files alone,<br/>which excerpt or whole file passes"] -->|"what is left"| out["Prints the place and the type,<br/>never the value; and exits<br/>0 clean: goes on<br/>1 blocked, 2 usage error, 3 review,<br/>4 configuration error: stops"]
+    engine["One child process searches<br/>with 12 rules and your private terms,<br/>killed when a search passes 2 s"] -->|"hits"| lists["Two more lists a person writes:<br/>who may commit; and, in files alone,<br/>which excerpt or whole file passes"]
   end
   A -->|"what was committed"| B
   B ~~~ C
+  C -->|"what is left"| out["Prints the place and the type,<br/>never the value; and exits<br/>0 clean: goes on<br/>1 blocked, 2 usage error, 3 review,<br/>4 configuration error: stops"]
 ```
 
 | Piece, in `src/privacy_kit/` | What it does |
