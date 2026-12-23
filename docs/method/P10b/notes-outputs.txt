@@ -1,6 +1,6 @@
 # P10b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 04:10:54 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 04:50:00 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-guide-rehearsal-p10b.out: P10b's first session's opening: the session checks' one changed line, the guide's, now compared with the revision AGENTS.md cites, on a known yes and a known no; STATUS
 
@@ -363,3 +363,130 @@ docs/not-caught.md: 1,623 visible words
 docs/false-alarms.md: 882 visible words
 exit 0
 Wed Dec 23 04:10:19 -03 2026
+
+## 17. audit-forms-p10b.out: P10b, the owner's second audit, its findings run again on v1.0.0 by this repository's pinned kit: the URL whose host is a field, a variable or empty; a second password after a comma; one repeated digit; an exception in a file and in a message; a required terms list that is missing; git revert; a submodule; two processes in one working tree, 2 of 8: 14 steps, 0 not as the audit says; decision 157
+
+Wed Dec 23 04:10:19 -03 2026
+ok: a URL with its host written: blocks: 1
+ok: a URL whose host is a field, {host}: 0
+ok: a URL whose host is a variable, ${DB_HOST}: 0
+ok: a URL whose host is empty, a socket's: 0
+ok: a second key right after a comma: 0
+ok: the same with a space after the comma: blocks: 1
+ok: eleven and fourteen equal digits: 0
+ok: a required terms list that is missing: review: 3
+ok: an exception lifts a file's hit: 0
+ok: and not a message's: (True, True)
+ok: git revert brings a token back with no hook: (0, False, True)
+ok: and the push stops it: True
+ok: a submodule's commit with a token, and the superproject's clean: (0, 0, True)
+ok: two processes at one working tree: what the second stages enters unread, at least once in 8: True
+  it entered 2 times in 8
+not as the audit says: 0
+exit 0
+Wed Dec 23 04:10:31 -03 2026
+
+## 18. audit-proofs-2-p10b.out: P10b, the same audit, its other findings run again or read at their record: what the first push of a new branch or tag reads, below and past 1,000 commits, and with the remote moved; a line of the identities list Git would write otherwise; the terms' cost; a message written in one working tree, 3 of 10; the planted passwords' entropy; the near misses gitleaks read; the mutants' falls and pairs; 0 not as the audit says; decision 157
+
+Wed Dec 23 04:29:28 -03 2026
+ok: (1) main's first push, of its 60 commits: read: 60
+ok:     main again, one commit more: read: 1
+ok:     a new branch, one commit past what the remote has: read: 62
+ok:     a new tag on that same commit, which the remote has: read: 62
+ok:     past the thousand, 1,006 commits: a new branch: read: 1
+ok: (2) past the thousand, the remote's main moved since the last fetch: read: 1006
+ok:     the same push after a git fetch: read: 1
+ok: (3) an identities line Git would write otherwise: the exit, its line named, no name printed: (4, True, False)
+    a file of 1 MiB against 25 terms: exit 0, 0.46 s
+    a file of 1 MiB against 500 terms: exit 0, 1.90 s
+    a file of 1 MiB against 2000 terms: exit 3, 2.12 s
+ok: (4) a large terms list sends a 1 MiB file to review, and 25 terms do not: (0, 3)
+ok: (5) a message the kit refused in one process, in the other's commit, at least once in 10: True
+    it entered 3 times in 10
+ok: (6) the planted passwords are words of 5 or 6 syllables: True
+    the highest entropy in 200,000 drawn: 3.418; the highest such a word can have: 3.418
+ok:     none reaches 3.5: True
+    must block: read 44, caught 20; near misses that must block: read 7, caught 3
+ok: (7) all that must block and gitleaks read, and what it caught: (51, 23)
+ok:     the kit measured every reserve case as expected: True
+    the frozen tree's list: 1025 mutants; with a declared reason 40
+ok: (8) those that die by a declared fall, an exception named with its file: 9
+ok:     distinct defects, by the changed file's syntax tree: 1020
+    the Python shares in the corpus's record: 0.526, 0.794, 0.814
+not as the audit says: 0
+exit 0
+Wed Dec 23 04:30:06 -03 2026
+
+## 19. ids-and-commit-p10b.out: P10b, two numbers for the pages, by the pinned kit: the random ids of 11 to 14 digits that a rule reads as a datum, by type; and a commit of ten files, each hook alone and the whole: 1.50 times the pre-commit hook; docs/false-alarms.md, docs/how-it-was-measured.md
+
+Wed Dec 23 04:37:08 -03 2026
+the kit: 1.0.0; its rules: 12
+ids of 11 digits: 8,264 of 100,000 read as a datum, 8.26%: cpf 1,006, phone 7,325
+ids of 12 digits: 341 of 100,000 read as a datum, 0.34%: phone 341
+ids of 13 digits: 77 of 100,000 read as a datum, 0.08%: phone 77
+ids of 14 digits: 1,017 of 100,000 read as a datum, 1.02%: cnpj_numeric 1,017
+the pre-commit hook, 10 files, the median of 9: 0.195 s
+the commit-msg hook, 10 files, the median of 9: 0.140 s
+the whole commit, 10 files, the median of 9: 0.294 s
+a commit with no hook, 10 files, the median of 9: 0.016 s
+the whole commit against the pre-commit hook alone: 1.50 times
+exit 0
+Wed Dec 23 04:37:19 -03 2026
+
+## 20. sets-breadth-p10b-2.out: P10b, what the planted and the clean sets' totals say of the rules' breadth: with six shapes let through at once, and with four that must pass stopped at once, no total changes; docs/how-it-was-measured.md
+
+Wed Dec 23 04:46:57 -03 2026
+a copy of c2b00f7 with six shapes let through at once:
+  before:
+    an e-mail address with a digit: stopped
+    one with a capital: stopped
+    one with _: stopped
+    a .toml file: stopped
+    a key and its value glued in JSON: stopped
+    a URL's scheme with a +: stopped
+  after:
+    an e-mail address with a digit: passes
+    one with a capital: passes
+    one with _: passes
+    a .toml file: passes
+    a key and its value glued in JSON: passes
+    a URL's scheme with a +: passes
+  tests/test_counts.py, which compares every line of both sets' totals: exit 0; 8 passed in 169.67s (0:02:49)
+a copy of c2b00f7 with four shapes that must pass, stopped at once:
+  before:
+    a PGP public key's header: passes
+    a content that is only .env: passes
+    a comparison in a shell script: passes
+    55 glued to a number of one digit: passes
+  after:
+    a PGP public key's header: stopped
+    a content that is only .env: stopped
+    a comparison in a shell script: stopped
+    55 glued to a number of one digit: stopped
+  tests/test_counts.py, which compares every line of both sets' totals: exit 0; 8 passed in 169.69s (0:02:49)
+totals that noticed: 0 of 2
+exit 0
+Wed Dec 23 04:49:47 -03 2026
+
+## 21. second-key-p10b.out: P10b, when the second of two glued password assignments passes: the first one a password key too, its value with no quotes, whatever sign parts them; docs/not-caught.md
+
+Wed Dec 23 04:43:27 -03 2026
+two password keys, the first with no quotes, glued: 0 found
+the first is no password key, glued: 1 found
+two password keys, the first in quotes, glued: 1 found
+two password keys, the first with no quotes, a space: 1 found
+two password keys glued by ;: 0 found
+two password keys glued by &, as in a query: 0 found
+in a .env, both with no quotes, glued by a comma: 1 found
+exit 0
+Wed Dec 23 04:43:27 -03 2026
+
+## 22. ways-out-2-p10b.out: P10b, the way out of an id of 12, 13 or 14 digits, run on v1.0.0 as the others: 3 of 3 stop and then pass; docs/false-alarms.md
+
+Wed Dec 23 04:45:19 -03 2026
+ok: an id of 12 digits, read as phone: exit 1; with its exception, 0
+ok: an id of 13 digits, read as phone: exit 1; with its exception, 0
+ok: an id of 14 digits, read as cnpj_numeric: exit 1; with its exception, 0
+steps 3; not as expected 0
+exit 0
+Wed Dec 23 04:45:21 -03 2026

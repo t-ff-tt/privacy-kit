@@ -1,0 +1,106 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 372,
+   "excerpt": "ok: a URL whose host is a variable, ${DB_HOST}: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 380,
+   "excerpt": "ok: git revert brings a token back with no hook: (0, False, True)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 382,
+   "excerpt": "ok: a submodule's commit with a token, and the superproject's clean: (0, 0, True)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 384,
+   "excerpt": "  it entered 2 times in 8"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 385,
+   "excerpt": "not as the audit says: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 395,
+   "excerpt": "ok:     a new tag on that same commit, which the remote has: read: 62"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 397,
+   "excerpt": "ok: (2) past the thousand, the remote's main moved since the last fetch: read: 1006"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 399,
+   "excerpt": "ok: (3) an identities line Git would write otherwise: the exit, its line named, no name printed: (4, True, False)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 401,
+   "excerpt": "    a file of 1 MiB against 500 terms: exit 0, 1.90 s"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 405,
+   "excerpt": "    it entered 3 times in 10"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 413,
+   "excerpt": "ok: (8) those that die by a declared fall, an exception named with its file: 9"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 414,
+   "excerpt": "ok:     distinct defects, by the changed file's syntax tree: 1020"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 416,
+   "excerpt": "not as the audit says: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 432,
+   "excerpt": "the whole commit against the pre-commit hook alone: 1.50 times"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 467,
+   "excerpt": "totals that noticed: 0 of 2"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 474,
+   "excerpt": "two password keys, the first with no quotes, glued: 0 found"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 490,
+   "excerpt": "steps 3; not as expected 0"
+  }
+ ]
+}
