@@ -1,0 +1,317 @@
+{
+ "checked": [
+  "The clock, by date: 18:14:46 to 18:32:16 on 2026-12-23, at e92c166, the tree clean. One pass over the eight items, none read less closely. Nothing was run but read-only commands: git log, show, diff, grep, ls-files and status; sed -n, awk, grep, head, tail; and cat, ls, wc, cut, sort and uniq, which the brief does not list. Three outputs too long for the shell tool were saved by it outside the repository; I did not open them, and read the two diffs again in parts and the third by a narrower search.",
+  "The sources: the expectation and the report whole; the step's code diff whole; measured.py, gitleaks.py, mutants.py, counts.py and readme.py as they are now; the diff of mutants.json whole; the words' diff whole; P11's outputs and red.txt. Also, because a text cites them or the code calls them: the kit's functions that part A names, the tests' helpers, timing.py, false_alarms.py, clean_clone.py, no_red.py, check_tests.py, excerpts.py, blind.py's list of the harness, P8's criterion of gitleaks' side, and the sections of P9's, P10's and P10b's outputs that readme.py reads.",
+  "Item 1, part A: each of the 28 cases followed through the kit's code. Each asserts its row, and falls if that behaviour alone breaks. No finding on a case; one on the file's docstring (S-18).",
+  "Item 2, the mutants: each of the 81 new and the 6 changed read against its row and followed to its case's assertion. The three `declared` fields hide no other death.",
+  "Item 3, the tools: S-07, S-08, S-09, S-12, S-13 and S-15.",
+  "Item 4, gitleaks' side: S-04 and S-05. Its exits, its standard error, the halfway run and the canaries in the value check hold, on the planted side and on the reserve's.",
+  "Item 5, the numbers and their kit: S-01, S-02, S-03, S-09, S-11 and S-14. The record is the tag's as far as I could read it: git diff v1.0.0 HEAD over src/, the runner and the reader is empty, and its 15 names are the folder's. I did not compute its sha256 again; tools/readme.py's own run compares them. The version's own line hides no other change.",
+  "Item 6, the older tests: only what the expectation's list and the linter's fifteen fixes name, and none proves less. The two stand-ins also gained what GK1 to GK3 need, a plan for the first run and a word on the standard error, which takes nothing away.",
+  "Item 7, the words: S-10, S-16 and S-17, and the claims named in S-01, S-02 and S-07. The report's other numbers match the outputs that they cite.",
+  "Item 8, the leak read, over the 2,364 added lines, by kind: absolute paths 0; tokens 0; CPF 0; CNPJ 0; phones 0; private keys 0; the owner's name or account 0; the owner's own project 0; e-mail addresses written whole 0; mail services 0; words of a subject of the owner's private life 2, both the repository's own (a decision's title and this round's brief). The five commit messages read: nothing. No leak found."
+ ],
+ "findings": [
+  {
+   "id": "S-01",
+   "severity": "high",
+   "blocks": true,
+   "file": "tools/readme.py",
+   "text_excerpt": "    return bodies[0].strip(\"\\n\")",
+   "source": "tools/readme.py, line 608; docs/method/P11/report.md, line 7",
+   "source_excerpt": "ids, sets = (output(root, \"P10b\", name) for name in (\"ids-and-commit-p10b.out\", \"audit-proofs-2-p10b.out\"))",
+   "problem": "Under a later version only the times, the mutants and the bare id's rate must name the record's kit (`of_kit`). The planted table, the clean set, the corpus and its bounds, the longer ids' rates and the whole commit's ratio are read by `output`, with no such check. Once the record is taken again for 1.1.0, as a changed rule obliges, v1.0.0's numbers in those blocks and marks pass, and the tool says that every block and every number equals its source. P10b's output says `the kit: 1.0.0`, and nothing reads that. The report says that v1.0.0's numbers cannot stand under another version's name. The edit puts the check in `output` itself, less the outputs that measure no kit; tools/counts.py and tools/corpus.py then print `measured.line` too, and VS6 gains one of these outputs.",
+   "new_text": "    kitless = (\"run-1-result.out\", \"freeze-sha-p9-last.out\", \"no-red-listing.out\", \"machine-p10.out\", \"harness-sha-p10.out\",\n               \"gitleaks-why-p10.out\", \"checker-proofs-p10b-2.out\", \"audit-proofs-2-p10b.out\")  # the blind run's own, which name theirs, and those that measure no kit\n    why = None if name in kitless else measured_files.unnamed(root, bodies[0])\n    if why:  # any other output is of the kit: under a later version it names the record's, or it does not stand (P11, E)\n        raise SourceError(f\"{step}'s {name}: {why}\")\n    return bodies[0].strip(\"\\n\")",
+   "citation": {
+    "type": "repository",
+    "file": "tools/readme.py",
+    "line": 608,
+    "excerpt": "ids, sets = (output(root, \"P10b\", name) for name in (\"ids-and-commit-p10b.out\", \"audit-proofs-2-p10b.out\"))"
+   }
+  },
+  {
+   "id": "S-02",
+   "severity": "high",
+   "blocks": true,
+   "file": "tools/measured.py",
+   "text_excerpt": "    \"\"\"The root's version, once it is another than the record's.\"\"\"\n    version = version_of(root)\n    return None if version == VERSION else version",
+   "source": "docs/GLOSSARY.md, line 59; tools/measured.py, line 13; docs/method/expectations/P11.md, line 98",
+   "source_excerpt": "the sha256 of each file of the kit, the runner and the reader at the tag whose measures the README gives",
+   "problem": "Moving the record puts the gate to sleep. By the glossary and by VERSION's own comment (`the version whose tag the record was taken at`), v1.1.0's record is taken at v1.1.0 and VERSION becomes 1.1.0. `released` then gives None for 1.1.0, so `unnamed` accepts times, mutants and a false alarms' rate that name no kit, v1.0.0's among them, and `owed` no longer reads the first command, so a README that installs v1.0.0 passes. The expectation's VS6 says a version other than `1.0.0`; the code says other than VERSION, which is the same only until the release that the gate was written for. No case moves the record. If VERSION is meant to stay 1.0.0 for good, as the reading of the version's line in every record and output, its comment and the glossary must say so, since `shasum -c` over a later record would then fail at __init__.py.",
+   "new_text": "    \"\"\"The root's version, but for 1.0.0, the one whose outputs name no kit; never compared with VERSION, which moves with the record.\"\"\"\n    version = version_of(root)\n    return None if version == \"1.0.0\" else version",
+   "citation": {
+    "type": "repository",
+    "file": "docs/GLOSSARY.md",
+    "line": 59,
+    "excerpt": "the sha256 of each file of the kit, the runner and the reader at the tag whose measures the README gives"
+   }
+  },
+  {
+   "id": "S-03",
+   "severity": "medium",
+   "blocks": true,
+   "file": "tools/measured.py",
+   "text_excerpt": "    version = found.group(1).decode() if found else \"dev\"",
+   "source": "pyproject.toml, line 21; tools/measured.py, lines 15 and 48",
+   "source_excerpt": "version = { attr = \"privacy_kit.__version__\" }",
+   "problem": "A kit whose version line this tool cannot read is taken for one in development: both checks sleep, and the tool's own run passes with no word. The build reads the attribute in any form; NUMBER reads one alone, in double quotes with nothing after it. A type annotation, which the type checker's step may bring, single quotes, or a comment at the end of the line would turn the release's gate off. With the edit, such a kit differs from the record and its outputs must name their kit; it asks for one case, a version line in another form.",
+   "new_text": "    version = found.group(1).decode() if found else \"not read\" if path.is_file() else \"dev\"  # a kit whose version line is not read is never taken for one in development",
+   "citation": {
+    "type": "repository",
+    "file": "pyproject.toml",
+    "line": 21,
+    "excerpt": "version = { attr = \"privacy_kit.__version__\" }"
+   }
+  },
+  {
+   "id": "S-04",
+   "severity": "medium",
+   "blocks": true,
+   "file": "evaluation/gitleaks.py",
+   "text_excerpt": "    return {\"failed\": None, \"cases\": verdicts, \"clean\": clean_hits, \"allow comments\": allow}",
+   "source": "docs/method/P11/notes-outputs.txt, line 207; docs/method/expectations/P11.md, line 33 (`calls clean, with no word, a file it cannot open`)",
+   "source_excerpt": "the known no, by the new one {'not read: its file': 52, \"not read: not a file's content\": 14, 'quiet': 125}",
+   "problem": "A file that gitleaks never read still counts as clean. `unread` reaches only `against`, for the must-block cases. A near miss, or another rule's case, whose file was not read is `quiet`; and the clean set's unread files are dropped with no word. The step's own known no shows it: a run that read nothing gives 125 quiet, and the clean set's line would say hits 0, which the page publishes as gitleaks' false alarms. GK1 reads one must-block case alone. The last return of `reserve_verdict` does the same on the reserve's side. The edit makes both visible; `gitleaks_lines` in tools/counts.py then prints them beside its zeros (the new why keeps them out of the must-block rows), and GK1 gains a near miss and the clean set.",
+   "new_text": "    silent = {n for n, _ in unread if n < len(cases) and verdicts[n][\"verdict\"] == \"quiet\"}  # quiet for never having been read: no verdict\n    return {\"failed\": None, \"cases\": [{\"verdict\": \"not read\", \"why\": \"its file, expected quiet\"} if n in silent else v for n, v in enumerate(verdicts)],\n            \"clean\": clean_hits, \"clean not read\": sorted(k for n, k in unread if n == len(cases)), \"allow comments\": allow}",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P11/notes-outputs.txt",
+    "line": 207,
+    "excerpt": "the known no, by the new one {'not read: its file': 52, \"not read: not a file's content\": 14, 'quiet': 125}"
+   }
+  },
+  {
+   "id": "S-05",
+   "severity": "medium",
+   "blocks": true,
+   "file": "evaluation/gitleaks.py",
+   "text_excerpt": "    \"\"\"A file's own bytes and, after a line feed, its canary's line.\"\"\"\n    return (data if isinstance(data, bytes) else data.encode()) + b\"\\n\" + canary(n, k).encode() + b\"\\n\"\n\n\ndef read_back(hits, sets):\n    \"\"\"One run's findings, `placed`, told apart (P11, G): those of the files' own lines; and the files never read, (set, file), whose canary,\n    on the line after their own, it does not report.\"\"\"\n    lines = {(n, k): (data if isinstance(data, bytes) else data.encode()).count(b\"\\n\") + 2 for n, files in enumerate(sets) for k, (_, data) in enumerate(files)}",
+   "source": "evaluation/gitleaks.py, line 288",
+   "source_excerpt": "return [hit for hit in hits if hit[2] != lines[hit[0], hit[1]]], set(lines) - seen",
+   "problem": "TO BE VALIDATED on the pinned binary, and it falls if the binary does not do this: gitleaks' generic rule lets white space, line feeds among it, stand between an operator and its value. This repository records that rule's entropy and keywords, not its pattern. If so, a file whose last line is a key and an operator with an empty value gives a match that starts on the file's own line and takes the canary as its secret. `read_back` keeps it, because it drops only what starts on the canary's line, so the line we add makes a near miss's alarm or a clean hit that the file alone does not give. None of today's 191 planted cases changed verdict between the two rulers (outputs, 9), but the next step rewrites that set. The edit puts a line of one sign between the two, and reads the canary's line from the bytes written. The proof: a file that ends in a key, `=` and an empty pair of quotes, with and without the canary's line.",
+   "new_text": "    \"\"\"A file's own bytes and, after a line of one sign that no rule's gap spans, its canary's line.\"\"\"\n    return (data if isinstance(data, bytes) else data.encode()) + b\"\\n#\\n\" + canary(n, k).encode() + b\"\\n\"\n\n\ndef read_back(hits, sets):\n    \"\"\"One run's findings, `placed`, told apart (P11, G): those of the files' own lines; and the files never read, (set, file), whose canary,\n    on the last line written, it does not report.\"\"\"\n    lines = {(n, k): with_canary(data, n, k).count(b\"\\n\") for n, files in enumerate(sets) for k, (_, data) in enumerate(files)}",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/gitleaks.py",
+    "line": 288,
+    "excerpt": "return [hit for hit in hits if hit[2] != lines[hit[0], hit[1]]], set(lines) - seen"
+   }
+  },
+  {
+   "id": "S-07",
+   "severity": "medium",
+   "blocks": true,
+   "file": "tools/mutants.py",
+   "text_excerpt": "JUDGED = (\"killed\", \"killed by another case\", \"survived\", OWN_ASSERTION, DECLARED_FALL)  # any other verdict is asked once more (P11, C)",
+   "source": "tools/mutants.py, line 416",
+   "source_excerpt": "return OWN_ASSERTION if at_own and not why else f\"not at its own assertion (exit {code})\"",
+   "problem": "With --reasons, a real verdict is asked twice and can come out better. `not at its own assertion (exit 0)` means that the case passed under the mutant, so the mutant lives. It is not in JUDGED, so it is asked again, and a case that falls once by the machine's load turns it into `at an assertion of its own case`, with the first answer beside it but counted as fine, exit 0. tools/no_red.py takes that exit as its proof. The docstring and the report say that only a verdict that is no judgement is asked once more. KR4 stays as it is; the new case is one that passes under its mutant the first time alone.",
+   "new_text": "JUDGED = (\"killed\", \"killed by another case\", \"survived\", OWN_ASSERTION, DECLARED_FALL,\n          \"not at its own assertion (exit 0)\")  # the last, --reasons' survivor; any other verdict is asked once more (P11, C)",
+   "citation": {
+    "type": "repository",
+    "file": "tools/mutants.py",
+    "line": 416,
+    "excerpt": "return OWN_ASSERTION if at_own and not why else f\"not at its own assertion (exit {code})\""
+   }
+  },
+  {
+   "id": "S-08",
+   "severity": "medium",
+   "blocks": true,
+   "file": "tests/test_tools.py",
+   "text_excerpt": "    assert (text.count(mutant[\"old\"]), done.stdout == \"six: killed\\nten: killed\\nmutants: 2; killed by their case: 2\\n\",\n            sorted(path.name for path in machine.iterdir())) == (1, False, [])",
+   "source": "docs/method/expectations/P11.md, line 86",
+   "source_excerpt": "none left; the mutant still dies at its case",
+   "problem": "MD7 passes when the planted tool runs nothing. If the copied tools/ fails at its import, or stops for any other reason, its output is empty: that differs from the good output, the machine's folder is empty, and the case is green with neither half of its row proved. The edit asks for the last line of a run that reached its end. The 1 is read in the code, not run: with the shared copy, the second mutant finds the bytecode of the first and is `killed by another case`. One run validates it.",
+   "new_text": "    assert (text.count(mutant[\"old\"]), done.stdout.splitlines()[-1:], sorted(path.name for path in machine.iterdir())) == (\n        1, [\"mutants: 2; killed by their case: 1\"], [])  # it ran to its end, and one of the two is not killed by its case",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P11.md",
+    "line": 86,
+    "excerpt": "none left; the mutant still dies at its case"
+   }
+  },
+  {
+   "id": "S-09",
+   "severity": "medium",
+   "blocks": true,
+   "file": "tools/timing.py",
+   "text_excerpt": "        results.append((within and code == 0 and ran, line + (\"; the hook did not pass\" if code else \"\" if ran else \"; it did not run the kit\")))",
+   "source": "tools/timing.py, line 93",
+   "source_excerpt": "done = subprocess.run([python, \"-I\", \"-m\", \"privacy_kit\", \"--terms\", listing, \"hook\", \"pre-commit\", \"--\"], cwd=folder,",
+   "problem": "The first line names one kit, and the table can hold two. Seven measures run this repository's src/; the eighth, the installed hook, runs the kit installed in --python's own environment, which nothing compares with the one named above it. With the pin still at v1.0.0, a 1.1.0 table carries v1.0.0's hook time under the record's sha256, and `of_kit` accepts it: two halves of one table, of different code. The edit compares the two kits' files; T3's venv reads this same src/, so it stays green, and T4 and T5 keep their words.",
+   "new_text": "        listed = (\"import hashlib, pathlib, privacy_kit; kit = pathlib.Path(privacy_kit.__file__).parent; \"\n                  \"print(sorted((str(p.relative_to(kit)), hashlib.sha256(p.read_bytes()).hexdigest()) for p in kit.rglob('*.py')))\")\n        theirs = subprocess.run([args.python, \"-I\", \"-c\", listed], capture_output=True, text=True).stdout\n        ours = subprocess.run([sys.executable, \"-c\", listed], env={**os.environ, \"PYTHONPATH\": str(ROOT / \"src\")}, capture_output=True, text=True).stdout\n        why = \"; the hook did not pass\" if code else \"; it did not run the kit\" if not ran else \"\" if theirs == ours else \"; its kit is not the one named above\"\n        results.append((within and not why, line + why))",
+   "citation": {
+    "type": "repository",
+    "file": "tools/timing.py",
+    "line": 93,
+    "excerpt": "done = subprocess.run([python, \"-I\", \"-m\", \"privacy_kit\", \"--terms\", listing, \"hook\", \"pre-commit\", \"--\"], cwd=folder,"
+   }
+  },
+  {
+   "id": "S-10",
+   "severity": "low",
+   "blocks": true,
+   "file": "docs/STATUS.md",
+   "text_excerpt": "a name that `default` already passes: it goes out with the rules.",
+   "source": "docs/method/expectations/P11.md, line 31; docs/STATUS.md at d2de05f, line 48",
+   "source_excerpt": "The rule that counts (`evaluation/gitleaks.py`, its configuration and `tools/counts.py`) is not on it",
+   "problem": "STATUS says that P11's list is done but for one name. The list that this line replaces also held the measured kit's sha256, `which sees neither a module in a subfolder nor the rule that counts`. The subfolder is done. The rule that counts still changes with the sha256 the same, as it did in this very step, and by design.",
+   "new_text": "a name that `default` already passes: it goes out with the rules; and but for the rule that counts, `evaluation/gitleaks.py` and `tools/counts.py`, which the measured kit's sha256 still does not see, by design (its expectation): the harness's sha256 alone tells two rulers apart.",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P11.md",
+    "line": 31,
+    "excerpt": "The rule that counts (`evaluation/gitleaks.py`, its configuration and `tools/counts.py`) is not on it"
+   }
+  },
+  {
+   "id": "S-11",
+   "severity": "medium",
+   "blocks": false,
+   "file": "tools/readme.py",
+   "text_excerpt": "    whole = counted(of_kit(root, \"P9\", \"whole-list-p9-freeze-last.out\"), r\"killed$\")",
+   "source": "tools/mutants.py, line 427",
+   "source_excerpt": "return said[-1] if said[0] == said[-1] else said[-1] + FIRST + said[0]",
+   "problem": "The instrument's new form is not read by the README's tool. `m: killed; at first: error (...)` counts as killed in the instrument, exit 0, and as not killed here, since the pattern asks for the line's end. One repeat in v1.1's whole list makes the page say one fewer killed than the list, and `planted_defects` refuse it. It fails closed, so it does not block, but the block's number would be wrong.",
+   "new_text": "    whole = counted(of_kit(root, \"P9\", \"whole-list-p9-freeze-last.out\"), r\"killed(?:$|; at first: )\")  # a verdict asked once more stands (P11, C)",
+   "citation": {
+    "type": "repository",
+    "file": "tools/mutants.py",
+    "line": 427,
+    "excerpt": "return said[-1] if said[0] == said[-1] else said[-1] + FIRST + said[0]"
+   }
+  },
+  {
+   "id": "S-12",
+   "severity": "low",
+   "blocks": false,
+   "file": "tools/no_red.py",
+   "text_excerpt": "    for path in sorted(tests.rglob(\"test_*.py\")):\n        name = path.relative_to(folder).as_posix()\n        if path.parent != tests:\n            found.append(f\"{name}: in a subfolder\")",
+   "source": "docs/method/P11/report.md, line 12",
+   "source_excerpt": "`tools/no_red.py` refuses by its file a test that it does not read",
+   "problem": "pytest also collects `*_test.py`, its other default form, and pyproject.toml sets no `python_files`. A new tests/kit_test.py would run in the suite and be neither read nor refused here: 0 tests new, exit 0, as NE3's red was. tools/check_tests.py reads `test_` alone too. No such file exists today, and the expectation's table names only the class and the subfolder, so it does not block.",
+   "new_text": "    for path in sorted({*tests.rglob(\"test_*.py\"), *tests.rglob(\"*_test.py\")}):  # the two forms that pytest collects\n        name = path.relative_to(folder).as_posix()\n        if path.parent != tests:\n            found.append(f\"{name}: in a subfolder\")\n        elif not path.name.startswith(\"test_\"):\n            found.append(f\"{name}: by its name\")",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P11/report.md",
+    "line": 12,
+    "excerpt": "`tools/no_red.py` refuses by its file a test that it does not read"
+   }
+  },
+  {
+   "id": "S-13",
+   "severity": "low",
+   "blocks": false,
+   "file": "tools/excerpts.py",
+   "text_excerpt": "    return {node.name for node in ast.walk(tree) if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))}",
+   "source": "docs/method/expectations/P11.md, line 92",
+   "source_excerpt": "a mutant whose case no test holds",
+   "problem": "`names` says the test functions of a file and gives every function: a fixture, a helper, a function inside another. A mutant whose case names one of these passes this check and falls only in the whole list, by an error.",
+   "new_text": "    return {node.name for node in ast.walk(tree) if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name.startswith(\"test\")}",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P11.md",
+    "line": 92,
+    "excerpt": "a mutant whose case no test holds"
+   }
+  },
+  {
+   "id": "S-14",
+   "severity": "low",
+   "blocks": false,
+   "file": "tools/readme.py",
+   "text_excerpt": "              f\"cases: {apart.group(2)} with a finding of the kit's types. Measured on the kit of sha256 `{sha.group(1)}`.\"]",
+   "source": "docs/method/expectations/P11.md, line 104",
+   "source_excerpt": "summed once, apart",
+   "problem": "The block takes RC1's line out of the sum and never says what it holds. A record with `4 of 5 as expected` gives the same sentence as one with 5 of 5, so a review case that came out wrong leaves the page with no word; only the tool's exit, which this block does not read, says it. With the edit, today's page does not change, since P10's record has no such line.",
+   "new_text": "              f\"cases: {apart.group(2)} with a finding of the kit's types\"\n              + \"\".join(f\", {said} as expected\" for said in re.findall(r\"^kit, planted review content, without_word: (\\d+ of \\d+) as expected\", body, re.M))\n              + f\". Measured on the kit of sha256 `{sha.group(1)}`.\"]",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P11.md",
+    "line": 104,
+    "excerpt": "summed once, apart"
+   }
+  },
+  {
+   "id": "S-15",
+   "severity": "low",
+   "blocks": false,
+   "file": "tools/counts.py",
+   "text_excerpt": "                checked[\"review content\"] += 1",
+   "source": "tools/counts.py, line 89",
+   "source_excerpt": "if got.get(\"outcome\") == \"not_measured\":  # decided without the kit: counted apart, never a pass or a miss (decision 84)",
+   "problem": "A review case that was not measured enters `checked` and not `kept`, so the line says 4 of 5 as expected, a miss, where decision 84 and the branch above it count it apart. The exit is 1 either way.",
+   "new_text": "                if got.get(\"outcome\") == \"not_measured\":  # counted apart here too (decision 84); its line is above\n                    apart[\"review content\"] += 1\n                    continue\n                checked[\"review content\"] += 1",
+   "citation": {
+    "type": "repository",
+    "file": "tools/counts.py",
+    "line": 89,
+    "excerpt": "if got.get(\"outcome\") == \"not_measured\":  # decided without the kit: counted apart, never a pass or a miss (decision 84)"
+   }
+  },
+  {
+   "id": "S-16",
+   "severity": "low",
+   "blocks": false,
+   "file": "docs/START-HERE.md",
+   "text_excerpt": "its report, its checker and its push to come",
+   "source": "docs/STATUS.md, line 20",
+   "source_excerpt": "its report, [method/P11/report.md](method/P11/report.md)",
+   "problem": "The start page says that the report is still to come; it is written, and STATUS links it. It does not block, because the close redoes this page with the status before the push; it blocks if the push goes out with it as it is.",
+   "new_text": "its report written ([method/P11/report.md](method/P11/report.md)), its checker and its push to come",
+   "citation": {
+    "type": "repository",
+    "file": "docs/STATUS.md",
+    "line": 20,
+    "excerpt": "its report, [method/P11/report.md](method/P11/report.md)"
+   }
+  },
+  {
+   "id": "S-17",
+   "severity": "low",
+   "blocks": false,
+   "file": "docs/DECISIONS.md",
+   "text_excerpt": "almost all that the second audit added to the outside plan's P11, from 730 to 1,095 lines, holds the rules",
+   "source": "docs/method/P11/notes-outputs.txt, line 167",
+   "source_excerpt": "P11: 1,100 to 1,615 lines; the ceiling, 1.5 times the top, 2,423",
+   "problem": "A number with no source in the repository. The size's output gives only 1,100 to 1,615; no output of P11's gives 730 to 1,095, nor says whether it is the outside plan's size or what the audit added. AGENTS.md, 6, asks for the source, or for the word estimate.",
+   "new_text": "almost all that the second audit added to the outside plan's P11 (that plan's own size, 730 to 1,095 lines, an estimate of the session notes that no output here holds) covers the rules",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P11/notes-outputs.txt",
+    "line": 167,
+    "excerpt": "P11: 1,100 to 1,615 lines; the ceiling, 1.5 times the top, 2,423"
+   }
+  },
+  {
+   "id": "S-18",
+   "severity": "low",
+   "blocks": false,
+   "file": "tests/test_p11_proofs.py",
+   "text_excerpt": "each checks the exit code and every line of the output. Every planted value is built at run time from a\nseeded generator and none is printed",
+   "source": "tests/test_p11_proofs.py, line 196",
+   "source_excerpt": "f\"by {text} here\\n\", \"email\") for name, text in {  # MP15",
+   "problem": "The docstring says more than the file does. MP15's eleven addresses are typed whole but for the at sign, and come from no seeded generator; and MP17 checks the exits and the three files, not the lines of the output.",
+   "new_text": "each checks the exit code and every line of the output, but MP17, its exits and its three files. Every planted value is built at run time from a\nseeded generator, but MP15's addresses, typed but for their at sign, and none is printed",
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_p11_proofs.py",
+    "line": 196,
+    "excerpt": "f\"by {text} here\\n\", \"email\") for name, text in {  # MP15"
+   }
+  }
+ ],
+ "doubts": [
+  "There is no S-06: the id was skipped in the numbering, and no finding is missing.",
+  "S-02: is VERSION meant to move with the record, or to stay 1.0.0 as the fixed reading of the version's line? `line` uses it too, so an output printed in development before VERSION moves would name another sha256 than the new record's and be refused. One sentence in tools/measured.py would settle it.",
+  "The expectation says that the fifteen findings of the outside check were each proved again, in outputs 5 and 6. Section 5 names nine of them (E01, E02, E06 to E10, E12 and E13) and section 6 names none by id. Which outputs hold E03, E04, E05, E11, E14 and E15?",
+  "The design asks for one mutant for each value that a row names. MP14's `.ini` and `.yaml` have none. Older cases of tests/test_rules.py (lines 173 and 187) hold both names, so nothing is unseen.",
+  "`planted_why` compares totals only when the output has them (`if totals`), so an output of reasons with no totals line is joined to the table with no word. The record of today has the four lines. Making it strict changes the text of an older test, outside the expectation's list, so it is the owner's.",
+  "`measured.files` lists `*.py` alone. A data file added to src/privacy_kit/ would change the kit and not the record's count. The kit has none today.",
+  "The expectation (E) says that a first command that clones another tag is a problem once the version holds no `dev`. At 1.0.0 the code does not read it, because `released` gives None. Today's README clones v1.0.0, so nothing is wrong now.",
+  "tools/check_tests.py counts marks. A whole-file `skipif` turned into `skip` keeps the count and prints no line; a skip inside an autouse fixture, or `skip` imported by its name, is not seen. All are outside ZB3's row.",
+  "`held.setdefault(file, names(...))` in tools/excerpts.py parses the test file again for every mutant, since the argument is computed before the lookup. It costs time only.",
+  "MP15's addresses are under top levels where a domain may be registered. An older test (tests/test_corpus.py, line 402) does the same, so I did not count it as a leak; a drawn word in the domain, as in tests/test_personal.py, would remove the question."
+ ]
+}

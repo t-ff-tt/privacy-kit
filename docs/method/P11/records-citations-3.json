@@ -1,0 +1,76 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 261,
+   "excerpt": "each excerpt once in its file: 17 of 17; the citations: exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 268,
+   "excerpt": "S-01: HOLDS"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 269,
+   "excerpt": "S-02: HOLDS"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 273,
+   "excerpt": "S-04: HOLDS"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 274,
+   "excerpt": "S-05: HOLDS: 5 of 6 endings differ"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 281,
+   "excerpt": "S-07: HOLDS"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 292,
+   "excerpt": "S-09: HOLDS"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 309,
+   "excerpt": "S-14: the same block: True"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 311,
+   "excerpt": "S-08, with a tool that stops at its import: exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 331,
+   "excerpt": "proved: 13 of 13"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 329,
+   "excerpt": "T21: HOLDS"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 347,
+   "excerpt": "another verdict once a line follows: 1"
+  }
+ ]
+}

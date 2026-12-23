@@ -18,3 +18,15 @@ the estimate: 5 to 9 dollars, 15 to 25 minutes
 the ceiling: 45 minutes and 12 dollars; the stop: that ceiling, a context of 600,000 tokens, another model, or a call outside its brief, read in its transcript by the session notes' checker_watch_p10b.py
 
 ## The brief: docs/method/briefs/session-p11-checker.md, sha256 3bd39594676d23a71a9745c8553baae22fe280d08b8524e038d8d418de7d5112, 7,974 bytes
+
+# Its stop, while it ran, and its return
+the brief handed whole, word for word, in its first message; every 15 seconds, its transcript read by checker_watch_p10b.py: the agent finished, under the stop: the context's peak 461,916 tokens, 78 calls, model claude-opus-5-6; 19 minutes; 6.83 dollars, against 5 to 9 expected
+its return: findings 17 (high 2, medium 7, low 8), doubts 10; each excerpt once in its file, each citation ok by tools/citations.py
+what reached it besides its brief: two messages that the owner had written to the orchestrator during the session
+
+# The outside review tool's pass, beside it (decision 68), by the owner's word: 10 of the owner's 600 credits, once
+what it was given, in the private repository apart: the tree of 1809626, which is public, as the base, and the tree of e92c166 over it, two commits with no history; the patch the kit's own, byte for byte, 56 files, 2,609 lines added and 418 taken out
+the leak check of everything it was sent, before the first push: the kit with the owner's terms, and gitleaks, over that repository's whole history, each beside a planted token, the one thing that either found; the five texts beside the trees, by the kit's scan; the lines added, by the session notes' record check, 0 hits; the push through the kit's own pre-push: clean
+both commits marked so that this repository's CI does not run there, where it had run at P7 and P9: its runs there, 4 before and 4 after
+right before the push, GitHub's own word that the repository is private; after it, the two refs read back; and the pull request read for about a minute, nothing begun by itself, before the request
+its return: 22 points in 11 minutes; its text stays in the session notes alone

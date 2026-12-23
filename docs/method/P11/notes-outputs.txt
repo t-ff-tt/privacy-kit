@@ -1,6 +1,6 @@
 # P11's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P11's expectation, with part A's results on v1.0.0, its defects planted in the suite of that night, an outside check's findings proved again, the size and the tools as they were; and 1 to 13 at P11's green, with the two rulers of gitleaks' side, the planted set's tables, the step's mutants, the suite and the size; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 17:41:27 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P11's expectation, with part A's results on v1.0.0, its defects planted in the suite of that night, an outside check's findings proved again, the size and the tools as they were; and 1 to 13 at P11's green, with the two rulers of gitleaks' side, the planted set's tables, the step's mutants, the suite and the size; and 1 to 18 after P11's checker and the outside review tool, with the checker's excerpts and both reviews' points built again; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 18:57:20 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. after-today-p11.out: P11, before its expectation: each result under "After" in its part A, run on v1.0.0 by this repository's pinned installation, on repositories built at run time: 54 checks, 0 not as said; P11's expectation
 
@@ -253,3 +253,97 @@ evaluation 46; tests 641; the root 18; tools 451
 P11's size since d2de05f: 1,156 lines added outside docs/, 107 deleted, in 34 files; estimate 1,100 to 1,615, ceiling 2,423: within its ceiling
 exit 0
 Wed Dec 23 17:32:49 -03 2026
+
+## 14. excerpts-p11-1.out: P11, after its checker: its return's excerpts, each once in its file, and its citations, on the commit it read; docs/method/skeptic/session-p11-checker.md; P11's expectation, its last amendment
+
+Wed Dec 23 18:46:46 -03 2026
+on e92c166: findings 17: {'high': 2, 'medium': 7, 'low': 8}; blocking by its brief 9; doubts 10
+each excerpt once in its file: 17 of 17; the citations: exit 0; citations: 17; ok: 17; failed: 0
+exit 0
+Wed Dec 23 18:46:47 -03 2026
+
+## 15. checker-proofs-p11-4.out: P11, after its checker: each of its findings that speaks of code, built again on throwaway copies of e92c166, the one it read; docs/method/skeptic/session-p11-checker.md; P11's expectation, its last amendment
+
+Wed Dec 23 18:56:16 -03 2026
+S-01: HOLDS: exit 0: readme: every block and every number of the prose equal to its source, on 5 pages
+S-02: HOLDS: exit 0: readme: every block and every number of the prose equal to its source, on 5 pages; the README still clones v1.0.0: yes
+S-03: HOLDS: __version__: str = "…: exit 0: readme: every block and every number of the prose equal to its source, on 5 pages
+S-03: HOLDS: __version__ = '…: exit 0: readme: every block and every number of the prose equal to its source, on 5 pages
+S-03: HOLDS: __version__ = "…: exit 0: readme: every block and every number of the prose equal to its source, on 5 pages
+S-04: HOLDS: {'not read': 66, 'quiet': 125} failed: None; gitleaks, the planted set's near misses: alarms 0; other rules' cases with a finding: 0; gitleaks, the clean set: hits 0; inline allow comments: 0
+S-05: HOLDS: 5 of 6 endings differ
+   a key and its operator | alone: 0 [] on lines [] | with the line after it: 1 ['generic-api-key'] on lines [(2, 3)] | the same: False
+   the same, and empty quotes | alone: 0 [] on lines [] | with the line after it: 1 ['generic-api-key'] on lines [(2, 3)] | the same: False
+   another key, a colon and empty quotes | alone: 0 [] on lines [] | with the line after it: 1 ['generic-api-key'] on lines [(2, 3)] | the same: False
+   a third key and a colon | alone: 0 [] on lines [] | with the line after it: 1 ['generic-api-key'] on lines [(2, 3)] | the same: False
+   a fourth key, its operator and a line end | alone: 0 [] on lines [] | with the line after it: 1 ['generic-api-key'] on lines [(2, 4)] | the same: False
+   a line with no key | alone: 0 [] on lines [] | with the line after it: 0 [] on lines [] | the same: True
+S-07: HOLDS: not at its own assertion (exit 0) -> at an assertion of its own case; at first: not at its own assertion (exit 0) | counted as fine: True || survived -> survived | counted as fine: False
+S-08's test: test_the_shared_copy_s_mutant_dies_and_leaves_nothing
+   def test_the_shared_copy_s_mutant_dies_and_leaves_nothing(child_project, tmp_path_factory):  # MD7: M1's case under the mutant that it kills
+       mutant = next(m for m in json.loads((ROOT / "tools" / "mutants.json").read_text()) if m["id"] == "mutants-shared-copy")
+       planted, machine = tmp_path_factory.mktemp("planted"), tmp_path_factory.mktemp("machine")
+       shutil.copytree(ROOT / "tools", planted / "tools", ignore=shutil.ignore_patterns("__pycache__"))
+       text = (planted / mutant["file"]).read_text()
+       (planted / mutant["file"]).write_text(text.replace(mutant["old"], mutant["new"]))
+       done = subprocess.run([sys.executable, str(planted / mutant["file"]), "--root", str(child_project), "--list",
+                              str(child_project / "mutants.json")], env={**os.environ, "TMPDIR": str(machine)}, capture_output=True, text=True)
+       
+S-09: HOLDS: exit 0; the hook's kit is another one: yes; ['the installed hook: 0.836 s, exit 0; limit 60 s: within']
+S-11: HOLDS: two killed, one of them at the second asking, read as (1, 2)
+S-12: HOLDS: the refusals and whether it is read: [] False; pytest collects it: yes
+S-13: HOLDS: names of tests/test_tools.py, and those that are no test: 44 11
+S-14: HOLDS: a review case that came out wrong, and none: the same block: True
+S-15: HOLDS: 1 | kit, another case not measured, without_word: review-01: a stand-in | kit, planted review content, without_word: 4 of 5 as expected
+S-10, STATUS at d2de05f, line 48: ["the measured kit's sha256, which sees neither a module in a subfolder nor the rule that counts."]
+S-16, the start page: ['its report, its checker and its push to come;']
+S-17, 730 in P11's outputs: 0 ; 1,095: 0
+doubt 3, the findings of the outside check named in P11's outputs, by section: {'5': ['E01', 'E02', 'E06', 'E07', 'E08', 'E09', 'E10', 'E12', 'E13']}
+proved: 14 of 14
+exit 0
+Wed Dec 23 18:57:20 -03 2026
+
+## 16. checker-proofs-p11-2.out: P11, after its checker: S-08 run as its case runs it, on the same copies, and S-14 once more; docs/method/skeptic/session-p11-checker.md; P11's expectation, its last amendment
+
+Wed Dec 23 18:36:57 -03 2026
+S-14: the same block: True
+S-08, as it is: exit 0: THE LAST LINE: ['six: killed', 'ten: killed by another case', 'mutants: 2; killed by their case: 1'] | 1 passed, 34 deselected in 3.11s
+S-08, with a tool that stops at its import: exit 0: 1 passed, 34 deselected in 0.36s
+exit 0
+Wed Dec 23 18:37:01 -03 2026
+
+## 17. review-proofs-p11-2.out: P11, after the outside review tool's pass: its points that the checker did not name, or named as a doubt or in part, each built again on copies, and on P11's base where a point says that something was right before; docs/method/skeptic/session-p11-checker.md; P11's expectation, its last amendment
+
+Wed Dec 23 18:46:46 -03 2026
+T4: HOLDS: exit 1: ['new skip: tests/test_a.py::test_apart', 'new skip: tests/test_a.py::test_reads']; before P11: exit 0: []
+T20: HOLDS: exit 0: ['tests: 2 before, 2 after']
+T5: HOLDS: the tool's own run: exit 1, ['readme: measured: 1 file differs from the kit measured', 'readme: try: the first command does not install v1.1.0']; the page alone: exit 1, those lines []
+T6: HOLDS: [[], ['try: the first command does not install v1.1.0']]
+T7: HOLDS: exit 0: ['functions rewritten: 2; tests run: 1; tests still passing: 0']
+T13: HOLDS: exit 0: ['functions rewritten: 2; tests run: 1; tests still passing: 0']
+T8: HOLDS: the line of the root and that of the copies the mutants run in, the same: ['False']
+T12: HOLDS: ['tests/test_a.py: in a class']
+T3: HOLDS: a parameter that is gone: exit 0: excerpts: 1181 mutants, each occurs once
+T3: HOLDS: a module's test that moved into a class: exit 0: excerpts: 1181 mutants, each occurs once
+T15: HOLDS: now: exit 1, ModuleNotFoundError: No module named 'measured'; before P11: exit 0
+T21: HOLDS: now: exit 0, a digest of 64 characters; before P11: exit 1, FileNotFoundError: [Errno 2] No such file or directory: 'evaluation/reader.py'
+T16: HOLDS: exit 1: ['two-is-three: killed by another case', 'mutants: 1; killed by their case: 0']
+proved: 13 of 13
+exit 0
+Wed Dec 23 18:47:01 -03 2026
+
+## 18. anchored-rules-p11-2.out: P11, after the outside review tool's pass: the rules of the pinned gitleaks that ask for the end of a text, and each run on a file that ends in a value of its shape, alone and with the planted line after it; docs/method/skeptic/session-p11-checker.md; P11's expectation, its last amendment
+
+Wed Dec 23 18:52:48 -03 2026
+the known rules: 6; wrong: []
+the binary's rules: 222 ids, 221 expressions; with a `$` of any kind 159; that ask for the end of the text alone: 7
+azure-ad-client-secret: alone ['azure-ad-client-secret']; with the planted line after it ['azure-ad-client-secret']: the same
+curl-auth-header: alone ['curl-auth-header']; with the planted line after it ['curl-auth-header']: the same
+curl-auth-user: alone ['curl-auth-user']; with the planted line after it ['curl-auth-user']: the same
+openshift-user-token: alone ['openshift-user-token']; with the planted line after it ['openshift-user-token']: the same
+perplexity-api-key: alone ['perplexity-api-key']; with the planted line after it ['perplexity-api-key']: the same
+sentry-org-token: alone ['sentry-org-token']; with the planted line after it ['sentry-org-token']: the same
+sidekiq-sensitive-url: alone ['sidekiq-sensitive-url']; with the planted line after it []: ANOTHER
+rules with such an anchor: 7; run 7; each found alone by its own rule: 7; another verdict once a line follows: 1
+exit 0
+Wed Dec 23 18:53:00 -03 2026
