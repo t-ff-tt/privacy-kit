@@ -1,0 +1,64 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2102,
+   "excerpt": "every part: 6, each in its own throwaway home; steps 139; not as said 21; parts that failed 4"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2101,
+   "excerpt": "ok: the texts' blocks of commands: 8; steps that run one a second time: 8"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2010,
+   "excerpt": "and a clean commit after it: who stops it: a fault; kit hook: error: argument name: invalid choice: 'commit-msg.mine'"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2091,
+   "excerpt": "run twice: the hooks changed from what they were before the kit: (1, ['commit-msg', 'pre-push'])"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2062,
+   "excerpt": "a clean commit after it: who stops it: a fault; kit hook: error: argument name: invalid choice: 'pre-commit.legacy'"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2066,
+   "excerpt": "the block that takes the kit out, after that: the files that call the kit: ['commit-msg.legacy', 'pre-commit.legacy', 'pre-push.legacy']"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2071,
+   "excerpt": "a hook of one's own that the framework had moved to .legacy: where it is, and how often a commit runs it; the same after the block; the same after the framework's install again: (['pre-commit.legacy'], ('nobody', 1), ['pre-commit.legacy'], ('nobody', 1), []"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2044,
+   "excerpt": "the page's loop for husky run a second time: the files that it changed: ['commit-msg', 'pre-commit', 'pre-push']"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2045,
+   "excerpt": "husky's own files: the page's trials: the first stops, the second stops, the third ends: (1, True, 1, True, True); kit: clean: 0 commits, 0 files, 0 tags, 0 names"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2122,
+   "excerpt": "rehearsal: rounds 13, wrong 0"
+  }
+ ]
+}
