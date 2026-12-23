@@ -1,0 +1,30 @@
+# P10b: the launch of its checker and of its first-time reader, together; the parts below are written before they start, their returns after them
+
+# The checker
+
+## What its brief lists, in bytes (the session notes' checker_launch_p10b.py)
+the seven texts a reader opens: 59,023
+the diff, less the brief's exclusions: 133,891
+P10b's outputs: 44,134
+P10b's report: 6,885
+the brief: 7,798
+in all: 251,731, and the lines of code and of the earlier outputs that a text cites
+
+## The expected cost: by the rounds of the same model at the same effort on this repository, the three checkers of the owner's second audit that mostly read (Claude Opus 5.6, effort max), each by its transcript, at the list prices of the price page
+15 minutes; its context's peak 389,218 tokens; 5.45 dollars
+25 minutes; its context's peak 333,200 tokens; 5.58 dollars
+23 minutes; its context's peak 540,639 tokens; 8.36 dollars
+the estimate: 5 to 9 dollars, 15 to 25 minutes
+the ceiling: 45 minutes; the stop: that ceiling, a context of 600,000 tokens, another model, or a call outside its brief, read in its transcript by the session notes' checker_watch_p10b.py, rehearsed on the 67 calls of P10's session checker, none taken as forbidden, on 21 forbidden calls, each found, and on its five exits
+
+## The brief: docs/method/briefs/session-p10b-checker.md, sha256 517f31b6121f71cf5dab5a028ea698bdb5f66255ea7bbd7b510bd610d16e4bd0, 7,798 bytes
+paths cited 16, missing 0; decisions named 6, unknown 0
+
+# The first-time reader (the owner's second agent)
+
+what it reads: a folder with the README and the pages it links, as GitHub shows them, the comments out and the drawing as an image, and nothing else: 8,695 visible words, and the decisions' record only to look up a number
+the expected cost: by the only round of the same model at the same effort here, the audit's skeptic, 26 minutes, its context's peak 266,577 tokens, 10.24 dollars, which read four returns and ran its own proofs
+the estimate: a third to a half of it, 3 to 5 dollars; the two agents together, 8 to 14 dollars, under the owner's 20
+the ceiling: 45 minutes; the stop: that ceiling, a context of 600,000 tokens, another model, a path outside its folder, or the guide's text in its transcript, which a first-time reader must not know; the same watcher, rehearsed on 6 paths outside, each found, on 7 calls inside, none taken as outside, and on its exits
+
+## The brief: docs/method/briefs/p10b-reader.md, sha256 fde07d9980a398ce84a0c10619b9711847cc0ed575e13c8db9793a656beafc08, 5,427 bytes

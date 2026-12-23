@@ -1,0 +1,58 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 539,
+   "excerpt": "ok: the README's drawing: parsed as flowchart-v2"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 562,
+   "excerpt": "clean_clone: refused: yes, by token"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 563,
+   "excerpt": "clean_clone: status: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 585,
+   "excerpt": "passed 1612 of the 1612 collected; the tree still: yes (fbe72df9243b7e6b); 231 s"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 592,
+   "excerpt": "functions rewritten: 435; tests run: 1612; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 605,
+   "excerpt": "at 1ca5093; wrong 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 676,
+   "excerpt": "mutants exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 686,
+   "excerpt": "no_red: 34 tests new or changed since the base; with no red: 2; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 693,
+   "excerpt": "tests: 1003 before, 1028 after"
+  }
+ ]
+}

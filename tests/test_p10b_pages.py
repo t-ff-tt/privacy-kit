@@ -3,7 +3,8 @@ number inside the README's prose stands between two marks and is computed from i
 expectation; decisions 154 and 157). PG1 reads this repository's own pages; the other cases build roots of their own, with the records
 test_p10_readme.py fabricates. The tool is reached at the call, by `call` (decision 86); every value is a count or a name."""
 from caught import caught
-from test_p10_readme import RESULT, ROOT, SECRETS, TIMING, WHOLE, block, call, errors, known, outputs, readme, refusals_root, tool
+from test_p10_readme import (RESULT, ROOT, SECRETS, TIMING, WHOLE, block, call, errors, known, method_root, outputs, readme,
+                             refusals_root, tool)
 
 MADE = "docs/how-it-was-made.md"
 MORE = "\nthe secrets' must-block cases gitleaks read, beta: read 3; the kit 3; gitleaks 0; both together 3"
@@ -152,3 +153,9 @@ def test_the_numbers_read_from_a_step_s_outputs(tmp_path):  # RN1, RN2 (decision
     assert (found, [of(tmp_path, name) for name in names]) == (
         ["0.50% of 1,000 12-digit ids, 2.00% of 1,000 14-digit ids", "1.25", "3.100"],
         [f"SourceError: number {name}: its line not found" for name in names])
+
+
+def test_a_first_time_reader_s_brief_has_its_role(tmp_path):  # RD1 (the owner's second agent beside the checker)
+    method_root(tmp_path, ["session-p0-checker.md", "p0-reader.md"])
+    assert "2 briefs to agents ([the briefs](docs/method/briefs/)), by the role each brief's name gives: 1 checker, 1 first-time reader;" in str(
+        call("generated", tmp_path, "process"))
