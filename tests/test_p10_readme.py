@@ -542,7 +542,7 @@ def test_a_version_with_the_numbers_of_another_kit_is_refused(tmp_path, capsys, 
 
 def test_a_version_in_development_and_a_version_s_own_line_pass(tmp_path, capsys):  # VS2
     changed = kit_root(tmp_path / "dev", "1.1.0.dev0", [("src/privacy_kit/rules.py", "RULES = 2\n")])
-    assert [said(root, capsys, "measured")[1] for root in (changed, kit_root(tmp_path / "new", "1.1.0"))] == [[], []]
+    assert [said(root, capsys, "measured") for root in (changed, kit_root(tmp_path / "new", "1.1.0"))] == [(1, []), (1, [])]  # its exit is of the pages that these roots lack
 
 
 def test_a_readme_that_installs_another_version_is_refused(tmp_path, capsys):  # VS3: its first command read as a shell reads it, at the version measured too
@@ -640,7 +640,7 @@ def small_kit(folder):
     """A root of a kit in development, one test and one mutant, for the mutants' instrument."""
     root = kit_root(folder, "1.1.0.dev0")
     (root / "tools").mkdir()
-    (root / "tools" / "mutants.json").write_text(json.dumps([{"id": "m", "kills": "test_a.py::test_a", "file": "evaluation/runner.py", "old": "r", "new": "x"}]))
+    (root / "tools" / "mutants.json").write_text(json.dumps([{"id": "m", "kills": "test_a.py::test_a", "file": "evaluation/runner.py", "old": "r", "new": "r  # x"}]))
     (root / "test_a.py").write_text("def test_a():\n    assert open('evaluation/runner.py').read() == 'r\\n'\n")
     subprocess.run(["git", "init", "-q", str(root)], check=True)
     return root

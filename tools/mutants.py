@@ -54,7 +54,8 @@ from tools.broad_except import OBSERVED, handlers, watched  # noqa: E402  the fo
 OWN_CONFIG = ".privacy-kit/"  # the repository's own configuration, with the owner's identity: no file of the kit's (P6, F11)
 OWN_ASSERTION = "at an assertion of its own case"
 DECLARED_FALL = "at its declared fall"  # a fall the mutant declares, its purpose (decision 88)
-JUDGED = ("killed", "killed by another case", "survived", OWN_ASSERTION, DECLARED_FALL)  # any other verdict is asked once more (P11, C)
+JUDGED = ("killed", "killed by another case", "survived", OWN_ASSERTION, DECLARED_FALL,
+          "not at its own assertion (exit 0)")  # the last, a survivor by its reasons; any other verdict is asked once more (P11, C)
 FIRST = "; at first: "  # what goes between the second verdict and the first one's cause
 NOTES = ".mutant-observed"  # the observer's notes, at a copy's root; no file of the kit's, since a copy lists its own
 LIMITS = {"case": 300.0, "suite": 1800.0}  # seconds for one pytest run of a case, and of the whole suite
@@ -313,6 +314,14 @@ def copy_repository(root, copy):
     (copy / LISTED).write_text("\0".join(names))
 
 
+def collected(root, *chosen, limit=LIMITS["suite"]):
+    """The ids of the tests of a root as pytest's own collection gives them, the one source of what a test is (AF2's item 6; P11, D); None when it did not
+    end well, its exit neither 0 nor 5, none selected."""
+    with tempfile.TemporaryDirectory() as cache, tempfile.TemporaryDirectory() as home:
+        code, out = limited([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--collect-only", *chosen], root, environment(cache, home), limit)
+    return {line.strip() for line in out.splitlines() if "::" in line} if code in (0, 5) else None
+
+
 CLOCKED = {}  # each root's tests marked `clock`, by pytest's own collection, read once (AF2's item 6)
 
 
@@ -322,10 +331,7 @@ def clocked(root, limit=LIMITS["suite"]):
     not end well (its exit neither 0 nor 5, none selected), so that the run stops rather than read no test as a clock's
     (decision 96)."""
     if root not in CLOCKED:
-        with tempfile.TemporaryDirectory() as cache, tempfile.TemporaryDirectory() as home:
-            code, out = limited([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--collect-only", "-m", "clock"],
-                                root, environment(cache, home), limit)
-        CLOCKED[root] = {line.strip() for line in out.splitlines() if "::" in line} if code in (0, 5) else None
+        CLOCKED[root] = collected(root, "-m", "clock", limit=limit)
     return CLOCKED[root]
 
 
@@ -440,8 +446,6 @@ def main(argv=None):
     if importlib.util.find_spec("pytest") is None:
         print("this Python has no pytest: no mutant can be judged")
         return 1
-    if named := measured.line(args.root):  # a stand-in's root holds no kit
-        print(named, flush=True)
     listed = json.loads((args.list or args.root / "tools" / "mutants.json").read_text())
     unknown = [name for name in args.only or [] if name not in {m["id"] for m in listed}]
     if unknown:  # a choice never smaller in silence (the expectation of P6, F12)
@@ -454,6 +458,8 @@ def main(argv=None):
     with tempfile.TemporaryDirectory() as still_folder, tempfile.TemporaryDirectory() as folder:
         still = Path(still_folder).resolve()
         still_copy(args.root, still)  # the tree still by construction: every copy, unmutated run and confirmation from it (AF2's item 9)
+        if named := measured.line(still):  # the kit of the copies (P11, E); a stand-in's root holds none
+            print(named, flush=True)
         copy = Path(folder)
         copy_repository(still, copy)
         observe(copy)  # the first check runs observed, the same form as every run it judges

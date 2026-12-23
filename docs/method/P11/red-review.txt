@@ -123,3 +123,22 @@ FAILED tests/test_tools.py::test_a_survivor_is_asked_once_with_its_reasons_too -
 4 failed, 3 passed in 33.02s
 exit 1
 Wed Dec 23 18:59:53 -03 2026
+
+## 2. The None-check, by the owner's answer (decision 162), on 57fa749: NE7 and NE8 (NC1's test), each `red:`; its six other cases pass
+
+Wed Dec 23 19:43:53 -03 2026
+the base: 57fa749; the expectation's blob at this run: f132b3a5d2589c091a638a9ac4fd43f95e246ebd
+
+the None-check, each of its cases:
+FF......                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     [100%]
+===================================================================================================================================================================================================================================================== FAILURES =====================================================================================================================================================================================================================================================
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:173: AssertionError
+E   AssertionError
+<the red's worktree>/tests/test_tools.py:380: AssertionError
+============================================================================================================================================================================================================================================= short test summary info ==============================================================================================================================================================================================================================================
+FAILED tests/test_tools.py::test_none_check_runs_past_a_collection_error - AssertionError
+FAILED tests/test_tools.py::test_none_check_names_the_tests_that_the_project_s_own_configuration_leaves_out - AssertionError
+2 failed, 6 passed in 5.33s
+exit 1
+Wed Dec 23 19:43:59 -03 2026

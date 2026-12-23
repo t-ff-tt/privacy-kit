@@ -7,6 +7,8 @@ error, never verbose, an exit for findings that nothing else has; from an empty 
 `GITLEAKS_` variable reaches it; its exit 0 (clean) or that one, any other a failure, and so a word on its standard error. A case's
 files are written under `c<n>/<its path>`, each with a canary's line after its own bytes, so that one run gives both the findings and the
 proof that each file was read (P11's expectation, G; decision 160): a finding on the canary's own line is that proof, and never the case's.
+A line of one sign stands between the two, so that the canary is no value of a key that ends the file. One rule of the pinned binary's, the one for
+Sidekiq's address, matches at a text's very end alone, and so misses an address that ends a file here: no set holds one.
 
 The criterion, fixed before any run (P8's expectation, D): a planted case of the four content rules both tools cover is caught
 when gitleaks reports a finding in its expected file whose lines hold its expected line; a finding there at another line is
@@ -276,14 +278,16 @@ def files_of(case):
 
 
 def with_canary(data, n, k):
-    """A file's own bytes and, after a line feed, its canary's line."""
-    return (data if isinstance(data, bytes) else data.encode()) + b"\n" + canary(n, k).encode() + b"\n"
+    """A file's own bytes; a line of one sign, which no rule lets stand between an operator and its value; and its canary's line, the last."""
+    return (data if isinstance(data, bytes) else data.encode()) + b"\n#\n" + canary(n, k).encode() + b"\n"
 
 
 def read_back(hits, sets):
     """One run's findings, `placed`, told apart (P11, G): those of the files' own lines; and the files never read, (set, file), whose canary,
-    on the line after their own, it does not report."""
-    lines = {(n, k): (data if isinstance(data, bytes) else data.encode()).count(b"\n") + 2 for n, files in enumerate(sets) for k, (_, data) in enumerate(files)}
+    on the last line written, it does not report. A finding that starts before that line and runs into it is neither, and fails the side."""
+    lines = {(n, k): with_canary(data, n, k).count(b"\n") for n, files in enumerate(sets) for k, (_, data) in enumerate(files)}
+    if any(start < lines[n, k] <= end for n, k, start, end, _ in hits):
+        raise Failed("failed: a finding that runs into the planted line")
     seen = {(n, k) for n, k, start, _, _ in hits if start == lines[n, k]}
     return [hit for hit in hits if hit[2] != lines[hit[0], hit[1]]], set(lines) - seen
 
@@ -316,6 +320,7 @@ def verdict(case, got, mine, unread):
     """One case's verdict on gitleaks' side, by P8's criterion: `mine` its findings as (file, start, end, rule), `unread` its
     files whose canary gitleaks does not report."""
     wanted = expected(case)
+    quiet = {"verdict": "not read", "why": "its file, expected quiet"} if unread else {"verdict": "quiet"}  # never quiet for never having been read (P11, G)
     if got.get("outcome") == "not_measured":
         return {"verdict": "not measured"}
     if case["rule"] in CONTENT_RULES and wanted and not case["near_miss"]:
@@ -323,15 +328,15 @@ def verdict(case, got, mine, unread):
             return {"verdict": "not read", "why": "not a file's content"}
         return against(wanted, mine, unread)
     if case["rule"] in CONTENT_RULES and case["near_miss"]:
-        return {"verdict": "alarm", "findings": len(mine)} if mine else {"verdict": "quiet"}
+        return {"verdict": "alarm", "findings": len(mine)} if mine else quiet
     if wanted and any(f["place"] != "content" for f in wanted) and case["rule"] == "env_file":
         return {"verdict": "not read", "why": "not a file's content"}
-    return {"verdict": "another case", "findings": len(mine)} if mine else {"verdict": "quiet"}
+    return {"verdict": "another case", "findings": len(mine)} if mine else quiet
 
 
 def measured(cases, kit, clean, binary, values, config=CONFIG):
-    """gitleaks' side over the planted cases and the clean set: each case's verdict, the clean hits by their position, the inline
-    allow comments counted; or its failure, with no verdict (decision 84)."""
+    """gitleaks' side over the planted cases and the clean set: each case's verdict, the clean hits by their position, the clean files never read, the
+    inline allow comments counted; or its failure, with no verdict (decision 84)."""
     sets = [files_of(case) for case in cases] + [files_of(clean)]
     allow = sum(b"gitleaks" + b":allow" in (data if isinstance(data, bytes) else data.encode()) for files in sets for _, data in files)
     shown = [_Shown(canary(n, k)) for n, files in enumerate(sets) for k in range(len(files))]
@@ -345,7 +350,7 @@ def measured(cases, kit, clean, binary, values, config=CONFIG):
     verdicts = [verdict(case, got, [f[1:] for f in found if f[0] == n], {k for m, k in unread if m == n})
                 for n, (case, got) in enumerate(zip(cases, kit))]
     clean_hits = [{"file": k, "line": start, "rule": rule} for n, k, start, _, rule in found if n == len(cases)]
-    return {"failed": None, "cases": verdicts, "clean": clean_hits, "allow comments": allow}
+    return {"failed": None, "cases": verdicts, "clean": clean_hits, "clean not read": sorted(k for n, k in unread if n == len(cases)), "allow comments": allow}
 
 
 def reserve_verdict(case, mine, unread):
@@ -357,7 +362,7 @@ def reserve_verdict(case, mine, unread):
     wanted = [f for f in branch.get("findings", []) if f["place"] == "content" and set(f["types"]) & set(CONTENT_RULES)]
     if branch["outcome"] == "block":
         return against(wanted, mine, unread) if wanted else {"verdict": "not read", "why": "not a file's content"}
-    return {"verdict": "alarm", "findings": len(mine)} if mine else {"verdict": "quiet"}
+    return {"verdict": "alarm", "findings": len(mine)} if mine else {"verdict": "not read", "why": "its file, expected quiet"} if unread else {"verdict": "quiet"}
 
 
 def as_written(folder, raws):

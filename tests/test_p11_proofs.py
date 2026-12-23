@@ -117,10 +117,10 @@ def test_a_name_whose_search_fails_is_said_and_never_shown(here, capsys, monkeyp
         3, ["ref [a name not searched]: review: its search failed; rename it", "kit: review: 1 place"], [])
 
 
-@pytest.mark.parametrize("text, detectors, why", [("KITRAISE\n", (raises,), "failed"), (trap(), (*cli.RULES, STALL), "passed 2 s")],
-                         ids=["failed", "time"])
-def test_a_message_whose_search_ends_badly_refuses_the_push(here, capsys, monkeypatch, text, detectors, why):  # MP5
+@pytest.mark.parametrize("built, why", [(lambda: ("KITRAISE\n", (raises,)), "failed"), (lambda: (trap(), (*cli.RULES, STALL)), "passed 2 s")], ids=["failed", "time"])
+def test_a_message_whose_search_ends_badly_refuses_the_push(here, capsys, monkeypatch, built, why):  # MP5: what it reads built at the call, so that this file imports
     made(here)
+    text, detectors = built()
     brought = committed(here, {"a.txt": "one\n"}, message=text)
     assert push(capsys, monkeypatch, brought, detectors=detectors) == (
         3, [f"{brought[:12]} message: review: its search {why}", "kit: review: 1 place"], [])

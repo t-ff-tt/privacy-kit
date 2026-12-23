@@ -6,16 +6,17 @@ blocks once, each between its two markers, that each block and each number equal
 README's prose; `--write` rewrites the blocks and the numbers alone, every byte outside them kept; `--about` prints the
 repository's About; `--print NAME` prints one block. A step's output is found in its `notes-outputs.txt` by the output's name,
 the one its section's title gives after the number, never by the number. A source not found, found twice or incoherent is a
-problem, never an empty block; and so are two outputs of different kits in one block. Once the version is another than the one measured and
-holds no `dev` (tools/measured.py), an output must name the kit of the record; and the tool's own run, a step of the CI and never of the suite,
-since a mutant's observed copy changes the kit's files, refuses a kit whose files are not the record's and a first command that installs another version
-(P11's expectation, E). Prints names, counts and a page's line numbers, never a source's line.
+problem, never an empty block; and so are two outputs of different kits in one block. Once the version is another than v1.0.0 and
+holds no `dev` (tools/measured.py), every output but KITLESS's must name the kit of the record; and the tool's own run, a step of the CI and never of the
+suite, since a mutant's observed copy changes the kit's files, refuses a kit whose files are not the record's, a version's line that it does not read and a
+first command that installs another version, over one page alone too (P11's expectation, E). Prints names, counts and a page's line numbers, never a source's line.
 Usage: python tools/readme.py [--root DIR] [--readme FILE] [--write | --about | --print NAME]   (exit 1 on any problem; --readme
 checks that one file, as the README)"""
 import argparse
 import json
 import posixpath
 import re
+import shlex
 import sys
 from pathlib import Path
 
@@ -52,6 +53,8 @@ MAY = re.compile(r"\bPython \d+\.\d+\b|\bv\d+\.\d+(?:\.\d+)?\b|\b[A-Z]{2}\d+\b|\
 #                        its v, so that a measured decimal is none (decision 158); a test's id; a count of digits
 HELD = {"docs/false-alarms.md": ("rate-bare-id", "rate-longer-ids", "bound-passwords", "bound-emails", "bound-urls", "bound-tokens"),
         "docs/how-it-was-measured.md": ("planted-entropy", "whole-commit")}  # the numbers each page, whose prose may hold digits, must mark
+KITLESS = ("run-1-result.out", "freeze-sha-p9-last.out", "harness-sha-p10.out", "no-red-listing.out", "machine-p10.out", "gitleaks-why-p10.out",
+           "checker-proofs-p10b-2.out", "audit-proofs-2-p10b.out")  # the blind run's own, which name their kit, and what measures none: any other output is judged
 CITED = re.compile(r"\((\d+(?:(?:, | and )\d+)*)\)")  # a decision, or some, by the number between parentheses
 
 
@@ -60,7 +63,8 @@ class SourceError(Exception):
 
 
 def output(root, step, name):
-    """The body of the one section of docs/method/<step>/notes-outputs.txt whose output is `name`."""
+    """The body of the one section of docs/method/<step>/notes-outputs.txt whose output is `name`; under a later version, refused unless it names the
+    record's kit (P11, E), or measures none."""
     path = Path(root) / "docs" / "method" / step / "notes-outputs.txt"
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
     parts = re.split(r"^## \d+\. ([^:\n]+): [^\n]*\n", text, flags=re.M)
@@ -69,13 +73,8 @@ def output(root, step, name):
         raise SourceError(f"{step}'s {name}: not found")
     if len(bodies) > 1:
         raise SourceError(f"{step}'s {name}: found twice")
-    return bodies[0].strip("\n")
-
-
-def of_kit(root, step, name):
-    """The body of an output that names no kit in v1.0.0's records: under a later version, refused unless it names the record's (P11, E)."""
-    body = output(root, step, name)
-    why = measured_files.unnamed(root, body)
+    body = bodies[0].strip("\n")
+    why = None if name in KITLESS else measured_files.unnamed(root, body)
     if why:
         raise SourceError(f"{step}'s {name}: {why}")
     return body
@@ -190,6 +189,8 @@ def reserve_gitleaks(root):
 
 def planted(root):
     body = output(root, "P10", "gitleaks-plain-p10.out")
+    if re.search(r"^kit, planted .*, without_word: .* as expected;", body, re.M):  # what follows says a case in no sum below (P11, G)
+        raise SourceError("P10's gitleaks-plain-p10.out: a planted case not measured, or failed by its class")
     lines = ["| The planted set's secrets, in a file's content | The kit | gitleaks | Both together |", "|---|---|---|---|"]
     for rule, g, total in re.findall(r"^gitleaks, planted ([a-z_]+) content: (\d+) of (\d+) caught; elsewhere \d+$", body, re.M):
         kit = re.search(rf"^kit, planted {rule} content: (\d+) of (\d+) as expected$", body, re.M)
@@ -211,11 +212,12 @@ def planted(root):
     review = sum(int(n) for n in re.findall(r"^planted review \S+ \S+: (\d+)$", body, re.M))
     if int(apart.group(1)) != review:  # the words "review cases" stay the record's
         raise SourceError(f"P10's gitleaks-plain-p10.out: its other cases {apart.group(1)}, its review cases {review}")
+    judged = "".join(f", {kept} as expected" for kept in re.findall(r"^kit, planted review content, without_word: (\d+ of \d+) as expected$", body, re.M))
     lines += ["", f"The planted set, {cases.group(1)} cases, was written by whoever wrote the rules, so this table favors the "
               f"kit by construction; the blind reserve's, above, is the main comparison. Every other type and place of the "
               f"planted set but its review cases, in the branch the kit ships: {sum(a for a, _ in others)} of "
               f"{sum(b for _, b in others)} as expected; its {review} review cases, which its record counts apart as other "
-              f"cases: {apart.group(2)} with a finding of the kit's types. Measured on the kit of sha256 `{sha.group(1)}`."]
+              f"cases: {apart.group(2)} with a finding of the kit's types{judged}. Measured on the kit of sha256 `{sha.group(1)}`."]
     return "\n".join(lines)
 
 
@@ -224,12 +226,14 @@ def planted_why(root):
     rows = re.findall(r"^why, ([a-z_]+): (.+)$", body, re.M)
     if not rows:
         raise SourceError("P10's gitleaks-why-p10.out: no why line")
-    totals = re.findall(r"^([a-z_]+): must-block cases gitleaks read (\d+); caught (\d+)$", body, re.M)
+    totals = {rule: f"{caught} of {read}" for rule, read, caught in re.findall(r"^([a-z_]+): must-block cases gitleaks read (\d+); caught (\d+)$", body, re.M)}
     table = {rule: f"{caught} of {read}" for rule, caught, read in re.findall(
-        r"^gitleaks, planted ([a-z_]+) content: (\d+) of (\d+) caught", output(root, "P10", "gitleaks-plain-p10.out") if totals else "", re.M)}
-    for rule, read, caught in totals:  # the reasons are counted over the table's own cases (P11, E)
-        if table.get(rule) != f"{caught} of {read}":
-            raise SourceError(f"P10's gitleaks-why-p10.out: {rule} {caught} of {read}, its table's {table.get(rule)}")
+        r"^gitleaks, planted ([a-z_]+) content: (\d+) of (\d+) caught", output(root, "P10", "gitleaks-plain-p10.out"), re.M)}
+    for rule in [*totals, *(rule for rule, _ in rows)]:  # the reasons are counted over the table's own cases, each with its total (P11, E)
+        if rule not in totals:
+            raise SourceError(f"P10's gitleaks-why-p10.out: {rule}: a reason with no total")
+        if table.get(rule) != totals[rule]:
+            raise SourceError(f"P10's gitleaks-why-p10.out: {rule} {totals[rule]}, its table's {table.get(rule)}")
     return "\n".join(["Why gitleaks does not catch them, by counts, never a value:"] + [f"- `{rule}`: {why}" for rule, why in rows])
 
 
@@ -238,7 +242,7 @@ def clean(root):
     files = re.search(r"^clean: (\d+) files, (\d+) traps", body, re.M)
     without = re.search(r"^kit, without_word: the clean set: \d+ files; hits: (\d+)$", body, re.M)
     with_word = re.search(r"^kit, with_word: the clean set: \d+ files; hits: (\d+)$", body, re.M)
-    gitleaks = re.search(r"^gitleaks, the clean set: hits (\d+);", body, re.M)
+    gitleaks = re.search(r"^gitleaks, the clean set: hits (\d+); inline allow comments: \d+$", body, re.M)  # a file not read is said between the two (P11, G)
     if not (files and without and with_word and gitleaks):
         raise SourceError("P10's gitleaks-plain-p10.out: the clean set's lines not found")
     return (f"The clean set, {files.group(1)} files holding {files.group(2)} traps that must pass (ids, hashes, dates, UUIDs, "
@@ -281,7 +285,7 @@ def counted(body, pattern):
 
 
 def mutants(root):
-    whole = counted(of_kit(root, "P9", "whole-list-p9-freeze-last.out"), r"killed$")
+    whole = counted(output(root, "P9", "whole-list-p9-freeze-last.out"), r"killed(?:$|; at first: )")  # a verdict asked once more stands (P11, C)
     if not whole[1]:
         raise SourceError("the mutants' lines not found")
     return (f"The whole list of mutants, once on the frozen tree at P9: {whole[0]:,} of {whole[1]:,} killed, each by its own "
@@ -297,7 +301,7 @@ TIMES = (("a commit of 10 files", "a commit of 10 files"), ("a commit of 1000 fi
 
 
 def times(root):
-    body = of_kit(root, "P9", "timing-pin-p9.out")  # P9's close, on the kit v1.0.0 is but for its version (decision 131)
+    body = output(root, "P9", "timing-pin-p9.out")  # P9's close, on the kit v1.0.0 is but for its version (decision 131)
     machine = re.search(r"^the machine: (.+)$", output(root, "P10", "machine-p10.out"), re.M)
     count = re.search(r"^timing: (\d+) measures; within their limits: (\d+)$", body, re.M)
     if not machine or not count:
@@ -455,11 +459,11 @@ def pyproject(root):
     return [] if found == [f"{GATE} {WHAT}."] else ["pyproject: its description differs from the lead"]
 
 
-def try_commands(root):
-    """The README's own marked block's commands, one source with `tools/clean_clone.py`."""
+def try_commands(root, readme=None):
+    """The README's own marked block's commands, or a page's given in its place, one source with `tools/clean_clone.py`."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import clean_clone
-    path = Path(root) / "README.md"
+    path = Path(readme or Path(root) / "README.md")
     try:
         return clean_clone.block(path.read_text(encoding="utf-8") if path.is_file() else "")
     except ValueError as error:
@@ -565,7 +569,7 @@ def run_numbers(root):
 
 def time_numbers(root):
     """The times the prose gives, at two significant digits, and the one it estimates, in a straight line from the history's."""
-    body, seconds = of_kit(root, "P9", "timing-pin-p9.out"), {}
+    body, seconds = output(root, "P9", "timing-pin-p9.out"), {}
     for name, key in (("time-ten-files", "a commit of 10 files"), ("time-thousand-files", "a commit of 1000 files"),
                       ("time-history", "a history of 1000 commits")):
         found = re.search(rf"^{key}: ([\d.]+) s", body, re.M)
@@ -597,7 +601,7 @@ def email_bound(root):
 
 
 def rate_numbers(root):
-    found = re.search(r"^bare-id: ((\S+) of ([\d,]+) .*)$", of_kit(root, "P10", "false-alarms-p10.out"), re.M)
+    found = re.search(r"^bare-id: ((\S+) of ([\d,]+) .*)$", output(root, "P10", "false-alarms-p10.out"), re.M)
     if not found:
         raise SourceError("P10's false-alarms-p10.out: its line not found")
     return {"rate-bare-id": found.group(1), "bare-ids-read": found.group(2), "bare-ids": found.group(3)}
@@ -743,16 +747,20 @@ def check_pages(root):
     return problems
 
 
-def owed(root):
-    """What a version past the one measured owes before its README stands: the measured kit's files, and its own tag in the first command."""
-    n, version = measured_files.differing(root), measured_files.released(root)
+def owed(root, readme=None):
+    """What a version that is not in development owes before its README stands: the recorded kit's files, a version's line that is read, and its own tag
+    in the first command, read as a shell reads it."""
+    n, version = measured_files.differing(root), measured_files.version_of(root)
     problems = [f"measured: {plural(n, 'file')} differ{'s' if n == 1 else ''} from the kit measured"] if n else []
+    if version == measured_files.UNREAD:
+        return problems + ["measured: the version's line is in a form that this tool does not read"]
     if version:
         try:
-            first = try_commands(root)[0]
-        except SourceError:
-            first = ""
-        problems += [] if f" --branch v{version} " in first else [f"try: the first command does not install v{version}"]
+            first = shlex.split(try_commands(root, readme)[0], comments=True)
+        except (SourceError, ValueError):
+            first = []
+        words = [part for word in first for part in word.split("=", 1)]  # `--branch TAG` and `--branch=TAG` alike
+        problems += [] if dict(zip(words, words[1:])).get("--branch") == f"v{version}" else [f"try: the first command does not install v{version}"]
     return problems
 
 
@@ -817,7 +825,7 @@ def main(argv=None):
     if args.write:
         names = write(args.root, args.readme) if args.readme else write_pages(args.root)
         print(f"readme: {len(names)} rewritten: {', '.join(names) or 'none'}")
-    problems = check(args.root, args.readme) if args.readme else check_pages(args.root) + owed(args.root)
+    problems = (check(args.root, args.readme) if args.readme else check_pages(args.root)) + owed(args.root, args.readme)
     for problem in problems:
         print(f"readme: {problem}")
     print(f"readme: {len(problems)} problems" if problems else "readme: every block and every number of the prose equal to its source"

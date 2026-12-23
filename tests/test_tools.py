@@ -165,13 +165,13 @@ def test_none_check_fails_when_no_test_runs(checked):
     assert (done.returncode, done.stdout) == (1, "no test ran: nothing to check is a failure\n")
 
 
-def test_none_check_runs_past_a_collection_error(checked):  # NC1, the expectation of P5, its note of 16:30
+def test_none_check_runs_past_a_collection_error(checked):  # NC1, the expectation of P5, its note of 16:30; NE8, of P11: the test of a module that fails at its import is named
     (checked / "test_built.py").write_text("from pkg import double\n\nBUILT = double(1) + 1\n\n\ndef test_built():\n    assert BUILT == 3\n")
     with (checked / "test_pkg.py").open("a") as handle:
         handle.write("\n\ndef test_runs():\n    double(2)\n")
     done = none_check(checked, "pkg.py")
     assert (done.returncode, done.stdout.splitlines()) == (1, [
-        "functions rewritten: 1; tests run: 3; tests still passing: 1", "test_pkg.py::test_runs"])
+        "functions rewritten: 1; tests run: 2; tests still passing: 1", "test_pkg.py::test_runs", "tests never judged: 1", "test_built.py::test_built"])
 
 
 @pytest.fixture
@@ -370,6 +370,15 @@ def test_none_check_reads_no_switch_of_the_machine(checked, monkeypatch):  # NE1
     done = none_check(checked, "pkg.py")
     assert (done.returncode, done.stdout.splitlines()) == (1, [
         "functions rewritten: 1; tests run: 2; tests still passing: 1", "test_pkg.py::test_runs"])
+
+
+def test_none_check_names_the_tests_that_the_project_s_own_configuration_leaves_out(checked):  # NE7: pytest's exit is 1, as when a test falls
+    (checked / "pytest.ini").write_text("[pytest]\naddopts = --maxfail=1\n")
+    with (checked / "test_pkg.py").open("a") as handle:
+        handle.write("\n\nimport pytest\n\n\n" "@pytest.mark.parametrize('x', ['a - b', 'c'])\ndef test_runs(x):\n    double(2)\n")
+    done = none_check(checked, "pkg.py")
+    assert (done.returncode, done.stdout.splitlines()) == (1, [
+        "functions rewritten: 1; tests run: 1; tests still passing: 0", "tests never judged: 2", "test_pkg.py::test_runs[a - b]", "test_pkg.py::test_runs[c]"])
 
 
 def test_none_check_fails_when_pytest_stops_midway(checked):  # NE2

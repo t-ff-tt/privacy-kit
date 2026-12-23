@@ -7,12 +7,12 @@
 **What v1.0.0 already does right now falls at a case of its own when it breaks; the tools that judge it say when they could not; and v1.0.0's numbers cannot stand under another version's name. Nothing in `src/`, the runner nor the reader changed.**
 
 - **The missing proofs (A):** 28 cases, 48 with their parameters, all green on the day they were written, as they had to be: each is proved by its mutants, 49 defects planted one by one, each of which falls at an assertion of its own case (11). Of the 49, 37 passed the whole suite of before unseen (2 to 4).
-- **The check of deleted tests (B)** says a base that is no commit of the clone, as the zeros that GitHub gives a branch's first push, and counts a skip over a whole file, or a whole class, for each of its tests.
+- **The check of deleted tests (B)** says a base that is no commit of the clone, as the zeros that GitHub gives a branch's first push, and counts a skip over a whole file, or a whole class, for each of its tests, and one that a shared list holds, for the tests that read it.
 - **The mutants' instrument (C)** asks a verdict that is no judgement once more, in fresh copies, and prints the first cause beside the second verdict when they differ; a suite that died is an error, where it was "survived"; a step of the tool's own that fails leaves that mutant not judged and the run going on.
-- **The other tools (D):** the None-check runs in the instrument's environment, so that no switch of the machine's cuts it short, and says a pytest that did not reach its end; `tools/no_red.py` refuses by its file a test that it does not read; `tools/excerpts.py` reads that each mutant's case is a test; and three small ones.
-- **The numbers and their kit (E):** one list of the measured files, in every folder of the kit, `tools/measured.py`, and their record at the tag `v1.0.0`, `evaluation/measured.sha256`. Once a version is another than the one measured and holds no `dev`, a file that differs, a first command that installs another version, or an output that names no kit, or another, is a problem of the README; and two outputs of different kits are never joined in one block, whatever the version.
+- **The other tools (D):** the None-check runs in the instrument's environment, so that no switch of the machine's cuts it short, and says a pytest that did not reach its end, and names each test left with no outcome; `tools/no_red.py` refuses by its file a test that it does not read, and `tools/excerpts.py` reads that each mutant's case is a test, both by what pytest itself collects; and three small ones.
+- **The numbers and their kit (E):** one list of the measured files, in every folder of the kit, `tools/measured.py`, and their record at the tag `v1.0.0`, `evaluation/measured.sha256`. Once a version is another than the one measured and holds no `dev`, a file that differs, a first command that installs another version, or an output of a measure that names no kit, or another, is a problem of the README, each output judged but those that measure no kit, listed by name; and two outputs of different kits are never joined in one block, whatever the version.
 - **The linter (F):** ruff 0.17.8 in the CI, before the suite, with what else fails in seconds; its version and pytest's pinned in the `dev` extra alone; fifteen fixes, none in a file of the harness, and six exemptions, each with its why, in `pyproject.toml`.
-- **gitleaks' side (G):** one run gives its verdict and the proof that it read each file, by a line planted after the file's own bytes; its exit for what it finds, 9, is one that nothing else has; and a word on its standard error fails its side. The planted set's review cases are judged, and not only counted.
+- **gitleaks' side (G):** one run gives its verdict and the proof that it read each file, by a line planted after the file's own bytes, so that a file never read is neither a miss, nor quiet, nor clean; its exit for what it finds, 9, is one that nothing else has; and a word on its standard error fails its side. The planted set's review cases are judged, and not only counted.
 
 ## The changed ruler, against the one of before
 
@@ -38,9 +38,33 @@ P11 did not split, and nothing of the order of a cut was used.
 
 Written in it at the red, before any tool changed: the check of the kit's files against their record runs as a step of the CI and not in the suite, since the instrument's observers change two of those files in every copy; a sixth mutant of before moves, with a line of the linter's; two mutants more, for that step and for a test the linter changes; and a third mutant of part A declares its stop. And at the green: an output names its kit with the version's own line read as the record's, or what a step measures in development would be refused once its version is out; with one mutant more.
 
+## After its two reviews
+
+*Added after P11's checker and the outside review tool read `e92c166` ([the record](../skeptic/session-p11-checker.md); decisions 161 and 162). The numbers of the sections above are the first green's.*
+
+The checker gave 17 findings, 2 of them high, and the outside tool 22 points, 12 of them the checker's own. Each that speaks of code was built again on a copy, and each happened (15 to 18). Two change nothing, with their why in the record; the others are fixed, red first: 29 failures of 26 tests, then 2 of 2 for the None-check, each by its `AssertionError` ([red-review.txt](red-review.txt)).
+
+**What this report claimed and the code did not hold:** that v1.0.0's numbers cannot stand under another version's name, where three of the seven outputs that measure the kit were judged, and the gate would have slept once a new record moved its constant; that a file gitleaks did not read is never taken for a result, where that held for a must-block case alone; and that `tools/no_red.py` refuses each test it does not read, where it knew two forms of them.
+
+| What was run again, on a copy of the tree | What came out |
+|---|---|
+| the suite | 1,724 of 1,724 (26) |
+| the mutants, new or moved | 48 of 48 at an assertion of their own case: 36 new, 117 of P11's in all, and 12 that a fix moves (22) |
+| the older mutants of the eleven files that the fixes touch, and part A's, but for one that runs the counts whole | 269 of 316; the other 47, whose copy had lost a test file that theirs reads from, in a second run: 47 of 47 (23 and 24) |
+| the None-check | 1,724 tests judged of 1,724 collected, 0 still passing (25) |
+| both rulers, over the planted and the clean sets | the same verdict on every case that gitleaks reads (20) |
+| the planted set's tables | the 183 lines of P10's record, in their order, and 4 more: the review cases' two, the kit's own, and the 3 below (21) |
+| a file that ends in a key and no value, 7 endings | the same findings alone and as the ruler writes it (19) |
+| the size | 1,555 lines added outside `docs/`, against 1,100 to 1,615 foreseen (27) |
+
+**What the None-check showed as soon as it changed** (decision 162): 48 tests, part A's whole file, had never been judged by it, since a parameter built the kit's rules at the file's import, and one of this step's own, VS2, passed with every function returning None. The acceptance would have counted the first as one test that ran. Both are corrected, with their mutants run again.
+
+**A line that came out different, and its cause.** The first tables after the fix said that gitleaks had not read the file of 3 cases, where P10's record says 0. Each reading was proved: three of the five planted review cases are binary files, which gitleaks skips, and which its side had counted as quiet. The count of P10's record is of the cases that must block, and is still 0; the three have a line of their own. No published number changes.
+
 ## What this step does not prove
 
 - A mutant "killed" whose child was ended from outside, at the very assertion of its case: the limit that the instrument's docstring already states.
 - A parametrized case taken off its list, which only pytest's collection shows.
+- A skip inside a fixture or a helper, which `tools/check_tests.py` does not see, and says so.
 - That the new cases hold on Linux: the CI's two Ubuntu jobs say so, after the push.
 - That a version's README is refused in the hands of whoever does not run the CI's steps: the suite alone does not read the kit against its record.

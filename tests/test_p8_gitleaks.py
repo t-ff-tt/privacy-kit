@@ -366,17 +366,18 @@ def test_a_copy_of_a_written_path_is_no_carried_value():  # RV11, decision 109: 
 def test_a_run_that_read_nothing_is_never_a_miss(fake):  # GK1: nor a quiet near miss, nor another rule's quiet case, nor a clean file
     fake[1](first={"triggers": [], "exit": 0})
     got = measured(fake, [stand("token", [("a.txt", content(2))], line=2), stand("token", [("a.txt", content(2))], near=True), stand("cpf", [("a.txt", b"one\n")], line=1)])
-    assert (verdicts(got), got.get("clean not read")) == ([{"verdict": "not read", "why": "its file"}] * 3, [0])
+    assert (verdicts(got), got.get("clean not read")) == ([{"verdict": "not read", "why": why} for why in ("its file", "its file, expected quiet", "its file, expected quiet")], [0])
 
 
 def test_counts_say_what_gitleaks_never_read():  # GK1, in the table: a near miss is no row of the secrets, and the clean set's zero says of how many
     built = [stand("token", [("a.txt", b"one\n")], line=1), stand("token", [("a.txt", b"one\n")], near=True)]
     kit = [{"outcome": "block", "findings": [{"types": ["token"], "place": "content", "file": 0, "line": 1}]}, {"outcome": "pass"}]
-    side = {"failed": None, "cases": [{"verdict": "not read", "why": "its file"}] * 2, "clean": [], "clean not read": [0, 3], "allow comments": 0}
+    side = {"failed": None, "cases": [{"verdict": "not read", "why": why} for why in ("its file", "its file, expected quiet")], "clean": [], "clean not read": [0, 3], "allow comments": 0}
     assert counts().gitleaks_lines(built, kit, side) == [
         "gitleaks, planted token content: 0 of 0 caught; elsewhere 0", "kit, planted token content: 1 of 1 as expected", "both, planted token content: 1 of 1",
-        "gitleaks, not read: not a file's content 0, its file 2",
+        "gitleaks, not read: not a file's content 0, its file 1",
         "gitleaks, the planted set's near misses: alarms 0; other rules' cases with a finding: 0",
+        "gitleaks, not read where quiet was expected: its file 1",
         "gitleaks, the clean set: hits 0; files not read: 2; inline allow comments: 0"]
 
 

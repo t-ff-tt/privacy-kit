@@ -387,4 +387,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] in (["measure"], ["secrets"]):
+        import measured  # beside this script
+        print(measured.line(ROOT), flush=True)  # the kit that the two measures are of, first (P11's expectation, E)
     sys.exit(main())

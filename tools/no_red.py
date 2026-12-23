@@ -5,8 +5,8 @@ finds the test functions new or changed since a base commit, by their own body o
 that they read; takes out those that failed in the step's red record (its `FAILED` and `ERROR` lines, a parametrized test by
 its function); asks the list of mutants for one that names each of the rest; and runs `tools/mutants.py --reasons` on every
 mutant that names them, each of which must die at an assertion of its own case. A test with no mutant, a mutant that dies
-elsewhere, or a red record with no failure fails it, with exit 1, and so does a test it does not read, one in a class or in a
-subfolder of tests/, by its file (P11's expectation, D). Prints test names and counts, never a value.
+elsewhere, or a red record with no failure fails it, with exit 1, and so does a test that pytest collects and this tool does not
+read, one in a class, in a subfolder of tests/ or in another form, by its file (P11's expectation, D). Prints test names and counts, never a value.
 Several red records count as one, an earlier step's ended at its own commit, `--head` (decision 78, (b)).
 Usage: python tools/no_red.py <base commit> <red record>... [--head COMMIT] [--root DIR]
 """
@@ -20,6 +20,9 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from tools.mutants import collected  # noqa: E402
+
 FAILED = re.compile(r"^FAILED (tests/[^\s:]+\.py)::([A-Za-z0-9_]+)(?:\[[^\]]*\])?(?: - (?P<reason>.*))?$", re.M)
 ASSERTION = re.compile(r"AssertionError(?::.*)?")  # the class whole: no other class, and no reason pytest cut, is a red (decision 86)
 
@@ -43,21 +46,20 @@ def functions(folder):
 
 
 def unread(folder):
-    """The test files that `functions` does not read whole: in a subfolder of tests/, or with their tests in a class."""
-    tests, found = Path(folder) / "tests", []
-    for path in sorted(tests.rglob("test_*.py")):
-        name = path.relative_to(folder).as_posix()
-        if path.parent != tests:
-            found.append(f"{name}: in a subfolder")
-        elif any(isinstance(node, ast.ClassDef) and node.name.startswith("Test") for node in ast.parse(path.read_text()).body):
-            found.append(f"{name}: in a class")
-    return found
+    """The test files that `functions` does not read whole, each with its why, by what pytest itself collects; None when it could not."""
+    ids, found = collected(Path(folder)), set()
+    if ids is None:
+        return None
+    for case in {i.split("[", 1)[0] for i in ids} - {"::".join(key) for key in functions(folder)[0]}:
+        name = case.split("::", 1)[0]
+        found.add(f"{name}: in " + ("a subfolder" if name.count("/") > 1 else "a class" if case.count("::") > 1 else "another form"))
+    return sorted(found)
 
 
-def at(root, commit, read=functions):
-    """The tests' functions, constants and readers, or what another reader of the folder gives, as a commit holds them."""
+def at(root, commit, read=functions, paths=("tests",)):
+    """The tests' functions, constants and readers, or what another reader of the folder gives, as a commit holds them; its whole tree with no path."""
     with tempfile.TemporaryDirectory() as folder:
-        archive = subprocess.run(["git", "-C", str(root), "archive", commit, "tests"], capture_output=True, check=True).stdout
+        archive = subprocess.run(["git", "-C", str(root), "archive", commit, *paths], capture_output=True, check=True).stdout
         subprocess.run(["tar", "-x", "-C", folder], input=archive, check=True)
         return read(folder)
 
@@ -95,7 +97,10 @@ def main(argv=None):
     if empty:
         print("\n".join(f"no_red: a red record lists no failure: {name}" for name in empty))
         return 1
-    hidden = at(args.root, args.head, unread) if args.head else unread(args.root)
+    hidden = at(args.root, args.head, unread, ()) if args.head else unread(args.root)
+    if hidden is None:
+        print("no_red: pytest could not collect the tests: none is judged")
+        return 1
     if hidden:
         print("\n".join(f"no_red: tests this tool does not read: {name}" for name in hidden))
         return 1

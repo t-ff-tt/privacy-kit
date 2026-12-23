@@ -1,0 +1,70 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 361,
+   "excerpt": "with another finding, or not read: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 370,
+   "excerpt": "with another verdict: 3 review-01, review-02, review-03"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 373,
+   "excerpt": "quiet by the old ruler and, by the new one, never read: 3"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 384,
+   "excerpt": "GK1, as expected: gitleaks, not read where quiet was expected: its file 3"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 385,
+   "excerpt": "gone 0; the others the same, in the same order: True"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 392,
+   "excerpt": "at an assertion of its own case: 48"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 447,
+   "excerpt": "at an assertion of its own case: 269"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 454,
+   "excerpt": "at an assertion of its own case: 47"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 461,
+   "excerpt": "tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 481,
+   "excerpt": "the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 489,
+   "excerpt": "within its ceiling"
+  }
+ ]
+}

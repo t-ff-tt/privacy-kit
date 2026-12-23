@@ -9,8 +9,10 @@ import random
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
 from privacy_kit.personal import BareEleven  # noqa: E402
+from tools import measured  # noqa: E402
 
 SEED, SAMPLE = 2026, 100_000
 DETECTOR = BareEleven()  # the branch the kit ships, as its own default
@@ -50,6 +52,5 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    import measured  # beside this script
-    print(measured.line(measured.ROOT), flush=True)
+    print(measured.line(ROOT), flush=True)
     sys.exit(main())

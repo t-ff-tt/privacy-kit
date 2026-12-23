@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from evaluation import clean, planted, reader  # noqa: E402
 from freeze import LIST, problems  # noqa: E402
-from measured import files as measured_files  # noqa: E402
+from measured import files as measured_files, line as kit_line  # noqa: E402
 
 
 def digest(fields):
@@ -108,6 +108,9 @@ def kit_report(built, outcomes, made, clean_outcome, branch="without_word"):
                 lines.append(f"kit, a finding of the kit's types in another case, {branch}: {case['id']}")
             if case["rule"] == "review":  # judged by its own expected result too, and not only counted (P11, G)
                 total["review content"] += 1
+                if got.get("outcome") == "not_measured":  # its line is above: apart, never a miss (decision 84)
+                    apart["review content"] += 1
+                    continue
                 checked["review content"] += 1
                 if not why and reader.same(expected, got):
                     kept["review content"] += 1
@@ -165,8 +168,12 @@ def gitleaks_lines(built, kit, side):
     lines.append(f"gitleaks, not read: not a file's content {content}, its file {why['its file']}")
     lines.append(f"gitleaks, the planted set's near misses: alarms {sum(v['verdict'] == 'alarm' for v in verdicts)}; "
                  f"other rules' cases with a finding: {sum(v['verdict'] == 'another case' for v in verdicts)}")
+    if why["its file, expected quiet"]:  # never quiet for never having been read (P11, G)
+        lines.append(f"gitleaks, not read where quiet was expected: its file {why['its file, expected quiet']}")
     lines += [f"gitleaks, a clean hit: file {hit['file']}, line {hit['line']}: {hit['rule']}" for hit in side["clean"]]
-    lines.append(f"gitleaks, the clean set: hits {len(side['clean'])}; inline allow comments: {side['allow comments']}")
+    lost = side.get("clean not read", [])  # its zero is of the files read alone (P11, G)
+    lines.append(f"gitleaks, the clean set: hits {len(side['clean'])}; " + (f"files not read: {len(lost)}; " if lost else "")
+                 + f"inline allow comments: {side['allow comments']}")
     return lines
 
 
@@ -198,6 +205,7 @@ def main(argv=None):
         from evaluation.runner import run_places
         clean_case = {"files": [{"path": f["path"], "data": f["data"]} for f in made], "message": None, "author": None,
                       "committer": None, "tag": None, "terms": None}
+        print(kit_line(ROOT))  # the kit that these counts are of (P11, E)
         if args.gitleaks:  # the table's first line: what it measured (decision 102, (4))
             from evaluation.gitleaks import CONFIG
             print(f"measured: sha256 {measured_by(ROOT, args.gitleaks, CONFIG)} (src/privacy_kit/, the runner, the reader, "

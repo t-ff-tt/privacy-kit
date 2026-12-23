@@ -413,7 +413,7 @@
  {"type": "repository", "file": "tests/test_p10_readme.py", "line": 380, "excerpt": "def test_the_measured_block_gives_both_kits_sha256("},
  {"type": "repository", "file": "tests/test_p10_readme.py", "line": 285, "excerpt": "def test_the_times_and_the_time_per_file("},
  {"type": "repository", "file": "tools/timing.py", "line": 88, "excerpt": "\"\"\"The pre-commit hook run by this Python, as the hooks run it"},
- {"type": "repository", "file": "tools/timing.py", "line": 101, "excerpt": "\"\"\"`kit commit` on these (name, bytes), staged in a new repository"},
+ {"type": "repository", "file": "tools/timing.py", "line": 108, "excerpt": "\"\"\"`kit commit` on these (name, bytes), staged in a new repository"},
  {"type": "repository", "file": "docs/method/P10b/notes-outputs.txt", "line": 432, "excerpt": "the whole commit against the pre-commit hook alone: 1.50 times"},
  {"type": "repository", "file": "tests/test_p10b_pages.py", "line": 176, "excerpt": "def test_the_numbers_read_from_a_step_s_outputs("},
  {"type": "repository", "file": "docs/method/P10/notes-outputs.txt", "line": 7546, "excerpt": "timing: 8 measures; within their limits: 8"},

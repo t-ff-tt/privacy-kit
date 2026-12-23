@@ -32,9 +32,9 @@
 | T4 | one parameter skipped in a shared list marks every test of the file as skipped | the tests that read the list, alone (ZB4) |
 | T5 | the README checked alone says nothing of what a version owes | it does (VS11) |
 | T6 | the first command is read as a text: a tag in a comment passes, and the form with `=` is refused | read as a shell reads it (VS3) |
-| T7 | the None-check passes over a suite that pytest's own configuration stops at its first failure | the owner's question |
+| T7 | the None-check passes over a suite that pytest's own configuration stops at its first failure | each test left with no outcome is named, and fails it (NE7), by the owner's answer (decision 162) |
 | T8 | the mutants' run names the kit of the folder it was given, and not that of its copies | the copies' (MD9) |
-| T13 | the None-check counts a module that fails at its import as a test that ran | the owner's question, with T7 |
+| T13 | the None-check counts a module that fails at its import as a test that ran | its tests are named as never judged (NE8), with T7 |
 | T15 | `python -m tools.false_alarms`, which ran before P11, fails | it runs (NE9) |
 | T16 | a suite that another test ends early is said killed or survived | not changed: either verdict already fails the run, so nothing passes by it |
 | T21 | over a tree with no reader, the measured sha256 is given all the same, where it was an error before P11 | an error again (SK4) |

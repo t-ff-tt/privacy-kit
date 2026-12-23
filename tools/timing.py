@@ -97,6 +97,13 @@ def hook_time(python, files):
         return seconds, done.returncode, any(line.startswith(("privacy kit: pre-commit: ", "kit: ")) for line in said)
 
 
+def named_kit(python):
+    """Whether the kit that this Python runs holds the modules of this repository's, the one that the times name (P11, E)."""
+    from measured import same_kit
+    folder = subprocess.run([python, "-I", "-c", "import privacy_kit; print(privacy_kit.__path__[0])"], capture_output=True, text=True).stdout.strip()
+    return bool(folder) and same_kit(folder, ROOT / "src" / "privacy_kit")
+
+
 def commit_time(files):
     """`kit commit` on these (name, bytes), staged in a new repository: its seconds, its exit code
     and its summary line, which says how many files it read."""
@@ -209,7 +216,8 @@ def main(argv=None):
     if args.python:
         seconds, code, ran = hook_time(args.python, files[:few])
         within, line = verdict("the installed hook", seconds, args.limits[0], "s", f", exit {code}")
-        results.append((within and code == 0 and ran, line + ("; the hook did not pass" if code else "" if ran else "; it did not run the kit")))
+        why = "; the hook did not pass" if code else "; it did not run the kit" if not ran else "" if named_kit(args.python) else "; its kit is not the one named above"
+        results.append((within and not why, line + why))
     within = sum(ok for ok, _ in results)
     kit = ", ".join(detector.type for detector in detectors() if detector is not STALL)
     print("\n".join([f"detectors: the kit's rules ({kit}), the private terms with 25 fake terms, and the tests' stall for the trap"]

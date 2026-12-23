@@ -1,6 +1,6 @@
 # P11's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P11's expectation, with part A's results on v1.0.0, its defects planted in the suite of that night, an outside check's findings proved again, the size and the tools as they were; and 1 to 13 at P11's green, with the two rulers of gitleaks' side, the planted set's tables, the step's mutants, the suite and the size; and 1 to 18 after P11's checker and the outside review tool, with the checker's excerpts and both reviews' points built again; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 18:57:20 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P11's expectation, with part A's results on v1.0.0, its defects planted in the suite of that night, an outside check's findings proved again, the size and the tools as they were; and 1 to 13 at P11's green, with the two rulers of gitleaks' side, the planted set's tables, the step's mutants, the suite and the size; and 1 to 18 after P11's checker and the outside review tool, with the checker's excerpts and both reviews' points built again; and 1 to 27 at the green of what the two reviews found, with the rulers, the tables, the mutants, the None-check, the suite and the size again; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 20:52:00 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. after-today-p11.out: P11, before its expectation: each result under "After" in its part A, run on v1.0.0 by this repository's pinned installation, on repositories built at run time: 54 checks, 0 not as said; P11's expectation
 
@@ -347,3 +347,145 @@ sidekiq-sensitive-url: alone ['sidekiq-sensitive-url']; with the planted line af
 rules with such an anchor: 7; run 7; each found alone by its own rule: 7; another verdict once a line follows: 1
 exit 0
 Wed Dec 23 18:53:00 -03 2026
+
+## 19. endings-review-4.out: P11, after its two reviews: the pinned gitleaks over a file that ends in a key and no value, alone and as the ruler writes it, by the ending's name; P11's report, its section on the two reviews
+
+Wed Dec 23 20:33:05 -03 2026
+a key and its operator: alone 0; as the ruler writes it 0; read: yes
+the same, and empty quotes: alone 0; as the ruler writes it 0; read: yes
+another key, a colon and empty quotes: alone 0; as the ruler writes it 0; read: yes
+a third key and a colon: alone 0; as the ruler writes it 0; read: yes
+a fourth key, its operator and a line end: alone 0; as the ruler writes it 0; read: yes
+a line with no key: alone 0; as the ruler writes it 0; read: yes
+the first, and five line ends: alone 0; as the ruler writes it 0; read: yes
+endings 7; with another finding, or not read: 0
+exit 0
+Wed Dec 23 20:33:08 -03 2026
+
+## 20. ruler-both-review-4.out: P11, after its two reviews: gitleaks' side over the planted and the clean sets by the ruler of before P11 and by the one of now, and both beside a gitleaks whose first run reads nothing; P11's report, its section on the two reviews
+
+Wed Dec 23 20:33:08 -03 2026
+the ruler of d2de05f, two runs: {'caught': 25, 'missed': 27, "not read: not a file's content": 14, 'quiet': 125}; the clean set's hits 0
+the ruler of the working tree, one run: {'caught': 25, 'missed': 27, 'not read: its file, expected quiet': 3, "not read: not a file's content": 14, 'quiet': 122}; the clean set's hits 0
+cases 191 and 191; with another verdict: 3 review-01, review-02, review-03; the heads the same: True
+the known no, a first run that reads nothing: by the old ruler {'missed': 52, "not read: not a file's content": 14, 'quiet': 125}
+the known no, by the new one {'not read: its file': 52, 'not read: its file, expected quiet': 125, "not read: not a file's content": 14}
+of these, quiet by the old ruler and, by the new one, never read: 3
+the rulers: the same verdict on every case that gitleaks reads, and the new one never calls a file it did not read a miss, nor quiet
+exit 0
+Wed Dec 23 20:33:13 -03 2026
+
+## 21. planted-tables-review-4.out: P11, after its two reviews: the planted set's tables by the changed tool, line by line against P10's record of the same set and the same kit; P11's report, its section on the two reviews; docs/how-it-was-measured.md; P11's expectation
+
+Wed Dec 23 20:33:13 -03 2026
+VS7, as expected: the kit: sha256 43d4dfc50c25ead0ca8daf4275cab1212204f36866b686876c4620c78dc2773d (src/privacy_kit/, the runner and the reader)
+RC1, as expected: kit, planted review content, without_word: 5 of 5 as expected
+RC1, as expected: kit, planted review content, with_word: 5 of 5 as expected
+GK1, as expected: gitleaks, not read where quiet was expected: its file 3
+the lines of P10's record 183; now 187; new 4, of them expected 4; gone 0; the others the same, in the same order: True; the tool's exit 0
+exit 0
+Wed Dec 23 20:37:50 -03 2026
+
+## 22. quick-mutants-review-4.out: P11, after its two reviews: the 48 mutants new or moved, by the instrument itself, each on a copy whose tests are cut to the files that they name; P11's report, its section on the two reviews
+
+Wed Dec 23 20:33:13 -03 2026
+quick: mutants 48, in 5 parts; at an assertion of its own case: 48
+exit 0
+Wed Dec 23 20:38:21 -03 2026
+
+## 23. touched-mutants-review-4.out: P11, after its two reviews: the older mutants of the files that the fixes touch, and part A's, whose file changed, the same way, but for one that runs the counts whole: a part stopped, since its copy had lost a test file that its own reads from; P11's report, its section on the two reviews
+
+Wed Dec 23 20:39:31 -03 2026
+a part stopped, exit 1, its files ['tests/test_af2_red.py', 'tests/test_corpus.py', 'tests/test_p8_corpus.py']: the kit: sha256 43d4dfc50c25ead0ca8daf4275cab1212204f36866b686876c4620c78dc2773d (src/privacy_kit/, the runner and the reader) | the suite fails unmutated: no mutant can be judged
+corpus-by-name: no verdict
+corpus-one-topic: no verdict
+corpus-any-kind: no verdict
+corpus-python-at-half: no verdict
+corpus-any-license: no verdict
+corpus-stars-any: no verdict
+corpus-any-date: no verdict
+corpus-data-topic-passes: no verdict
+corpus-data-at-tenth: no verdict
+corpus-words-pass: no verdict
+corpus-paths-pass: no verdict
+corpus-size-any: no verdict
+corpus-truncated-passes: no verdict
+corpus-band-open-below: no verdict
+corpus-band-open-above: no verdict
+corpus-links-are-files: no verdict
+corpus-past-thirty: no verdict
+corpus-three-any-size: no verdict
+corpus-no-filter: no verdict
+corpus-links-extracted: no verdict
+corpus-keeps-modes: no verdict
+corpus-other-archive-passes: no verdict
+corpus-no-unpack-cap: no verdict
+corpus-by-the-reserve: no verdict
+corpus-only-inside: no verdict
+corpus-merges-into-old: no verdict
+corpus-check-ignores-change: no verdict
+corpus-check-empty-passes: no verdict
+corpus-api-page-cap: no verdict
+measure-base-all: no verdict
+measure-unit-findings: no verdict
+measure-at-one: no verdict
+measure-path-off: no verdict
+measure-glued-in-sum: no verdict
+measure-glued-stop-off: no verdict
+measure-check-off: no verdict
+secrets-rule-dropped: no verdict
+measure-glued-at-one: no verdict
+measure-by-the-reserve: no verdict
+no-red-any-reason: no verdict
+no-red-cut-reason: no verdict
+no-red-no-reason: no verdict
+no-red-assertion-off: no verdict
+no-red-by-id: no verdict
+unread-any-failure: no verdict
+class-docs-before-tests: no verdict
+class-substring: no verdict
+quick: mutants 316, in 8 parts; at an assertion of its own case: 269
+exit 1
+Wed Dec 23 20:49:26 -03 2026
+
+## 24. touched-mutants-left-review-4.out: P11, after its two reviews: the 47 of that part, with that file; P11's report, its section on the two reviews
+
+Wed Dec 23 20:49:57 -03 2026
+quick: mutants 47, in 3 parts; at an assertion of its own case: 47
+exit 0
+Wed Dec 23 20:51:46 -03 2026
+
+## 25. none-check-review-4.out: P11, after its two reviews: the None-check over the whole suite, each test judged; P11's report, its section on the two reviews; decision 162
+
+Wed Dec 23 20:38:21 -03 2026
+functions rewritten: 457; tests run: 1724; tests still passing: 0
+exit 0
+Wed Dec 23 20:39:31 -03 2026
+
+## 26. suite-review-4.out: P11, after its two reviews: the whole suite, in five parts and the clock's tests alone; P11's report, its section on the two reviews
+
+Wed Dec 23 20:28:34 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 264.25s (0:04:24); expected 323 s of tests
+  no failure
+part 2, 273 functions: exit 0; 449 passed in 239.31s (0:03:59); expected 291 s of tests
+  no failure
+part 3, 276 functions: exit 0; 414 passed in 246.34s (0:04:06); expected 291 s of tests
+  no failure
+part 4, 275 functions: exit 0; 422 passed in 243.43s (0:04:03); expected 291 s of tests
+  no failure
+part 5, 276 functions: exit 0; 435 passed in 235.94s (0:03:55); expected 291 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 1721 deselected in 5.11s
+the longest files: test_counts.py 265 s; test_af_instrument.py 157 s; test_timing.py 157 s; test_rules.py 97 s; test_af2_instrument.py 77 s; test_tools.py 74 s; test_push.py 50 s; test_history.py 36 s
+the longest tests: test_counts_with_the_kit 264 s; test_timing_takes_a_dense_file 34 s; test_timing_times_a_hook_by_its_python 18 s; test_timing_passes_within_its_limits 18 s; test_timing_fails_past_a_limit 18 s; test_timing_runs_the_kits_rules 17 s; test_the_history_s_limit_is_a_limit 17 s; test_timing_fails_a_program_that_is_not_the_kit 17 s
+passed 1724 of the 1724 collected; the tree still: yes (3fd5ce1f0c30c83a); 270 s
+exit 0
+Wed Dec 23 20:33:05 -03 2026
+
+## 27. size-review-4.out: P11, after its two reviews: its size in decision 32's unit; P11's report, its section on the two reviews
+
+Wed Dec 23 20:52:00 -03 2026
+evaluation 57; tests 855; the root 19; tools 624
+P11's size since d2de05f: 1,555 lines added outside docs/, 142 deleted, in 37 files; estimate 1,100 to 1,615, ceiling 2,423: within its ceiling
+exit 0
+Wed Dec 23 20:52:00 -03 2026

@@ -60,7 +60,7 @@ Outside this table are the near misses that must block too: gitleaks read 7 of t
 
 With so few cases a row, a difference of one or two cases may be chance. For tokens outside the kit's six vendors' formats, which the kit does not catch, a general scanner such as gitleaks belongs beside it.
 
-One limit is the ruler's. gitleaks ran twice over these cases: once for its findings, and once more with a line planted in each file, to see that it reads that file. A file that only the first run had failed to read would count here as its miss, with nothing to tell the two apart. Since P11 one run gives both, and by it the planted set's table came out the same, line by line, but for its review cases, now judged too ([P11's outputs](method/P11/notes-outputs.txt), 9 and 10); the reserve did not run again, so its numbers stay judged by the two runs.
+One limit is the ruler's. gitleaks ran twice over these cases: once for its findings, and once more with a line planted in each file, to see that it reads that file. A file that only the first run had failed to read would count here as its miss, with nothing to tell the two apart. Since P11 one run gives both, and by it the planted set's table came out the same, line by line, but for its review cases, now judged too, and the three of them that gitleaks never read, binary files that it skips, now said ([P11's outputs](method/P11/notes-outputs.txt), 9, 10 and 21); the reserve did not run again, so its numbers stay judged by the two runs.
 
 ## The planted set
 
