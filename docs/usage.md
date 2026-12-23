@@ -31,7 +31,13 @@ Past a thousand commits, run `git fetch` before the first push of a new branch o
 
 ## The private terms list
 
-Write the words that only you know to be private, such as a client's name or a project's code name, one term a line, in `~/.config/privacy-kit/private-terms.txt`, outside every repository:
+Write the words that only you know to be private, such as a client's name or a project's code name, one term a line, in `~/.config/privacy-kit/private-terms.txt`, outside every repository. Nothing makes its folder for you:
+
+```sh
+mkdir -p ~/.config/privacy-kit
+```
+
+Then, in that file:
 
 ```
 # a line that starts so is a comment
@@ -39,7 +45,7 @@ Blue Heron
 word:Iris
 ```
 
-A term is found wherever it stands, inside a longer word too, ignoring case and accents; `word:` before it asks for the whole word, so `word:Iris` leaves `Irish` alone. What holds one stops as `private_term`; the kit never prints the term, and no exception lets it through.
+A term is found wherever it stands as you wrote it, inside a longer word too, ignoring case and accents: `Blue Heron` finds neither `blue-heron` nor `BlueHeron`, which ask for a line each. `word:` before a term asks for the whole word, so `word:Iris` leaves `Irish` alone. A hit stops the commit or the push as `private_term`. The kit never prints the term it found, and no exception lifts one; but a file let through whole passes unread, its terms too.
 
 With no list, each run says so and goes on. To stop instead, stage `.privacy-kit/config.toml` with one line, `private_terms = "required"`: a run that finds no list then ends in review, exit 3. An empty list ends there always. A CI has no list, so its command is `kit --no-private-terms repository`.
 
@@ -47,24 +53,46 @@ The private terms cost in proportion to their list: with 500 terms, a run over o
 
 ## Beside a hook you already have
 
-`kit install` writes none of its three hooks where one of their names is taken or a `core.hooksPath` is set. What to do then depends on the old hook:
-
-- **You no longer need it:** move it away, or `git config --unset core.hooksPath`, and run `kit install` again.
-- **It is yours:** move it away, run `kit install`, put it back in the place of the kit's, and add to it the kit's line, below.
-- **The pre-commit framework wrote it:** move it away, run `kit install`, then `pre-commit install`, which keeps the kit's, as `pre-commit.legacy`, and runs both. A line added to its own hook never runs.
-- **A tool set `core.hooksPath`:** add the three lines to that tool's own hooks; with husky 9, `.husky/pre-commit`, `.husky/commit-msg` and `.husky/pre-push`.
-
-The lines are those the kit's own hooks run:
+`kit install` writes none of its three hooks where one of their names is taken or a `core.hooksPath` is set. If you no longer need the old hook, move it away and run `kit install` again. To keep it, run this in the repository: under each of the three names it writes a small file that runs yours first, kept beside it as `<name>.mine`, and then the kit. It takes a hook in any language, the pre-commit framework's, and those of a `core.hooksPath` of your own; it writes over nothing.
 
 ```sh
-~/.privacy-kit/bin/python -I -m privacy_kit hook pre-commit -- "$@"          # in pre-commit, last
-~/.privacy-kit/bin/python -I -m privacy_kit hook commit-msg -- "$@"          # in commit-msg, last
-~/.privacy-kit/bin/python -I -m privacy_kit hook pre-push -- "$@" || exit 1  # in pre-push, first
+(
+  cd "$(git rev-parse --show-toplevel)" && cd "$(git rev-parse --git-path hooks)" && set -C &&
+  for name in pre-commit commit-msg pre-push; do
+    [ ! -e "$name" ] || mv -n "$name" "$name.mine"
+    cat > "$name" <<'EOF' && chmod +x "$name"
+#!/bin/sh
+# The privacy kit's hook beside yours: yours first, kept as this file's name and .mine, then the kit's.
+input=$(cat)
+hand() { [ -z "$input" ] || printf '%s\n' "$input"; }
+if [ -x "$0.mine" ]; then hand | "$0.mine" "$@" || exit 1; fi
+hand | ~/.privacy-kit/bin/python -I -m privacy_kit hook "$(basename "$0")" -- "$@"
+EOF
+  done
+)
 ```
 
-The first two go last, after whatever changes the staged files or the message, so that the kit reads what will be committed. The third goes first, since Git gives `pre-push` the list of what it sends only once, on the standard input: after another reader, the kit finds an empty list and passes. If your hook reads that list too, keep it, `refs=$(cat)`, and hand it to each reader, `printf '%s\n' "$refs" |` before the kit's line and before yours.
+husky 9 keeps its hooks in `.husky/`; there, add the kit's line to each instead, at the top of the repository:
 
-`kit status` knows only the hooks that `kit install` wrote, so try yours: a commit of an empty `.env` must stop, and in `git push --dry-run` the kit's last line must count the commits you would send.
+```sh
+for name in pre-commit commit-msg pre-push; do
+  printf '\n~/.privacy-kit/bin/python -I -m privacy_kit hook %s -- "$@"\n' "$name" >> ".husky/$name"
+done
+```
+
+If your `.husky/pre-push` reads what Git hands it, keep that first, `refs=$(cat)`, and hand it to both, with `printf '%s\n' "$refs" |` before your command and before the kit's.
+
+Two limits. A `core.hooksPath` set for the whole machine then runs the kit in every repository, and one with no `.privacy-kit/identities` stops at every commit. And hooks that the repository holds, as husky's, go with it: whoever clones it without the kit at `~/.privacy-kit` cannot commit.
+
+`kit status` knows only the hooks that `kit install` wrote, so try yours. The first two of these must stop, at `author: identity` and at `trailer:3: identity`; the third sends nothing, and the kit's last line there must not end in `0 names`, which says that what leaves never reached it:
+
+```sh
+git -c user.name=Nobody -c user.email=nobody@example.com commit --allow-empty -m "try the kit"
+git commit --allow-empty -m "try the kit" -m "Co-authored-by: Nobody <nobody@example.com>"
+git push --dry-run origin HEAD:refs/heads/try-the-kit
+```
+
+If one of the first two makes a commit, that hook did not run; `git reset --soft HEAD~1` takes the commit back.
 
 ## What it blocks
 
@@ -82,19 +110,33 @@ A file too big, binary or too slow to search gets through by [a whole-file excep
 
 ## Taking the kit out
 
-The hooks go first: once the kit's folder is gone, a hook left behind stops every commit. In each repository where `kit status` says that the three are the kit's:
+The hooks go first: once the kit's folder is gone, a hook left behind stops every commit. If husky's files or your CI call the kit, take its line out of them. Then, at the top of each repository, this deletes the hooks that are the kit's, and no other, puts back those kept as `.mine`, and takes the kit's lists out in a commit of their own:
 
 ```sh
-rm .git/hooks/pre-commit .git/hooks/commit-msg .git/hooks/pre-push
+(
+  cd "$(git rev-parse --git-path hooks)" &&
+  for name in pre-commit commit-msg pre-push; do
+    if grep -qs "^# The privacy kit's" "$name"; then
+      rm "$name"
+      [ ! -e "$name.mine" ] || mv "$name.mine" "$name"
+    fi
+  done
+)
 git rm -r .privacy-kit
-git commit -m "The privacy kit out"
+git commit -m "The privacy kit out" -- .privacy-kit
 ```
 
-If a hook of yours or your CI calls the kit, take that line out too. When no repository uses the kit any more, delete its folder and, if you no longer want it, your private terms list:
+When no repository uses the kit any more, delete its folder. The `privacy-kit` folder you cloned served only to install it:
 
 ```sh
 rm -r ~/.privacy-kit
-rm -r ~/.config/privacy-kit
 ```
 
-The history keeps what it holds of `.privacy-kit/`, the identities list among it. The `privacy-kit` folder you cloned served only to install the kit.
+Your private terms list is in no repository, so delete it only if you no longer want it; `rmdir` refuses a folder that holds anything else:
+
+```sh
+rm ~/.config/privacy-kit/private-terms.txt
+rmdir ~/.config/privacy-kit
+```
+
+The history keeps what it holds of `.privacy-kit/`, the identities list among it.

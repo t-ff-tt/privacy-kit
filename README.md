@@ -93,7 +93,7 @@ The shapes at the top, in contents, paths, messages, tags and branch names; and 
 - A commit and a push both made with `--no-verify`.
 - Windows: no test runs there.
 
-[The <!-- n: limits -->49<!-- /n --> known limits](docs/not-caught.md).
+[The <!-- n: limits -->50<!-- /n --> known limits](docs/not-caught.md).
 
 ## Known false alarms
 

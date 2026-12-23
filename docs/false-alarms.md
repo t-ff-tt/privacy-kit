@@ -1,6 +1,6 @@
 # The known false alarms
 
-*The one list of the kit's known false alarms (decisions 81, 134, 154, 155 and 157 to 159). Each item gives the shape, its rate, what the measures do not cover and the way out as a ready command; each rate stands between two marks that `tools/readme.py` fills from a recorded output, and the suite checks it. Each way out was run on v1.0.0 ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 13, 22, 38 and 73).*
+*The one list of the kit's known false alarms (decisions 81, 134, 154, 155 and 157 to 159). Each item gives the shape, its rate, what the measures do not cover and the way out as a ready command; each rate stands between two marks that `tools/readme.py` fills from a recorded output, and the suite checks it. Each way out was run on v1.0.0 ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 13, 22, 38 and 82).*
 
 An exception is one entry of `.privacy-kit/exceptions.json`, a list, staged as any file is:
 
@@ -10,14 +10,14 @@ An exception is one entry of `.privacy-kit/exceptions.json`, a list, staged as a
 ]
 ```
 
-The excerpt is what the rule takes, never the whole line, and the kit does not print it: a password without its quotes; the password alone of a URL; a token, an address or a number, as written; a home folder's path, up to its user's name; a private key's block, whole. An exception holds for a file's path and its content alone: in a message, a tag or a branch's name, the way out is to change the text ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 36 and 37).
+The excerpt is what the rule takes, never the whole line, and the kit does not print it: a password without its quotes; the password alone of a URL; a token, an address or a number, as written; a home folder's path, up to its user's name; a private key's block, whole. An exception holds for a file's path and its content alone: in a message, a tag or a branch's name, the way out is to change the text ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 36 and 37). The commands below use `shasum`, which macOS has; on a Linux without it, `sha256sum` takes the place of `shasum -a 256` and prints the same digits.
 
 ## A whole file
 
-A file the kit cannot read stops in review: a binary, such as an image; one over 1 MiB; one whose search takes more than 2 s. The kit names it, as `logo.png: review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json`. That exception has the type `review`, and its sha256 is the staged file's own:
+A file the kit cannot read stops in review: a binary, such as an image; one over 1 MiB; one whose search takes more than 2 s. The kit names it, as `logo.png: review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json`. That exception has the type `review`, and its sha256 is the staged file's own, by the path as the kit prints it:
 
 ```sh
-git cat-file blob :logo.png | shasum -a 256
+git cat-file blob ":logo.png" | shasum -a 256
 ```
 
 ```json
@@ -26,7 +26,7 @@ git cat-file blob :logo.png | shasum -a 256
 ]
 ```
 
-Stage the list and commit again. The file then passes unread, so look at it yourself first. A new version of the file asks for one entry more, and the old one stays, since the history still holds the old version.
+If Git prints an error, the digits after it are not the file's. Stage the list and commit again. The file then passes unread, so look at it yourself first. A new version of the file asks for one entry more, and the old one stays, since the history still holds the old version.
 
 ## The shapes
 

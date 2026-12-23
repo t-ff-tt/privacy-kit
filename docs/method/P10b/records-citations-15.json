@@ -1,0 +1,34 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1922,
+   "excerpt": "every part: 5, each in its own throwaway home; steps 105; not as said 0; parts that failed 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1848,
+   "excerpt": "ok: with the page's list: the term as code may write it, blue-heron: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1841,
+   "excerpt": "ok: S-05: sha256sum in the place of shasum -a 256: the same digits: True"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1937,
+   "excerpt": "lines with text 285; with no destination 0;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1944,
+   "excerpt": "README.md: 1,300 visible words"
+  }
+ ]
+}
