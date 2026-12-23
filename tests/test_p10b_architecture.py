@@ -56,6 +56,12 @@ def test_this_repository_s_drawing(tmp_path):  # AR1
                 True, True, True, True, True, 6)
 
 
+def test_the_last_box_stands_under_the_lanes():  # AR8 (decision 159): GitHub's own buttons cover the drawing's bottom right corner
+    lines = drawn(ROOT).split("```")[1].splitlines()
+    inside = [line for line in lines if line.startswith("    ")]  # what a lane holds
+    assert (any('out["' in line for line in inside), lines[-1].startswith('  C -->|"what is left"| out["Prints the place')) == (False, True)
+
+
 def test_a_module_with_no_row_is_named(copy):  # AR2
     root = copy("tools/ci.sh", "kit --version\n", "kit --version\n")
     (root / "src" / "privacy_kit" / "extra.py").write_text("X = 1\n")
