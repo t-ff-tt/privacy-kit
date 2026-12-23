@@ -1,6 +1,6 @@
 # P10b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; and 1 to 41 at the corrections those returns asked for, with the move's proof and its rehearsal once more and the visible words; and 1 to 51 at the report's completion, with the drawing's parse, the acceptance on 06ace51, the counts and the cost; and 1 to 53 right after, with the move's proof and its rehearsal on the report's own tree; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 06:23:55 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; and 1 to 41 at the corrections those returns asked for, with the move's proof and its rehearsal once more and the visible words; and 1 to 51 at the report's completion, with the drawing's parse, the acceptance on 06ace51, the counts and the cost; and 1 to 53 right after, with the move's proof and its rehearsal on the report's own tree; and 1 to 62 after P10b's push, with its checks, its dry run, the push, its CI, the refs and the logs' scan; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 11:08:08 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-guide-rehearsal-p10b.out: P10b's first session's opening: the session checks' one changed line, the guide's, now compared with the revision AGENTS.md cites, on a known yes and a known no; STATUS
 
@@ -1138,3 +1138,138 @@ ok: no: a page that is gone: exit 1, expected 1
 rehearsal: 8 rounds, wrong 0
 exit 0
 Wed Dec 23 06:23:44 -03 2026
+
+## 54. publication-checks-close-p10b-2.out: P10b, before its push, on its last commit f7f8a8d: the whole history in a throwaway clone, by the kit's whole-repository mode with the owner's terms, by it with one invented term, and by gitleaks: each finds what was planted and nothing else; P10b's report
+
+Wed Dec 23 06:24:20 -03 2026
+the clone: HEAD f7f8a8d7f9a5, the source's f7f8a8d7f9a5; its branches 1 and tags 1, each equal to the source's: yes
+planted: a branch of 2 commits, the token's file in the history alone; an annotated tag; the rehearsal's unplanted token: no
+(1, the owner's terms) the kit's exit 1; its summary: kit: blocked: 1 finding
+(1, the owner's terms) the terms off: no; planted found: the token 1; other finding or review lines: 0
+(1, the owner's terms) HOLDS
+(2, a fabricated list of one invented term) the kit's exit 1; its summary: kit: blocked: 2 findings
+(2, a fabricated list of one invented term) the terms off: no; planted found: the token 1, the term 1; other finding or review lines: 0
+(2, a fabricated list of one invented term) HOLDS
+(3, gitleaks ba52fb1b..., its default configuration; a .gitleaks.toml at the clone's root: no) its exit 1; findings 1; the planted token 1; others 0
+(3) HOLDS
+the checks before publishing: every one holds
+exit 0
+Wed Dec 23 06:25:29 -03 2026
+
+## 55. dry-run-close-p10b.out: P10b, the dry run of its push by push_close.sh of decision 97's sha256, through the kit's own pre-push: 13 commits, 137 files, clean; P10b's report
+
+Wed Dec 23 06:25:43 -03 2026
+kit: clean: 13 commits, 137 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   2869e26..f7f8a8d  main -> main
+dry-run exit 0
+Wed Dec 23 06:25:51 -03 2026
+
+## 56. suite-close-p10b-2.out: P10b, the whole suite on f7f8a8d, in five parts and the clock's tests alone: 1,617 of 1,617, the tree still; P10b's report
+
+Wed Dec 23 06:25:43 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 351.09s (0:05:51); expected 455 s of tests
+  no failure
+part 2, 255 functions: exit 0; 397 passed in 287.19s (0:04:47); expected 342 s of tests
+  no failure
+part 3, 257 functions: exit 0; 394 passed in 293.48s (0:04:53); expected 342 s of tests
+  no failure
+part 4, 259 functions: exit 0; 454 passed in 285.64s (0:04:45); expected 342 s of tests
+  no failure
+part 5, 258 functions: exit 0; 368 passed in 290.15s (0:04:50); expected 342 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 1614 deselected in 4.94s
+the longest files: test_counts.py 352 s; test_timing.py 217 s; test_af_instrument.py 187 s; test_rules.py 142 s; test_af2_instrument.py 79 s; test_push.py 71 s; test_install.py 45 s; test_history.py 45 s
+the longest tests: test_counts_with_the_kit 350 s; test_timing_takes_a_dense_file 47 s; test_timing_times_a_hook_by_its_python 25 s; test_timing_passes_within_its_limits 25 s; test_timing_runs_the_kits_rules 24 s; test_timing_fails_a_hook_that_fails 24 s; test_timing_fails_a_program_that_is_not_the_kit 24 s; test_timing_fails_past_a_limit 24 s
+passed 1617 of the 1617 collected; the tree still: yes (3048aef2156c8dc6); 357 s
+exit 0
+Wed Dec 23 06:31:40 -03 2026
+
+## 57. no-red-close-p10b-2.out: P10b, on f7f8a8d: the tests new or changed since 8f7a2fd with no red, 2, each with a mutant that dies at its own assertion; P10b's report
+
+Wed Dec 23 06:25:43 -03 2026
+readme-prints-source: at an assertion of its own case
+numbers-version-refused: at an assertion of its own case
+mutants: 2; each at an assertion of its own case: 2
+no_red: 39 tests new or changed since the base; with no red: 2; with no mutant: 0
+exit 0
+Wed Dec 23 06:43:41 -03 2026
+
+## 58. push-f7f8a8d.out: P10b's push, with the owner's ok, by the same script: 2869e26..f7f8a8d, exit 0; P10b's report; STATUS
+
+Wed Dec 23 10:44:39 -03 2026
+kit: clean: 13 commits, 137 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   2869e26..f7f8a8d  main -> main
+push exit 0
+Wed Dec 23 10:44:45 -03 2026
+
+## 59. ci-f7f8a8d.out: P10b's push, its CI: the run of f7f8a8d on main, completed, success; the four jobs, 7 of 7 steps each; P10b's report; STATUS
+
+Wed Dec 23 11:06:12 -03 2026
+the run of f7f8a8d7f9a584b117bf8dd58269f6ecf580f410 on main, by gh run view --json (no run id): push, completed, success
+job tests (ubuntu-latest, 3.13): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+job tests (macos-latest, 3.13): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+job tests (macos-latest, 3.15): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+job tests (ubuntu-latest, 3.15): success; steps 7 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): success
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+
+## 60. ls-remote-refs-f7f8a8d.out: P10b, after its push: the remote's refs, the four expected, the tag unmoved; P10b's report; STATUS
+
+Wed Dec 23 10:44:52 -03 2026
+the ls-remote text: git ls-remote origin, exit 0
+  HEAD: f7f8a8d7f9a5 (as expected)
+  refs/heads/main: f7f8a8d7f9a5 (as expected)
+  refs/tags/v1.0.0: 20104ea70376 (as expected)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as expected)
+the pushed commit f7f8a8d7f9a5; the remote's refs 4; expected 4; problems 0
+exit 0
+Wed Dec 23 10:44:52 -03 2026
+
+## 61. logs-scan-p10b.out: P10b, after its push: the logs of the 36 runs scanned, by decision 148: clean but for the classes it accepts, both planted lines as expected; P10b's report; STATUS
+
+Wed Dec 23 11:06:17 -03 2026
+runs 36; attempts scanned 36; logs 36 and the two planted; 2,985,312 bytes; the identities list's addresses: 2
+the kit's scan exit 1; findings by class: {'the address': 326, "the runner's home": 0, "the identities list's print": 258, 'the planted value': 1, 'the planted stranger, outside the class': 1, 'other': 0}; other findings by type: {}
+the kit's summary: kit: blocked: 536 findings
+the scan: clean but for the classes decision 148 accepts, both planted ones as expected
+exit 0
+Wed Dec 23 11:07:14 -03 2026
+
+## 62. runs-vs-scanned-p10b.out: P10b, after its push: the runs the API lists against the scanned, 36 and 36, the same; P10b's report; STATUS
+
+Wed Dec 23 11:07:23 -03 2026
+gh auth status exit 0
+the scanned list: sha256 7a94269a2b19...; runs 36, attempts 36
+the API now: runs 36, attempts 36; not completed 0
+listed and not scanned: 0; scanned and not listed: 0
+the runs counted against the scanned: the same
+exit 0
+Wed Dec 23 11:07:25 -03 2026
