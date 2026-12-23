@@ -7,7 +7,7 @@
 **The README says only what v1.0.0 does and what a record holds, and says on its first screen what passes with no alarm; it has 1,300 visible words, where it had 5,636, and every line that left it is on the page it links.**
 
 - **What passes in silence, said:** 52 forms, each group beside a control that blocks, run on v1.0.0 before a line was written (9), and four more that the owner's second audit found, run again (17, 18 and 21). The list of limits goes from 33 items to 49, its line on a PDF corrected at the source, and stands under five headings, the passwords first; the known false alarms, from 2 to 7, each with its rate or its bound and a way out that was run (13, 19, 22 and 38).
-- **Nothing lost in the move:** of the earlier README's 285 lines with text, 0 not found, whole, on the page the expectation gives each, and in order but in the list of limits (39), by a script that shares no code with the one that moved them and that fails on seven kinds of planted loss (40).
+- **Nothing lost in the move:** of the earlier README's 285 lines with text, 0 not found, whole, on the page the expectation gives each, and in order but in the list of limits (39, and 52 with the two agents' records joined), by a script that shares no code with the one that moved them and that fails on seven kinds of planted loss (53).
 - **No number typed:** 19 generated blocks and 29 marked numbers over 5 pages (50), each computed from its record and compared by the suite; a digit typed in the README's prose, a decimal too, or a decision that does not exist, is refused with its line's number, and a page's number left unmarked by its name.
 - **The architecture, drawn from the source:** the hooks, their modes, the rules' count, the time limit, the exit codes and the pieces, read by the syntax tree; a module or an exit code with no words, or words for one that is gone, is refused. Mermaid's own parser takes the drawing and refuses two broken copies of it (42); it was looked at in a browser, light and dark. How GitHub shows it is to be validated after the push.
 - **The install pastes:** the 13 commands of the README ran from this checkout in a throwaway home, each exit 0, a planted token refused, `kit status` 0 (43).
@@ -17,7 +17,7 @@
 
 | What the expectation asks | What came out |
 |---|---|
-| each line of the README of `a7abc7c` in its page | 285 of 285: 274 there, 19 of them changed by the exceptions it lists; 6 of a list's heading or marks, now its page's title; 5 rewritten as decision 156 says (39) |
+| each line of the README of `a7abc7c` in its page | 285 of 285: 274 there, 19 of them changed by the exceptions it lists; 6 of a list's heading or marks, now its page's title; 5 rewritten as decision 156 says (52) |
 | the forms, each as said | 77 of 77 forms and controls (9); the ways out, 8 of 8, 3 of 3 and 3 of 3, and a partial clone's step (13, 22 and 38) |
 | the visible words | 1,199 at the first green (16), 1,267 after the audit's corrections (25), 1,270 at the two agents' launch (35), 1,300 after their returns (41), the most the owner's rule allows |
 | the red, by reason | 33, then SB1, then 5, then RD1, then 7: each an `AssertionError` ([red.txt](red.txt), 1 to 5) |

@@ -1,6 +1,6 @@
 # P10b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; and 1 to 41 at the corrections those returns asked for, with the move's proof and its rehearsal once more and the visible words; and 1 to 51 at the report's completion, with the drawing's parse, the acceptance on 06ace51, the counts and the cost; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 06:22:34 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P10b's first session's opening, with the start's checks; and 1 to 12 at P10b's expectation, with the forms that pass and those stopped by mistake, the contents earlier decisions send to the README, its visible words and the size by piece; and 1 to 16 at P10b's green, with the ways out of the shapes stopped by mistake, the proof of the moved lines with its rehearsal, and the visible words; and 1 to 22 at the amendment after the owner's second audit, with its findings run again, the ids of 12 to 14 digits and the whole commit, the sets' breadth, the glued assignments and the longer ids' way out; and 1 to 25 at the corrections, with the move's proof and its rehearsal again and the visible words; and 1 to 34 at the report, with the drawing's parse, the acceptance on 1ca5093 and the cost; and 1 to 38 at the amendment after its checker's and its first-time reader's returns, with their findings run again on v1.0.0; and 1 to 41 at the corrections those returns asked for, with the move's proof and its rehearsal once more and the visible words; and 1 to 51 at the report's completion, with the drawing's parse, the acceptance on 06ace51, the counts and the cost; and 1 to 53 right after, with the move's proof and its rehearsal on the report's own tree; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 06:23:55 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-guide-rehearsal-p10b.out: P10b's first session's opening: the session checks' one changed line, the guide's, now compared with the revision AGENTS.md cites, on a known yes and a known no; STATUS
 
@@ -1108,3 +1108,33 @@ the first-time reader: claude-fable-5-2; 618,187 tokens in 10 messages, of them 
 in all: 274,161,963 tokens; 127.22 dollars (list prices)
 exit 0
 Wed Dec 23 06:22:24 -03 2026
+
+## 52. moved-check-p10b-5.out: P10b, the proof of the move on the report's tree, with the two agents' records joined: the 285 lines with text of the README of a7abc7c, 0 not found, 19 changed by the expectation's exceptions, the last line of the block `rounds` compared by its block's name, since its counts grew; P10b's expectation and report
+
+Wed Dec 23 06:23:44 -03 2026
+README.md: 28 lines
+docs/how-it-was-measured.md: 107 lines
+docs/usage.md: 13 lines
+docs/not-caught.md: 34 lines
+docs/false-alarms.md: 2 lines
+docs/ARCHITECTURE.md: 8 lines
+docs/STATUS.md: 1 lines
+docs/how-it-was-made.md: 81 lines
+lines with text 285; with no destination 0; rewritten 5; a list's heading or marks, now its page's title 6; changed by the exceptions 19; not found 0
+exit 0
+Wed Dec 23 06:23:44 -03 2026
+
+## 53. moved-rehearsal-p10b-6.out: P10b, that proof's rehearsal once more: 8 rounds, 0 wrong; P10b's report
+
+Wed Dec 23 06:23:44 -03 2026
+ok: yes: the pages as they are: exit 0, expected 0
+ok: no: a limit deleted: exit 1, expected 1
+ok: no: a word changed: exit 1, expected 1
+ok: no: two lines swapped: exit 1, expected 1
+ok: no: an address to another file: exit 1, expected 1
+ok: no: a line the audit corrects, left as it was: exit 1, expected 1
+ok: no: a limit gone and another written twice, the count the same: exit 1, expected 1
+ok: no: a page that is gone: exit 1, expected 1
+rehearsal: 8 rounds, wrong 0
+exit 0
+Wed Dec 23 06:23:44 -03 2026

@@ -1,0 +1,16 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1123,
+   "excerpt": "lines with text 285; with no destination 0; rewritten 5; a list's heading or marks, now its page's title 6; changed by the exceptions 19; not found 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 1138,
+   "excerpt": "rehearsal: 8 rounds, wrong 0"
+  }
+ ]
+}
