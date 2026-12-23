@@ -1,0 +1,58 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2256,
+   "excerpt": "every part: 6, each in its own throwaway home; steps 139; not as said 0; parts that failed 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2178,
+   "excerpt": "ok: the page's block run a second time: the files that it changed, in the whole folder of hooks: []"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2224,
+   "excerpt": "ok: the page's block again after that install: the files that it changed: []"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2230,
+   "excerpt": "the same after the framework's install again: (['pre-commit.legacy'], ('nobody', 1), ['pre-commit.legacy', 'pre-commit.legacy.mine'], ('nobody', 1), ['pre-commit.legacy.mine'], ('nobody', 1))"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2229,
+   "excerpt": "the hook's runs after it: (1, 'the kit', 'nobody', 0)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2233,
+   "excerpt": "who stops a token: the page says that husky's leaves the kit out: nobody"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2225,
+   "excerpt": "ok: the block that takes the kit out, after that: the files that call the kit: []"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2208,
+   "excerpt": "ok: the page's loop for husky run a second time: the files that it changed: []"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 2194,
+   "excerpt": "the block by dash, Debian's sh, and twice, its hooks run by dash too: the exits, the files: ([0, 0], ['commit-msg', 'pre-commit', 'pre-commit.mine', 'pre-push'])"
+  }
+ ]
+}

@@ -53,12 +53,14 @@ The private terms cost in proportion to their list: with 500 terms, a run over o
 
 ## Beside a hook you already have
 
-`kit install` writes none of its three hooks where one of their names is taken or a `core.hooksPath` is set. If you no longer need the old hook, move it away and run `kit install` again. To keep it, run this in the repository: under each of the three names it writes a small file that runs yours first, kept beside it as `<name>.mine`, and then the kit. It takes a hook in any language, the pre-commit framework's, and those of a `core.hooksPath` of your own; it writes over nothing.
+`kit install` writes none of its three hooks where one of their names is taken or a `core.hooksPath` is set. If you no longer need the old hook, move it away and run `kit install` again. To keep it, run this in the repository: under each of the three names it writes a small file that runs yours first, kept beside it as `<name>.mine`, and then the kit. It takes a hook in any language, the pre-commit framework's, and those of a `core.hooksPath` of your own; it writes over nothing, and a second run changes nothing. A hook of yours that the framework keeps as `.legacy` is copied to `.legacy.mine`, because the framework's next install writes over it.
 
 ```sh
 (
   cd "$(git rev-parse --show-toplevel)" && cd "$(git rev-parse --git-path hooks)" && set -C &&
   for name in pre-commit commit-msg pre-push; do
+    if grep -qs "^# The privacy kit's" "$name" "$name.legacy"; then continue; fi
+    [ ! -e "$name.legacy" ] || cp -pn "$name.legacy" "$name.legacy.mine"
     [ ! -e "$name" ] || mv -n "$name" "$name.mine"
     cat > "$name" <<'EOF' && chmod +x "$name"
 #!/bin/sh
@@ -66,7 +68,7 @@ The private terms cost in proportion to their list: with 500 terms, a run over o
 input=$(cat)
 hand() { [ -z "$input" ] || printf '%s\n' "$input"; }
 if [ -x "$0.mine" ]; then hand | "$0.mine" "$@" || exit 1; fi
-hand | ~/.privacy-kit/bin/python -I -m privacy_kit hook "$(basename "$0")" -- "$@"
+hand | ~/.privacy-kit/bin/python -I -m privacy_kit hook "$(basename "$0" | cut -d. -f1)" -- "$@"
 EOF
   done
 )
@@ -76,13 +78,14 @@ husky 9 keeps its hooks in `.husky/`; there, add the kit's line to each instead,
 
 ```sh
 for name in pre-commit commit-msg pre-push; do
-  printf '\n~/.privacy-kit/bin/python -I -m privacy_kit hook %s -- "$@"\n' "$name" >> ".husky/$name"
+  grep -qs "privacy_kit hook" ".husky/$name" ||
+    printf '\n~/.privacy-kit/bin/python -I -m privacy_kit hook %s -- "$@"\n' "$name" >> ".husky/$name"
 done
 ```
 
 If your `.husky/pre-push` reads what Git hands it, keep that first, `refs=$(cat)`, and hand it to both, with `printf '%s\n' "$refs" |` before your command and before the kit's.
 
-Two limits. A `core.hooksPath` set for the whole machine then runs the kit in every repository, and one with no `.privacy-kit/identities` stops at every commit. And hooks that the repository holds, as husky's, go with it: whoever clones it without the kit at `~/.privacy-kit` cannot commit.
+Three limits. A `core.hooksPath` set for the whole machine then runs the kit in every repository, and one with no `.privacy-kit/identities` stops at every commit. Hooks that the repository holds, as husky's, go with it: whoever clones it without the kit at `~/.privacy-kit` cannot commit. And a tool you add later may leave hooks out: husky leaves out the kit until its line is in husky's files, and the pre-commit framework leaves out a hook of yours kept as `.mine`.
 
 `kit status` knows only the hooks that `kit install` wrote, so try yours. The first two of these must stop, at `author: identity` and at `trailer:3: identity`; the third sends nothing, and the kit's last line there must not end in `0 names`, which says that what leaves never reached it:
 
@@ -110,12 +113,12 @@ A file too big, binary or too slow to search gets through by [a whole-file excep
 
 ## Taking the kit out
 
-The hooks go first: once the kit's folder is gone, a hook left behind stops every commit. If husky's files or your CI call the kit, take its line out of them. Then, at the top of each repository, this deletes the hooks that are the kit's, and no other, puts back those kept as `.mine`, and takes the kit's lists out in a commit of their own:
+The hooks go first: once the kit's folder is gone, a hook left behind stops every commit. If husky's files or your CI call the kit, take its line out of them. Then, at the top of each repository, this deletes the kit's hooks, those that the pre-commit framework renamed `.legacy` too, and no other; puts back those kept as `.mine`; and takes the kit's lists out in a commit of their own:
 
 ```sh
 (
   cd "$(git rev-parse --git-path hooks)" &&
-  for name in pre-commit commit-msg pre-push; do
+  for name in pre-commit commit-msg pre-push pre-commit.legacy commit-msg.legacy pre-push.legacy; do
     if grep -qs "^# The privacy kit's" "$name"; then
       rm "$name"
       [ ! -e "$name.mine" ] || mv "$name.mine" "$name"
