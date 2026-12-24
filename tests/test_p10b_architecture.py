@@ -50,7 +50,7 @@ def copy(tmp_path):
 def test_this_repository_s_drawing(tmp_path):  # AR1
     text = drawn(ROOT)
     hooks = [text.find(f'"{name}<br/>') for name in ("pre-commit", "commit-msg", "pre-push")]
-    assert (sorted(hooks) == hooks and -1 not in hooks, "with 12 rules" in text, "passes 2 s" in text,
+    assert (sorted(hooks) == hooks and -1 not in hooks, "with 13 rules" in text, "passes 2 s" in text,
             "0 clean: goes on" in text and "1 blocked, 2 usage error, 3 review," in text and "4 configuration error: stops" in text,
             "Two more lists a person writes:<br/>who may commit; and, in files alone," in text, text.count("\n| `")) == (
                 True, True, True, True, True, 6)

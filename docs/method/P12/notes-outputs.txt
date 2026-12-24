@@ -1,6 +1,6 @@
 # P12's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 15:53:42 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; section 35 at Meta's id; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 15:54:38 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p12.out: P12's opening: the session's checks, with the pinned commit and the freeze file's sha256; STATUS
 
@@ -1023,3 +1023,19 @@ stopped by both, another excerpt: 88 texts, 88 kinds
      88  [11 firsts: $USER &#64;  %2Bjoana &#64;  2F &#64;  JOANA &#64;  j &#64;  joana%2Bloja &#64;  joana+loja &#64;  joana.dias &#64;  joana_dias &#64;  logo &#64;  n &#64;]  WITH  loja.com.br  2x.com.br  pytest.fixture  tty1.service  1.2.3.tgz  loja.com.br.png  Loja.COM.BR  minha-loja.com.br
 exit 0
 Thu Dec 24 15:53:25 -03 2026
+
+## 35. lines-i-p12.out: P12, what each line of the two public lists on Meta's id says, run by the kit of v1.0.0 and by the new rules; docs/not-caught.md, docs/false-alarms.md, the report
+
+Thu Dec 24 15:54:35 -03 2026
+not-caught, fixed: Meta's id: v1.0.0 clean; main meta_user_id
+not-caught, fixed: its parent's: v1.0.0 clean; main meta_user_id
+not-caught: one with letters: v1.0.0 clean; main clean
+not-caught: one of 14 digits: v1.0.0 clean; main clean
+not-caught: one glued to _: v1.0.0 clean; main clean
+not-caught: one glued to a letter: v1.0.0 clean; main clean
+false-alarms: a date with its milliseconds, from v1.1.0: v1.0.0 clean; main meta_user_id; with the way out, v1.0.0 clean, main clean
+false-alarms: a clock in microseconds, from v1.1.0: v1.0.0 clean; main meta_user_id; with the way out, v1.0.0 clean, main clean
+false-alarms: an invoice's key, from v1.1.0: v1.0.0 clean; main meta_user_id; with the way out, v1.0.0 clean, main clean
+claims not as written: 0
+exit 0
+Thu Dec 24 15:54:38 -03 2026

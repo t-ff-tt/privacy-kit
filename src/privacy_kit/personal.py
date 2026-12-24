@@ -41,6 +41,11 @@ HOME = re.compile(r"(?:(?<=(?i:file)://)|(?<=(?i:file):///)|(?<![\w.~/-]))(?:"  
                   r"/Users/(?!(?:Shared|runner)(?![\w.@+-]))" + NAME + r"|/home/(?!(?:ubuntu|node|vscode|runner)(?![\w.@+-]))" + NAME
                   + r"|(?:[A-Za-z]:" + SEP + r"|/(?:mnt/|cygdrive/)?[A-Za-z]/)(?i:users)" + SEP
                   + r"(?!(?i:public|default|all users|runneradmin)(?![\w.@+-]))" + NAME + ")")
+META_ID = re.compile(LEFT + r"(?P<country>[A-Z]{2})\.(?:ENT\.)?[0-9]{15,128}" + RIGHT)  # 15 is this kit's floor, 128 Meta's ceiling (decision 164)
+COUNTRIES = frozenset(word[0] + second for word in (  # ISO 3166's two letters, 249, by their first one
+    "ADEFGILMOQRSTUWXZ BABDEFGHIJLMNOQRSTVWYZ CACDFGHIKLMNORUVWXYZ DEJKMOZ ECEGHRST FIJKMOR GABDEFGHILMNPQRSTUWY HKMNRTU IDELMNOQRST JEMOP "
+    "KEGHIMNPRWYZ LABCIKRSTUVY MACDEFGHKLMNOPQRSTUVWXYZ NACEFGILOPRUZ OM PAEFGHKLMNRSTWY QA REOSUW SABCDEGHIJKLMNORSTVXYZ TCDFGHJKLMNORTVWZ "
+    "UAGMSYZ VACEGINU WFS YET ZAMW").split() for second in word[1:])
 WORDS = {"cpf": "cpf", "cnpj": "cnpj", **dict.fromkeys(("tel", "telefone", "fone", "celular", "cel", "whatsapp", "whats", "zap",
                                                         "phone", "mobile", "cell"), "phone")}
 STARTS = re.compile("(?i)(?=" + "|".join(WORDS) + ")")
@@ -267,6 +272,15 @@ class HomePath:
         return [Hit(m.start(), m.end(), self.type) for m in HOME.finditer(text)]
 
 
+class MetaUserId:
+    """The id that Meta gives a WhatsApp user of a business, beside the phone number or in its place, and its parent's, with `ENT.`."""
+    type = "meta_user_id"
+
+    def __call__(self, text, place, path):
+        return [Hit(m.start(), m.end(), self.type) for m in META_ID.finditer(text) if m["country"] in COUNTRIES]
+
+
 def rules(word_required=WORD_REQUIRED):
     """The personal data's rules, in one branch of the context word."""
-    return (Cpf(), BareEleven(word_required), CnpjNumeric(word_required), CnpjAlphanumeric(word_required), Phone(), Email(), HomePath())
+    return (Cpf(), BareEleven(word_required), CnpjNumeric(word_required), CnpjAlphanumeric(word_required), Phone(), Email(), HomePath(),
+            MetaUserId())

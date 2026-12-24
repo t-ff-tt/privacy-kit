@@ -60,8 +60,7 @@ def named(rule, first, last):
 
 
 # P12's re-freeze (its expectation, RZ3): the cases that the rules of before miss, and the traps they stop, by the item whose commit takes each out; at the last rule's commit both leave this file
-WAITING = {"Meta's id": named("meta_user_id", 1, 4),
-           "the password": named("password_assignment", 13, 38),
+WAITING = {"the password": named("password_assignment", 13, 38),
            "the escape": named("token", 18, 22) + named("home_path", 14, 18) + ["cpf-14", "bare_11_digits-16", "phone-16", "cnpj_numeric-15", "cnpj_alphanumeric-13"]}
 HITS = (("the password", 32, 1, "password_assignment", "template"), ("the password", 26, 4, "password_assignment", "text_s_end"),
         ("the password", 31, 1, "password_assignment", "interpolation"), ("the password", 30, 1, "password_assignment", "command"),

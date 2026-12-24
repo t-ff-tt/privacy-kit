@@ -33,11 +33,13 @@ def of(alphabet, size):
 MARKS = {
     "at": lambda g: "@", "u": lambda g: "://", "sk": lambda g: "sk-", "ghs": lambda g: "ghs_", "xoxb": lambda g: "xoxb-",
     "v": planted.secret, "words": lambda g: "-".join(filler.word(g) for _ in range(3)), "under": lambda g: "_".join(filler.word(g) for _ in range(2)),
-    "jwt": lambda g: planted.app_token(g).split("_", 2)[2], "a48": of(string.ascii_letters + string.digits, 48), "s22": of(string.ascii_letters + string.digits + "-_", 22),
+    "jwt": lambda g: planted.app_token(g).split("_", 2)[2], "a24": lambda g: "x" + of(string.ascii_letters + string.digits, 23)(g), "a48": of(string.ascii_letters + string.digits, 48), "s22": of(string.ascii_letters + string.digits + "-_", 22),
     "h32": of(HEX, 32), "h64": of(HEX, 64), "d8": lambda g: planted.number(g, 8, "123456789"), "uuid": lambda g: str(uuid.UUID(int=g.getrandbits(128))),
     "mail": planted.email, "link": lambda g: planted.email(g).replace("@", "%40"), "json": lambda g: planted.email(g).replace("@", "\\u0040"),
     "twice": lambda g: planted.email(g).replace("@", "\\\\u0040"), "html": lambda g: planted.email(g).replace("@", "&#64;"), "w": filler.word,
     "plus": lambda g: planted.email(g).replace("@", "%2B" + filler.word(g) + "%40"), "dense": lambda g: filler.word(g) + "@" + "2x.com.br",
+    "id": lambda g: planted.meta_id(g, False), "parent": lambda g: planted.meta_id(g, True), "phone": lambda g: "55119" + of("2345678", 8)(g),
+    **{f"n{size}": lambda g, size=size: planted.number(g, size, "123456789") for size in (10, 14, 15, 20, 44, 128, 129)},
     "ghp": lambda g: planted.token(g, "ghs_").reveal(), "aws": lambda g: "AKIA" + of(string.ascii_uppercase + "234567", 16)(g),
 }
 
@@ -62,7 +64,7 @@ def searched():
         yield search
 
 
-KINDS = {kind.split("_")[0]: kind for kind in ("url_credentials", "token", "email")}  # a case's name starts with its rule's
+KINDS = {kind.split("_")[0]: kind for kind in ("url_credentials", "token", "email", "meta_user_id")}  # a case's name starts with its rule's
 DECORATORS = {"Python": "<at>pytest.fixture", "a route": '<at>app.route("/x")', "TypeScript": "<at>core.Component({", "Java": "<at>Builder.Default", "Razor": "<at>Model.Title"}
 BLOCKS = {
     **{f"url, {name}": ("a.txt", "u db<u>app:<v><at>" + host, "<v>") for name, host in {  # UR1: the password is written, the host is not
@@ -109,6 +111,18 @@ BLOCKS = {
     "email, after a diff's -": ("a.patch", "-<mail>", "-<mail>"),
     "email, in a diff's context": ("a.patch", " <mail>", "<mail>"),
     "email, after a diff's + in a message": ("", "A subject\n\n+<mail>\n", "+<mail>", "message"),
+    **{f"meta, {name}": (file, form, "<id>", *place) for name, (file, form, *place) in {  # MI1: what stands around it
+        "JSON": ("a.json", '{"user_id": "<id>"}'), "JSON in a log": ("a.log", 'p={\\"user_id\\":\\"<id>\\"}'), "a CSV's column": ("a.csv", "Ana,<id>"),
+        "a link": ("a.md", "https<u>graph.test/contact_book?bsuid=<id>&x=1"), "a link's folder": ("a.md", "https<u>graph.test/v24.0/<id>/messages"),
+        "code": ("a.py", 'send(to="<id>")'), "a template": ("a.html", "{{ who | default('<id>') }}"), "no field beside it": ("a.log", "INFO webhook of <id> sent"),
+        "a sentence's end": ("a.md", "The contact is <id>."), "a channel before it": ("a.json", '{"to": "whatsapp:<id>"}'), "a message": ("", "Fix the webhook of <id>\n", "message"),
+        "a file's name": ("hooks/<id>.json", "hooks/<id>.json", "path")}.items()},  # MI3
+    "meta, a parent's": ("a.json", '{"parent_user_id": "<parent>"}', "<parent>"),  # MI2
+    "meta, 15 digits": ("a.json", '{"user_id": "US.<n15>"}', "US.<n15>"),
+    "meta, 128 digits": ("a.json", '{"user_id": "US.<n128>"}', "US.<n128>"),
+    "meta, a date with milliseconds": ("a.md", "sales/BR." + "20241201153045123.csv", "BR." + "20241201153045123"),  # MI6: known false alarms
+    "meta, a clock in microseconds": ("a.md", "dump/US." + "1733058000123456.json", "US." + "1733058000123456"),
+    "meta, a tax invoice's key": ("a.md", "NF.<n44>", "NF.<n44>"),
     "token, a name in camel case": ("a.js", "x = '<sk>loadingIndicatorWrapperOuter'", "<sk>loadingIndicatorWrapperOuter"),  # TN5: a known false alarm that stays
 }
 PASSES = {
@@ -143,6 +157,12 @@ PASSES = {
        for sign in ("&#x40;", "&#064;", "&commat;", "\\x40", "\\U00000040", "%2540")},
     **{f"email, a decorator in {name}, after {mark}": ("a.patch", mark + form) for mark in ("+", "-", "++") for name, form in DECORATORS.items()},  # DD1
     **{f"email, a decorator in {name}, in a message": ("", f"A subject\n\n+{form}\n", "", "message") for name, form in DECORATORS.items()},
+    **{f"meta, {name}": ("a.md", form) for name, form in {  # MI4: what is like it, and is none
+        "a version": "BR.2024.12.1 and IT.1.2.3", "a day": "sales/BR.20241201.csv", "a date and a time": "sales/MX.20241201153045.csv", "a clock in milliseconds": "dump/US.1733058000123.json",
+        "a share": "HK.00700,KR.005930", "a security": "DE.0005140008,JP.3633400001", "a free number": "BR.08001234567", "a phone abroad": "US.8005551234 AR.5491123456789",
+        "a patent": "US.2019123456.A1 DE.102019123456.A1", "a tax number": "IT.12345678901,SE.556677889901", "a bar code": "BR.17891234567892", "a domain": "LOJA.COM.BR 1.168.192.IN-ADDR.ARPA",
+        "code": "user_id = DB.fetch(row); x = ID.next()", "129 digits": "BR.<n129>", "a letter before": "x<id>", "a decimal after": "<id>.5", "no country": "OS.<n20>",
+        "letters in it": "BR.<a24>", "14 digits": "BR.<n14>", "10 digits": "BR.<n10>", "glued to an underscore": "contact_<id>.json"}.items()},  # MI7: the last four, still silent
     "token, a name that starts as one": ("a.py", "<ghs>hazard_statement_codes_table = 1"),  # TN2
     "token, a marker in it": ("a.log", "t <ghs>1_eyJ<a48>EXAMPLE<a48>"),
     **{f"token, {name}": ("a.css", f".<sk>{form} x") for name, form in {  # TN3: words alone after sk-
@@ -198,6 +218,15 @@ def test_what_an_exception_of_before_still_lifts(tmp_path, monkeypatch, capsys, 
     Path(file).write_text(filled(case, form) + "\n")
     code = cli.main(["--no-private-terms", "scan", file])
     assert (code, capsys.readouterr().out.splitlines()[:-1]) == (1 if left else 0, left)
+
+
+def test_a_phone_after_its_country_s_letters_is_one_type(searched):  # MI5: its exception of today stands
+    assert searched("MI5", "a.md", "Tel BR.<phone>", "<phone>") == {("phone", True)}
+
+
+def test_the_countries_are_iso_3166_s():
+    from privacy_kit import personal
+    assert (len(personal.COUNTRIES), {"BR", "US", "PT", "AX", "ZW"} <= personal.COUNTRIES, {"XK", "OS", "UK", "EU"} & personal.COUNTRIES) == (249, True, set())
 
 
 def test_an_escaped_address_in_the_identities_list_passes(tmp_path, monkeypatch, capsys):  # EA6

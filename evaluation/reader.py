@@ -23,7 +23,7 @@ from evaluation.masked import MaskedValue
 LIMIT = 600
 KEYS = {"id", "rule", "near_miss", "files", "message", "author", "committer", "tag", "terms", "expected"}
 TYPES = {"private_key", "token", "password_assignment", "url_credentials", "env_file", "cpf", "cnpj_numeric",
-         "cnpj_alphanumeric", "phone", "email", "home_path", "identity", "private_term"}
+         "cnpj_alphanumeric", "phone", "email", "home_path", "identity", "private_term", "meta_user_id"}
 RULES = TYPES | {"bare_11_digits", "review"}
 LINED, UNLINED, FILED = {"content", "message", "trailer", "tag_message"}, {"path", "author", "committer", "tagger"}, {"content", "path"}
 BRANCHES = ("without_word", "with_word")

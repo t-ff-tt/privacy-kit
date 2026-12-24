@@ -79,7 +79,7 @@ def test_timing_runs_the_kits_rules(capsys):  # T6, the expectation of P4
     code = timing.main(["--small"])
     out = capsys.readouterr().out.splitlines()
     assert (code, out[0], out[-1]) == (0, "detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, "
-                                          "cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), "
+                                          "cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path, meta_user_id), "
                                           "the private terms with 25 fake terms, and the tests' stall for the trap",  # P6, H
                                           "timing: 8 measures; within their limits: 8")  # P7: the history's measure
 

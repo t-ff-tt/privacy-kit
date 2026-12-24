@@ -46,6 +46,11 @@ def test_a_shown_path_with_an_escaped_address_matches_its_raw_path():  # EA5 (P1
     assert [placing([("cv/%3C[email]%3E", "path")], [raw], 3) == [0] for raw in raws] == [True, True, False]
 
 
+def test_a_shown_path_with_meta_s_id_fits_an_id_alone():  # MI3 (P12), the runner's side
+    ids = [planted.meta_id(random.Random("MI3"), parent) for parent in (False, True)]
+    assert [placing([("hooks/[meta_user_id].json", "path")], [f"hooks/{name}.json"], 3) == [0] for name in (*ids, "a name")] == [True, True, False]
+
+
 def test_two_paths_that_print_alike_are_refused():  # RN4: U+0085, and a byte 0x85 that is not UTF-8, both shown as \x85; P8: a lone line
     assert placing([("a\\x85", 1)], ["a\x85", "a\udc85"], 7) == "RunnerError: case 7: its lines fit 2 placements of its files"
 

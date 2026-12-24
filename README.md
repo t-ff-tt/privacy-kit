@@ -58,7 +58,7 @@ flowchart TB
   end
   subgraph C["What each of the four runs (the CI, without your private terms)"]
     direction LR
-    engine["One child process searches<br/>with 12 rules and your private terms,<br/>killed when a search passes 2 s"] -->|"hits"| lists["Two more lists a person writes:<br/>who may commit; and, in files alone,<br/>which excerpt or whole file passes"]
+    engine["One child process searches<br/>with 13 rules and your private terms,<br/>killed when a search passes 2 s"] -->|"hits"| lists["Two more lists a person writes:<br/>who may commit; and, in files alone,<br/>which excerpt or whole file passes"]
   end
   A -->|"what was committed"| B
   B ~~~ C
@@ -71,7 +71,7 @@ flowchart TB
 | `cli.py`, `findings.py` | the modes, the lines printed, the exit code |
 | `gitindex.py` | reads Git: what is staged, what would leave |
 | `engine.py` | one child process for every search, killed past 2 s |
-| `rules.py`, `personal.py`, `terms.py` | 12 rules, and your private terms |
+| `rules.py`, `personal.py`, `terms.py` | 13 rules, and your private terms |
 | `identities.py`, `exceptions.py`, `lists.py` | who may commit; what you let pass |
 <!-- end: architecture -->
 
@@ -93,7 +93,7 @@ The shapes at the top, in contents, paths, messages, tags and branch names; and 
 - A commit and a push both made with `--no-verify`.
 - Windows: no test runs there.
 
-[The <!-- n: limits -->58<!-- /n --> known limits](docs/not-caught.md).
+[The <!-- n: limits -->59<!-- /n --> known limits](docs/not-caught.md).
 
 ## Known false alarms
 

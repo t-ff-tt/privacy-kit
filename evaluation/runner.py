@@ -36,7 +36,7 @@ class RunnerError(Exception):
 
 SHAPES = {"cpf": r"[0-9 .()/+-]+", "cnpj_numeric": r"[0-9 .()/+-]+", "phone": r"[0-9 .()/+-]+",
           "cnpj_alphanumeric": r"[0-9A-Za-z .()/+-]+", "email": r"[^/\s]+(?:@|%40|u0040|&#64;)[^/\s]+",
-          "env_file": r"[^/]+"}  # a bracket's own types' characters (decision 104); env_file's hit is a file's name alone
+          "meta_user_id": r"[A-Z]{2}\.(?:ENT\.)?[0-9]+", "env_file": r"[^/]+"}  # a bracket's own types' characters (decision 104); env_file's hit is a file's name alone
 
 
 def fitting(shown):

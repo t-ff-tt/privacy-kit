@@ -428,6 +428,7 @@ DENSE = {  # each content rule's hit, after its context word where it has one (t
     "phone": ("", lambda g: f"({g.choice(digits.DDDS)}) 9{digit_run(g, 4)}-{digit_run(g, 4)}"),
     "email": ("", lambda g: f"{word(g, 6).reveal()}.{word(g, 6).reveal()}" + "@" + f"{word(g, 8).reveal()}.com.br"),
     "home_path": ("", lambda g: "/home/" + "U" + word(g, 7).reveal()),
+    "meta_user_id": ("", lambda g: "BR." + digit_run(g, 20)),
 }
 BRANCHED = ("bare_cpf", "bare_phone", "bare_cnpj", "stamp_cnpj", "bare_alnum_cnpj")  # the rules whose branch changes their work
 HEADED = (("stamp_cnpj", False), ("stamp_cnpj", True), ("bare_cpf", True))  # a context by a CSV's header, in each branch that builds one

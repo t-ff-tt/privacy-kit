@@ -145,3 +145,27 @@ FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in Type
 FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in Java, in a message] - AssertionError
 FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in Razor, in a message] - AssertionError
 49 failed, 42 passed in 3.55s
+
+## 7. Meta's id (MI1 to MI7 but the two after an escape), on the e-mail's commit
+
+FAILED tests/test_p10b_architecture.py::test_this_repository_s_drawing - AssertionError
+FAILED tests/test_runner.py::test_a_shown_path_with_meta_s_id_fits_an_id_alone - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, JSON] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, JSON in a log] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, a CSV's column] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, a link] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, a link's folder] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, code] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, a template] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, no field beside it] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, a sentence's end] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, a channel before it] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, a message] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, a file's name] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, a parent's] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, 15 digits] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, 128 digits] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, a date with milliseconds] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, a clock in microseconds] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, a tax invoice's key] - AssertionError
+20 failed, 22 passed in 0.41s
