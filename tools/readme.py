@@ -567,6 +567,10 @@ def run_numbers(root):
             "secrets-kit": f"{kit:,}", "secrets-gitleaks": f"{gitleaks:,}"}
 
 
+def two_digits(seconds):
+    return f"{float(f'{float(seconds):.2g}'):g} s"
+
+
 def time_numbers(root):
     """The times the prose gives, at two significant digits, and the one it estimates, in a straight line from the history's."""
     body, seconds = output(root, "P9", "timing-pin-p9.out"), {}
@@ -578,7 +582,7 @@ def time_numbers(root):
         seconds[name] = float(found.group(1))
     machine = re.search(r"^the machine: ([^(\n]+?) \(", output(root, "P10", "machine-p10.out"), re.M)
     return {"machine": machine.group(1) if machine else None, "time-ten-thousand-commits": f"{seconds['time-history'] * 10 / 60:.0f} minutes",
-            **{name: f"{float(f'{value:.2g}'):g} s" for name, value in seconds.items()}}
+            **{name: two_digits(value) for name, value in seconds.items()}}
 
 
 def corpus_numbers(root):
@@ -611,10 +615,15 @@ def recorded(root):
     """The pages' numbers that P10b measured (decision 157), each from its line of P10b's outputs; a line that is not there gives none."""
     ids, sets = (output(root, "P10b", name) for name in ("ids-and-commit-p10b.out", "audit-proofs-2-p10b.out"))
     longer = re.findall(r"^ids of (1[234]) digits: [\d,]+ of ([\d,]+) read as a datum, ([\d.]+%)", ids, re.M)
-    ratio = re.search(r"^the whole commit against the pre-commit hook alone: ([\d.]+) times$", ids, re.M)
     entropy = re.search(r"the highest such a word can have: ([\d.]+)$", sets, re.M)
     return {"rate-longer-ids": ", ".join(f"{share} of {n} {size}-digit ids" for size, n, share in longer),
-            "whole-commit": ratio and ratio.group(1), "planted-entropy": entropy and entropy.group(1)}
+            "planted-entropy": entropy and entropy.group(1)}
+
+
+def whole_commit(root):
+    """The time of a whole `git commit` of ten files, both hooks run, from P12's line of it (decision 180)."""
+    found = re.search(r"^a whole git commit of 10 files: ([\d.]+) s, exit 0; limit 1 s: within$", output(root, "P12", "timing-before-2-p12.out"), re.M)
+    return two_digits(found.group(1)) if found else None
 
 
 NUMBERS = {"limits": lambda root: f"{len(bullets(doc(root, 'not-caught.md'))):,}", "planted-defects": planted_defects,
@@ -625,7 +634,7 @@ NUMBERS = {"limits": lambda root: f"{len(bullets(doc(root, 'not-caught.md'))):,}
            **dict.fromkeys(("machine", "time-ten-files", "time-thousand-files", "time-history", "time-ten-thousand-commits"), time_numbers),
            **dict.fromkeys(("corpus-files", "corpus-passwords", "corpus-passwords-in-tests", "bound-passwords", "bound-tokens",
                             "bound-urls"), corpus_numbers),
-           **dict.fromkeys(("rate-longer-ids", "whole-commit", "planted-entropy"), recorded),
+           **dict.fromkeys(("rate-longer-ids", "planted-entropy"), recorded), "whole-commit": whole_commit,
            **dict.fromkeys(("rate-bare-id", "bare-ids", "bare-ids-read"), rate_numbers)}  # each number of the prose, by its record
 
 

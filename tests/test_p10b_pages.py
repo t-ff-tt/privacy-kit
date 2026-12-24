@@ -176,14 +176,15 @@ def test_the_near_misses_that_must_block(tmp_path):  # NM1 (decision 157)
 def test_the_numbers_read_from_a_step_s_outputs(tmp_path):  # RN1, RN2 (decision 157)
     outputs(tmp_path, "P10b", [
         ("ids-and-commit-p10b.out", "ids of 11 digits: 80 of 1,000 read as a datum, 8.00%: phone 80\nids of 12 digits: 5 of 1,000 read as a "
-         "datum, 0.50%: phone 5\nids of 14 digits: 20 of 1,000 read as a datum, 2.00%: cnpj_numeric 20\n"
-         "the whole commit against the pre-commit hook alone: 1.25 times"),
+         "datum, 0.50%: phone 5\nids of 14 digits: 20 of 1,000 read as a datum, 2.00%: cnpj_numeric 20"),
         ("audit-proofs-2-p10b.out", "    the highest entropy in 10 drawn: 3.000; the highest such a word can have: 3.100")])
+    outputs(tmp_path, "P12", [("timing-before-2-p12.out", "a whole git commit of 10 files: 0.654 s, exit 0; limit 1 s: within")])  # LM3 (decision 180)
     names = ("rate-longer-ids", "whole-commit", "planted-entropy")
     found = [of(tmp_path, name) for name in names]
     outputs(tmp_path, "P10b", [("ids-and-commit-p10b.out", "another line"), ("audit-proofs-2-p10b.out", "another line")])
+    outputs(tmp_path, "P12", [("timing-before-2-p12.out", "a whole git commit of 10 files: 1.654 s, exit 0; limit 1 s: past its limit")])
     assert (found, [of(tmp_path, name) for name in names]) == (
-        ["0.50% of 1,000 12-digit ids, 2.00% of 1,000 14-digit ids", "1.25", "3.100"],
+        ["0.50% of 1,000 12-digit ids, 2.00% of 1,000 14-digit ids", "0.65 s", "3.100"],
         [f"SourceError: number {name}: its line not found" for name in names])
 
 

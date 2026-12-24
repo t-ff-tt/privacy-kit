@@ -27,3 +27,13 @@ FAILED tests/test_counts.py::test_counts_print_the_totals - AssertionError
 FAILED tests/test_counts.py::test_counts_never_print_a_value - AssertionError
 FAILED tests/test_counts.py::test_counts_with_the_kit - AssertionError
 10 failed, 5 passed in 279.15s (0:04:39)
+
+## 4. the trailers' shortcut and the new measures (SH1, LM1, LM3), on the sets' commit
+
+FAILED tests/test_identities.py::test_git_is_asked_for_the_trailers_only_when_a_key_is_there[none] - AssertionError
+FAILED tests/test_identities.py::test_git_is_asked_for_the_trailers_only_when_a_key_is_there[another key] - AssertionError
+FAILED tests/test_identities.py::test_git_is_asked_for_the_trailers_only_when_a_key_is_there[its words alone] - AssertionError
+FAILED tests/test_timing.py::test_a_co_author_stands_in_every_message_of_the_second_history - AssertionError
+FAILED tests/test_timing.py::test_timing_times_a_hook_by_its_python - AssertionError
+FAILED tests/test_p10b_pages.py::test_the_numbers_read_from_a_step_s_outputs - AssertionError
+6 failed, 5 passed in 30.00s

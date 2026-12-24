@@ -131,6 +131,13 @@ def undated(ident):
     return ident[:end + 1] if end >= 0 else ident
 
 
+def keyed(message):
+    """Whether a message holds the key of an identity trailer, in any case and anywhere: with none, Git is not asked for its
+    trailers (P12, D)."""
+    lowered = message.lower()
+    return any(key in lowered for key in KEYS)
+
+
 def trailers(message, parsed):
     """Each identity trailer of the message, and how many identity trailers Git reads that the kit cannot place. A trailer
     found is (its line's number, from 1, its value, the value's span in the message, over its continuation lines when Git

@@ -14,7 +14,9 @@ pre-commit`, on the small commit, against that commit's limit, since a hook's st
 commit; the hook must pass (P3's expectation; P2's reviewer, R-08 c). Prints only times, counts and
 exit codes. From P7, a generated history of 1,000 commits (20 with --small), made by `git fast-import` from the kit's own files,
 each commit after the first changing five of them, read by `kit repository` within the history's limit (2.3: 60 s), clean, its
-summary counting every commit.
+summary counting every commit; from P12, the same history again with a co-author in every message, as whoever commits with an agent
+writes one (decision 173), against the same limit; and, with --python, a whole `git commit` of the small commit's files, its hooks
+installed by that Python's `kit install` and its message with a co-author, within the small commit's limit (decision 180).
 Usage: python tools/timing.py [--small] [--limits TEN THOUSAND TRAP] [--history-limit SECONDS] [--python PYTHON]
 """
 import argparse
@@ -39,6 +41,7 @@ RUN = ("import sys; sys.path[:0] = {paths!r}; from timing import detectors; "  #
 HISTORY_RUN = ("import sys; sys.path[:0] = {paths!r}; from timing import detectors; "
                "from privacy_kit.cli import main; sys.exit(main(['--terms', {listing!r}, 'repository'], detectors=list(detectors())))")
 NAME, EMAIL = "Kit Timing", "timing@example.com"
+CO_AUTHOR = f"Co-authored-by: {NAME} <{EMAIL}>"
 CONSONANTS = "bcdfghjklmnpqrstvwxz"
 
 
@@ -97,6 +100,25 @@ def hook_time(python, files):
         return seconds, done.returncode, any(line.startswith(("privacy kit: pre-commit: ", "kit: ")) for line in said)
 
 
+def whole_commit_time(python, files):
+    """A whole `git commit` of these files, the kit's hooks installed by this Python's `kit install` and a co-author in its message: its
+    seconds, its exit code, and whether both hooks ran the kit and passed, by the kit's own two lines. Each hook runs once before, untimed:
+    macOS checks a file the first time it runs, and a repository's hooks are written once, not at each commit."""
+    with tempfile.TemporaryDirectory() as folder:
+        folder, env, _ = staged(folder, files)
+        subprocess.run([python, "-I", "-m", "privacy_kit", "install"], cwd=folder, env=env, capture_output=True)
+        hooks, message = Path(folder) / ".git" / "hooks", Path(env["HOME"]) / "message"
+        message.write_text("a commit\n")
+        for hook, *given in (("pre-commit",), ("commit-msg", str(message))):
+            if (hooks / hook).is_file():
+                subprocess.run([str(hooks / hook), *given], cwd=folder, env=env, capture_output=True)
+        start = time.monotonic()
+        done = subprocess.run(["git", "commit", "-q", "-m", "a commit", "-m", CO_AUTHOR], cwd=folder, env=env, capture_output=True)
+        seconds = time.monotonic() - start
+        said = done.stderr.decode(errors="replace").splitlines()
+        return seconds, done.returncode, [f"kit: clean: {len(files)} files", "kit: clean: the message"] == [line for line in said if line.startswith("kit: clean: ")]
+
+
 def named_kit(python):
     """Whether the kit that this Python runs holds the modules of this repository's, the one that the times name (P11, E)."""
     from measured import same_kit
@@ -115,18 +137,18 @@ def commit_time(files):
         return time.monotonic() - start, done.returncode, done.stdout.decode().splitlines()[-1:]
 
 
-def history_time(files, commits):
+def history_time(files, commits, co_author=False):
     """`kit repository` on a history of `commits` commits made by `git fast-import`: the first holds the kit's own files and an
-    identities list of this tool's identity, and each next one changes five of them; its seconds, its exit code and its
-    summary line."""
+    identities list of this tool's identity, and each next one changes five of them; every message with a co-author, or none; its
+    seconds, its exit code and its summary line."""
     with tempfile.TemporaryDirectory() as folder:
         env, repo = environment(folder), str(Path(folder) / "repo")
         subprocess.run(["git", "-c", "init.defaultBranch=main", "init", "-q", repo], check=True, env=env)
         who = f"author {NAME} <{EMAIL}> 1700000000 +0000\ncommitter {NAME} <{EMAIL}> 1700000000 +0000\n".encode()
         listing = f"{NAME} <{EMAIL}>\n".encode()
-        stream = []
+        stream, ending = [], f"\n{CO_AUTHOR}\n" if co_author else ""
         for n in range(commits):
-            message = f"commit {n}\n".encode()
+            message = f"commit {n}\n{ending}".encode()
             stream.append(b"commit refs/heads/main\nmark :%d\n" % (n + 1) + who + b"data %d\n" % len(message) + message)
             changed = [(".privacy-kit/identities", listing)] + files if n == 0 else [
                 (files[(5 * n + j) % len(files)][0], files[(5 * n + j) % len(files)][1] + f"\n{n}\n".encode()) for j in range(5)]
@@ -184,7 +206,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     few, many = (2, 5) if args.small else (10, 1000)
     files = [(path.relative_to(ROOT).as_posix(), path.read_bytes()) for path in own_files()]
-    results = []
+    results, held = [], files[:40] if args.small else files  # small, for the tool's own tests: 40 of the files stand for them all
     for count, limit, files_in in ((few, args.limits[0], files[:few]), (many, args.limits[1], [
             (f"n{n:04d}/{files[n % len(files)][0]}", files[n % len(files)][1] + f"\n{n}\n".encode()) for n in range(many)])):
         seconds, code, last = commit_time(files_in)
@@ -196,7 +218,7 @@ def main(argv=None):
     results.append((within and code == 3, line if code == 3 else line + "; not in review"))
     results.append(verdict("the largest file", max(len(data) for _, data in files), SIZE_LIMIT, "bytes", f", of {len(files)}"))
     slowest, searching = 0.0, (*detectors(), terms.PrivateTerms(terms.parse(fake_terms().encode())))
-    for path, data in files:
+    for path, data in held:
         text = decode(data)
         if text is not None:
             start = time.monotonic()
@@ -209,15 +231,17 @@ def main(argv=None):
     within, line = verdict("a dense file", seconds, args.limits[1], "s", f", exit {code}, {blocked or 'not'} findings")
     results.append((within and code == 1 and blocked.isdigit(), line if code == 1 and blocked.isdigit() else line + "; not blocked, or in review"))
     commits = 20 if args.small else 1000
-    seconds, code, last = history_time(files, commits)
-    read_all = read_whole(last, files, commits)  # every commit and every content read, clean
-    within, line = verdict(f"a history of {commits} commits", seconds, args.history_limit, "s", f", exit {code}")
-    results.append((within and read_all, line if read_all else line + "; not every commit read clean"))
+    for co_author, more in ((False, ""), (True, ", a co-author in each")):
+        seconds, code, last = history_time(held, commits, co_author)
+        read_all = read_whole(last, held, commits)  # every commit and every content read, clean
+        within, line = verdict(f"a history of {commits} commits{more}", seconds, args.history_limit, "s", f", exit {code}")
+        results.append((within and read_all, line if read_all else line + "; not every commit read clean"))
     if args.python:
-        seconds, code, ran = hook_time(args.python, files[:few])
-        within, line = verdict("the installed hook", seconds, args.limits[0], "s", f", exit {code}")
-        why = "; the hook did not pass" if code else "; it did not run the kit" if not ran else "" if named_kit(args.python) else "; its kit is not the one named above"
-        results.append((within and not why, line + why))
+        for label, what, timed in (("the installed hook", "hook", hook_time), (f"a whole git commit of {few} files", "commit", whole_commit_time)):
+            seconds, code, ran = timed(args.python, files[:few])
+            within, line = verdict(label, seconds, args.limits[0], "s", f", exit {code}")
+            why = f"; the {what} did not pass" if code else "; it did not run the kit" if not ran else "" if named_kit(args.python) else "; its kit is not the one named above"
+            results.append((within and not why, line + why))
     within = sum(ok for ok, _ in results)
     kit = ", ".join(detector.type for detector in detectors() if detector is not STALL)
     print("\n".join([f"detectors: the kit's rules ({kit}), the private terms with 25 fake terms, and the tests' stall for the trap"]

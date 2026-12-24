@@ -171,6 +171,19 @@ def test_a_trailers_key_ignores_case(repo, capsys, key):  # ID15
     assert message(capsys, f"A subject\n\n{key}: Someone Else <else@example.com>\n")[:2] == (1, found("trailer:3: identity"))
 
 
+@pytest.mark.parametrize("ending, asked, refused", [
+    ("", 0, False), ("Reviewed-by: {other}", 0, False), ("Signed off by one, and co authored by no one", 0, False),  # SH1
+    ("Co-authored-by: {listed}", 1, False), ("Co-authored-by: {other}", 1, True), ("SIGNED-OFF-BY: {other}", 1, True),  # SH2
+    ("Signed-off-by: {other}\n\nThe end.", 1, False)],
+    ids=["none", "another key", "its words alone", "listed", "off the list", "in capitals", "in the body"])
+def test_git_is_asked_for_the_trailers_only_when_a_key_is_there(repo, capsys, monkeypatch, ending, asked, refused):  # SH1 and SH2 (P12, D)
+    listed(repo)
+    calls, real = [], gitindex.parsed_trailers
+    monkeypatch.setattr(gitindex, "parsed_trailers", lambda root, text: calls.append(text) or real(root, text))
+    done = message(capsys, "A subject\n\n" + ending.format(listed=IDENTITY, other="Someone Else <else@example.com>") + "\n")[:2]
+    assert (len(calls), done) == (asked, (1, found("trailer:3: identity")) if refused else (0, [MESSAGE_CLEAN]))
+
+
 def test_a_trailer_with_two_identities_is_refused(repo, capsys):  # ID17
     listed(repo)
     assert message(capsys, f"A subject\n\nCo-authored-by: {IDENTITY}, Else <else@example.com>\n")[:2] == (1, found("trailer:3: identity"))

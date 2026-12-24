@@ -571,14 +571,14 @@ def test_a_version_s_line_in_another_form_is_said(tmp_path, capsys, line):  # VS
 
 
 MEASURES = {"P9's timing-pin-p9.out", "P9's whole-list-p9-freeze-last.out", "P10's false-alarms-p10.out", "P10's gitleaks-plain-p10.out", "P10's corpus-measure-p10.out",
-            "P10's corpus-secrets-p10.out", "P10b's ids-and-commit-p10b.out"}  # of the outputs that the pages read, those that measure the kit
+            "P10's corpus-secrets-p10.out", "P10b's ids-and-commit-p10b.out", "P12's timing-before-2-p12.out"}  # of the outputs that the pages read, those that measure the kit
 
 
 @pytest.mark.parametrize("read_as", ["1.0.0", "1.1.0"], ids=["as-it-is", "moved"])
 def test_every_output_of_a_measure_names_a_later_version_s_kit(tmp_path, monkeypatch, read_as):  # VS8, by this repository's own records; VS9: the constant by which the
     #   version's own line is read, moved with a new record
     root = kit_root(tmp_path, "1.1.0")
-    for step in ("P9", "P10", "P10b"):
+    for step in ("P9", "P10", "P10b", "P12"):
         (root / "docs/method" / step).mkdir(parents=True)
         shutil.copy(ROOT / "docs/method" / step / "notes-outputs.txt", root / "docs/method" / step)
     monkeypatch.setattr(tool().measured_files, "VERSION", read_as)

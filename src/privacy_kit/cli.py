@@ -319,7 +319,7 @@ def judged(text, root, people, searcher):
     review and the lines of its trailers off the list. Every rule and the terms; each identity trailer by the list; a trailer
     Git reads and the kit cannot place, and a search that fails or passes its limit, to review (decision 69)."""
     lines, reviews = [], 0
-    found, unplaced = identities.trailers(text, gitindex.parsed_trailers(root, text))
+    found, unplaced = identities.trailers(text, gitindex.parsed_trailers(root, text) if identities.keyed(text) else [])
     if unplaced:  # a trailer that Git reads and the kit cannot place goes to review, never away (decision 69)
         lines, reviews = [UNPLACED], 1
     hits, why = searcher.search(text, "message", "")

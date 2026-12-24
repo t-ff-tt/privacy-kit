@@ -248,8 +248,10 @@ def test_a_repository_of_sha_256_objects_is_read(here, capsys, monkeypatch):  # 
 
 
 def test_a_git_that_cannot_read_the_trailers_stops_the_run(here, tmp_path, capsys, monkeypatch):  # MP20
-    tip = made(here)
-    Path("msg.txt").write_text("a message\n")
+    made(here)
+    trailed = f"a message\n\nSigned-off-by: {IDENTITY}\n"  # with neither key, Git is not asked at all (P12's SH1)
+    tip = committed(here, {"a.txt": "one\n"}, message=trailed)
+    Path("msg.txt").write_text(trailed)
     failing_git(tmp_path, monkeypatch, '[ "$1" = interpret-trailers ]')
     stopped = (4, [], [GIT_FAILED.format("interpret-trailers")])
     assert (run(capsys, NO_TERMS, "hook", "commit-msg", "--", "msg.txt"), push(capsys, monkeypatch, tip)) == (stopped, stopped)

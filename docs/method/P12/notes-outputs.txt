@@ -1,6 +1,6 @@
 # P12's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 13:34:55 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 15:49:56 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p12.out: P12's opening: the session's checks, with the pinned commit and the freeze file's sha256; STATUS
 
@@ -861,3 +861,69 @@ a co-author in every message: 572 own files, 1000 commits: 48.8 s of 60, exit 0,
 quiet from its start to its end: 21 readings, 0 with another session's run; the load before 3.23; attempt 1
 exit 0
 Thu Dec 24 13:19:20 -03 2026
+
+## 27. timing-before-2-p12.out: P12, the times of before (decisions 173 and 180): v1.0.0's own kit, by the sha256 of its record, timed by this step's tool, ten measures, the machine quiet from its start to its end; docs/how-it-was-measured.md, the report
+
+Thu Dec 24 15:37:45 -03 2026
+the kit: sha256 43d4dfc50c25ead0ca8daf4275cab1212204f36866b686876c4620c78dc2773d (src/privacy_kit/, the runner and the reader)
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.537 s, exit 0; limit 1 s: within
+a commit of 1000 files: 7.463 s, exit 0; limit 10 s: within
+the trap: 2.180 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 577; limit 1048576 bytes: within
+the slowest search: 0.311 s, in this process; limit 2 s: within
+a dense file: 0.687 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 48.856 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 49.899 s, exit 0; limit 60 s: within
+the installed hook: 0.563 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.668 s, exit 0; limit 1 s: within
+timing: 10 measures; within their limits: 10
+quiet from its start to its end: 25 readings, 0 with another session's run; the load before 2.16; attempt 1
+exit 0
+Thu Dec 24 15:39:48 -03 2026
+
+## 28. timing-before-p12.out: P12, the same at its first try, when the whole commit that it timed was the first one after the install: past its limit; docs/how-it-was-measured.md, the report
+
+Thu Dec 24 15:21:33 -03 2026
+the kit: sha256 43d4dfc50c25ead0ca8daf4275cab1212204f36866b686876c4620c78dc2773d (src/privacy_kit/, the runner and the reader)
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.541 s, exit 0; limit 1 s: within
+a commit of 1000 files: 7.484 s, exit 0; limit 10 s: within
+the trap: 2.183 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 577; limit 1048576 bytes: within
+the slowest search: 0.313 s, in this process; limit 2 s: within
+a dense file: 0.691 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 49.319 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 49.090 s, exit 0; limit 60 s: within
+the installed hook: 0.540 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 1.076 s, exit 0; limit 1 s: past its limit
+timing: 10 measures; within their limits: 9
+quiet from its start to its end: 25 readings, 0 with another session's run; the load before 2.05; attempt 1
+exit 1
+Thu Dec 24 15:23:34 -03 2026
+
+## 29. whole-commit-why-v1.0.0.out: P12, why that first try passed its limit: each hook's first run after it is written against its later ones, and seven commits in a row in one repository; docs/how-it-was-measured.md, the report
+
+Thu Dec 24 15:35:54 -03 2026
+pre-commit alone, ten staged: 0.794
+the same by its command: 0.532
+whole: 0.815
+d0 start 0.000689  /Applications/Xcode.app/Contents/Developer/usr/bin/git commit -q -m 'a commit' -m 'Co-authored-by: Ki
+d0 child_start 0.004887  ..[ch0] class:hook hook:pre-commit argv:[.git/hooks/pre-commit]
+d0 child_exit 0.501797 0.496910 ..[ch0] pid:87406 code:0
+d0 child_start 0.502392  ..[ch1] class:hook hook:commit-msg argv:[.git/hooks/commit-msg .git/COMMIT_EDITMSG]
+d0 child_exit 0.797788 0.295396 ..[ch1] pid:87419 code:0
+d0 child_start 0.799224  [ch2] class:? argv:[git maintenance run --auto --quiet --detach]
+d0 child_exit 0.805340 0.006116 [ch2] pid:87427 code:0
+d0 exit 0.805374  code:0
+ten files, 691,920 bytes; the load 3.20
+round 1: the whole commit 0.694 s, exit 0; then the pre-commit hook alone 0.135 s, exit 0; the commit-msg hook alone 0.137 s, exit 0
+round 2: the whole commit 0.637 s, exit 0; then the pre-commit hook alone 0.138 s, exit 0; the commit-msg hook alone 0.141 s, exit 0
+round 3: the whole commit 0.642 s, exit 0; then the pre-commit hook alone 0.137 s, exit 0; the commit-msg hook alone 0.139 s, exit 0
+round 4: the whole commit 0.645 s, exit 0; then the pre-commit hook alone 0.139 s, exit 0; the commit-msg hook alone 0.139 s, exit 0
+round 5: the whole commit 0.639 s, exit 0; then the pre-commit hook alone 0.136 s, exit 0; the commit-msg hook alone 0.138 s, exit 0
+round 6: the whole commit 0.643 s, exit 0; then the pre-commit hook alone 0.141 s, exit 0; the commit-msg hook alone 0.139 s, exit 0
+round 7: the whole commit 0.639 s, exit 0; then the pre-commit hook alone 0.139 s, exit 0; the commit-msg hook alone 0.138 s, exit 0
+quiet from its start to its end: 2 readings, 0 with another session's run; the load before 3.20; attempt 1
+exit 0
+Thu Dec 24 15:36:03 -03 2026
