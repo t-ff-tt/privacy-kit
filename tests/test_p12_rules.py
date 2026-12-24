@@ -17,7 +17,7 @@ from pathlib import Path
 import pytest
 
 from evaluation import filler, planted
-from privacy_kit import cli, engine
+from privacy_kit import cli, engine, rules
 from privacy_kit.engine import Engine
 from repos import ENVIRONMENT, git, made
 from venvs import make_venv
@@ -31,8 +31,9 @@ def of(alphabet, size):
 
 
 MARKS = {
+    "K": lambda g: "pass" + "word", "T": lambda g: "tok" + "en", "S": lambda g: "sec" + "ret", "W": lambda g: "pw" + "d", "A": lambda g: "api" + "_key",  # the keys, one letter each
     "at": lambda g: "@", "u": lambda g: "://", "sk": lambda g: "sk-", "ghs": lambda g: "ghs_", "xoxb": lambda g: "xoxb-",
-    "v": planted.secret, "words": lambda g: "-".join(filler.word(g) for _ in range(3)), "under": lambda g: "_".join(filler.word(g) for _ in range(2)),
+    "v": planted.secret, "Word": lambda g: filler.word(g, (5, 6)).title() + filler.word(g, (5, 6)).title(), "b64": lambda g: "c2" + planted.secret(g)[:13] + "=", "words": lambda g: "-".join(filler.word(g) for _ in range(3)), "under": lambda g: "_".join(filler.word(g) for _ in range(2)),
     "jwt": lambda g: planted.app_token(g).split("_", 2)[2], "a24": lambda g: "x" + of(string.ascii_letters + string.digits, 23)(g), "a48": of(string.ascii_letters + string.digits, 48), "s22": of(string.ascii_letters + string.digits + "-_", 22),
     "h32": of(HEX, 32), "h64": of(HEX, 64), "d8": lambda g: planted.number(g, 8, "123456789"), "uuid": lambda g: str(uuid.UUID(int=g.getrandbits(128))),
     "mail": planted.email, "link": lambda g: planted.email(g).replace("@", "%40"), "json": lambda g: planted.email(g).replace("@", "\\u0040"),
@@ -64,9 +65,77 @@ def searched():
         yield search
 
 
-KINDS = {kind.split("_")[0]: kind for kind in ("url_credentials", "token", "email", "meta_user_id")}  # a case's name starts with its rule's
+KINDS = {kind.split("_")[0]: kind for kind in ("url_credentials", "token", "email", "meta_user_id", "password_assignment")}  # a case's name starts with its rule's
 DECORATORS = {"Python": "<at>pytest.fixture", "a route": '<at>app.route("/x")', "TypeScript": "<at>core.Component({", "Java": "<at>Builder.Default", "Razor": "<at>Model.Title"}
+TYPED = {  # PA1 and PA2: a type between the key and its sign
+    "a type": ("a.py", '<K>: str = "<v>"'), "a union": ("a.ts", "let <T>?: string | null = '<v>'"), "a type in brackets": ("a.py", '<A>: Optional[Union[str, bytes]] = "<v>"'),
+    "an array's type": ("a.rs", 'const <S>: &[u8; 32] = b"<v>";'), "a reference": ("a.rs", "static <T>: &'static str = \"<v>\";"), "a space before the colon": ("a.kt", 'val <K> : String = "<v>"'),
+    "a class's parameter": ("a.kt", 'class Login(val <K>: String = "<v>")'), "a second parameter": ("a.py", 'def f(<T>: str, <K>: str = "<v>"):'),
+    "after a one-line if": ("a.py", 'if debug: <K>: str = "<v>"'), "Go's": ("a.go", '\t<K>       string = "<v>"'), "SQL's": ("a.sql", "  v_<K> VARCHAR2(30) := '<v>';"),
+    "Visual Basic's": ("a.vb", 'Dim <K> As String = "<v>"'), "C#'s property": ("a.cs", 'public string <K> { get; set; } = "<v>";'), "C's array": ("a.c", 'static char <K>[32] = "<v>";'),
+}
+BODIES = {  # PA13: a one-line statement up to its colon, which is no type's; a row a word that opens one
+    "if": "if <T>", "elif": "elif <K>", "while": "while not <T>", "for": "for one in <T>", "with": "with lock as <T>", "async for": "async for one in <T>", "except": "except Invalid<T>", "class": "class <T>",
+    "case": "case <K>", "case, quoted": 'case "<K>"', "Visual Basic's case": "Case <T>", "Pascal's case": "case x of <T>", "if with brackets": "if ready(f(x)) and y[1:2] and <S>", "if after an else": "else: if <T>",
+}
+OPENED = {  # PA3 to PA5: what opens the value is no plain quote
+    "bytes": ("a.py", '<S> = b"<v>"'), "raw": ("a.py", "<S> = r'<v>'"), "a text with no field": ("a.py", '<K> = f"<v>"'), "SQL Server's N": ("a.sql", "CREATE LOGIN app WITH <K> = N'<v>';"),
+    "C++'s L": ("a.cpp", 'auto <K> = L"<v>";'), "C#'s @": ("a.cs", 'var <K> = @"<v>";'), "bash's $": ("a.sh", "<K>=$'<v>'"), "Rust's raw text": ("a.rs", 'let <S> = r#"<v>"#;'),
+    "a parenthesis": ("a.py", '<K> = ("<v>")'), "Go's bytes from a text": ("a.go", 'var jwt_<S> = []byte("<v>")'), "Rust's string from a text": ("a.rs", 'let <K> = String::from("<v>");'),
+    "three quotes": ("a.py", '<K> = """<v>"""'), "three quotes in TOML": ("a.toml", '<K> = """<v>"""'), "a backtick in JavaScript": ("a.js", "const <S> = `<v>`;"),
+    "a backtick in Go": ("a.go", "var <S> = `<v>`"), "a notebook": ("a.ipynb", '"<A> = \\"<v>\\"\\n",'), "JSON inside JSON": ("a.json", '"body": "{\\"<K>\\": \\"<v>\\"}"'),
+    "JSON inside JSON, twice": ("a.json", '"log": "{\\\\\\"<K>\\\\\\": \\\\\\"<v>\\\\\\"}"'),
+}
+SECOND = {  # PA6 and PA7: a key that another one hid
+    "a second key with no space": ("a.js", 'f(<K>:n,<T>:"<v>")'), "the same in an object": ("a.min.js", 'x={<K>:a,<T>:"<v>"}'), "the same in a configuration file": ("a.ini", '<W>=1,<W>="<v>"'), "a block after an if": ("a.ts", 'if (!cfg) { const <K>: string = "<v>"; }'),
+    "a block after a for": ("a.swift", 'for _ in 0..<1 { let <T>: String = "<v>" }'), "a class's block": ("a.kt", 'class Conf { val <K>: String = "<v>" }'),
+    "the same key on both sides": ("a.py", 'if not <K>: <K> = "<v>"'), "another key in an elif": ("a.py", '    elif not <T>: self.<K> = "<v>"'),
+    "the same key in a notebook": ("a.ipynb", '    "if not <T>: <T> = \\"<v>\\"\\n",'), "a key that reads as a type, in an if's body": ("a.py", 'if not <K>: Db<K> = "<K>"', "<K>"),
+    # near a word that opens a statement, and still a type's colon
+    "a property after a bracket": ("a.ts", 'if (x) <K>: string = "<v>"'), "a class's property": ("a.ts", 'class Conf { <K>: string = "<v>" }'), "a case class's parameter": ("a.scala", 'case class Login(<K>: String = "<v>")'), "a declaration after an if": ("a.scala", 'if x then val <K>: String = "<v>"'),
+    "a statement past 200 characters": ("a.py", "if " + 40 * "ready " + 'and <T>: Label = "<v>"'), "a var after an if": ("a.ts", 'if (x) var <K>: string = "<v>";'), "prose, then a typed key": ("a.md", 'for the <K>: str = "<v>"'),
+}
 BLOCKS = {
+    **{f"password, {name}": (file, form, *(excerpt or ["<v>"])) for name, (file, form, *excerpt) in {**TYPED, **OPENED, **SECOND}.items()},
+    "password, a common word under a type": ("a.py", 'db_<K>: str = "<K>"', "<K>"),
+    "password, a constant whose value is not its name": ("a.py", 'CONF_REFRESH_<T>: Final = "<words>"', "<words>"),
+    "password, a constant whose name ends inside the value's word": ("a.py", 'CONF_REFRESH_<T>: Final = "fresh_<T>"', "fresh_<T>"),
+    "password, its own name with no type": ("a.py", '<K> = b"<K>"', "<K>"),
+    "password, braces in a text with no fields": ("a.py", '<K>: str = "a{b}<v>"', "a{b}<v>"),
+    "password, an escaped quote in a notebook's": ("a.ipynb", '"<A> = \\"<v>\\\\\\"<v2>\\"\\n",', '<v>\\\\\\"<v2>'),
+    "password, an escaped quote early": ("a.py", '<K> = "a\\"<v>"', 'a\\"<v>'),
+    **{f"password, as before: {name}": row for name, row in {  # PA8: what a reader could take for a read, or for a text's end, with v1.0.0's excerpt
+        "a space first": ("a.py", '<K> = " <v>"', " <v>"), "a space first, after another text": ("a.json", '{"user": "ana", "<K>": " <v>"}', " <v>"),
+        "an open command": ("a.py", '<K> = "$(<v>"', "$(<v>"), "an open command in words": ("a.py", '<K> = "$(<words>"', "$(<words>"), "an open template": ("a.yaml", '<K>: "{{<v>"', "{{<v>"),
+        "an open variable": ("a.ini", "<K>=${<v>", "${<v>"), "backticks in an example's env file": (".env.example", "DB_<K>=`<v>`", "`<v>`"),
+        "words between them": (".env.example", "DB_<K>=`<words>`", "`<words>`"), "backticks in a configuration": ("a.yaml", "<K>: `<v>`", "`<v>`"),
+        "backticks in a shell script": ("a.sh", "<K>=`<Word>`", "`<Word>`"), "backticks inside quotes": ("a.py", '<K> = "`<v>`"', "`<v>`"),
+        "a space first, after an odd quote": ("a.md", 'it said "wrong; <K> = " <v>"', " <v>"), "the same in words": ("a.md", 'it said "wrong; <K> = " <words>"', " <words>"),
+        "a space and a sign first": ("a.py", '<K> = " + <words>"', " + <words>"), "a read and a literal": ("a.sh", '<K>="$(cat f)<words>"', "$(cat f)<words>"),
+        "a read and a literal with no quotes": ("a.sh", "<K>=$(kubectl get x)<words>", "$(kubectl"),
+        # PA9: a literal inside a command, with v1.0.0's excerpt, cut where it cut it
+        "a literal that a command prints": ("a.sh", '<S>="$(echo -n "<words>" | base64)"', "$(echo -n "), "one that it hashes": ("a.sh", "<K>=$(openssl passwd -6 <words>)", "$(openssl"),
+        "a user's pair": ("a.sh", '<T>="$(curl -s -u "app:<words>" x)"', "$(curl -s -u "), "a bearer's": ("a.sh", '<T>="$(curl -H "Authorization: Bearer <words>" x)"', "$(curl -H "),
+        "a drawn one": ("a.sh", "<K>=$(openssl enc -k <v> x)", "$(openssl"), "one after an option named as a key": ("a.sh", '<T>="$(mycli login --<K> "<words>")"', "$(mycli login --<K> "),
+        "the same with no quotes": ("a.sh", "<T>=$(mycli --db-<K>=<words> show)", "<words>"), "the command's own variable": ("a.sh", '<T>="$(PG<K>="<words>" psql -h db)"', "$(PG<K>="),
+        # PA9 again: a key of its own inside the read, its literal right after it, which class 13 leaves out
+        "JSON in a command": ("a.sh", """<T>="$(curl -d '{"<K>": "<words>"}' https<u>h.test/x)\"""", "$(curl -d '{"), "an object in Terraform": ("a.tf", '<S> = "${jsonencode({<K> = "<words>"})}"', "${jsonencode({<K> = "),
+        "an object in a template": ("a.yaml", """<T>: "{{ fetch({'<K>': '<words>'}) }}\"""", "{{ fetch({'<K>': '<words>'}) }}"), "a bare word after an option": ("a.sh", '<T>="$(longcommand --<K> <words> "x")"', "$(longcommand --<K> <words> "),
+        "words in a header": ("a.sh", '<T>="$(curl -H "X-Auth-<T>: <w> <w2>" https<u>h.test/x)"', "$(curl -H "), "words in a form's body": ("a.sh", '<T>="$(curl -d "<K>=<w> <w2>&u=x" https<u>h.test/x)"', "$(curl -d "),
+        "a word glued to its colon": ("a.tf", '<T> = "${functions("x", <K>:<words>)}"', "${functions("), "a key as an argument": ("a.sh", '<T>="$(longcommand set "<K>" "<words>")"', "$(longcommand set "),
+        "a key as an argument, then a comma": ("a.tf", '<T> = "${functions("<K>", "<words>")}"', "${functions("), "a tag in a command": ("a.sh", '<T>="$(curl -d "<<K>><words></<K>>" https<u>h.test/x)"', "$(curl -d "),
+        # PA10
+        "a Kubernetes Secret's": ("a.yaml", "  <K>: <b64>", "<b64>"), "a last backslash where none escapes": ("a.sql", "SET <K> = '<v>\\';", "<v>\\"),
+        "the same, then another text": ("a.sql", "SET <K> = '<v>\\', name = 'b';", "<v>\\"), "a plain quote": ("a.py", '<K> = "<v>"', "<v>"),
+        "a JSON key": ("a.json", '{"<K>": "<v>"}', "<v>"), "an example's env file": (".env.example", "DB_<K>=<v>", "<v>"), "a password in words": ("a.py", '<K> = "<words>"', "<words>"),
+        # PA18: a default inside a read, and backticks that no shell runs
+        "a shell's default with a space, in YAML": ("a.yaml", "<K>: ${DB_PW:-correct horse}", "${DB_PW:-correct"), "the same in an env file": (".env.example", "<K>=${DB_PW:-correct horse}", "${DB_PW:-correct"),
+        "the same in a script": ("a.sh", "<K>=${DB_PW:-correct horse}", "${DB_PW:-correct"), "a Helm template's default": ("a.yaml", '<K>: {{.Values.pw|default "<words>"}}', "{{.Values.pw|default"),
+        "a template's default, a call": ("a.yaml", "<K>: {{pw|default('<words>')}}", "{{pw|default("), "Terraform's lookup": ("a.tf", '<K> = "${lookup(var.db, "pw", "<words>")}"', "${lookup(var.db, "),
+        "Terraform's coalesce": ("a.tf", '<K> = "${coalesce(var.pw, "<words>")}"', "${coalesce(var.pw, "), "Terraform's try": ("a.tf", '<K> = "${try(var.db["pw"], "<words>")}"', "${try(var.db["),
+        "Terraform's condition": ("a.tf", '<K> = "${var.pw != "" ? var.pw : "<words>"}"', "${var.pw != "), "a workflow's ||": ("a.yml", "<K>: ${{secrets.PW||'<words>'}}", "${{secrets.PW||"),
+        "backticks in a script's comment": ("a.sh", "# <K>: `<words>`", "`<words>`"), "backticks in single quotes": ("a.sh", "<K>='`<words>`'", "`<words>`")}.items()},
+    "password, a typed name": ("a.py", '<T>: Final[str] = "access_<T>"', "access_<T>"),  # PA14: a known false alarm
     **{f"url, {name}": ("a.txt", "u db<u>app:<v><at>" + host, "<v>") for name, host in {  # UR1: the password is written, the host is not
         "f-string": "{host}/x", "format": "{}:{}/x", "jinja": "{{ host }}/x", "braced": "${DB_HOST}:5432/x", "default": "${DB_HOST:-db}/x", "shell": "$DB_HOST/x",
         "command": "$(hostname)/x", "actions": "${{ secrets.HOST }}/x", "printf": "%s:%d/x", "named printf": "%(host)s/x", "ruby": "#{host}/x", "swift": "\\(host)/x",
@@ -126,6 +195,53 @@ BLOCKS = {
     "token, a name in camel case": ("a.js", "x = '<sk>loadingIndicatorWrapperOuter'", "<sk>loadingIndicatorWrapperOuter"),  # TN5: a known false alarm that stays
 }
 PASSES = {
+    **{f"password, {name}": row for name, row in {  # PA11: a read, whole
+        "a command with a space": ("a.sh", "<K>=$(openssl rand -hex 32)"), "a command with quotes inside": ("a.sh", '<K>="$(vault read -field=x "app/db")"'),
+        "a read with a message": ("a.yml", "  - <K>=${DB:?set the value}"), "a template with a filter": ("a.yml", "<K>: {{ vault_pw | default(omit) }}"),
+        "a backtick's command": ("a.sh", "<T>=`kubectl get cm app`"), "a template with a quote": ("a.tf", '<K> = "${lookup(var.db, "x")}"'),
+        "a command with a name in capitals": ("a.sh", "<K>=$(aws secretsmanager get-secret-value --secret-id prod/db --query SecretString)"),
+        "a command inside a command": ("a.sh", '<K>="$(basename $(pwd))"'), "a command before a written break": ("a.sh", 'printf "<K>=$(openssl rand -hex 32)\\n"'),
+        "a command, then another": ("a.sh", "<K>=$(openssl rand -hex 32); run"), "one that goes on in the next line": ("a.sh", "<K>=$(kubectl get cm app \\"),
+        "one that prints a variable": ("a.sh", '<S>="$(echo -n "$X" | base64)"'), "one whose name ends as a key": ("a.sh", '<T>="$(gcloud auth print-access-<T> --account "x")"'),
+        "an option named as a key, with a variable": ("a.sh", '<T>="$(mycli login --<K> "$X")"'), "a secret's name": ("a.sh", '<K>="$(az keyvault <S> show --name "db" --query value)"'),
+        "a template with a filter, glued": ("a.yml", "<K>: {{vault_pw | default(omit)}}"), "a lookup of a key's name": ("a.tf", '<K> = "${lookup(var.db, "<K>")}"'),
+        "a backtick's command after export": ("a.sh", "export <T>=`kubectl get cm app`"), "a backtick's command between quotes": ("a.sh", '<T>="`kubectl get cm app`"'),
+        # and the reads that only look for a key, or for its file
+        "grep, then cut, between quotes": ("a.sh", """<T>="$(grep '^<T>=' .env | cut -d'=' -f2)\""""), "grep, then cut": ("a.sh", "<T>=$(grep '^<T>=' .env | cut -d'=' -f2)"), "grep, then awk": ("a.sh", """<T>=$(grep "<T>: " config.yml | awk "{print \\$2}")"""),
+        "grep with no quotes": ("a.sh", "<T>=$(grep <T>: config.yml | cut -d' ' -f2)"), "awk's own pattern": ("a.sh", """<T>="$(awk '/<K>: /{print $2}' "conf.yml")\""""), "jq, then a file": ("a.sh", """<T>="$(jq -r '.<K>' "config.json")\""""),
+        "a field, then a path": ("a.sh", '<T>="$(vault kv get -field=<K> "secret/app/database")"'), "JSON with a variable in a command": ("a.sh", """<T>="$(curl -d '{"<K>": "$LONG_NAME_OF_IT"}' https<u>h.test/x)\""""),
+        "JSON with a placeholder in a command": ("a.sh", """<T>="$(curl -d '{"<K>": "changeme"}' https<u>h.test/x)\""""),
+        # PA12: the quote after the key ends a text
+        "a message's end": ("a.java", 'throw new E("Invalid <T>: " + value + " at line " + n);'), "a prompt": ("a.sh", 'read -rsp "<K>: " PW; echo "all of it read"'),
+        "a text's end": ("a.py", 'print("<K>: " + name + " characters")'), "a text's end in a notebook": ("a.ipynb", '    "print(\\"<K>: \\" + name + \\" characters\\")\\n",'),
+        "two texts' ends in a line": ("a.py", 'print("<K>: " + name + " and <T>: " + another + " too")'),
+        # PA13: common lines
+        "a key's index": ("a.py", '<T>[0] = "identifier"'), "a type in a configuration file": ("a.yaml", '<K>: String = "<words>"'), "a raw expression": ("a.py", '<T> = r"[A-Za-z_]+"'),
+        "a one-line if over a constant": ("a.py", 'if <T>: settings.MODE = "confidential"'),
+        "a parameter, then a default": ("a.py", 'def f(<T>: str, region: str = "us-east-1-north"):'), "a call after the type": ("a.py", '<K>: str = Field(..., alias="X-Long-Header")'),
+        "a comparison after a colon": ("a.py", 'f(lambda <T>: <T>.kind == "identifier")'), "a one-line if": ("a.py", 'if ready(f(x)) and y[1:2] and <S>: label = "confidential"'),
+        "a one-line except": ("a.py", 'except Invalid<T>: label = "not a valid one"'), "a one-line class": ("a.py", 'class <T>: kind = "identifier"'),
+        "one in a notebook": ("a.ipynb", '    "class <T>: kind = \\"identifier\\"\\n",'), "a one-line async with": ("a.py", 'async with lock as <T>: kind = "identifier"'),
+        "a field in a text": ("a.py", '<T> = f"Bearer {access}"'), "a field in a backtick's text": ("a.ts", "const <T> = `Bearer ${f({a: 1})}`;"),
+        "a backtick in a document": ("a.md", "Use `<T>=`followed by its value`x`."), "a destructured name": ("a.ts", 'const { <K>: name, other = "<words>" } = opts;'),
+        "a one-line if in a diff": ("a.patch", '+    if <T>: label = "confidential"'), "a one-line class in a quote": ("a.md", '> class <T>: kind = "identifier"'),
+        "a one-line if, a line taken out": ("a.patch", '-if <T>: label = "confidential"'), "a filter in SQL": ("a.sql", "SELECT a FROM b WHERE <K> IS NOT NULL AND c = '<words>';"),
+        "prose": ("a.md", 'Set the <K> for the app whose name = "<words>" first.'), "a typed key's own name": ("a.py", '<K>: str = "<K>"'),
+        **{f"a one-line {name}, then a capital": ("a.py", f'{head}: Label = "some words here"') for name, head in BODIES.items()}, "a one-line if, then a type's name": ("a.py", 'if <T>: text = "some words here"'),
+        "a capital in a diff": ("a.patch", '+    if <T>: Label = "some words here"'), "a capital in a quote": ("a.md", '> class <T>: Label = "some words here"'), "a capital in a doctest": ("a.md", '>>> if <T>: Label = "some words here"'),
+        "a capital in a notebook": ("a.ipynb", '    "if <T>: Label = \\"some words here\\"\\n",'), "a capital in a switch": ("a.ts", 'switch (x) { case <K>: Label = "some words"; break; }'),
+        "a capital in a message's diff": ("", 'A subject\n\n+    if <T>: Label = "some words here"\n', "", "message"),
+        "a one-line if in a message's diff": ("", 'A subject\n\n+    if <T>: label = "confidential"\n', "", "message"),
+        "a constant whose value is the end of its name": ("a.py", 'CONF_REFRESH_<T>: Final = "refresh_<T>"'), "the same, Final of a text": ("a.py", 'CONF_REFRESH_<T>: Final[str] = "refresh_<T>"'),
+        "a one-line if inside a string": ("a.json", '{"x": "a\\nif <T>: label = \\"confidential\\""}'), "a one-line if after a log's date": ("a.log", '2026-12-01 INFO if <T>: label = "confidential"'),
+        "a constant after a log's date": ("a.log", '2026-12-01 INFO if <T>: settings.MODE = "confidential"'),
+        # PA16: still silent, a line of not-caught.md each
+        "SecretStr": ("a.py", '<K> = SecretStr("<v>")'), "a field's default": ("a.py", '<K>: str = Field(default="<v>")'), "Rust's Some": ("a.rs", 'let <K> = Some("<v>");'), "a list": ("a.py", '<K> = ["<v>"]'),
+        "??=": ("a.ts", '<K> ??= "<v>"'), "Zig's slice": ("a.zig", 'const <K>: []const u8 = "<v>";'), "the next line": ("a.py", '<K> = \\\n    "<v>"'), "a text with a field and a literal": ("a.py", '<K> = f"<v>{x}"'),
+        "#define": ("a.h", '#define <K> "<v>"'), "a user's pair after -u": ("a.sh", "curl -u app:<words> https<u>x.test/y"), "a user's pair after --user": ("a.md", "Run `curl --user app:<v> https<u>x.test/y` first."),
+        "the pair in a command": ("a.sh", "<T>=$(curl -u app:<words> https<u>x.test/y)"), "the pair in a command between quotes": ("a.sh", '<T>="$(curl -u app:<words> https<u>x.test/y)"'),
+        # PA17: the losses that the owner accepts (decision 181)
+        "words as a command's argument": ("a.sh", '<T>="$(mycli --key "<words>")"'), "backticks in a quoted here-document": ("a.sh", "cat <<'END'\n<K>=`<words>`\nEND")}.items()},
     **{f"url, fields: {name}": ("a.yml", f"u db<u>{user}<at>{host}/x") for name, (user, host) in {  # UR4: nothing is written there
         "f-string": ("{user}:{password}", "localhost"), "a call": ("{u}:{quote(p)}", "db.internal"), "format": ("{}:{}", "localhost"), "printf": ("%s:%s", "localhost"),
         "a name in camel case": ("{dbUser}:{dbUserPassword}", "localhost"), "java": ("%1$s:%2$s", "localhost"), "swift": ("\\(u):\\(p)", "api.internal"), "two fields": ("{u}:{salt}{p}", "localhost"), "compose": ("${U:-app}:${P:-app}", "db:5432"),
@@ -182,6 +298,12 @@ def test_these_forms_pass(searched, case):
 
 
 HOSTILE = {  # LM2: a file, then what opens its text, what fills it and what ends it
+    "an open read": ("a.sh", "", "<T>=${", ""), "an open template": ("a.yaml", "", "<T>:{{", ""), "an open command": ("a.sh", "", "<T>=$(", ""), "a typed key": ("a.py", "", "<T>: a ", ""),
+    "an open bracket": ("a.py", "", "<T>: A[b[c ", ""), "spaces after a sign": ("a.py", "<K>=", " ", "x"), "spaces after a sign in a configuration file": ("a.yaml", "<K>:", " ", "\n"), "spaces after a type": ("a.py", "<K>: str", " ", "x"), "statements": ("a.py", "", 'if a and <T>: Ab = "abcdefgh" ', ""), "statements' marks": ("a.py", "", ":" * 99 + '<T>: Ab = "abcdefgh" ', ""), "a key and an escaped quote": ("a.py", "", '<K>=\\"', ""), "an open text": ("a.sh", "", '<T>="$(a "', ""), "a statement": ("a.py", "", "if x <T>: a = b ", ""),
+    "a space first": ("a.py", "", '<K>=" x" ', ""), "a type that is a key": ("a.py", "", "<K>: <K> ", ""), "an open accessor": ("a.cs", "", "<K> { get;aaaa", ""), "an escaped quote": ("a.py", '<K>="', '\\"', ""),
+    "short commands that never close": ("a.sh", "", "<T>=$(a ", ""), "keys inside a read": ("a.sh", "<T>=$(abcdefgh ", "<K>: ", ")"), "quoted keys inside a read": ("a.sh", "<T>=$(abcdefgh ", '"<K>": ', ")"), "a read full of keys": ("a.sh", "", "<T>=${", "}"), "texts' ends": ("a.py", "", '<K>=" + abcd + " ', ""), "commands that go on": ("a.sh", "", "<T>=$(abcdefgh ", "echo <words> \\"),
+    "raw texts": ("a.rs", "", '<K>=r#"a ', ""), "a type's module": ("a.py", "<K>: ", "a.", ""), "bars": ("a.py", "", "\\", '"<K>"'), "echoes": ("a.sh", "<T>=$(abcdefgh ", "echo ", ")"),
+    "defaults in a read": ("a.yaml", "<T>=${{abcdefgh ", "default || ? ", "}}"), "a field's braces": ("a.py", '<K>=f"', "a{", '"'), "pairs": ("a.sh", "<T>=$(abcdefgh ", "-u a", ")"),
     "braces": ("a.txt", "a<u>", "{", ""), "doubled braces": ("a.txt", "a<u>", "{{", ""), "variables": ("a.txt", "a<u>", "${a", ""), "defaults": ("a.txt", "a<u>", "${a:-b}", ""),
     "fields": ("a.txt", "a<u>u:", "{a}", "<at>{h}"), "ats": ("a.txt", "a<u>u:p", "<at>!", ""), "spaces after the end": ("a.txt", 'a<u>u:p<at>"', " ", ""), "commas": ("a.txt", "a<u>", "a,", ""),
     "words": ("a.txt", "<sk>", "A-", "aB"), "separators": ("a.txt", "<sk>", "_-", "aB"), "an id": ("a.txt", "<ghs>", "12", ""), "dots": ("a.txt", "<ghs>1_eyJaaaa", ".ab", ""),
@@ -200,10 +322,24 @@ def test_a_hostile_text_ends_in_time(monkeypatch, name):  # a quarter of the siz
         assert searcher.search(text, "content", file)[1] is None
 
 
+def test_a_line_full_of_keys_is_walked_once():  # counted, with no clock: however many keys it holds, where it ends is asked once
+    class Text(str):
+        asked = 0
+
+        def find(self, *args):
+            Text.asked += 1
+            return super().find(*args)
+    line = rules.Line(Text("one two three\nfour"))
+    for at in (0, 4, 8, 13, 14, 16):
+        line.move(at)
+    assert (Text.asked, line.start, line.end) == (2, 14, 18)
+
+
 EXCEPTED = {  # a form, the type and the excerpt that a list of v1.0.0's has, and what is left
     "url, a user's default": ("a.yml", "u db<u>${U:-app}:<v><at>db.internal/x", "url_credentials", "-app}:<v>", ["a.yml:1: url_credentials"]),  # UR2: accepted (decision 181)
     "email, a base's login": ("a.yml", "url: postgres<u><link>:<v><at>db.x.com.br/x", "url_credentials", "<v>", ["a.yml:1: email"]),  # EA7: accepted (decision 181)
     "email, with both signs": ("a.sh", "ftp <link><at>ftp.x.com.br", "email", "<link><at>ftp.x.com.br", []),  # EA4
+    "password, an escaped quote past its eighth character": ("a.py", '<K> = "<v>\\"<v2>"', "password_assignment", "<v>\\", ["a.py:1: password_assignment"]),  # PA15 (decision 165)
     "url, a password that v1.0.0 read so": ("a.txt", "u db<u>app:{<v>}<at>db.internal/x", "url_credentials", "{<v>}", []),
 }
 

@@ -169,3 +169,96 @@ FAILED tests/test_p12_rules.py::test_these_forms_block[meta, a date with millise
 FAILED tests/test_p12_rules.py::test_these_forms_block[meta, a clock in microseconds] - AssertionError
 FAILED tests/test_p12_rules.py::test_these_forms_block[meta, a tax invoice's key] - AssertionError
 20 failed, 22 passed in 0.41s
+
+## 8. the password's rule (PA1 to PA18), on Meta's commit
+
+FAILED tests/test_p12_rules.py::test_what_an_exception_of_before_still_lifts[password, an escaped quote past its eighth character] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a type] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a union] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a type in brackets] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, an array's type] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a reference] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a space before the colon] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a class's parameter] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a second parameter] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, after a one-line if] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, Go's] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, SQL's] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, Visual Basic's] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, C#'s property] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, C's array] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, bytes] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, raw] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a text with no field] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, SQL Server's N] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, C++'s L] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, C#'s @] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, bash's $] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, Rust's raw text] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a parenthesis] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, Go's bytes from a text] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, Rust's string from a text] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, three quotes] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, three quotes in TOML] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a backtick in JavaScript] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a backtick in Go] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a notebook] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, JSON inside JSON] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, JSON inside JSON, twice] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a second key with no space] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, the same in an object] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, the same in a configuration file] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a block after an if] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a block after a for] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a class's block] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, the same key on both sides] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, another key in an elif] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, the same key in a notebook] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a key that reads as a type, in an if's body] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a property after a bracket] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a class's property] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a case class's parameter] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a declaration after an if] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a statement past 200 characters] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a var after an if] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, prose, then a typed key] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a common word under a type] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a constant whose value is not its name] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a constant whose name ends inside the value's word] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, its own name with no type] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, braces in a text with no fields] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, an escaped quote in a notebook's] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, an escaped quote early] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a typed name] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a command with a space] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a command with quotes inside] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a read with a message] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a backtick's command] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a template with a quote] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a command inside a command] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a command before a written break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a command, then another] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, one that goes on in the next line] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, one that prints a variable] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, one whose name ends as a key] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, an option named as a key, with a variable] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a secret's name] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a template with a filter, glued] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a lookup of a key's name] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a backtick's command after export] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a backtick's command between quotes] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, grep, then cut] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, grep, then awk] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, grep with no quotes] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, awk's own pattern] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, jq, then a file] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a field, then a path] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, JSON with a variable in a command] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, JSON with a placeholder in a command] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a message's end] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a prompt] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a text's end] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, two texts' ends in a line] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, words as a command's argument] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, backticks in a quoted here-document] - AssertionError
+89 failed, 123 passed in 1.18s

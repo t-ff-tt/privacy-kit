@@ -1,6 +1,6 @@
 # P12's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; section 35 at Meta's id; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 15:54:38 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; section 35 at Meta's id; sections 36 to 38 at the password's rule; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 17:13:13 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p12.out: P12's opening: the session's checks, with the pinned commit and the freeze file's sha256; STATUS
 
@@ -1039,3 +1039,88 @@ false-alarms: an invoice's key, from v1.1.0: v1.0.0 clean; main meta_user_id; wi
 claims not as written: 0
 exit 0
 Thu Dec 24 15:54:38 -03 2026
+
+## 36. lines-g-3-p12.out: P12, what each line of the two public lists that the password's rule changes says, run by the kit of v1.0.0 and by the new rules; docs/not-caught.md, docs/false-alarms.md, the report
+
+Thu Dec 24 17:12:54 -03 2026
+not-caught, fixed: a type in Python: v1.0.0 clean; main password_assignment
+not-caught, fixed: in TypeScript: v1.0.0 clean; main password_assignment
+not-caught, fixed: in Rust: v1.0.0 clean; main password_assignment
+not-caught, fixed: in Go: v1.0.0 clean; main password_assignment
+not-caught, fixed: C's brackets: v1.0.0 clean; main password_assignment
+not-caught, fixed: a prefix, f: v1.0.0 clean; main password_assignment
+not-caught, fixed: b: v1.0.0 clean; main password_assignment
+not-caught, fixed: r: v1.0.0 clean; main password_assignment
+not-caught, fixed: C#'s @: v1.0.0 clean; main password_assignment
+not-caught, fixed: three quotes: v1.0.0 clean; main password_assignment
+not-caught, fixed: JavaScript's backticks: v1.0.0 clean; main password_assignment
+not-caught, fixed: parentheses: v1.0.0 clean; main password_assignment
+not-caught, fixed: JSON inside JSON: v1.0.0 clean; main password_assignment
+not-caught, fixed: a notebook's cell: v1.0.0 clean; main password_assignment
+not-caught, fixed: an escaped quote early: v1.0.0 clean; main password_assignment
+not-caught, fixed: a second key with no space: v1.0.0 clean; main password_assignment
+not-caught, fixed: the same in a configuration file: v1.0.0 clean; main password_assignment
+not-caught, fixed: the same key on an if's line: v1.0.0 clean; main password_assignment
+not-caught: SecretStr: v1.0.0 clean; main clean
+not-caught: a field's default: v1.0.0 clean; main clean
+not-caught: Rust's Some: v1.0.0 clean; main clean
+not-caught: a list: v1.0.0 clean; main clean
+not-caught: ??=: v1.0.0 clean; main clean
+not-caught: #define: v1.0.0 clean; main clean
+not-caught: the next line: v1.0.0 clean; main clean
+not-caught: a text with a field too: v1.0.0 clean; main clean
+not-caught: an unknown type in small letters: v1.0.0 clean; main clean
+not-caught: Zig's slice: v1.0.0 clean; main clean
+not-caught: a type between quotes: v1.0.0 clean; main clean
+not-caught: TypeScript's old assertion: v1.0.0 clean; main clean
+not-caught: a typed key's own name: v1.0.0 clean; main clean
+not-caught: the end of a Final's name: v1.0.0 clean; main clean
+not-caught, from v1.1.0: a literal as a command's argument: v1.0.0 password_assignment; main clean
+not-caught, from v1.1.0: words between backticks in a quoted here-document: v1.0.0 password_assignment; main clean
+false-alarms: a command that gives a name to an option named as a key: v1.0.0 password_assignment; main password_assignment; with the way out, v1.0.0 clean, main clean
+false-alarms, from v1.1.0: a typed name: v1.0.0 clean; main password_assignment; with the way out, v1.0.0 clean, main clean
+false-alarms, from v1.1.0: a one-line if's body, after a log's date: v1.0.0 clean; main password_assignment; with the way out, v1.0.0 clean, main clean
+false-alarms, from v1.1.0: a one-line if's body, inside a text: v1.0.0 clean; main password_assignment; with the way out, v1.0.0 clean, main clean
+not-caught: a literal inside a command with no quote like the one that opens it: v1.0.0 clean; main clean
+not-caught, from v1.1.0: a text that reads as a file's name, right after a key's name in a command: v1.0.0 password_assignment; main clean
+false-alarms, from v1.1.0: a typed kind: v1.0.0 clean; main password_assignment; with the way out, v1.0.0 clean, main clean
+false-alarms, fixed: an unquoted read with a space: v1.0.0 password_assignment; main clean; with the way out, v1.0.0 clean, main clean
+false-alarms, fixed: a compose file's read with a text: v1.0.0 password_assignment; main clean; with the way out, v1.0.0 clean, main clean
+false-alarms, fixed: a command with quotes of its own: v1.0.0 password_assignment; main clean; with the way out, v1.0.0 clean, main clean
+false-alarms, fixed: a template with quotes of its own: v1.0.0 password_assignment; main clean; with the way out, v1.0.0 clean, main clean
+false-alarms, fixed: a program between backticks: v1.0.0 password_assignment; main clean; with the way out, v1.0.0 clean, main clean
+false-alarms, fixed: a prompt: v1.0.0 password_assignment; main clean; with the way out, v1.0.0 clean, main clean
+claims not as written: 0
+exit 0
+Thu Dec 24 17:12:59 -03 2026
+
+## 37. cross-password-3-p12.out: P12, this step's own grammar of assignments, crossed by v1.0.0's rule and by the new one, by form: what stops being blocked is all in the classes that the owner accepted; the report
+
+Thu Dec 24 17:12:54 -03 2026
+password: 806400 texts; the old side stops 187050, the new 227586
+stopped by the old side alone, in the list's classes: class 1, a command with no quotes around it: 858; class 13, a literal that is not drawn, as a command's argument: 1716; class 2, a command between quotes: 8646; class 3, a variable with a message, a template with a filter: 858; class 4, Terraform's interpolation: 2574; class 5, backticks in a shell script: 204; class 6, the end of a text: 1224
+stopped by the old side alone, outside them: 0 texts, 0 kinds
+stopped by the new side alone: 56616 texts, 558 kinds
+  29916  [83 firsts: " % (a, b) "  " + name + "  " <v>"  " <words>"  " PW; echo all of it "  """<v>""" ...]  WITH  a.py | password_assignment  a.md | password_assignment
+  17508  [86 firsts: " % (a, b) "  " + name + "  " <v>"  " <words>"  " PW; echo all of it "  """<v>""" ...]  WITH  a.ts | password_assignment
+   9192  [102 firsts:  <v>   <words>  " % (a, b) "  " + name + "  " <v>"  " <words>" ...]  WITH  a.sh | password_assignment  a.yaml | password_assignment  .env.example | password_assignment
+stopped by both, one type more by the new: 0 texts, 0 kinds
+stopped by both, another excerpt: 3402 texts, 39 kinds
+   1701  [5 firsts: "$(PGPASS<none>WORD="<words>" psql -h x)"  "$(cat f \"  "$(echo <words> \"  "<v>\"  "<v>\"<v2>"]  WITH  a.py  a.ts  a.md
+   1701  [8 firsts: "$(PGPASS<none>WORD="<words>" psql -h x)"  "$(cat f \"  "$(echo <words> \"  "<v>\"  "<v>\"<v2>"  $(PGPASS<none>WORD="<words>" psql -h x)  n,tok<none>en="<v>"  n,tok<none>en='<v>']  WITH  a.sh  a.yaml  .env.example
+exit 0
+Thu Dec 24 17:13:13 -03 2026
+
+## 38. cross-defaults-3-p12.out: P12, a literal inside a read, in 97 forms of read, six values and six kinds of file, and 97 common lines with no secret, by v1.0.0's rule and by the new one; the report
+
+Thu Dec 24 17:12:54 -03 2026
+a literal inside a read: 219996 lines; v1.0.0 stops 104652, the tree 99585; stopped by v1.0.0 alone 6894
+  stopped by v1.0.0 alone: $(DB_PP=L cli x) in .env.example a.sh a.yaml; $(cli --PP "$X" --other "L") in .env.example a.json a.py a.sh a.tf a.yaml; `cli --PP L` in a.sh; $(longcommand --PP=L x) in .env.example a.sh a.yaml; $(longcommand --db-PP L x) in .env.example a.sh a.yaml; $(LONG_DB_PP=L cli x) in .env.example a.sh a.yaml; $(longcommand --PP "$X" --other "L") in .env.example a.json a.py a.sh a.tf a.yaml; `longcommand --PP L` in a.sh; $(longcommand --name "PP" --value "L") in .env.example a.json a.py a.sh a.tf a.yaml; $(longcommand -p "L") in .env.example a.json a.py a.sh a.tf a.yaml; $(longcommand <<< 'L') in .env.example a.json a.py a.sh a.tf a.yaml; $(longcommand --PP-stdin <<< "L") in .env.example a.json a.py a.sh a.tf a.yaml; $(longcommand --from-literal=PP=L) in .env.example a.sh a.yaml; $(longcommand "scheme<u>u:L@h/x") in .env.example a.json a.py a.sh a.tf a.yaml; $(longcommand "PP is L") in .env.example a.json a.py a.sh a.tf a.yaml; $(longcommand "[PP] L") in .env.example a.json a.py a.sh a.tf a.yaml
+  another excerpt: $(curl -d "{\"PP\": \"L\"}" https<u>x.test) in .env.example a.json a.py a.sh a.tf a.yaml
+common lines with no secret: 97; v1.0.0 stops 53, the tree 4
+  the tree stops: play.yml | P: {{lookup('community.hashi_vault.hashi_vault','secret=app/db:P')}}
+  the tree stops: run.sh | P="$(gcloud secrets versions access latest --secret="db-P")"
+  the tree stops: a.ts | type T = 'identifier' | 'operator';
+  the tree stops: run.sh | ="$(gcloud secrets versions access latest --secret "db-P" --project "my-project")"
+exit 0
+Thu Dec 24 17:13:01 -03 2026
