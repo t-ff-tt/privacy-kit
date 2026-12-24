@@ -1,0 +1,76 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 506,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 515,
+   "excerpt": "main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 535,
+   "excerpt": "the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 542,
+   "excerpt": "tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 606,
+   "excerpt": "with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 693,
+   "excerpt": "each at an assertion of its own case: 78"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 862,
+   "excerpt": "gone 0; the others the same, in the same order: True"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 871,
+   "excerpt": "1809626..4222f60  main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 878,
+   "excerpt": "push, completed, success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 920,
+   "excerpt": "the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 930,
+   "excerpt": "the scan: clean but for the classes decision 148 accepts, both planted ones as expected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 941,
+   "excerpt": "the runs counted against the scanned: the same"
+  }
+ ]
+}

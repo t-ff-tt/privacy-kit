@@ -61,10 +61,14 @@ The checker gave 17 findings, 2 of them high, and the outside tool 22 points, 12
 
 **A line that came out different, and its cause.** The first tables after the fix said that gitleaks had not read the file of 3 cases, where P10's record says 0. Each reading was proved: three of the five planted review cases are binary files, which gitleaks skips, and which its side had counted as quiet. The count of P10's record is of the cases that must block, and is still 0; the three have a line of their own. No published number changes.
 
+## Its acceptance and its push
+
+- **On the push's last commit, `4222f60`, before it:** the suite, with nothing beside it, 1,724 of 1,724 (30); the None-check, 1,724 judged and 0 passing (31); the 26 tests with no red, by 55 mutants, each at an assertion of its own case (32); the step's other mutants, 78 of 78 (33); the CI's steps in a clone (34); the planted set's tables, as above (35); the checks before publishing, each zero beside its planted one (28); and the dry run (29).
+- **Pushed** (`1809626..4222f60`) with the owner's ok, by `push_close.sh` of decision 97's sha256, through the kit's own pre-push alone: 9 commits and 127 files, clean (36). The CI green, four jobs of four, Ubuntu's two among them (37); the remote's refs as expected, the tag unmoved (38); the 38 runs' logs scanned, clean but for the classes decision 148 accepts (39), and the runs listed the same as the scanned (40); and secret scanning's alerts, counted by the owner right before it, 0 open and 0 closed.
+
 ## What this step does not prove
 
 - A mutant "killed" whose child was ended from outside, at the very assertion of its case: the limit that the instrument's docstring already states.
 - A parametrized case taken off its list, which only pytest's collection shows.
 - A skip inside a fixture or a helper, which `tools/check_tests.py` does not see, and says so.
-- That the new cases hold on Linux: the CI's two Ubuntu jobs say so, after the push.
 - That a version's README is refused in the hands of whoever does not run the CI's steps: the suite alone does not read the kit against its record.
