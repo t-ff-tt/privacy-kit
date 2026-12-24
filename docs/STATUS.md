@@ -35,7 +35,7 @@
 
 ## The next step
 
-1. **P11** (decisions 153 and 160; [method/expectations/P11.md](method/expectations/P11.md)), the missing proofs and the tools, is closed. Next, **P12, the rules** (decisions 163 to 168 and 181; [method/expectations/P12.md](method/expectations/P12.md)): its commits are in; now its close: its checker and the outside review tool, each only by the owner's word at the time, one triage, its acceptance and its push. Its commits are local until then (decision 152).
+1. **P11** (decisions 153 and 160; [method/expectations/P11.md](method/expectations/P11.md)), the missing proofs and the tools, is closed. Next, **P12, the rules** (decisions 163 to 168 and 181; [method/expectations/P12.md](method/expectations/P12.md)): its commits are in; now its close: its checker, whose brief is written ([method/briefs/session-p12-checker.md](method/briefs/session-p12-checker.md)), and the outside review tool, each by the owner's word, one triage, its acceptance and its push. Its commits are local until then (decision 152).
 2. **The open items**, each with the trigger and the proposed fix:
    - **The marks' removal** (decision 50): done at P7, the pre-push's mark out, PM21 its test that the hook blocks with no rule; checked at P9's freeze: none left ([method/P9/notes-outputs.txt](method/P9/notes-outputs.txt), 60).
    - **A checker's estimate** (decision 34, its note of 2026-11-25): the line by the bytes its brief lists times the median of the checkers' measured ratios; the blind reviewer's stays the line, which P6's reviewer, the first on Fable 5.2, passed at 1.10 times its top, and P7's at 1.12 (decision 34, its note of 2026-11-28); P7's session checker used 0.97 times its own ([method/P7/checker-launch.txt](method/P7/checker-launch.txt)), AF's 0.83 ([method/AF/checker-launch.txt](method/AF/checker-launch.txt)), AF2's 1.02 ([method/AF2/checker-launch.txt](method/AF2/checker-launch.txt)), and P8's 1.10 ([method/P8/checker-launch.txt](method/P8/checker-launch.txt)); P9's 0.99 and P10's 0.58 ([method/P10/session-checker-launch.txt](method/P10/session-checker-launch.txt)).
@@ -65,4 +65,4 @@
 
 ## What is waiting for the owner
 
-- **P12's close**: the word to launch its checker, and the one for the outside review tool's pass (decision 175); then its push, with the count of secret scanning's alerts (decision 152).
+- **P12's close**: whatever its two reviews bring that touches a decision, a limit or the ceiling, in one triage, both launched by the owner's word ([method/P12/checker-launch.txt](method/P12/checker-launch.txt); decision 175); then its push, with the count of secret scanning's alerts (decision 152).

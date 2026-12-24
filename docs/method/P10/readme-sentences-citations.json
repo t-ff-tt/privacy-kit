@@ -30,7 +30,7 @@
  {"type": "repository", "file": "docs/not-caught.md", "line": 47, "excerpt": "- A file that a clean filter rewrites on its way into Git"},
  {"type": "repository", "file": "docs/not-caught.md", "line": 77, "excerpt": "## Fixed on `main`, still true of v1.0.0"},
  {"type": "repository", "file": "tests/test_p12_rules.py", "line": 320, "excerpt": "def test_these_forms_block("},
- {"type": "repository", "file": "docs/DECISIONS.md", "line": 1389, "excerpt": "181. **P12's expectation, approved whole: from 1,594 to 1,724 lines, w"},
+ {"type": "repository", "file": "docs/DECISIONS.md", "line": 1390, "excerpt": "181. **P12's expectation, approved whole: from 1,594 to 1,724 lines, w"},
  {"type": "repository", "file": "docs/PLAN.md", "line": 26, "excerpt": "- **What it protects against:** a leak by carelessness, of a person or of an agent."},
  {"type": "repository", "file": "docs/DECISIONS.md", "line": 38, "excerpt": "6. **The stack: Python 3.13 or newer, only the standard library at run"},
  {"type": "repository", "file": "pyproject.toml", "line": 11, "excerpt": "requires-python = \">=3.13\""},

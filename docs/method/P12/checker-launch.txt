@@ -1,0 +1,19 @@
+# P12: the launch of its checker; this part is written before it starts, its return after it
+
+## What its brief lists, in bytes, by git's own diff and the files' sizes, on the commit before the brief's own
+the three files of the rules, now: 45,649
+the same three, in v1.0.0: 23,186
+the expectation, and what stops being blocked: 56,693
+the rest of the step's code, its tests among it, less the list of mutants: 125,547
+the report, less its last section: 11,192
+the step's words outside docs/method: 68,109
+the brief: 8,394
+in all: 338,770; besides, only what a claim rests on: of P12's outputs, the sections 27 to 48, 52,752; of the red, its titles and its counts; and the mutants it doubts
+
+## The expected cost: by the two rounds of the same model at the same effort on this repository that read a step whole or a part of one, each by its transcript, at the list prices of the price page
+P11's checker: a list of 225,525 bytes; 19 minutes; its context's peak 461,916 tokens; 6.83 dollars
+P10b's checker: 19 minutes; its context's peak 502,019 tokens; 8.02 dollars
+the estimate: 10 to 14 dollars, 25 to 45 minutes, by the size of its list beside P11's
+the ceiling: 60 minutes; the stop: that ceiling, a context of 800,000 tokens, another model, or a call outside its brief, read in its transcript by the session notes' checker_watch_p10b.py, which says too when it passes 14 dollars
+
+## The brief: docs/method/briefs/session-p12-checker.md, sha256 d5480f249a1a390ab0967c934e76dacc00d020a4a68c907e3520c9ffbabc18ca, 8,394 bytes
