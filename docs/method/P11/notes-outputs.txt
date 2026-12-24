@@ -1,6 +1,6 @@
 # P11's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P11's expectation, with part A's results on v1.0.0, its defects planted in the suite of that night, an outside check's findings proved again, the size and the tools as they were; and 1 to 13 at P11's green, with the two rulers of gitleaks' side, the planted set's tables, the step's mutants, the suite and the size; and 1 to 18 after P11's checker and the outside review tool, with the checker's excerpts and both reviews' points built again; and 1 to 27 at the green of what the two reviews found, with the rulers, the tables, the mutants, the None-check, the suite and the size again; and 1 to 40 after P11's push, with its acceptance, the push, its CI, the refs and the logs' scan; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 22:00:11 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-23, sections 1 to 8 at P11's expectation, with part A's results on v1.0.0, its defects planted in the suite of that night, an outside check's findings proved again, the size and the tools as they were; and 1 to 13 at P11's green, with the two rulers of gitleaks' side, the planted set's tables, the step's mutants, the suite and the size; and 1 to 18 after P11's checker and the outside review tool, with the checker's excerpts and both reviews' points built again; and 1 to 27 at the green of what the two reviews found, with the rulers, the tables, the mutants, the None-check, the suite and the size again; and 1 to 40 after P11's push, with its acceptance, the push, its CI, the refs and the logs' scan; and 1 to 44 at v1.1's block of questions, answered, with shapes that its lists did not say, Meta's examples, the oldest Git and the type checker's count; these keep their numbers. The clock at this bring, by bring.py's `date`: Wed Dec 23 22:20:25 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. after-today-p11.out: P11, before its expectation: each result under "After" in its part A, run on v1.0.0 by this repository's pinned installation, on repositories built at run time: 54 checks, 0 not as said; P11's expectation
 
@@ -941,3 +941,70 @@ listed and not scanned: 0; scanned and not listed: 0
 the runs counted against the scanned: the same
 exit 0
 Wed Dec 23 21:59:54 -03 2026
+
+## 41. unlisted-forms-v11-2.out: v1.1's block, after P11's close: shapes that an outside rehearsal named, on v1.0.0, by the pinned kit, each beside its control: seven that pass with no alarm, two stopped by mistake, and a PDF read in clear; decisions 166, 167 and 170; docs/not-caught.md; STATUS
+
+Wed Dec 23 22:19:53 -03 2026
+the kit: kit 1.0.0
+ok | passes | an e-mail address with %40, in a link's query | exit 0
+ok | control | the same with the sign itself | exit 1, email
+ok | passes | an e-mail address with %40, in a mailto link | exit 0
+ok | control | the same with the sign itself | exit 1, email
+ok | passes | an e-mail address with a JSON escape for its sign | exit 0
+ok | control | the same with the sign itself | exit 1, email
+ok | passes | an if on one line that tests the key it sets | exit 0
+ok | passes | an elif on one line that tests the key it sets | exit 0
+ok | passes | the same if in a notebook's cell, single quotes | exit 0
+ok | control | an if on one line that tests another name | exit 1, password_assignment
+ok | control | the assignment on a line of its own | exit 1, password_assignment
+ok | control | the assignment alone in a notebook's cell, single quotes | exit 1, password_assignment
+ok | passes | a CPF right after a written \x0a | exit 0
+ok | control | a CPF after a space | exit 1, cpf
+ok | stopped by mistake | a decorator with a period on an added line of a diff | exit 1, email
+ok | control | the same decorator in the file itself | exit 0
+ok | stopped by mistake | an image pinned by its digest after docker:// | exit 1, url_credentials
+ok | control | the same image by its version alone | exit 0
+ok | read in clear | a PDF whose text is in clear and holds a CPF | exit 1, cpf
+ok | control | the same PDF with no CPF, which passes as clean | exit 0
+passes: 7 of 7; control: 10 of 10; stopped by mistake: 2 of 2; read in clear: 1 of 1
+shapes and controls: 20; not as expected: 0
+exit 0
+Wed Dec 23 22:19:56 -03 2026
+
+## 42. meta-examples-digits-v11.out: v1.1's block, after P11's close: the length of the examples of a business-scoped user id on Meta's two public pages, never an example; decision 164
+
+Wed Dec 23 22:13:14 -03 2026
+the business-scoped user IDs: 2,517,992 characters read
+  without ENT: 1 different examples; after the last period: 20 characters, digits alone
+  with ENT: 2 different examples; after the last period: 20 characters, digits alone
+the text messages webhook reference: 1,651,122 characters read
+  without ENT: 1 different examples; after the last period: 20 characters, digits alone
+  with ENT: 1 different examples; after the last period: 20 characters, digits alone
+examples read: 5
+exit 0
+Wed Dec 23 22:13:17 -03 2026
+
+## 43. git-floor-v11.out: v1.1's block, after P11's close: the version of Git that brought the option `kit install` asks for, by Git's own manual at four versions and its release notes; decision 176
+
+Wed Dec 23 22:15:30 -03 2026
+src/privacy_kit/install.py asks for `worktree list` with -z on line(s) 65
+Git v2.34.0, its manual of worktree: 19,815 characters; `list` takes: [--porcelain]
+Git v2.35.0, its manual of worktree: 19,820 characters; `list` takes: [-v | --porcelain]
+Git v2.36.0, its manual of worktree: 20,183 characters; `list` takes: [-v | --porcelain [-z]]
+Git v2.37.0, its manual of worktree: 20,183 characters; `list` takes: [-v | --porcelain [-z]]
+Git 2.36's release notes: 19,129 characters; paragraphs on `worktree list`: 1
+  * "git worktree list --porcelain" did not c-quote pathnames and lock reasons with unsafe bytes correctly, which is worked around by introducing NUL terminated output format with "-z".
+this machine: git version 2.54.0 (Apple Git-157)
+the option is of Git 2.36: yes
+exit 0
+Wed Dec 23 22:15:32 -03 2026
+
+## 44. types-v11.out: v1.1's block, after P11's close: the type checker over a copy of src/, by its default, with the functions with no annotation checked too, and by its strict mode; decision 178
+
+Wed Dec 23 22:15:54 -03 2026
+mypy 2.5.0 (compiled: yes); src/ of 68bc7a1
+its default: exit 1; Found 1 error in 1 file (checked 13 source files)
+functions with no annotation too: exit 1; Found 20 errors in 7 files (checked 13 source files)
+its strict mode: exit 1; Found 385 errors in 12 files (checked 13 source files)
+exit 0
+Wed Dec 23 22:15:56 -03 2026

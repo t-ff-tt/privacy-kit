@@ -11,6 +11,7 @@
 - A password written without quotes outside a configuration file or a shell script, as in a README or a commit message (decision 53).
 - A password given another way than by `=` or `:` right after its key: a comparison, a call's argument, as PHP's `define`, a name and a value on two lines, as in Kubernetes, or an XML element (decision 155).
 - The second of two password assignments with no space between them, when the first one's value has no quotes, as in a call's arguments: the first value takes in the second key (decision 157).
+- A password set on the line of the `if` or the `elif` that tests its key, as `if not password: password = "<literal>"` ([method/P11/notes-outputs.txt](method/P11/notes-outputs.txt), 41).
 - A read's default value, as `os.getenv("<KEY>", "<literal>")`, the shell's `${<KEY>:-<literal>}` or a template's default (decision 64).
 - A key's value written after a space, as a command line's `--api-key` and its value, and the token of an `Authorization: Bearer` header (decision 83).
 - A password after `=>` with a bare name as its key, as in Perl's hash, which is the shape of a one-parameter arrow function (decision 60).
@@ -23,6 +24,7 @@
 - A URL with credentials whose host is a field, a variable or empty, as `@{host}`, `@${DB_HOST}` or a socket's `@/`: the kit asks for a letter, a digit or `[` right after the `@` (decision 157).
 - A token, a CPF, a CNPJ, a phone number or a home folder's path right after a written escape, `\n`, `\t`, `\r\n` or `%20`, as in JSON, a log or a link: the escape's last character counts as glued to the value. An e-mail address, a URL with credentials, a password assignment and a private key right after a written `\n` do block (decision 155).
 - An e-mail address right after a web address with no slash after its host and a comma, a semicolon or a vertical bar, as in a CSV whose site column comes before the e-mail's (decision 155).
+- An e-mail address whose sign is written with an escape, as `%40` in a link or `\u0040` in JSON ([method/P11/notes-outputs.txt](method/P11/notes-outputs.txt), 41; decision 166).
 - A CPF or a CNPJ in part of its format, as nine digits, a hyphen and two, or a CNPJ with its slash and its hyphen alone (decision 155).
 - A value glued to a letter or to `_`, such as `cpf` followed right by its digits (decision 56).
 - A landline written as ten bare digits; a phone written as 11 bare digits whose number starts with 6, 7 or 8; a phone with a dot as its separator or with a carrier's prefix; the 12-digit form with no 9 after the area code, when its eight digits do not start with 2 to 6 (decision 56).

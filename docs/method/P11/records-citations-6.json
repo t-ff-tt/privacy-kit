@@ -1,0 +1,88 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 969,
+   "excerpt": "passes: 7 of 7; control: 10 of 10; stopped by mistake: 2 of 2; read in clear: 1 of 1"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 967,
+   "excerpt": "ok | read in clear | a PDF whose text is in clear and holds a CPF | exit 1, cpf"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 949,
+   "excerpt": "ok | passes | an e-mail address with %40, in a link's query | exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 953,
+   "excerpt": "ok | passes | an e-mail address with a JSON escape for its sign | exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 955,
+   "excerpt": "ok | passes | an if on one line that tests the key it sets | exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 956,
+   "excerpt": "ok | passes | an elif on one line that tests the key it sets | exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 963,
+   "excerpt": "ok | stopped by mistake | a decorator with a period on an added line of a diff | exit 1, email"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 965,
+   "excerpt": "ok | stopped by mistake | an image pinned by its digest after docker:// | exit 1, url_credentials"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 979,
+   "excerpt": "with ENT: 2 different examples; after the last period: 20 characters, digits alone"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 983,
+   "excerpt": "examples read: 5"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 998,
+   "excerpt": "the option is of Git 2.36: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 1006,
+   "excerpt": "its default: exit 1; Found 1 error in 1 file (checked 13 source files)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 1007,
+   "excerpt": "functions with no annotation too: exit 1; Found 20 errors in 7 files (checked 13 source files)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P11/notes-outputs.txt",
+   "line": 1008,
+   "excerpt": "its strict mode: exit 1; Found 385 errors in 12 files (checked 13 source files)"
+  }
+ ]
+}

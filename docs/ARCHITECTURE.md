@@ -1,6 +1,6 @@
 # Architecture: the choices
 
-*The [README](../README.md#architecture) shows the hooks and the pieces, drawn from the code. This page holds the choices behind them, each with what was discarded (decision 154). The life of a commit and of a push, the failures, the trust and the use in a team wait for v1.1's next block of questions.*
+*The [README](../README.md#architecture) shows the hooks and the pieces, drawn from the code. This page holds the choices behind them, each with what was discarded (decision 154). The life of a commit and of a push, the failures, the trust and the use in a team come at the end of v1.1, after its rules change (decision 177).*
 
 ## The choices, and what was discarded
 

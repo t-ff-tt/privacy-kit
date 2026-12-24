@@ -13,7 +13,7 @@ kit: blocked: 1 finding
 
 **The blind test: <!-- n: blind -->372 of 372<!-- /n --> cases came out as expected.** An AI agent that never saw the code wrote them before the code existed, and they ran once, after it froze. Of the <!-- n: secrets-read -->44<!-- /n --> must-block secrets that both tools read, gitleaks, an open-source scanner, caught <!-- n: secrets-gitleaks -->20<!-- /n --> and the kit <!-- n: secrets-kit -->44<!-- /n -->. The cases come from the kit's own promise, which favors the kit; why [gitleaks caught no password](docs/how-it-was-measured.md#the-planted-set) was not recorded.
 
-**Among [what v1.0.0 lets through](docs/not-caught.md) with no alarm:** common password forms, with a type annotation or a prefix such as `f` before the quotes, or with triple or escaped quotes; a token, a CPF, a CNPJ, a phone number or a home path right after a written `\n`; an e-mail right after a bare web address and a comma; a URL with credentials whose host is a variable; GitHub's newest installation token; and the real content of two kinds of file it calls clean, a PDF with no NUL byte and a Git LFS pointer. Fixes are proposed for v1.1, not decided.
+**Among [what v1.0.0 lets through](docs/not-caught.md) with no alarm:** common password forms, with a type annotation or a prefix such as `f` before the quotes, or with triple or escaped quotes; a token, a CPF, a CNPJ, a phone number or a home path right after a written `\n`; an e-mail right after a bare web address and a comma; a URL with credentials whose host is a variable; GitHub's newest installation token; and the real content of two kinds of file it calls clean, a PDF with no NUL byte and a Git LFS pointer. Fixes for v1.1 are decided, not made.
 
 It guards against carelessness, not against someone who means to leak. Python 3.13 or newer, on macOS or Linux; no dependency, no AI at run time, no service, no cost. A script writes every measured number here from a committed record. [Resumo em português](#resumo-em-português)
 
@@ -93,7 +93,7 @@ The shapes at the top, in contents, paths, messages, tags and branch names; and 
 - A commit and a push both made with `--no-verify`.
 - Windows: no test runs there.
 
-[The <!-- n: limits -->50<!-- /n --> known limits](docs/not-caught.md).
+[The <!-- n: limits -->52<!-- /n --> known limits](docs/not-caught.md).
 
 ## Known false alarms
 
