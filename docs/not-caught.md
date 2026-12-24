@@ -14,6 +14,7 @@
 - A password set on the line of the `if` or the `elif` that tests its key, as `if not password: password = "<literal>"` ([method/P11/notes-outputs.txt](method/P11/notes-outputs.txt), 41).
 - A read's default value, as `os.getenv("<KEY>", "<literal>")`, the shell's `${<KEY>:-<literal>}` or a template's default (decision 64).
 - A key's value written after a space, as a command line's `--api-key` and its value, and the token of an `Authorization: Bearer` header (decision 83).
+- A user's password after a command's `-u` or `--user`, as in `curl -u app:<password>`, alone or in a command whose output a key takes ([method/P12/notes-outputs.txt](method/P12/notes-outputs.txt), 19).
 - A password after `=>` with a bare name as its key, as in Perl's hash, which is the shape of a one-parameter arrow function (decision 60).
 - A space between a quoted key and the `]` of an assignment by index (P6's IX10).
 

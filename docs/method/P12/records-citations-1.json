@@ -1,0 +1,166 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 27,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 43,
+   "excerpt": "git ls-remote origin: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 51,
+   "excerpt": "the last run, by gh run view --json: 4222f6078d87daf27f0179b9f0a7bec20f005cca completed success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 90,
+   "excerpt": "its --version: 2.1.356 (Claude Code) (exit 0)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 104,
+   "excerpt": "the pushed commit 4222f6078d87; the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 115,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 125,
+   "excerpt": "uploaded: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 142,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 149,
+   "excerpt": "kit: clean: 3 commits, 25 files, 0 tags, 1 name"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 171,
+   "excerpt": "passed 1724 of the 1724 collected; the tree still: yes (db6fa9bd1b741af9); 389 s"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 381,
+   "excerpt": "13 failed, 1711 passed in 1723.58s (0:28:43)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 516,
+   "excerpt": "1724 passed in 788.35s (0:13:08)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 550,
+   "excerpt": "4222f60..4a6694b  main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 562,
+   "excerpt": "the pushed commit 4a6694b0d0f0; the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 620,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 676,
+   "excerpt": "claims 49; hold 47; do not 2"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 683,
+   "excerpt": "440 cases ran on 1.0.0: 179 come out as P12 promises"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 699,
+   "excerpt": "PA16: 13, as promised 13, blocks 0: clean"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 770,
+   "excerpt": "different errors: 20; in every run: 20"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 801,
+   "excerpt": "the lots together: 26,977 files read"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 815,
+   "excerpt": "in all: 1416; the draft's sum of what was written once: 1,414"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 822,
+   "excerpt": "blobs read 1780 of 1780; messages 217"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 834,
+   "excerpt": "by part: code 14,841, the rest 4,750, translations 43,791"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 845,
+   "excerpt": "to review 0; past 1.5 s 0; the least 0.23 s, the middle 0.32 s, the most 0.56 s; the load after 3.23"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 860,
+   "excerpt": "a co-author in every message: 572 own files, 1000 commits: 48.8 s of 60, exit 0, read whole True; the load 2.64"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 569,
+   "excerpt": "the run of 4a6694b0d0f0097bc2381408d2ebc401141d3e75 on main, by gh run view --json (no run id): push, completed, success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 609,
+   "excerpt": "the scan: clean but for the classes decision 148 accepts, both planted ones as expected"
+  }
+ ]
+}
