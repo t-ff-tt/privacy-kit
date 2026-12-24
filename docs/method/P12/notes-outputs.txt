@@ -1,6 +1,6 @@
 # P12's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; section 35 at Meta's id; sections 36 to 38 at the password's rule; sections 39 and 40 at the value after a written escape; section 41 at the tokens' prefixes, for the history's time; sections 42 to 48 at the step's report, the measures on the landed code; section 49 at the triage of the step's two reviews; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 19:46:19 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; section 35 at Meta's id; sections 36 to 38 at the password's rule; sections 39 and 40 at the value after a written escape; section 41 at the tokens' prefixes, for the history's time; sections 42 to 48 at the step's report, the measures on the landed code; section 49 at the triage of the step's two reviews; sections 50 to 57 at the commit that mends what the reviews found; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 19:55:34 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p12.out: P12's opening: the session's checks, with the pinned commit and the freeze file's sha256; STATUS
 
@@ -1484,3 +1484,322 @@ S-14 low, blocks False: its excerpt in docs/false-alarms.md 1 time; its citation
 findings 14, doubts 6; on 1233c8e; that fail 0
 exit 0
 Thu Dec 24 19:46:10 -03 2026
+
+## 50. cross-reads-before-3-p12.out: P12, after its two reviews: a literal inside a read, by the place where it stands, v1.0.0's rules beside those of the commit that the reviews read: what v1.0.0 alone stops, with its class or with none; the report
+
+Thu Dec 24 19:47:04 -03 2026
+a literal inside a read, by its placement: 110175 lines, 152 placements; v1.0.0 stops 70513, and alone 11802: 4182 in the places that the owner accepted (classes 1, 2, 4, 5 and 13), 7620 outside, in 78 placements
+  a key, a colon and a space: 154 of 980: " it's-<words> p\"s-<words> pa\$\$<words>; ' say"<words>; \" it's-<words>; none <under> <words> pa\$\$<words> pa\;s\|<words>
+  a key and a colon: 126 of 980: " it's-<words> p\"s-<words> pa\$\$<words>; ' say"<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  a key and =: 126 of 980: " it's-<words> p\"s-<words> pa\$\$<words>; ' say"<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  a key, = in spaces: 154 of 980: " it's-<words> p\"s-<words> pa\$\$<words>; ' say"<words>; \" it's-<words>; none <under> <words> pa\$\$<words> pa\;s\|<words>
+  a key's option of one bar: 112 of 804: " it's-<words> p\"s-<words> pa\$\$<words>; ' say"<words>; \" it's-<words>; none <under> <words> pa\$\$<words> pa\;s\|<words>
+  the same with =: 126 of 980: " it's-<words> p\"s-<words> pa\$\$<words>; ' say"<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  a key's option: 56 of 804: " p\"s-<words> pa\$\$<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  a key's option with =: 74 of 980: " p\"s-<words> pa\$\$<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  a longer key's option: 56 of 804: " p\"s-<words> pa\$\$<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  a longer key's option with =: 74 of 980: " p\"s-<words> pa\$\$<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  -D and a key: 126 of 980: " it's-<words> p\"s-<words> pa\$\$<words>; ' say"<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  -e and a key: 126 of 980: " it's-<words> p\"s-<words> pa\$\$<words>; ' say"<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  --set and a key's path: 126 of 980: " it's-<words> p\"s-<words> pa\$\$<words>; ' say"<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  a variable of the command: 92 of 802: " it's-<words> p\"s-<words> pa\$\$<words>; ' say"<words>; none pa\$\$<words> pa\;s\|<words>
+  the second variable: 84 of 916: " it's-<words> p\"s-<words> pa\$\$<words>; ' say"<words>; none pa\$\$<words> pa\;s\|<words>
+  a key and =>: 96 of 804: " it's-<words> p\"s-<words> pa\$\$<words>; ' say"<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  a key and :=: 126 of 980: " it's-<words> p\"s-<words> pa\$\$<words>; ' say"<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  echo: 16 of 282: " p;a|s&s)<words>; ' p;a|s&s)<words>; none pa\;s\|<words>
+  echo -n: 32 of 564: " p;a|s&s)<words>; ' p;a|s&s)<words>; \" p;a|s&s)<words>; none pa\;s\|<words>
+  echo -e -n: 32 of 564: " p;a|s&s)<words>; ' p;a|s&s)<words>; \" p;a|s&s)<words>; none pa\;s\|<words>
+  printf: 58 of 840: " p;a|s&s)<words>; ' p;a|s&s)<words>; \" p;a|s&s)<words>; none pa\;s\|<words>
+  printf, its format: 56 of 804: " p;a|s&s)<words>; ' p;a|s&s)<words>; \" p;a|s&s)<words>; none pa\;s\|<words>
+  echo into a command: 16 of 282: " p;a|s&s)<words>; ' p;a|s&s)<words>; none pa\;s\|<words>
+  a command, then echo: 52 of 804: " p;a|s&s)<words>; ' p;a|s&s)<words>; \" p;a|s&s)<words>; none pa\;s\|<words>
+  a path to echo: 48 of 1044: " p;a|s&s)<words>; ' p;a|s&s)<words>; none pa\;s\|<words>
+  echo after ;: 52 of 804: " p;a|s&s)<words>; ' p;a|s&s)<words>; \" p;a|s&s)<words>; none pa\;s\|<words>
+  echo after &&: 52 of 804: " p;a|s&s)<words>; ' p;a|s&s)<words>; \" p;a|s&s)<words>; none pa\;s\|<words>
+  echo after ||: 8 of 804: none pa\;s\|<words>; in .env.local a.sh a.yaml
+  (?) a here-string: 262 of 804: " <spaced> <under> <words> it's-<words> p;a|s&s)<words> p\"s-<words> pa\$\$<words>; ' <spaced> <under> <words> p;a|s&s)<words> pa$$<words> say"<words>; \" <spaced> <under> <words> it's-<words> p;a|s&s)<words>; none <under> <words> pa\$\$<words> pa\;s\|<words>
+  (?) a here-string, glued: 262 of 804: " <spaced> <under> <words> it's-<words> p;a|s&s)<words> p\"s-<words> pa\$\$<words>; ' <spaced> <under> <words> p;a|s&s)<words> pa$$<words> say"<words>; \" <spaced> <under> <words> it's-<words> p;a|s&s)<words>; none <under> <words> pa\$\$<words> pa\;s\|<words>
+  (?) cat and a here-string: 150 of 564: " <spaced> <under> <words> it's-<words> p;a|s&s)<words> p\"s-<words> pa\$\$<words>; ' <spaced> <under> <words> p;a|s&s)<words> pa$$<words> say"<words>; \" <spaced> <under> <words> it's-<words> p;a|s&s)<words>; none <under> <words> pa\$\$<words> pa\;s\|<words>
+  a user's pair, -u: 210 of 804: " <spaced> <under> <words> it's-<words> p;a|s&s)<words> p\"s-<words> pa\$\$<words>; ' <spaced> <under> <words> p;a|s&s)<words> pa$$<words> say"<words>
+  (?) a user's pair, -u glued: 262 of 804: " <spaced> <under> <words> it's-<words> p;a|s&s)<words> p\"s-<words> pa\$\$<words>; ' <spaced> <under> <words> p;a|s&s)<words> pa$$<words> say"<words>; \" <spaced> <under> <words> it's-<words> p;a|s&s)<words>; none <under> <words> pa\$\$<words> pa\;s\|<words>
+  a user's pair, --user: 210 of 804: " <spaced> <under> <words> it's-<words> p;a|s&s)<words> p\"s-<words> pa\$\$<words>; ' <spaced> <under> <words> p;a|s&s)<words> pa$$<words> say"<words>
+  a user's pair, --user=: 210 of 804: " <spaced> <under> <words> it's-<words> p;a|s&s)<words> p\"s-<words> pa\$\$<words>; ' <spaced> <under> <words> p;a|s&s)<words> pa$$<words> say"<words>
+  openssl passwd: 72 of 1044: " p;a|s&s)<words>; ' p;a|s&s)<words>; \" p;a|s&s)<words>; none pa\;s\|<words>
+  htpasswd: 72 of 1044: " p;a|s&s)<words>; ' p;a|s&s)<words>; \" p;a|s&s)<words>; none pa\;s\|<words>
+  the next line, a key's option: 120 of 240: " <Words>1! <spaced> <under> <v> <words> it's-<words> p;a|s&s)<words> p\"s-<words> pa\$\$<words>; ' <Words>1! <spaced> <under> <v> <words> p;a|s&s)<words> pa$$<words> say"<words>; \" <Words>1! <spaced> <under> <v> <words> it's-<words> p;a|s&s)<words>; none <Words>1! <under> <v> <words> pa\$\$<words> pa\;s\|<words>; in .env.local a.sh a.yaml
+  the next line, echo: 120 of 240: " <Words>1! <spaced> <under> <v> <words> it's-<words> p;a|s&s)<words> p\"s-<words> pa\$\$<words>; ' <Words>1! <spaced> <under> <v> <words> p;a|s&s)<words> pa$$<words> say"<words>; \" <Words>1! <spaced> <under> <v> <words> it's-<words> p;a|s&s)<words>; none <Words>1! <under> <v> <words> pa\$\$<words> pa\;s\|<words>; in .env.local a.sh a.yaml
+  the next line, a pair: 120 of 240: " <Words>1! <spaced> <under> <v> <words> it's-<words> p;a|s&s)<words> p\"s-<words> pa\$\$<words>; ' <Words>1! <spaced> <under> <v> <words> p;a|s&s)<words> pa$$<words> say"<words>; \" <Words>1! <spaced> <under> <v> <words> it's-<words> p;a|s&s)<words>; none <Words>1! <under> <v> <words> pa\$\$<words> pa\;s\|<words>; in .env.local a.sh a.yaml
+  two lines on, a key's option: 120 of 240: " <Words>1! <spaced> <under> <v> <words> it's-<words> p;a|s&s)<words> p\"s-<words> pa\$\$<words>; ' <Words>1! <spaced> <under> <v> <words> p;a|s&s)<words> pa$$<words> say"<words>; \" <Words>1! <spaced> <under> <v> <words> it's-<words> p;a|s&s)<words>; none <Words>1! <under> <v> <words> pa\$\$<words> pa\;s\|<words>; in .env.local a.sh a.yaml
+  the first line, a key's option: 20 of 620: " p\"s-<words> pa\$\$<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>; in .env.local a.sh a.yaml
+  a command inside, a key's option: 84 of 960: " p\"s-<words> pa\$\$<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  a command inside, echo: 64 of 960: " p;a|s&s)<words>; ' p;a|s&s)<words>; \" p;a|s&s)<words>; none pa\;s\|<words>
+  after a command inside: 84 of 960: " p\"s-<words> pa\$\$<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  an array of the shell: 56 of 804: " p\"s-<words> pa\$\$<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  arithmetic before: 84 of 960: " p\"s-<words> pa\$\$<words>; \" it's-<words>; none pa\$\$<words> pa\;s\|<words>
+  a header, a key: 9 of 265: \" <spaced> <under> <words>; in a.sh
+  a header, a key and no space: 3 of 265: \" <spaced>; in a.sh
+  a form's body: 3 of 265: \" <spaced>; in a.sh
+  a form's body, the second: 3 of 265: \" <spaced>; in a.sh
+  a connection's text: 3 of 265: \" <spaced>; in a.sh
+  a connection's text, ;: 3 of 265: \" <spaced>; in a.sh
+  XML: 3 of 265: \" <spaced>; in a.sh
+  a pair in quotes: 9 of 265: \" <spaced> <under> <words>; in a.sh
+  in a template: a function: 21 of 60: " <spaced> <under> <words>; ' <spaced> <under> <words>
+  in a template: a function, the second: 21 of 60: " <spaced> <under> <words>; ' <spaced> <under> <words>
+  in a template: a function of another: 21 of 60: " <spaced> <under> <words>; ' <spaced> <under> <words>
+  in a template: a function with a variable: 21 of 60: " <spaced> <under> <words>; ' <spaced> <under> <words>
+  in a template: or: 15 of 45: " <spaced> <under> <words>; ' <spaced> <under> <words>; in a.js a.sh a.tf a.yaml
+  in a template: else: 15 of 45: " <spaced> <under> <words>; ' <spaced> <under> <words>; in a.js a.sh a.tf a.yaml
+  in a template: Go's function: 21 of 60: " <spaced> <under> <words>; ' <spaced> <under> <words>
+  in a template: Go's ternary: 21 of 60: " <spaced> <under> <words>; ' <spaced> <under> <words>
+  in a template: a map's value: 36 of 90: " <spaced> <under> <words>; ' <spaced> <under> <words>
+  glued after a read by nothing: 80 of 336: " <Word> <Words>1! <under> <v> <words>; ' <Word> <Words>1! <under> <v> <words>
+  glued after a read by ,: 295 of 420: " <Word> <Words>1! <under> <v> <words>; ' <Word> <Words>1! <under> <v> <words>; none <Word> <Words>1! <under> <v> <words>
+  glued after a read by ;: 240 of 360: " <Word> <Words>1! <under> <v> <words>; ' <Word> <Words>1! <under> <v> <words>; none <Word> <Words>1! <under> <v> <words>
+  glued after a read by &: 240 of 360: " <Word> <Words>1! <under> <v> <words>; ' <Word> <Words>1! <under> <v> <words>; none <Word> <Words>1! <under> <v> <words>
+  glued after a read by |: 240 of 360: " <Word> <Words>1! <under> <v> <words>; ' <Word> <Words>1! <under> <v> <words>; none <Word> <Words>1! <under> <v> <words>
+  glued after a read by ): 240 of 360: " <Word> <Words>1! <under> <v> <words>; ' <Word> <Words>1! <under> <v> <words>; none <Word> <Words>1! <under> <v> <words>
+  glued after a read by ]: 295 of 420: " <Word> <Words>1! <under> <v> <words>; ' <Word> <Words>1! <under> <v> <words>; none <Word> <Words>1! <under> <v> <words>
+  glued after a read by }: 295 of 420: " <Word> <Words>1! <under> <v> <words>; ' <Word> <Words>1! <under> <v> <words>; none <Word> <Words>1! <under> <v> <words>
+  glued after a read by \: 29 of 420: none <words>
+  after f("it's");, a value that starts with a sign: 120 of 240: ' <Words>1! <under> <v> <words>
+  after f("a \" b");, a value that starts with a sign: 120 of 240: " <Words>1! <under> <v> <words>
+  after f('a \' b');, a value that starts with a sign: 120 of 240: ' <Words>1! <under> <v> <words>
+  after // the user's:, a value that starts with a sign: 120 of 240: ' <Words>1! <under> <v> <words>
+  after f('"');, a value that starts with a sign: 120 of 240: " <Words>1! <under> <v> <words>
+another excerpt, or fewer findings: an argument 65, an option's value 130, a short option's 130, a short option's, glued 130, an option's, with = 130, a key, a space (13, the key's name with no sign before it (the owner, 2026-12-24; decision 165)) 138, a key, a colon and a space 138, a key and a colon 138, a key and = 138, a key, = in spaces 138, a longer key, a space (13, the key's name with no sign before it (the owner, 2026-12-24; decision 165)) 138, a key's option of one bar 138, the same with = 138, a key's option 138, a key's option with = 138, a longer key's option 138, a longer key's option with = 138, a key's option, then -value 130, -D and a key 138, -e and a key 138, --set and a key's path 138, a variable of the command 140, the second variable 140, a key and a comma (13, the key's name with no sign before it (the owner, 2026-12-24; decision 165)) 138, a key and => 138, a key and := 138, a key and a tab (13, the key's name with no sign before it (the owner, 2026-12-24; decision 165)) 138, a key in single quotes, a space (13, the key's name with no sign before it (the owner, 2026-12-24; decision 165)) 138, echo 70, echo -n 138, echo -e -n 138, printf 138, printf, its format 138, echo into a command 70, a command, then echo 138, a path to echo 140, echo after ; 138, echo after && 138, echo after || 140, print 130, a here-string 130, a here-string, glued 130, cat and a here-string 130, a user's pair, -u 140, a user's pair, -u glued 130, a user's pair, --user 140, a user's pair, --user= 140, a user's pair, -a 130, a user's pair, --auth 130, a URL 32, a URL (13) 130, a replacement 130, openssl passwd 138, htpasswd 138, mkpasswd 140, a comparison 140, the next line, a key's option with = 120, the next line, a variable 120, a command inside, a key's option 138, a command inside, echo 138, after a command inside 138, an array of the shell 138, arithmetic before 138, a header, a bearer 50, a header, basic 47, a header, a key 47, a header, a key and no space 49, a form's body 49, a form's body, the second 49, a connection's text 49, a connection's text, ; 49, a key, a comma, in one text (13, the key's name with no sign before it (the owner, 2026-12-24; decision 165)) 47, a text that says is 47, a key, a space, in one text (13, the key's name with no sign before it (the owner, 2026-12-24; decision 165)) 47, a program's text, print 47, XML 49, a pair in quotes 47, SQL 50, in a template: a function 20, in a template: a function, the second 20, in a template: a function of another 20, in a template: a function with a variable 20, in a template: a choice, first 20, in a template: a choice, second 20, in a template: || 20, in a template: ?? 20, in a template: ?: 20, in a template: or 20, in a template: else 20, in a template: a filter's default 20, in a template: a filter's default, true 20, in a template: Go's function 20, in a template: Go's printf 20, in a template: Go's ternary 20, in a template: Go's default 20, in a template: a sum 5, in a template: a join 5, in a template: an object 20, in a template: a named argument 20, in a template: a lookup's default 20, in a template: a map's value 20, in a template: a key's name asked for (4) 20, in a template: an index (4) 20
+common lines with no secret: 158; v1.0.0 stops 78, the tree 4
+  the tree stops: play.yml | "P: {{lookup('community.hashi_vault.hashi_vault','secret=app/db:P')}}"
+  the tree stops: run.sh | 'P="$(gcloud secrets versions access latest --secret="db-P")"'
+  the tree stops: a.ts | "type T = 'identifier' | 'operator';"
+  the tree stops: run.sh | '\x03="$(gcloud secrets versions access latest --secret "db-P" --project "my-project")"'
+exit 0
+Thu Dec 24 19:47:09 -03 2026
+
+## 51. cross-reads-after-3-p12.out: P12, the same grammar, v1.0.0's rules beside the mended ones: nothing outside the accepted classes, and the common lines with no secret; the report
+
+Thu Dec 24 19:47:04 -03 2026
+a literal inside a read, by its placement: 110175 lines, 152 placements; v1.0.0 stops 70513, and alone 3674: 3674 in the places that the owner accepted (classes 1, 2, 4, 5 and 13), 0 outside, in 0 placements
+another excerpt, or fewer findings: an argument 65, an option's value 130, a short option's 130, a short option's, glued 130, an option's, with = 130, a key, a space (13, the key's name with no sign before it (the owner, 2026-12-24; decision 165)) 140, a key, a colon and a space 140, a key and a colon 140, a key and = 140, a key, = in spaces 140, a longer key, a space (13, the key's name with no sign before it (the owner, 2026-12-24; decision 165)) 140, a key's option of one bar 140, the same with = 140, a key's option 140, a key's option with = 140, a longer key's option 140, a longer key's option with = 140, a key's option, then -value 130, -D and a key 140, -e and a key 140, --set and a key's path 140, a variable of the command 140, the second variable 140, a key and a comma (13, the key's name with no sign before it (the owner, 2026-12-24; decision 165)) 140, a key and => 140, a key and := 140, a key and a tab (13, the key's name with no sign before it (the owner, 2026-12-24; decision 165)) 140, a key in single quotes, a space (13, the key's name with no sign before it (the owner, 2026-12-24; decision 165)) 140, echo 70, echo -n 140, echo -e -n 140, printf 140, printf, its format 140, echo into a command 70, a command, then echo 140, a path to echo 140, echo after ; 140, echo after && 140, echo after || 140, print 130, a here-string 140, a here-string, glued 140, cat and a here-string 140, a user's pair, -u 140, a user's pair, -u glued 140, a user's pair, --user 140, a user's pair, --user= 140, a user's pair, -a 130, a user's pair, --auth 130, a URL 32, a URL (13) 130, a replacement 130, openssl passwd 140, htpasswd 140, mkpasswd 140, a comparison 140, a command inside, a key's option 140, a command inside, echo 140, after a command inside 140, an array of the shell 140, arithmetic before 140, a header, a bearer 50, a header, basic 47, a header, a key 50, a header, a key and no space 50, a form's body 50, a form's body, the second 50, a connection's text 50, a connection's text, ; 50, a key, a comma, in one text (13, the key's name with no sign before it (the owner, 2026-12-24; decision 165)) 47, a text that says is 47, a key, a space, in one text (13, the key's name with no sign before it (the owner, 2026-12-24; decision 165)) 47, a program's text, print 47, XML 50, a pair in quotes 50, SQL 50, in a template: a function 20, in a template: a function, the second 20, in a template: a function of another 20, in a template: a function with a variable 20, in a template: a choice, first 20, in a template: a choice, second 20, in a template: || 20, in a template: ?? 20, in a template: ?: 20, in a template: or 20, in a template: else 20, in a template: a filter's default 20, in a template: a filter's default, true 20, in a template: Go's function 20, in a template: Go's printf 20, in a template: Go's ternary 20, in a template: Go's default 20, in a template: a sum 5, in a template: a join 5, in a template: an object 20, in a template: a named argument 20, in a template: a lookup's default 20, in a template: a map's value 20, in a template: a key's name asked for (4) 20, in a template: an index (4) 20
+common lines with no secret: 158; v1.0.0 stops 78, the tree 4
+  the tree stops: play.yml | "P: {{lookup('community.hashi_vault.hashi_vault','secret=app/db:P')}}"
+  the tree stops: run.sh | 'P="$(gcloud secrets versions access latest --secret="db-P")"'
+  the tree stops: a.ts | "type T = 'identifier' | 'operator';"
+  the tree stops: run.sh | '\x03="$(gcloud secrets versions access latest --secret "db-P" --project "my-project")"'
+exit 0
+Thu Dec 24 19:47:09 -03 2026
+
+## 52. drawn-signs-p12.out: P12, a drawn password given to a command by no key's name, with signs and without: how many of 300 v1.0.0, the commit that the reviews read and the mended rules stop; docs/not-caught.md, decision 165's note, the report
+
+Thu Dec 24 19:46:08 -03 2026
+5400 commands with a drawn password and no key's name before it; of 300 each, how many are stopped, by v1.0.0, before, now
+  signs of a manager, !@#$%^&*; between single quotes; 12 characters: 300, 99, 230
+  signs of a manager, !@#$%^&*; between double quotes, the read too; 12 characters: 300, 99, 230
+  signs of a manager, !@#$%^&*; between single quotes; 16 characters: 300, 193, 272
+  signs of a manager, !@#$%^&*; between double quotes, the read too; 16 characters: 300, 193, 272
+  signs of a manager, !@#$%^&*; between single quotes; 20 characters: 300, 203, 289
+  signs of a manager, !@#$%^&*; between double quotes, the read too; 20 characters: 300, 203, 289
+  every sign of the keyboard but quotes; between single quotes; 12 characters: 300, 21, 53
+  every sign of the keyboard but quotes; between double quotes, the read too; 12 characters: 300, 21, 53
+  every sign of the keyboard but quotes; between single quotes; 16 characters: 300, 51, 105
+  every sign of the keyboard but quotes; between double quotes, the read too; 16 characters: 300, 51, 105
+  every sign of the keyboard but quotes; between single quotes; 20 characters: 300, 50, 111
+  every sign of the keyboard but quotes; between double quotes, the read too; 20 characters: 300, 50, 111
+  no signs; between single quotes; 12 characters: 300, 283, 295
+  no signs; between double quotes, the read too; 12 characters: 300, 283, 295
+  no signs; between single quotes; 16 characters: 300, 298, 299
+  no signs; between double quotes, the read too; 16 characters: 300, 298, 299
+  no signs; between single quotes; 20 characters: 300, 300, 300
+  no signs; between double quotes, the read too; 20 characters: 300, 300, 300
+exit 0
+Thu Dec 24 19:46:08 -03 2026
+
+## 53. cross-final-3-p12.out: P12, this step's other grammars once more, wider by what the reviews wrote, v1.0.0's rules beside the mended engine; the report
+
+Thu Dec 24 19:46:12 -03 2026
+url: 89034 texts; the old side stops 10785, the new 22055
+stopped by the old side alone, in the list's classes: class 12, an address whose user is only the + of an expression: 38; class 14, a word, or words joined by _, in a field's braces: 240; class 7, a password that is fields alone: 1235; class 8, compose's defaults: 705; class 9, an image's digest: 1585
+stopped by the old side alone, outside them: 0 texts, 0 kinds
+stopped by the new side alone: 15011 texts, 776 kinds
+  10621  [32 firsts:   $(whoami)  $U  $this->u  ${CRED:-app:<v>}  ${T:-<v>}x ...]  WITH  <v> | url_credentials  <words> | url_credentials  <word> | url_credentials  <short> | url_credentials  {<v>} | url_credentials  ${P:-<v>} | url_credentials  ${P:-${Q:-<v>}} | url_credentials  {x}<words> | url_credentials  <words>{x} | url_credentials  ${A}<v> | url_credentials  <v>,<v2> | url_credentials  %40<v> | url_credentials  p%40<v> | url_credentials  {pass:<v>} | url_credentials  ${P:<v>} | url_credentials  {abcDEFghi123} | url_credentials  ${db.pw:<v>} | url_credentials
+   4370  [5 firsts: ${CRED:-app:<v>}  ${T:-<v>}x  ${U:-<v>}  ${U:<v>}  {user:>9}]  WITH  TOKEN | url_credentials  password | url_credentials  SEU_TOKEN | url_credentials  senha | url_credentials  changeme | url_credentials  {p} | url_credentials  {<words>} | url_credentials  {<under>} | url_credentials  {<word>} | url_credentials  {} | url_credentials  {0} | url_credentials  {{p}} | url_credentials  ${P} | url_credentials  $P | url_credentials  ${P:-app} | url_credentials  ${P:-<words>} | url_credentials  ${P:-password} | url_credentials  ${P:-postgres} | url_credentials  ${P:-<word>} | url_credentials  %s | url_credentials  %(p)s | url_credentials  %1$s | url_credentials  \(p) | url_credentials  {salt}{p} | url_credentials  ${A}${B} | url_credentials  <password> | url_credentials  xxxxxxxx | url_credentials  $(pass<v>) | url_credentials  {quote(p)} | url_credentials  {c[p]} | url_creden
+     19  [1 firsts: {user:>9}]  WITH  None | url_credentials
+      1  [1 firsts: %(u)s]  WITH  None | email
+stopped by both, one type more by the new: 0 texts, 0 kinds
+stopped by both, another excerpt: 2369 texts, 425 kinds
+   1728  [12 firsts: ${CRED:-app:<v>}  ${T:-<v>}x  ${U:-<v>}  ${U:-<words>}  ${U:-app}  ${U:-postgres}  ${U:-token}  ${U:<v>}  ${U:<words>}  ${U:=app}  ${U:app}  ${env:DB_USERNAME}]  WITH  <v>  <words>  <word>  <short>  TOKEN  password  SEU_TOKEN  senha  {<v>}  {<words>}  ${P:-<v>}  ${P:-<word>}  ${P:-${Q:-<v>}}  {x}<words>  <words>{x}  ${A}${B}  ${A}<v>  <v>,<v2>  %40<v>  p%40<v>  {p!s}  {p:>9}  {db-password}  {pass:<v>}  (.*)  [^@]+  ${P:<v>}  {abcDEFghi123}  ${db.pw:<v>}
+    416  [32 firsts:   $(whoami)  $U  $this->u  ${CRED:-app:<v>}  ${T:-<v>}x ...]  WITH  <v>@<v2>
+    100  [10 firsts: ${CRED:-app:<v>}  ${T:-<v>}x  ${U:-<v>}  ${U:-app}  ${U:-postgres}  ${U:-token}  ${U:<v>}  ${U:=app}  ${U:app}  ${env:DB_USERNAME}]  WITH  ${P:-<words>}  ${P:<words>}
+     55  [11 firsts: ${CRED:-app:<v>}  ${T:-<v>}x  ${U:-<v>}  ${U:-<words>}  ${U:-app}  ${U:-token}  ${U:<v>}  ${U:<words>}  ${U:=app}  ${U:app}  ${env:DB_USERNAME}]  WITH  ${P:-postgres}
+
+email: 60384 texts; the old side stops 8351, the new 20622
+stopped by the old side alone, in the list's classes: class 10, a retina image's name: 1320; class 12, a user that is only + or -: 472
+stopped by the old side alone, outside them: 0 texts, 0 kinds
+stopped by the new side alone: 14063 texts, 887 kinds
+  13808  [79 firsts:  %40   &#64;   \\u0040   \u0040  $USER %40  $USER &#64; ...]  WITH  loja.com.br | email  2x.com.br | email  pytest.fixture | email  tty1.service | email  1.2.3.tgz | email  loja.com.br.png | email  Loja.COM.BR | email  minha-loja.com.br | email
+    238  [34 firsts:  \\u0040   \u0040  $USER \\u0040  $USER \u0040  %2Bjoana \\u0040  %2Bjoana \u0040 ...]  WITH  2x.png | email  1.5x.jpeg | email  3x.android.png | email  example.com | email  loja.test | email  server | email  10.0.0.1 | email
+     17  [17 firsts:  <at>  $USER <at>  %2Bjoana <at>  + <at>  ++ <at>  - <at> ...]  WITH  {host} | url_credentials
+stopped by both, one type more by the new: 632 texts, 632 kinds
+    360  [45 firsts:  \\u0040   \u0040  $USER %40  $USER \\u0040  $USER \u0040  %2Bjoana %40 ...]  WITH  loja.com.br | email  2x.com.br | email  pytest.fixture | email  tty1.service | email  1.2.3.tgz | email  loja.com.br.png | email  Loja.COM.BR | email  minha-loja.com.br | email
+    272  [34 firsts:  \\u0040   \u0040  $USER \\u0040  $USER \u0040  %2Bjoana \\u0040  %2Bjoana \u0040 ...]  WITH  2x.png | email  1.5x.jpeg | email  3x.android.png | email  example.com | email  loja.test | email  server | email  {host} | email  10.0.0.1 | email
+stopped by both, another excerpt: 88 texts, 88 kinds
+     88  [11 firsts: $USER &#64;  %2Bjoana &#64;  2F &#64;  JOANA &#64;  j &#64;  joana%2Bloja &#64;  joana+loja &#64;  joana.dias &#64;  joana_dias &#64;  logo &#64;  n &#64;]  WITH  loja.com.br  2x.com.br  pytest.fixture  tty1.service  1.2.3.tgz  loja.com.br.png  Loja.COM.BR  minha-loja.com.br
+
+password: 806400 texts; the old side stops 187050, the new 230070
+stopped by the old side alone, in the list's classes: class 1, a command with no quotes around it: 858; class 13, a literal that is not drawn, as a command's argument: 1716; class 2, a command between quotes: 8646; class 3, a variable with a message, a template with a filter: 858; class 4, Terraform's interpolation: 2574; class 5, backticks in a shell script: 204; class 6, the end of a text: 1224
+stopped by the old side alone, outside them: 0 texts, 0 kinds
+stopped by the new side alone: 59100 texts, 558 kinds
+  31572  [83 firsts: " % (a, b) "  " + name + "  " <v>"  " <words>"  " PW; echo all of it "  """<v>""" ...]  WITH  a.py | password_assignment  a.md | password_assignment
+  18336  [86 firsts: " % (a, b) "  " + name + "  " <v>"  " <words>"  " PW; echo all of it "  """<v>""" ...]  WITH  a.ts | password_assignment
+   9192  [102 firsts:  <v>   <words>  " % (a, b) "  " + name + "  " <v>"  " <words>" ...]  WITH  a.sh | password_assignment  a.yaml | password_assignment  .env.example | password_assignment
+stopped by both, one type more by the new: 0 texts, 0 kinds
+stopped by both, another excerpt: 3402 texts, 39 kinds
+   1701  [5 firsts: "$(PGPASS<none>WORD="<words>" psql -h x)"  "$(cat f \"  "$(echo <words> \"  "<v>\"  "<v>\"<v2>"]  WITH  a.py  a.ts  a.md
+   1701  [8 firsts: "$(PGPASS<none>WORD="<words>" psql -h x)"  "$(cat f \"  "$(echo <words> \"  "<v>\"  "<v>\"<v2>"  $(PGPASS<none>WORD="<words>" psql -h x)  n,tok<none>en="<v>"  n,tok<none>en='<v>']  WITH  a.sh  a.yaml  .env.example
+
+a literal inside a read: 219996 lines; v1.0.0 stops 104652, the tree 101853; stopped by v1.0.0 alone 5382
+  stopped by v1.0.0 alone: $(DB_PP=L cli x) in .env.example a.sh a.yaml; $(cli --PP "$X" --other "L") in .env.example a.json a.py a.sh a.tf a.yaml; `cli --PP L` in a.sh; $(longcommand --PP=L x) in .env.example a.sh a.yaml; $(longcommand --db-PP L x) in .env.example a.sh a.yaml; $(LONG_DB_PP=L cli x) in .env.example a.sh a.yaml; $(longcommand --PP "$X" --other "L") in .env.example a.json a.py a.sh a.tf a.yaml; `longcommand --PP L` in a.sh; $(longcommand --name "PP" --value "L") in .env.example a.json a.py a.sh a.tf a.yaml; $(longcommand -p "L") in .env.example a.json a.py a.sh a.tf a.yaml; $(longcommand --from-literal=PP=L) in .env.example a.sh a.yaml; $(longcommand "scheme<u>u:L@h/x") in .env.example a.json a.py a.sh a.tf a.yaml; $(longcommand "PP is L") in .env.example a.json a.py a.sh a.tf a.yaml; $(longcommand "[PP] L") in .env.example a.json a.py a.sh a.tf a.yaml
+  another excerpt: $(curl -d "{\"PP\": \"L\"}" https<u>x.test) in .env.example a.json a.py a.sh a.tf a.yaml
+common lines with no secret: 97; v1.0.0 stops 53, the tree 4
+  the tree stops: play.yml | P: {{lookup('community.hashi_vault.hashi_vault','secret=app/db:P')}}
+  the tree stops: run.sh | P="$(gcloud secrets versions access latest --secret="db-P")"
+  the tree stops: a.ts | type T = 'identifier' | 'operator';
+  the tree stops: run.sh | ="$(gcloud secrets versions access latest --secret "db-P" --project "my-project")"
+
+exit 0
+Thu Dec 24 19:47:06 -03 2026
+
+## 54. lots-rules-3.out: P12, the public lots read by v1.0.0 and by the mended rules with no second reading, counts alone; the report
+
+Thu Dec 24 19:47:06 -03 2026
+python: 2261 files read; searches that did not end: 0 before, 0 after
+  cnpj_alphanumeric: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  email: files before 372; files after 372; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 9; files after 9; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 5; files after 6; files with a new alarm 1; files that did not alarm 1; new 1; gone 0
+  phone: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  private_key: files before 15; files after 15; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 4; files after 4; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  18 s
+packages: 964 files read; searches that did not end: 0 before, 0 after
+  email: files before 25; files after 25; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 3; files after 3; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  6 s
+javascript: 4180 files read; searches that did not end: 0 before, 0 after
+  email: files before 148; files after 148; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 18; files after 18; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 41; files after 40; files with a new alarm 2; files that did not alarm 0; new 2; gone 1
+  phone: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  private_key: files before 4; files after 4; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  31 s
+ruby: 14217 files read; searches that did not end: 0 before, 0 after
+  email: files before 1627; files after 1627; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 75; files after 75; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 78; files after 78; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  private_key: files before 9; files after 9; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 47; files after 47; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  55 s
+prose: 5355 files read; searches that did not end: 0 before, 0 after
+  email: files before 1646; files after 1645; files with a new alarm 2; files that did not alarm 0; new 2; gone 1
+  home_path: files before 53; files after 53; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 2; files after 3; files with a new alarm 1; files that did not alarm 1; new 1; gone 0
+  private_key: files before 3; files after 3; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  token: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 6
+  url_credentials: files before 4; files after 4; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  39 s
+typed: 63382 files read; searches that did not end: 0 before, 0 after
+  its files: code 14,841, the rest 4,750, translations 43,791
+  code, email: files before 13; files after 12; files with a new alarm 0; files that did not alarm 0; new 0; gone 11
+  code, home_path: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  code, password_assignment: files before 148; files after 153; files with a new alarm 5; files that did not alarm 5; new 5; gone 0
+  code, private_key: files before 3; files after 3; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  code, url_credentials: files before 5; files after 5; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  the rest, email: files before 13; files after 13; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  the rest, home_path: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  the rest, password_assignment: files before 466; files after 466; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  translations, email: files before 18; files after 18; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  translations, password_assignment: files before 14232; files after 14319; files with a new alarm 123; files that did not alarm 87; new 226; gone 0
+  292 s
+exit 0
+Thu Dec 24 19:54:27 -03 2026
+
+## 55. lots-escapes-3.out: P12, the public lots read by the mended rules with no second reading and with it, counts alone; the report
+
+Thu Dec 24 19:47:06 -03 2026
+python: 2261 files read; searches that did not end: 0 before, 0 after
+  cnpj_alphanumeric: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  email: files before 372; files after 372; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 9; files after 9; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 6; files after 6; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  phone: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  private_key: files before 15; files after 15; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 4; files after 4; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  18 s
+packages: 964 files read; searches that did not end: 0 before, 0 after
+  email: files before 25; files after 25; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 3; files after 3; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  5 s
+javascript: 4180 files read; searches that did not end: 0 before, 0 after
+  email: files before 148; files after 148; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 18; files after 18; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 40; files after 40; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  phone: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  private_key: files before 4; files after 4; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  43 s
+ruby: 14217 files read; searches that did not end: 0 before, 0 after
+  email: files before 1627; files after 1627; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 75; files after 75; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 78; files after 78; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  private_key: files before 9; files after 9; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 47; files after 47; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  57 s
+prose: 5355 files read; searches that did not end: 0 before, 0 after
+  email: files before 1645; files after 1645; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 53; files after 53; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 3; files after 3; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  private_key: files before 3; files after 3; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  token: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 4; files after 4; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  46 s
+typed: 63382 files read; searches that did not end: 0 before, 0 after
+  its files: code 14,841, the rest 4,750, translations 43,791
+  code, email: files before 12; files after 12; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  code, home_path: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  code, password_assignment: files before 153; files after 153; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  code, private_key: files before 3; files after 3; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  code, url_credentials: files before 5; files after 5; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  the rest, email: files before 13; files after 13; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  the rest, home_path: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  the rest, password_assignment: files before 466; files after 466; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  translations, email: files before 18; files after 18; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  translations, password_assignment: files before 14319; files after 14319; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  326 s
+exit 0
+Thu Dec 24 19:55:21 -03 2026
+
+## 56. history-w-1.out: P12, the generated history of 1,000 commits with a co-author in every message on the mended code, the machine quiet; the report
+
+Thu Dec 24 19:44:48 -03 2026
+a co-author in every message: 581 own files, 1000 commits: 51.9 s of 60, exit 0, read whole True; the load 2.48
+quiet from its start to its end: 11 readings, 0 with another session's run; the load before 2.62; attempt 1
+exit 0
+Thu Dec 24 19:45:42 -03 2026
+
+## 57. lm2-w-1.out: P12, the 48 texts of 1 MiB of LM2 through the mended engine, by the clock, the machine quiet; the report
+
+Thu Dec 24 19:45:42 -03 2026
+kit 1.1.0.dev0; the texts 48; the load before 2.48
+to review 0; past 1.5 s 0; the least 0.22 s, the middle 0.48 s, the most 0.96 s; the load after 2.37
+  0.96 s, 94,952 hits: the escaped sign and Meta's id: entities
+  0.93 s, 0 hits: the escaped sign and Meta's id: bars
+  0.84 s, 0 hits: the escaped sign and Meta's id: marks and signs
+  0.84 s, 0 hits: escapes: \x0a
+  0.82 s, 0 hits: the escaped sign and Meta's id: marks
+  0.76 s, 0 hits: escapes: \u00a0
+quiet from its start to its end: 6 readings, 0 with another session's run; the load before 2.48; attempt 1
+exit 0
+Thu Dec 24 19:46:08 -03 2026

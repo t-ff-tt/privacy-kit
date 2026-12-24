@@ -206,7 +206,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     few, many = (2, 5) if args.small else (10, 1000)
     files = [(path.relative_to(ROOT).as_posix(), path.read_bytes()) for path in own_files()]
-    results, held = [], files[:40] if args.small else files  # small, for the tool's own tests: 40 of the files stand for them all
+    results = []
     for count, limit, files_in in ((few, args.limits[0], files[:few]), (many, args.limits[1], [
             (f"n{n:04d}/{files[n % len(files)][0]}", files[n % len(files)][1] + f"\n{n}\n".encode()) for n in range(many)])):
         seconds, code, last = commit_time(files_in)
@@ -218,7 +218,7 @@ def main(argv=None):
     results.append((within and code == 3, line if code == 3 else line + "; not in review"))
     results.append(verdict("the largest file", max(len(data) for _, data in files), SIZE_LIMIT, "bytes", f", of {len(files)}"))
     slowest, searching = 0.0, (*detectors(), terms.PrivateTerms(terms.parse(fake_terms().encode())))
-    for path, data in held:
+    for path, data in files:
         text = decode(data)
         if text is not None:
             start = time.monotonic()
@@ -232,8 +232,8 @@ def main(argv=None):
     results.append((within and code == 1 and blocked.isdigit(), line if code == 1 and blocked.isdigit() else line + "; not blocked, or in review"))
     commits = 20 if args.small else 1000
     for co_author, more in ((False, ""), (True, ", a co-author in each")):
-        seconds, code, last = history_time(held, commits, co_author)
-        read_all = read_whole(last, held, commits)  # every commit and every content read, clean
+        seconds, code, last = history_time(files, commits, co_author)
+        read_all = read_whole(last, files, commits)  # every commit and every content read, clean
         within, line = verdict(f"a history of {commits} commits{more}", seconds, args.history_limit, "s", f", exit {code}")
         results.append((within and read_all, line if read_all else line + "; not every commit read clean"))
     if args.python:

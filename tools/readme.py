@@ -626,7 +626,7 @@ def whole_commit(root):
     return two_digits(found.group(1)) if found else None
 
 
-NUMBERS = {"limits": lambda root: f"{len(bullets(doc(root, 'not-caught.md'))):,}", "planted-defects": planted_defects,
+NUMBERS = {"limits": lambda root: f"{sum(not line.startswith('- From v1.1.0') for line in bullets(doc(root, 'not-caught.md'))):,}", "planted-defects": planted_defects,
            "own-refusals": lambda root: taken(root, "refusals", r"records ([\d,]+) time")[0],
            "early-tests": lambda root: taken(root, "untested", r"^([\d,]+) tests")[0],
            "briefs-by-role": lambda root: taken(root, "process", r"name gives: (.*?); \d+ steps")[0], "bound-emails": email_bound,

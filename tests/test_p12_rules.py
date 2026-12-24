@@ -34,7 +34,7 @@ def of(alphabet, size):
 
 MARKS = {
     "K": lambda g: "pass" + "word", "T": lambda g: "tok" + "en", "S": lambda g: "sec" + "ret", "W": lambda g: "pw" + "d", "A": lambda g: "api" + "_key",  # the keys, one letter each
-    "at": lambda g: "@", "u": lambda g: "://", "sk": lambda g: "sk-", "ghs": lambda g: "ghs_", "xoxb": lambda g: "xoxb-",
+    "at": lambda g: "@", "u": lambda g: "://", "minus": lambda g: "-", "sk": lambda g: "sk-", "ghs": lambda g: "ghs_", "xoxb": lambda g: "xoxb-",
     "v": planted.secret, "Word": lambda g: filler.word(g, (5, 6)).title() + filler.word(g, (5, 6)).title(), "b64": lambda g: "c2" + planted.secret(g)[:13] + "=", "words": lambda g: "-".join(filler.word(g) for _ in range(3)), "under": lambda g: "_".join(filler.word(g) for _ in range(2)),
     "jwt": lambda g: planted.app_token(g).split("_", 2)[2], "a24": lambda g: "x" + of(string.ascii_letters + string.digits, 23)(g), "a48": of(string.ascii_letters + string.digits, 48), "s22": of(string.ascii_letters + string.digits + "-_", 22),
     "h32": of(HEX, 32), "h64": of(HEX, 64), "d8": lambda g: planted.number(g, 8, "123456789"), "uuid": lambda g: str(uuid.UUID(int=g.getrandbits(128))),
@@ -133,6 +133,20 @@ BLOCKS = {
         "words in a header": ("a.sh", '<T>="$(curl -H "X-Auth-<T>: <w> <w2>" https<u>h.test/x)"', "$(curl -H "), "words in a form's body": ("a.sh", '<T>="$(curl -d "<K>=<w> <w2>&u=x" https<u>h.test/x)"', "$(curl -d "),
         "a word glued to its colon": ("a.tf", '<T> = "${functions("x", <K>:<words>)}"', "${functions("), "a key as an argument": ("a.sh", '<T>="$(longcommand set "<K>" "<words>")"', "$(longcommand set "),
         "a key as an argument, then a comma": ("a.tf", '<T> = "${functions("<K>", "<words>")}"', "${functions("), "a tag in a command": ("a.sh", '<T>="$(curl -d "<<K>><words></<K>>" https<u>h.test/x)"', "$(curl -d "),
+        # PA9 a third time, after the step's reviews: whatever else a command is told by a key's name and a sign, prints or reads, in the signs that a shell reads too
+        "a key as an argument, then a comma, in a command": ("a.sh", '<T>="$(longcommand "<K>","<words>")"', "$(longcommand "), "words on a command's input": ("a.sh", '<K>="$(longcommand <<< "<words>")"', "$(longcommand <<< "), "a bare word there": ("a.sh", "<K>=$(longcommand <<< <words>)", "$(longcommand"),
+        "a pair whose password is between quotes": ("a.sh", '<T>="$(longcommand <minus>u app:"<words>" x)"', "$(longcommand <minus>u app:"), "a pair after joined options": ("a.sh", '<T>="$(longcommand <minus>su "app:<words>" x)"', "$(longcommand <minus>su "),
+        "a pair glued to its option": ("a.sh", '<T>="$(longcommand <minus>uapp:<words> "x")"', "$(longcommand <minus>uapp:<words> "), "an option of one bar": ("a.sh", '<T>="$(longcommand -<K> <words> "x")"', "$(longcommand -<K> <words> "),
+        "a word apart from its colon": ("a.sh", "<K>=$(cmd <T>: <words>)", "<words>)"), "a word apart from its =": ("a.sh", "<K>=$(cmd x <T> = <words>)", "<words>)"), "a sign escaped in a word": ("a.sh", "<K>=$(cmd <T>=pa\\$\\$<words>)", "pa\\$\\$<words>)"),
+        "an option in the next line": ("a.sh", '<K>=$(kubectl \\\n  --<T> "<words>")', "$(kubectl"), "two lines on": ("a.sh", "<K>=$(kubectl \\\n  -x \\\n  --<T> <words>)", "$(kubectl"), "an option's value in the next line": ("a.sh", "<K>=$(kubectl --<T> \\\n  <words>)", "$(kubectl"),
+        "printed in the next line": ("a.sh", '<K>=$(longcommand; echo \\\n  "<words>")', "$(longcommand;"),
+        "a shell's own signs, printed": ("a.sh", '<K>="$(echo -n "p;a|s&<words>" | base64)"', "$(echo -n "), "a $ between single quotes": ("a.sh", "<K>=$(/bin/echo 'pa$$<Word>')", "$(/bin/echo"), "an escaped $": ("a.sh", '<K>="$(echo -n "pa\\$\\$<Word>")"', "$(echo -n "),
+        "an apostrophe in a text": ("a.sh", '<T>="$(longcommand --<K> "it\'s-<words>")"', "$(longcommand --<K> "), "an escaped quote in a text": ("a.sh", '<T>="$(longcommand --<K> "p\\"s-<words>")"', "$(longcommand --<K> "),
+        "an escaped quote in a key's text": ("a.sh", '<T>="$(longcommand <K>="p\\"s-<words>")"', "$(longcommand <K>="), "escaped quotes around a header": ("a.sh", '<T>=`longcommand -H \\"X-<T>: <w> <w2>\\"`', "`longcommand"),
+        "a sign that counts as one": ("a.sh", "<K>=$(/bin/echo pa\\$\\$w0rd1)", "$(/bin/echo"), "an apostrophe in the command's own variable": ("a.sh", '<T>="$(PG<K>="it\'s-<words>" psql -h db)"', "$(PG<K>="),
+        "a key inside a text that reads as a file": ("a.sh", '<K>=$(cmd "<T>" "x <S>=<words> y.yaml")', "<words>"), "a second command, after one that holds none": ("a.sh", "<T>=$(kubectl \\\n  x)\n<K>=$(kubectl \\\n  --<T> <words>)", "$(kubectl"),
+        "a password drawn with signs": ("a.sh", '<K>="$(longcommand -p "aB3!xY7&k" x)"', "$(longcommand -p "), "a printed command that prints": ("a.sh", '<K>="$(echo -n "$(echo <words>)")"', "$(echo -n "), "a function given a literal": ("a.tf", '<K> = "${base64encode("<words>")}"', "${base64encode("), "a template's or": ("a.yaml", '<K>: {{settings.x or "<words>"}}', "{{settings.x"),
+        "a list in a template": ("a.yaml", "<K>: {{settings.of(['<words>'])}}", "{{settings.of(["), "a text of a template beside a key's name": ("a.tf", '<K> = "${lookup(local.x, "<K>", "<words>")}"', "${lookup(local.x, "),
         # PA10
         "a Kubernetes Secret's": ("a.yaml", "  <K>: <b64>", "<b64>"), "a last backslash where none escapes": ("a.sql", "SET <K> = '<v>\\';", "<v>\\"),
         "the same, then another text": ("a.sql", "SET <K> = '<v>\\', name = 'b';", "<v>\\"), "a plain quote": ("a.py", '<K> = "<v>"', "<v>"),
@@ -216,6 +230,21 @@ BLOCKS = {
     "meta, after a written break": ("a.json", '{"text": "contact:\\n<id>"}', "<id>"),  # MI1's last two
     "meta, after a link's quote": ("a.txt", "q=%22user_id%22%3A%22<id>%22", "<id>"),
     "token, a name in camel case": ("a.js", "x = '<sk>loadingIndicatorWrapperOuter'", "<sk>loadingIndicatorWrapperOuter"),  # TN5: a known false alarm that stays
+    # what the step's two reviews found, besides the reads above: what v1.0.0 stops, with its excerpt but for a URL whose user has a default, and what it lets through
+    "url, a default after a colon alone": ("a.yml", "url: postgres<u>${DB_USER:app}:${DB_PW:<v>}<at>db:5432", "${DB_PW:<v>}"), "url, one in words": ("a.properties", "url=postgres<u>${DB_USER:app}:${db.pw:<words>}<at>db:5432", "${db.pw:<words>}"),
+    "url, a user's default after a colon alone": ("a.yml", "url: postgres<u>${CRED:<v>}<at>db", "<v>}"), "url, a short default of its own": ("a.yml", "postgres<u>${U:-app}:${P:-abc123}<at>db", "${P:-abc123}"),
+    "url, a field's value that changes three times": ("a.py", 'x = "postgres<u>admin:{abcDEFghi123}<at>db.com.br"', "{abcDEFghi123}"),
+    "token, after a word that ends in users": ("a.log", "active_users\\n<ghp>", "<ghp>"), "home, after a link's accent and its space": ("a.txt", "caf%C3%A9%C2%A0<home>", "<home>"),
+    **{f"password, {name}": row for name, row in {
+        "a default in words after a colon alone": ("a.yml", "<K>: ${DB_PW:<w> <w2>}", "${DB_PW:<w>"), "a template's call with no parenthesis": ("a.yaml", '<K>: {{coalesce .Values.x "<words>"}}', "{{coalesce"),
+        "words glued to a read by a comma": ("a.sh", "<K>=${PREFIX},<words>", "${PREFIX},<words>"), "by a semicolon, in a configuration file": ("a.ini", "<K>=${PREFIX};<words>", "${PREFIX};<words>"), "by an &, in one": ("a.properties", "<K>=${PREFIX}&<words>", "${PREFIX}&<words>"),
+        "by a brace": ("a.sh", "<K>=${X}}<words>", "${X}}<words>"), "by a quote": ("a.sh", '<K>=$(kubectl get x)"<words>"', "$(kubectl"), "by a bar": ("a.sh", "<K>=${PREFIX}\\n<words>", "${PREFIX}\\n<words>"),
+        "a sign first, after an apostrophe": ("a.py", "f(\"it's\"); <K> = ' + <words>'", " + <words>"), "a sign first, after an escaped quote": ("a.py", 'f("a \\" b"); <K> = " + <words>"', " + <words>"),
+        "a sign first, after a comment's apostrophe": ("a.py", "x = 1  # don't set <K> = ' + <words>'", " + <words>"), "a sign first, after a quote of the other kind": ("a.py", "f(\"'\"); <K> = \" + <words>\"", " + <words>"),
+        "a drawn value in braces, in JSON": ("a.py", '"{\\"<K>\\": \\"{<v>}\\"}"', "{<v>}"), "a short one of its own in a typed text": ("a.py", '<K>: str = "<T>=\'abc\' <words>"', "<T>='abc' <words>"), "a key of its own in a typed text": ("a.py", '<K>: str = "<T>=\'<words>\'"', "<words>"), "one between three quotes": ("a.py", '<K> = """<T>=\'<words>\'"""', "<words>"),
+        "an escaped quote, then a space": ("a.py", '<K> = "a\\" quoted word"', 'a\\" quoted word'), "typed, a space first": ("a.py", '<K>: str = " sample value"', " sample value"), "Go's raw text with braces": ("a.go", "<K> := `x{sample}y`", "x{sample}y"),
+        "Rust's raw text with a quote": ("a.rs", 'let <K> = r#"ab"<words>"#;', 'ab"<words>'), "a type that only holds Final": ("a.py", 'CONF_REFRESH_<T>: FinalState = "refresh_<T>"', "refresh_<T>"),
+        "a pair whose user is a variable": ("a.sh", '<K>="$(longcommand <minus>u "$NAME:<words>" x)"', "$(longcommand <minus>u ")}.items()},
 }
 PASSES = {
     **{f"password, {name}": row for name, row in {  # PA11: a read, whole
@@ -235,6 +264,11 @@ PASSES = {
         "grep with no quotes": ("a.sh", "<T>=$(grep <T>: config.yml | cut -d' ' -f2)"), "awk's own pattern": ("a.sh", """<T>="$(awk '/<K>: /{print $2}' "conf.yml")\""""), "jq, then a file": ("a.sh", """<T>="$(jq -r '.<K>' "config.json")\""""),
         "a field, then a path": ("a.sh", '<T>="$(vault kv get -field=<K> "secret/app/database")"'), "JSON with a variable in a command": ("a.sh", """<T>="$(curl -d '{"<K>": "$LONG_NAME_OF_IT"}' https<u>h.test/x)\""""),
         "JSON with a placeholder in a command": ("a.sh", """<T>="$(curl -d '{"<K>": "changeme"}' https<u>h.test/x)\""""),
+        # and, after the step's reviews, those that its reader's second writing could have stopped
+        "a pattern after a colon": ("a.sh", "<K>=$(grep -o '<T>: [a-z0-9]*$' conf)"), "a command, then another glued to it": ("a.sh", "<K>=$(openssl rand -hex 32);run"),
+        "names and signs": ("a.sh", '<K>="$(longcommand "Param*Value+2" x)"'), "a date's own form": ("a.sh", '<K>="$(longcommand "+%Y%m%dT%H%M%SZ" x)"'), "a command of three lines": ("a.sh", "<K>=$(kubectl get secret app \\\n  -o jsonpath='{.data.x}' \\\n  | base64 -d)"), "a command's output, printed": ("a.sh", '<K>="$(echo -n "$(date +%s)-$RANDOM" | sha256sum)"'), "a variable on a command's input": ("a.sh", '<K>="$(base64 -d <<< "$encoded_value")"'),
+        "a site after -u": ("a.sh", '<K>="$(longcommand <minus>u https<u>h.test "x")"'), "a file's name after a colon": ("a.sh", "<K>=$(longcommand -A1 <T>: production.yaml)"), "a workspace compared": ("a.tf", '<K> = "${terraform.workspace == "production" ? var.a : var.b}"'),
+        "an index's name": ("a.tf", '<K> = "${aws_ssm_parameter.db["production-primary"].value}"'), "a path in a template": ("a.yaml", "<K>: {{lookup('file', 'credentials/production.txt')}}"), "a key's own name in a template": ("a.yaml", '<K>: {{lookup("env", "DATABASE_<K>")}}'),
         # PA12: the quote after the key ends a text
         "a message's end": ("a.java", 'throw new E("Invalid <T>: " + value + " at line " + n);'), "a prompt": ("a.sh", 'read -rsp "<K>: " PW; echo "all of it read"'),
         "a text's end": ("a.py", 'print("<K>: " + name + " characters")'), "a text's end in a notebook": ("a.ipynb", '    "print(\\"<K>: \\" + name + \\" characters\\")\\n",'),
@@ -313,6 +347,15 @@ PASSES = {
     **{f"token, {name}": ("a.css", f".<sk>{form} x") for name, form in {  # TN3: words alone after sk-
         "a loader's class": "loading-indicator-wrapper", "a library's class": "toggleable__label-arrow", "a short number": "grid-column-width-12", "a capital first": "SK-Chirp3-HD-Achernar",
         "an SSH key's type": "ecdsa-sha2-nistp256-cert-v01", "a placeholder": "YOUR_OPENAI_API_KEY_HERE"}.items()},
+    # and, of the same two reviews, common lines with no secret
+    "url, a variable by its name": ("a.yml", "url: mysql<u>${env:DB_USERNAME}:${env:DB_<K>}<at>db.com.br"), "url, an empty default": ("a.yml", "postgres<u>${U:-app}:${P:-}<at>db"),
+    "email, a tilde in a URL's user": ("a.txt", "ssh<u>build~deploy<at>internal.local/x"), "cpf, after a link's underscore": ("a.txt", "https<u>h.com.br/?q=id%5F<cpf11>"), "cpf, after JSON's": ("a.json", '{"id\\u005f<cpf11>": 1}'),
+    **{f"password, {name}": row for name, row in {
+        "JSON joined from texts": ("a.java", '"{\\"<K>\\":\\"" + pw + "\\"}"'), "a builder's": ("a.java", 'append("\\"<K>\\":\\"").append(pw).append("\\"");'), "a field alone in JSON": ("a.cs", '$"{{\\"<K>\\":\\"{user.pw}\\"}}"'),
+        "a typed key's text that ends": ("a.py", 'print("<K>: str = " + value + " given")'), "a field of JavaScript's": ("a.js", "<K> = `x${sample}y`"), "a text's end, after an apostrophe": ("a.py", 'print("Can\'t set <K>: " + value + " at line ")'),
+        "a short value that a bar ends, in SQL": ("a.sql", "SET <K> = 'abc\\', name = 'long enough';"), "a list's item between quotes": ("a.yaml", '  - "<K>=${DATABASE_X}"'), "a break after it, in a quoted text": ("a.yaml", 'run: "<K>=${DATABASE_X}\\nrun"'),
+        "a typed read with quotes inside": ("a.kt", 'val <K>: String = "${config.get("db.<w>")}"'), "a list's command between quotes": ("a.yaml", '  - "<K>=$(longcommand x)"'),
+        "a map's value": ("a.yaml", "{<K>: ${DATABASE_X}, user: app}"), "both of a pair in variables": ("a.sh", '<K>="$(longcommand <minus>u "$NAME:$PASS" "x")"')}.items()},
 }
 
 
@@ -338,6 +381,8 @@ HOSTILE = {  # LM2: a file, then what opens its text, what fills it and what end
     "braces": ("a.txt", "a<u>", "{", ""), "doubled braces": ("a.txt", "a<u>", "{{", ""), "variables": ("a.txt", "a<u>", "${a", ""), "defaults": ("a.txt", "a<u>", "${a:-b}", ""),
     "fields": ("a.txt", "a<u>u:", "{a}", "<at>{h}"), "ats": ("a.txt", "a<u>u:p", "<at>!", ""), "spaces after the end": ("a.txt", 'a<u>u:p<at>"', " ", ""), "commas": ("a.txt", "a<u>", "a,", ""),
     "words": ("a.txt", "<sk>", "A-", "aB"), "separators": ("a.txt", "<sk>", "_-", "aB"), "an id": ("a.txt", "<ghs>", "12", ""), "dots": ("a.txt", "<ghs>1_eyJaaaa", ".ab", ""),
+    "a union of types": ("a.ts", "<T>: Abc", " | Abc", ";"), "a type of one word": ("a.py", "<K>: A", "b", " "), "a URL of defaults": ("a.txt", "a<u>", "${a:-abcdefgh}", ":x<at>db"), "texts that nothing closes": ("a.rs", "", '<K> = r#"', ""),
+    "a command of many lines": ("a.sh", "", "<K>=$(kubectl \\\n", "x"), "fields that nothing closes, printed": ("a.sh", "<T>=$(abcdefgh echo ", "${a ", ")"), "options with nothing after them": ("a.sh", "<T>=$(abcdefgh ", "--<K> ", ")"), "an option's many letters": ("a.sh", "<T>=$(abcdefgh -", "u", ")"),
     **{name: ("a.md", "", unit, " x%40") for name, unit in {  # a sign at the end alone, so that the whole text is asked
         "signs": "%40", "letters and signs": "a%40", "a link's plus signs": "%2B", "bars": "a" + "\\" * 99, "marks": "+", "marks and signs": "+<at>", "labels": "a%40a-a-", "short addresses": "a&#" + "64;b.cc "}.items()},
 }
@@ -479,6 +524,13 @@ class Counted:
     def finditer(self, text):
         self.asked.append(self.pattern.pattern)
         return self.pattern.finditer(text)
+
+
+def test_a_url_s_repeated_default_is_judged_once(monkeypatch):  # counted, with no clock: a generated file repeats one by the thousand
+    judged, drawn = [], rules.DRAWN
+    monkeypatch.setattr(rules, "DRAWN", type("Counted", (), {"search": staticmethod(lambda value: (judged.append(value), drawn.search(value))[1])}))
+    text = filled("repeated", "a<u>" + 1000 * "${a:-<w><w>}" + ":x<at>db")
+    assert (rules.UrlCredentials()(text, "content", "a.txt"), len(judged)) == ([], 1)
 
 
 def test_a_token_s_expression_is_asked_only_where_its_prefix_is(monkeypatch):  # decision 168, its note: counted, with no clock

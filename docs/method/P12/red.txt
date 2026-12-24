@@ -356,3 +356,72 @@ FAILED tests/test_p12_rules.py::test_these_forms_block[meta, after a link's quot
 
 FAILED tests/test_p12_rules.py::test_a_token_s_expression_is_asked_only_where_its_prefix_is - AssertionError
 1 failed in 0.06s
+
+## 11. what the step's two reviews found, on the code that they read
+
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: words on a command's input] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a bare word there] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a pair whose password is between quotes] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a pair after joined options] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a pair glued to its option] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: an option of one bar] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a word apart from its colon] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a word apart from its =] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a sign escaped in a word] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: an option in the next line] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: two lines on] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: an option's value in the next line] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: printed in the next line] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a shell's own signs, printed] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a $ between single quotes] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: an escaped $] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: an escaped quote in a text] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: an escaped quote in a key's text] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: escaped quotes around a header] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a sign that counts as one] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: an apostrophe in the command's own variable] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a key inside a text that reads as a file] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a second command, after one that holds none] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a password drawn with signs] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a function given a literal] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a template's or] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, as before: a list in a template] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, a default after a colon alone] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, one in words] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, a user's default after a colon alone] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, a short default of its own] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, a field's value that changes three times] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[token, after a word that ends in users] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, after a link's accent and its space] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a default in words after a colon alone] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a template's call with no parenthesis] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, words glued to a read by a comma] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, by a semicolon, in a configuration file] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, by an &, in one] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, by a brace] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, by a quote] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, by a bar] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a sign first, after an apostrophe] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a sign first, after an escaped quote] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a sign first, after a comment's apostrophe] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a key of its own in a typed text] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, one between three quotes] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, an escaped quote, then a space] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, typed, a space first] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, Go's raw text with braces] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, Rust's raw text with a quote] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a type that only holds Final] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a pair whose user is a variable] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a site after -u] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a tilde in a URL's user] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[cpf, after a link's underscore] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[cpf, after JSON's] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, JSON joined from texts] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a builder's] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[password, a field alone in JSON] - AssertionError
+FAILED tests/test_p12_rules.py::test_a_hostile_text_ends_in_time[a union of types] - AssertionError
+FAILED tests/test_p12_rules.py::test_a_hostile_text_ends_in_time[a type of one word] - AssertionError
+FAILED tests/test_p12_rules.py::test_a_url_s_repeated_default_is_judged_once - AssertionError
+FAILED tests/test_p10_readme.py::test_a_limit_of_the_version_to_come_is_not_the_installed_one_s - AssertionError
+FAILED tests/test_p12_rules.py::test_a_hostile_text_ends_in_time[fields that nothing closes, printed] - AssertionError
+65 failed, 36 passed in 68.33s (0:01:08)

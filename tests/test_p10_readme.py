@@ -324,6 +324,12 @@ def test_the_not_caught_list_drifting_from_its_file_is_named(tmp_path):  # RM16
     assert call("check", tmp_path, path, required=[]) == ["number limits: differs from its source"]
 
 
+def test_a_limit_of_the_version_to_come_is_not_the_installed_one_s(tmp_path):  # the README installs v1.0.0 until the next tag, and counts its limits
+    (tmp_path / "docs").mkdir(exist_ok=True)
+    (tmp_path / "docs" / "not-caught.md").write_text("# Not caught\n\n- one thing;\n- From v1.1.0, another thing;\n- a third.\n")
+    assert call("check", tmp_path, readme(tmp_path, "The <!-- n: limits -->2<!-- /n --> known limits."), required=[]) == []
+
+
 def test_the_false_alarms_with_their_rates(tmp_path):  # RM17
     outputs(tmp_path, "P10", [("false-alarms-p10.out", "bare-id: 8.4% of 100,000 ids, seed 1"), ("corpus-secrets-p10.out", SECRETS)])
     page = tmp_path / "docs" / "false-alarms.md"

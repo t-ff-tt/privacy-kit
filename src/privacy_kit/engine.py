@@ -30,10 +30,11 @@ BINARY_WINDOW = 8000  # a NUL in the first 8000 bytes is binary, Git's own rule
 START_LIMIT = 10.0  # seconds for a child to start, apart from any search's time
 ESCAPE = r"[^\n]*?(?:\\[fnrtuvx]|%[0-9A-Fa-f])[^\n]*"  # a line that holds one
 LINES = re.compile(rf"(?m)^{ESCAPE}(?:\n{ESCAPE})*")
-FOLDER = "".join(rf"(?<!(?i:users)\\{{{bars}}}.)" for bars in (1, 2))  # after Users\, the letter is a folder's first one
+FOLDER = "".join(rf"(?<![\\/](?i:users)\\{{{bars}}}.)" for bars in (1, 2))  # after \Users\, the letter is a folder's first one
 BREAKS = tuple((re.compile(rf"\\{{{bars}}}[fnrtv]" + FOLDER), " " * (bars + 1)) for bars in (2, 1))
-LINK, MARK = re.compile(r"%(?:[0-2][0-9A-Fa-f]|[357][B-Fb-f]|3[Aa]|[46]0)"), "\x01"  # what writes no letter; and what stands in its place, since a link goes on past it
-OTHERS = re.compile(r"\\x[0-9A-Fa-f]{2}|\\u[0-9A-Fa-f]{4}|(?:%[89A-Fa-f][0-9A-Fa-f])+")
+LINK, MARK = re.compile(r"%(?:[0-2][0-9A-Fa-f]|[37][B-Fb-f]|5[B-Eb-e]|3[Aa]|[46]0)"), "\x01"  # what writes no letter nor _; and what stands in its place, since a link goes on past it
+NEXT = r"(?:%[89ABab][0-9A-Fa-f])"  # the bytes that go on a link's character
+OTHERS = re.compile(rf"\\x[0-9A-Fa-f]{{2}}|\\u[0-9A-Fa-f]{{4}}|%[Ff][0-7]{NEXT}{{3}}|%[Ee][0-9A-Fa-f]{NEXT}{{2}}|%[C-Dc-d][0-9A-Fa-f]{NEXT}|%[89A-Fa-f][0-9A-Fa-f]")
 
 
 def blanked(m):
@@ -41,7 +42,7 @@ def blanked(m):
     from urllib.parse import unquote  # here, since its import is felt at each start and few texts ask for it
     said = m.group()
     written = unquote(said) if said[0] == "%" else chr(int(said[2:], 16))
-    return said if any(map(str.isalnum, written)) else (MARK if said[0] == "%" else " ") * len(said)
+    return said if re.search(r"\w", written) else (MARK if said[0] == "%" else " ") * len(said)
 
 
 def second_reading(text):

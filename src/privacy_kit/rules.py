@@ -29,7 +29,7 @@ TOKENS = tuple((prefixes, re.compile(EDGE + pattern)) for prefixes, pattern in (
 ))
 TOKEN_MARKER = re.compile(r"(?i:example)|(.)\1{7}")  # a documentation marker, anywhere in the body
 WORD = re.compile(r"(?:[A-Z]?[a-z]+|[A-Z]+)?[0-9]{0,4}")  # between the - and the _ of a name that starts with sk-: letters in one case and a short number
-DRAWN = re.compile(r"(?<![A-Za-z0-9])(?=[A-Za-z0-9]{8})(?>[A-Z]*[a-z]+|[A-Z]+|[0-9]+){4}")  # 8 letters and digits or more, whose case or kind changes 3 times
+DRAWN = re.compile(r"(?<![A-Za-z0-9])(?=[A-Za-z0-9]{8})(?>[A-Z]?[a-z]+|[A-Z]+|[0-9]+){4}")  # 8 letters and digits or more, whose case or kind changes 3 times
 KEYS = ("senha", "password", "passwd", "pwd", "token", "secret", "api_key", "apikey", "client_secret", "aws_secret_access_key",
         "secret_key")
 SEPARATOR = "[-_.]?"  # between a compound key's words: `_`, `-`, `.` or nothing, once (decision 83)
@@ -39,7 +39,7 @@ NAME = (r"(?<![\w.-])(?P<symbol>(?<=:))?(?P<kq>(?:\\{0,7}[\"'])?)(?P<name>[\w.-]
 SIGN = r"[ \t]*(?::=|[:=](?![=>])|(?(quoted_key)=>|(?(symbol)=>|(?!))))"  # => only after a quoted key or a symbol (decision 60)
 WITHIN = r"(?:\[(?:[^\[\]\n]|\[[^\[\]\n]*\])*\]|<(?:[^<>\n]|<[^<>\n]*>)*>)?"  # a type's own types, two levels down
 ONE_TYPE = (r"(?:&(?:'\w+ +)?(?:mut +)?)?(?:\[\w+(?:; *\w+)?\]|(?:\w+(?:\.|::))*"  # Rust's & and its [u8; 32]; a type's module
-            r"(?:(?:any|bytearray|bytes|c_char|char|nil|null|object|str|string|text|undefined|unknown)\b|[A-Z]\w*[a-z]\w*)" + WITHIN + ")[?!]?")
+            r"(?:(?:any|bytearray|bytes|c_char|char|nil|null|object|str|string|text|undefined|unknown)\b|[A-Z][^\Wa-z]*+[a-z]\w*+)" + WITHIN + ")[?!]?")
 TYPES = (r"[?!]?[ \t]*(?P<colon>:)[ \t]*" + ONE_TYPE + r"(?:[ \t]*[|&][ \t]*" + ONE_TYPE + ")*",  # after a colon: a name that types have, never any other
          r"[ \t]+(?:string|\[\]byte)",  # Go's
          r"[ \t]+(?i:(?:constant +)?n?(?:varchar2?|char|clob|text)(?: ?\([\w ]+\))?|as +string)",  # SQL's, and Visual Basic's
@@ -68,18 +68,25 @@ def whole(opens, closes):
 
 READ = re.compile(rf"\$(?:{whole(r'\(', r'\)')}|{whole(r'\{', r'\}')})|(?=\{{\{{){whole(r'\{', r'\}')}")  # a command, a variable or a template, whole
 RUN = re.compile(r"`[a-z][\w./-]*(?:[ \t][^`\n]*)?`")  # in a shell script, a command between backticks: a program's name opens it
-READ_ENDS = re.compile(r"[\s;&|)\]},\"']|\\[nrt]|$")  # what may follow a read that no quote closes
-WORDS = r"(?:\"[^\"$`\n]{8,}\"|'[^'\n]{8,}'|[^\s\"'$`|;&)]{8,})"
-PRINTS = re.compile(r"(?:\b(?:echo|printf)|passwd)\b([^|;&)\n]*+)")  # what prints or hashes its arguments: and, of those, what is no literal
-NO_WORDS = re.compile(r"[ \t]-\w+|\$(?:\w+|\{[^}\n]*\})|%\w|\\\w|[\s\"'`]")
-GIVES = re.compile(r"(?:-u|--user)[ =][\"']?[^\s\"'$:]+:[^\s\"'$]|(?i:bearer) +[^\s\"'$<{`]|" + DRAWN.pattern +  # a user's pair, a bearer's token, a drawn value,
-                   r"|(?<![\w-])--[\w-]*?(?i:" + KEY + ")[ =]+" + WORDS +  # what an option named as a key is given,
-                   r"|\$\{\w+:?[-=](?!\$)[^}\n]{8,}")  # and a shell's default
+READ_ENDS, WORD_ENDS = re.compile(r"[}\],;&|)]*+(?:\s|$)"), re.compile(r"[;&|)]")  # what ends a value with no quotes: a blank, after a map's signs or none; in a shell script, its own signs too
+DEFAULTS = r"(?!env:)[\w.]+(?>:[-=]?|[-=])(?!\?)"  # in a ${ }, a name and what opens its default: a shell's :- or =, or the colon alone of a properties file; ${env:X} reads a variable, and :? a message
+OPTION, APART = r"(?<![\w-])", r"(?:[ \t=]|\\\n)"  # an option's left edge; and what parts it from what it is given, a bar at the line's end among it
+SIGNED = (r"(?<![A-Za-z0-9!#%^*~+&])(?=[A-Za-z0-9!#%^*~+&]{8})[!#%^*~+&]*+(?>(?:[A-Z][!#%^*~+&]*+)?(?:[a-z][!#%^*~+&]*+)++"  # in what a command is given, DRAWN's changes
+          r"|(?:[A-Z][!#%^*~+&]*+)++|(?:[0-9][!#%^*~+&]*+)++){4}")  # are counted over these signs too, as a password manager draws them; never in a URL, whose field may hold a !
+QUOTED = (r"\"(?:[^\"\\\n]|\\.)*+\"|'[^'\n]*+'|\\{1,7}\"(?:[^\"\\\n]|\\[^\"\n])*+\\{1,7}\"|\\{1,7}'(?:[^'\\\n]|\\[^'\n])*+\\{1,7}'"  # a shell's text, its quotes escaped or not
+          r"|\\[^\n]|\$\([^()\n]*+\)")  # an escaped character, or a command inside
+TOLD = re.compile(rf"(?:\b(?:echo|printf)|passwd)\b((?:{QUOTED}|\\\n|[^|;&)\n\"'\\])*+)"  # what a command prints or hashes, all its arguments; what an option named as a key is
+                  rf"|(?:{OPTION}--?[\w-]*?(?i:{KEY}){APART}++|<<<[ \t]*+)((?:{QUOTED}|[^\s|;&)\"'\\])++)")  # given; and what it reads on its input
+UNWRITTEN = re.compile(r"\\(?P<kept>[^\w\s\"'])|[ \t]-\w+|\$(?:\w+|\{[^{}\n]*\}|\([ \t]*(?:echo|printf)\b|\([^()\n]*\))|%\w|\\\w|[\s\"'`\\]")  # of those, what no one wrote there: options, variables, commands
+GIVES = re.compile(OPTION + r"(?:-[A-Za-z]{0,6}u|--?user)" + APART + r"*+\\{0,7}[\"']?[^\s\"':=/]{1,64}:(?!//)\\{0,7}[\"']?[^\s\"'$\\]|(?i:bearer) +[^\s\"'$<{`]|"  # a user's pair, a bearer's token,
+                   + SIGNED + r"|\$\{" + DEFAULTS + r"(?!\$)[^}\n]{8,}")  # a drawn value, and a default
 GIVEN = re.compile(r"(?i:" + KEY + r")(?:\\{0,7}[\"'])?\]?[ \t]*(?::=|=>|[:=>]|(?P<argument>,|(?<=[ \t])))(?P<gap>[ \t]*)"  # a key inside a read, its sign, a tag's end or none, and what comes next: a text,
-                   r"(?:(?P<opens>\\{0,7}[\"'])(?P<said>[^\"'\\\n]{8,})|(?=(?P<bare>[^\s\"'$`|;&)\\{}<>][^\"'\n]{0,64})))")  # or words
+                   r"(?=(?P<opens>(?P<bars>\\{1,7})?(?P<oq>[\"']))(?P<said>(?:(?!(?P=oq))[^\\\n]|(?(bars)\\[^\"'\n]|\\[^\n])){8,}+)|(?P<bare>[^\s\"'$`|;&)\\{}<>][^\"'\n]{0,64}))")  # or words
 QUOTES, FILE = re.compile(r"\\{0,7}[\"']"), re.compile(r"/|\.\w{1,5}\Z")
-TEXTS, ELSE, LOOKUP = re.compile(r"\"[^\"\n]*\"|'[^'\n]*'"), re.compile(r"\bdefault\b|\|\||\?|\b(?:coalesce|try)\("), re.compile(r"\blookup\(")
+APIECE = re.compile(r"(?:[^\s\"'`|;&)\\{}<>]|\\[^\n])+")  # one word of a command, a sign escaped in it
+TEXTS = re.compile(r"(?:(?<=[\w\])])\[|[!=]=[ \t]*)(?:\"[^\"\n]*\"|'[^'\n]*')|\"(?P<double>[^\"\n]*)\"|'(?P<single>[^'\n]*)'")  # a template's texts, but for an index's and one compared
 AFTER_TEXT = re.compile(r"[ \t]+(?:(?:[+%.?:]|&&?|\|\|?|[!=]=|<<)[ \t]|[A-Za-z_$][\w.$]*[ \t]*[;,)])")  # code, right after the quote that ends a text
+OPENS_OR_CLOSES = re.compile(r"\\[^\n]|(?<=[A-Za-z])'(?:s|t|re|ve|ll|d|m)\b|[\"']")
 BARE, PLAIN = re.compile(r"[^\s\"']+"), {quote: re.compile(rf"[^{quote}\n]*+{quote}") for quote in "\"'"}
 ASSIGNS = re.compile(r"[ \t]*(?:(?:export|local|readonly|declare|typeset)(?: +-\w+)*[ \t]+)?")  # what may stand before a shell script's own assignment
 PATTERN = re.compile(r"\\[bdswBDSW.]|\(\?|\[\^|\w-\w[^\]]*\]|[\])][+*?{]")  # an expression, which a raw text often is
@@ -94,7 +101,7 @@ URL = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://(?P<user>(?:" + 
                  "|:(?P<open>" + VALUE + ")@(?=" + OPEN + ")|@(?=" + HOST + "))")
 FIELDS = re.compile(r"(?:[#%]?\{\$?[\w.]*(?:->\w+|\([^()\n]*\)|\[[^\[\]\n]*\])*\}|%(?:\(\w+\)|[0-9]+\$)?[a-z]|\\\([\w.]+\)|\$\w+(?:->\w+)+)+")  # but PASSES's own
 CLOSED = re.compile(r"\{[^{}\n]*\}|\([^()\n]*\)|\[[^\[\]\n]*\]|\$\w+|%(?:[0-9]+\$)?[a-z]")
-DEFAULT = re.compile(r"\$\{\w+:?[-=]([^{}\n]*)\}")
+DEFAULT = re.compile(r"\$\{" + DEFAULTS + r"([^{}\n]*)\}")
 NAMED = re.compile(r"(?i:[\w.-]*(?:pass|" + KEY + "))")  # a key's name, where a value would stand
 ENV_FILE = re.compile(r"(?i)\.env(?:\..+)?")
 ENV_EXAMPLE = re.compile(r"(?i)\.env\.(?:example|sample|template)")
@@ -158,9 +165,9 @@ def closing(opens, hashed):
     bars = len(opens) - len(opens.lstrip("\\"))
     quote = opens[bars:]
     if hashed:
-        return re.compile(rf"([^{quote[0]}\n]*+){quote}#")
-    if bars:
-        return re.compile(rf"((?:(?!(?<!\\)\\{{{bars}}}{quote})[^\n])*+)\\{{{bars}}}{quote}")
+        return re.compile(rf"((?:(?!{quote}#)[^\n]){{0,256}}+){quote}#")  # bounded, since each one that nothing closes would read the line again
+    if bars:  # a quote with fewer bars ends the text that holds this one, and one with more is the value's own
+        return re.compile(rf"((?:[^{quote}\\\n]|\\++(?!{quote})|\\{{{bars + 1},}}+{quote})*+)\\{{{bars}}}{quote}")
     return re.compile(rf"((?:(?!{quote})[^\n])*+){quote}" if len(quote) == 3 else rf"((?:[^{quote}\\\n]|\\.)*+){quote}")
 
 
@@ -177,9 +184,25 @@ def its_own_name(name, value, final):
     return "".join(words) == "".join(said) or final and words[-len(said):] == said
 
 
+def written(said):
+    """Of what a command is given, the characters written there: no quote, option, variable nor other command; between single quotes, a $ is itself."""
+    return UNWRITTEN.sub(lambda m: "_" if m["kept"] else "", re.sub(r"'[^'\n]*'", lambda m: m[0].replace("$", "_"), said))
+
+
+def plain(m):
+    """Whether what follows a key is what v1.0.0 read: its sign, then a quote, with nothing between them."""
+    return m["opens"] in ('"', "'") and not (m["wrap"] or m["prefix"] or m["hash"] or m["typed"])
+
+
+def holds_a_key(value):
+    """Whether a text holds a key of its own with a literal, which v1.0.0 stopped by itself and goes on stopping, by the same excerpt."""
+    return any(plain(m) and (said := PLAIN[m["opens"]].match(value, m.end())) and literal(said[0][:-1]) for m in CODED.finditer(value))
+
+
 def holds_a_literal(text, start, end):
-    """Whether a read holds a literal, which counts as a value does: what a command prints, hashes or is given, or a default. In doubt, it does."""
-    if GIVES.search(text, start, end) or any(len(NO_WORDS.sub("", m[1])) >= MINIMUM for m in PRINTS.finditer(text, start, end)):
+    """Whether a read holds a literal, which counts as a value does: in a command, what it prints, hashes, reads on its input or is given by a key's name; in
+    a template, any text but a key's name or a path. In doubt, it does."""
+    if GIVES.search(text, start, end) or any(literal(written(m[1] or m[2] or "")) for m in TOLD.finditer(text, start, end)):
         return True
     seen, at = collections.Counter[str](), start  # the quotes before a place: an odd number of one kind leaves a text open
     for m in GIVEN.finditer(text, start, end):
@@ -190,38 +213,46 @@ def holds_a_literal(text, start, end):
             return True  # after a key, a quote that opens a text, never the one that closes grep's; and, where the key is an argument of its own, no file's name
         if m["argument"] is not None:
             continue
-        if m["bare"] and (seen['"'] % 2 or seen["'"] % 2) and m["bare"][0].isalnum() and len(m["bare"].rstrip()) >= MINIMUM:
+        if m["bare"] and any(n % 2 for n in seen.values()) and m["bare"][0].isalnum() and len(m["bare"].rstrip()) >= MINIMUM:
             return True  # words in the same text as their key, as in a header
-        if m["bare"] and not m["gap"] and re.match(r"[^\s$`|;&)\\{}<>]{8}", m["bare"]):
-            return True  # or glued to its sign
-    said = [m.start() for m in TEXTS.finditer(text, start, end) if literal(m[0][1:-1]) and "$" not in m[0]]
-    mark, lookup = ELSE.search(text, start, end), LOOKUP.search(text, start, end)
-    return bool(said) and (mark is not None and said[-1] > mark.start() or lookup is not None and text.count(",", lookup.end(), said[-1]) > 1)
+        word = APIECE.match(m["bare"] or "")
+        if word and literal(written(word[0])) and (not m["gap"] or word[0][0].isalnum() and not FILE.search(word[0])):
+            return True  # or one word glued to its sign; or apart from it, when it is no file's name
+    said = [m["double"] or m["single"] or "" for m in TEXTS.finditer(text, start, end)] if text.startswith(("${", "{{"), start) else []
+    return any(literal(one) and "$" not in one and not NAMED.fullmatch(one) and not FILE.search(one) for one in said)
 
 
 class Line:
     """The line where a key stands, kept from one key to the next, so that a line full of keys is walked once: where it starts and ends, whether a
-    quote is open before a place in it, and whether a command that goes on in the next line holds a literal in this one."""
+    quote is open before a place in it, and whether a command that goes on in the next lines holds a literal, in it or in them."""
 
     def __init__(self, text):
-        self.text, self.start, self.end, self.held = text, 0, -1, None
-        self.counted, self.quotes = 0, {'"': 0, "'": 0}
+        self.text, self.start, self.end, self.last, self.held = text, 0, -1, -1, None
+        self.counted, self.open = 0, ""
 
     def move(self, at):
         if at > self.end:
-            self.start, self.end, self.held = self.text.rfind("\n", 0, at) + 1, self.text.find("\n", at) % (len(self.text) + 1), None
-            self.counted, self.quotes = self.start, {'"': 0, "'": 0}
+            self.start, self.end = self.text.rfind("\n", 0, at) + 1, self.text.find("\n", at) % (len(self.text) + 1)
+            self.counted, self.open = self.start, ""
+        if at > self.last:
+            self.last, self.held = self.end, None
 
     def opened(self, quote, at):
-        for one in self.quotes:
-            self.quotes[one] += self.text.count(one, self.counted, at)
+        """Whether a text between these quotes is open at a place: an escaped quote, an apostrophe and a quote inside a text of the other kind open and
+        close none."""
+        for m in OPENS_OR_CLOSES.finditer(self.text, self.counted, at):
+            if len(m[0]) == 1:
+                self.open = "" if self.open == m[0] else self.open or m[0]
         self.counted = at
-        return self.quotes[quote] % 2 == 1
+        return self.open == quote
 
     def goes_on(self, at):
-        """Whether the line ends in a bar, with no literal after the first command that this is asked of."""
+        """Whether the line ends in a bar, with no literal from the first command that this is asked of to the last line that it goes on to."""
         if self.held is None:
-            self.held = self.text[self.end - 1:self.end] != "\\" or holds_a_literal(self.text, at, self.end)
+            bar = self.text[self.end - 1:self.end] == "\\"
+            while self.last < len(self.text) and self.text[self.last - 1:self.last] == "\\":
+                self.last = self.text.find("\n", self.last + 1) % (len(self.text) + 1)
+            self.held = not bar or holds_a_literal(self.text, at, self.last)
         return not self.held
 
 
@@ -238,7 +269,7 @@ class PasswordAssignment:
                 at = m.end("colon")  # the body may hold a key of its own
                 continue
             line.move(m.start())
-            if m["opens"] in ('"', "'") and not (m["wrap"] or m["prefix"] or m["hash"] or m["typed"]):
+            if plain(m):
                 span, at = self.between_quotes(m, line, shell)
             elif m["opens"]:
                 span = self.opened(m, name.endswith(BACKTICKED))
@@ -259,7 +290,7 @@ class PasswordAssignment:
         if first is None:
             return None, start
         end = first.end() - 1
-        longer = closing(quote, "").match(text, start) if text[end - 1:end] == "\\" and text[end + 1:end + 2] not in ("", *" \t\n,;)]}") else None
+        longer = closing(quote, "").match(text, start) if text[end - 1:end] == "\\" and (quote == '"' and end - start < MINIMUM or text[end + 1:end + 2] not in ("", *" \t\n,;)]}")) else None
         if longer:  # an escaped quote closes nothing
             end = longer.end() - 1
         if not literal(text[start:end]) and not literal(first.group()[:-1]):
@@ -278,18 +309,26 @@ class PasswordAssignment:
         if body is None:
             return None
         value, prefix = body[1], (m["prefix"] or "").lower()
-        filled = "f" in prefix or "$" in prefix and m["vq"] != "'" or m["vq"] == "`"  # a text whose fields a program fills
-        if not literal(value) or value.startswith((" ", "\t", "$(", "${", "{{")) or filled and re.search(r"\{[^{}\n]*\}", value):
+        filled = "f" in prefix or "$" in prefix and m["vq"] != "'"  # a text whose fields a program fills
+        if m["opens"][0] == "\\" and FIELDS.fullmatch(value) and not DRAWN.search(value):
+            return None  # a field alone, in a text that holds JSON
+        if not literal(value) or AFTER_TEXT.match(text, start) or value.startswith(("$(", "${", "{{")) or filled and re.search(r"\{[^{}\n]*\}", value) or m["vq"] == "`" and "${" in value:
             return None  # the end of a text, a read, whole or cut at a quote inside it, or a text with a field
-        if "r" in prefix and PATTERN.search(value) or m["typed"] and its_own_name(m["name"], value, "Final" in m["typed"]):
+        if holds_a_key(value) or "r" in prefix and PATTERN.search(value) or m["typed"] and its_own_name(m["name"], value, re.search(r"\bFinal\b", m["typed"])):
             return None
         return start, start + len(value)
+
+    def ends(self, text, at, line, key, shell):
+        """Whether a value with no quotes ends at a place: what is glued there, a text between quotes too, is still the value; but for the quote that closes
+        a text opened before the key, or a break written in one."""
+        return READ_ENDS.match(text, at) or shell and WORD_ENDS.match(text, at) or (
+            line.opened(text[at], key) if text[at] in "\"'" else re.compile(r"\\[nrt]").match(text, at) and line.opened('"', key))
 
     def unquoted(self, m, line, shell):
         """A value with no quotes, in a configuration file or a shell script: v1.0.0's, up to the first space or quote."""
         text, start = m.string, m.end()
         read = READ.match(text, start) or shell and ASSIGNS.fullmatch(text, line.start, m.start()) and RUN.match(text, start)
-        if read and READ_ENDS.match(text, read.end()) and not holds_a_literal(text, start, read.end()):
+        if read and self.ends(text, read.end(), line, m.start(), shell) and not holds_a_literal(text, start, read.end()):
             return None, read.end()
         first = next(BARE.finditer(text, start))  # there is one, since the expression asks for it
         if not literal(first.group()):
@@ -311,16 +350,19 @@ class UrlCredentials:
         whose user has a default too, when it is a literal that is neither a key's name nor written twice there, since v1.0.0 stops it there."""
         user, loose = m["user"], m["open"] is not None
         password = m["open"] if loose else m["password"]  # None in a URL with a user alone
-        defaults, others = DEFAULT.findall(password or ""), DEFAULT.findall(user)
+        defaults, others = (collections.Counter(DEFAULT.findall(part or "")) for part in (password, user))  # each one judged once, however often it stands there
+        times = defaults + others + collections.Counter([user])
 
-        def counts(value):
-            return DRAWN.search(value) or not loose and ":" in user and literal(value) and not NAMED.fullmatch(value) and [user, *defaults, *others].count(value) == 1
+        def counts(value, least=1):
+            return DRAWN.search(value) or not loose and ":" in user and len(value) >= least and not PASSES.fullmatch(value) and not NAMED.fullmatch(value) and times[value] == 1
         if password is not None:
             fields = FIELDS.fullmatch(password) or loose and re.search(r"\w", CLOSED.sub("", password)) is None
             passes = PASSES.fullmatch(password) or fields and not DRAWN.search(password) or loose and NAMED.fullmatch(password)
-            if not passes or any(map(counts, defaults)):
+            if not passes or any(counts(value, MINIMUM) for value in defaults):
                 return m.end() - 1 - len(password)
-        return m.start("user") + user.index(":") + 1 if ":" in user and any(map(counts, others)) else None
+        if ":" in user and any(counts(value, MINIMUM) for value in others):
+            return m.start("user") + user.index(":") + 1
+        return m.end() - 1 - len(password) if password and any(map(counts, defaults)) else None  # a default under 8 characters is a password too, as one written whole is
 
 
 class EnvFile:
