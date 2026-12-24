@@ -7,3 +7,9 @@ FAILED tests/test_cli.py::test_version - AssertionError
 FAILED tests/test_cli.py::test_kit_command_points_at_main - AssertionError
 FAILED tests/test_install.py::test_the_entry_point_runs_main_only_as_main - AssertionError
 3 failed in 0.21s
+
+## 2. the type checker in the CI's script (TY1), on the version's commit
+
+FAILED tests/test_ci.py::test_the_script_runs_the_ci_s_steps_and_stops_at_an_error - AssertionError
+FAILED tests/test_ci.py::test_a_tool_s_version_is_pinned_in_one_place - AssertionError
+2 failed in 0.04s

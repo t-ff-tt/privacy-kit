@@ -22,7 +22,8 @@ def tool():
     return ci_steps
 
 COMMANDS = ['python -m pip install ".[dev]"', "kit --version",  # each pin in the `dev` extra alone; what fails in seconds, first (P11's F)
-            "ruff check src tests tools evaluation", "python tools/clock_times.py",  # decision 110's check (P9's CT6)
+            "ruff check src tests tools evaluation", "mypy src",  # the type checker (P12's TY1; decision 178)
+            "python tools/clock_times.py",  # decision 110's check (P9's CT6)
             "python tools/excerpts.py",  # decision 112's check over this repository's own list (P9's B)
             "python tools/readme.py",  # its numbers against their records and the kit measured (P11's E)
             "python -m pytest --assert=plain --tb=short", "python tools/none_check.py", "kit --no-private-terms repository",
@@ -84,5 +85,5 @@ def test_a_tool_s_version_is_pinned_in_one_place():  # LN2 (the expectation of P
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())
     lint = project["tool"].get("ruff", {}).get("lint", {})
     assert (project["project"]["optional-dependencies"]["dev"], [c for c in tool().commands((ROOT / "tools" / "ci.sh").read_text()) if "==" in c],
-            lint.get("select"), lint.get("ignore"), lint.get("mccabe")) == (
-        ["pytest==9.2.0", "ruff==0.17.8"], [], ["E9", "F", "B", "C90"], ["B905"], {"max-complexity": 20})
+            lint.get("select"), lint.get("ignore"), lint.get("mccabe"), project["tool"].get("mypy", {}).get("check_untyped_defs")) == (
+        ["pytest==9.2.0", "ruff==0.17.8", "mypy==2.5.0"], [], ["E9", "F", "B", "C90"], ["B905"], {"max-complexity": 20}, True)

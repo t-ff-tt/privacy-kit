@@ -155,6 +155,8 @@ GitHub Actions, on Ubuntu, with Python 3.13: the tests, run with `pytest --asser
 
 *Note of 2026-12-03, no time typed (decisions 146 and 152): the macOS job joined on the private repository, before the opening: the matrix on Ubuntu and on macOS, each with Python 3.13 and 3.15, four jobs, each the same steps; its first run, `788788c`'s, the four jobs green ([method/P10/notes-outputs.txt](method/P10/notes-outputs.txt), 174), and the README says macOS from the tag's commit. After the opening, each push is checked before it by decision 152.*
 
+*Note of 2026-12-24, no time typed (decision 178): from P12 on, the CI's script runs a type checker too, mypy at an exact version, right after the linter: over `src/` alone, the functions with no annotation read as well, on each of the four jobs' own system and Python.*
+
 ### 2.11 The stack (decision 6)
 
 Python 3.13 or newer: the floor is the version tested, and it goes down only with a CI that tests the lower one. Only the standard library at run time; pytest, at an exact version, in development. Tested on macOS (this machine) and on Linux (the CI); Windows stays out, because no test runs there.

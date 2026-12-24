@@ -8,6 +8,7 @@ import bisect
 import re
 import unicodedata
 from dataclasses import dataclass
+from typing import Any
 
 CLEAN, BLOCKED, USAGE, REVIEW, CONFIG = 0, 1, 2, 3, 4
 
@@ -56,7 +57,8 @@ class Lines:
 
 
 def content_findings(shown, text, hits):
-    lines, grouped = Lines(text), {}
+    lines = Lines(text)
+    grouped: dict[tuple[int], set[str]] = {}
     for hit in hits:
         grouped.setdefault((lines.number(hit.start),), set()).add(hit.type)  # the key of one finding: its line
     return [Finding("content", shown, key[0], tuple(sorted(types))) for key, types in sorted(grouped.items())]
@@ -64,7 +66,7 @@ def content_findings(shown, text, hits):
 
 def redact_path(path, hits):
     """The path with each hit replaced by [<types>], overlapping hits merged into one."""
-    spans = []
+    spans: list[Any] = []
     for hit in sorted(hits, key=lambda hit: (hit.start, hit.end)):
         if spans and hit.start < spans[-1][1]:
             spans[-1][1] = max(spans[-1][1], hit.end)

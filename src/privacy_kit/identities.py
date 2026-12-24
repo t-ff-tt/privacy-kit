@@ -141,7 +141,7 @@ def trailers(message, parsed):
         starts.append(at)
         at += len(line) + 1
     found, unplaced, last = [], 0, len(lines)
-    for item in reversed([TRAILER.fullmatch(line) for line in parsed if TRAILER.fullmatch(line)]):
+    for item in reversed([item for line in parsed if (item := TRAILER.fullmatch(line))]):
         key, value = item.group(1).lower(), item.group(2).strip(TRIMMED)
         for n in range(last - 1, -1, -1):
             line = TRAILER.fullmatch(lines[n])

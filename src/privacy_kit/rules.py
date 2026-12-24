@@ -78,7 +78,7 @@ class PrivateKey:
             limit = headers[n + 1].start() if n + 1 < len(headers) else len(text)
             footer = DASHES_TEXT + "END " + m.group("words") + DASHES_TEXT
             at = text.find(footer, m.end(), limit)
-            end = at + len(footer) if at >= 0 else m.end() + trimmed(BODY.match(text, m.end(), limit).group())
+            end = at + len(footer) if at >= 0 else m.end() + trimmed(next(BODY.finditer(text, m.end(), limit)).group())  # it always matches, an empty body too
             hits.append(Hit(m.start(), end, self.type))
         return hits
 

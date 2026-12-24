@@ -190,6 +190,7 @@ class BareEleven(Bare):
 
 class Cnpj(Bare):
     """The numeric CNPJ, or with letters: formatted, or 14 bare digits or characters."""
+    type: str  # each one's own, below
     numeric = True
 
     def __call__(self, text, place, path):

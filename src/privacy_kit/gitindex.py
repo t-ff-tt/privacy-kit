@@ -24,7 +24,7 @@ LOCATE = ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_CEILING_DIRECTORIES
           "XDG_CONFIG_HOME")  # where the repository, its objects and its configuration are (decision 79, its note of 21:04)
 COMMIT = ("GIT_INDEX_FILE", "GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_AUTHOR_DATE", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL",
           "GIT_COMMITTER_DATE")  # what Git gives a hook about the commit being made: `git commit -a`, `--author`
-FOLDER = []  # the trailers' folder, in no repository, made once a process
+FOLDER: list[str] = []  # the trailers' folder, in no repository, made once a process
 KEPT = [False]  # whether COMMIT is kept: the commit and message modes', set by the kit's entry (decision 79, its note of 20:02)
 
 
@@ -248,7 +248,7 @@ def objects(root, oids):
 def headers(data):
     """An object's headers, each by its first line (a continuation line skipped), and its message's bytes."""
     head, _, message = data.partition(b"\n\n")
-    found = {}
+    found: dict[str, str] = {}
     for line in head.split(b"\n"):
         if line and not line.startswith(b" "):
             key, _, value = line.partition(b" ")

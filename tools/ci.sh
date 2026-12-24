@@ -7,8 +7,9 @@
 set -euo pipefail
 python -m pip install ".[dev]"
 kit --version
-# What fails in seconds comes before the suite (P11's F): the linter, the times typed, the mutants' excerpts, the README's numbers
+# What fails in seconds comes before the suite (P11's F): the linter, the type checker, the times typed, the mutants' excerpts, the README's numbers
 ruff check src tests tools evaluation
+mypy src
 python tools/clock_times.py
 python tools/excerpts.py
 python tools/readme.py

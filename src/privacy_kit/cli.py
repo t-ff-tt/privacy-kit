@@ -133,13 +133,18 @@ def repository(mode):
         raise Stop(f"kit: not a Git repository: the {mode} mode reads the index") from None
 
 
+def from_blob(root, loaded, oid):
+    """How an entry reads its bytes: from the blobs read together, or by itself when it was too big to be among them."""
+    return lambda: loaded[oid] if oid in loaded else gitindex.blob(root, oid)
+
+
 def in_index(root):
     """The staged entries, their contents read by blob id."""
     staged = gitindex.staged(root)
     oids = [oid for _, mode, oid in staged if mode != gitindex.SUBMODULE]
     size_of = dict(zip(oids, gitindex.sizes(root, oids)))
     loaded = gitindex.blobs(root, [oid for oid, size in size_of.items() if size is not None and size <= SIZE_LIMIT])
-    return [Entry(path, size_of.get(oid), lambda oid=oid: loaded[oid] if oid in loaded else gitindex.blob(root, oid),
+    return [Entry(path, size_of.get(oid), from_blob(root, loaded, oid),
                   content=mode != gitindex.SUBMODULE) for path, mode, oid in staged]
 
 
@@ -275,7 +280,7 @@ def files(args, detectors):
             out, found, review_ = check(entry, searcher, exceptions, named, people)
             lines, findings, reviews = lines + out, findings + found, reviews + review_
     for role, ident in who:  # never printed: only the role (PLAN.md, 2.4)
-        if ident not in people:
+        if ident not in (people or ()):
             lines.append(f"{role}: identity")
             findings += 1
     return summary(lines, findings, reviews, plural(len(entries), "file"))
@@ -283,11 +288,11 @@ def files(args, detectors):
 
 def message(args, detectors):
     """The message mode (PLAN.md, 2.6): the message by every rule and the terms, and each identity trailer by the list."""
-    path = args.arguments[0] if args.arguments else None
+    path = args.arguments[0] if args.arguments else ""
     try:
         with open(path, "rb") as handle:
             data = handle.read()
-    except (OSError, TypeError):
+    except OSError:
         raise Stop(MESSAGE_MISSING) from None
     root = repository("message")
     required = required_by(gitindex.indexed(root, CONFIGURATION))
@@ -321,7 +326,8 @@ def judged(text, root, people, searcher):
     if why:
         return lines + [f"message: review: its search {'passed ' + format(engine.TIMEOUT, 'g') + ' s' if why == 'time' else 'failed'}"], 0, reviews + 1, []
     hits = identities.excepted(hits, [span for _, value, span in found if value in people])
-    numbers, grouped = Lines(text), {}
+    numbers = Lines(text)
+    grouped: dict[int, set[str]] = {}
     for hit in hits:
         grouped.setdefault(numbers.number(hit.start), set()).add(hit.type)
     off_list = [n for n, value, _ in found if value not in people]
@@ -411,7 +417,7 @@ def history(args, detectors):
         raise Stop(SHALLOW)
     if gitindex.grafted(root):
         raise Stop(GRAFTS)
-    tags = {}
+    tags: dict[str, bytes] = {}
     tips, sent, names, unread = every_ref(root, tags) if whole else pushed(root, args, tags)
     listed, configuration = gitindex.indexed(root, FILE), gitindex.indexed(root, CONFIGURATION)
     try:
@@ -436,7 +442,7 @@ def history(args, detectors):
     loaded = gitindex.blobs(root, [oid for oid, size in size_of.items() if size is not None and size <= SIZE_LIMIT])
     held = gitindex.objects(root, walked)
     names += [("tag", gitindex.headers(data)[0].get("tag", "")) for data in tags.values()]
-    first = {}
+    first: dict[str, str] = {}
     for role, name in names:  # each name once, by its first role
         first.setdefault(name, role)
     distinct = list(first.items())
@@ -455,7 +461,7 @@ def history(args, detectors):
                 said.append(f"{role} {shown[name]}: in the name: {', '.join(sorted({hit.type for hit in hits}))}")
                 findings += 1
         for commit, path, mode, oid in brought:
-            entry = Entry(path, size_of.get(oid), lambda oid=oid: loaded[oid] if oid in loaded else gitindex.blob(root, oid),
+            entry = Entry(path, size_of.get(oid), from_blob(root, loaded, oid),
                           content=mode != gitindex.SUBMODULE)
             out, found, in_review = check(entry, searcher, exceptions, named, people)
             lines, findings, reviews = lines + [f"{commit[:12]} {line}" for line in out], findings + found, reviews + in_review

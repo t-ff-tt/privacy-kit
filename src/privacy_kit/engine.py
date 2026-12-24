@@ -11,6 +11,7 @@ that a rule can tell a name from a content, and a configuration file from code (
 import multiprocessing
 import os
 import sys
+from typing import Any
 
 TIMEOUT = 2.0  # seconds per search: an estimate, measured by tools/timing.py
 SIZE_LIMIT = 1 << 20  # a file over 1 MiB goes to review, unread
@@ -55,7 +56,9 @@ class Engine:
     """The child and its time limit: `search` gives (the hits, None) or (None, "time" or "failed")."""
 
     def __init__(self, detectors):
-        self.detectors, self.child, self.conn, self.children = detectors, None, None, 0
+        self.detectors, self.children = detectors, 0
+        self.child: Any = None  # the process and the pipe's end that reaches it: both there, or neither
+        self.conn: Any = None
 
     def __enter__(self):
         return self
