@@ -1,6 +1,6 @@
 # P12's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; section 35 at Meta's id; sections 36 to 38 at the password's rule; sections 39 and 40 at the value after a written escape; section 41 at the tokens' prefixes, for the history's time; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 18:04:41 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; section 35 at Meta's id; sections 36 to 38 at the password's rule; sections 39 and 40 at the value after a written escape; section 41 at the tokens' prefixes, for the history's time; sections 42 to 48 at the step's report, the measures on the landed code; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 18:22:02 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p12.out: P12's opening: the session's checks, with the pinned commit and the freeze file's sha256; STATUS
 
@@ -1232,3 +1232,234 @@ a way out rehearsed, Git asked once for all the messages: 46.8 s of 60, 579 own 
 both: 41.8 s of 60, 579 own files; quiet from its start to its end
 exit 0
 Thu Dec 24 18:04:41 -03 2026
+
+## 42. repository-k-4931734.out: P12, the whole repository read by the landed rules, as the CI reads it (HR1), after the step's last commit of code: clean, with the one exception; the report
+
+Thu Dec 24 18:11:08 -03 2026
+kit: exceptions: 1
+kit: exception: docs/method/expectations/P12.md: password_assignment: 5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8: the approved expectation's own example of a common word that a typed key blocks, no secret
+kit: identities: 7
+kit: clean: 228 commits, 1944 files, 1 tag, 4 names
+kit: private terms: off: --no-private-terms
+exit 0
+Thu Dec 24 18:11:45 -03 2026
+
+## 43. timing-after-2-p12.out: P12, the times of tools/timing.py on the landed code, by the landed kit installed apart, with the machine quiet from the run's start to its end; the report
+
+Thu Dec 24 18:13:00 -03 2026
+the kit: sha256 6792a06311fd1dd4bdbc700fb8d694ad40d480c1681ec2210b7a37c190ebc54a (src/privacy_kit/, the runner and the reader)
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path, meta_user_id), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.615 s, exit 0; limit 1 s: within
+a commit of 1000 files: 7.857 s, exit 0; limit 10 s: within
+the trap: 2.198 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 579; limit 1048576 bytes: within
+the slowest search: 0.294 s, in this process; limit 2 s: within
+a dense file: 0.668 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 41.924 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 51.953 s, exit 0; limit 60 s: within
+the installed hook: 0.589 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.699 s, exit 0; limit 1 s: within
+timing: 10 measures; within their limits: 10
+quiet from its start to its end: 24 readings, 0 with another session's run; the load before 2.53; attempt 1
+exit 0
+Thu Dec 24 18:14:58 -03 2026
+
+## 44. lm2-after-2-p12.out: P12, the 48 texts of 1 MiB of LM2 through the landed engine, by the clock, with the machine quiet; the report
+
+Thu Dec 24 18:14:58 -03 2026
+kit 1.1.0.dev0; the texts 48; the load before 2.30
+to review 0; past 1.5 s 0; the least 0.22 s, the middle 0.48 s, the most 0.98 s; the load after 2.19
+  0.98 s, 94,952 hits: the escaped sign and Meta's id: entities
+  0.94 s, 0 hits: the escaped sign and Meta's id: bars
+  0.85 s, 0 hits: the escaped sign and Meta's id: marks and signs
+  0.83 s, 0 hits: the escaped sign and Meta's id: marks
+  0.81 s, 0 hits: escapes: \x0a
+  0.75 s, 0 hits: escapes: \\n
+quiet from its start to its end: 6 readings, 0 with another session's run; the load before 2.30; attempt 1
+exit 0
+Thu Dec 24 18:15:24 -03 2026
+
+## 45. lots-rules-2.out: P12, the public lots read by v1.0.0 and by the landed rules with no second reading: the files with a new alarm, a rule each, counts alone; the report
+
+Thu Dec 24 18:15:24 -03 2026
+python: 2261 files read; searches that did not end: 0 before, 0 after
+  cnpj_alphanumeric: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  email: files before 372; files after 372; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 9; files after 9; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 5; files after 6; files with a new alarm 1; files that did not alarm 1; new 1; gone 0
+  phone: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  private_key: files before 15; files after 15; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 4; files after 4; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  20 s
+packages: 964 files read; searches that did not end: 0 before, 0 after
+  email: files before 25; files after 25; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 3; files after 3; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  6 s
+javascript: 4180 files read; searches that did not end: 0 before, 0 after
+  email: files before 148; files after 148; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 18; files after 18; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 41; files after 40; files with a new alarm 2; files that did not alarm 0; new 2; gone 1
+  phone: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  private_key: files before 4; files after 4; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  33 s
+ruby: 14217 files read; searches that did not end: 0 before, 0 after
+  email: files before 1627; files after 1627; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 75; files after 75; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 78; files after 78; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  private_key: files before 9; files after 9; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 47; files after 47; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  52 s
+prose: 5355 files read; searches that did not end: 0 before, 0 after
+  email: files before 1646; files after 1645; files with a new alarm 2; files that did not alarm 0; new 2; gone 1
+  home_path: files before 53; files after 53; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 2; files after 3; files with a new alarm 1; files that did not alarm 1; new 1; gone 0
+  private_key: files before 3; files after 3; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  token: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 6
+  url_credentials: files before 4; files after 4; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  38 s
+typed: 63382 files read; searches that did not end: 0 before, 0 after
+  its files: code 14,841, the rest 4,750, translations 43,791
+  code, email: files before 13; files after 12; files with a new alarm 0; files that did not alarm 0; new 0; gone 11
+  code, home_path: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  code, password_assignment: files before 148; files after 153; files with a new alarm 5; files that did not alarm 5; new 5; gone 0
+  code, private_key: files before 3; files after 3; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  code, url_credentials: files before 5; files after 5; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  the rest, email: files before 13; files after 13; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  the rest, home_path: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  the rest, password_assignment: files before 466; files after 466; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  translations, email: files before 18; files after 18; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  translations, password_assignment: files before 14232; files after 14319; files with a new alarm 123; files that did not alarm 87; new 226; gone 0
+  196 s
+exit 0
+Thu Dec 24 18:21:09 -03 2026
+
+## 46. lots-escapes-2.out: P12, the public lots read by the landed rules with no second reading and with it, so that the escapes' alarms stand apart, counts alone; the report
+
+Thu Dec 24 18:15:24 -03 2026
+python: 2261 files read; searches that did not end: 0 before, 0 after
+  cnpj_alphanumeric: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  email: files before 372; files after 372; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 9; files after 9; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 6; files after 6; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  phone: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  private_key: files before 15; files after 15; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 4; files after 4; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  20 s
+packages: 964 files read; searches that did not end: 0 before, 0 after
+  email: files before 25; files after 25; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 3; files after 3; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  6 s
+javascript: 4180 files read; searches that did not end: 0 before, 0 after
+  email: files before 148; files after 148; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 18; files after 18; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 40; files after 40; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  phone: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  private_key: files before 4; files after 4; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  44 s
+ruby: 14217 files read; searches that did not end: 0 before, 0 after
+  email: files before 1627; files after 1627; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 75; files after 75; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 78; files after 78; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  private_key: files before 9; files after 9; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 47; files after 47; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  53 s
+prose: 5355 files read; searches that did not end: 0 before, 0 after
+  email: files before 1645; files after 1645; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  home_path: files before 53; files after 53; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  password_assignment: files before 3; files after 3; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  private_key: files before 3; files after 3; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  token: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  url_credentials: files before 4; files after 4; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  41 s
+typed: 63382 files read; searches that did not end: 0 before, 0 after
+  its files: code 14,841, the rest 4,750, translations 43,791
+  code, email: files before 12; files after 12; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  code, home_path: files before 2; files after 2; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  code, password_assignment: files before 153; files after 153; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  code, private_key: files before 3; files after 3; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  code, url_credentials: files before 5; files after 5; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  the rest, email: files before 13; files after 13; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  the rest, home_path: files before 1; files after 1; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  the rest, password_assignment: files before 466; files after 466; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  translations, email: files before 18; files after 18; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  translations, password_assignment: files before 14319; files after 14319; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  226 s
+exit 0
+Thu Dec 24 18:21:54 -03 2026
+
+## 47. cross-final-2-p12.out: P12, this step's grammars once more, of a URL, an address, an assignment and a literal inside a read, v1.0.0's rules beside the landed engine, by form; the report
+
+Thu Dec 24 18:17:07 -03 2026
+url: 63360 texts; the old side stops 8168, the new 15513
+stopped by the old side alone, in the list's classes: class 12, an address whose user is only the + of an expression: 32; class 14, a word, or words joined by _, in a field's braces: 210; class 7, a password that is fields alone: 1170; class 8, compose's defaults: 370; class 9, an image's digest: 1183
+stopped by the old side alone, outside them: 0 texts, 0 kinds
+stopped by the new side alone: 10256 texts, 536 kinds
+   7272  [27 firsts:   $(whoami)  $U  $this->u  ${CRED:-app:<v>}  ${T:-<v>}x ...]  WITH  <v> | url_credentials  <words> | url_credentials  <word> | url_credentials  <short> | url_credentials  {<v>} | url_credentials  ${P:-<v>} | url_credentials  ${P:-${Q:-<v>}} | url_credentials  {x}<words> | url_credentials  <words>{x} | url_credentials  ${A}<v> | url_credentials  <v>,<v2> | url_credentials  %40<v> | url_credentials  p%40<v> | url_credentials  {pass:<v>} | url_credentials
+   2964  [4 firsts: ${CRED:-app:<v>}  ${T:-<v>}x  ${U:-<v>}  {user:>9}]  WITH  TOKEN | url_credentials  password | url_credentials  SEU_TOKEN | url_credentials  senha | url_credentials  changeme | url_credentials  {p} | url_credentials  {<words>} | url_credentials  {<under>} | url_credentials  {<word>} | url_credentials  {} | url_credentials  {0} | url_credentials  {{p}} | url_credentials  ${P} | url_credentials  $P | url_credentials  ${P:-app} | url_credentials  ${P:-<words>} | url_credentials  ${P:-password} | url_credentials  ${P:-postgres} | url_credentials  ${P:-<word>} | url_credentials  %s | url_credentials  %(p)s | url_credentials  %1$s | url_credentials  \(p) | url_credentials  {salt}{p} | url_credentials  ${A}${B} | url_credentials  <password> | url_credentials  xxxxxxxx | url_credentials  $(pass<v>) | url_credentials  {quote(p)} | url_credentials  {c[p]} | url_credentials  {$p
+     19  [1 firsts: {user:>9}]  WITH  None | url_credentials
+      1  [1 firsts: %(u)s]  WITH  None | email
+stopped by both, one type more by the new: 0 texts, 0 kinds
+stopped by both, another excerpt: 1385 texts, 249 kinds
+   1032  [8 firsts: ${CRED:-app:<v>}  ${T:-<v>}x  ${U:-<v>}  ${U:-<words>}  ${U:-app}  ${U:-postgres}  ${U:-token}  ${U:=app}]  WITH  <v>  <words>  <word>  <short>  TOKEN  password  SEU_TOKEN  senha  {<v>}  {<words>}  ${P:-<v>}  ${P:-<word>}  ${P:-${Q:-<v>}}  {x}<words>  <words>{x}  ${A}${B}  ${A}<v>  <v>,<v2>  %40<v>  p%40<v>  {p!s}  {p:>9}  {db-password}  {pass:<v>}  (.*)  [^@]+
+    283  [27 firsts:   $(whoami)  $U  $this->u  ${CRED:-app:<v>}  ${T:-<v>}x ...]  WITH  <v>@<v2>
+     35  [7 firsts: ${CRED:-app:<v>}  ${T:-<v>}x  ${U:-<v>}  ${U:-app}  ${U:-postgres}  ${U:-token}  ${U:=app}]  WITH  ${P:-<words>}
+     35  [7 firsts: ${CRED:-app:<v>}  ${T:-<v>}x  ${U:-<v>}  ${U:-<words>}  ${U:-app}  ${U:-token}  ${U:=app}]  WITH  ${P:-postgres}
+
+email: 58752 texts; the old side stops 8351, the new 20238
+stopped by the old side alone, in the list's classes: class 10, a retina image's name: 1320; class 12, a user that is only + or -: 472
+stopped by the old side alone, outside them: 0 texts, 0 kinds
+stopped by the new side alone: 13679 texts, 887 kinds
+  13424  [79 firsts:  %40   &#64;   \\u0040   \u0040  $USER %40  $USER &#64; ...]  WITH  loja.com.br | email  2x.com.br | email  pytest.fixture | email  tty1.service | email  1.2.3.tgz | email  loja.com.br.png | email  Loja.COM.BR | email  minha-loja.com.br | email
+    238  [34 firsts:  \\u0040   \u0040  $USER \\u0040  $USER \u0040  %2Bjoana \\u0040  %2Bjoana \u0040 ...]  WITH  2x.png | email  1.5x.jpeg | email  3x.android.png | email  example.com | email  loja.test | email  server | email  10.0.0.1 | email
+     17  [17 firsts:  <at>  $USER <at>  %2Bjoana <at>  + <at>  ++ <at>  - <at> ...]  WITH  {host} | url_credentials
+stopped by both, one type more by the new: 632 texts, 632 kinds
+    360  [45 firsts:  \\u0040   \u0040  $USER %40  $USER \\u0040  $USER \u0040  %2Bjoana %40 ...]  WITH  loja.com.br | email  2x.com.br | email  pytest.fixture | email  tty1.service | email  1.2.3.tgz | email  loja.com.br.png | email  Loja.COM.BR | email  minha-loja.com.br | email
+    272  [34 firsts:  \\u0040   \u0040  $USER \\u0040  $USER \u0040  %2Bjoana \\u0040  %2Bjoana \u0040 ...]  WITH  2x.png | email  1.5x.jpeg | email  3x.android.png | email  example.com | email  loja.test | email  server | email  {host} | email  10.0.0.1 | email
+stopped by both, another excerpt: 88 texts, 88 kinds
+     88  [11 firsts: $USER &#64;  %2Bjoana &#64;  2F &#64;  JOANA &#64;  j &#64;  joana%2Bloja &#64;  joana+loja &#64;  joana.dias &#64;  joana_dias &#64;  logo &#64;  n &#64;]  WITH  loja.com.br  2x.com.br  pytest.fixture  tty1.service  1.2.3.tgz  loja.com.br.png  Loja.COM.BR  minha-loja.com.br
+
+password: 806400 texts; the old side stops 187050, the new 227586
+stopped by the old side alone, in the list's classes: class 1, a command with no quotes around it: 858; class 13, a literal that is not drawn, as a command's argument: 1716; class 2, a command between quotes: 8646; class 3, a variable with a message, a template with a filter: 858; class 4, Terraform's interpolation: 2574; class 5, backticks in a shell script: 204; class 6, the end of a text: 1224
+stopped by the old side alone, outside them: 0 texts, 0 kinds
+stopped by the new side alone: 56616 texts, 558 kinds
+  29916  [83 firsts: " % (a, b) "  " + name + "  " <v>"  " <words>"  " PW; echo all of it "  """<v>""" ...]  WITH  a.py | password_assignment  a.md | password_assignment
+  17508  [86 firsts: " % (a, b) "  " + name + "  " <v>"  " <words>"  " PW; echo all of it "  """<v>""" ...]  WITH  a.ts | password_assignment
+   9192  [102 firsts:  <v>   <words>  " % (a, b) "  " + name + "  " <v>"  " <words>" ...]  WITH  a.sh | password_assignment  a.yaml | password_assignment  .env.example | password_assignment
+stopped by both, one type more by the new: 0 texts, 0 kinds
+stopped by both, another excerpt: 3402 texts, 39 kinds
+   1701  [5 firsts: "$(PGPASS<none>WORD="<words>" psql -h x)"  "$(cat f \"  "$(echo <words> \"  "<v>\"  "<v>\"<v2>"]  WITH  a.py  a.ts  a.md
+   1701  [8 firsts: "$(PGPASS<none>WORD="<words>" psql -h x)"  "$(cat f \"  "$(echo <words> \"  "<v>\"  "<v>\"<v2>"  $(PGPASS<none>WORD="<words>" psql -h x)  n,tok<none>en="<v>"  n,tok<none>en='<v>']  WITH  a.sh  a.yaml  .env.example
+
+a literal inside a read: 219996 lines; v1.0.0 stops 104652, the tree 100341; stopped by v1.0.0 alone 6894
+  stopped by v1.0.0 alone: $(DB_PP=L cli x) in .env.example a.sh a.yaml; $(cli --PP "$X" --other "L") in .env.example a.json a.py a.sh a.tf a.yaml; `cli --PP L` in a.sh; $(longcommand --PP=L x) in .env.example a.sh a.yaml; $(longcommand --db-PP L x) in .env.example a.sh a.yaml; $(LONG_DB_PP=L cli x) in .env.example a.sh a.yaml; $(longcommand --PP "$X" --other "L") in .env.example a.json a.py a.sh a.tf a.yaml; `longcommand --PP L` in a.sh; $(longcommand --name "PP" --value "L") in .env.example a.json a.py a.sh a.tf a.yaml; $(longcommand -p "L") in .env.example a.json a.py a.sh a.tf a.yaml; $(longcommand <<< 'L') in .env.example a.json a.py a.sh a.tf a.yaml; $(longcommand --PP-stdin <<< "L") in .env.example a.json a.py a.sh a.tf a.yaml; $(longcommand --from-literal=PP=L) in .env.example a.sh a.yaml; $(longcommand "scheme<u>u:L@h/x") in .env.example a.json a.py a.sh a.tf a.yaml; $(longcomma
+  another excerpt: $(curl -d "{\"PP\": \"L\"}" https<u>x.test) in .env.example a.json a.py a.sh a.tf a.yaml
+common lines with no secret: 97; v1.0.0 stops 53, the tree 4
+  the tree stops: play.yml | P: {{lookup('community.hashi_vault.hashi_vault','secret=app/db:P')}}
+  the tree stops: run.sh | P="$(gcloud secrets versions access latest --secret="db-P")"
+  the tree stops: a.ts | type T = 'identifier' | 'operator';
+  the tree stops: run.sh | ="$(gcloud secrets versions access latest --secret "db-P" --project "my-project")"
+
+exit 0
+Thu Dec 24 18:18:37 -03 2026
+
+## 48. sizes-p12.out: P12, the lines added outside docs/, a commit a line, and their sum; the report
+
+Thu Dec 24 18:16:47 -03 2026
+    1  867e376 P12's expectation, approved by the owner, before any of its lines
+    4  1a0b466 P12's working version, 1.1.0.dev0, alone
+   56  c85bce4 P12: a type checker in the CI, over src/ alone (decision 178)
+  235  4f55046 P12: the planted and the clean sets frozen again, before any rule
+  127  125a8c5 P12: Git asked for a message's trailers only when a key is there, and two new times
+  328  ff53e45 P12: the URL's and the tokens' rules
+  169  69b0e8c P12: the e-mail's rule
+   83  fec44f1 P12: Meta's id of a WhatsApp user, a type of its own
+  591  798bb26 P12: the password assignment, designed again (decision 165)
+  236  b8141cc P12: the value right after a written escape
+   76  4931734 P12: the tokens' prefixes asked for first, for the history's time
+ 1906  the sum of the commits; 1820 the whole diff, from 4a6694b; the estimate 1,594 to 1,724, the ceiling 2,586
+exit 0
+Thu Dec 24 18:16:47 -03 2026
