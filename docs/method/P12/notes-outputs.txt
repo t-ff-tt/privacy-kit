@@ -1,6 +1,6 @@
 # P12's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 15:52:22 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 15:53:42 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p12.out: P12's opening: the session's checks, with the pinned commit and the freeze file's sha256; STATUS
 
@@ -987,3 +987,39 @@ stopped by both, another excerpt: 1393 texts, 249 kinds
      35  [7 firsts: ${CRED:-app:<v>}  ${T:-<v>}x  ${U:-<v>}  ${U:-<words>}  ${U:-app}  ${U:-token}  ${U:=app}]  WITH  ${P:-postgres}
 exit 0
 Thu Dec 24 15:52:02 -03 2026
+
+## 33. lines-m-2-p12.out: P12, what each line of the two public lists that the e-mail's rule changes says, run by the kit of v1.0.0 and by the new rules; docs/not-caught.md, docs/false-alarms.md, the report
+
+Thu Dec 24 15:53:25 -03 2026
+not-caught: after a site and a comma: v1.0.0 clean; main email
+not-caught: after a site and a semicolon: v1.0.0 clean; main email
+not-caught: after a site and a bar: v1.0.0 clean; main email
+not-caught: %40 in a link: v1.0.0 clean; main email
+not-caught: \u0040 in JSON: v1.0.0 clean; main email
+not-caught: &#x40;: v1.0.0 clean; main clean
+not-caught: &#064;: v1.0.0 clean; main clean
+not-caught: &commat;: v1.0.0 clean; main clean
+not-caught: \x40: v1.0.0 clean; main clean
+not-caught: %2540: v1.0.0 clean; main clean
+false-alarms: a package's archive: v1.0.0 email; main email; with the way out, v1.0.0 clean, main clean
+false-alarms: a systemd unit's instance: v1.0.0 email; main email; with the way out, v1.0.0 clean, main clean
+false-alarms, fixed: a retina image's name: v1.0.0 email; main clean; with the way out, v1.0.0 clean, main clean
+false-alarms, fixed: a decorator in a diff: v1.0.0 email; main clean; with the way out, v1.0.0 clean, main clean
+claims not as written: 0
+exit 0
+Thu Dec 24 15:53:28 -03 2026
+
+## 34. cross-email-2-p12.out: P12, this step's own grammar of addresses, crossed by the rule of before and by the new one, by form: what stops being blocked is all in the classes that the owner accepted; the report
+
+Thu Dec 24 15:53:22 -03 2026
+email: 58752 texts; the old side stops 8368, the new 19896
+stopped by the old side alone, in the list's classes: class 10, a retina image's name: 1320; class 12, a user that is only + or -: 472
+stopped by the old side alone, outside them: 0 texts, 0 kinds
+stopped by the new side alone: 13320 texts, 616 kinds
+  13320  [77 firsts:  %40   &#64;   \\u0040   \u0040  $USER %40  $USER &#64; ...]  WITH  loja.com.br | email  2x.com.br | email  pytest.fixture | email  tty1.service | email  1.2.3.tgz | email  loja.com.br.png | email  Loja.COM.BR | email  minha-loja.com.br | email
+stopped by both, one type more by the new: 264 texts, 264 kinds
+    264  [33 firsts: $USER %40  $USER \\u0040  $USER \u0040  %2Bjoana %40  %2Bjoana \\u0040  %2Bjoana \u0040 ...]  WITH  loja.com.br | email  2x.com.br | email  pytest.fixture | email  tty1.service | email  1.2.3.tgz | email  loja.com.br.png | email  Loja.COM.BR | email  minha-loja.com.br | email
+stopped by both, another excerpt: 88 texts, 88 kinds
+     88  [11 firsts: $USER &#64;  %2Bjoana &#64;  2F &#64;  JOANA &#64;  j &#64;  joana%2Bloja &#64;  joana+loja &#64;  joana.dias &#64;  joana_dias &#64;  logo &#64;  n &#64;]  WITH  loja.com.br  2x.com.br  pytest.fixture  tty1.service  1.2.3.tgz  loja.com.br.png  Loja.COM.BR  minha-loja.com.br
+exit 0
+Thu Dec 24 15:53:25 -03 2026

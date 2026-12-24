@@ -60,13 +60,13 @@ def named(rule, first, last):
 
 
 # P12's re-freeze (its expectation, RZ3): the cases that the rules of before miss, and the traps they stop, by the item whose commit takes each out; at the last rule's commit both leave this file
-WAITING = {"the e-mail": named("email", 16, 20), "Meta's id": named("meta_user_id", 1, 4),
+WAITING = {"Meta's id": named("meta_user_id", 1, 4),
            "the password": named("password_assignment", 13, 38),
            "the escape": named("token", 18, 22) + named("home_path", 14, 18) + ["cpf-14", "bare_11_digits-16", "phone-16", "cnpj_numeric-15", "cnpj_alphanumeric-13"]}
-HITS = (("the e-mail", 33, 1, "email", "retina"), ("the password", 32, 1, "password_assignment", "template"), ("the password", 26, 4, "password_assignment", "text_s_end"),
-        ("the e-mail", 39, None, "email", "retina"), ("the password", 31, 1, "password_assignment", "interpolation"), ("the password", 30, 1, "password_assignment", "command"),
+HITS = (("the password", 32, 1, "password_assignment", "template"), ("the password", 26, 4, "password_assignment", "text_s_end"),
+        ("the password", 31, 1, "password_assignment", "interpolation"), ("the password", 30, 1, "password_assignment", "command"),
         ("the password", 30, 2, "password_assignment", "command"), ("the password", 30, 3, "password_assignment", "message"), ("the password", 30, 4, "password_assignment", "command"),
-        ("the password", 30, 5, "password_assignment", "text_s_end"), ("the e-mail", 36, 1, "email", "decorator"), ("the e-mail", 36, 2, "email", "decorator"))  # in the kit's own order
+        ("the password", 30, 5, "password_assignment", "text_s_end"))  # in the kit's own order
 
 
 def test_counts_with_the_kit():  # CT1, the expectation of P4: the kit on both sets, by the runner

@@ -40,6 +40,12 @@ def test_a_shown_path_with_brackets_matches_its_raw_path():  # RN3, by P8's plac
     assert placing([("config/[env_file]", "path")], ["config/.env", "other/.env"], 3) == [0]
 
 
+def test_a_shown_path_with_an_escaped_address_matches_its_raw_path():  # EA5 (P12), the runner's side
+    address = planted.email(random.Random("EA5"))
+    raws = [f"cv/%3C{address.replace('@', sign)}%3E" for sign in ("%40", "&#64;", "%2540")]
+    assert [placing([("cv/%3C[email]%3E", "path")], [raw], 3) == [0] for raw in raws] == [True, True, False]
+
+
 def test_two_paths_that_print_alike_are_refused():  # RN4: U+0085, and a byte 0x85 that is not UTF-8, both shown as \x85; P8: a lone line
     assert placing([("a\\x85", 1)], ["a\x85", "a\udc85"], 7) == "RunnerError: case 7: its lines fit 2 placements of its files"
 

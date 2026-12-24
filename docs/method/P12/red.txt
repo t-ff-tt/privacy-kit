@@ -92,3 +92,56 @@ FAILED tests/test_p12_rules.py::test_these_forms_pass[token, a capital first] - 
 FAILED tests/test_p12_rules.py::test_these_forms_pass[token, an SSH key's type] - AssertionError
 FAILED tests/test_p12_rules.py::test_these_forms_pass[token, a placeholder] - AssertionError
 51 failed, 35 passed in 0.45s
+
+## 6. the e-mail's rule (ML1 to ML4, EA1 to EA8, DD1 to DD3, ES9), on the URL's commit
+
+FAILED tests/test_p12_rules.py::test_what_an_exception_of_before_still_lifts[email, a base's login] - AssertionError
+FAILED tests/test_p12_rules.py::test_a_commit_that_shows_its_diff[a decorator] - AssertionError
+FAILED tests/test_runner.py::test_a_shown_path_with_an_escaped_address_matches_its_raw_path - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, after a site and a comma] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, after a site and a semicolon] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, after a site and a bar] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, after a site and a query] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, after a site and a column] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, after a site and a written break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, escaped: a link] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, escaped: mailto] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, escaped: a link inside a link] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, escaped: a link's < and >] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, escaped: Git's remote] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, escaped: Git's remote in JSON] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, escaped: a base's user] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, escaped: after a site] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, escaped: a link's +] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, escaped: JSON] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, escaped: JSON's < and >] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, escaped: after a line break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, escaped: JSON inside JSON] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, escaped: HTML] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[email, escaped in a file's name] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, an image's density: 2x.png] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, an image's density: 1.5x.jpeg] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, an image's density: 3x.android.png] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, an image's density: 2X.WEBP] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, an image's density in a file's name] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in Python, after +] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in a route, after +] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in TypeScript, after +] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in Java, after +] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in Razor, after +] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in Python, after -] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in a route, after -] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in TypeScript, after -] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in Java, after -] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in Razor, after -] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in Python, after ++] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in a route, after ++] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in TypeScript, after ++] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in Java, after ++] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in Razor, after ++] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in Python, in a message] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in a route, in a message] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in TypeScript, in a message] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in Java, in a message] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[email, a decorator in Razor, in a message] - AssertionError
+49 failed, 42 passed in 3.55s

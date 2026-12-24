@@ -25,16 +25,22 @@ BARE_14 = re.compile(LEFT + r"[0-9A-Z]{12}\d{2}" + RIGHT)
 PHONE = re.compile(LEFT + r"(?:\+55[ -]?(?:\((?P<a>\d\d)\) ?|(?P<b>\d\d)[ -]?)|\((?P<c>\d\d)\) ?|(?P<d>\d\d)[ -])"
                    r"(?P<number>(?:[6-9] ?\d{4}|[2-6]\d{3})[ -]?\d{4})" + RIGHT)
 GLUED = re.compile(LEFT + r"(?<!\+)55(?P<ddd>\d\d)(?P<number>9\d{8}|[2-6]\d{7})" + RIGHT)
-EMAIL = re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@(?P<domain>(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,})(?![\w-])")
-URL_USER = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://[^\s/?#@\"'`<>]*@")  # the user's @, before the authority ends
+DOMAIN = r"(?P<domain>(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,})(?![\w-])"
+EMAIL = re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@" + DOMAIN)
+SIGN = r"(?:%40|\\{1,2}u0040|&#64;)"  # an at sign written with an escape: a link's, JSON's, once or twice, or HTML's (decision 166)
+ESCAPED = re.compile(r"(?:(?<=\\)(?:[abfnrtv]|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4})|(?<=%)(?!2[Bb])[0-9A-Fa-f]{2}|(?<![A-Za-z0-9._%+\\-]))"  # it starts where an escape ends
+                     r"(?P<user>(?:[A-Za-z0-9._+-]|%2[Bb])+)" + SIGN + DOMAIN)
+URL_USER = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://(?:(?:[\w.%+$-]|\\{1,2}u0040)*|[^\s/?#@\"'`<>:]*:[^\s/?#@\"'`<>]*)@")  # the @ of a user, one name with
+#   no password, its own sign written as JSON writes it or not, before the authority ends: a site, then a comma, is no user
+RETINA = re.compile(r"(?i)[0-9]+(?:\.[0-9]+)?x(?:\.(?:android|ios|macos|native|web|windows))?\.(?:avif|bmp|gif|ico|jpe?g|png|svg|webp)")  # an image's density
 RESERVED_NAMES, RESERVED_TOPS = ("example.com", "example.net", "example.org"), ("test", "example", "invalid", "localhost")
-SSH_PATH = re.compile(r":\S")
+SSH_PATH, SSH_LINK = re.compile(r":\S"), re.compile(r"(?::|%3[Aa])\S")  # the second, after an escaped sign
 NAME = r"\w[\w.@+-]*"  # a placeholder (<, $, %, {) is no name
 SEP = r"(?:\\\\|\\|/)"
 HOME = re.compile(r"(?:(?<=(?i:file)://)|(?<=(?i:file):///)|(?<![\w.~/-]))(?:"  # where an absolute path starts, or a file URL's
                   r"/Users/(?!(?:Shared|runner)(?![\w.@+-]))" + NAME + r"|/home/(?!(?:ubuntu|node|vscode|runner)(?![\w.@+-]))" + NAME
                   + r"|(?:[A-Za-z]:" + SEP + r"|/(?:mnt/|cygdrive/)?[A-Za-z]/)(?i:users)" + SEP
-                  + r"(?!(?i:public|default user|default|all users|runneradmin)(?![\w.@+-]))" + NAME + ")")
+                  + r"(?!(?i:public|default|all users|runneradmin)(?![\w.@+-]))" + NAME + ")")
 WORDS = {"cpf": "cpf", "cnpj": "cnpj", **dict.fromkeys(("tel", "telefone", "fone", "celular", "cel", "whatsapp", "whats", "zap",
                                                         "phone", "mobile", "cell"), "phone")}
 STARTS = re.compile("(?i)(?=" + "|".join(WORDS) + ")")
@@ -241,15 +247,17 @@ class Email:
 
     def __call__(self, text, place, path):
         users = {m.end() - 1 for m in URL_USER.finditer(text)}
-        hits = []
-        for m in EMAIL.finditer(text):
-            at = m.start("domain") - 1
-            if at in users or reserved(m.group("domain")):
-                continue  # a URL's user, judged by the URL's rule; a reserved domain
-            if text[m.start():at] == "git" and SSH_PATH.match(text, m.end()):
-                continue  # Git's SSH remote
-            hits.append(Hit(m.start(), m.end(), self.type))
+        plain = {at: m for m in EMAIL.finditer(text) if (at := m.start("domain") - 1) not in users and self.address(text[m.start():at], m, SSH_PATH)}
+        hits = [Hit(m.start(), m.end(), self.type) for m in plain.values()]  # a URL's user is judged by the URL's rule
+        if re.search(SIGN, text):
+            hits += [Hit(m.start("user"), m.end(), self.type) for m in ESCAPED.finditer(text)
+                     if m.end() not in plain and self.address(m["user"], m, SSH_LINK)]  # an address with both signs is one finding, the plain one's
         return hits
+
+    def address(self, user, m, remote):
+        """Whether what has the shape is an address: no reserved domain, no image's density, more than a diff's mark before a decorator, and not
+        Git's SSH remote."""
+        return not (reserved(m["domain"]) or RETINA.fullmatch(m["domain"]) or not user.strip("+-") or user == "git" and remote.match(m.string, m.end()))
 
 
 class HomePath:

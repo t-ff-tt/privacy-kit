@@ -26,8 +26,7 @@
 - From v1.1.0, a token that starts with `sk-` and reads as words: letters in one case and numbers of up to four digits, joined by `-` or `_`. The rule takes it for a name, as a CSS class's. Of 1,000,000 keys drawn in each of nine common shapes, at most 1 passed so ([method/P12/notes-outputs.txt](method/P12/notes-outputs.txt), 30; decision 167).
 - From v1.1.0, a URL's password that is one word, or words joined by `_` or `.`, between the braces of a field, as `admin:{<word>_<word>}` before the `@`: a field with that name is written the same way (decision 181).
 - A token, a CPF, a CNPJ, a phone number or a home folder's path right after a written escape, `\n`, `\t`, `\r\n` or `%20`, as in JSON, a log or a link: the escape's last character counts as glued to the value. An e-mail address, a URL with credentials, a password assignment and a private key right after a written `\n` do block (decision 155).
-- An e-mail address right after a web address with no slash after its host and a comma, a semicolon or a vertical bar, as in a CSV whose site column comes before the e-mail's (decision 155).
-- An e-mail address whose sign is written with an escape, as `%40` in a link or `\u0040` in JSON ([method/P11/notes-outputs.txt](method/P11/notes-outputs.txt), 41; decision 166).
+- An e-mail address whose sign is written another way than `@`, `%40`, `\u0040` or `&#64;`: as `&#x40;`, `&#064;`, `&commat;`, `\x40`, or `%2540`, a link's escape written twice ([method/P12/notes-outputs.txt](method/P12/notes-outputs.txt), 33).
 - A CPF or a CNPJ in part of its format, as nine digits, a hyphen and two, or a CNPJ with its slash and its hyphen alone (decision 155).
 - A value glued to a letter or to `_`, such as `cpf` followed right by its digits (decision 56).
 - A landline written as ten bare digits; a phone written as 11 bare digits whose number starts with 6, 7 or 8; a phone with a dot as its separator or with a carrier's prefix; the 12-digit form with no 9 after the area code, when its eight digits do not start with 2 to 6 (decision 56).
@@ -80,3 +79,5 @@ The blocking tests exercise each rule on its own cases, through `kit scan`, and 
 
 - GitHub's newest installation token, the stateless form it began to roll out on April 27, 2026: `ghs_`, the app's id, `_` and a JWT ([GitHub's token formats](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github#githubs-token-formats), read on 2026-12-23; decision 155).
 - A URL with credentials whose host is a field, a variable or empty, as `@{host}`, `@${DB_HOST}` or a socket's `@/`: the kit asks for a letter, a digit or `[` right after the `@` (decision 157).
+- An e-mail address right after a web address with no slash after its host and a comma, a semicolon or a vertical bar, as in a CSV whose site column comes before the e-mail's (decision 155).
+- An e-mail address whose sign is written with an escape, as `%40` in a link or `\u0040` in JSON ([method/P11/notes-outputs.txt](method/P11/notes-outputs.txt), 41; decision 166).

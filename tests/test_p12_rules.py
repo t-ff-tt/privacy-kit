@@ -9,6 +9,7 @@ import json
 import random
 import re
 import string
+import subprocess
 import uuid
 from collections import Counter
 from pathlib import Path
@@ -18,9 +19,11 @@ import pytest
 from evaluation import filler, planted
 from privacy_kit import cli, engine
 from privacy_kit.engine import Engine
+from repos import ENVIRONMENT, git, made
+from venvs import make_venv
 
 SRC = Path(__file__).resolve().parent.parent / "src" / "privacy_kit"
-HEX = "0123456789abcdef"
+HEX, BAR = "0123456789abcdef", "\\"  # a case's name holds no bar, which pytest would double in its id
 
 
 def of(alphabet, size):
@@ -32,6 +35,9 @@ MARKS = {
     "v": planted.secret, "words": lambda g: "-".join(filler.word(g) for _ in range(3)), "under": lambda g: "_".join(filler.word(g) for _ in range(2)),
     "jwt": lambda g: planted.app_token(g).split("_", 2)[2], "a48": of(string.ascii_letters + string.digits, 48), "s22": of(string.ascii_letters + string.digits + "-_", 22),
     "h32": of(HEX, 32), "h64": of(HEX, 64), "d8": lambda g: planted.number(g, 8, "123456789"), "uuid": lambda g: str(uuid.UUID(int=g.getrandbits(128))),
+    "mail": planted.email, "link": lambda g: planted.email(g).replace("@", "%40"), "json": lambda g: planted.email(g).replace("@", "\\u0040"),
+    "twice": lambda g: planted.email(g).replace("@", "\\\\u0040"), "html": lambda g: planted.email(g).replace("@", "&#64;"), "w": filler.word,
+    "plus": lambda g: planted.email(g).replace("@", "%2B" + filler.word(g) + "%40"), "dense": lambda g: filler.word(g) + "@" + "2x.com.br",
     "ghp": lambda g: planted.token(g, "ghs_").reveal(), "aws": lambda g: "AKIA" + of(string.ascii_uppercase + "234567", 16)(g),
 }
 
@@ -56,7 +62,8 @@ def searched():
         yield search
 
 
-KINDS = {kind.split("_")[0]: kind for kind in ("url_credentials", "token")}  # a case's name starts with its rule's
+KINDS = {kind.split("_")[0]: kind for kind in ("url_credentials", "token", "email")}  # a case's name starts with its rule's
+DECORATORS = {"Python": "<at>pytest.fixture", "a route": '<at>app.route("/x")', "TypeScript": "<at>core.Component({", "Java": "<at>Builder.Default", "Razor": "<at>Model.Title"}
 BLOCKS = {
     **{f"url, {name}": ("a.txt", "u db<u>app:<v><at>" + host, "<v>") for name, host in {  # UR1: the password is written, the host is not
         "f-string": "{host}/x", "format": "{}:{}/x", "jinja": "{{ host }}/x", "braced": "${DB_HOST}:5432/x", "default": "${DB_HOST:-db}/x", "shell": "$DB_HOST/x",
@@ -84,6 +91,24 @@ BLOCKS = {
         "48 drawn": "<sk><a48>", "a word, then 64 hexadecimals": "<sk>or-v1-<h64>", "22 of a URL's": "<sk><s22>", "long numbers": "<sk>lf-<d8>-<d82>", "a UUID": "<sk><uuid>",
         "32 hexadecimals": "<sk><h32>", "GitHub's of before": "<ghp>", "AWS's in base32": "<aws>"}.items()},
     "token, words after another prefix": ("a.txt", "t <xoxb>loading-indicator-wrapper x", "<xoxb>loading-indicator-wrapper"),
+    **{f"email, after a site and {name}": ("a.csv", f"loja,https<u>loja.com.br{gap}<mail>", "<mail>") for name, gap in {  # ML1: the site is no user
+        "a comma": ",", "a semicolon": ";", "a bar": "|", "a query": "&email=", "a column": ",Loja,"}.items()},
+    "email, after a site and a written break": ("a.txt", "see https<u>loja.com.br\\n<mail>", "n<mail>"),  # ES9: as v1.0.0 cut it with no site before
+    "email, at a domain that starts with 2x": ("a.txt", "by <dense> here", "<dense>"),  # ML3
+    "email, an image's name": ("a.txt", "by <mail>.png here", "<mail>.png"),
+    **{f"email, escaped: {name}": (file, form, f"<{mark}>") for name, (file, mark, form) in {  # EA1: whatever writes the sign, the excerpt is the address alone
+        "a link": ("a.md", "link", "https<u>x.test/?email=<link>&x=1"), "mailto": ("a.html", "link", '<a href="mailto:<link>?subject=x">'),
+        "a link inside a link": ("a.txt", "link", "u=https%3A%2F%2Fx.test%2F%3Fe%3D<link>"), "a link's < and >": ("a.txt", "link", "to=%3C<link>%3E"),
+        "Git's remote": ("a.sh", "link", "git clone https<u><link><at>git.x.com.br/r.git"), "Git's remote in JSON": ("a.json", "json", '{"url": "https<u><json><at>git.x.com.br/r"}'),
+        "a base's user": ("a.yml", "link", "url: postgres<u><link>:${PASS}<at>db.x.com.br/x"), "after a site": ("a.csv", "link", "https<u>loja.com.br,<link>"),
+        "a link's +": ("a.md", "plus", "https<u>x.test/?email=<plus>"), "JSON": ("a.json", "json", '{"email": "<json>"}'),
+        "JSON's < and >": ("a.json", "json", '{"from": "\\u003c<json>\\u003e"}'), "after a line break": ("a.json", "json", '{"text": "to:\\n<json>"}'),
+        "JSON inside JSON": ("a.json", "twice", '{"b": "\\"<twice>\\""}'), "HTML": ("a.html", "html", "<p><html></p>")}.items()},
+    "email, escaped in a file's name": ("cv/%3C<link>%3E", "cv/%3C<link>%3E", "<link>", "path"),  # EA5
+    "email, after a diff's +": ("a.patch", "+<mail>", "+<mail>"),  # DD2: with v1.0.0's excerpt
+    "email, after a diff's -": ("a.patch", "-<mail>", "-<mail>"),
+    "email, in a diff's context": ("a.patch", " <mail>", "<mail>"),
+    "email, after a diff's + in a message": ("", "A subject\n\n+<mail>\n", "+<mail>", "message"),
     "token, a name in camel case": ("a.js", "x = '<sk>loadingIndicatorWrapperOuter'", "<sk>loadingIndicatorWrapperOuter"),  # TN5: a known false alarm that stays
 }
 PASSES = {
@@ -103,6 +128,21 @@ PASSES = {
     "url, its host the next argument": ("a.js", 'x = concat("db<u>app:<v><at>", host)'),  # still silent, a line of not-caught.md each
     "url, a field with a space as its user": ("a.yml", "u db<u>{{ user }}:<v><at>db:5432/x"),
     "url, a word in a field's braces": ("a.txt", "postgres<u>admin:{<under>}<at>db"),  # PA17: a loss that the owner accepts (decision 181)
+    **{f"email, an image's density: {name}": ("a.css", f"url(<w><at>{name})") for name in ("2x.png", "1.5x.jpeg", "3x.android.png", "2X.WEBP")},  # ML2
+    "email, an image's density in a file's name": ("img/<w><at>2x.png", "img/<w><at>2x.png", "", "path"),
+    "email, a URL's user": ("a.txt", "u https<u><mail>/x"),  # ML4
+    "email, a URL's variable": ("a.txt", "u https<u>$USER<at>github.com/x"),
+    **{f"email, {name}, the sign {sign.strip(BAR)}": ("a.md", form.replace("<sign>", sign)) for sign in ("%40", "\\u0040", "&#64;") for name, form in {  # EA2
+        "reserved domains": "<w><sign>example.com <w2><sign>loja.test", "an image's density": "url(<w><sign>2x.png)", "a handle": "https<u>x.test/<sign>joao.silva",
+        "alone": 's.replace("<sign>", "x"); a = "<sign>media"', "before a field": 'f"user<sign>{host}"', "Git's SSH remote": "clone?url=git<sign>github.com:org/repo.git"}.items()},
+    **{f"email, in a link, {name}": ("a.md", form) for name, form in {  # EA3
+        "a scoped package": "https<u>x.test/package/%40types%2Fnode", "a package's version": "https<u>unpkg.test/react%4018.2.0/umd/x.js",
+        "a handle": "u=https%3A%2F%2Fx.test%2F%40joao.silva%2Fpost", "Git's SSH remote": "clone?url=git%40github.com%3Aorg%2Frepo.git",
+        "a reserved login": "git clone https<u><w>%40example.com<at>git.x.com.br/r.git"}.items()},
+    **{f"email, the sign written {sign.strip(BAR)}": ("a.html", f"mail <w>.<w2>{sign}lojadelas.com.br now")  # EA8: still silent, a line of not-caught.md
+       for sign in ("&#x40;", "&#064;", "&commat;", "\\x40", "\\U00000040", "%2540")},
+    **{f"email, a decorator in {name}, after {mark}": ("a.patch", mark + form) for mark in ("+", "-", "++") for name, form in DECORATORS.items()},  # DD1
+    **{f"email, a decorator in {name}, in a message": ("", f"A subject\n\n+{form}\n", "", "message") for name, form in DECORATORS.items()},
     "token, a name that starts as one": ("a.py", "<ghs>hazard_statement_codes_table = 1"),  # TN2
     "token, a marker in it": ("a.log", "t <ghs>1_eyJ<a48>EXAMPLE<a48>"),
     **{f"token, {name}": ("a.css", f".<sk>{form} x") for name, form in {  # TN3: words alone after sk-
@@ -125,6 +165,8 @@ HOSTILE = {  # LM2: a file, then what opens its text, what fills it and what end
     "braces": ("a.txt", "a<u>", "{", ""), "doubled braces": ("a.txt", "a<u>", "{{", ""), "variables": ("a.txt", "a<u>", "${a", ""), "defaults": ("a.txt", "a<u>", "${a:-b}", ""),
     "fields": ("a.txt", "a<u>u:", "{a}", "<at>{h}"), "ats": ("a.txt", "a<u>u:p", "<at>!", ""), "spaces after the end": ("a.txt", 'a<u>u:p<at>"', " ", ""), "commas": ("a.txt", "a<u>", "a,", ""),
     "words": ("a.txt", "<sk>", "A-", "aB"), "separators": ("a.txt", "<sk>", "_-", "aB"), "an id": ("a.txt", "<ghs>", "12", ""), "dots": ("a.txt", "<ghs>1_eyJaaaa", ".ab", ""),
+    **{name: ("a.md", "", unit, " x%40") for name, unit in {  # a sign at the end alone, so that the whole text is asked
+        "signs": "%40", "letters and signs": "a%40", "a link's plus signs": "%2B", "bars": "a" + "\\" * 99, "marks": "+", "marks and signs": "+<at>", "labels": "a%40a-a-", "short addresses": "a&#" + "64;b.cc "}.items()},
 }
 
 
@@ -140,6 +182,8 @@ def test_a_hostile_text_ends_in_time(monkeypatch, name):  # a quarter of the siz
 
 EXCEPTED = {  # a form, the type and the excerpt that a list of v1.0.0's has, and what is left
     "url, a user's default": ("a.yml", "u db<u>${U:-app}:<v><at>db.internal/x", "url_credentials", "-app}:<v>", ["a.yml:1: url_credentials"]),  # UR2: accepted (decision 181)
+    "email, a base's login": ("a.yml", "url: postgres<u><link>:<v><at>db.x.com.br/x", "url_credentials", "<v>", ["a.yml:1: email"]),  # EA7: accepted (decision 181)
+    "email, with both signs": ("a.sh", "ftp <link><at>ftp.x.com.br", "email", "<link><at>ftp.x.com.br", []),  # EA4
     "url, a password that v1.0.0 read so": ("a.txt", "u db<u>app:{<v>}<at>db.internal/x", "url_credentials", "{<v>}", []),
 }
 
@@ -154,6 +198,28 @@ def test_what_an_exception_of_before_still_lifts(tmp_path, monkeypatch, capsys, 
     Path(file).write_text(filled(case, form) + "\n")
     code = cli.main(["--no-private-terms", "scan", file])
     assert (code, capsys.readouterr().out.splitlines()[:-1]) == (1 if left else 0, left)
+
+
+def test_an_escaped_address_in_the_identities_list_passes(tmp_path, monkeypatch, capsys):  # EA6
+    monkeypatch.chdir(tmp_path)
+    Path(".privacy-kit").mkdir()
+    Path(".privacy-kit/identities").write_text(filled("EA6", "Ana Example <<link>>\n"))
+    assert (cli.main(["--no-private-terms", "scan", ".privacy-kit/identities"]), capsys.readouterr().out) == (0, "kit: clean: 1 file\n")
+
+
+@pytest.mark.parametrize("form, said", [("<at>pytest.fixture\ndef one(): pass\n", (0, "kit: clean: the message")), ("<mail>\n", (1, "kit: blocked: 1 finding"))],
+                         ids=["a decorator", "an address"])
+def test_a_commit_that_shows_its_diff(tmp_path, monkeypatch, form, said):  # DD3: with -v, Git hands the whole diff to the commit-msg hook (decision 69)
+    for key, value in {**ENVIRONMENT, "GIT_CONFIG_NOSYSTEM": "1", "GIT_EDITOR": 'f() { { echo A subject; cat "$1"; } > "$1.n"; mv "$1.n" "$1"; }; f'}.items():
+        monkeypatch.setenv(key, value)
+    repo, text = tmp_path / "r", filled("DD3", form)
+    held = {"path": "a.py", "type": "email", "sha256": hashlib.sha256(text.strip().encode()).hexdigest(), "reason": "a test"}  # the file itself is let through
+    made(repo, {".privacy-kit/exceptions.json": json.dumps([held])})
+    subprocess.run([str(make_venv(tmp_path / "venv")), "-I", "-m", "privacy_kit", "install"], cwd=repo, check=True, capture_output=True)
+    (repo / "a.py").write_text(text)
+    git(repo, "add", "a.py")
+    done = subprocess.run(["git", "commit", "-v"], cwd=repo, capture_output=True, text=True)
+    assert (done.returncode, done.stderr.splitlines()[-1]) == said
 
 
 @pytest.mark.parametrize("name", ["rules.py", "personal.py", "engine.py"])
