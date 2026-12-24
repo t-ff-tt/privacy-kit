@@ -1,6 +1,6 @@
 # P12's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; section 35 at Meta's id; sections 36 to 38 at the password's rule; sections 39 and 40 at the value after a written escape; section 41 at the tokens' prefixes, for the history's time; sections 42 to 48 at the step's report, the measures on the landed code; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 18:22:02 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; section 35 at Meta's id; sections 36 to 38 at the password's rule; sections 39 and 40 at the value after a written escape; section 41 at the tokens' prefixes, for the history's time; sections 42 to 48 at the step's report, the measures on the landed code; section 49 at the triage of the step's two reviews; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 19:46:19 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p12.out: P12's opening: the session's checks, with the pinned commit and the freeze file's sha256; STATUS
 
@@ -1463,3 +1463,24 @@ Thu Dec 24 18:16:47 -03 2026
  1906  the sum of the commits; 1820 the whole diff, from 4a6694b; the estimate 1,594 to 1,724, the ceiling 2,586
 exit 0
 Thu Dec 24 18:16:47 -03 2026
+
+## 49. checker-excerpts-p12.out: P12, its two reviews: each excerpt and each citation of the checker's return, by code, on the commit it read; the triage
+
+Thu Dec 24 19:46:09 -03 2026
+S-01 high, blocks True: its excerpt in src/privacy_kit/rules.py 1 time; its citation at src/privacy_kit/rules.py:97 holds
+S-02 high, blocks True: its excerpt in src/privacy_kit/rules.py 1 time; its citation at src/privacy_kit/rules.py:77 holds
+S-03 high, blocks True: its excerpt in src/privacy_kit/rules.py 1 time; its citation at src/privacy_kit/rules.py:42 holds
+S-04 medium, blocks True: its excerpt in tests/test_p12_rules.py 1 time; its citation at docs/method/expectations/P12.md:151 holds
+S-05 medium, blocks True: its excerpt in src/privacy_kit/rules.py 1 time; its citation at docs/method/P12/what-stops-being-blocked.md:33 holds
+S-06 medium, blocks True: its excerpt in src/privacy_kit/rules.py 1 time; its citation at docs/method/P12/what-stops-being-blocked.md:51 holds
+S-07 low, blocks True: its excerpt in docs/not-caught.md 1 time; its citation at src/privacy_kit/rules.py:191 holds
+S-08 low, blocks True: its excerpt in src/privacy_kit/rules.py 1 time; its citation at src/privacy_kit/rules.py:79 holds
+S-09 medium, blocks True: its excerpt in src/privacy_kit/rules.py 1 time; its citation at src/privacy_kit/rules.py:282 holds
+S-10 medium, blocks True: its excerpt in docs/method/P12/report.md 1 time; its citation at docs/method/P12/notes-outputs.txt:1437 holds
+S-11 low, blocks True: its excerpt in docs/method/P12/report.md 1 time; its citation at src/privacy_kit/rules.py:245 holds
+S-12 low, blocks True: its excerpt in docs/method/P12/report.md 1 time; its citation at tools/timing.py:209 holds
+S-13 low, blocks True: its excerpt in src/privacy_kit/rules.py 1 time; its citation at src/privacy_kit/rules.py:71 holds
+S-14 low, blocks False: its excerpt in docs/false-alarms.md 1 time; its citation at docs/method/P12/what-stops-being-blocked.md:16 holds
+findings 14, doubts 6; on 1233c8e; that fail 0
+exit 0
+Thu Dec 24 19:46:10 -03 2026

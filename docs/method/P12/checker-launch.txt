@@ -17,3 +17,16 @@ the estimate: 10 to 14 dollars, 25 to 45 minutes, by the size of its list beside
 the ceiling: 60 minutes; the stop: that ceiling, a context of 800,000 tokens, another model, or a call outside its brief, read in its transcript by the session notes' checker_watch_p10b.py, which says too when it passes 14 dollars
 
 ## The brief: docs/method/briefs/session-p12-checker.md, sha256 d5480f249a1a390ab0967c934e76dacc00d020a4a68c907e3520c9ffbabc18ca, 8,394 bytes
+
+# Its stop, while it ran, and its return
+the brief handed whole, word for word, in its first message; every 15 seconds, its transcript read by the watcher, which stopped once by its own mistake, at a `git config` of one name, a read: the call read whole, the rule mended and rehearsed on 11 commands, every call judged again, 0 outside, and the watch begun again until the same ceiling
+the agent finished, under the stop: the context's peak 440,522 tokens, 57 calls, model claude-opus-5-6; 28 minutes; 8.16 dollars, against 10 to 14 expected
+its return: findings 14 (high 3, medium 5, low 6), doubts 6; each excerpt once in its file, each citation ok by tools/citations.py
+what reached it besides its brief: messages that the owner had written to the orchestrator during the session
+
+# The outside review tool's pass, beside it (decisions 68 and 175), by the owner's word: 10 credits, once
+what it was given, in the private repository apart: the tree of 4a6694b, which is public, as the base, and the tree of 1233c8e over it, two commits with no history; the patch the kit's own, byte for byte, 59 files, 4,744 lines added and 538 taken out
+the leak check of everything it was sent, before the first push: the kit with the owner's terms, over that repository's whole history, clean but for its planted token; gitleaks, the same but for one finding more, a test's form in marks that it takes for a password after curl's option, which the owner accepted by its place before anything went (decision 152, its note); the five texts beside the trees, by the kit's scan; the lines added, by the session notes' record check, 0 hits; the push through the kit's own pre-push: clean
+both commits marked so that this repository's CI does not run there: its runs there, 4 before and 4 after
+right before the push, GitHub's own word that the repository is private; after it, the two refs read back; and the pull request read for about a minute, nothing begun by itself, before the request
+its return: 19 points in about 20 minutes; its text stays in the session notes alone

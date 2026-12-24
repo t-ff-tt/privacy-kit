@@ -1,0 +1,261 @@
+{
+ "checked": [
+  "How it was read: one pass over the seven items, within the 45 minutes, by the clock read at the start and through the round. Nothing was run but read-only git, sed, awk, grep, head and date. Every path below is followed by reading the expressions, and no clock was taken. Messages beside the brief reached me (the owner's words to the orchestrator, the project's instructions); I took none of them as settled.",
+  "Item 1, a loss: rules.py whole beside v1.0.0's; personal.py whole, with its diff; engine.py whole. The password's reader line by line (NAME, SIGN, CODED, CONFIGURED, STATEMENT, ASKS, READ, RUN, READ_ENDS, holds_a_literal, GIVES, GIVEN, AFTER_TEXT, opened, its_own_name, Line), the URL's (BRACED, FIELDS, CLOSED, DEFAULT, NAMED), the address's (URL_USER, RETINA, SIGN, ESCAPED) and the token's (WORD, the prefixes). In the e-mail, the tokens, the private key and the home folder I found no path that lets go what v1.0.0 stops, outside classes 10 to 12.",
+  "Item 2, a false alarm: common lines tried by hand on the expressions, against both lists.",
+  "Item 3, the second reading: the lengths kept by each substitution, the two maps of places, the first line put back, the joining, the failure and the limit. I found no wrong place, no hit given twice and no failure that ends as clean.",
+  "Item 4, time: each new expression for a repetition inside another. One found (S-03).",
+  "Item 5: tests/test_p12_rules.py whole; the diff of the older tests, of tools (less the list of mutants), of evaluation, of pyproject.toml, and of identities.py, cli.py, findings.py and gitindex.py, whole. Of tools/mutants.json, every new name, and some fifty entries read in part. The report's reasons for the nineteen names with no place were read against the list.",
+  "Item 6: the expectation, what stops being blocked, the two public lists and the report less its last section, whole; the changed words of DECISIONS, PLAN, STATUS, the start page, the glossary, the README, usage and the two pages on how it was made and measured, STATUS's long heading line cut. Of P12's outputs, 25 to 48 opened, some long lines cut, and besides them 2 to 7 and 18, for the leak read; of the red run, its titles and counts.",
+  "Item 7, the leak read, over every added line of the diff and the messages of its commits: absolute paths with a user name 0 (one path is a test's site folder); addresses of anyone 0 (what has the shape is a reserved domain or a decorator); formatted CPF 0, formatted CNPJ 0, bare 11 digits 0, phones 0; vendors' tokens and private keys 0; the owner's names 0, in the diff and in the messages; Git's own address 0; the owner's own project 0; run or session ids 0; words of a subject of the owner's private life 4 lines, each an ordinary word of the records; the account's name masked where a tool prints it.",
+  "Read less closely: evaluation/planted.py's new cases one by one, and the entries of the mutants beyond those fifty."
+ ],
+ "findings": [
+  {
+   "id": "S-01",
+   "severity": "high",
+   "blocks": true,
+   "file": "src/privacy_kit/rules.py",
+   "text_excerpt": "DEFAULT = re.compile(r\"\\$\\{\\w+:?[-=]([^{}\\n]*)\\}\")",
+   "source": "src/privacy_kit/rules.py, line 97, with 87, 305 to 323; v1.0.0's rules.py, line 40",
+   "source_excerpt": "DEFAULT = re.compile(r\"\\$\\{\\w+:?[-=]([^{}\\n]*)\\}\")",
+   "problem": "A loss, outside the accepted classes, even with a drawn value. The lines, after a scheme and ://, in a .yml, a .properties or any file: ${<NAME>:app}:${<NAME>:<v>}@db:5432, the same with <words>, and ${<NAME>:<v>}@host alone: a default written after a colon alone. v1.0.0 ends the user at the first colon, takes app}:${<NAME>:<v>} for the password, and stops. Here BRACED reads the user's ${ } whole, the password is ${<NAME>:<v>}, and DEFAULT asks for - or = after the colon, so `defaults` and `others` are empty; PASSES matches the whole ${ }, and `begins` returns None. Class 8 says that a drawn default, or one in words, still blocks; PLAN.md's note and the glossary's `drawn value` say the same; the function's own docstring keeps it since v1.0.0 stops it there. The step's grammar never wrote this notation (outputs 32 and 47 have ${P:-...} and ${U:=app} alone), so its 0 says nothing of it. That property files and several YAML tools write defaults so is from memory: to be validated on their pages. With the edit, ${env:NAME} in a URL's user counts again, as in v1.0.0, unless a value that reads as a variable's name is let pass. Cases to add: the three lines above.",
+   "new_text": "DEFAULT = re.compile(r\"\\$\\{[\\w.]+(?::[-=]?|[-=])([^{}\\n]*)\\}\")  # a shell's default, or one after a colon alone, as property files write it",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 97,
+    "excerpt": "DEFAULT = re.compile(r\"\\$\\{\\w+:?[-=]([^{}\\n]*)\\}\")"
+   }
+  },
+  {
+   "id": "S-02",
+   "severity": "high",
+   "blocks": true,
+   "file": "src/privacy_kit/rules.py",
+   "text_excerpt": "r\"|\\$\\{\\w+:?[-=](?!\\$)[^}\\n]{8,}\")  # and a shell's default",
+   "source": "src/privacy_kit/rules.py, line 77, with 180 to 199 and 288 to 293; docs/method/P12/what-stops-being-blocked.md, line 28",
+   "source_excerpt": "r\"|\\$\\{\\w+:?[-=](?!\\$)[^}\\n]{8,}\")  # and a shell's default",
+   "problem": "A loss in class 15, which the owner closed (`or an unquoted default with a space, counts`). The line, in a .yml, a .properties or a .conf: <K>: ${<NAME>:<w> <w2>}, a default in words after a colon alone. v1.0.0 ends the value at the first space, ${<NAME>:<w> is 8 characters or more and no read, and it stops. Here: `unquoted`; READ takes the ${ } whole; READ_ENDS sees the line's end; holds_a_literal: GIVES asks for - or = after the colon; GIVEN, when <NAME> ends as a key, counts a word glued to its sign only with 8 characters before a space; there are no quotes for TEXTS; so False, and the value passes. The same reader misses a template's call with no parenthesis, {{coalesce .Values.<NAME> \"<words>\"}}, which v1.0.0 stops at {{coalesce, since ELSE asks for `coalesce(`. With the edit, ${<NAME>:?a message} goes on passing; the group is atomic, so that ${<NAME>:-$OTHER} does too. The mutant password-shell-default-passes holds this line and moves with it. PA18 has only the shell's form.",
+   "new_text": "r\"|\\$\\{[\\w.]+(?>:[-=]?|[-=])(?![$?])[^}\\n]{8,}\")  # and a default, a shell's or one after a colon alone, never the message after a :?",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 77,
+    "excerpt": "r\"|\\$\\{\\w+:?[-=](?!\\$)[^}\\n]{8,}\")  # and a shell's default"
+   }
+  },
+  {
+   "id": "S-03",
+   "severity": "high",
+   "blocks": true,
+   "file": "src/privacy_kit/rules.py",
+   "text_excerpt": "|[A-Z]\\w*[a-z]\\w*)\" + WITHIN + \")[?!]?\")",
+   "source": "src/privacy_kit/rules.py, line 42, with the union's repetition at line 43",
+   "source_excerpt": "|[A-Z]\\w*[a-z]\\w*)\" + WITHIN + \")[?!]?\")",
+   "problem": "A search that does not end by itself, on one short line of ordinary typed code. With \\w* on both sides of one [a-z], a name with n small letters after its first capital matches in n ways that end at the same place, and the union's repetition multiplies them, a factor a name. When no = follows, every combination is tried: <T>: NameToken | NumberToken | StringToken | ... ; in TypeScript, or the same in a Python parameter. Eight names of some ten letters give over 10^8 ways, on a line of about 120 characters with no secret, which v1.0.0 passes in linear time; each name more is ten times the time. The engine kills the search at 2 s and the file goes to review, so nothing leaks, but the commit stops, in a small file and in no list. One long capitalised word after `<T>: ` grows as its square too. No text of LM2 holds a union (S-04), and no file of the lots reached it. By count, not by a clock, since I may not run it. The edit gives each name one way to match and changes nothing that it finds, since what follows is never a word's character. The mutants password-type-any-name and password-type-a-constant hold this excerpt and move with it.",
+   "new_text": "|[A-Z][^\\Wa-z]*+[a-z]\\w*+)\" + WITHIN + \")[?!]?\")",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 42,
+    "excerpt": "|[A-Z]\\w*[a-z]\\w*)\" + WITHIN + \")[?!]?\")"
+   }
+  },
+  {
+   "id": "S-04",
+   "severity": "medium",
+   "blocks": true,
+   "file": "tests/test_p12_rules.py",
+   "text_excerpt": "\"an open bracket\": (\"a.py\", \"\", \"<T>: A[b[c \", \"\"),",
+   "source": "docs/method/expectations/P12.md, line 151",
+   "source_excerpt": "1 MiB of what each new expression repeats: 48 texts, over every rule that changes",
+   "problem": "LM2's row is not proved: the type's union, (?:[ \\t]*[|&][ \\t]*TYPE)*, is a new expression that repeats, and none of the texts repeats it; `a typed key` uses a one-letter type in a small letter, which matches no name. The row below falls at its assertion on today's code (2 ways a name, so it is killed at the test's 20 s) and passes with S-03's edit.",
+   "new_text": "\"an open bracket\": (\"a.py\", \"\", \"<T>: A[b[c \", \"\"), \"a union of types\": (\"a.ts\", \"<T>: Abc\", \" | Abc\", \";\"),",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P12.md",
+    "line": 151,
+    "excerpt": "1 MiB of what each new expression repeats: 48 texts, over every rule that changes"
+   }
+  },
+  {
+   "id": "S-05",
+   "severity": "medium",
+   "blocks": true,
+   "file": "src/privacy_kit/rules.py",
+   "text_excerpt": "PRINTS = re.compile(r\"(?:\\b(?:echo|printf)|passwd)\\b([^|;&)\\n]*+)\")",
+   "source": "docs/method/P12/what-stops-being-blocked.md, line 33; src/privacy_kit/rules.py, line 73",
+   "source_excerpt": "in a command, what it prints or hashes",
+   "problem": "A loss that PA9 promises to stop. What a command prints is read up to the first | ; & or ), even when quotes hold that sign. The line, in a .sh: <S>=\"$(echo -n \"<w>&<words>\" | base64)\", where <w> is under 8 characters: a password with one of the four signs among its first eight, as generators that draw signs give. v1.0.0 stops at the inner quote, on `$(echo -n `. Here READ takes the command whole; PRINTS keeps `<w>` alone, under 8; GIVES finds no 8 letters and digits in a row that change three times; TEXTS has the literal, but no default's mark; so holds_a_literal is False and `between_quotes` returns None. The same after printf and after `openssl passwd -6`. The edit reads whole a text that opens after a space; awk's own printf, whose quote closes right after a brace, reads as before. The mutants password-printed-passes and password-hashed-passes hold this line and move with it.",
+   "new_text": "PRINTS = re.compile(r\"(?:\\b(?:echo|printf)|passwd)\\b((?:(?<=[ \\t])(?:\\\"[^\\\"\\n]*+\\\"|'[^'\\n]*+')|[^|;&)\\n])*+)\")",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P12/what-stops-being-blocked.md",
+    "line": 33,
+    "excerpt": "in a command, what it prints or hashes"
+   }
+  },
+  {
+   "id": "S-06",
+   "severity": "medium",
+   "blocks": true,
+   "file": "src/privacy_kit/rules.py",
+   "text_excerpt": "r\"|(?<![\\w-])--[\\w-]*?(?i:\" + KEY + \")[ =]+\" + WORDS +",
+   "source": "docs/method/P12/what-stops-being-blocked.md, line 51; src/privacy_kit/rules.py, lines 76, 191 and 192",
+   "source_excerpt": "a literal with a key's name right before it goes on blocked inside a command",
+   "problem": "A loss outside class 13, whose words are `with no key's name right before it`. The line, in a .sh: <K>=$(openssl pkcs12 -in a.p12 -nodes -<K2> pass:<words>), an option of one hyphen named as a key, and its literal with no quotes. v1.0.0 stops at `$(openssl`. Here READ takes the command whole; GIVES asks for two hyphens; GIVEN finds the key, its argument by a space and a bare word, and goes on to the next key (191, 192); so False, and it passes. The same line with `--` blocks. A bare word after a key's name that is no option, $(longcommand set <K> <words>), passes by the same two lines, which `az keyvault secret show` needs: that part is said by no line (S-07). The mutant password-named-option-passes holds this line and moves with it.",
+   "new_text": "r\"|(?<![\\w-])--?[\\w-]*?(?i:\" + KEY + \")[ =]+\" + WORDS +",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P12/what-stops-being-blocked.md",
+    "line": 51,
+    "excerpt": "a literal with a key's name right before it goes on blocked inside a command"
+   }
+  },
+  {
+   "id": "S-07",
+   "severity": "low",
+   "blocks": true,
+   "file": "docs/not-caught.md",
+   "text_excerpt": "with no key's name right before it, or with one and a text that reads as a file's name",
+   "source": "src/privacy_kit/rules.py, line 191",
+   "source_excerpt": "        if m[\"argument\"] is not None:",
+   "problem": "The line says less than what passes. A bare literal right after a key's name that is no option of two hyphens passes too, whatever it reads as: the code goes on to the next key whenever the name is an argument and no quote opens the literal. The note at the end of what-stops-being-blocked.md, line 51, and PLAN.md's note (`or as the argument right after it`) say that it blocks. The text below holds with S-06's edit in; without it, the option of one hyphen belongs in the line too.",
+   "new_text": "with no key's name right before it, or with one that is no option's and no quotes around the literal, or with one and a text that reads as a file's name",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 191,
+    "excerpt": "        if m[\"argument\"] is not None:"
+   }
+  },
+  {
+   "id": "S-08",
+   "severity": "low",
+   "blocks": true,
+   "file": "src/privacy_kit/rules.py",
+   "text_excerpt": "(?P<opens>\\\\{0,7}[\\\"'])(?P<said>[^\\\"'\\\\\\n]{8,})",
+   "source": "src/privacy_kit/rules.py, line 79",
+   "source_excerpt": "(?P<said>[^\\\"'\\\\\\n]{8,})",
+   "problem": "S-05's root in GIVEN: a literal between quotes is cut at a quote of the other kind that it holds. The line: <T>=\"$(PG<K>=\"<w>'<words>\" psql -h db)\", where <w> is under 8 characters. v1.0.0 stops at `$(PG<K>=`. Here `said` asks for 8 characters with no quote of either kind, `bare` takes no quote, so GIVEN finds nothing at that key; no other expression counts it; the command passes whole. The likeliest form of PA9, `the command's own variable`, with a rarer value. The edit ends the text at the quote that opened it; the parity of quotes and the file's name are asked as today.",
+   "new_text": "(?P<opens>\\\\{0,7}(?P<gq>[\\\"']))(?P<said>(?:(?!(?P=gq))[^\\\\\\n]){8,})",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 79,
+    "excerpt": "(?P<said>[^\\\"'\\\\\\n]{8,})"
+   }
+  },
+  {
+   "id": "S-09",
+   "severity": "medium",
+   "blocks": true,
+   "file": "src/privacy_kit/rules.py",
+   "text_excerpt": "        if not literal(value) or value.startswith((\" \", \"\\t\", \"$(\", \"${\", \"{{\")) or filled",
+   "source": "src/privacy_kit/rules.py, line 282; docs/method/expectations/P12.md, lines 198 to 206, the lots",
+   "source_excerpt": "value.startswith((\" \", \"\\t\", \"$(\", \"${\", \"{{\"))",
+   "problem": "A common line with no secret that these rules stop and v1.0.0 passes, said by neither list: JSON built by joining texts. The lines, in Java, C#, C++, Go or JavaScript: \"{\\\"<K>\\\":\\\"\" + pw + \"\\\"}\"; a builder's append(\"\\\"<K>\\\":\\\"\").append(pw).append(\"\\\"\"); and, with a field, C#'s $\"{{\\\"<K>\\\":\\\"{user.pw}\\\"}}\". v1.0.0 finds no key, since a bar stands before the quote that closes it. Here NAME takes the bar with the quotes, `opens` is \\\", and `closing` reads up to the next \\\": the value is `\" + pw + \"`, 10 characters, which starts with the quote that ends the text; line 282 knows only a space, $(, ${ and {{; so it is a finding, for a variable of any name. PA12 covers the end of a text only when the key has no quotes. No lot could show it: they are Python, JavaScript and TypeScript, Ruby and manuals. The brief's criterion names a rare false alarm among what does not block, and this one is common. Its twin with plain quotes, '{\"<K>\":\"' + pw + '\"}', stops in v1.0.0 and here, and no list says it either.",
+   "new_text": "        if m[\"opens\"][0] == \"\\\\\" and re.match(r\"[\\\"'][ \\t]*[+.&,;)%]|(?:[$#]?\\{[\\w.]+\\}|\\\\\\([\\w.]+\\))\\Z\", value):\n            return None  # among escaped quotes: the quote that ends the text, then code; or a field alone\n        if not literal(value) or value.startswith((\" \", \"\\t\", \"$(\", \"${\", \"{{\")) or filled",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 282,
+    "excerpt": "value.startswith((\" \", \"\\t\", \"$(\", \"${\", \"{{\"))"
+   }
+  },
+  {
+   "id": "S-10",
+   "severity": "medium",
+   "blocks": true,
+   "file": "docs/method/P12/report.md",
+   "text_excerpt": "nothing that v1.0.0 stops passes outside the classes that the owner accepted (47; and 40)",
+   "source": "docs/method/P12/notes-outputs.txt, line 1437; the forms, whole, at line 1118",
+   "source_excerpt": "a literal inside a read: 219996 lines; v1.0.0 stops 104652, the tree 100341; stopped by v1.0.0 alone 6894",
+   "problem": "The record does not hold the claim for the lines with a literal inside a read. The other three parts of 47 say `outside them: 0 texts`; this one gives 6,894 lines that v1.0.0 alone stops with no class beside them, and in 47 their list is cut in the middle of a form. Among the forms, whole in 38, some have the key's mark right before the literal: $(DB_PP=L cli x), $(longcommand --PP=L x), $(longcommand --db-PP L x), which PA9 and class 13's note say go on blocked; and the report's own line 46 says that this grammar `shows none left`. Neither PP nor L's six values is explained. By the code, a value of 8 characters or more with no space nor sign still counts there, so what is lost must be another kind of value: to be validated, by the script giving a class to each form, as it does for the others.",
+   "new_text": "nothing that v1.0.0 stops passes outside the classes that the owner accepted, in the assignments, the URLs, the addresses and the escapes (47; and 40); of the lines with a literal inside a read, v1.0.0 alone stops 6,894, whose forms the record gives with no class beside them (38)",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P12/notes-outputs.txt",
+    "line": 1437,
+    "excerpt": "a literal inside a read: 219996 lines; v1.0.0 stops 104652, the tree 100341; stopped by v1.0.0 alone 6894"
+   }
+  },
+  {
+   "id": "S-11",
+   "severity": "low",
+   "blocks": true,
+   "file": "docs/method/P12/report.md",
+   "text_excerpt": "stops being enough, in four forms:** a password with an escaped quote past its eighth character",
+   "source": "src/privacy_kit/rules.py, line 245, with 286; docs/method/P12/notes-outputs.txt, line 1435",
+   "source_excerpt": "at = span[1] if span else m.end()",
+   "problem": "A fifth form changes its excerpt. When a text that v1.0.0 did not read as a value holds a key with a literal of its own, <K>: str = \"<K2>='<words>'\", or the same behind a prefix, a parenthesis, three quotes or a backtick, v1.0.0 passes over the outer key and stops the inner one, by <words>; here the outer value is the finding, whole, and the search goes on after it. So an exception of today stops being enough, and the release's note would not say it. The record shows one more that the four do not name, a short value glued to a third key in a configuration file: among `another excerpt`, in a.sh, a.yaml and .env.example, stands n,<K>=\"<v>\", which is no command. The brief and what-stops-being-blocked.md (lines 49 and 53) count the same forms, and go with this.",
+   "new_text": "stops being enough, in five forms:** a key's own literal inside a text that v1.0.0 did not read as a value, behind a type, a prefix, a parenthesis, three quotes or a backtick, whose excerpt is now the whole text; a password with an escaped quote past its eighth character",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 245,
+    "excerpt": "at = span[1] if span else m.end()"
+   }
+  },
+  {
+   "id": "S-12",
+   "severity": "low",
+   "blocks": true,
+   "file": "docs/method/P12/report.md",
+   "text_excerpt": "none deleted; those it lists changed, and two more by the owner's word",
+   "source": "tools/timing.py, line 209",
+   "source_excerpt": "results, held = [], files[:40] if args.small else files",
+   "problem": "An older test proves less, and neither the expectation's list nor the report says it. The small runs of tests/test_timing.py searched every own file for the slowest search, and gave them all to the history that must be read clean; since the step's times they take the first 40 by path, none of them under src/ or tests/. The expectation allows that file `the types, the count of measures`. The whole run of the tool still reads all, at the acceptance.",
+   "new_text": "none deleted; those it lists changed; the small runs of `test_timing.py` read 40 of the repository's own files in the slowest search and in the histories, where they read all; and two more changed by the owner's word",
+   "citation": {
+    "type": "repository",
+    "file": "tools/timing.py",
+    "line": 209,
+    "excerpt": "results, held = [], files[:40] if args.small else files"
+   }
+  },
+  {
+   "id": "S-13",
+   "severity": "low",
+   "blocks": true,
+   "file": "src/privacy_kit/rules.py",
+   "text_excerpt": "READ_ENDS = re.compile(r\"[\\s;&|)\\]},\\\"']|\\\\[nrt]|$\")",
+   "source": "src/privacy_kit/rules.py, line 71, with 290 to 293",
+   "source_excerpt": "READ_ENDS = re.compile(r\"[\\s;&|)\\]},\\\"']|\\\\[nrt]|$\")",
+   "problem": "A loss, rare: a literal between quotes glued to a read. The line, in a .sh: <K>=$(kubectl get x)\"<words>\", which the shell joins in one value. v1.0.0 stops at `$(kubectl`. Here READ takes the command whole and READ_ENDS takes the quote for the value's end, so `unquoted` returns None at the read's end, and what follows has no key of its own. PA8 has the same line with no quotes, `a read and a literal with no quotes`, and it blocks. The edit lets a quote end a read, as an outer text's does, unless 8 characters with no space nor quote come right after it.",
+   "new_text": "READ_ENDS = re.compile(r\"[\\s;&|)\\]},]|[\\\"'](?![^\\s\\\"'$`]{8})|\\\\[nrt]|$\")",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 71,
+    "excerpt": "READ_ENDS = re.compile(r\"[\\s;&|)\\]},\\\"']|\\\\[nrt]|$\")"
+   }
+  },
+  {
+   "id": "S-14",
+   "severity": "low",
+   "blocks": false,
+   "file": "docs/false-alarms.md",
+   "text_excerpt": "an image pinned by its digest after `docker://`, its version read as a password;",
+   "source": "docs/method/P12/what-stops-being-blocked.md, line 16",
+   "source_excerpt": "compose's defaults, on both sides or on the user alone",
+   "problem": "The last section lists what passes on `main` and still alarms in v1.0.0, and says `More go with them, which no line said`, but class 8 is in no line of it: whoever has v1.0.0 and a compose file's URL finds nothing on the page. In the same way, not-caught.md's last section does not name Go's []byte(\"...\") nor Rust's String::from(\"...\"), which `main` stops, while its first line says that a password inside a call passes.",
+   "new_text": "a URL whose user and password, or whose user alone, are a shell's defaults that hold no secret, as `${U:-app}:${P:-app}`; an image pinned by its digest after `docker://`, its version read as a password;",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P12/what-stops-being-blocked.md",
+    "line": 16,
+    "excerpt": "compose's defaults, on both sides or on the user alone"
+   }
+  }
+ ],
+ "doubts": [
+  "A default under 8 characters in a URL, ${U:-app}:${P:-<w>}@db after its scheme, with <w> of 6 or 7 characters: v1.0.0 stops it, since the URL's rule has no minimum, and here `counts` asks for `literal`, so it passes. Class 8 gives as its reason `the URL's own word or a key's name`, and this is neither; not-caught.md says that a password under 8 characters passes on purpose, but a plain one in a URL blocks. Did the owner accept it?",
+  "A user's pair whose user is a variable, -u \"$<NAME>:<words>\" inside a command: v1.0.0 stops it by its cut, and GIVES asks for a user with no $, so it passes. what-stops-being-blocked.md, line 33, says that a user's pair still blocks; not-caught.md, line 18, says that it passes. Taking the $ out of the user's class in GIVES would close it, with -u \"$USER:$PASS\" still passing.",
+  "The type Final `alone` (decision 181; the expectation, line 41): the code asks whether the type's text holds the five letters, so Final[str] passes too, which a test wants, and so would any type whose name holds them. Is that what was approved?",
+  "The README's `65 known limits` counts every line of not-caught.md: the ones true from v1.1.0 alone and the ones fixed on `main` together. It is the number of neither version until the tag.",
+  "%5F writes an underscore, which is neither a letter nor a digit, so the second reading blanks it: 11 digits after id%5F alarm, where the same after id_ pass by decision 56. Meant?",
+  "S-01 and S-02 rest on the code; how common a default after a colon alone is, by tool, is from memory: to be validated on the tools' pages. S-03 rests on a count of ways, not on a clock: to be validated by its test's red."
+ ]
+}
