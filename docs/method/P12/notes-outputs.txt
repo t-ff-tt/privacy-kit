@@ -1,6 +1,6 @@
 # P12's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; section 35 at Meta's id; sections 36 to 38 at the password's rule; sections 39 and 40 at the value after a written escape; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 17:31:31 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; section 35 at Meta's id; sections 36 to 38 at the password's rule; sections 39 and 40 at the value after a written escape; section 41 at the tokens' prefixes, for the history's time; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 18:04:41 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p12.out: P12's opening: the session's checks, with the pinned commit and the freeze file's sha256; STATUS
 
@@ -1217,3 +1217,18 @@ found with a space, and not with the escape: 0 texts, 0 kinds
 found with neither, and found now: 0 texts, 0 kinds
 exit 0
 Thu Dec 24 17:31:31 -03 2026
+
+## 41. history-ways-p12.out: P12, the generated history of 1,000 commits with a co-author in every message, after each commit of a rule, and by the two ways out rehearsed on the last one's code, each run with the machine quiet from its start to its end; decision 168's note, the report
+
+Thu Dec 24 18:04:41 -03 2026
+v1.0.0's rules: 49.899 s of 60; quiet from its start to its end
+after the URL and the tokens: 52.5 s of 60, 579 own files; quiet from its start to its end
+after the e-mail: 51.7 s of 60, 579 own files; quiet from its start to its end
+after Meta's id: 52.6 s of 60, 579 own files; quiet from its start to its end
+after the password: 55.3 s of 60, 579 own files; quiet from its start to its end
+after the escape: 57.2 s of 60, 579 own files; quiet from its start to its end
+a way out rehearsed, the tokens' prefixes asked for first: 51.8 s of 60, 579 own files; quiet from its start to its end
+a way out rehearsed, Git asked once for all the messages: 46.8 s of 60, 579 own files; quiet from its start to its end
+both: 41.8 s of 60, 579 own files; quiet from its start to its end
+exit 0
+Thu Dec 24 18:04:41 -03 2026

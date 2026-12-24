@@ -17,15 +17,15 @@ PRIVATE_KEY = re.compile(DASHES + r"BEGIN (?P<words>(?:RSA |DSA |EC |OPENSSH |EN
 DASHES_TEXT = "-" * 5
 BODY = re.compile(r"(?:[A-Za-z0-9+/=\s]|\\[nr])*")  # a key's body: base64, line breaks, and \n or \r escapes
 EDGE = r"(?<![A-Za-z0-9_-])"  # no letter, digit, _ or - right before a token's prefix
-TOKENS = tuple(re.compile(EDGE + pattern) for pattern in (  # each vendor's prefix, in its case, and the body's rule
-    r"(gh[pousr]_)([A-Za-z0-9]{20,})",  # GitHub
-    r"(ghs_)([A-Za-z0-9]+_eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)",  # GitHub's stateless: the app's id and a JWT, to its signature
-    r"(github_pat_)([A-Za-z0-9_]{20,})",  # GitHub, fine-grained
-    r"(sk-)([A-Za-z0-9_-]{20,})",  # Anthropic's sk-ant-, OpenAI's sk-proj- and the plain sk-
-    r"(AKIA|ASIA)([A-Z0-9]{16})(?![A-Za-z0-9])",  # AWS
-    r"(xox[bp]-)([A-Za-z0-9-]{10,})",  # Slack, bot and user
-    r"(xapp-)([A-Za-z0-9-]{10,})",  # Slack, app-level
-    r"(pat-[a-z]{2}[0-9]-)([0-9a-f-]{30,})",  # HubSpot
+TOKENS = tuple((prefixes, re.compile(EDGE + pattern)) for prefixes, pattern in (  # each vendor's prefixes, in their case, which a plain search asks for first; and the body's rule
+    (("ghp_", "gho_", "ghu_", "ghs_", "ghr_"), r"(gh[pousr]_)([A-Za-z0-9]{20,})"),  # GitHub
+    (("ghs_",), r"(ghs_)([A-Za-z0-9]+_eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)"),  # GitHub's stateless: the app's id and a JWT, to its signature
+    (("github_pat_",), r"(github_pat_)([A-Za-z0-9_]{20,})"),  # GitHub, fine-grained
+    (("sk-",), r"(sk-)([A-Za-z0-9_-]{20,})"),  # Anthropic's sk-ant-, OpenAI's sk-proj- and the plain sk-
+    (("AKIA", "ASIA"), r"(AKIA|ASIA)([A-Z0-9]{16})(?![A-Za-z0-9])"),  # AWS
+    (("xoxb-", "xoxp-"), r"(xox[bp]-)([A-Za-z0-9-]{10,})"),  # Slack, bot and user
+    (("xapp-",), r"(xapp-)([A-Za-z0-9-]{10,})"),  # Slack, app-level
+    (("pat-",), r"(pat-[a-z]{2}[0-9]-)([0-9a-f-]{30,})"),  # HubSpot
 ))
 TOKEN_MARKER = re.compile(r"(?i:example)|(.)\1{7}")  # a documentation marker, anywhere in the body
 WORD = re.compile(r"(?:[A-Z]?[a-z]+|[A-Z]+)?[0-9]{0,4}")  # between the - and the _ of a name that starts with sk-: letters in one case and a short number
@@ -145,7 +145,8 @@ class Token:
     type = "token"
 
     def __call__(self, text, place, path):
-        return [Hit(m.start(), m.end(), self.type) for pattern in TOKENS for m in pattern.finditer(text)
+        asked = [pattern for prefixes, pattern in TOKENS if any(prefix in text for prefix in prefixes)]  # eight expressions over a text with no token cost more than any other rule
+        return [Hit(m.start(), m.end(), self.type) for pattern in asked for m in pattern.finditer(text)
                 if TOKEN_MARKER.search(m.group(2)) is None
                 and not (m.group(1) == "sk-" and all(map(WORD.fullmatch, re.split("[-_]+", m.group(2)))))]  # words alone are a name's, never a key's
 

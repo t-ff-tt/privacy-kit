@@ -471,6 +471,27 @@ def test_a_commit_that_shows_its_diff(tmp_path, monkeypatch, form, said):  # DD3
     assert (done.returncode, done.stderr.splitlines()[-1]) == said
 
 
+class Counted:
+    """A pattern that counts how often it is asked."""
+    def __init__(self, pattern, asked):
+        self.pattern, self.asked = pattern, asked
+
+    def finditer(self, text):
+        self.asked.append(self.pattern.pattern)
+        return self.pattern.finditer(text)
+
+
+def test_a_token_s_expression_is_asked_only_where_its_prefix_is(monkeypatch):  # decision 168, its note: counted, with no clock
+    asked = []
+    monkeypatch.setattr(rules, "TOKENS", tuple(Counted(one, asked) if isinstance(one, re.Pattern) else (one[0], Counted(one[1], asked)) for one in rules.TOKENS))
+    counts = []
+    for text in ("a text with no token", "a name, sk-y, of one vendor's"):
+        asked.clear()
+        rules.Token()(text, "content", "a.txt")
+        counts.append(len(asked))
+    assert counts == [0, 1]
+
+
 @pytest.mark.parametrize("name", ["rules.py", "personal.py", "engine.py"])
 def test_no_name_is_given_twice_in_a_module(name):  # Git merges two of a name with no conflict, and the second one's shape breaks the first one's search
     given = Counter(target.id for node in ast.parse((SRC / name).read_text()).body if isinstance(node, ast.Assign) for part in node.targets

@@ -351,3 +351,8 @@ FAILED tests/test_p12_rules.py::test_these_forms_block[password, a space in two 
 FAILED tests/test_p12_rules.py::test_these_forms_block[meta, after a written break] - AssertionError
 FAILED tests/test_p12_rules.py::test_these_forms_block[meta, after a link's quote] - AssertionError
 85 failed, 18 passed in 223.10s (0:03:43)
+
+## 10. the tokens' prefixes asked for first (decision 168, its note), on the escape's commit
+
+FAILED tests/test_p12_rules.py::test_a_token_s_expression_is_asked_only_where_its_prefix_is - AssertionError
+1 failed in 0.06s

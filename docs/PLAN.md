@@ -99,6 +99,7 @@ The DDDs are the 67 of Anatel's page of local areas: 11–19, 21, 22, 24, 27, 28
 - The time limits, said beforehand (estimate): a commit of 10 files within 1 s; one of 1,000 files within 10 s; the scan of a generated history of 1,000 commits within 60 s, reading each content once, by its hash; the trap file ends in review within 5 s. P2 measures the commits and the trap; P7 measures the history. If a limit is passed, the step stops, and the design goes back to the owner.
 - *Note of 2026-12-24, no time typed (decisions 173 and 180):* two limits more, measured from P12 on: the same history with a co-author in every message, as whoever commits with an agent writes one, within the same 60 s; and a whole `git commit` of 10 files, from its start to its end, both of its hooks run, within 1 s.
 - *Note of 2026-12-24, no time typed (decision 168), at P12:* a text that holds a written escape is read twice, as 2.2 says, and the 2 s are the whole search's: both readings and the joining of their hits run in the child, inside the one limit. A second reading that fails, or that passes the limit, sends the whole file to review, with nothing of the first one's.
+- *Note of 2026-12-24, no time typed (decision 168, its note; the owner):* a token's expression runs only over a text that holds its vendor's prefix, which a plain search asks for first. It changes nothing of what the rule finds, and takes the generated history with a co-author in every message from 57.2 s to 51.8 s of its 60.
 
 ### 2.4 The output and the exit codes (decision 9)
 
