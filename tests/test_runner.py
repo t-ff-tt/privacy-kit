@@ -73,7 +73,7 @@ def test_each_place_is_read_back_as_the_planted_set_expects():  # RN1 of P6's ex
     from evaluation import clean, reader
     from evaluation.runner import run_places
     built = [planted.build(case_id) for case_id in PLACES]
-    made = clean.files()
+    made = clean.files()[:26]  # P1's, before P12's: what the new rules let pass is CT1's
     clean_case = {"files": [{"path": f["path"], "data": f["data"]} for f in made], "message": None, "author": None,
                   "committer": None, "tag": None, "terms": None}
     outcomes = run_places(built + [clean_case])

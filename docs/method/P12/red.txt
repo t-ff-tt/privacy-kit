@@ -13,3 +13,17 @@ FAILED tests/test_install.py::test_the_entry_point_runs_main_only_as_main - Asse
 FAILED tests/test_ci.py::test_the_script_runs_the_ci_s_steps_and_stops_at_an_error - AssertionError
 FAILED tests/test_ci.py::test_a_tool_s_version_is_pinned_in_one_place - AssertionError
 2 failed in 0.04s
+
+## 3. the planted and the clean sets frozen again (RZ1 to RZ3), on the type checker's commit; the counts with the kit among them
+
+FAILED tests/test_planted.py::test_planted_counts - AssertionError
+FAILED tests/test_planted.py::test_planted_is_deterministic - AssertionError
+FAILED tests/test_planted.py::test_context_word_only_where_the_word_branch_blocks - AssertionError
+FAILED tests/test_planted.py::test_each_new_form_is_written_as_its_line_says - AssertionError
+FAILED tests/test_clean.py::test_clean_counts - AssertionError
+FAILED tests/test_clean.py::test_each_new_trap_stands_in_its_file - AssertionError
+FAILED tests/test_clean.py::test_clean_is_masked_and_deterministic - AssertionError
+FAILED tests/test_counts.py::test_counts_print_the_totals - AssertionError
+FAILED tests/test_counts.py::test_counts_never_print_a_value - AssertionError
+FAILED tests/test_counts.py::test_counts_with_the_kit - AssertionError
+10 failed, 5 passed in 279.15s (0:04:39)

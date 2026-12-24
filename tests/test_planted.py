@@ -49,6 +49,19 @@ def where(case, finding):
     return text.split("\n")[line - 1]
 
 
+def shape_of(case):
+    """The line that a case of P12's re-freeze is written by, or None for one of before."""
+    variant = planted.INDEX[case["id"]][3]
+    return variant if type(variant).__name__ == "Shape" else None
+
+
+def signed(address):
+    """An address with its sign written plain."""
+    for sign in ("%" + "40", "\\u" + "0040"):
+        address = address.replace(sign, "@")
+    return address
+
+
 def reserved(address):
     domain = address.rsplit("@", 1)[1].rstrip(">")
     return any(domain == name or domain.endswith("." + name) for name in RESERVED)
@@ -62,17 +75,17 @@ def blocked(case, branch="without_word"):
 def test_planted_counts():
     cases = every_case()
     assert Counter(case["rule"] for case in cases) == {
-        "private_key": 16, "token": 16, "password_assignment": 12, "url_credentials": 12, "env_file": 10, "cpf": 13,
-        "bare_11_digits": 15, "cnpj_numeric": 14, "cnpj_alphanumeric": 12, "phone": 15, "email": 15, "home_path": 13,
-        "identity": 12, "private_term": 11, "review": 5}
-    assert len(cases) == 191 and sum(case["near_miss"] is True for case in cases) == 7
+        "private_key": 16, "token": 22, "password_assignment": 38, "url_credentials": 18, "env_file": 10, "cpf": 14,
+        "bare_11_digits": 16, "cnpj_numeric": 15, "cnpj_alphanumeric": 13, "phone": 16, "email": 28, "home_path": 19,
+        "identity": 12, "private_term": 11, "review": 5, "meta_user_id": 4}
+    assert len(cases) == 257 and sum(case["near_miss"] is True for case in cases) == 7
 
 
 def test_planted_fields_are_masked():
     names = {"without_word", "with_word", "outcome", "pass", "block", "review", "findings", "files", "types", "place",
              "file", "line", "content", "path", "message", "trailer", "tag_message", "author", "committer", "tagger"}
     types = {"private_key", "token", "password_assignment", "url_credentials", "env_file", "cpf", "cnpj_numeric",
-             "cnpj_alphanumeric", "phone", "email", "home_path", "identity", "private_term"}
+             "cnpj_alphanumeric", "phone", "email", "home_path", "identity", "private_term", "meta_user_id"}
 
     def plain(node):
         if isinstance(node, dict):
@@ -91,7 +104,7 @@ def test_planted_fields_are_masked():
 
 def test_planted_is_deterministic():
     first, again = planted.cases(), planted.cases()
-    assert first == again and len(first) == 191
+    assert first == again and len(first) == 257
     assert [planted.build(case_id) for case_id in first[::9]] == [planted.build(case_id) for case_id in again[::9]]
     assert planted.build(first[0]) != planted.build(first[0], seed=7)
 
@@ -123,7 +136,7 @@ def test_planted_check_digits_are_valid():
             ddd, number = bare[:2], bare[2:]
             assert digits.phone_valid(ddd, number) is True
         elif rule == "email":
-            assert reserved(value) is False
+            assert reserved(signed(value)) is False
 
 
 def test_context_word_only_where_the_word_branch_blocks():
@@ -144,12 +157,12 @@ def test_context_word_only_where_the_word_branch_blocks():
         label = "cpf" if word == "cpf" else "cnpj" if word == "cnpj" else "phone" if word in WORDS else None
         assert label is not None and all(label in kind for kind in with_word[0]["types"])
         seen[label] += 1
-    assert seen == {"none": 13, "cpf": 4, "phone": 4, "cnpj": 6}
+    assert seen == {"none": 14, "cpf": 4, "phone": 4, "cnpj": 6}
 
 
 def test_planted_keeps_away_from_the_doubts():
     for case in every_case():
-        if case["rule"] == "review":
+        if case["rule"] == "review" or shape_of(case):  # the forms of P12 stand right beside an escape or a host: RZ2 reads them
             continue
         values = [value.reveal() for value in case["values"]]
         rest = "\n".join(texts(case))
@@ -192,6 +205,23 @@ def test_planted_keeps_away_from_the_doubts():
         identities += re.findall(r"@[^/\s]+(?=[:/])", value) if rule == "url_credentials" else []
         for address in re.findall(r"@[^\s>/:]+", "\n".join(identities) + ("\n" + value if rule == "identity" else "")):
             assert reserved(address) is True
+
+
+def test_each_new_form_is_written_as_its_line_says():  # RZ2 (the expectation of P12): read back from the file, apart from the code that fills it
+    shaped = [case for case in every_case() if shape_of(case)]
+    marks = {"K": "(?:" + "|".join(KEYS) + ")", "W": "[a-z]+", "S": "(?:postgres|mysql|redis|amqp)"}
+    for case in shaped:
+        value, finding, line = case["values"][0].reveal(), blocked(case)[0], shape_of(case).line
+        parts = re.split(r"<([KSWV])>", line)
+        form = "".join(re.escape(part) if n % 2 == 0 else re.escape(value) if part == "V" else marks[part] for n, part in enumerate(parts))
+        assert re.fullmatch(form, where(case, finding)) and digits.edge_free(re.sub(r"[%\\].|" + re.escape(value), " ", where(case, finding)))
+    drawn = [case["values"][0].reveal() for case in shaped if case["rule"] in ("password_assignment", "url_credentials")]
+    assert len(shaped) == 66 and len(drawn) == 32 and all(re.fullmatch(r"(?=.{0,7}[a-z])(?=.{0,7}[A-Z])(?=.{0,7}\d)[A-Za-z0-9]{20}", v) for v in drawn)
+    users = [case["values"][0].reveal() for case in shaped if case["rule"] == "email" and shape_of(case).kind in planted.WIDE]
+    assert [bool(re.search(c, v)) for c, v in zip((r"\d.*@", r"[A-Z]", r"\+", r"-.*@", "_", "%", r"@.*-", r"@.*\d"), users)] == [True] * 8
+    assert all(re.fullmatch(r"(BR|US|PT|MX)\.(ENT\.)?\d{20}", case["values"][0].reveal()) for case in shaped if case["rule"] == "meta_user_id")
+    app = next(case["values"][0].reveal() for case in shaped if shape_of(case).kind == "app")
+    assert re.fullmatch(r"ghs_\d{7}_eyJ[\w-]+\.eyJ[\w-]+\.[\w-]{342}", app)
 
 
 def test_token_bodies_keep_away_over_many_draws():

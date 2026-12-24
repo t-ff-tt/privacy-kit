@@ -2436,5 +2436,19 @@
  {"id": "ci-types-out", "kills": "tests/test_ci.py::test_the_script_runs_the_ci_s_steps_and_stops_at_an_error", "file": "tools/ci.sh",
   "old": "mypy src\n", "new": ""},
  {"id": "types-with-no-annotation-out", "kills": "tests/test_ci.py::test_a_tool_s_version_is_pinned_in_one_place", "file": "pyproject.toml",
-  "old": "check_untyped_defs = true", "new": "check_untyped_defs = false"}
+  "old": "check_untyped_defs = true", "new": "check_untyped_defs = false"},
+ {"id": "planted-shape-no-key", "kills": "tests/test_planted.py::test_each_new_form_is_written_as_its_line_says", "file": "evaluation/planted.py",
+  "old": "{\"K\": lambda: rng.choice(KEYS[:8]), \"S\":", "new": "{\"K\": lambda: filler.word(rng), \"S\":"},
+ {"id": "planted-password-a-word", "kills": "tests/test_planted.py::test_each_new_form_is_written_as_its_line_says", "file": "evaluation/planted.py",
+  "old": "\"password_assignment\": lambda: secret(rng) if variant == \"drawn\" else", "new": "\"password_assignment\": lambda: filler.word(rng, (10, 10)) if variant == \"drawn\" else"},
+ {"id": "planted-address-class-dropped", "kills": "tests/test_planted.py::test_each_new_form_is_written_as_its_line_says", "file": "evaluation/planted.py",
+  "old": "\"plus\": \"{a}+{b}@{c}.com\"", "new": "\"plus\": \"{a}.{b}@{c}.com\""},
+ {"id": "planted-app-token-no-jwt", "kills": "tests/test_planted.py::test_each_new_form_is_written_as_its_line_says", "file": "evaluation/planted.py",
+  "old": "part(b'{\"alg\":\"RS256\",\"typ\":\"JWT\"}')", "new": "part(rng.randbytes(27))"},
+ {"id": "planted-meta-no-country", "kills": "tests/test_planted.py::test_each_new_form_is_written_as_its_line_says", "file": "evaluation/planted.py",
+  "old": "rng.choice((\"BR\", \"US\", \"PT\", \"MX\"))", "new": "\"XX\""},
+ {"id": "clean-form-with-its-marks", "kills": "tests/test_clean.py::test_each_new_trap_stands_in_its_file", "file": "evaluation/clean.py",
+  "old": "line = re.sub(\"<([KWV])>\",", "new": "line = re.sub(\"<([KV])>\","},
+ {"id": "clean-retina-name-plain", "kills": "tests/test_clean.py::test_each_new_trap_stands_in_its_file", "file": "evaluation/clean.py",
+  "old": "    f = File(f\"{w(rng)}/{retina}\", (\"retina\", retina))", "new": "    f = File(f\"{w(rng)}/{w(rng)}\", (\"retina\", retina))"}
 ]

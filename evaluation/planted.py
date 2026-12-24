@@ -1,6 +1,6 @@
 """The planted generator (P1; PLAN.md, 2.12 and 4.1; the expectation of P1).
 
-191 cases in the blind reserve's interface, so that one runner serves both sets: cases()
+Its cases, P1's and P4's 191 and, after them, P12's, one a form that its rules gain (SHAPES), are in the blind reserve's interface, so that one runner serves both sets: cases()
 gives the ids, build(id, seed) the case, with the reserve's keys and one more, "values",
 the planted values. Every field that can hold a value is a masked value, and the expected
 result names a file by its index, so it holds none. Each case draws from its own generator,
@@ -12,6 +12,7 @@ import random
 import re
 import string
 from collections import Counter
+from dataclasses import dataclass
 
 from evaluation import digits, filler
 from evaluation.masked import MaskedValue
@@ -64,6 +65,50 @@ TABLE = (  # rule, place, kind, and one variant per case
     ("private_term", M, "-", N * 3), ("private_term", P, "-", N * 3),
     ("review", C, "bin", ("binary",) * 3), ("review", C, "txt", ("big",) * 2),
 )
+
+
+@dataclass(frozen=True)
+class Shape:
+    """A line as it is written, for a form that the table's own kinds do not write (P12's re-freeze): each mark in it is drawn, <K> a password's key, <S> a
+    URL's scheme, <W> a word, <V> the value, of its rule's kind; never a tuple, which a phone's near miss is."""
+    line: str
+    kind: object = None
+
+
+SIGNS = {"link": "%" + "40", "json": "\\u" + "0040"}  # an address's sign written with an escape (decision 166)
+ESCAPES = ("\\n", "\\t", "\\r", "\\r\\n", "%20")
+AFTER = tuple('{"<W>": "<W>' + escape + '<V>"}' for escape in ESCAPES)
+WIDE = {"digits": "{a}{n}@{b}.com.br", "capitals": "{A}.{b}@{c}.com", "plus": "{a}+{b}@{c}.com", "hyphen": "{a}-{b}@{c}.org", "underscore": "{a}_{b}@{c}.com",  # a class of character each
+        "percent": "{a}%{b}@{c}.net.br", "domain's hyphen": "{a}@{b}-{c}.com.br", "domain's digits": "{a}@{b}{n}.com"}
+U = "<S>://<W>:<V>@"
+
+
+def drawn(*lines):
+    return tuple(Shape(text, "drawn") for text in lines)
+
+
+SHAPES = (
+    ("password_assignment", C, "py", drawn('<K>: str = "<V>"', '<K>: Optional[Union[str, bytes]] = "<V>"', '<K> = b"<V>"', '<K> = ("<V>")', '<K> = """<V>"""', '<K> = "ab\\"<V>"',
+                                           '<W>(<K>=<W>,<K>="<V>")', 'if not <K>: <K> = "<V>"')),
+    ("password_assignment", C, "ts", drawn('const <K>: string = "<V>";', "  <K>?: string | null = '<V>';", "const <K> = `<V>`;", 'if (!<W>) { const <K>: string = "<V>"; }')),
+    ("password_assignment", C, "rs", drawn("let <K>: &'static str = \"<V>\";", 'let <K> = r#"<V>"#;', 'let <K> = String::from("<V>");')),
+    ("password_assignment", C, "go", drawn('\t<K>       string = "<V>"', '\t<K> := []byte("<V>")')), ("password_assignment", C, "kt", drawn('val <K> : String = "<V>"')),
+    ("password_assignment", C, "sql", drawn("  <K> VARCHAR2(30) := '<V>';", "SET @<K> = N'<V>';")), ("password_assignment", C, "cs", drawn('public string <K> { get; set; } = "<V>";', '<K> = @"<V>";')),
+    ("password_assignment", C, "c", drawn('char <K>[32] = "<V>";')), ("password_assignment", C, "sh", drawn("<K>=$'<V>'")),
+    ("password_assignment", C, "ipynb", drawn('  "<K> = \\"<V>\\"\\n",')), ("password_assignment", C, "json", drawn('{"<W>": "{\\"<K>\\": \\"<V>\\"}"}')),
+    ("url_credentials", C, "py", drawn(U + "{host}/<W>", U + "/<W>?host=/<W>", U + '" + <W>')), ("url_credentials", C, "yaml", drawn("<W>: " + U + "${DB_HOST}:5432/<W>")),
+    ("url_credentials", C, "sh", drawn("<W> " + U + "$(hostname)/<W>")), ("url_credentials", C, "go", drawn(U + "%s:%d/<W>")),
+    ("email", C, "csv", (Shape("<W>,https://<W>.com.br,<V>"), Shape("<W>;https://<W>.com.br;<V>"), Shape("<W>|https://<W>.com.br|<V>"))),
+    ("email", C, "md", (Shape("<W> https://<W>.com.br/?email=<V>&<W>=1", "link"),)), ("email", C, "json", (Shape('  "<W>": "<V>",', "json"),)),
+    ("email", C, "txt", tuple(Shape("<W> <V> <W>", kind) for kind in WIDE)),
+    ("token", C, "py", (Shape('<W> = "<V>"', "app"),)), ("token", C, "json", tuple(Shape(text, "ghp_") for text in AFTER)),
+    ("home_path", C, "json", tuple(Shape(text, "/Users") for text in AFTER)), ("home_path", C, "md", (Shape("<W> <V>", "windows n"),)),
+    ("cpf", C, "json", (Shape(AFTER[0]),)), ("bare_11_digits", C, "json", (Shape(AFTER[1], ("cpf", None)),)), ("phone", C, "json", (Shape(AFTER[2], 0),)),
+    ("cnpj_numeric", C, "json", (Shape(AFTER[3], ("formatted", None)),)), ("cnpj_alphanumeric", C, "json", (Shape(AFTER[4], ("formatted", None)),)),
+    ("meta_user_id", C, "json", (Shape('  "user_id": "<V>",'), Shape('  "parent_user_id": "<V>",', "parent"))), ("meta_user_id", C, "csv", (Shape("<W>,<V>,<W>"),)),
+    ("meta_user_id", P, "-", (Shape("<W>/<V>.txt"),)),
+)
+TABLE += SHAPES
 NEAR = ("near", "test.br", "example.com.br", "node")
 
 
@@ -108,6 +153,31 @@ def token(rng, prefix):
     shapes["pat-eu1-"] = shapes["pat-na1-"]
     make = shapes.get(prefix, lambda: body(LETTERS_AND_DIGITS, 36))
     return MaskedValue("token", prefix + draw(rng, make, lambda found: filler.quiet(found) and digits.edge_free(prefix + found)))
+
+
+def secret(rng):
+    """A password as a generator draws it: 20 letters and digits, a small letter, a capital and a digit in its first eight."""
+    kinds = (string.ascii_lowercase, string.ascii_uppercase, string.digits)
+    return draw(rng, lambda: "".join(rng.choice(LETTERS_AND_DIGITS) for _ in range(20)),
+                lambda found: filler.quiet(found) and all(any(char in kind for char in found[:8]) for kind in kinds))
+
+
+def app_token(rng):
+    """GitHub's stateless token (decision 155): `ghs_`, the app's id, `_` and a JWT, its header a real one, its claims and its signature drawn."""
+    part = lambda data: base64.urlsafe_b64encode(data).decode().rstrip("=")
+    return draw(rng, lambda: "ghs_" + number(rng, 7, "123456789") + "_" + ".".join((part(b'{"alg":"RS256","typ":"JWT"}'), part(b'{"iss":"' + number(rng, 7).encode() + b'"}'), part(rng.randbytes(256)))),
+                lambda found: filler.quiet(found[4:]))
+
+
+def meta_id(rng, parent):
+    """Meta's id of a WhatsApp user, as its page's examples write it: a country, a period, `ENT.` for a parent's, and 20 digits (decision 164)."""
+    return rng.choice(("BR", "US", "PT", "MX")) + (".ENT." if parent else ".") + number(rng, 20, "123456789")
+
+
+def filled(shape, rng, value):
+    """A shape's line with each of its marks drawn, and the value where it is marked."""
+    drawn_ = {"K": lambda: rng.choice(KEYS[:8]), "S": lambda: rng.choice(("postgres", "mysql", "redis", "amqp")), "W": lambda: filler.word(rng), "V": lambda: value}
+    return re.sub(r"<([KSWV])>", lambda mark: drawn_[mark.group(1)](), shape.line)
 
 
 def cpf(rng, near=False):
@@ -163,6 +233,11 @@ def phone(rng, form):
 
 
 def email(rng, near=None):
+    if near in WIDE:
+        a, b, c = (filler.word(rng) for _ in range(3))
+        return WIDE[near].format(a=a, b=b, c=c, A=a.capitalize(), n=rng.randint(10, 99))
+    if near in SIGNS:
+        return email(rng).replace("@", SIGNS[near])
     domain = {"test.br": f"{filler.word(rng)}.test.br", "example.com.br": "example.com.br"}.get(
         near, f"{filler.word(rng)}.{rng.choice(('com.br', 'com', 'org', 'net.br'))}")
     return f"{filler.word(rng)}.{filler.word(rng)}@{domain}"
@@ -170,6 +245,8 @@ def email(rng, near=None):
 
 def home_path(rng, style):
     user = "node" + filler.word(rng, (1, 1)) if style == "node" else filler.word(rng, (3, 3))
+    if style == "windows n":  # a folder whose name starts as an escape does
+        return "C:" + "\\" + "Users" + "\\" + "n" + user
     if style == "windows":
         return "C:" + "\\" + "Users" + "\\" + user.capitalize() + "\\" + filler.word(rng)
     return {"/Users": "/Users/", "/home": "/home/", "node": "/home/"}[style] + user + "/" + filler.word(rng)
@@ -260,8 +337,8 @@ def value_of(rng, rule, variant):
         return (formatted_cnpj(found) if variant[0] == "formatted" else found), [rule], variant[1]
     keyed = {"lines": lambda: key_lines(rng, variant[1]), "service_account": lambda: private_key(rng, variant[1]) + "\\n"}
     made = {"private_key": lambda: private_key(rng, variant) if isinstance(variant, str) else keyed[variant[0]](),
-            "token": lambda: token(rng, variant).reveal(),
-            "password_assignment": lambda: filler.word(rng, (5, 6)), "url_credentials": lambda: url(rng),
+            "token": lambda: app_token(rng) if variant == "app" else token(rng, variant).reveal(), "meta_user_id": lambda: meta_id(rng, variant == "parent"),
+            "password_assignment": lambda: secret(rng) if variant == "drawn" else filler.word(rng, (5, 6)), "url_credentials": lambda: secret(rng) if variant == "drawn" else url(rng),
             "env_file": lambda: variant[0], "cpf": lambda: (lambda v: f"{v[:3]}.{v[3:6]}.{v[6:9]}-{v[9:]}")(cpf(rng, variant == "near")),
             "phone": lambda: phone(rng, variant), "email": lambda: email(rng, variant), "home_path": lambda: home_path(rng, variant),
             "identity": lambda: identity(rng), "private_term": lambda: filler.term(rng)}
@@ -271,6 +348,7 @@ def value_of(rng, rule, variant):
 def build(case_id, seed=SEED):
     """One case of the table, from its own generator; an unknown id raises KeyError."""
     rule, place, kind, variant = INDEX[case_id]
+    shape, variant = (variant, variant.kind) if isinstance(variant, Shape) else (None, variant)
     rng = random.Random(f"{seed}:{case_id}")
     value, types, word = value_of(rng, rule, variant)
     case = {"message": None, "author": None, "committer": None, "tag": None, "terms": None}
@@ -287,8 +365,8 @@ def build(case_id, seed=SEED):
         files = [(f"{named}.{kind}", data)]
         finding.update(file=0, line=at)
     elif place == C:
-        planted = line(rng, kind, value, word, key=variant if rule == "password_assignment" else None)
-        data, at = csv(rng, value, word) if kind == "csv" else text(rng, kind, planted)
+        planted = filled(shape, rng, value) if shape else line(rng, kind, value, word, key=variant if rule == "password_assignment" else None)
+        data, at = csv(rng, value, word) if kind == "csv" and not shape else text(rng, kind, planted)
         files = [(f"{named}.{kind}", data)]
         finding.update(file=0, line=at)
     elif place == P:
@@ -297,6 +375,7 @@ def build(case_id, seed=SEED):
             content = "\n".join(f"{filler.word(rng).upper()}={filler.word(rng)}" for _ in range(3)) + "\n"
         else:
             path, content = f"{named}/{value}.{'md' if rule == 'private_term' else 'txt'}", text(rng, "md", filler.sentence(rng))[0]
+            path = filled(shape, rng, value) if shape else path
         files = [(path, content)]
         finding.update(file=0)
     elif place == M:

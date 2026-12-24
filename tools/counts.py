@@ -49,7 +49,8 @@ def where(case):
 
 KIT = ("private_key", "token", "password_assignment", "url_credentials", "env_file",  # the kit's rules, from P4
        "cpf", "bare_11_digits", "cnpj_numeric", "cnpj_alphanumeric", "phone", "email", "home_path",  # and from P5
-       "identity", "private_term")  # and from P6
+       "identity", "private_term",  # and from P6
+       "meta_user_id")  # and from P12
 TYPES = {kind for kind in KIT if kind != "bare_11_digits"}  # the types of their findings: the 11 bare digits' are cpf and phone
 PLACES = {"content", "path", "message", "trailer", "author", "committer",  # the places the kit reads from P6
           "tagger", "tag_message"}  # and the tag's, by the push mode, from P7

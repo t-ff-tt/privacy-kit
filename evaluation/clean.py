@@ -1,6 +1,7 @@
 """The clean generator (P1; PLAN.md, 2.12; the expectation of P1).
 
-From a seed, 26 files that must not alarm, with their 288 traps, each trap with its place,
+From a seed, the files that must not alarm, P1's 26 with their 288 traps and, after them,
+P12's (FORMS), a trap a form that its rules must let pass, each trap with its place,
 its line and its value, masked. Every trap passes by a line of PLAN.md, 2.2, so a hit on one
 is a defect, not a rate. The ids get a wrong check digit by construction, and the ids of 11
 digits never a valid DDD followed by 9; the noise is drawn until filler.quiet holds; no
@@ -9,6 +10,7 @@ context word is written, so every trap passes in both branches.
 import base64
 import datetime
 import random
+import re
 import string
 import uuid
 
@@ -20,6 +22,21 @@ SEED = 2026
 NOT_DDDS = tuple(f"{n}" for n in range(10, 100) if f"{n}" not in digits.DDDS)
 CONTAINERS = ("/home/" + "ubuntu", "/home/" + "node", "/home/" + "vscode", "/home/" + "runner", "/Users/" + "Shared")
 PLACEHOLDERS = ("/Users/" + "<user>", "/home/" + "$USER", "/home/" + "<user>", "/Users/" + "$USER")
+T, DB = "`", "postgres:" + "//"
+FORMS = (  # P12's re-freeze: a file's name, and its lines, each with its trap; <K> a password's key, <W> a word, <V> two words, the trap's value where it stands
+    ("<W>.py", (("typed_default", 'def <W>(<K>: str, <W>: str = "<V>"):'), ("one_line_if", 'if <K>: <W> = "<V>"'), ("text_with_field", '<K> = f"<V>{<W>}"'), ("text_s_end", 'print("<K>: " + <W> + " <V>")'),
+                ("own_name", 'ACCESS_TOKEN: Final = "access_token"'), ("own_name", 'CONF_REFRESH_TOKEN: Final = "refresh_token"'))),
+    ("<W>.ts", (("destructured", 'const { <K>: <W> = "<V>" } = <W>;'), ("typed_default", 'function <W>(<K>: string, <W> = "<V>") {'), ("url_fields", "`" + DB + "%s:%s@localhost/<V>`"))),
+    ("<W>.sql", (("filter", "SELECT <W> FROM <W> WHERE <K> = <W> AND <W> = '<V>';"),)), ("<W>.md", (("prose", "Use " + T + "<K>=" + T + " before " + T + "<V>" + T + "."),)),
+    ("<W>.sh", (("command", "<K>=$(openssl rand -hex 32)  # <V>"), ("command", '<K>="$(vault read -field=<W> "<V>")"'), ("message", "<K>=${<W>:?<V>}"), ("command", "<K>=" + T + "kubectl get cm <V>" + T),
+                ("text_s_end", 'read -rsp "<K>: " PW; echo "<V>"'))),
+    ("<W>.tf", (("interpolation", '<K> = "${lookup(var.<W>, "<W>")}"  # <V>'),)), ("<W>.yaml", (("template", "<K>: {{<W> | default(omit) }}  # <V>"), ("url_fields", "<W>: " + DB + "${U:-<W>}:${P:-password}@db:5432/<V>"),
+                                                                                                 ("digest", "image: docker:" + "//<W>:3.19@sha256:" + "0a" * 32 + "  # <V>"))),
+    ("<W>.css", (("retina", ".<W> { background: url(<W>@2x.png) }  /* <V> */"), ("sk_name", ".sk-<W>-<W>-<W>-<W> { content: '<V>' }"))), (".gitignore", (("env_name", ".env"), ("env_name", ".env.local"))),
+    ("<W>.asc", (("public_key", "-" * 5 + "BEGIN PGP PUBLIC KEY BLOCK" + "-" * 5),)), ("<W>.patch", (("decorator", "+@<W>.<W>"), ("decorator", "-@<W>.<W>"))),
+    ("<W>.txt", (("like_meta", "BR.2026.12 <V>"), ("like_meta", "US.0378331005 <V>"), ("like_meta", "PT.500100144 <V>"), ("glued_55", "551 <V>"))),
+    ("<W>.py", (("url_fields", '<W> = f"' + DB + '{user}:{password}@localhost/<V>"'),)),
+)
 
 
 def wrong(rng, right):
@@ -223,4 +240,15 @@ def files(seed=SEED):
         stamp = timestamp(rng, k % 2 == 0)
         f.add(f"{stamp} {filler.sentence(rng)}", ("timestamp14_valid" if k % 2 == 0 else "timestamp14", stamp))
     built.append(f.done())
-    return built
+    for name, lines in FORMS:
+        f = File(re.sub("<W>", lambda _: w(rng), name))
+        for trap, text in lines:
+            value = f"{w(rng, (3, 3))} {w(rng, (3, 3))}"
+            marks = {"K": lambda: rng.choice(digits.KEYS[:8]), "W": lambda: w(rng), "V": lambda value=value: value}
+            line = re.sub("<([KWV])>", lambda m, marks=marks: marks[m.group(1)](), text)
+            f.add(line, (trap, value if "<V>" in text else line))
+        built.append(f.done())
+    retina = f"{w(rng)}@" + "2x.png"  # and one in a file's name
+    f = File(f"{w(rng)}/{retina}", ("retina", retina))
+    f.add(filler.sentence(rng))
+    return [*built, f.done()]

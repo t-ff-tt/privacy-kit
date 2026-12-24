@@ -26,8 +26,9 @@ def traps(name):
 def test_clean_counts():
     files = every_file()
     counts = Counter((trap["trap"], trap["place"]) for f in files for trap in f["traps"])
-    assert len(files) == 26 and sum(counts.values()) == 288
-    assert counts == {
+    assert len(files) == 40 and sum(counts.values()) == 321
+    before = Counter((trap["trap"], trap["place"]) for f in files[:26] for trap in f["traps"])
+    assert before == {
         ("id11", "content"): 30, ("id14", "content"): 24, ("timestamp14", "content"): 17,
         ("timestamp14_valid", "content"): 11, ("timestamp14", "path"): 1, ("timestamp14_valid", "path"): 1,
         ("alnum14", "content"): 18, ("uuid", "content"): 30, ("date", "content"): 12, ("hash", "content"): 50,
@@ -37,9 +38,20 @@ def test_clean_counts():
         ("bare10", "content"): 3, ("env_example", "path"): 3}
 
 
+def test_each_new_trap_stands_in_its_file():  # RZ2 (the expectation of P12): P12's, after the 26 of before
+    files = every_file()[26:]
+    seen = Counter(trap["trap"] for f in files for trap in f["traps"])
+    assert seen == {"typed_default": 2, "one_line_if": 1, "text_with_field": 1, "text_s_end": 2, "own_name": 2, "destructured": 1, "url_fields": 3, "filter": 1, "prose": 1, "command": 3, "message": 1, "interpolation": 1,
+                    "template": 1, "digest": 1, "retina": 2, "sk_name": 1, "env_name": 2, "public_key": 1, "decorator": 2, "like_meta": 3, "glued_55": 1}
+    for f in files:
+        lines = f["data"].reveal().decode().split("\n")
+        assert all(trap["value"].reveal() in (f["path"].reveal() if trap["place"] == "path" else lines[trap["line"] - 1]) for trap in f["traps"])
+        assert not [mark for mark in ("<K>", "<W>", "<V>") if mark in f["path"].reveal() + "".join(lines)]
+
+
 def test_clean_is_masked_and_deterministic():
     fields = [f[key] for f in every_file() for key in ("path", "data")] + [t["value"] for f in every_file() for t in f["traps"]]
-    assert len(fields) == 26 * 2 + 288 and all(type(field) is MaskedValue for field in fields)
+    assert len(fields) == 40 * 2 + 321 and all(type(field) is MaskedValue for field in fields)
     assert clean.files() == every_file() and clean.files(seed=7) != every_file()
 
 
