@@ -1,0 +1,9 @@
+P12's red runs (AGENTS.md, 3.2; its expectation, "The red run"): the tests of each commit on the code of the commit before it, in a throwaway folder, by a script of the session notes; the lines that fail, and
+the last line, as pytest gives them, COLUMNS at 500, no time typed (decision 110). What an expectation's row calls "no red" is proved by its mutants, and passes here.
+
+## 1. the version (DV1), on the expectation's commit
+
+FAILED tests/test_cli.py::test_version - AssertionError
+FAILED tests/test_cli.py::test_kit_command_points_at_main - AssertionError
+FAILED tests/test_install.py::test_the_entry_point_runs_main_only_as_main - AssertionError
+3 failed in 0.21s
