@@ -55,19 +55,9 @@ def test_counts_are_the_same_in_two_processes():
         line for line in other.stdout.splitlines() if "sha256" not in line][1:]
 
 
-def named(rule, first, last):
-    return [f"{rule}-{n:02d}" for n in range(first, last + 1)]
-
-
-# P12's re-freeze (its expectation, RZ3): the cases that the rules of before miss, and the traps they stop, by the item whose commit takes each out; at the last rule's commit both leave this file
-WAITING = {"the escape": named("token", 18, 22) + named("home_path", 14, 18) + ["cpf-14", "bare_11_digits-16", "phone-16", "cnpj_numeric-15", "cnpj_alphanumeric-13"]}
-HITS = ()  # in the kit's own order
-
-
 def test_counts_with_the_kit():  # CT1, the expectation of P4: the kit on both sets, by the runner
     done = counts("--kit")
-    missed, hits = [i for ids in WAITING.values() for i in ids], [hit[1:] for hit in HITS]
-    assert done.returncode == (1 if missed or hits else 0)
+    assert done.returncode == 0
     planted_lines = [("bare_11_digits content", 14), ("bare_11_digits message", 1), ("bare_11_digits path", 1),
                      ("cnpj_alphanumeric content", 12), ("cnpj_alphanumeric message", 1), ("cnpj_numeric content", 13),
                      ("cnpj_numeric message", 1), ("cnpj_numeric tag_message", 1), ("cpf content", 12), ("cpf message", 1),
@@ -80,25 +70,12 @@ def test_counts_with_the_kit():  # CT1, the expectation of P4: the kit on both s
                      ("token message", 2), ("url_credentials content", 16), ("url_credentials message", 2)]  # P6: every place; P7: the tag's too
     assert [line for line in done.stdout.splitlines() if line.startswith("kit")] == [  # the expectation of P5: both branches
         line for branch in ("without_word", "with_word") for line in [
-            *[f"kit, not as expected, {branch}: {i}" for i in planted.cases() if i in waits(branch, missed)],
-            *[f"kit, planted {where}, {branch}: {n - lost(where, waits(branch, missed))} of {n} as expected" for where, n in planted_lines],
+            *[f"kit, planted {where}, {branch}: {n} of {n} as expected" for where, n in planted_lines],
             f"kit, {branch}: the planted set's other cases: 5; with a finding of the kit's types: 0",  # P6: the review's five
-            *[f"kit, a clean hit, {branch}: file {file}, line {line}: {kind}; on the trap {trap}" for file, line, kind, trap in hits],
-            f"kit, {branch}: the clean set: 40 files; hits: {len(hits)}"]]
+            f"kit, {branch}: the clean set: 40 files; hits: 0"]]
     values = [value.reveal() for case_id in planted.cases() for value in planted.build(case_id)["values"]]
     values += [trap["value"].reveal() for f in clean.files() for trap in f["traps"]]
     assert len(values) == 252 + 321 and not [value for value in values if value in done.stdout]
-
-
-def waits(branch, missed):
-    """The waiting cases of a branch: with the word asked for, bare digits with none near pass, as their own expected result says."""
-    return [i for i in missed if branch == "without_word" or not i.startswith("bare_11_digits")]
-
-
-def lost(where, missed):
-    """How many of a rule's waiting cases stand in a place."""
-    rule, place = where.rsplit(" ", 1)
-    return sum(1 for i in missed if i.rsplit("-", 1)[0] == rule and planted.INDEX[i][1] == place)
 
 
 def test_counts_report_a_miss_and_a_clean_hit():  # CT2, in process: the report's lines from outcomes made by hand

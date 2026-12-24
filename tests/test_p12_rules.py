@@ -10,15 +10,17 @@ import random
 import re
 import string
 import subprocess
+import time
 import uuid
 from collections import Counter
 from pathlib import Path
 
 import pytest
 
-from evaluation import filler, planted
-from privacy_kit import cli, engine, rules
+from evaluation import digits, filler, planted
+from privacy_kit import cli, engine, rules, terms
 from privacy_kit.engine import Engine
+from privacy_kit.findings import Hit
 from repos import ENVIRONMENT, git, made
 from venvs import make_venv
 
@@ -41,6 +43,10 @@ MARKS = {
     "plus": lambda g: planted.email(g).replace("@", "%2B" + filler.word(g) + "%40"), "dense": lambda g: filler.word(g) + "@" + "2x.com.br",
     "id": lambda g: planted.meta_id(g, False), "parent": lambda g: planted.meta_id(g, True), "phone": lambda g: "55119" + of("2345678", 8)(g),
     **{f"n{size}": lambda g, size=size: planted.number(g, size, "123456789") for size in (10, 14, 15, 20, 44, 128, 129)},
+    "cpf": lambda g: "{}{}{}.{}{}{}.{}{}{}-{}{}".format(*planted.cpf(g)), "cnpj": lambda g: planted.formatted_cnpj(planted.cnpj(g, False)), "tel": lambda g: planted.phone(g, 0), "home": lambda g: planted.home_path(g, "/home").rsplit("/", 1)[0],
+    "cpf11": lambda g: planted.bare_11(g, "cpf"), "tel11": lambda g: planted.bare_11(g, "phone"), "cnpj14": lambda g: planted.cnpj(g, False), "short": lambda g: "a" + "@" + "b.co",
+    **{f"{folder}{bars}": lambda g, folder=folder, bars=bars: ("C:", "Users", folder)[0] + "".join("\\" * bars + part for part in ("Users", folder))
+       for folder in ("nina", "tiago", "rita", "fabio", "vera") for bars in (1, 2)}, "small": lambda g: "c:" + "\\" + "users" + "\\" + "nina",  # folders whose names start as an escape does
     "ghp": lambda g: planted.token(g, "ghs_").reveal(), "aws": lambda g: "AKIA" + of(string.ascii_uppercase + "234567", 16)(g),
 }
 
@@ -65,7 +71,9 @@ def searched():
         yield search
 
 
-KINDS = {kind.split("_")[0]: kind for kind in ("url_credentials", "token", "email", "meta_user_id", "password_assignment")}  # a case's name starts with its rule's
+KINDS = {kind.split("_")[0]: kind for kind in ("url_credentials", "token", "email", "meta_user_id", "password_assignment", "cpf", "cnpj_numeric", "phone", "home_path")}  # a case's name starts with its rule's
+ESCAPES = {"a break": "\\n", "a tab": "\\t", "a return": "\\r", "a return and a break": "\\r\\n", "a vertical tab": "\\v", "a form feed": "\\f", "a character in two digits": "\\x0a",
+           "one in four": "\\u00a0", "a link's space": "%20", "a break in JSON inside JSON": "\\\\n"}
 DECORATORS = {"Python": "<at>pytest.fixture", "a route": '<at>app.route("/x")', "TypeScript": "<at>core.Component({", "Java": "<at>Builder.Default", "Razor": "<at>Model.Title"}
 TYPED = {  # PA1 and PA2: a type between the key and its sign
     "a type": ("a.py", '<K>: str = "<v>"'), "a union": ("a.ts", "let <T>?: string | null = '<v>'"), "a type in brackets": ("a.py", '<A>: Optional[Union[str, bytes]] = "<v>"'),
@@ -89,6 +97,7 @@ OPENED = {  # PA3 to PA5: what opens the value is no plain quote
 SECOND = {  # PA6 and PA7: a key that another one hid
     "a second key with no space": ("a.js", 'f(<K>:n,<T>:"<v>")'), "the same in an object": ("a.min.js", 'x={<K>:a,<T>:"<v>"}'), "the same in a configuration file": ("a.ini", '<W>=1,<W>="<v>"'), "a block after an if": ("a.ts", 'if (!cfg) { const <K>: string = "<v>"; }'),
     "a block after a for": ("a.swift", 'for _ in 0..<1 { let <T>: String = "<v>" }'), "a class's block": ("a.kt", 'class Conf { val <K>: String = "<v>" }'),
+    "a key after a text that ends in one": ("a.json", '{"msg": "set the <K>: ", "<K>": "<v>"}'),
     "the same key on both sides": ("a.py", 'if not <K>: <K> = "<v>"'), "another key in an elif": ("a.py", '    elif not <T>: self.<K> = "<v>"'),
     "the same key in a notebook": ("a.ipynb", '    "if not <T>: <T> = \\"<v>\\"\\n",'), "a key that reads as a type, in an if's body": ("a.py", 'if not <K>: Db<K> = "<K>"', "<K>"),
     # near a word that opens a statement, and still a type's colon
@@ -192,6 +201,20 @@ BLOCKS = {
     "meta, a date with milliseconds": ("a.md", "sales/BR." + "20241201153045123.csv", "BR." + "20241201153045123"),  # MI6: known false alarms
     "meta, a clock in microseconds": ("a.md", "dump/US." + "1733058000123456.json", "US." + "1733058000123456"),
     "meta, a tax invoice's key": ("a.md", "NF.<n44>", "NF.<n44>"),
+    **{f"{kind}, after {name}": ("log.json", '{"text": "as' + escape + f'<{mark}>"' + "}", f"<{mark}>") for name, escape in ESCAPES.items() for kind, mark in (  # ES1
+        ("token", "ghp"), ("cpf", "cpf"), ("cnpj", "cnpj"), ("phone", "tel"), ("home", "home"))},
+    **{f"{kind}, bare, after {name}": ("log.json", '{"text": "as' + ESCAPES[name] + f'<{mark}>"' + "}", f"<{mark}>") for name in ("a break", "a tab", "a return and a break", "a link's space")
+       for kind, mark in (("cpf", "cpf11"), ("cnpj", "cnpj14"), ("phone", "tel11"))},
+    "cpf, after a link's space in a file's name": ("note%20<cpf>.txt", "note%20<cpf>.txt", "<cpf>", "path"),  # ES2
+    "cpf, after a break in a message": ("", "A subject\n\nthe body\\n<cpf>\n", "<cpf>", "message"),
+    **{f"home, {folder}, {('one bar', 'two bars')[bars - 1]}": ("a.txt", f"at <{folder}{bars}>", f"<{folder}{bars}>") for folder in ("nina", "tiago", "rita") for bars in (1, 2)},  # ES3
+    **{f"home, {folder} after a break, {('one bar', 'two bars')[bars - 1]}": ("a.txt", f"at\\n<{folder}{bars}>", f"<{folder}{bars}>") for folder in ("nina", "tiago", "fabio", "vera") for bars in (1, 2)},  # ES4
+    "home, nina after a break, in small letters": ("a.txt", "at\\n<small>", "<small>"), "cpf, after a link's hard space": ("a.txt", "https<u>site.test/?q=a%C2%A0<cpf>", "<cpf>"),
+    "password, a tab before its value": ("a.py", "<K> =\\t'<v>'", "<v>"),  # ES5
+    "password, a tab in JSON inside JSON before its value": ("a.json", "<K> =\\\\t'<v>'", "<v>"), "password, a space in two digits before its value": ("a.py", "<K> =\\x20'<v>'", "<v>"),
+    "email, after a written break": ("a.json", '{"text": "as\\n<mail>"}', "n<mail>"),  # ES6: v1.0.0's excerpt stands
+    "meta, after a written break": ("a.json", '{"text": "contact:\\n<id>"}', "<id>"),  # MI1's last two
+    "meta, after a link's quote": ("a.txt", "q=%22user_id%22%3A%22<id>%22", "<id>"),
     "token, a name in camel case": ("a.js", "x = '<sk>loadingIndicatorWrapperOuter'", "<sk>loadingIndicatorWrapperOuter"),  # TN5: a known false alarm that stays
 }
 PASSES = {
@@ -207,6 +230,7 @@ PASSES = {
         "a template with a filter, glued": ("a.yml", "<K>: {{vault_pw | default(omit)}}"), "a lookup of a key's name": ("a.tf", '<K> = "${lookup(var.db, "<K>")}"'),
         "a backtick's command after export": ("a.sh", "export <T>=`kubectl get cm app`"), "a backtick's command between quotes": ("a.sh", '<T>="`kubectl get cm app`"'),
         # and the reads that only look for a key, or for its file
+        "a literal in a command that passes whole": ("a.sh", """<T>="$(curl -d '<K>=<words>' https<u>h.test/x)\""""),  # still silent, a line of not-caught.md
         "grep, then cut, between quotes": ("a.sh", """<T>="$(grep '^<T>=' .env | cut -d'=' -f2)\""""), "grep, then cut": ("a.sh", "<T>=$(grep '^<T>=' .env | cut -d'=' -f2)"), "grep, then awk": ("a.sh", """<T>=$(grep "<T>: " config.yml | awk "{print \\$2}")"""),
         "grep with no quotes": ("a.sh", "<T>=$(grep <T>: config.yml | cut -d' ' -f2)"), "awk's own pattern": ("a.sh", """<T>="$(awk '/<K>: /{print $2}' "conf.yml")\""""), "jq, then a file": ("a.sh", """<T>="$(jq -r '.<K>' "config.json")\""""),
         "a field, then a path": ("a.sh", '<T>="$(vault kv get -field=<K> "secret/app/database")"'), "JSON with a variable in a command": ("a.sh", """<T>="$(curl -d '{"<K>": "$LONG_NAME_OF_IT"}' https<u>h.test/x)\""""),
@@ -279,6 +303,11 @@ PASSES = {
         "a patent": "US.2019123456.A1 DE.102019123456.A1", "a tax number": "IT.12345678901,SE.556677889901", "a bar code": "BR.17891234567892", "a domain": "LOJA.COM.BR 1.168.192.IN-ADDR.ARPA",
         "code": "user_id = DB.fetch(row); x = ID.next()", "129 digits": "BR.<n129>", "a letter before": "x<id>", "a decimal after": "<id>.5", "no country": "OS.<n20>",
         "letters in it": "BR.<a24>", "14 digits": "BR.<n14>", "10 digits": "BR.<n10>", "glued to an underscore": "contact_<id>.json"}.items()},  # MI7: the last four, still silent
+    "password, a text's end after a break": ("a.py", 'print("<K>:\\n" + given + "\\n")'),  # ES7
+    "password, a text's end after a tab": ("a.py", "f.write('<T>:\\t' + given + ' end')"),
+    "home, a site's folder after an accent": ("a.md", "https<u>site.test/caf%C3%A9/home/menu"),
+    "email, a login with a hard space in a link": ("a.md", "https<u><w>%C2%A0b<at>git.loja.com.br/x.git"),
+    "email, a reserved login with an escaped sign": ("a.md", "https<u><w>%40example.com<at>git.loja.com.br/x.git"),
     "token, a name that starts as one": ("a.py", "<ghs>hazard_statement_codes_table = 1"),  # TN2
     "token, a marker in it": ("a.log", "t <ghs>1_eyJ<a48>EXAMPLE<a48>"),
     **{f"token, {name}": ("a.css", f".<sk>{form} x") for name, form in {  # TN3: words alone after sk-
@@ -298,6 +327,8 @@ def test_these_forms_pass(searched, case):
 
 
 HOSTILE = {  # LM2: a file, then what opens its text, what fills it and what ends it
+    **{f"{name} alone": ("a.txt", "", escape, "\\n") for name, escape in ESCAPES.items()}, "a key after each": ("a.txt", "", '"\\n<K>": ', "\\n"), "values": ("a.txt", "", "\\n<tel> <mail>", "\\n"),
+    "many hits, one escape": ("a.txt", "", "<short>\n", "\\n"), "a letter's bytes": ("a.txt", "", "%C3%AD", "\\n"), "short lines": ("a.txt", "", "a\n\\n\n", ""),
     "an open read": ("a.sh", "", "<T>=${", ""), "an open template": ("a.yaml", "", "<T>:{{", ""), "an open command": ("a.sh", "", "<T>=$(", ""), "a typed key": ("a.py", "", "<T>: a ", ""),
     "an open bracket": ("a.py", "", "<T>: A[b[c ", ""), "spaces after a sign": ("a.py", "<K>=", " ", "x"), "spaces after a sign in a configuration file": ("a.yaml", "<K>:", " ", "\n"), "spaces after a type": ("a.py", "<K>: str", " ", "x"), "statements": ("a.py", "", 'if a and <T>: Ab = "abcdefgh" ', ""), "statements' marks": ("a.py", "", ":" * 99 + '<T>: Ab = "abcdefgh" ', ""), "a key and an escaped quote": ("a.py", "", '<K>=\\"', ""), "an open text": ("a.sh", "", '<T>="$(a "', ""), "a statement": ("a.py", "", "if x <T>: a = b ", ""),
     "a space first": ("a.py", "", '<K>=" x" ', ""), "a type that is a key": ("a.py", "", "<K>: <K> ", ""), "an open accessor": ("a.cs", "", "<K> { get;aaaa", ""), "an escaped quote": ("a.py", '<K>="', '\\"', ""),
@@ -338,6 +369,7 @@ def test_a_line_full_of_keys_is_walked_once():  # counted, with no clock: howeve
 EXCEPTED = {  # a form, the type and the excerpt that a list of v1.0.0's has, and what is left
     "url, a user's default": ("a.yml", "u db<u>${U:-app}:<v><at>db.internal/x", "url_credentials", "-app}:<v>", ["a.yml:1: url_credentials"]),  # UR2: accepted (decision 181)
     "email, a base's login": ("a.yml", "url: postgres<u><link>:<v><at>db.x.com.br/x", "url_credentials", "<v>", ["a.yml:1: email"]),  # EA7: accepted (decision 181)
+    "email, after a written break": ("a.json", '{"text": "as\\n<mail>"}', "email", "n<mail>", []),  # ES6
     "email, with both signs": ("a.sh", "ftp <link><at>ftp.x.com.br", "email", "<link><at>ftp.x.com.br", []),  # EA4
     "password, an escaped quote past its eighth character": ("a.py", '<K> = "<v>\\"<v2>"', "password_assignment", "<v>\\", ["a.py:1: password_assignment"]),  # PA15 (decision 165)
     "url, a password that v1.0.0 read so": ("a.txt", "u db<u>app:{<v>}<at>db.internal/x", "url_credentials", "{<v>}", []),
@@ -363,6 +395,58 @@ def test_a_phone_after_its_country_s_letters_is_one_type(searched):  # MI5: its 
 def test_the_countries_are_iso_3166_s():
     from privacy_kit import personal
     assert (len(personal.COUNTRIES), {"BR", "US", "PT", "AX", "ZW"} <= personal.COUNTRIES, {"XK", "OS", "UK", "EU"} & personal.COUNTRIES) == (249, True, set())
+
+
+@pytest.mark.parametrize("text", ["Bras\\u00edlia", "Bras%C3%ADlia", "Bras\\xedlia"], ids=["JSON's", "a link's", "in two digits"])
+def test_an_escape_that_writes_a_letter_ends_no_word(text):  # ES8: a term of the owner's list as a whole word
+    with Engine([terms.PrivateTerms(terms.parse(b"word:lia\n"))]) as searcher:
+        assert searcher.search(text) == ([], None)
+
+
+def test_an_escape_that_writes_a_space_ends_a_word():  # ES8's other side
+    with Engine([terms.PrivateTerms(terms.parse(b"word:lia\n"))]) as searcher:
+        assert searcher.search("Bras\\x0alia") == ([Hit(8, 11, "private_term")], None)
+
+
+def test_the_second_reading_keeps_the_header_of_a_csv():  # ES10: a CNPJ shaped as a date is one by its column's word alone
+    base = next(text for n in range(10 ** 6) if digits.is_datetime(text := (first := f"2024{n % 12 + 1:02d}{n % 28 + 1:02d}10{n % 60:02d}") + digits.cnpj_digits(first)))
+    with Engine(list(rules.build(True))) as searcher:
+        text = f"cnpj,note\n1,a line between\n\\t{base},x\n"
+        assert [(hit.type, text[hit.start:hit.end] == base) for hit in searcher.search(text, "content", "a.csv")[0]] == [("cnpj_numeric", True)]
+
+
+def fails_on_the_second(text, place, path):
+    if "\\n" not in text:
+        raise ValueError
+    return [Hit(0, 3, "marker")]
+
+
+def slow(text, place, path):
+    time.sleep(0.6)
+    return []
+
+
+def test_a_rule_that_fails_in_the_second_reading_alone_sends_to_review():  # ES11: never a silence, nor half of a finding
+    with Engine([fails_on_the_second]) as searcher:
+        assert searcher.search("one\\ntwo") == (None, "failed")
+
+
+def test_the_limit_is_a_whole_text_s(monkeypatch):  # ES12: each reading within it, and their sum past it
+    monkeypatch.setattr(engine, "TIMEOUT", 1.0)
+    with Engine([slow]) as searcher:
+        assert [searcher.search(text) for text in ("one", "one\\ntwo")] == [([], None), (None, "time")]
+
+
+def test_the_two_readings_are_joined_with_a_map_a_type():  # ES13: counted, with no clock; and a hit of the second that a first one of its type overlaps is out
+    class Text(str):
+        asked = 0
+
+        def __len__(self):
+            Text.asked += 1
+            return super().__len__()
+    first = [Hit(n, n + 1, kind) for n in range(30) for kind in ("a", "b")]
+    found = engine.joined(Text("x" * 40), first, [Hit(29, 31, "a"), Hit(35, 36, "a"), Hit(0, 1, "c")])
+    assert (Text.asked, found) == (2, [*first, Hit(35, 36, "a"), Hit(0, 1, "c")])
 
 
 def test_an_escaped_address_in_the_identities_list_passes(tmp_path, monkeypatch, capsys):  # EA6

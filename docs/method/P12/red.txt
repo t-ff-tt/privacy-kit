@@ -262,3 +262,92 @@ FAILED tests/test_p12_rules.py::test_these_forms_pass[password, two texts' ends 
 FAILED tests/test_p12_rules.py::test_these_forms_pass[password, words as a command's argument] - AssertionError
 FAILED tests/test_p12_rules.py::test_these_forms_pass[password, backticks in a quoted here-document] - AssertionError
 89 failed, 123 passed in 1.18s
+
+## 9. the value after a written escape (ES1 to ES13), on the password's commit
+
+FAILED tests/test_p12_rules.py::test_the_second_reading_keeps_the_header_of_a_csv - AssertionError
+FAILED tests/test_p12_rules.py::test_a_rule_that_fails_in_the_second_reading_alone_sends_to_review - AssertionError
+FAILED tests/test_p12_rules.py::test_the_limit_is_a_whole_text_s - AssertionError
+FAILED tests/test_p12_rules.py::test_an_escape_that_writes_a_space_ends_a_word - AssertionError
+FAILED tests/test_counts.py::test_counts_with_the_kit - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a key after a text that ends in one] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[token, after a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, after a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cnpj, after a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[phone, after a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, after a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[token, after a tab] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, after a tab] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cnpj, after a tab] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[phone, after a tab] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, after a tab] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[token, after a return] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, after a return] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cnpj, after a return] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[phone, after a return] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, after a return] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[token, after a return and a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, after a return and a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cnpj, after a return and a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[phone, after a return and a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, after a return and a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[token, after a vertical tab] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, after a vertical tab] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cnpj, after a vertical tab] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[phone, after a vertical tab] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, after a vertical tab] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[token, after a form feed] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, after a form feed] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cnpj, after a form feed] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[phone, after a form feed] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, after a form feed] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[token, after a character in two digits] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, after a character in two digits] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cnpj, after a character in two digits] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[phone, after a character in two digits] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, after a character in two digits] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[token, after one in four] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, after one in four] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cnpj, after one in four] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[phone, after one in four] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, after one in four] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[token, after a link's space] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, after a link's space] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cnpj, after a link's space] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[phone, after a link's space] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, after a link's space] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[token, after a break in JSON inside JSON] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, after a break in JSON inside JSON] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cnpj, after a break in JSON inside JSON] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[phone, after a break in JSON inside JSON] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, after a break in JSON inside JSON] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, bare, after a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cnpj, bare, after a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[phone, bare, after a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, bare, after a tab] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cnpj, bare, after a tab] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[phone, bare, after a tab] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, bare, after a return and a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cnpj, bare, after a return and a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[phone, bare, after a return and a break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, bare, after a link's space] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cnpj, bare, after a link's space] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[phone, bare, after a link's space] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, after a link's space in a file's name] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, after a break in a message] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, nina after a break, one bar] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, nina after a break, two bars] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, tiago after a break, one bar] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, tiago after a break, two bars] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, fabio after a break, one bar] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, fabio after a break, two bars] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, vera after a break, one bar] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, vera after a break, two bars] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[home, nina after a break, in small letters] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[cpf, after a link's hard space] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a tab before its value] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a tab in JSON inside JSON before its value] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[password, a space in two digits before its value] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, after a written break] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[meta, after a link's quote] - AssertionError
+85 failed, 18 passed in 223.10s (0:03:43)

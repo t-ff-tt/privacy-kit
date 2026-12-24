@@ -7,11 +7,19 @@ Python, started by spawn, so that no thread or lock of the parent's goes with it
 would; it receives the detectors by pickle, so each is a module-level function or an instance of
 a module-level class. Each detector gets the text, its place ("path" or "content") and the file's path, so
 that a rule can tell a name from a content, and a configuration file from code (P4).
+
+A value right after a written escape, a break as JSON and a log write it or a link's `%20`, has the escape's last letter glued to it, which
+no rule's edge lets by. So the lines that hold one are read a second time, each escape in blanks, and the two readings are joined (decisions
+167 and 168). No rule knows of it; the limit is a whole text's, both readings and their joining in it.
 """
+import bisect
 import multiprocessing
 import os
+import re
 import sys
 from typing import Any
+
+from privacy_kit.findings import Hit
 
 TIMEOUT = 2.0  # seconds per search: an estimate, measured by tools/timing.py
 SIZE_LIMIT = 1 << 20  # a file over 1 MiB goes to review, unread
@@ -20,6 +28,60 @@ if not SIZE_LIMIT < SIZE_CEILING:
     raise ImportError("the size limit must stay below 16 MiB (PLAN.md, 2.3)")
 BINARY_WINDOW = 8000  # a NUL in the first 8000 bytes is binary, Git's own rule
 START_LIMIT = 10.0  # seconds for a child to start, apart from any search's time
+ESCAPE = r"[^\n]*?(?:\\[fnrtuvx]|%[0-9A-Fa-f])[^\n]*"  # a line that holds one
+LINES = re.compile(rf"(?m)^{ESCAPE}(?:\n{ESCAPE})*")
+FOLDER = "".join(rf"(?<!(?i:users)\\{{{bars}}}.)" for bars in (1, 2))  # after Users\, the letter is a folder's first one
+BREAKS = tuple((re.compile(rf"\\{{{bars}}}[fnrtv]" + FOLDER), " " * (bars + 1)) for bars in (2, 1))
+LINK, MARK = re.compile(r"%(?:[0-2][0-9A-Fa-f]|[357][B-Fb-f]|3[Aa]|[46]0)"), "\x01"  # what writes no letter; and what stands in its place, since a link goes on past it
+OTHERS = re.compile(r"\\x[0-9A-Fa-f]{2}|\\u[0-9A-Fa-f]{4}|(?:%[89A-Fa-f][0-9A-Fa-f])+")
+
+
+def blanked(m):
+    """An escape in as many blanks as its characters; or itself, when it writes a letter or a digit, since the word goes on in it."""
+    from urllib.parse import unquote  # here, since its import is felt at each start and few texts ask for it
+    said = m.group()
+    written = unquote(said) if said[0] == "%" else chr(int(said[2:], 16))
+    return said if any(map(str.isalnum, written)) else (MARK if said[0] == "%" else " ") * len(said)
+
+
+def second_reading(text):
+    """The lines of a text that hold an escape, after its first line, which may be a CSV's header, each escape in blanks; and where each run of lines
+    starts there and in the text. None, when no line does."""
+    runs = [(m.start(), m.group()) for m in LINES.finditer(text)] if "\\" in text or "%" in text else []
+    if not runs:
+        return None
+    if runs[0][0]:
+        runs.insert(0, (0, text[:text.index("\n")]))
+    part, starts = "\n".join(run for _, run in runs), [0]
+    for _, run in runs[:-1]:
+        starts.append(starts[-1] + len(run) + 1)
+    for pattern, blanks in (*BREAKS, (LINK, MARK * 3)):
+        part = pattern.sub(blanks, part)
+    return OTHERS.sub(blanked, part), starts, [start for start, _ in runs]
+
+
+def joined(text, first, second):
+    """The two readings' hits: every one of the first, with its excerpt, over which an exception is taken; and, of the second, what overlaps none of its
+    type there. One map a type, however many the hits."""
+    maps: dict[str, bytearray] = {}
+    for hit in first:
+        if hit.type not in maps:
+            maps[hit.type] = bytearray(len(text))
+        maps[hit.type][hit.start:hit.end] = b"\1" * (hit.end - hit.start)
+    return first + [hit for hit in second if hit.type not in maps or 1 not in maps[hit.type][hit.start:hit.end]]
+
+
+def read_again(detectors, text, place, path, first):
+    """The first reading's hits, and those that every detector finds in the second alone, when the text holds an escape."""
+    again = second_reading(text)
+    if again is None:
+        return first
+    part, starts, places = again
+    second = []
+    for hit in [hit for detect in detectors for hit in detect(part, place, path)]:
+        run = bisect.bisect_right(starts, hit.start) - 1
+        second.append(Hit(hit.start + places[run] - starts[run], hit.end + places[run] - starts[run], hit.type))
+    return joined(text, first, second)
 
 
 def serve(conn, detectors):
@@ -35,6 +97,7 @@ def serve(conn, detectors):
         text, place, path = conn.recv()
         try:
             hits = [hit for detect in detectors for hit in detect(text, place, path)]
+            hits = read_again(detectors, text, place, path, hits)
         except Exception:
             hits = None  # no message: it might hold the text
         conn.send(hits)

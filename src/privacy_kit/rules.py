@@ -262,7 +262,7 @@ class PasswordAssignment:
         if longer:  # an escaped quote closes nothing
             end = longer.end() - 1
         if not literal(text[start:end]) and not literal(first.group()[:-1]):
-            return None, end + 1
+            return None, start if end - start < MINIMUM else end + 1  # a short one may hide another key, as when a text ends in one
         if not m["kq"] and AFTER_TEXT.match(text, start) and line.opened(quote, m.start()):
             return None, start  # the quote closes the text that says the key
         return (start, end), end + 1

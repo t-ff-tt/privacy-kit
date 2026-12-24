@@ -1,6 +1,6 @@
 # P12's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; section 35 at Meta's id; sections 36 to 38 at the password's rule; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 17:13:13 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; section 35 at Meta's id; sections 36 to 38 at the password's rule; sections 39 and 40 at the value after a written escape; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 17:31:31 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p12.out: P12's opening: the session's checks, with the pinned commit and the freeze file's sha256; STATUS
 
@@ -1124,3 +1124,96 @@ common lines with no secret: 97; v1.0.0 stops 53, the tree 4
   the tree stops: run.sh | ="$(gcloud secrets versions access latest --secret "db-P" --project "my-project")"
 exit 0
 Thu Dec 24 17:13:01 -03 2026
+
+## 39. lines-h-3-p12.out: P12, what the line of the public list on a value right after a written escape says, five values after eight escapes that are read now and after seven that are not, run by the kit of v1.0.0 and by the new engine; docs/not-caught.md, the report
+
+Thu Dec 24 17:31:25 -03 2026
+not-caught, fixed: a key after a text that ends in one: v1.0.0 clean; main password_assignment
+not-caught, fixed: a token after a break: v1.0.0 clean; main token
+not-caught, fixed: a CPF after a break: v1.0.0 clean; main cpf
+not-caught, fixed: a CNPJ after a break: v1.0.0 clean; main cnpj_numeric
+not-caught, fixed: a phone after a break: v1.0.0 clean; main phone
+not-caught, fixed: a home folder after a break: v1.0.0 clean; main home_path
+not-caught, fixed: a token after a tab: v1.0.0 clean; main token
+not-caught, fixed: a CPF after a tab: v1.0.0 clean; main cpf
+not-caught, fixed: a CNPJ after a tab: v1.0.0 clean; main cnpj_numeric
+not-caught, fixed: a phone after a tab: v1.0.0 clean; main phone
+not-caught, fixed: a home folder after a tab: v1.0.0 clean; main home_path
+not-caught, fixed: a token after a return and a break: v1.0.0 clean; main token
+not-caught, fixed: a CPF after a return and a break: v1.0.0 clean; main cpf
+not-caught, fixed: a CNPJ after a return and a break: v1.0.0 clean; main cnpj_numeric
+not-caught, fixed: a phone after a return and a break: v1.0.0 clean; main phone
+not-caught, fixed: a home folder after a return and a break: v1.0.0 clean; main home_path
+not-caught, fixed: a token after a link's space: v1.0.0 clean; main token
+not-caught, fixed: a CPF after a link's space: v1.0.0 clean; main cpf
+not-caught, fixed: a CNPJ after a link's space: v1.0.0 clean; main cnpj_numeric
+not-caught, fixed: a phone after a link's space: v1.0.0 clean; main phone
+not-caught, fixed: a home folder after a link's space: v1.0.0 clean; main home_path
+not-caught, fixed: a token after a vertical tab: v1.0.0 clean; main token
+not-caught, fixed: a CPF after a vertical tab: v1.0.0 clean; main cpf
+not-caught, fixed: a CNPJ after a vertical tab: v1.0.0 clean; main cnpj_numeric
+not-caught, fixed: a phone after a vertical tab: v1.0.0 clean; main phone
+not-caught, fixed: a home folder after a vertical tab: v1.0.0 clean; main home_path
+not-caught, fixed: a token after a form feed: v1.0.0 clean; main token
+not-caught, fixed: a CPF after a form feed: v1.0.0 clean; main cpf
+not-caught, fixed: a CNPJ after a form feed: v1.0.0 clean; main cnpj_numeric
+not-caught, fixed: a phone after a form feed: v1.0.0 clean; main phone
+not-caught, fixed: a home folder after a form feed: v1.0.0 clean; main home_path
+not-caught, fixed: a token after a character in two digits: v1.0.0 clean; main token
+not-caught, fixed: a CPF after a character in two digits: v1.0.0 clean; main cpf
+not-caught, fixed: a CNPJ after a character in two digits: v1.0.0 clean; main cnpj_numeric
+not-caught, fixed: a phone after a character in two digits: v1.0.0 clean; main phone
+not-caught, fixed: a home folder after a character in two digits: v1.0.0 clean; main home_path
+not-caught, fixed: a token after one in four: v1.0.0 clean; main token
+not-caught, fixed: a CPF after one in four: v1.0.0 clean; main cpf
+not-caught, fixed: a CNPJ after one in four: v1.0.0 clean; main cnpj_numeric
+not-caught, fixed: a phone after one in four: v1.0.0 clean; main phone
+not-caught, fixed: a home folder after one in four: v1.0.0 clean; main home_path
+not-caught: a token after an octal: v1.0.0 clean; main clean
+not-caught: a CPF after an octal: v1.0.0 clean; main clean
+not-caught: a CNPJ after an octal: v1.0.0 clean; main clean
+not-caught: a phone after an octal: v1.0.0 clean; main clean
+not-caught: a home folder after an octal: v1.0.0 clean; main clean
+not-caught: a token after a \b: v1.0.0 clean; main clean
+not-caught: a CPF after a \b: v1.0.0 clean; main clean
+not-caught: a CNPJ after a \b: v1.0.0 clean; main clean
+not-caught: a phone after a \b: v1.0.0 clean; main clean
+not-caught: a home folder after a \b: v1.0.0 clean; main clean
+not-caught: a token after a \U and 8 digits: v1.0.0 clean; main clean
+not-caught: a CPF after a \U and 8 digits: v1.0.0 clean; main clean
+not-caught: a CNPJ after a \U and 8 digits: v1.0.0 clean; main clean
+not-caught: a phone after a \U and 8 digits: v1.0.0 clean; main clean
+not-caught: a home folder after a \U and 8 digits: v1.0.0 clean; main clean
+not-caught: a token after a link's escape written twice: v1.0.0 clean; main clean
+not-caught: a CPF after a link's escape written twice: v1.0.0 clean; main clean
+not-caught: a CNPJ after a link's escape written twice: v1.0.0 clean; main clean
+not-caught: a phone after a link's escape written twice: v1.0.0 clean; main clean
+not-caught: a home folder after a link's escape written twice: v1.0.0 clean; main clean
+not-caught: a token after quoted-printable's space: v1.0.0 clean; main clean
+not-caught: a CPF after quoted-printable's space: v1.0.0 clean; main clean
+not-caught: a CNPJ after quoted-printable's space: v1.0.0 clean; main clean
+not-caught: a phone after quoted-printable's space: v1.0.0 clean; main clean
+not-caught: a home folder after quoted-printable's space: v1.0.0 clean; main clean
+not-caught: a token after PowerShell's break: v1.0.0 clean; main clean
+not-caught: a CPF after PowerShell's break: v1.0.0 clean; main clean
+not-caught: a CNPJ after PowerShell's break: v1.0.0 clean; main clean
+not-caught: a phone after PowerShell's break: v1.0.0 clean; main clean
+not-caught: a home folder after PowerShell's break: v1.0.0 clean; main clean
+not-caught: a token after a colour code: v1.0.0 clean; main clean
+not-caught: a CPF after a colour code: v1.0.0 clean; main clean
+not-caught: a CNPJ after a colour code: v1.0.0 clean; main clean
+not-caught: a phone after a colour code: v1.0.0 clean; main clean
+not-caught: a home folder after a colour code: v1.0.0 clean; main clean
+claims not as written: 0
+exit 0
+Thu Dec 24 17:31:30 -03 2026
+
+## 40. cross-escape-3-p12.out: P12, 29,172 texts with a written escape before a value, each beside the same text with a space in the escape's place: the new engine finds what the rules of before find with the space, no less and no more, and every finding of before stands; the report
+
+Thu Dec 24 17:31:25 -03 2026
+after a written escape: 29172 texts, 22 values, 17 escapes; with a finding on the rules of before 7956, with a space in the escape's place 22542, on the new engine 22542
+a finding of before that is not there, or has another excerpt: 0 texts, 0 kinds
+found with a space, and not with the escape: 0 texts, 0 kinds
+found with neither, and found now: 0 texts, 0 kinds
+exit 0
+Thu Dec 24 17:31:31 -03 2026

@@ -70,6 +70,7 @@
 | context word | a word near bare digits, such as "cpf" or "tel", that the gate requires only if the alarm limit is passed ([PLAN.md](PLAN.md), 2.2) | keyword |
 | branch | one of the two versions of the rules of bare digits, without the context word and with it; P5 picks the one that holds, by the alarm count on the public corpus, and the choice freezes before P9 | variant, mode (the gate's modes are something else) |
 | near miss | a case one detail from a rule's edge, on either side, with its expected result: an address at example.com.br, which blocks, next to one at example.com, which passes | edge case (the method's axis is wider) |
+| second reading | the lines of a text that hold a written escape, as `\n` in JSON or `%20` in a link, read again by every rule with each escape in blanks; its hits are joined to the first reading's, which all stand ([PLAN.md](PLAN.md), 2.2; decisions 167 and 168) | second pass, unescaping |
 | review | the gate's third outcome, besides blocking and passing: a file it could not read in time, too big, binary or unreadable (and, until P2, one whose bytes are not valid UTF-8); it blocks, with the exit code 3, and a finding wins over it | skipped, undetermined |
 | trap file | a file built to stall the search; it has to end in review within 5 s | ReDoS file |
 | baseline scanner | gitleaks, the open-source secret scanner the kit is measured against, on the same sets | competitor |

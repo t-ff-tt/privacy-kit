@@ -30,8 +30,9 @@ EMAIL = re.compile(r"(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@" + DOMAIN)
 SIGN = r"(?:%40|\\{1,2}u0040|&#64;)"  # an at sign written with an escape: a link's, JSON's, once or twice, or HTML's (decision 166)
 ESCAPED = re.compile(r"(?:(?<=\\)(?:[abfnrtv]|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4})|(?<=%)(?!2[Bb])[0-9A-Fa-f]{2}|(?<![A-Za-z0-9._%+\\-]))"  # it starts where an escape ends
                      r"(?P<user>(?:[A-Za-z0-9._+-]|%2[Bb])+)" + SIGN + DOMAIN)
-URL_USER = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://(?:(?:[\w.%+$-]|\\{1,2}u0040)*|[^\s/?#@\"'`<>:]*:[^\s/?#@\"'`<>]*)@")  # the @ of a user, one name with
-#   no password, its own sign written as JSON writes it or not, before the authority ends: a site, then a comma, is no user
+URL_USER = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://(?:(?:[\w.%+$\x01-]|\\{1,2}u0040)*|[^\s/?#@\"'`<>:]*:[^\s/?#@\"'`<>]*)@")  # the @ of a user, one name with
+#   no password, its own sign written as JSON writes it or not, before the authority ends: a site, then a comma, is no user; \x01 is a link's escape in
+#   the engine's second reading
 RETINA = re.compile(r"(?i)[0-9]+(?:\.[0-9]+)?x(?:\.(?:android|ios|macos|native|web|windows))?\.(?:avif|bmp|gif|ico|jpe?g|png|svg|webp)")  # an image's density
 RESERVED_NAMES, RESERVED_TOPS = ("example.com", "example.net", "example.org"), ("test", "example", "invalid", "localhost")
 SSH_PATH, SSH_LINK = re.compile(r":\S"), re.compile(r"(?::|%3[Aa])\S")  # the second, after an escaped sign

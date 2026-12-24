@@ -47,3 +47,7 @@ By the rehearsal, on its copies; this step runs its own grammar again on its own
 ## What blocks more, and undoes an exception of today
 
 Not a loss, but the release's note has to say it: P12's report lists the three under "For the release's note", which P14's note copies (decision 176). An exception recorded under v1.0.0 stops being enough in three cases: a password with an escaped quote past its eighth character, whose excerpt is now whole (PA15; accepted, decision 165); a URL whose user has a default, whose excerpt is now the password alone (UR2); and a URL whose user is an address written with `%40`, which gains the type `email` (EA7).
+
+*Class 13 is read to its letter, from this step's own grammar, widened when a mutant that lived showed what it had not written:* a literal with a key's name right before it goes on blocked inside a command, whether a sign joins the two, as in JSON, in a header or in an object of Terraform's, or the name is the argument before it, unless the literal reads as a file's name, since `-field=<K> "app/db"` is class 2's own form.
+
+*A fourth, accepted by the owner before the password's commit (decision 165, its note):* a line whose `if` asks for a key and whose body gives another key a command with a third key's own literal in it, `if <K>: <K> = "$(PG<K>="<words>" ...)"`. It goes on blocked, by another excerpt; this step's own grammar found it, 102 of its 806,400 texts ([P12's outputs](notes-outputs.txt), 37).
