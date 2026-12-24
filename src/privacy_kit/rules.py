@@ -17,6 +17,7 @@ BODY = re.compile(r"(?:[A-Za-z0-9+/=\s]|\\[nr])*")  # a key's body: base64, line
 EDGE = r"(?<![A-Za-z0-9_-])"  # no letter, digit, _ or - right before a token's prefix
 TOKENS = tuple(re.compile(EDGE + pattern) for pattern in (  # each vendor's prefix, in its case, and the body's rule
     r"(gh[pousr]_)([A-Za-z0-9]{20,})",  # GitHub
+    r"(ghs_)([A-Za-z0-9]+_eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+)",  # GitHub's stateless: the app's id and a JWT, to its signature
     r"(github_pat_)([A-Za-z0-9_]{20,})",  # GitHub, fine-grained
     r"(sk-)([A-Za-z0-9_-]{20,})",  # Anthropic's sk-ant-, OpenAI's sk-proj- and the plain sk-
     r"(AKIA|ASIA)([A-Z0-9]{16})(?![A-Za-z0-9])",  # AWS
@@ -25,10 +26,13 @@ TOKENS = tuple(re.compile(EDGE + pattern) for pattern in (  # each vendor's pref
     r"(pat-[a-z]{2}[0-9]-)([0-9a-f-]{30,})",  # HubSpot
 ))
 TOKEN_MARKER = re.compile(r"(?i:example)|(.)\1{7}")  # a documentation marker, anywhere in the body
+WORD = re.compile(r"(?:[A-Z]?[a-z]+|[A-Z]+)?[0-9]{0,4}")  # between the - and the _ of a name that starts with sk-: letters in one case and a short number
+DRAWN = re.compile(r"(?<![A-Za-z0-9])(?=[A-Za-z0-9]{8})(?>[A-Z]*[a-z]+|[A-Z]+|[0-9]+){4}")  # 8 letters and digits or more, whose case or kind changes 3 times
 KEYS = ("senha", "password", "passwd", "pwd", "token", "secret", "api_key", "apikey", "client_secret", "aws_secret_access_key",
         "secret_key")
 SEPARATOR = "[-_.]?"  # between a compound key's words: `_`, `-`, `.` or nothing, once (decision 83)
-ASSIGNMENT = re.compile(r"(?<![\w.-])(?P<symbol>(?<=:))?(?P<kq>[\"']?)[\w.-]*?(?i:" + "|".join(key.replace("_", SEPARATOR) for key in KEYS) + r")(?P=kq)(?P<quoted_key>(?<=[\"']))?"
+KEY = "|".join(key.replace("_", SEPARATOR) for key in KEYS)
+ASSIGNMENT = re.compile(r"(?<![\w.-])(?P<symbol>(?<=:))?(?P<kq>[\"']?)[\w.-]*?(?i:" + KEY + r")(?P=kq)(?P<quoted_key>(?<=[\"']))?"
                         r"(?(quoted_key)\]?)"  # a key between quotes, then a ] right after it: an assignment by index (decision 64)
                         r"[ \t]*(?::=|[:=](?![=>])|(?(quoted_key)=>|(?(symbol)=>|(?!))))[ \t]*"  # => only after a quoted key or a symbol (decision 60)
                         r"(?:(?P<vq>[\"'])(?P<quoted>(?:(?!(?P=vq))[^\n])*)(?P=vq)|(?P<bare>[^\s\"']+))")
@@ -37,7 +41,18 @@ PASSES = re.compile(r"\$(?:[A-Za-z_]\w*|\{[^}\n]*\}|\{\{[^}\n]*\}\})|\$\([^)\n]*
                     r"|(?i:your[-_. ](?:[A-Za-z0-9]+[-_. ])*?(?:password|token|key|secret)(?:[-_. ]here)?)")  # words with no separator in them: one split
 CONFIGURATION = (".ini", ".yaml", ".yml", ".toml", ".properties", ".conf")
 SHELL = (".sh", ".bash", ".zsh")
-URL = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://[^\s:/?#@\"'`]*:(?P<password>[^\s/?#\"'`]+)@(?=[A-Za-z0-9\[])")  # P8: the password to its authority's last @ (P5's R-06)
+BRACED = r"\$\{[^\s{}/?#@\"'`]*\}"  # in a URL's user, a ${ } is read whole: the : of a default inside it opens no password
+VALUE = r"[^\s/?#\"'`]+"  # P8: a password goes to its authority's last @ (P5's R-06)
+HOST = r"[A-Za-z0-9\[]"  # a host that is written
+OPEN = (r"[_{<]|[$%][\w({]|#\{|\\\(|[/:?]"  # one that is not: a field, a variable, a command or a placeholder; or none, as a socket's
+        r"|[\"'`][ \t]*(?:\+|\.(?=[\s$\w(]|$)|\$[\w({])")  # or a text joined after the URL's own
+URL = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://(?P<user>(?:" + BRACED + r"|[^\s:/?#@\"'`])*+)"
+                 r"(?::(?P<password>" + VALUE + r")@(?!sha(?:256|512):[0-9a-f]{32})(?=" + HOST + ")"  # an image's digest is no host
+                 "|:(?P<open>" + VALUE + ")@(?=" + OPEN + ")|@(?=" + HOST + "))")
+FIELDS = re.compile(r"(?:[#%]?\{\$?[\w.]*(?:->\w+|\([^()\n]*\)|\[[^\[\]\n]*\])*\}|%(?:\(\w+\)|[0-9]+\$)?[a-z]|\\\([\w.]+\)|\$\w+(?:->\w+)+)+")  # but PASSES's own
+CLOSED = re.compile(r"\{[^{}\n]*\}|\([^()\n]*\)|\[[^\[\]\n]*\]|\$\w+|%(?:[0-9]+\$)?[a-z]")
+DEFAULT = re.compile(r"\$\{\w+:?[-=]([^{}\n]*)\}")
+NAMED = re.compile(r"(?i:[\w.-]*(?:pass|" + KEY + "))")  # a key's name, where a value would stand
 ENV_FILE = re.compile(r"(?i)\.env(?:\..+)?")
 ENV_EXAMPLE = re.compile(r"(?i)\.env\.(?:example|sample|template)")
 MINIMUM = 8  # a password's literal value, in characters
@@ -88,7 +103,8 @@ class Token:
 
     def __call__(self, text, place, path):
         return [Hit(m.start(), m.end(), self.type) for pattern in TOKENS for m in pattern.finditer(text)
-                if TOKEN_MARKER.search(m.group(2)) is None]
+                if TOKEN_MARKER.search(m.group(2)) is None
+                and not (m.group(1) == "sk-" and all(map(WORD.fullmatch, re.split("[-_]+", m.group(2)))))]  # words alone are a name's, never a key's
 
 
 class PasswordAssignment:
@@ -108,8 +124,24 @@ class UrlCredentials:
     type = "url_credentials"
 
     def __call__(self, text, place, path):
-        return [Hit(m.start("password"), m.end("password"), self.type) for m in URL.finditer(text)
-                if PASSES.fullmatch(m.group("password")) is None]
+        return [Hit(at, m.end() - 1, self.type) for m in URL.finditer(text) if (at := self.begins(m)) is not None]
+
+    def begins(self, m):
+        """Where a URL's secret begins, or None. Its password's, unless the whole of it is a read, a marker or fields alone, or, with no host written
+        after it, a key's name or nothing outside its braces. A default inside a ${ } counts when it is drawn; and, before a written host and in a URL
+        whose user has a default too, when it is a literal that is neither a key's name nor written twice there, since v1.0.0 stops it there."""
+        user, loose = m["user"], m["open"] is not None
+        password = m["open"] if loose else m["password"]  # None in a URL with a user alone
+        defaults, others = DEFAULT.findall(password or ""), DEFAULT.findall(user)
+
+        def counts(value):
+            return DRAWN.search(value) or not loose and ":" in user and literal(value) and not NAMED.fullmatch(value) and [user, *defaults, *others].count(value) == 1
+        if password is not None:
+            fields = FIELDS.fullmatch(password) or loose and re.search(r"\w", CLOSED.sub("", password)) is None
+            passes = PASSES.fullmatch(password) or fields and not DRAWN.search(password) or loose and NAMED.fullmatch(password)
+            if not passes or any(map(counts, defaults)):
+                return m.end() - 1 - len(password)
+        return m.start("user") + user.index(":") + 1 if ":" in user and any(map(counts, others)) else None
 
 
 class EnvFile:

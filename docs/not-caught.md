@@ -1,6 +1,6 @@
 # What the kit does not catch
 
-*The one list of what the kit does not catch (decisions 18 and 154; PLAN.md, 6). The README shows five of its items, the shapes decision 155 puts at its top and the list's count, which `tools/readme.py` reads here. Each item is one line, with its source in the repository; a step that finds one more adds it here, and a step that fixes one takes it out. Each form of decisions 155, 157 and 158 was proved on v1.0.0 ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 9, 13, 17, 18, 21 and 37). In a source, P7 or AF2 is a step of the work, and R-04, IX10 or PM2 a finding or a test of one ([how it was made](how-it-was-made.md)).*
+*The one list of what the kit does not catch (decisions 18 and 154; PLAN.md, 6). The README shows five of its items, the shapes decision 155 puts at its top and the list's count, which `tools/readme.py` reads here. Each item is one line, with its source in the repository; a step that finds one more adds it here, and one that a step fixes moves to the last section, where it stays until the next version's tag (decision 181). Each form of decisions 155, 157 and 158 was proved on v1.0.0 ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 9, 13, 17, 18, 21 and 37). In a source, P7 or AF2 is a step of the work, and R-04, IX10 or PM2 a finding or a test of one ([how it was made](how-it-was-made.md)).*
 
 ## Passwords
 
@@ -21,8 +21,10 @@
 ## Tokens, numbers, addresses and names
 
 - Tokens outside the six vendors' formats of docs/PLAN.md, 2.2, and a token whose body is shorter than the kit's rule.
-- GitHub's newest installation token, the stateless form it began to roll out on April 27, 2026: `ghs_`, the app's id, `_` and a JWT ([GitHub's token formats](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github#githubs-token-formats), read on 2026-12-23; decision 155).
-- A URL with credentials whose host is a field, a variable or empty, as `@{host}`, `@${DB_HOST}` or a socket's `@/`: the kit asks for a letter, a digit or `[` right after the `@` (decision 157).
+- A URL with credentials cut right after its `@`, whose host comes another way than by a `+`, a `.` or a shell's `$`, as the next argument of a call: `concat("...@", host)` ([method/P12/notes-outputs.txt](method/P12/notes-outputs.txt), 31).
+- A URL's password after a user that is a field with a space in it, or Ruby's `#{}`, when the host has no period in it, as `{{ user }}:<password>` before `@db:5432`; with a period, what stands around the `@` stops as an e-mail address ([method/P12/notes-outputs.txt](method/P12/notes-outputs.txt), 31).
+- From v1.1.0, a token that starts with `sk-` and reads as words: letters in one case and numbers of up to four digits, joined by `-` or `_`. The rule takes it for a name, as a CSS class's. Of 1,000,000 keys drawn in each of nine common shapes, at most 1 passed so ([method/P12/notes-outputs.txt](method/P12/notes-outputs.txt), 30; decision 167).
+- From v1.1.0, a URL's password that is one word, or words joined by `_` or `.`, between the braces of a field, as `admin:{<word>_<word>}` before the `@`: a field with that name is written the same way (decision 181).
 - A token, a CPF, a CNPJ, a phone number or a home folder's path right after a written escape, `\n`, `\t`, `\r\n` or `%20`, as in JSON, a log or a link: the escape's last character counts as glued to the value. An e-mail address, a URL with credentials, a password assignment and a private key right after a written `\n` do block (decision 155).
 - An e-mail address right after a web address with no slash after its host and a comma, a semicolon or a vertical bar, as in a CSV whose site column comes before the e-mail's (decision 155).
 - An e-mail address whose sign is written with an escape, as `%40` in a link or `\u0040` in JSON ([method/P11/notes-outputs.txt](method/P11/notes-outputs.txt), 41; decision 166).
@@ -71,3 +73,10 @@
 - In how the kit is tested: a test changed only through a helper, a fixture or `tests/repos.py` is not found by the check of the tests with no red; the whole list of mutants covers it when a mutant names it (decision 78).
 
 The blocking tests exercise each rule on its own cases, through `kit scan`, and the blocking at the commit and at the push with some of the types; the barrier stands at those two moments, and no guarantee is universal: what the hooks never see, or a datum no rule matches and that is not on your terms list, passes. The kit carries no guard for an agent's tool. This page is the list's one place.
+
+## Fixed on `main`, still true of v1.0.0
+
+*The README installs v1.0.0 until v1.1.0's tag, and these lines are true of it; the code on `main` stops each. They leave this page at that tag (decision 181). `main` stops too, with no line above that says so, a URL's password written as the drawn default of a shell's variable, `${<NAME>:-<literal>}`.*
+
+- GitHub's newest installation token, the stateless form it began to roll out on April 27, 2026: `ghs_`, the app's id, `_` and a JWT ([GitHub's token formats](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/about-authentication-to-github#githubs-token-formats), read on 2026-12-23; decision 155).
+- A URL with credentials whose host is a field, a variable or empty, as `@{host}`, `@${DB_HOST}` or a socket's `@/`: the kit asks for a letter, a digit or `[` right after the `@` (decision 157).

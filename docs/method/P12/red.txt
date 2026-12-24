@@ -37,3 +37,58 @@ FAILED tests/test_timing.py::test_a_co_author_stands_in_every_message_of_the_sec
 FAILED tests/test_timing.py::test_timing_times_a_hook_by_its_python - AssertionError
 FAILED tests/test_p10b_pages.py::test_the_numbers_read_from_a_step_s_outputs - AssertionError
 6 failed, 5 passed in 30.00s
+
+## 5. the URL's and the tokens' rules (UR1 to UR6, PA17's and PA19's URLs, TN1 to TN5), on the times' commit
+
+FAILED tests/test_p12_rules.py::test_what_an_exception_of_before_still_lifts[url, a user's default] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, f-string] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, format] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, jinja] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, braced] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, default] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, shell] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, command] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, actions] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, printf] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, named printf] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, ruby] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, swift] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, placeholder] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, sed] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, socket] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, port alone] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, query alone] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, joined by +] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, joined by .] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, joined in a shell] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, a user's default] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, a drawn default] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, a default in words] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, in prose] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[url, a drawn default after a written user] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[token, the app's id in digits] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[token, letters in the app's id] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_block[token, the app's in JSON] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, fields: f-string] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, fields: a call] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, fields: format] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, fields: printf] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, fields: a name in camel case] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, fields: java] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, fields: swift] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, fields: two fields] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, fields: compose] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, fields: compose, a key's name] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, fields: a user's default alone] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, fields: compose, the same words twice] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, fields: php] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, fields: php, no braces] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, an image's digest] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[url, a word in a field's braces] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[token, a loader's class] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[token, a library's class] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[token, a short number] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[token, a capital first] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[token, an SSH key's type] - AssertionError
+FAILED tests/test_p12_rules.py::test_these_forms_pass[token, a placeholder] - AssertionError
+51 failed, 35 passed in 0.45s

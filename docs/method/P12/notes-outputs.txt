@@ -1,6 +1,6 @@
 # P12's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 15:49:56 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 15:52:22 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p12.out: P12's opening: the session's checks, with the pinned commit and the freeze file's sha256; STATUS
 
@@ -927,3 +927,63 @@ round 7: the whole commit 0.639 s, exit 0; then the pre-commit hook alone 0.139 
 quiet from its start to its end: 2 readings, 0 with another session's run; the load before 3.20; attempt 1
 exit 0
 Thu Dec 24 15:36:03 -03 2026
+
+## 30. sk-price-p12.out: P12, the price of the rule that takes words after sk- for a name (decision 167): 1,000,000 drawn keys in each of nine shapes, how many it lets pass; docs/not-caught.md, the report
+
+Thu Dec 24 15:51:26 -03 2026
+20 letters and digits: 1 of 1,000,000 pass as a name
+24 letters and digits: 0 of 1,000,000 pass as a name
+22 of a URL's alphabet: 0 of 1,000,000 pass as a name
+a UUID: 0 of 1,000,000 pass as a name
+48 letters and digits: 0 of 1,000,000 pass as a name
+43 of a URL's alphabet: 0 of 1,000,000 pass as a name
+32 hexadecimals: 1 of 1,000,000 pass as a name
+a word and a UUID: 0 of 1,000,000 pass as a name
+a word and 64 hexadecimals: 0 of 1,000,000 pass as a name
+exit 0
+Thu Dec 24 15:51:48 -03 2026
+
+## 31. lines-e-p12.out: P12, what each line of the two public lists that the URL's and the tokens' rules change says, run by the kit of v1.0.0 and by the new rules; docs/not-caught.md, docs/false-alarms.md, the report
+
+Thu Dec 24 15:51:26 -03 2026
+not-caught: GitHub's stateless token: v1.0.0 clean; main token
+not-caught: a host that is a field: v1.0.0 clean; main url_credentials
+not-caught: a host that is a variable: v1.0.0 clean; main url_credentials
+not-caught: a socket's empty host: v1.0.0 clean; main url_credentials
+not-caught: a drawn default as the password: v1.0.0 clean; main url_credentials
+not-caught: a host given as the next argument: v1.0.0 clean; main clean
+not-caught: a user that is a field with a space, no period in the host: v1.0.0 clean; main clean
+not-caught: the same, with a period: v1.0.0 email; main email
+not-caught: Ruby's user, no period in the host: v1.0.0 clean; main clean
+not-caught: sk- and words, from v1.1.0: v1.0.0 token; main clean
+not-caught: a word in a field's braces, from v1.1.0: v1.0.0 url_credentials; main clean
+not-caught: words joined by _ there, from v1.1.0: v1.0.0 url_credentials; main clean
+false-alarms: a field's name with a hyphen: v1.0.0 url_credentials; main url_credentials; with the way out, v1.0.0 clean, main clean
+false-alarms: a field with a conversion: v1.0.0 url_credentials; main url_credentials; with the way out, v1.0.0 clean, main clean
+false-alarms: sk- and camel case: v1.0.0 token; main token; with the way out, v1.0.0 clean, main clean
+false-alarms, fixed: a URL built from fields: v1.0.0 url_credentials; main clean; with the way out, v1.0.0 clean, main clean
+false-alarms, fixed: the same with %s: v1.0.0 url_credentials; main clean; with the way out, v1.0.0 clean, main clean
+false-alarms, fixed: a class that starts with sk-: v1.0.0 token; main clean; with the way out, v1.0.0 clean, main clean
+false-alarms, fixed: an image's digest: v1.0.0 url_credentials; main clean; with the way out, v1.0.0 clean, main clean
+claims not as written: 0
+exit 0
+Thu Dec 24 15:51:30 -03 2026
+
+## 32. cross-url-2-p12.out: P12, this step's own grammar of URLs, crossed by v1.0.0's rule and by the new one, by form: what stops being blocked is all in the classes that the owner accepted; the report
+
+Thu Dec 24 15:51:59 -03 2026
+url: 63360 texts; the old side stops 8168, the new 15517
+stopped by the old side alone, in the list's classes: class 14, a word, or words joined by _, in a field's braces: 210; class 7, a password that is fields alone: 1170; class 8, compose's defaults: 370; class 9, an image's digest: 1183
+stopped by the old side alone, outside them: 0 texts, 0 kinds
+stopped by the new side alone: 10255 texts, 535 kinds
+   7272  [27 firsts:   $(whoami)  $U  $this->u  ${CRED:-app:<v>}  ${T:-<v>}x ...]  WITH  <v> | url_credentials  <words> | url_credentials  <word> | url_credentials  <short> | url_credentials  {<v>} | url_credentials  ${P:-<v>} | url_credentials  ${P:-${Q:-<v>}} | url_credentials  {x}<words> | url_credentials  <words>{x} | url_credentials  ${A}<v> | url_credentials  <v>,<v2> | url_credentials  %40<v> | url_credentials  p%40<v> | url_credentials  {pass:<v>} | url_credentials
+   2964  [4 firsts: ${CRED:-app:<v>}  ${T:-<v>}x  ${U:-<v>}  {user:>9}]  WITH  TOKEN | url_credentials  password | url_credentials  SEU_TOKEN | url_credentials  senha | url_credentials  changeme | url_credentials  {p} | url_credentials  {<words>} | url_credentials  {<under>} | url_credentials  {<word>} | url_credentials  {} | url_credentials  {0} | url_credentials  {{p}} | url_credentials  ${P} | url_credentials  $P | url_credentials  ${P:-app} | url_credentials  ${P:-<words>} | url_credentials  ${P:-password} | url_credentials  ${P:-postgres} | url_credentials  ${P:-<word>} | url_credentials  %s | url_credentials  %(p)s | url_credentials  %1$s | url_credentials  \(p) | url_credentials  {salt}{p} | url_credentials  ${A}${B} | url_credentials  <password> | url_credentials  xxxxxxxx | url_credentials  $(pass<v>) | url_credentials  {quote(p)} | url_credentials  {c[p]} | url_credentials  {$p
+     19  [1 firsts: {user:>9}]  WITH  None | url_credentials
+stopped by both, one type more by the new: 0 texts, 0 kinds
+stopped by both, another excerpt: 1393 texts, 249 kinds
+   1040  [8 firsts: ${CRED:-app:<v>}  ${T:-<v>}x  ${U:-<v>}  ${U:-<words>}  ${U:-app}  ${U:-postgres}  ${U:-token}  ${U:=app}]  WITH  <v>  <words>  <word>  <short>  TOKEN  password  SEU_TOKEN  senha  {<v>}  {<words>}  ${P:-<v>}  ${P:-<word>}  ${P:-${Q:-<v>}}  {x}<words>  <words>{x}  ${A}${B}  ${A}<v>  <v>,<v2>  %40<v>  p%40<v>  {p!s}  {p:>9}  {db-password}  {pass:<v>}  (.*)  [^@]+
+    283  [27 firsts:   $(whoami)  $U  $this->u  ${CRED:-app:<v>}  ${T:-<v>}x ...]  WITH  <v>@<v2>
+     35  [7 firsts: ${CRED:-app:<v>}  ${T:-<v>}x  ${U:-<v>}  ${U:-app}  ${U:-postgres}  ${U:-token}  ${U:=app}]  WITH  ${P:-<words>}
+     35  [7 firsts: ${CRED:-app:<v>}  ${T:-<v>}x  ${U:-<v>}  ${U:-<words>}  ${U:-app}  ${U:-token}  ${U:=app}]  WITH  ${P:-postgres}
+exit 0
+Thu Dec 24 15:52:02 -03 2026
