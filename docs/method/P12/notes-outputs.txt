@@ -1,6 +1,6 @@
 # P12's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; section 35 at Meta's id; sections 36 to 38 at the password's rule; sections 39 and 40 at the value after a written escape; section 41 at the tokens' prefixes, for the history's time; sections 42 to 48 at the step's report, the measures on the landed code; section 49 at the triage of the step's two reviews; sections 50 to 57 at the commit that mends what the reviews found; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 19:55:34 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-24, sections 1 to 26 at P12's expectation, with the opening's checks, the small push's own, and what the expectation cites of this repository, of v1.0.0 and of the public lots; sections 27 to 29 at the trailers' shortcut and the new measures, the times of v1.0.0 before any rule changes; sections 30 to 32 at the rules of the URL and of the tokens; sections 33 and 34 at the e-mail's; section 35 at Meta's id; sections 36 to 38 at the password's rule; sections 39 and 40 at the value after a written escape; section 41 at the tokens' prefixes, for the history's time; sections 42 to 48 at the step's report, the measures on the landed code; section 49 at the triage of the step's two reviews; sections 50 to 57 at the commit that mends what the reviews found; sections 58 to 62 at the new pin; these keep their numbers. The clock at this bring, by bring.py's `date`: Thu Dec 24 20:17:47 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p12.out: P12's opening: the session's checks, with the pinned commit and the freeze file's sha256; STATUS
 
@@ -1803,3 +1803,184 @@ to review 0; past 1.5 s 0; the least 0.22 s, the middle 0.48 s, the most 0.96 s;
 quiet from its start to its end: 6 readings, 0 with another session's run; the load before 2.48; attempt 1
 exit 0
 Thu Dec 24 19:46:08 -03 2026
+
+## 58. pin-wheel-704b0cd.out: P12's close: the wheel of the pin before, kept (decision 48); the report
+
+Thu Dec 24 20:13:21 -03 2026
+pin: wheel of 704b0cde0f81f7b146daeb4f14294aecd20063fd built: privacy_kit-1.0.0-py3-none-any.whl; sha256 5f1a3d0682a219483f7e00119ff3b02fc10a39f9bbe71fce96d7e87102d92a09 (recorded beside it); the venv untouched
+wheel exit 0
+Thu Dec 24 20:13:22 -03 2026
+
+## 59. pin-close-p12.out: P12's close: the new pin, its commit beside the venv; the report
+
+Thu Dec 24 20:13:22 -03 2026
+before: 704b0cde0f81f7b146daeb4f14294aecd20063fd
+pin: kit 1.1.0.dev0; pinned commit: f29a06d460aca980353cb1f9d8c549ad374f4947
+pin exit 0
+the commit recorded beside the venv: f29a06d460aca980353cb1f9d8c549ad374f4947
+
+## 60. timing-pin-p12.out: P12's close: the times of tools/timing.py through the pinned Python; the report
+
+Thu Dec 24 20:13:23 -03 2026
+the kit: sha256 cecce171f51af0c4291ef65b7b2127d958625b1162a25cc022e93a0cc73d260c (src/privacy_kit/, the runner and the reader)
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path, meta_user_id), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.638 s, exit 0; limit 1 s: within
+a commit of 1000 files: 7.967 s, exit 0; limit 10 s: within
+the trap: 2.189 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 583; limit 1048576 bytes: within
+the slowest search: 0.296 s, in this process; limit 2 s: within
+a dense file: 0.669 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 42.160 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 52.441 s, exit 0; limit 60 s: within
+the installed hook: 0.591 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.702 s, exit 0; limit 1 s: within
+timing: 10 measures; within their limits: 10
+timing exit 0
+Thu Dec 24 20:15:23 -03 2026
+
+## 61. proof-close-p12.out: P12's close: the proof through the pinned kit's own hooks, in a throwaway clone; the report
+
+Thu Dec 24 20:15:23 -03 2026
+the clone at f29a06d460ac; the pinned commit f29a06d460ac; the same; the Python: the pinned one
+the remote seeded with the clone's history, before any hook: exit 0
+kit install exit 0; kit status exit 0: kit: the 3 hooks are active
+the categories, by their whole names: leak_check.sh's 10 in a content and the message and 1 in a file's name; this script's 10, and the file's name: the same
+
+## a clean push: exit 0; as expected
+   kit: clean: 1 commit, 1 file, 0 tags, 1 name
+
+## absolute home paths, in a content: exit 1; as expected
+   10590f838620 proof-content-0.txt:2: home_path
+   kit: blocked: 1 finding
+
+## absolute home paths, in the message: exit 1; as expected
+   7bcf6e22324a message:3: home_path
+   kit: blocked: 1 finding
+
+## private key blocks, in a content: exit 1; as expected
+   4b4b3e136858 proof-content-1.txt:2: private_key
+   kit: blocked: 1 finding
+
+## private key blocks, in the message: exit 1; as expected
+   1ba9052229b4 message:3: private_key
+   kit: blocked: 1 finding
+
+## token formats, in a content: exit 1; as expected
+   73bb2a033004 proof-content-2.txt:2: token
+   kit: blocked: 1 finding
+
+## token formats, in the message: exit 1; as expected
+   2586c7d83735 message:3: token
+   kit: blocked: 1 finding
+
+## assignments with a value, in a content: exit 1; as expected
+   2e3a62a01b63 proof-content-4.yaml:2: password_assignment
+   kit: blocked: 1 finding
+
+## assignments with a value, in the message: exit 1; as expected
+   497aab81c335 message:3: password_assignment
+   kit: blocked: 1 finding
+
+## URLs with credentials, in a content: exit 1; as expected
+   61f1cfb7d032 proof-content-4.txt:2: url_credentials
+   kit: blocked: 1 finding
+
+## URLs with credentials, in the message: exit 1; as expected
+   451fd069b5cb message:3: url_credentials
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in a content: exit 1; as expected
+   971032c4426e proof-content-5.txt:2: cpf
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in the message: exit 1; as expected
+   270f9c030793 message:3: cpf
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in a content: exit 1; as expected
+   7486a4efa29d proof-content-6.txt:2: cnpj_numeric
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in the message: exit 1; as expected
+   8bc2a51db554 message:3: cnpj_numeric
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in a content: exit 1; as expected
+   fc73c2d540e6 proof-content-7.txt:2: phone
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in the message: exit 1; as expected
+   057607fe311e message:3: phone
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in a content: exit 1; as expected
+   a1b06c27751f proof-content-8.txt:2: email
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in the message: exit 1; as expected
+   e1899c4b7ed8 message:3: email
+   kit: blocked: 1 finding
+
+## private terms, in a content: exit 1; as expected
+   5a301859ba5e proof-content-9.txt:2: private_term
+   kit: blocked: 1 finding
+
+## private terms, in the message: exit 1; as expected
+   2c2a7d2eb383 message:3: private_term
+   kit: blocked: 1 finding
+
+## private terms, in a file's name: exit 1; as expected
+   79cf34c82c25 notes-[private_term].txt: in the path: private_term
+   kit: blocked: 1 finding
+
+## an author off the list: exit 1; as expected
+   52fb5aa7d6f9 author: identity
+   kit: blocked: 1 finding
+
+## a tagger off the list: exit 1; as expected
+   tag proof-tagged: tagger: identity
+   kit: blocked: 1 finding
+
+## a branch's name: exit 1; as expected
+   ref proof-[cpf]: in the name: cpf
+   kit: blocked: 1 finding
+
+## a tag's name: exit 1; as expected
+   ref proof-[cpf]: in the name: cpf
+   kit: blocked: 1 finding
+
+## a deletion of a ref whose name holds a value (made with the hooks off): exit 0; as expected
+   kit: clean: 0 commits, 0 files, 0 tags, 0 names
+
+## a clean push, at the end: exit 0; as expected
+   kit: clean: 1 commit, 1 file, 0 tags, 1 name
+
+the remote's refs at the end: 1 (refs/heads/main)
+attempts: 28; as expected: 28; not: 0
+proof exit 0
+Thu Dec 24 20:17:34 -03 2026
+
+## 62. session-checks-close-p12.out: P12's close: the session's checks with the new pinned commit and the freeze file's new sha256; the report
+
+Thu Dec 24 20:17:34 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (f29a06d460aca980353cb1f9d8c549ad374f4947)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (8ccb136fc5b5f464ceb0f5437d1b0220a7d447c8ae11875007758aaf7a85ec16)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+checks exit 0

@@ -104,6 +104,7 @@ The checker and the outside review tool read `1233c8e`; [one triage](../skeptic/
 - **The older tests:** the timing's small runs read every own file again, where this step had left them 40, unsaid until the checker found it.
 - **A password drawn with signs,** given to a command by no key's name: 272 of 300 of 16 characters stop, where `1233c8e` stopped 193 (52). It is the last change of this piece; what still passes is on the list.
 - **The alarms:** in the public lots, no file more and no file less than the table above (54 and 55). **The times:** the co-author's history 51.9 s of 60 (56); LM2 0.22 to 0.96 s, the middle 0.48 s (57). **The size:** 354 lines more outside `docs/`, 2,261 in the step, of a ceiling of 2,586.
+- **The pin** (decision 48): the wheel of `704b0cd`, the pin before, kept (58); `f29a06d` pinned (59); the times through the pinned Python, each within its limit, the co-author's history 52.4 s of 60 and a whole `git commit` 0.702 s of 1 (60); the proof through its own hooks, in a throwaway clone (61); and the session's checks with the two new arguments, that commit and the freeze's sha256 (62).
 - **What the outside check of leaks found, no leak:** gitleaks takes a test's form in marks for a password (decision 152, its note).
 
 ## For the release's note
