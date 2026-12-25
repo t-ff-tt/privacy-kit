@@ -311,7 +311,7 @@ def message(args, detectors):
     if text is None:
         return summary(lines + [BINARY], 0, reviews + 1, "the message")
     with Engine(detectors + ([rule] if rule else [])) as searcher:
-        more, findings, in_review, off_list = judged(text, root, people, searcher)
+        more, findings, in_review, off_list = judged(text, root, people, searcher, making=True)
     for n in off_list:  # the hint names the line, never the identity
         print(HINT.format(n), file=sys.stderr)
     return summary(lines + more, findings, reviews + in_review, "the message")
@@ -320,12 +320,23 @@ def message(args, detectors):
 BINARY = "message: review: binary; write the message as text"
 
 
-def judged(text, root, people, searcher):
+def identity_trailers(text, root, making):
+    """The identity trailers of a message by each reading of it, joined, so that no reading takes away what another finds: with
+    no configuration (decision 79); and, of a message being made, with its comment character too, since the file that Git gives
+    the hook still holds the lines Git takes out after it (P13a, E). What the rules search is never cut."""
+    if not identities.keyed(text):
+        return [], 0
+    readings = [(text,)] + [(text, comment) for comment in (gitindex.comments(root, text) if making else [])]
+    read = [identities.trailers(reading[0], gitindex.parsed_trailers(root, *reading)) for reading in readings]
+    return sorted({trailer for found, _ in read for trailer in found}), sum(unplaced for _, unplaced in read)
+
+
+def judged(text, root, people, searcher, making=False):
     """One judgment of a message, the message mode's, a commit's and a tag's (P7, B): its lines, its findings, its places in
     review and the lines of its trailers off the list. Every rule and the terms; each identity trailer by the list; a trailer
     Git reads and the kit cannot place, and a search that fails or passes its limit, to review (decision 69)."""
     lines, reviews = [], 0
-    found, unplaced = identities.trailers(text, gitindex.parsed_trailers(root, text) if identities.keyed(text) else [])
+    found, unplaced = identity_trailers(text, root, making)
     if unplaced:  # a trailer that Git reads and the kit cannot place goes to review, never away (decision 69)
         lines, reviews = [UNPLACED], 1
     hits, why = searcher.search(text, "message", "")

@@ -58,3 +58,14 @@ FAILED tests/test_timing.py::test_timing_times_a_hook_by_its_python - AssertionE
 1 failed, 3 passed
 1 failed, 97 passed
 1 failed, 11 deselected
+
+## 3. the comment character (CC1 to CC6), on the remote asked's commit
+
+FAILED tests/test_p13a_trailers.py::test_a_comment_character_of_the_commit_s_own_or_of_the_global_configuration - AssertionError
+FAILED tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[auto] - AssertionError
+FAILED tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[char] - AssertionError
+FAILED tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[string] - AssertionError
+FAILED tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[the last one read] - AssertionError
+FAILED tests/test_p13a_trailers.py::test_a_value_below_the_cut_line_is_still_searched - AssertionError
+FAILED tests/test_p13a_trailers.py::test_only_the_comment_character_is_taken_from_the_configuration - AssertionError
+7 failed, 3 passed

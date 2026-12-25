@@ -7,8 +7,9 @@ refs name now; each read by one Git command over every object, never one command
 
 From decision 79, `run` is the one way the kit runs Git, and the local reading commands read the objects as they are: of
 Git's own variables their environment holds an allowlist, what Git gives a hook about the commit being made among it,
-with the replacements off; the trailers are read outside any repository with no configuration at all; `ls-remote` keeps
-the environment it inherits, for the credentials; and Git's output is cut at the line feed alone, by `lines_of`.
+with the replacements off; the trailers are read outside any repository with no configuration at all, but a message's own
+comment character (P13a, E); `ls-remote` keeps the environment it inherits, for the credentials; and Git's output is cut at
+the line feed alone, by `lines_of`.
 """
 import atexit
 import os
@@ -189,10 +190,27 @@ def identity(root, who):
     return git(root, "var", f"GIT_{who.upper()}_IDENT", inherit=True).decode("utf-8", "surrogateescape").rstrip("\n")
 
 
-def parsed_trailers(root, message):
+SIGNS = "#;@!$%^&|:"  # what Git picks the comment character from, for `auto`: the first that starts no line of the message
+
+
+def comments(root, message):
+    """The comment characters of the message being made, each as the settings that `git -c` takes: the repository's own, both
+    names of the one option in the order Git reads them, a commit's own `git -c` included; for `auto`, each sign that Git picks
+    from and that starts a line now, since Git keeps its choice nowhere. None set, none (P13a, E)."""
+    done = run(["-C", root, "config", "-z", "--get-regexp", r"^core\.comment(char|string)$"], inherit=True)
+    if done.returncode not in (0, 1):
+        raise GitError("config")
+    found = [os.fsdecode(item).replace("\n", "=", 1) for item in done.stdout.split(b"\0") if item]
+    if found and found[-1].lower().endswith("=auto"):
+        return [["-c", f"core.commentChar={sign}"] for sign in SIGNS if f"\n{sign}" in message]
+    return [[part for setting in found for part in ("-c", setting)]] if found else []
+
+
+def parsed_trailers(root, message, comment=()):
     """The message's trailers, as Git reads a commit's message (`git log` reads past a line of three hyphens, so
-    `--no-divider`; decision 66, its note): one `Key: value` a line, split at the line feed alone, as Git splits them."""
-    done = run(["interpret-trailers", "--parse", "--no-divider"], message.encode("utf-8", "surrogateescape"), trailers=True)
+    `--no-divider`; decision 66, its note): one `Key: value` a line, split at the line feed alone, as Git splits them; with no
+    configuration but `comment`, one of `comments`."""
+    done = run([*comment, "interpret-trailers", "--parse", "--no-divider"], message.encode("utf-8", "surrogateescape"), trailers=True)
     if done.returncode:
         raise GitError("interpret-trailers")
     return [line.decode("utf-8", "surrogateescape") for line in lines_of(done.stdout)]
