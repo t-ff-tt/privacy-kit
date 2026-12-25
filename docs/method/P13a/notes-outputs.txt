@@ -1,6 +1,6 @@
 # P13a's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it; section 37 at the owner's decision on the review of the password's rule; sections 38 to 44 at the step's report, the measures on the code that lands; sections 45 and 46 at its checker's triage, what was proved of its findings. The clock at this bring, by bring.py's `date`: Fri Dec 25 04:57:43 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it; section 37 at the owner's decision on the review of the password's rule; sections 38 to 44 at the step's report, the measures on the code that lands; sections 45 and 46 at its checker's triage, what was proved of its findings; sections 47 and 48 at the expectation's amendment, what its cases gave before and after. The clock at this bring, by bring.py's `date`: Fri Dec 25 05:23:13 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13a.out: P13a's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments; STATUS, the checks at P13a's start
 
@@ -938,3 +938,37 @@ mutants: 9; each at an assertion of its own case: 1
 [exited with code 0]
 exit 0
 Fri Dec 25 04:55:15 -03 2026
+
+## 47. amendment-before-1.log: what each case of the amendment gave on the code as it landed, one answer a line; the expectation's amendment
+
+tests/test_p13a_push.py::test_a_branch_damaged_here_refuses_nothing[1000]	push	(1, ['6ba166762858 author: identity', '6214dc4cb3ce author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: the remote did not say what it already has, so the whole history was read'])
+tests/test_p13a_push.py::test_a_branch_damaged_here_refuses_nothing[1]	push	(4, [], ['kit: a Git command failed: git rev-list; check the repository and Git, then run again'])
+tests/test_p13a_push.py::test_an_object_that_git_cannot_read_leaves_things_as_they_were	push	(1, ['7d6966511df4 author: identity', '80c7cc81489a author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: the remote did not say what it already has, so the whole history was read'])
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	push	(1, ['0763852545ba author: identity', '329ec63801a6 author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: the remote did not say what it already has, so the whole history was read'])
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	ended	True
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	asked	'asked\n'
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	push	(4, [], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: push: stopped by an unexpected error (PermissionError); nothing passed: run it again, and keep the files as they are if it stays'])
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	ended	True
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	asked	'by itself\n'
+tests/test_p13a_push.py::test_a_notice_that_cannot_be_written_ends_the_connection_too	ended	True
+tests/test_p13a_push.py::test_a_notice_that_cannot_be_written_ends_the_connection_too	asked	'by itself\n'
+tests/test_p13a_push.py::test_a_remote_that_answers_has_nothing_ended	push	(0, ['kit: clean: 0 commits, 0 files, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_two_branches_that_moved_to_one_commit_are_said	push	(1, ['14f965853435 author: identity', '330f9300ad3c author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_push.py::test_two_remotes_with_a_part_each_give_what_they_have	whole	(4, [], ['kit: a Git command failed: git pack-objects; check the repository and Git, then run again'])
+
+## 48. amendment-after-1.log: the same on the copy with the mends; the expectation's amendment
+
+tests/test_p13a_push.py::test_a_branch_damaged_here_refuses_nothing[1000]	push	(0, ['kit: clean: 0 commits, 0 files, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_a_branch_damaged_here_refuses_nothing[1]	push	(0, ['kit: clean: 0 commits, 0 files, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_an_object_that_git_cannot_read_leaves_things_as_they_were	push	(1, ['c029248df792 author: identity', 'da29ff6c8514 author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	push	(1, ['72ca9a3996d0 author: identity', '7972698bd514 author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	ended	True
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	asked	'asked\n'
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	push	(1, ['8d6cfc82b4f8 author: identity', '9e1bf7db0351 author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	ended	True
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	asked	'asked\n'
+tests/test_p13a_push.py::test_a_notice_that_cannot_be_written_ends_the_connection_too	ended	True
+tests/test_p13a_push.py::test_a_notice_that_cannot_be_written_ends_the_connection_too	asked	'asked\n'
+tests/test_p13a_push.py::test_a_remote_that_answers_has_nothing_ended	push	(0, ['kit: clean: 0 commits, 0 files, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_two_branches_that_moved_to_one_commit_are_said	push	(1, ['ceb0f01c9489 author: identity', '7800c6830b2d author: identity', 'kit: blocked: 2 findings'], ["kit: pre-push: a branch of the remote moved after this clone's last fetch, so commits that came from there were read again; a git fetch before the push avoids it"])
+tests/test_p13a_push.py::test_two_remotes_with_a_part_each_give_what_they_have	whole	(0, ['kit: clean: 14 commits, 11 files, 0 tags, 13 names'], [])

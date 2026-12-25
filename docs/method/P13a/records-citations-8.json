@@ -1,0 +1,16 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 952,
+   "excerpt": "tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]\tasked\t'by itself\\n'"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 969,
+   "excerpt": "tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]\tasked\t'asked\\n'"
+  }
+ ]
+}

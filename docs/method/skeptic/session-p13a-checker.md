@@ -18,7 +18,7 @@
 | S-10 | low | the public list promises more of the line on `git fetch` than the code does | yes: in the random worlds, 25 times a fetch would have helped and nothing said so (24) | the sentence says when it comes, here |
 | S-11 | low | the lines for the release's note leave out the push that a slow remote refuses, past 1,000 commits | yes (decision 182) | said, here |
 | S-12 | low | the report's first sentence joins two pushes: the one of 49.0 s was not refused | yes (10) | parted, here |
-| S-13 | low | decision 182 reopens for a push that v1.0.0 lets through and the new code refuses, as the approved cases of a signed tag do on purpose | yes (ST1, ST3 and ST4) | it waits for the owner, since it is a decision's text |
+| S-13 | low | decision 182 reopens for a push that v1.0.0 lets through and the new code refuses, as the approved cases of a signed tag do on purpose | yes (ST1, ST3 and ST4) | a dated note under it, by the owner's word |
 | S-14 | low | a note of decision 69 says that Git reads no trailer where Git, with that setting, does | yes, by `git log` (45) | the note corrected, here |
 | S-15 | low | the line on the missing answer is not true in two cases: when only a part is read again, and when an object of this clone is what failed | yes, by the code | another wording, in the same copy; it waits for the owner |
 | S-16 | low | where `GIT_SSH_COMMAND` is set, the cases by ssh run another ssh, and fall | yes: three of three (45) | a fixture takes it out, in the same copy |
