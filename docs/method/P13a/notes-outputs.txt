@@ -1,6 +1,6 @@
 # P13a's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it; section 37 at the owner's decision on the review of the password's rule. The clock at this bring, by bring.py's `date`: Fri Dec 25 03:54:04 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it; section 37 at the owner's decision on the review of the password's rule; sections 38 to 44 at the step's report, the measures on the code that lands. The clock at this bring, by bring.py's `date`: Fri Dec 25 04:06:33 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13a.out: P13a's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments; STATUS, the checks at P13a's start
 
@@ -774,3 +774,102 @@ kit 1.0.0; kit 1.1.0.dev0, whose rules are main's: yes
 points of code 21: losses 3, silent in both 2, alarms of both 15, new alarms 1; lines not of their class: 0
 exit 0
 Fri Dec 25 03:53:28 -03 2026
+
+## 38. push-times-landed-p13a.out: the push's time on the code that lands, as before any change: the middle of three; the report
+
+Fri Dec 25 03:57:29 -03 2026
+the history: 1000 commits, 595 own files, the remote's main 10 commits before the tip; the kit: kit 1.1.0.dev0
+(a) a branch the remote has: the whole git push: 0.396, 0.406, 0.394 s; the middle 0.396 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name; the remote has the tip: yes
+(a) a branch the remote has: the hook alone:     0.339, 0.342, 0.345 s; the middle 0.342 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name
+(b) a new branch: the whole git push: 0.425, 0.426, 0.427 s; the middle 0.426 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name; the remote has the tip: yes
+(b) a new branch: the hook alone:     0.373, 0.371, 0.380 s; the middle 0.373 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name
+quiet from its start to its end: 2 readings, 0 with another session's run; the load before 3.51; attempt 1
+exit 0
+Fri Dec 25 03:57:37 -03 2026
+
+## 39. timing-landed-p13a.out: tools/timing.py whole, on the code that lands; the report
+
+Fri Dec 25 03:57:37 -03 2026
+the kit: sha256 ef5badbf887bca4508f004548dd5e1604dc43ca591b2171fe14450c57779c33a (src/privacy_kit/, the runner and the reader)
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path, meta_user_id), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.598 s, exit 0; limit 1 s: within
+a commit of 1000 files: 8.184 s, exit 0; limit 10 s: within
+the trap: 2.189 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 595; limit 1048576 bytes: within
+the slowest search: 0.296 s, in this process; limit 2 s: within
+a dense file: 0.665 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 42.757 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 52.157 s, exit 0; limit 60 s: within
+the installed hook: 0.594 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.710 s, exit 0; limit 1 s: within
+a push to a branch the remote has, 10 commits of 1000: 0.391 s, exit 0, 10 commits read; limit 3 s: within
+a push of a new branch, 10 commits of 1000: 0.419 s, exit 0, 10 commits read; limit 5 s: within
+timing: 12 measures; within their limits: 12
+quiet from its start to its end: 25 readings, 0 with another session's run; the load before 3.35; attempt 1
+exit 0
+Fri Dec 25 03:59:42 -03 2026
+
+## 40. hr-landed-p13a.out: this repository's whole history read by the code that lands; the report
+
+Fri Dec 25 03:59:48 -03 2026
+kit: exceptions: 1
+kit: exception: docs/method/expectations/P12.md: password_assignment: 5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8: the approved expectation's own example of a common word that a typed key blocks, no secret
+kit: identities: 7
+kit: clean: 240 commits, 2074 files, 1 tag, 4 names
+kit: private terms: off: --no-private-terms
+exit 0
+Fri Dec 25 04:00:54 -03 2026
+
+## 41. fz-landed-a-p13a.out: random worlds of whole clones, v1.0.0's code beside the code that lands, each really pushed; the report
+
+Fri Dec 25 03:59:48 -03 2026
+whole clones, seeds 20000 to 20329:   not said, and no branch that this clone follows had moved: 15;   not said, and what the followed branch was does not shorten the reading: 10;   said and no use: the branch was rewritten there: 8; arrived: 304; commits v1.0.0 reads: 770; exit 0 then 0: 234; exit 1 then 0: 34; exit 1 then 1: 51; no push: 11; the fetch line not said, and a fetch does not shorten the reading: 266; the fetch line not said, and a fetch shortens the reading: 25; the fetch line said, and a fetch does not shorten the reading: 8; the fetch line said, and a fetch shortens the reading: 20; the new one: 411; worlds: 319
+against P1 to P5: 0
+exit 0
+Fri Dec 25 04:06:29 -03 2026
+
+## 42. fz-landed-b-p13a.out: random worlds of partial clones, the same way; the report
+
+Fri Dec 25 03:59:48 -03 2026
+partial clones, seeds 30000 to 30109:   not said, and no branch that this clone follows had moved: 2; arrived: 93; commits v1.0.0 reads: 239; exit 0 then 0: 89; exit 1 then 0: 7; exit 1 then 1: 9; no push: 1; no world: Git could not give the clone its commits: 4; the fetch line not said, and a fetch does not shorten the reading: 103; the fetch line not said, and a fetch shortens the reading: 2; the new one: 99; worlds: 105
+against P1 to P5: 0
+exit 0
+Fri Dec 25 04:02:05 -03 2026
+
+## 43. size-landed-p13a.out: the step's lines outside docs/, by item (decision 32's unit); the report
+
+Fri Dec 25 03:59:48 -03 2026
+?: 2 lines; tests 2
+A: 367 lines; src 116, tests 215, mutants 36
+B: 175 lines; src 34, tests 125, mutants 16
+C: 95 lines; src 17, tests 66, mutants 12
+E: 154 lines; src 33, tests 103, mutants 18
+F: 78 lines; src 9, tests 51, mutants 18
+the README's count: 1 lines; README 1
+the older mutants moved: 19 lines; mutants 19
+the page's numbers: 21 lines; tests 9, mutants 2, tools 10
+the proof: 165 lines; tests 165
+the push's time: 92 lines; tests 24, mutants 8, tools 60
+in all: 1169 lines added outside docs/; with no owner 2 ['tests/test_push.py:370', 'tests/test_push.py:375']
+exit 0
+Fri Dec 25 03:59:49 -03 2026
+
+## 44. suite-p13a-c5.out: the whole suite on the code that lands, the signed tag's commit; the report
+
+Fri Dec 25 03:51:06 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 334.96s (0:05:34); expected 314 s of tests
+  no failure
+part 2, 280 functions: exit 0; 468 passed in 292.67s (0:04:52); expected 266 s of tests
+  no failure
+part 3, 325 functions: exit 0; 511 passed in 283.85s (0:04:43); expected 266 s of tests
+  no failure
+part 4, 281 functions: exit 0; 704 passed in 284.93s (0:04:44); expected 266 s of tests
+  no failure
+part 5, 282 functions: exit 0; 814 passed in 292.66s (0:04:52); expected 266 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 2498 deselected in 5.48s
+the longest files: test_counts.py 334 s; test_timing.py 307 s; test_af_instrument.py 146 s; test_rules.py 98 s; test_af2_instrument.py 70 s; test_tools.py 66 s; test_p13a_push.py 52 s; test_push.py 33 s
+the longest tests: test_counts_with_the_kit 333 s; test_timing_takes_a_dense_file 56 s; test_timing_fails_a_program_that_is_not_the_kit 33 s; test_timing_times_a_hook_by_its_python 32 s; test_timing_runs_the_kits_rules 31 s; test_timing_passes_within_its_limits 31 s; test_the_history_s_limit_is_a_limit 31 s; test_a_co_author_stands_in_every_message_of_the_second_histo 29 s
+passed 2501 of the 2501 collected; the tree still: yes (016b94e13f7c94c2); 341 s
+exit 0
+Fri Dec 25 03:56:48 -03 2026

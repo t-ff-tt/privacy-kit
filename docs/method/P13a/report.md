@@ -1,6 +1,58 @@
 # P13a's report: the push and the clone
 
-*Written as the step goes, and closed at its end, against [its expectation](../expectations/P13a.md), number by number. No time typed (decision 110).*
+*Written as the step goes, against [its expectation](../expectations/P13a.md), number by number. No time typed (decision 110). P13a, the fourth step of v1.1: its base is `796040d`. Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named. The outputs of its checker, its acceptance and its push come after this text.*
+
+## The result
+
+**A new branch over someone else's history is read for its own commits alone, and passes: 0.43 s, where it took 49.0 s and was refused for what the remote already held. A commit and a push go through in a partial clone by ssh. And a co-author who is on no list no longer passes in silence under another comment character, nor in a signed tag.**
+
+- **What is asked, and of whom:** the push's destination, once a push, whenever a ref is new to it or names there what this clone lacks. A remote that fails, keeps quiet for 60 s or stands at a rewritten address leaves things as in v1.0.0, and a line says so.
+- **No commit left unread:** in thirteen real pushes of the suite, and in 319 random worlds of whole clones and 105 of partial ones, each really pushed, all that arrived had been read (397 commits and tags in the worlds); and no push that v1.0.0 lets through clean was refused (41 and 42).
+- **What it costs:** one connection more at a push of a new branch, 0.56 to 0.96 s on GitHub, the middle of five (26), and up to 60 s before a mute remote.
+
+## Against the expectation, number by number
+
+| What the expectation asks | What came out |
+|---|---|
+| its 55 rows of cases | every one as written, on the code that lands; the Before is v1.0.0's own too (34) |
+| the red run | 54 failures in 4 sections, each by its `AssertionError` ([red.txt](red.txt)); the 10 rows with no red, and the proof, pass on the code before, as they have to |
+| the push's time, 3 s and 5 s | 0.40 s and 0.43 s, the middle of three each (38); before, 0.45 s and 49.0 s (10); by the tool, over other files, 0.39 s and 0.42 s (39), where it gave 0.90 s and 48.8 s (32) |
+| the other times | 12 of 12 measures within their limits: the history 42.8 s and, with a co-author in every message, 52.2 s of 60; a whole commit 0.71 s of 1 (39) |
+| 54 mutants new, 18 moved, 1 out | 55 new, 18 moved, 1 out; each dies at an assertion of its own case, by a quick judge of the notes that runs the case first with no mutant; `tools/mutants.py --reasons` is the acceptance's |
+| the older tests | none deleted and none weakened; those of the expectation's list changed, and no other |
+| this repository's history by the new code | clean after each of the three commits that change how a message, a tag or a push is read; on the last, 240 commits and 2,074 files (40) |
+| the None-check and `tools/no_red.py` | at each commit that brings or changes a test: no test passes with the kit's functions returning None, and each test with no red has its mutant |
+| the size, 1,125 to 1,355, the ceiling 2,030 | 1,169 lines added outside `docs/` (43): the push's time 92; the proof 165; the remote asked 367; a partial clone 175; `git fetch` said 95; the comment character 154; a signed tag 78; the older mutants whose line moved 19; LR4 and the two fixtures 2; the page's two numbers 21; the README's count 1 |
+
+Nothing of the order of a cut was used.
+
+## What came out otherwise
+
+- **Decision 182 went in with the expectation's commit,** as a decision does at once ([AGENTS.md](../../../AGENTS.md), 5), and not with the second one, as the expectation's own order says; decision 183, the owner's of the same day, went with it. And PLAN.md's note of 2.8 came with the two commits that make it true.
+- **One phrase of the approved text changed before its commit:** it named a note of decision 79 by its hour, which no prose of `docs/` may hold (decision 110).
+- **On the push's time's own commit, the case of the tool gives the new branch's line 60 s and not 5:** the step itself says that the line is past its limit there, and over the small history it stood on both sides of 5 s. The next commit brings the final form.
+- **The page of the times reads its two new numbers by name,** from v1.0.0's own measure (12), with a test, TP3, and a mutant that the copy did not hold.
+- **A known false alarm, written:** the price of the comment character, which the expectation tells, is a line of [false-alarms.md](../../false-alarms.md), with two ways out, each tried (36).
+- **Four lines of [not-caught.md](../../not-caught.md) are decision 183's,** each shape proved on v1.0.0 and on `main` (31 and 33). A connection string in a `.yml`, a `.properties` or a shell script is stopped already; Azure's keys pass there too.
+- **An outside review of the password's rule, the owner's own, came back while the step's suites ran.** Nothing of P13a's code changes for it: its points, run again here (37), have their place at P13c (decision 183, its note).
+
+## What the step caught in itself, before each commit
+
+| What | How it showed |
+|---|---|
+| the line on `git fetch` never came out: the mode's own loop wrote over the name that held it | the random worlds, which ask that the line be said when a fetch would help |
+| two mutants that "died" at a case which fell with no mutant too, a wrong count in the case | the cases' own answers, read one by one; the quick judge now runs each case first with no mutant |
+| a forced push past 1,000 commits refused when the remote does not answer, which v1.0.0 lets through: the obvious code, and the outside rehearsal's | v1.0.0's own path, read first; it has its case, AR6 |
+| Git ended alone by the kit leaves the ssh that it opened alive | a fake ssh that keeps quiet (27); the whole tree is ended now, and asked to first |
+| a set built again at each item of a list, more than a square on a remote of many refs | the code read again |
+| the case of the tool held to 5 s on the commit that is past them | that commit's own suite |
+
+## For the release's note
+
+- **What starts to pass:** a new branch or a tag over what its destination already has; a commit and a push that need something left at the remote, in a partial clone by ssh; a co-author on the list, in the editor's message under another comment character, and in a signed tag.
+- **What starts to block:** a co-author or a sign-off on no list, in the same two places; and, at the commit alone, one above a last paragraph whose every line starts with the repository's comment character, in a message given by `-m` or `-F`.
+- **What is printed that was not:** the wait for a remote that keeps quiet, after 2 s; that it did not say what it has, so the whole history was read; and that a `git fetch` before the push would shorten the reading, last of all.
+- **What it asks of Git:** nothing more than before. From Git 2.45 on, no reading of a partial clone opens a connection.
 
 ## The mutants, commit by commit
 

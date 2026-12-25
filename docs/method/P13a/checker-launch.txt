@@ -1,0 +1,21 @@
+# P13a: the launch of its checker; this part is written before it starts, its return after it
+
+## What its brief lists, in bytes, by git's own diff and the files' sizes, on the commit that brings it
+the three files of the code, now: 59,221
+what changed in them: 27,218
+the expectation: 32,203
+the step's three test files: 36,456
+what changed in the older tests and in the tools, less the list of mutants: 25,748
+the report, less its last section: 6,832
+the step's words outside docs/method: 54,895
+the brief: 8,999
+in all: 251,572; besides, only what a claim rests on: of P13a's outputs, 82,560 bytes in all, the sections that a text cites; of the red, its titles and its counts; and the mutants it doubts
+
+## The expected cost: by the rounds of the same model at the same effort on this repository, each by its transcript, at the list prices of the price page
+P12's checker: a list of 338,770 bytes; 28 minutes; its context's peak 440,522 tokens; 8.16 dollars
+P11's checker: a list of 225,525 bytes; 19 minutes; its context's peak 461,916 tokens; 6.83 dollars
+P10b's checker: 19 minutes; its context's peak 502,019 tokens; 8.02 dollars
+the estimate: some 10 dollars and 50 minutes, the owner's own word for the launch
+the ceiling: 75 minutes or 16 dollars, the owner's; the stop: either of them, a context of 800,000 tokens, another model, or a call outside its brief, read in its transcript by the session notes' checker_watch_p12.py
+
+## The brief: docs/method/briefs/session-p13a-checker.md, sha256 27c2dc34a8f12e96cc5e00d74b5c3b80e4609ed5c49b8165fb04bbff04232eeb, 8,999 bytes
