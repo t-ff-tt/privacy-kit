@@ -1,6 +1,6 @@
 # P13a's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183. The clock at this bring, by bring.py's `date`: Fri Dec 25 02:57:17 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked. The clock at this bring, by bring.py's `date`: Fri Dec 25 03:08:58 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13a.out: P13a's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments; STATUS, the checks at P13a's start
 
@@ -660,3 +660,25 @@ main: the control's commit, through the same hooks: exit 1; ['kit: blocked: 1 fi
 forms: 33; silent on v1.0.0: 27; silent on main: 27; what is not as it has to be: 0
 exit 0
 Fri Dec 25 02:55:07 -03 2026
+
+## 32. timing-push-first-p13a.out: tools/timing.py whole, with the push's two lines, on the kit as it is before the remote is asked: the new branch past its limit, the red of the measure; the report
+
+Fri Dec 25 03:05:48 -03 2026
+the kit: sha256 cecce171f51af0c4291ef65b7b2127d958625b1162a25cc022e93a0cc73d260c (src/privacy_kit/, the runner and the reader)
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path, meta_user_id), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.613 s, exit 0; limit 1 s: within
+a commit of 1000 files: 8.169 s, exit 0; limit 10 s: within
+the trap: 2.192 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 588; limit 1048576 bytes: within
+the slowest search: 0.294 s, in this process; limit 2 s: within
+a dense file: 0.673 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 43.096 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 53.265 s, exit 0; limit 60 s: within
+the installed hook: 0.601 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.708 s, exit 0; limit 1 s: within
+a push to a branch the remote has, 10 commits of 1000: 0.897 s, exit 0, 10 commits read; limit 3 s: within
+a push of a new branch, 10 commits of 1000: 48.836 s, exit 0, 1000 commits read; limit 5 s: past its limit
+timing: 12 measures; within their limits: 11
+quiet from its start to its end: 35 readings, 0 with another session's run; the load before 3.20; attempt 1
+exit 1
+Fri Dec 25 03:08:42 -03 2026

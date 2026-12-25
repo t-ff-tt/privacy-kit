@@ -16,8 +16,11 @@ exit codes. From P7, a generated history of 1,000 commits (20 with --small), mad
 each commit after the first changing five of them, read by `kit repository` within the history's limit (2.3: 60 s), clean, its
 summary counting every commit; from P12, the same history again with a co-author in every message, as whoever commits with an agent
 writes one (decision 173), against the same limit; and, with --python, a whole `git commit` of the small commit's files, its hooks
-installed by that Python's `kit install` and its message with a co-author, within the small commit's limit (decision 180).
-Usage: python tools/timing.py [--small] [--limits TEN THOUSAND TRAP] [--history-limit SECONDS] [--python PYTHON]
+installed by that Python's `kit install` and its message with a co-author, within the small commit's limit (decision 180). From
+P13a, with --python too, a whole `git push` through the same hooks, to a bare repository on this disk, of the last 10 commits of
+the history with a co-author in every message: to a branch that the remote has, and as a new branch, whose other 990 the remote has
+too; each against a limit the owner set before any measure (decision 173, (4)), 3 s and 5 s.
+Usage: python tools/timing.py [--small] [--limits TEN THOUSAND TRAP] [--history-limit SECONDS] [--push-limits KNOWN NEW] [--python PYTHON]
 """
 import argparse
 import os
@@ -119,6 +122,30 @@ def whole_commit_time(python, files):
         return seconds, done.returncode, [f"kit: clean: {len(files)} files", "kit: clean: the message"] == [line for line in said if line.startswith("kit: clean: ")]
 
 
+def push_times(python, files, commits, own):
+    """A whole `git push` of the last `own` commits of a history of `commits`, the rest already on the remote, a bare repository on this
+    disk, through the hooks of this Python's `kit install`: to the branch that the remote has, then as a new branch of it; of each its
+    seconds, its exit code and the kit's own summary line. The hook runs once before, untimed, as in a whole commit."""
+    with tempfile.TemporaryDirectory() as folder:
+        env, repo, remote = environment(folder), str(Path(folder) / "repo"), str(Path(folder) / "remote.git")
+        run = lambda *args, at=repo: subprocess.run(["git", "-C", at, *args], env=env, capture_output=True, text=True)
+        generated(repo, env, files, commits, co_author=True)
+        subprocess.run(["git", "-c", "init.defaultBranch=main", "init", "-q", "--bare", remote], check=True, env=env)
+        run("remote", "add", "origin", remote)
+        run("push", "-q", "origin", f"main~{own}:refs/heads/main")
+        subprocess.run([python, "-I", "-m", "privacy_kit", "install"], cwd=repo, env=env, capture_output=True)
+        hook, made = Path(repo) / ".git" / "hooks" / "pre-push", []
+        if hook.is_file():
+            subprocess.run([str(hook), "origin", remote], cwd=repo, env=env, input=b"", capture_output=True)
+        for branch in ("main", "new"):
+            start = time.monotonic()
+            done = run("push", "-q", "origin", f"main:refs/heads/{branch}")
+            seconds = time.monotonic() - start
+            made.append((seconds, done.returncode, [line for line in (done.stdout + done.stderr).splitlines() if line.startswith("kit: clean: ")]))
+            run("update-ref", "refs/heads/main", run("rev-parse", f"main~{own}").stdout.strip(), at=remote)  # as it was, for the next
+        return made
+
+
 def named_kit(python):
     """Whether the kit that this Python runs holds the modules of this repository's, the one that the times name (P11, E)."""
     from measured import same_kit
@@ -137,27 +164,31 @@ def commit_time(files):
         return time.monotonic() - start, done.returncode, done.stdout.decode().splitlines()[-1:]
 
 
+def generated(repo, env, files, commits, co_author=False):
+    """A repository of `commits` commits made by `git fast-import`: the first holds the kit's own files and an identities list of
+    this tool's identity, and each next one changes five of them; every message with a co-author, or none."""
+    subprocess.run(["git", "-c", "init.defaultBranch=main", "init", "-q", repo], check=True, env=env)
+    who = f"author {NAME} <{EMAIL}> 1700000000 +0000\ncommitter {NAME} <{EMAIL}> 1700000000 +0000\n".encode()
+    listing = f"{NAME} <{EMAIL}>\n".encode()
+    stream, ending = [], f"\n{CO_AUTHOR}\n" if co_author else ""
+    for n in range(commits):
+        message = f"commit {n}\n{ending}".encode()
+        stream.append(b"commit refs/heads/main\nmark :%d\n" % (n + 1) + who + b"data %d\n" % len(message) + message)
+        changed = [(".privacy-kit/identities", listing)] + files if n == 0 else [
+            (files[(5 * n + j) % len(files)][0], files[(5 * n + j) % len(files)][1] + f"\n{n}\n".encode()) for j in range(5)]
+        if n:
+            stream.append(b"from :%d\n" % n)
+        for name, data in changed:
+            stream.append(f"M 100644 inline {name}\ndata {len(data)}\n".encode() + data + b"\n")
+    subprocess.run(["git", "-C", repo, "fast-import", "--quiet"], input=b"".join(stream), check=True, env=env)
+    subprocess.run(["git", "-C", repo, "read-tree", "main"], check=True, env=env)  # the lists are read from the index
+
+
 def history_time(files, commits, co_author=False):
-    """`kit repository` on a history of `commits` commits made by `git fast-import`: the first holds the kit's own files and an
-    identities list of this tool's identity, and each next one changes five of them; every message with a co-author, or none; its
-    seconds, its exit code and its summary line."""
+    """`kit repository` on a generated history: its seconds, its exit code and its summary line."""
     with tempfile.TemporaryDirectory() as folder:
         env, repo = environment(folder), str(Path(folder) / "repo")
-        subprocess.run(["git", "-c", "init.defaultBranch=main", "init", "-q", repo], check=True, env=env)
-        who = f"author {NAME} <{EMAIL}> 1700000000 +0000\ncommitter {NAME} <{EMAIL}> 1700000000 +0000\n".encode()
-        listing = f"{NAME} <{EMAIL}>\n".encode()
-        stream, ending = [], f"\n{CO_AUTHOR}\n" if co_author else ""
-        for n in range(commits):
-            message = f"commit {n}\n{ending}".encode()
-            stream.append(b"commit refs/heads/main\nmark :%d\n" % (n + 1) + who + b"data %d\n" % len(message) + message)
-            changed = [(".privacy-kit/identities", listing)] + files if n == 0 else [
-                (files[(5 * n + j) % len(files)][0], files[(5 * n + j) % len(files)][1] + f"\n{n}\n".encode()) for j in range(5)]
-            if n:
-                stream.append(b"from :%d\n" % n)
-            for name, data in changed:
-                stream.append(f"M 100644 inline {name}\ndata {len(data)}\n".encode() + data + b"\n")
-        subprocess.run(["git", "-C", repo, "fast-import", "--quiet"], input=b"".join(stream), check=True, env=env)
-        subprocess.run(["git", "-C", repo, "read-tree", "main"], check=True, env=env)  # the lists are read from the index
+        generated(repo, env, files, commits, co_author)
         listing_path = str(Path(env["HOME"]) / ".config" / "privacy-kit" / "private-terms.txt")
         code = HISTORY_RUN.format(paths=[str(ROOT / "src"), str(ROOT / "tests"), str(ROOT), str(ROOT / "tools")], listing=listing_path)
         start = time.monotonic()
@@ -202,6 +233,8 @@ def main(argv=None):
     parser.add_argument("--limits", nargs=3, type=float, default=(1.0, 10.0, 5.0), metavar=("TEN", "THOUSAND", "TRAP"))
     parser.add_argument("--history-limit", type=float, default=60.0, metavar="SECONDS",
                         help="the generated history's limit (2.3)")
+    parser.add_argument("--push-limits", nargs=2, type=float, default=(3.0, 5.0), metavar=("KNOWN", "NEW"),
+                        help="a push's limits, to a branch that the remote has and as a new one (decision 173)")
     parser.add_argument("--python", help="also time the pre-commit hook run by this Python, as the hooks run it")
     args = parser.parse_args(argv)
     few, many = (2, 5) if args.small else (10, 1000)
@@ -241,6 +274,13 @@ def main(argv=None):
             seconds, code, ran = timed(args.python, files[:few])
             within, line = verdict(label, seconds, args.limits[0], "s", f", exit {code}")
             why = f"; the {what} did not pass" if code else "; it did not run the kit" if not ran else "" if named_kit(args.python) else "; its kit is not the one named above"
+            results.append((within and not why, line + why))
+        own = 2 if args.small else 10
+        for label, limit, (seconds, code, last) in zip(("a push to a branch the remote has", "a push of a new branch"), args.push_limits,
+                                                       push_times(args.python, files, commits, own)):
+            read = last[0].removeprefix("kit: clean: ").split(",")[0] if last else "nothing"
+            within, line = verdict(f"{label}, {own} commits of {commits}", seconds, limit, "s", f", exit {code}, {read} read")
+            why = "; the push did not pass" if code else "; it did not run the kit" if not last else ""
             results.append((within and not why, line + why))
     within = sum(ok for ok, _ in results)
     kit = ", ".join(detector.type for detector in detectors() if detector is not STALL)

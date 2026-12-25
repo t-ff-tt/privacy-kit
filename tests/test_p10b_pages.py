@@ -188,6 +188,15 @@ def test_the_numbers_read_from_a_step_s_outputs(tmp_path):  # RN1, RN2 (decision
         [f"SourceError: number {name}: its line not found" for name in names])
 
 
+def test_the_push_s_numbers_are_a_clean_push_s_own(tmp_path):  # TP3 (P13a; decision 173): each case's middle, of a push that read what it had to
+    names, found = ("push-known", "push-new"), []
+    for few, many in ((10, 1000), (11, 10)):
+        outputs(tmp_path, "P13a", [("push-times-v1.0.0-2-p13a.out", f"(a) known: the whole git push: 9.9 s; the middle 0.512 s; exit 0, kit: clean: {few} commits, 50 files\n"
+                                    f"(b) new: the whole git push: 9.9 s; the middle 45.948 s; exit 0, kit: clean: {many} commits, 5580 files")])
+        found.append([of(tmp_path, name) for name in names])
+    assert found == [["0.51 s", "46 s"], [f"SourceError: number {name}: its line not found" for name in names]]
+
+
 def test_a_first_time_reader_s_brief_has_its_role(tmp_path):  # RD1 (the owner's second agent beside the checker)
     method_root(tmp_path, ["session-p0-checker.md", "p0-reader.md"])
     assert "2 briefs to agents ([the briefs](docs/method/briefs/)), by the role each brief's name gives: 1 checker, 1 first-time reader;" in str(

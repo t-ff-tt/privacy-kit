@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 
 import timing  # noqa: E402
+from caught import caught  # noqa: E402
 from venvs import SRC, make_venv  # noqa: E402
 
 LABELS = ["detectors", "a commit of 2 files", "a commit of 5 files", "the trap", "the largest file", "the slowest search",
@@ -15,6 +16,7 @@ LABELS = ["detectors", "a commit of 2 files", "a commit of 5 files", "the trap",
 
 
 HOOKED = ["the installed hook", "a whole git commit of 2 files"]  # with a Python that runs the kit: from P3, and from P12
+PUSHED = ["a push to a branch the remote has, 2 commits of 20", "a push of a new branch, 2 commits of 20"]  # and from P13a
 
 
 def labels(out):
@@ -52,27 +54,29 @@ def test_a_co_author_stands_in_every_message_of_the_second_history(capsys, monke
 
 def test_timing_times_a_hook_by_its_python(tmp_path, capsys):  # T3, the expectation of P3
     python = make_venv(tmp_path / "venv")
-    code = timing.main(["--small", "--python", str(python)])
+    code = caught((SystemExit,), lambda: timing.main(["--small", "--python", str(python), "--push-limits", "3", "60"]))  # a new branch's whole history is read until the remote is asked
     out = capsys.readouterr().out.splitlines()
-    assert (code, labels(out)) == (0, LABELS[:-1] + HOOKED + ["timing"])  # and LM3, the whole commit (decision 180)
-    assert ([", exit 0; limit 1 s: within" in line for line in out[-3:-1]], out[-1]) == ([True, True], "timing: 10 measures; within their limits: 10")
+    assert (code, labels(out)) == (0, LABELS[:-1] + HOOKED + PUSHED + ["timing"])  # and LM3, the whole commit (decision 180); and TP1, the push
+    assert ([", exit 0; limit 1 s: within" in line for line in out[-5:-3]], [line.partition(", exit ")[2] for line in out[-3:-1]], out[-1]) == (
+        [True, True], ["0, 2 commits read; limit 3 s: within", "0, 20 commits read; limit 60 s: within"], "timing: 12 measures; within their limits: 12")
 
 
 def test_timing_fails_a_hook_that_fails(tmp_path, capsys):  # T4: a kit's line on its output, so only its exit fails it; and its install, a hook that refuses
     blocks = tmp_path / "blocks"
-    blocks.write_text("#!/bin/sh\n[ \"$4\" = install ] && cp \"$0\" .git/hooks/pre-commit\necho 'privacy kit: pre-commit: blocked' >&2\nexit 1\n")
+    blocks.write_text("#!/bin/sh\n[ \"$4\" = install ] && cp \"$0\" .git/hooks/pre-commit && cp \"$0\" .git/hooks/pre-push\necho 'privacy kit: pre-commit: blocked' >&2\nexit 1\n")
     blocks.chmod(0o755)
     code = timing.main(["--small", "--python", str(blocks)])
     out = capsys.readouterr().out.splitlines()
-    assert (code, labels(out)[-3:-1], out[-3].endswith("; the hook did not pass"), out[-2].endswith("; the commit did not pass")) == (1, HOOKED, True, True)
-    assert out[-1] == "timing: 10 measures; within their limits: 8"  # P7: the history's measure among them
+    assert (code, labels(out)[-5:-1], [line.rpartition("; ")[2] for line in out[-5:-1]]) == (
+        1, HOOKED + PUSHED, ["the hook did not pass", "the commit did not pass", "the push did not pass", "the push did not pass"])
+    assert out[-1] == "timing: 12 measures; within their limits: 8"  # P7: the history's measure among them
 
 
 def test_timing_fails_a_program_that_is_not_the_kit(capsys):  # T5, R-05
     code = timing.main(["--small", "--python", shutil.which("true")])
     out = capsys.readouterr().out.splitlines()
-    assert (code, labels(out)[-3:-1], [line.endswith("; it did not run the kit") for line in out[-3:-1]]) == (1, HOOKED, [True, True])
-    assert out[-1] == "timing: 10 measures; within their limits: 8"  # P7: the history's measure among them
+    assert (code, labels(out)[-5:-1], [line.endswith("; it did not run the kit") for line in out[-5:-1]]) == (1, HOOKED + PUSHED, [True] * 4)
+    assert out[-1] == "timing: 12 measures; within their limits: 8"  # P7: the history's measure among them
 
 
 def test_timing_runs_the_kits_rules(capsys):  # T6, the expectation of P4
@@ -105,6 +109,7 @@ def test_the_installed_hook_of_another_kit_is_said(tmp_path, capsys, monkeypatch
     #   that the hook's alone runs
     monkeypatch.setattr(timing, "commit_time", lambda files: (0.0, 0, []))
     monkeypatch.setattr(timing, "history_time", lambda *_: (0.0, 0, []))
+    monkeypatch.setattr(timing, "push_times", lambda *_: [], raising=False)
     monkeypatch.setattr(timing, "own_files", lambda: [SRC / "privacy_kit" / name for name in ("__init__.py", "cli.py")])
     got = []
     for name, more in (("same", ""), ("other", "# another\n")):
@@ -115,3 +120,15 @@ def test_the_installed_hook_of_another_kit_is_said(tmp_path, capsys, monkeypatch
         got.append(capsys.readouterr().out.splitlines()[-3:])
     assert ([[line.rpartition(": ")[2] for line in lines[:2]] for lines in got], [lines[2].rpartition(" ")[2] for lines in got]) == (
         [["within"] * 2, ["within; its kit is not the one named above"] * 2], ["4", "2"])
+
+
+def test_the_push_s_limits_are_limits(capsys, monkeypatch):  # TP2 (P13a; decision 173): the other measures stand in, so that the two lines alone are asked for
+    monkeypatch.setattr(timing, "own_files", lambda: [SRC / "privacy_kit" / "__init__.py"])
+    for name in ("commit_time", "history_time", "hook_time", "whole_commit_time"):
+        monkeypatch.setattr(timing, name, lambda *_: (0.0, 0, []))
+    monkeypatch.setattr(timing, "push_times", lambda *_: [(0.5, 0, ["kit: clean: 2 commits, 10 files, 0 tags, 1 name"])] * 2, raising=False)
+    got = []
+    for limits in (["1", "0.1"], ["0.1", "1"]):
+        caught((SystemExit,), lambda limits=limits: timing.main(["--small", "--python", "no kit", "--push-limits", *limits]))
+        got.append([line.rpartition(": ")[2] for line in capsys.readouterr().out.splitlines()[-3:-1]])
+    assert got == [["within", "past its limit"], ["past its limit", "within"]]
