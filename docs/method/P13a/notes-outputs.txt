@@ -1,6 +1,6 @@
 # P13a's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it; section 37 at the owner's decision on the review of the password's rule; sections 38 to 44 at the step's report, the measures on the code that lands. The clock at this bring, by bring.py's `date`: Fri Dec 25 04:06:33 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it; section 37 at the owner's decision on the review of the password's rule; sections 38 to 44 at the step's report, the measures on the code that lands; sections 45 and 46 at its checker's triage, what was proved of its findings. The clock at this bring, by bring.py's `date`: Fri Dec 25 04:57:43 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13a.out: P13a's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments; STATUS, the checks at P13a's start
 
@@ -873,3 +873,68 @@ the longest tests: test_counts_with_the_kit 333 s; test_timing_takes_a_dense_fil
 passed 2501 of the 2501 collected; the tree still: yes (016b94e13f7c94c2); 341 s
 exit 0
 Fri Dec 25 03:56:48 -03 2026
+
+## 45. checker-proofs-p13a.out: what P13a's checker says of the code, made again on v1.0.0, on the code that landed and on a copy with the mends; the triage
+
+Fri Dec 25 04:54:46 -03 2026
+v1.0.0: 9 passed, 38 deselected
+  D5 --filter=blob:none sparse folders 1 here [True]: exit 0; kit: clean: 1 file; 1
+  D5 --filter=tree:0 sparse folders 1 here [True]: exit 0; kit: clean: 1 file; 1
+  D6 `kit repository`, two promisor remotes, each with a part: exit 0; kit: clean: 7 commits, 7 files
+  D7 3,001 commits, main moved by one:: exit 0; kit: clean: 1 commit, 1 file; 0.4 s; objects more: 9004, KiB more 976, of 979
+  S-01 past 1000: exit 1; kit: blocked: 2 findings
+  S-01 past 1: exit 0; kit: clean: 0 commits, 0 files
+  S-02 missing: exit 1; kit: blocked: 2 findings; 0.2 s; the connection ended: False
+  S-02 not executable: exit 1; kit: blocked: 2 findings; 0.3 s; the connection ended: False
+  S-02 refused by the system: exit 1; kit: blocked: 2 findings; 0.2 s; the connection ended: False
+  S-03 after it: exit 1; kit: blocked: 2 findings
+  S-03 before a fetch: exit 1; kit: blocked: 2 findings
+the code that landed: 9 passed, 38 deselected
+  D5 --filter=blob:none sparse folders 1 here [True]: exit 0; kit: clean: 1 file; 1
+  D5 --filter=tree:0 sparse folders 1 here [True]: exit 0; kit: clean: 1 file; 1
+  D6 `kit repository`, two promisor remotes, each with a part: exit 4; git pack-objects
+  D7 3,001 commits, main moved by one:: exit 0; kit: clean: 1 commit, 1 file; 0.4 s; objects more: 9004, KiB more 976, of 979
+  S-01 past 1000: exit 1; kit: blocked: 2 findings; the missing answer said
+  S-01 past 1: exit 4; no summary; exit 4's line, git rev-list
+  S-02 missing: exit 1; kit: blocked: 2 findings; the wait said, the missing answer said; 1.7 s; the connection ended: True
+  S-02 not executable: exit 4; no summary; the wait said, stopped by an unexpected error, PermissionError; 6.3 s; the connection ended: True
+  S-02 refused by the system: exit 4; no summary; the wait said, stopped by an unexpected error, PermissionError; 6.3 s; the connection ended: True
+  S-03 after it: exit 0; kit: clean: 0 commits, 0 files
+  S-03 before a fetch: exit 1; kit: blocked: 2 findings
+the copy with the mends: 9 passed, 45 deselected
+  D5 --filter=blob:none sparse folders 1 here [True]: exit 0; kit: clean: 1 file; 1
+  D5 --filter=tree:0 sparse folders 1 here [True]: exit 0; kit: clean: 1 file; 1
+  D6 `kit repository`, two promisor remotes, each with a part: exit 0; kit: clean: 7 commits, 7 files
+  D7 3,001 commits, main moved by one:: exit 0; kit: clean: 1 commit, 1 file; 0.4 s; objects more: 9004, KiB more 976, of 979
+  S-01 past 1000: exit 0; kit: clean: 0 commits, 0 files
+  S-01 past 1: exit 0; kit: clean: 0 commits, 0 files
+  S-02 missing: exit 1; kit: blocked: 2 findings; the wait said, the missing answer said; 1.8 s; the connection ended: True
+  S-02 not executable: exit 1; kit: blocked: 2 findings; the wait said, the missing answer said; 1.8 s; the connection ended: True
+  S-02 refused by the system: exit 1; kit: blocked: 2 findings; the wait said, the missing answer said; 1.8 s; the connection ended: True
+  S-03 after it: exit 0; kit: clean: 0 commits, 0 files
+  S-03 before a fetch: exit 1; kit: blocked: 2 findings; `git fetch` said
+S-16, three ssh cases with GIT_SSH_COMMAND set in the environment, on the code that landed: 3 failed, 35 deselected
+S-16, three ssh cases with GIT_SSH_COMMAND set in the environment, on the copy with the mends: 3 passed, 42 deselected
+S-14, whether `git log` reads the co-author above a last line that starts with `;`: with that comment character yes, with none set no
+(the connection ended: False, where none was opened)
+exit 0
+Fri Dec 25 04:55:15 -03 2026
+
+## 46. checker-mutants-p13a.out: nine mutants that the checker names, by the acceptance's own instrument, on the code that landed; the triage
+
+Fri Dec 25 04:55:15 -03 2026
+the kit: sha256 ef5badbf887bca4508f004548dd5e1604dc43ca591b2171fe14450c57779c33a (src/privacy_kit/, the runner and the reader)
+ls-remote-by-name: not at its own assertion (the kit stopped: Stop at cli.asked)
+ask-origin-always: at an assertion of its own case
+ask-failure-stops: not at its own assertion (the kit stopped: GitError at gitindex.remote_objects)
+ask-forced-stops: not at its own assertion (the kit stopped: GitError at gitindex.remote_objects)
+ask-rewritten-escapes: not at its own assertion (the kit stopped: Rewritten at gitindex.remote_objects)
+ask-other-failure-stops: not at its own assertion (the kit stopped: GitError at gitindex.git)
+ask-waits-for-ever: not at its own assertion (the kit stopped: GitError at gitindex.remote_objects)
+partial-reading-not-made-again: not at its own assertion (the kit stopped: GitError at gitindex.git)
+partial-brought-in-the-clean-environment: not at its own assertion (the kit stopped: GitError at gitindex.sizes)
+mutants: 9; each at an assertion of its own case: 1
+
+[exited with code 0]
+exit 0
+Fri Dec 25 04:55:15 -03 2026

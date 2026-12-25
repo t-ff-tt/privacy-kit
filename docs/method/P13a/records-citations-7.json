@@ -1,0 +1,16 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 916,
+   "excerpt": "S-16, three ssh cases with GIT_SSH_COMMAND set in the environment, on the code that landed: 3 failed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 936,
+   "excerpt": "mutants: 9; each at an assertion of its own case: 1"
+  }
+ ]
+}

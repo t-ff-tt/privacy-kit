@@ -19,3 +19,8 @@ the estimate: some 10 dollars and 50 minutes, the owner's own word for the launc
 the ceiling: 75 minutes or 16 dollars, the owner's; the stop: either of them, a context of 800,000 tokens, another model, or a call outside its brief, read in its transcript by the session notes' checker_watch_p12.py
 
 ## The brief: docs/method/briefs/session-p13a-checker.md, sha256 27c2dc34a8f12e96cc5e00d74b5c3b80e4609ed5c49b8165fb04bbff04232eeb, 8,999 bytes
+
+# Its stop, while it ran, and its return
+the brief handed whole, word for word, in its first message, checked by a script; every 15 seconds, its transcript read by the watcher: no call outside its brief
+the agent finished, under the stop: the context's peak 474,304 tokens, 76 calls, model claude-opus-5-6; 28 minutes; 8.40 dollars, against some 10 expected
+its return: findings 16 (high 0, medium 7, low 9), doubts 9; each excerpt once in its file, each citation on its line, by a script

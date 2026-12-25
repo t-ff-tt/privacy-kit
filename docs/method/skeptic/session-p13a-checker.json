@@ -1,0 +1,299 @@
+{
+ "checked": [
+  "Limits kept: one pass, within the ceiling by `date`. Only Git's reading commands and text tools ran; no test, tool, kit, generator or code of mine. The working tree is as it was. Every scenario below is read in the code, not run.",
+  "Item 1, a commit unread: gitindex.py whole and cli.py from `message` to `told`, with their diff from c012c39. I followed `pushed`, `present`, `asked`, `here`, `checked` and `count` for a new ref, one that moves on, a forced one whose old object is here or not, a light tag, an annotated tag, a tag of a tag, a deletion, a tree or a blob, and two refs at once. `held` takes only objects that `git ls-remote` listed for the hook's own second argument, and only those this clone holds or its partial clone's remote gives. `sent` starts from the lines' own objects. An empty or short answer, or a line in another form, only makes `held` smaller. The remote-tracking refs enter counts, never the reading. No commit unread found.",
+  "Item 2, a new refusal: found S-01 (past 1,000 commits) and S-02. The other new refusals are the ones the tables say (E, F) and the wait of decision 182. The standard output, the exit codes and the hooks' text do not change elsewhere.",
+  "Item 3, the wait: `run` with `waiting`, and `under`. Late, piecemeal and bulk answers are kept by `communicate`; the limit counts for the whole answer. Only descendants of the kit's own Git are ended. Found S-02.",
+  "Item 4, a partial clone: the runs in the whole environment add objects, no refs, and their answers are thrown away. The third run, in the clean environment, is the one read, so no error is hidden. The older Git's path holds. Three points went to the doubts.",
+  "Item 5, the trailers: `comments`, `parsed_trailers`, `identity_trailers`, `unsigned` and `trailers`. The joined readings are a set of (line, value, span), and a tag's cut text is a prefix, so its lines and spans hold. No trailer lost, misplaced or counted twice in any configuration I could name.",
+  "Item 6, tests and mutants: the three new test files whole, the older tests' diff, and all 55 new and 18 moved mutants read against their cases and against tools/mutants.py's own judgement. Found S-04 to S-09 and S-16. SR1's two mutants die for their names' reason. No older test is weakened outside the expectation's list.",
+  "Item 7, the words: the report, the two public lists, PLAN.md's notes, decisions 58, 69, 76, 79, 168, 169, 174, 179, 182 and 183, STATUS, the start page, the glossary and the page of the times, against the code and against outputs 2 to 14, 17 to 36 and 38 to 44. Found S-10 to S-15. The other numbers I compared agree with their sections.",
+  "Item 8, the leak read, over the diff's added lines, by kind: absolute home paths 0; vendor tokens 0; private keys 0; CPF, CNPJ and phone shapes 0; e-mail addresses 4, all of a reserved domain; UUIDs 0; host names and private addresses 0; the owner's name 0; the account's name 0; the owner's other project 0; words of a subject of the owner's private life 2, one the brief's own prohibition and one an ordinary word in a decision's title; temporary folders' paths 4, of a form the history already holds. The eight commits carry noreply addresses alone, and no path in a message. No leak found.",
+  "Read less closely: the records-citations files and the generated sentence files, by search alone; outputs 15 and 16, only for the rows I doubted; output 37, for leaks alone, since its points have their place."
+ ],
+ "findings": [
+  {
+   "id": "S-01",
+   "severity": "medium",
+   "blocks": true,
+   "file": "src/privacy_kit/cli.py",
+   "text_excerpt": "        old, have = {f\"refs/heads/{name}\": oid for name, oid in gitindex.tracked(root, remote).items()}, set(held)",
+   "source": "src/privacy_kit/cli.py, line 405",
+   "source_excerpt": "        if isinstance(error, gitindex.GitError):",
+   "problem": "A refusal that v1.0.0 does not make, past 1,000 commits. It goes against the expectation's line 34 (a damaged object of someone else's branch 'does not refuse the push (AR10)') and against decision 182, which excepts the wait alone. AR10 proves it only up to the limit. Steps, with PAST set low as the tests do: (1) the remote has refs/heads/main at P, three commits, and refs/heads/theirs at D, a commit over P; (2) this clone fetched both; (3) D's loose file is overwritten with junk; (4) Git writes `refs/heads/new <P> refs/heads/new 0000000000000000000000000000000000000000`. v1.0.0: `cat-file --batch-check` calls D missing, `present` leaves it out, P is taken out of the reading, exit 0. Now: `here` leaves D out, but the remote-tracking ref still names it, so `moved` is {D: D}; `shorter` gives D to `rev-list`, which fails; the ref is new and the count is past the limit, so line 406 raises: exit 4, `git rev-list`. The remote had answered, and what failed serves only the line on `git fetch`. With the new text AR10 passes with 0 read on both sides of the limit, so its row and its mutant `ask-other-failure-stops` change too. `present`, and not `here`, keeps PC5.",
+   "new_text": "        known = gitindex.tracked(root, remote)\n        sound = set(gitindex.present(root, list(known.values())))  # an object damaged here says nothing of a fetch, and refuses nothing (AR10)\n        old, have = {f\"refs/heads/{name}\": oid for name, oid in known.items() if oid in sound}, set(held)",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/cli.py",
+    "line": 405,
+    "excerpt": "        if isinstance(error, gitindex.GitError):"
+   }
+  },
+  {
+   "id": "S-02",
+   "severity": "medium",
+   "blocks": true,
+   "file": "src/privacy_kit/gitindex.py",
+   "text_excerpt": "        except FileNotFoundError:\n            table = b\"\"",
+   "source": "src/privacy_kit/gitindex.py, line 98",
+   "source_excerpt": "            table = subprocess.run([\"ps\", \"-A\", \"-o\", \"pid=\", \"-o\", \"ppid=\"], capture_output=True).stdout",
+   "problem": "Only a `ps` that does not exist is foreseen. One that exists and may not be run raises PermissionError, which leaves through the `with child:` of line 89. That exit closes the pipes and waits for Git with no limit, and nothing has been ended. So the connection stays, and the kit waits as long as the remote stays mute: the wait that decision 182 discards because it 'holds an agent for ever'. When the connection falls by itself, the push is refused by the unexpected-error line, also under 1,000 commits, where v1.0.0 never asks. Where it can happen: macOS's `ps` is setuid, and a sandbox profile, as agents' shells may run under, refuses such programs (to be validated); a container's policy may refuse it too. Steps: Git writes `refs/heads/new <P> refs/heads/new 0000000000000000000000000000000000000000`; the ssh accepts and never answers; the PATH's only `ps` is a file with no execute bit. The branch for a missing `ps` has no case and no mutant either. The same unlimited wait follows if the notice of line 96 cannot be written, as with a closed pipe on the standard error.",
+   "new_text": "        except OSError:  # no ps here, or one that may not be run, as under a sandbox: Git is asked to end, and ends what it started\n            table = b\"\"",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/gitindex.py",
+    "line": 98,
+    "excerpt": "            table = subprocess.run([\"ps\", \"-A\", \"-o\", \"pid=\", \"-o\", \"ppid=\"], capture_output=True).stdout"
+   }
+  },
+  {
+   "id": "S-03",
+   "severity": "medium",
+   "blocks": true,
+   "file": "src/privacy_kit/cli.py",
+   "text_excerpt": "        moved = {oid: old[ref] for oid, ref in listed if ref in old and oid not in have}\n        shorter = lambda: moved and gitindex.count(root, tips, sent + held + list(moved.values())) < gitindex.count(root, tips, sent + held)\n        if shorter():  # what is read again came from the remote: a partial clone's Git fetches those branches, one connection each\n            held += gitindex.present(root, list(moved))\n            moved = {oid: was for oid, was in moved.items() if oid not in held}",
+   "source": "src/privacy_kit/cli.py, line 391",
+   "source_excerpt": "        moved = {oid: old[ref] for oid, ref in listed if ref in old and oid not in have}",
+   "problem": "`moved` is keyed by the remote's new object, so when two branches that this clone follows now stand at the same new commit, only the last one's old value is kept, and `git fetch` goes unsaid. That is against PLAN.md, line 137, and decision 169's note. Steps: (1) the remote has main at P, production at O (an older commit of the same line) and a light tag v1 at O; (2) this clone fetched all three; (3) someone moves main and production both to Y, a child of P; (4) here, a branch at P is pushed: `refs/heads/new <P> refs/heads/new 0000000000000000000000000000000000000000`. `held` is O, by the tag. `moved` is first {Y: P}, then {Y: O}, since production sorts after main. O shortens nothing, so `shorter` is false: the commits from O to P are read again, refused by their authors, and no line says why. After a `git fetch` the same push reads 0. In a partial clone, Y is not fetched, for the same reason. No commit goes unread. The 10 random worlds put down to 'what the followed branch was does not shorten the reading' may hold this case. The comment's 'one connection each' is also not what `present` does now, which is one connection for all. The mutants on these lines move with it.",
+   "new_text": "        moved = [(oid, old[ref]) for oid, ref in listed if ref in old and oid not in have]  # pairs, since two branches may meet there at one commit\n        shorter = lambda: moved and gitindex.count(root, tips, sent + held + [was for _, was in moved]) < gitindex.count(root, tips, sent + held)\n        if shorter():  # what is read again came from the remote: a partial clone's Git fetches those branches, in one connection\n            held += gitindex.present(root, [oid for oid, _ in moved])\n            moved = [(oid, was) for oid, was in moved if oid not in held]",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/cli.py",
+    "line": 391,
+    "excerpt": "        moved = {oid: old[ref] for oid, ref in listed if ref in old and oid not in have}"
+   }
+  },
+  {
+   "id": "S-04",
+   "severity": "medium",
+   "blocks": true,
+   "file": "tools/mutants.json",
+   "text_excerpt": "\"new\": \"        if not new:\\n\"}",
+   "source": "tools/mutants.py, line 21",
+   "source_excerpt": "case does not give, and that the mutant does not declare in its field `declared`, is an error, and so is a declared death that",
+   "problem": "Seven new mutants make an exception escape `run` that their unmutated case does not give, and declare none. By the instrument's own rule each is 'the kit stopped: ...', an error and not a kill, so `tools/mutants.py --reasons` would stop at them at the acceptance, against the report's 'each dies at an assertion of its own case'. The quick judge does not seem to read those notes. What each has to declare: `ask-failure-stops` (AR4), `ask-forced-stops` (AR6) and `ask-waits-for-ever` (AR13): `GitError at gitindex.remote_objects`; `ask-rewritten-escapes` (AR5): `Rewritten at gitindex.remote_objects`; `ask-other-failure-stops` (AR10) and `partial-reading-not-made-again` (PC1): `GitError at gitindex.git`; `partial-brought-in-the-clean-environment` (PC7): `GitError at gitindex.sizes`. The mutant that went out, `ls-remote-always`, declared its GitError for this reason. The edit below is the first of the seven.",
+   "new_text": "\"new\": \"        if not new:\\n\", \"declared\": [\"GitError at gitindex.remote_objects\"]}",
+   "citation": {
+    "type": "repository",
+    "file": "tools/mutants.py",
+    "line": 21,
+    "excerpt": "case does not give, and that the mutant does not declare in its field `declared`, is an error, and so is a declared death that"
+   }
+  },
+  {
+   "id": "S-05",
+   "severity": "medium",
+   "blocks": true,
+   "file": "tools/mutants.json",
+   "text_excerpt": "\"new\": \"gitindex.remote_objects(root, remote, \", \"declared\": [\"Stop at cli.pushed\"]",
+   "source": "src/privacy_kit/cli.py, line 407",
+   "source_excerpt": "        raise Stop(REWRITTEN if isinstance(error, gitindex.Rewritten) else SILENT) from None",
+   "problem": "The moved mutant `ls-remote-by-name` still declares its Stop at `cli.pushed`, but since this step that Stop is raised in `asked`. The instrument names the last frame (tools/mutants.py, line 92), so the note will be `Stop at cli.asked`, which is not declared, and the declared death will not happen: an error at the acceptance. The other two mutants that declare `Stop at cli.pushed` are the push line's own and stay right.",
+   "new_text": "\"new\": \"gitindex.remote_objects(root, remote, \", \"declared\": [\"Stop at cli.asked\"]",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/cli.py",
+    "line": 407,
+    "excerpt": "        raise Stop(REWRITTEN if isinstance(error, gitindex.Rewritten) else SILENT) from None"
+   }
+  },
+  {
+   "id": "S-06",
+   "severity": "medium",
+   "blocks": true,
+   "file": "tools/mutants.json",
+   "text_excerpt": "\"new\": \"gitindex.remote_objects(root, \\\"origin\\\", \"",
+   "source": "src/privacy_kit/gitindex.py, line 377",
+   "source_excerpt": "    if git(root, \"ls-remote\", \"--get-url\", \"--\", destination, inherit=True).rstrip(b\"\\n\") != os.fsencode(destination):",
+   "problem": "`ask-origin-always` dies at AR7 for another reason than its name says. Given the name `origin`, `--get-url` answers with the address, which is not `origin`, so `Rewritten` is raised before anything is asked. The whole history is read and the push refused exactly as the case expects; only the extra line on the missing answer makes the case fall. So nothing shows that a trusted answer of the fetch side would be caught under 1,000 commits, which is AR7's whole point, and AR7 is one of the ten rows that only a mutant proves. The new text asks the fetch side by its address: there the two commits are held, 0 are read, exit 0, and the case falls for its own reason.",
+   "new_text": "\"new\": \"gitindex.remote_objects(root, os.fsdecode(gitindex.git(root, \\\"remote\\\", \\\"get-url\\\", \\\"origin\\\").split()[0]), \"",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/gitindex.py",
+    "line": 377,
+    "excerpt": "    if git(root, \"ls-remote\", \"--get-url\", \"--\", destination, inherit=True).rstrip(b\"\\n\") != os.fsencode(destination):"
+   }
+  },
+  {
+   "id": "S-07",
+   "severity": "medium",
+   "blocks": true,
+   "file": "tests/test_p13a_push.py",
+   "text_excerpt": "    (work.parent / \"asked\").write_text(\"\")\n    return work, *by_ssh(work, remote, f\"exec 2> /dev/null\\ntrap 'echo asked > {work.parent}/asked; [ {request.param} = stay ] || exit' TERM\\nfor n in 1 2 3 4 5 6 7 8; do sleep 1; done",
+   "source": "docs/DECISIONS.md, line 856",
+   "source_excerpt": "another test where a short limit races a start, without the helper, would reopen it",
+   "problem": "AR12 and AR13 give a call 1 s in all, counted from Git's start, while the fake ssh has yet to be born (after Git's own `-G` probe of it), note its id and set its trap. That is the race that decision 108 closed with `tests/ready.py`, and by that decision's last line it reopens it; neither case uses the helper nor carries the `clock` mark of decision 88. Five mutants' deaths stand on these two cases, and the CI's slower systems have not run them yet. There is a second race by construction: the script's first `sleep 1` ends about when the kit gives up, also at 1 s. A sleep that starts after `ps` took its picture is not in the tree; the shell holds its trap until that sleep ends, SIGKILL comes half a second later, and `asked` stays empty, so AR12 falls with the rule intact. The new text counts from the script's own word and moves the sleeps' ends away from the limit; counting from the word alone, with 1 s sleeps, would make the second race worse. It needs `from ready import ready_first` among the imports. How often either race is lost: to be validated.",
+   "new_text": "    (work.parent / \"asked\").write_text(\"\")\n    ready_first(monkeypatch, gitindex, work.parent / \"ready\")  # the wait counts from the ssh's own word that its trap is set (decision 108)\n    return work, *by_ssh(work, remote, f\"exec 2> /dev/null\\ntrap 'echo asked > {work.parent}/asked; [ {request.param} = stay ] || exit' TERM\\n: > {work.parent}/ready\\nfor n in 1 2 3 4 5 6 7 8 9 10 11 12; do sleep 0.7; done",
+   "citation": {
+    "type": "repository",
+    "file": "docs/DECISIONS.md",
+    "line": 856,
+    "excerpt": "another test where a short limit races a start, without the helper, would reopen it"
+   }
+  },
+  {
+   "id": "S-08",
+   "severity": "low",
+   "blocks": true,
+   "file": "tests/test_p13a_push.py",
+   "text_excerpt": "    monkeypatch.setattr(gitindex, \"QUIET\", 0.7, raising=False)\n    address, _ = by_ssh(work, remote, \"sleep 0.2; exec sh -c \\\"$last\\\"\")",
+   "source": "docs/DECISIONS.md, line 856",
+   "source_excerpt": "another test where a short limit races a start, without the helper, would reopen it",
+   "problem": "The same race as S-07, in AR14: the answer that has to come 'in silence' has 0.7 s from Git's start for Git's start, two starts of the fake ssh, its 0.2 s of sleep and the other end's program. On a slow or loaded system the wait is said and the case falls with the rule intact. The second push of the case stays right with the marker already there, since its sleep alone passes 0.7 s.",
+   "new_text": "    monkeypatch.setattr(gitindex, \"QUIET\", 0.7, raising=False)\n    ready_first(monkeypatch, gitindex, work.parent / \"ready\")  # the silence counts from the ssh's own start (decision 108)\n    address, _ = by_ssh(work, remote, f\": > {work.parent}/ready; sleep 0.2; exec sh -c \\\"$last\\\"\")",
+   "citation": {
+    "type": "repository",
+    "file": "docs/DECISIONS.md",
+    "line": 856,
+    "excerpt": "another test where a short limit races a start, without the helper, would reopen it"
+   }
+  },
+  {
+   "id": "S-09",
+   "severity": "low",
+   "blocks": true,
+   "file": "tests/test_p13a_push.py",
+   "text_excerpt": "location=gone)[0::2] == (0, [UNANSWERED])",
+   "source": "docs/method/expectations/P13a.md, line 67",
+   "source_excerpt": "it never stopped, and does not start to | passes, 2 read | passes, 2 read; the missing answer said |",
+   "problem": "AR6's row says '2 read', and the case drops the standard output by `[0::2]`: a forced push past the limit whose question fails, and which read nothing, would pass it. No other case counts what is read on that path. The recorded answer is 'clean: 2 commits, 5 files, 0 tags, 1 name' (outputs, 16). On the code before, the case stays red, by the missing line.",
+   "new_text": "location=gone) == (0, clean(2, 5, 0, 1), [UNANSWERED])",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P13a.md",
+    "line": 67,
+    "excerpt": "it never stopped, and does not start to | passes, 2 read | passes, 2 read; the missing answer said |"
+   }
+  },
+  {
+   "id": "S-10",
+   "severity": "low",
+   "blocks": true,
+   "file": "docs/not-caught.md",
+   "text_excerpt": "and the last line says when a `git fetch` would shorten the reading;",
+   "source": "docs/method/P13a/notes-outputs.txt, line 826",
+   "source_excerpt": "the fetch line not said, and a fetch shortens the reading: 25",
+   "problem": "The public sentence says more than the code does, by the step's own record: over the 319 worlds of whole clones, a fetch would have shortened the reading and nothing said so 25 times, against 20 times said; and it was said with no use 8 times. The expectation's line 39 explains why it cannot be otherwise.",
+   "new_text": "and the last line asks for a `git fetch` when a branch that your clone follows has moved there and commits that it held are read again;",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13a/notes-outputs.txt",
+    "line": 826,
+    "excerpt": "the fetch line not said, and a fetch shortens the reading: 25"
+   }
+  },
+  {
+   "id": "S-11",
+   "severity": "low",
+   "blocks": true,
+   "file": "docs/method/P13a/report.md",
+   "text_excerpt": "and, at the commit alone, one above a last paragraph whose every line starts with the repository's comment character, in a message given by `-m` or `-F`.",
+   "source": "docs/DECISIONS.md, line 1416",
+   "source_excerpt": "What is lost: past 1,000 commits, one slower than that is refused, where v1.0.0 would have waited.",
+   "problem": "The lines for the release's note leave out the one push that starts to be refused by the remote alone: past 1,000 commits, a new ref whose destination has not answered in 60 s, exit 4. 'What is printed that was not' leaves out its line too. Line 9 of the report, 'leaves things as in v1.0.0', does not hold for that case either.",
+   "new_text": "at the commit alone, one above a last paragraph whose every line starts with the repository's comment character, in a message given by `-m` or `-F`; and, past 1,000 commits, the push of a new ref whose destination has not answered in 60 s, which v1.0.0 would have waited for (decision 182).",
+   "citation": {
+    "type": "repository",
+    "file": "docs/DECISIONS.md",
+    "line": 1416,
+    "excerpt": "What is lost: past 1,000 commits, one slower than that is refused, where v1.0.0 would have waited."
+   }
+  },
+  {
+   "id": "S-12",
+   "severity": "low",
+   "blocks": true,
+   "file": "docs/method/P13a/report.md",
+   "text_excerpt": "and passes: 0.43 s, where it took 49.0 s and was refused for what the remote already held.",
+   "source": "docs/method/P13a/notes-outputs.txt, line 155",
+   "source_excerpt": "(b) a new branch: the whole git push: 49.012 s; the middle 49.012 s; exit 0, kit: clean: 1000 commits, 5580 files",
+   "problem": "The push that took 49.0 s was not refused: it ended with exit 0, clean, over the timing tool's own history, whose people are all on the list. The refusal is AR1's, another push. The first sentence of the report joins the two.",
+   "new_text": "and passes, where it was refused for what the remote already held; and ten commits over 990 that the remote has take 0.43 s as a new branch, from 49.0 s.",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13a/notes-outputs.txt",
+    "line": 155,
+    "excerpt": "(b) a new branch: the whole git push: 49.012 s; the middle 49.012 s; exit 0, kit: clean: 1000 commits, 5580 files"
+   }
+  },
+  {
+   "id": "S-13",
+   "severity": "low",
+   "blocks": false,
+   "file": "docs/DECISIONS.md",
+   "text_excerpt": "but for the wait above, and a time or the ceiling passed come back to the owner.",
+   "source": "docs/method/expectations/P13a.md, line 133",
+   "source_excerpt": "`PGP SIGNATURE` | refused by an e-mail; then passes, 1 read | passes, 1 read; then refused by the identity |",
+   "problem": "Decision 182 reopens for a push 'that v1.0.0 lets through clean and the new code refuses, but for the wait above'. The approved tables hold such pushes on purpose: a signed tag with a co-author on no list (ST1, ST3, ST4). As written, the decision reopens on the day it closes. The expectation's second promise (line 25) has the same gap.",
+   "new_text": "but for the wait above and for a signed tag whose own trailer is on no list, which the approved cases stop on purpose (ST1, ST3 and ST4), and a time or the ceiling passed come back to the owner.",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P13a.md",
+    "line": 133,
+    "excerpt": "`PGP SIGNATURE` | refused by an e-mail; then passes, 1 read | passes, 1 read; then refused by the identity |"
+   }
+  },
+  {
+   "id": "S-14",
+   "severity": "low",
+   "blocks": false,
+   "file": "docs/DECISIONS.md",
+   "text_excerpt": "is refused at the commit, where Git reads no trailer ([false-alarms.md](false-alarms.md)).",
+   "source": "src/privacy_kit/gitindex.py, line 213",
+   "source_excerpt": "    done = run([*comment, \"interpret-trailers\", \"--parse\", \"--no-divider\"]",
+   "problem": "The refusal comes because Git, told the repository's comment character, does read a trailer there: that is the kit's second reading. What finds none is Git with no configuration, as the push reads it. In that repository `git log` itself probably reads the trailer, since the same setting reaches it (to be validated). The expectation's line 41 says the same.",
+   "new_text": "is refused at the commit, though the push, which reads the message with no configuration, finds no trailer there ([false-alarms.md](false-alarms.md)).",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/gitindex.py",
+    "line": 213,
+    "excerpt": "    done = run([*comment, \"interpret-trailers\", \"--parse\", \"--no-divider\"]"
+   }
+  },
+  {
+   "id": "S-15",
+   "severity": "low",
+   "blocks": false,
+   "file": "src/privacy_kit/cli.py",
+   "text_excerpt": "UNANSWERED = \"kit: pre-push: the remote did not say what it already has, so the whole history was read\"",
+   "source": "src/privacy_kit/cli.py, line 438",
+   "source_excerpt": "        more, note = asked(root, args.arguments, tips, sent, len(there) < len(updates))",
+   "problem": "The line is not true in two cases. (1) In a push that moves main on and brings a new branch, main's old object is already in `sent`, so when the question fails only what stands above it is read, not the whole history. (2) In AR10 the remote did answer, and what failed was an object of this clone. The tests hold a copy of the text.",
+   "new_text": "UNANSWERED = \"kit: pre-push: what the remote already has could not be learned, so what it may have was read again\"",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/cli.py",
+    "line": 438,
+    "excerpt": "        more, note = asked(root, args.arguments, tips, sent, len(there) < len(updates))"
+   }
+  },
+  {
+   "id": "S-16",
+   "severity": "low",
+   "blocks": false,
+   "file": "tests/test_p13a_push.py",
+   "text_excerpt": "NEW = \"refs/heads/new\"",
+   "source": "tests/test_p13a_push.py, line 164",
+   "source_excerpt": "    git(work, \"config\", \"core.sshCommand\", str(script))",
+   "problem": "The file says that nothing in it reads this machine's ssh. Git takes `GIT_SSH_COMMAND` before `core.sshCommand` (Git's manual; to be validated), and the fixtures pass the machine's environment on. Where that variable is set, as an agent's sandbox may do for its proxy, the ssh cases would run the real ssh, and fall.",
+   "new_text": "NEW = \"refs/heads/new\"\n\n\n<at>pytest.fixture(autouse=True)\ndef no_ssh_of_this_machine(monkeypatch):\n    \"\"\"Git takes these before `core.sshCommand`, by which each case names its own script.\"\"\"\n    for key in (\"GIT_SSH_COMMAND\", \"GIT_SSH_VARIANT\"):\n        monkeypatch.delenv(key, raising=False)",
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_p13a_push.py",
+    "line": 164,
+    "excerpt": "    git(work, \"config\", \"core.sshCommand\", str(script))"
+   }
+  }
+ ],
+ "doubts": [
+  "S-02: that a sandbox refuses `ps` with a permission error, and that leaving Popen's `with` waits with no limit, are what I know of macOS and Python, not something run here. To be validated.",
+  "The quick judge: the only output recorded is the copy's, of 72 mutants (17), and the code that lands has 73. Is there an output for it? The report's rows on the mutants, on the older tests and on the None-check cite no section.",
+  "Rows that ask less than they say, beside AR6: AR2b takes one line of the output by `in`; PC2 asks `> 0` where the row says 1 connection; GF2 counts the two lines and does not show that the first comes before the reading. All three are for the list.",
+  "What SR1 would not notice: a commit listed and never searched, since `--read-list` is written from the walk itself. None of its thirteen pushes goes past the limit, leaves a partial clone, or has a question that fails; only the session's worlds do the first two.",
+  "A treeless clone with a sparse index: `indexed` calls `run` and not `git`, so the second try never comes. If the tree of `.privacy-kit/` is still at the remote, Git cannot expand the index without fetching, and the kit might say that the identities list is missing, exit 4, at a commit that v1.0.0 lets through. To be validated.",
+  "A partial clone with two promisor remotes: `pack-objects` asks each remote for the whole list at once, and one that lacks a single object may refuse it all, where v1.0.0 asked object by object. A list split between the two would end in exit 4. To be validated.",
+  "The expectation says that a partial clone fetches by itself 'what `git fetch` would bring'. Git's own on-demand fetch, as I know it, does not tell the remote what is already here, so in a large clone a moved branch may bring its whole history of commits and trees, with no notice and no limit. It was measured on small ones alone. To be validated.",
+  "A push typed with the address and not the remote's name gives the hook the address twice, so `tracked` finds no branch: neither the line on `git fetch` nor a partial clone's own fetch comes. Is that meant?",
+  "A destination given as a relative path is asked from the work tree's root. With a work tree set apart and the push typed outside it, Git may resolve the path from another folder, and another repository would answer. Far from the model, and v1.0.0 did the same past 1,000 commits. To be validated."
+ ]
+}

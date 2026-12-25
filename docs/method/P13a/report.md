@@ -4,11 +4,11 @@
 
 ## The result
 
-**A new branch over someone else's history is read for its own commits alone, and passes: 0.43 s, where it took 49.0 s and was refused for what the remote already held. A commit and a push go through in a partial clone by ssh. And a co-author who is on no list no longer passes in silence under another comment character, nor in a signed tag.**
+**A new branch over someone else's history is read for its own commits alone, and passes, where it was refused for what the remote already held; and ten commits over 990 that the remote has take 0.43 s as a new branch, from 49.0 s. A commit and a push go through in a partial clone by ssh. And a co-author who is on no list no longer passes in silence under another comment character, nor in a signed tag.**
 
-- **What is asked, and of whom:** the push's destination, once a push, whenever a ref is new to it or names there what this clone lacks. A remote that fails, keeps quiet for 60 s or stands at a rewritten address leaves things as in v1.0.0, and a line says so.
+- **What is asked, and of whom:** the push's destination, once a push, whenever a ref is new to it or names there what this clone lacks. A remote that fails, keeps quiet for 60 s or stands at a rewritten address leaves things as in v1.0.0, and a line says so; but past 1,000 commits, where v1.0.0 would wait for a mute one with no end, the push of a new ref stops at the 60 s (decision 182).
 - **No commit left unread:** in thirteen real pushes of the suite, and in 319 random worlds of whole clones and 105 of partial ones, each really pushed, all that arrived had been read (397 commits and tags in the worlds); and no push that v1.0.0 lets through clean was refused (41 and 42).
-- **What it costs:** one connection more at a push of a new branch, 0.56 to 0.96 s on GitHub, the middle of five (26), and up to 60 s before a mute remote.
+- **What it costs:** one connection more at a push of a new branch, 0.56 to 0.96 s on GitHub, the middle of five (26), and up to 60 s before a mute remote. In a partial clone, when a branch that it follows has moved, Git brings by itself that branch's whole history of commits and folders, and not only what is new: 9,004 objects, 976 KiB, for one commit over 3,001 (45); v1.0.0 does the same past 1,000 commits.
 
 ## Against the expectation, number by number
 
@@ -18,7 +18,7 @@
 | the red run | 54 failures in 4 sections, each by its `AssertionError` ([red.txt](red.txt)); the 10 rows with no red, and the proof, pass on the code before, as they have to |
 | the push's time, 3 s and 5 s | 0.40 s and 0.43 s, the middle of three each (38); before, 0.45 s and 49.0 s (10); by the tool, over other files, 0.39 s and 0.42 s (39), where it gave 0.90 s and 48.8 s (32) |
 | the other times | 12 of 12 measures within their limits: the history 42.8 s and, with a co-author in every message, 52.2 s of 60; a whole commit 0.71 s of 1 (39) |
-| 54 mutants new, 18 moved, 1 out | 55 new, 18 moved, 1 out; each dies at an assertion of its own case, by a quick judge of the notes that runs the case first with no mutant; `tools/mutants.py --reasons` is the acceptance's |
+| 54 mutants new, 18 moved, 1 out | 55 new, 18 moved, 1 out; each dies at an assertion of its own case, by a quick judge of the notes that runs the case first with no mutant. That judge does not read what stops the kit on the way: `tools/mutants.py --reasons`, the acceptance's, takes eight of them for errors until they declare it, as the step's checker found (46) |
 | the older tests | none deleted and none weakened; those of the expectation's list changed, and no other |
 | this repository's history by the new code | clean after each of the three commits that change how a message, a tag or a push is read; on the last, 240 commits and 2,074 files (40) |
 | the None-check and `tools/no_red.py` | at each commit that brings or changes a test: no test passes with the kit's functions returning None, and each test with no red has its mutant |
@@ -47,11 +47,20 @@ Nothing of the order of a cut was used.
 | a set built again at each item of a list, more than a square on a remote of many refs | the code read again |
 | the case of the tool held to 5 s on the commit that is past them | that commit's own suite |
 
+## What it does not see
+
+- **The proof reads the walk's own list:** SR1 would not notice a commit that the kit lists and never searches. What searches each listed commit has its own cases.
+- **The line on `git fetch` is not always said when a fetch would help:** 25 times in the 319 worlds of whole clones (24), and never in a push typed with the address and not with the remote's name, since Git gives the hook no name to look for.
+
+## Its checker
+
+16 findings and 9 doubts, no commit unread among them: [the triage](../skeptic/session-p13a-checker.md). What is of text is mended in this report and in the public list; what asks for code waits for the owner's word.
+
 ## For the release's note
 
 - **What starts to pass:** a new branch or a tag over what its destination already has; a commit and a push that need something left at the remote, in a partial clone by ssh; a co-author on the list, in the editor's message under another comment character, and in a signed tag.
-- **What starts to block:** a co-author or a sign-off on no list, in the same two places; and, at the commit alone, one above a last paragraph whose every line starts with the repository's comment character, in a message given by `-m` or `-F`.
-- **What is printed that was not:** the wait for a remote that keeps quiet, after 2 s; that it did not say what it has, so the whole history was read; and that a `git fetch` before the push would shorten the reading, last of all.
+- **What starts to block:** a co-author or a sign-off on no list, in the same two places; and, at the commit alone, one above a last paragraph whose every line starts with the repository's comment character, in a message given by `-m` or `-F`; and, past 1,000 commits, the push of a new ref whose destination has not answered in 60 s, which v1.0.0 would have waited for (decision 182).
+- **What is printed that was not:** the wait for a remote that keeps quiet, after 2 s; that it did not say what it has, so the whole history was read; and that a branch of the remote moved after the last fetch, so that a `git fetch` before the push would shorten the reading, last of all.
 - **What it asks of Git:** nothing more than before. From Git 2.45 on, no reading of a partial clone opens a connection.
 
 ## The mutants, commit by commit
