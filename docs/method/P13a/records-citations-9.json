@@ -1,0 +1,46 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1070,
+   "excerpt": "ask-answered-ended-too: at an assertion of its own case"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1083,
+   "excerpt": "(b) a new branch: the whole git push: "
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1106,
+   "excerpt": "timing: 12 measures; within their limits: 12"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1117,
+   "excerpt": "kit: clean: 243 commits, 2100 files, 1 tag,"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1126,
+   "excerpt": "against P1 to P5: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1134,
+   "excerpt": "against P1 to P5: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1152,
+   "excerpt": "in all: 1307 lines added outside docs/"
+  }
+ ]
+}

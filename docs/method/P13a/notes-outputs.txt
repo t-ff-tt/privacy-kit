@@ -1,6 +1,6 @@
 # P13a's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it; section 37 at the owner's decision on the review of the password's rule; sections 38 to 44 at the step's report, the measures on the code that lands; sections 45 and 46 at its checker's triage, what was proved of its findings; sections 47 and 48 at the expectation's amendment, what its cases gave before and after. The clock at this bring, by bring.py's `date`: Fri Dec 25 05:23:13 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it; section 37 at the owner's decision on the review of the password's rule; sections 38 to 44 at the step's report, the measures on the code that lands; sections 45 and 46 at its checker's triage, what was proved of its findings; sections 47 and 48 at the expectation's amendment, what its cases gave before and after; sections 49 to 55 at the checker's mends, the measures on the mended code. The clock at this bring, by bring.py's `date`: Fri Dec 25 05:35:34 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13a.out: P13a's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments; STATUS, the checks at P13a's start
 
@@ -972,3 +972,183 @@ tests/test_p13a_push.py::test_a_notice_that_cannot_be_written_ends_the_connectio
 tests/test_p13a_push.py::test_a_remote_that_answers_has_nothing_ended	push	(0, ['kit: clean: 0 commits, 0 files, 0 tags, 1 name'], [])
 tests/test_p13a_push.py::test_two_branches_that_moved_to_one_commit_are_said	push	(1, ['ceb0f01c9489 author: identity', '7800c6830b2d author: identity', 'kit: blocked: 2 findings'], ["kit: pre-push: a branch of the remote moved after this clone's last fetch, so commits that came from there were read again; a git fetch before the push avoids it"])
 tests/test_p13a_push.py::test_two_remotes_with_a_part_each_give_what_they_have	whole	(0, ['kit: clean: 14 commits, 11 files, 0 tags, 13 names'], [])
+
+## 49. instrument-w2.out: every mutant of the step but the four of the times' tool, by the acceptance's own instrument, on the code with the checker's mends; the report
+
+Fri Dec 25 05:27:10 -03 2026
+Fri Dec 25 05:20:10 -03 2026
+the kit: sha256 084c9b4afa981a6a39a9cb772c8b9a3de2d2151d688b269096b5782d5accf15c (src/privacy_kit/, the runner and the reader)
+identity-trailers-off: at an assertion of its own case
+tag-trailers-off: at an assertion of its own case
+push-location-printed: at an assertion of its own case
+view-replace-inherited: at an assertion of its own case
+ask-past-1000-alone: at an assertion of its own case
+ask-old-refs-trusted: at an assertion of its own case
+ask-forced-stops: at an assertion of its own case
+ask-waiting-unsaid: at an assertion of its own case
+ask-killed-with-no-word: at an assertion of its own case
+fetch-refuses: at an assertion of its own case
+fetch-unsaid: at an assertion of its own case
+partial-brought-one-by-one: at an assertion of its own case
+comments-off: at an assertion of its own case
+comments-string-off: at an assertion of its own case
+comments-cut-the-search: at an assertion of its own case
+signature-the-first-line: at an assertion of its own case
+signature-x509-off: at an assertion of its own case
+ask-notice-lost-waits: at an assertion of its own case
+mutants: 18; each at an assertion of its own case: 18
+exit 0
+Fri Dec 25 05:23:58 -03 2026
+Fri Dec 25 05:20:10 -03 2026
+the kit: sha256 084c9b4afa981a6a39a9cb772c8b9a3de2d2151d688b269096b5782d5accf15c (src/privacy_kit/, the runner and the reader)
+trailers-divider: at an assertion of its own case
+push-tracking-excluded: at an assertion of its own case
+ls-remote-off: at an assertion of its own case
+trailers-in-repository: at an assertion of its own case
+terms-message-off: at an assertion of its own case
+ask-new-refs-alone: at an assertion of its own case
+ask-moved-refs-trusted: at an assertion of its own case
+ask-rewritten-escapes: at an assertion of its own case
+ask-waiting-said-at-once: at an assertion of its own case
+ask-only-told-to-end: at an assertion of its own case
+fetch-said-before-the-rest: at an assertion of its own case
+fetch-said-at-the-end-alone: at an assertion of its own case
+partial-brought-in-the-clean-environment: at an assertion of its own case
+comments-alone: at an assertion of its own case
+comments-auto-off: at an assertion of its own case
+signature-off: at an assertion of its own case
+signature-cuts-the-search: at an assertion of its own case
+signature-ssh-off: at an assertion of its own case
+fetch-one-of-two-at-one-commit: at an assertion of its own case
+mutants: 19; each at an assertion of its own case: 19
+exit 0
+Fri Dec 25 05:24:01 -03 2026
+Fri Dec 25 05:20:10 -03 2026
+the kit: sha256 084c9b4afa981a6a39a9cb772c8b9a3de2d2151d688b269096b5782d5accf15c (src/privacy_kit/, the runner and the reader)
+history-latin1-off: at an assertion of its own case
+push-remote-object-kept: at an assertion of its own case
+ls-remote-missing-error: at an assertion of its own case
+ls-remote-by-name: at an assertion of its own case
+trailers-always-asked: at an assertion of its own case
+ask-origin-always: at an assertion of its own case
+ask-moved-refs-trusted-below-1000: at an assertion of its own case
+ask-other-failure-stops: at an assertion of its own case
+ask-waits-for-ever: at an assertion of its own case
+fetch-said-of-any-ref: at an assertion of its own case
+partial-moved-branch-not-fetched: at an assertion of its own case
+reading-opens-a-connection: at an assertion of its own case
+partial-not-given-is-unreadable: at an assertion of its own case
+comments-in-the-push: at an assertion of its own case
+comments-the-first-read: at an assertion of its own case
+signature-alone: at an assertion of its own case
+signature-pgp-off: at an assertion of its own case
+ask-damaged-branch-refuses: at an assertion of its own case
+partial-two-remotes-asked-once: at an assertion of its own case
+mutants: 19; each at an assertion of its own case: 19
+exit 0
+Fri Dec 25 05:24:00 -03 2026
+Fri Dec 25 05:20:10 -03 2026
+the kit: sha256 084c9b4afa981a6a39a9cb772c8b9a3de2d2151d688b269096b5782d5accf15c (src/privacy_kit/, the runner and the reader)
+tag-message-off: at an assertion of its own case
+push-missing-remote-object: at an assertion of its own case
+ls-remote-failure-passes: at an assertion of its own case
+exceptions-list-from-head: at an assertion of its own case
+readme-push-of-any-reading: at an assertion of its own case
+ask-twice: at an assertion of its own case
+ask-failure-stops: at an assertion of its own case
+ask-unanswered-unsaid: at an assertion of its own case
+ask-ssh-left-alive: at an assertion of its own case
+fetch-said-by-another-remote-s-refs: at an assertion of its own case
+partial-past-1000-not-asked-again: at an assertion of its own case
+partial-reading-not-made-again: at an assertion of its own case
+partial-older-git-each-ref-fetched: at an assertion of its own case
+comments-not-the-commit-s-own: at an assertion of its own case
+comments-with-the-whole-configuration: at an assertion of its own case
+signature-in-a-commit: at an assertion of its own case
+signature-pgp-message-off: at an assertion of its own case
+ask-ps-refused-waits: at an assertion of its own case
+ask-answered-ended-too: at an assertion of its own case
+mutants: 19; each at an assertion of its own case: 19
+exit 0
+Fri Dec 25 05:24:02 -03 2026
+exit 0
+Fri Dec 25 05:27:10 -03 2026
+
+## 50. push-times-mended-p13a.out: the push's time on the mended code, as before any change: the middle of three; the report
+
+Fri Dec 25 05:24:39 -03 2026
+the history: 1000 commits, 602 own files, the remote's main 10 commits before the tip; the kit: kit 1.1.0.dev0
+(a) a branch the remote has: the whole git push: 0.404, 0.404, 0.404 s; the middle 0.404 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name; the remote has the tip: yes
+(a) a branch the remote has: the hook alone:     0.346, 0.352, 0.357 s; the middle 0.352 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name
+(b) a new branch: the whole git push: 0.434, 0.434, 0.432 s; the middle 0.434 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name; the remote has the tip: yes
+(b) a new branch: the hook alone:     0.379, 0.382, 0.382 s; the middle 0.382 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name
+quiet from its start to its end: 2 readings, 0 with another session's run; the load before 3.40; attempt 1
+exit 0
+Fri Dec 25 05:24:47 -03 2026
+
+## 51. timing-mended-p13a.out: tools/timing.py whole, on the mended code; the report
+
+Fri Dec 25 05:24:47 -03 2026
+the kit: sha256 084c9b4afa981a6a39a9cb772c8b9a3de2d2151d688b269096b5782d5accf15c (src/privacy_kit/, the runner and the reader)
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path, meta_user_id), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.601 s, exit 0; limit 1 s: within
+a commit of 1000 files: 8.141 s, exit 0; limit 10 s: within
+the trap: 2.188 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 602; limit 1048576 bytes: within
+the slowest search: 0.293 s, in this process; limit 2 s: within
+a dense file: 0.663 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 43.006 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 52.584 s, exit 0; limit 60 s: within
+the installed hook: 0.595 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.714 s, exit 0; limit 1 s: within
+a push to a branch the remote has, 10 commits of 1000: 0.419 s, exit 0, 10 commits read; limit 3 s: within
+a push of a new branch, 10 commits of 1000: 0.439 s, exit 0, 10 commits read; limit 5 s: within
+timing: 12 measures; within their limits: 12
+quiet from its start to its end: 25 readings, 0 with another session's run; the load before 3.34; attempt 1
+exit 0
+Fri Dec 25 05:26:52 -03 2026
+
+## 52. hr-mended-p13a.out: this repository's whole history read by the mended code; the report
+
+Fri Dec 25 05:27:10 -03 2026
+kit: exceptions: 1
+kit: exception: docs/method/expectations/P12.md: password_assignment: 5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8: the approved expectation's own example of a common word that a typed key blocks, no secret
+kit: identities: 7
+kit: clean: 243 commits, 2100 files, 1 tag, 4 names
+kit: private terms: off: --no-private-terms
+exit 0
+Fri Dec 25 05:28:15 -03 2026
+
+## 53. fz-mended-a-p13a.out: random worlds of whole clones, v1.0.0's code beside the mended one, each really pushed; the report
+
+Fri Dec 25 05:27:10 -03 2026
+whole clones, seeds 20000 to 20329:   not said, and no branch that this clone follows had moved: 15;   not said, and what the followed branch was does not shorten the reading: 10;   said and no use: the branch was rewritten there: 8; arrived: 304; commits v1.0.0 reads: 770; exit 0 then 0: 234; exit 1 then 0: 34; exit 1 then 1: 51; no push: 11; the fetch line not said, and a fetch does not shorten the reading: 266; the fetch line not said, and a fetch shortens the reading: 25; the fetch line said, and a fetch does not shorten the reading: 8; the fetch line said, and a fetch shortens the reading: 20; the new one: 411; worlds: 319
+against P1 to P5: 0
+exit 0
+Fri Dec 25 05:33:43 -03 2026
+
+## 54. fz-mended-b-p13a.out: random worlds of partial clones, the same way; the report
+
+Fri Dec 25 05:27:10 -03 2026
+partial clones, seeds 30000 to 30109:   not said, and no branch that this clone follows had moved: 2; arrived: 93; commits v1.0.0 reads: 239; exit 0 then 0: 89; exit 1 then 0: 7; exit 1 then 1: 9; no push: 1; no world: Git could not give the clone its commits: 4; the fetch line not said, and a fetch does not shorten the reading: 103; the fetch line not said, and a fetch shortens the reading: 2; the new one: 99; worlds: 105
+against P1 to P5: 0
+exit 0
+Fri Dec 25 05:29:24 -03 2026
+
+## 55. size-mended-p13a.out: the step's lines outside docs/, the mends among them, by item; the report
+
+Fri Dec 25 05:27:10 -03 2026
+?: 2 lines; tests 2
+A: 444 lines; src 118, tests 282, mutants 44
+B: 202 lines; src 39, tests 145, mutants 18
+C: 128 lines; src 33, tests 81, mutants 14
+E: 154 lines; src 33, tests 103, mutants 18
+F: 78 lines; src 9, tests 51, mutants 18
+the README's count: 2 lines; README 2
+the older mutants moved: 19 lines; mutants 19
+the page's numbers: 21 lines; tests 9, mutants 2, tools 10
+the proof: 165 lines; tests 165
+the push's time: 92 lines; tests 24, mutants 8, tools 60
+in all: 1307 lines added outside docs/; with no owner 2 ['tests/test_push.py:370', 'tests/test_push.py:375']
+exit 0
+Fri Dec 25 05:27:11 -03 2026

@@ -1,28 +1,28 @@
 # P13a's report: the push and the clone
 
-*Written as the step goes, against [its expectation](../expectations/P13a.md), number by number. No time typed (decision 110). P13a, the fourth step of v1.1: its base is `796040d`. Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named. The outputs of its checker, its acceptance and its push come after this text.*
+*Written as the step goes, against [its expectation](../expectations/P13a.md), number by number. No time typed (decision 110). P13a, the fourth step of v1.1: its base is `796040d`. Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named. The outputs of its pinned kit, its acceptance and its push come after this text.*
 
 ## The result
 
 **A new branch over someone else's history is read for its own commits alone, and passes, where it was refused for what the remote already held; and ten commits over 990 that the remote has take 0.43 s as a new branch, from 49.0 s. A commit and a push go through in a partial clone by ssh. And a co-author who is on no list no longer passes in silence under another comment character, nor in a signed tag.**
 
 - **What is asked, and of whom:** the push's destination, once a push, whenever a ref is new to it or names there what this clone lacks. A remote that fails, keeps quiet for 60 s or stands at a rewritten address leaves things as in v1.0.0, and a line says so; but past 1,000 commits, where v1.0.0 would wait for a mute one with no end, the push of a new ref stops at the 60 s (decision 182).
-- **No commit left unread:** in thirteen real pushes of the suite, and in 319 random worlds of whole clones and 105 of partial ones, each really pushed, all that arrived had been read (397 commits and tags in the worlds); and no push that v1.0.0 lets through clean was refused (41 and 42).
+- **No commit left unread:** in thirteen real pushes of the suite, and in 319 random worlds of whole clones and 105 of partial ones, each really pushed, all that arrived had been read (397 commits and tags in the worlds); and no push that v1.0.0 lets through clean was refused (53 and 54, on the code with its checker's mends; 41 and 42, before them).
 - **What it costs:** one connection more at a push of a new branch, 0.56 to 0.96 s on GitHub, the middle of five (26), and up to 60 s before a mute remote. In a partial clone, when a branch that it follows has moved, Git brings by itself that branch's whole history of commits and folders, and not only what is new: 9,004 objects, 976 KiB, for one commit over 3,001 (45); v1.0.0 does the same past 1,000 commits.
 
 ## Against the expectation, number by number
 
 | What the expectation asks | What came out |
 |---|---|
-| its 55 rows of cases | every one as written, on the code that lands; the Before is v1.0.0's own too (34) |
-| the red run | 54 failures in 4 sections, each by its `AssertionError` ([red.txt](red.txt)); the 10 rows with no red, and the proof, pass on the code before, as they have to |
-| the push's time, 3 s and 5 s | 0.40 s and 0.43 s, the middle of three each (38); before, 0.45 s and 49.0 s (10); by the tool, over other files, 0.39 s and 0.42 s (39), where it gave 0.90 s and 48.8 s (32) |
-| the other times | 12 of 12 measures within their limits: the history 42.8 s and, with a co-author in every message, 52.2 s of 60; a whole commit 0.71 s of 1 (39) |
-| 54 mutants new, 18 moved, 1 out | 55 new, 18 moved, 1 out; each dies at an assertion of its own case, by a quick judge of the notes that runs the case first with no mutant. That judge does not read what stops the kit on the way: `tools/mutants.py --reasons`, the acceptance's, takes eight of them for errors until they declare it, as the step's checker found (46) |
+| its 55 rows of cases, and the nine of its amendment | every one as written, on the code that lands, AR10's as the amendment changes it; the Before of the 55 is v1.0.0's own too (34), and that of the nine is the code before the mends (47) |
+| the red run | 68 failures in 5 sections, each by its `AssertionError` ([red.txt](red.txt)); the 10 rows with no red, the amendment's AR17 and the proof pass on the code before, as they have to |
+| the push's time, 3 s and 5 s | 0.40 s and 0.43 s, the middle of three each, on the code with its checker's mends (50), and 0.40 s and 0.43 s before them (38); at the start, 0.45 s and 49.0 s (10); by the tool, over other files, 0.42 s and 0.44 s (51), where it gave 0.90 s and 48.8 s (32) |
+| the other times | 12 of 12 measures within their limits: the history 43.0 s and, with a co-author in every message, 52.6 s of 60; a whole commit 0.71 s of 1 (51) |
+| 54 mutants new, 18 moved, 1 out; and the amendment's 6 new | 61 new, 18 moved, 1 out. 75 of them, all but the four of the times' tool, die at an assertion of their own case by the acceptance's instrument, `tools/mutants.py --reasons`, on the mended code (49). A quick judge of the notes had said it of all before the checker, but it does not read what stops the kit on the way, which eight of them had yet to declare (46) |
 | the older tests | none deleted and none weakened; those of the expectation's list changed, and no other |
-| this repository's history by the new code | clean after each of the three commits that change how a message, a tag or a push is read; on the last, 240 commits and 2,074 files (40) |
+| this repository's history by the new code | clean after each of the three commits that change how a message, a tag or a push is read (40), and by the mended code: 243 commits and 2,100 files (52) |
 | the None-check and `tools/no_red.py` | at each commit that brings or changes a test: no test passes with the kit's functions returning None, and each test with no red has its mutant |
-| the size, 1,125 to 1,355, the ceiling 2,030 | 1,169 lines added outside `docs/` (43): the push's time 92; the proof 165; the remote asked 367; a partial clone 175; `git fetch` said 95; the comment character 154; a signed tag 78; the older mutants whose line moved 19; LR4 and the two fixtures 2; the page's two numbers 21; the README's count 1 |
+| the size, 1,125 to 1,355, the ceiling 2,030 | 1,307 lines added outside `docs/`, the checker's mends among them (55): the push's time 92; the proof 165; the remote asked 444; a partial clone 202; `git fetch` said 128; the comment character 154; a signed tag 78; the older mutants whose line moved 19; LR4 and the two fixtures 2; the page's two numbers 21; the README's two counts 2 |
 
 Nothing of the order of a cut was used.
 
@@ -35,6 +35,7 @@ Nothing of the order of a cut was used.
 - **A known false alarm, written:** the price of the comment character, which the expectation tells, is a line of [false-alarms.md](../../false-alarms.md), with two ways out, each tried (36).
 - **Four lines of [not-caught.md](../../not-caught.md) are decision 183's,** each shape proved on v1.0.0 and on `main` (31 and 33). A connection string in a `.yml`, a `.properties` or a shell script is stopped already; Azure's keys pass there too.
 - **An outside review of the password's rule, the owner's own, came back while the step's suites ran.** Nothing of P13a's code changes for it: its points, run again here (37), have their place at P13c (decision 183, its note).
+- **The suite refused the first form of one mend:** whatever left the wait for a mute remote was caught by a generic `except`, which the kit holds only at its two doors (decision 89). It is a `finally` now, with the same cases, one more, AR17, and a mutant of its own.
 
 ## What the step caught in itself, before each commit
 
@@ -50,17 +51,17 @@ Nothing of the order of a cut was used.
 ## What it does not see
 
 - **The proof reads the walk's own list:** SR1 would not notice a commit that the kit lists and never searches. What searches each listed commit has its own cases.
-- **The line on `git fetch` is not always said when a fetch would help:** 25 times in the 319 worlds of whole clones (24), and never in a push typed with the address and not with the remote's name, since Git gives the hook no name to look for.
+- **The line on `git fetch` is not always said when a fetch would help:** 25 times in the 319 worlds of whole clones (53), and never in a push typed with the address and not with the remote's name, since Git gives the hook no name to look for.
 
 ## Its checker
 
-16 findings and 9 doubts, no commit unread among them: [the triage](../skeptic/session-p13a-checker.md). What is of text is mended in this report and in the public list; what asks for code waits for the owner's word.
+16 findings and 9 doubts, no commit unread among them: [the triage](../skeptic/session-p13a-checker.md). What is of text was mended in this report and in the public list. What asked for code, four defects of the step's own, went in by the owner's word after [the expectation's amendment](../expectations/P13a.md), with the tests and the mutants that follow it.
 
 ## For the release's note
 
 - **What starts to pass:** a new branch or a tag over what its destination already has; a commit and a push that need something left at the remote, in a partial clone by ssh; a co-author on the list, in the editor's message under another comment character, and in a signed tag.
 - **What starts to block:** a co-author or a sign-off on no list, in the same two places; and, at the commit alone, one above a last paragraph whose every line starts with the repository's comment character, in a message given by `-m` or `-F`; and, past 1,000 commits, the push of a new ref whose destination has not answered in 60 s, which v1.0.0 would have waited for (decision 182).
-- **What is printed that was not:** the wait for a remote that keeps quiet, after 2 s; that it did not say what it has, so the whole history was read; and that a branch of the remote moved after the last fetch, so that a `git fetch` before the push would shorten the reading, last of all.
+- **What is printed that was not:** the wait for a remote that keeps quiet, after 2 s; that what the remote already has could not be learned, so what it may have was read again; and that a branch of the remote moved after the last fetch, so that a `git fetch` before the push would shorten the reading, last of all.
 - **What it asks of Git:** nothing more than before. From Git 2.45 on, no reading of a partial clone opens a connection.
 
 ## The mutants, commit by commit
@@ -71,3 +72,4 @@ Nothing of the order of a cut was used.
 - **the remote asked, a partial clone and `git fetch` said:** 32 new: `ask-past-1000-alone`, `ask-new-refs-alone`, `ask-origin-always`, `ask-twice`, `ask-old-refs-trusted`, `ask-moved-refs-trusted`, `ask-moved-refs-trusted-below-1000`, `ask-failure-stops`, `ask-forced-stops`, `ask-rewritten-escapes`, `ask-other-failure-stops`, `ask-unanswered-unsaid`, `ask-waiting-unsaid`, `ask-waiting-said-at-once`, `ask-waits-for-ever`, `ask-ssh-left-alive`, `ask-killed-with-no-word`, `ask-only-told-to-end`, `fetch-said-of-any-ref`, `fetch-said-by-another-remote-s-refs`, `fetch-refuses`, `fetch-said-before-the-rest`, `partial-moved-branch-not-fetched`, `partial-past-1000-not-asked-again`, `fetch-unsaid`, `fetch-said-at-the-end-alone`, `reading-opens-a-connection`, `partial-reading-not-made-again`, `partial-brought-one-by-one`, `partial-brought-in-the-clean-environment`, `partial-not-given-is-unreadable`, `partial-older-git-each-ref-fetched`; 10 of before whose line moved, each the same change on today's code: `push-tracking-excluded`, `push-remote-object-kept`, `push-missing-remote-object`, `push-location-printed`, `ls-remote-off`, `ls-remote-missing-error`, `ls-remote-failure-passes`, `view-replace-inherited`, `ls-remote-by-name`, `exceptions-list-from-head`; 1 out, since what it planted is now the rule: `ls-remote-always`.
 - **the comment character:** 9 new: `comments-off`, `comments-alone`, `comments-in-the-push`, `comments-not-the-commit-s-own`, `comments-string-off`, `comments-auto-off`, `comments-the-first-read`, `comments-with-the-whole-configuration`, `comments-cut-the-search`; 5 of before whose line moved, each the same change on today's code: `identity-trailers-off`, `trailers-divider`, `trailers-in-repository`, `terms-message-off`, `trailers-always-asked`.
 - **a signed tag:** 9 new: `signature-off`, `signature-alone`, `signature-in-a-commit`, `signature-the-first-line`, `signature-cuts-the-search`, `signature-pgp-off`, `signature-pgp-message-off`, `signature-x509-off`, `signature-ssh-off`; 4 of before whose line moved, each the same change on today's code: `identity-trailers-off`, `history-latin1-off`, `tag-message-off`, `tag-trailers-off`.
+- **the mends of its checker:** 6 new: `ask-damaged-branch-refuses`, `ask-ps-refused-waits`, `ask-notice-lost-waits`, `ask-answered-ended-too`, `fetch-one-of-two-at-one-commit`, `partial-two-remotes-asked-once`; 21 of the step's own whose line moved, or that now declare what stops the kit: `ls-remote-by-name`, `ask-origin-always`, `ask-moved-refs-trusted`, `ask-moved-refs-trusted-below-1000`, `ask-failure-stops`, `ask-forced-stops`, `ask-rewritten-escapes`, `ask-other-failure-stops`, `ask-waiting-unsaid`, `ask-waiting-said-at-once`, `ask-waits-for-ever`, `ask-ssh-left-alive`, `ask-killed-with-no-word`, `ask-only-told-to-end`, `fetch-said-of-any-ref`, `fetch-said-by-another-remote-s-refs`, `partial-moved-branch-not-fetched`, `fetch-unsaid`, `partial-reading-not-made-again`, `partial-brought-one-by-one`, `partial-brought-in-the-clean-environment`. `ask-origin-always` names the fetch side by its address, since a name reads as a rewritten one.

@@ -45,7 +45,7 @@ REWRITTEN = ("kit: pre-push: Git's configuration rewrites the push's destination
 WAITING = ("kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is "
            "for this")  # P13a, A
 SILENT = f"kit: pre-push: the remote did not say in {gitindex.WHOLE} s what it already has; push again"
-UNANSWERED = "kit: pre-push: the remote did not say what it already has, so the whole history was read"
+UNANSWERED = "kit: pre-push: what the remote already has could not be learned, so what it may have was read again"
 UNFETCHED = ("kit: pre-push: a branch of the remote moved after this clone's last fetch, so commits that came from there were read "
              "again; a git fetch before the push avoids it")  # P13a, C
 NAMED = "review: it names a {}, which the kit does not read; point it at a commit"
@@ -378,6 +378,22 @@ def peeled(root, oid, kind, tags):
     return oid, kind
 
 
+def behind(root, remote, listed, tips, held):
+    """Of the branches this clone follows that have moved there since its last fetch, when what they were would shorten the reading:
+    what a partial clone's Git brings of them, and the line on `git fetch` when some are still missing, or None. It serves the
+    reading's length and that line alone, so an object of theirs that is damaged here refuses nothing."""
+    try:
+        old, have = {f"refs/heads/{name}": oid for name, oid in gitindex.tracked(root, remote).items()}, set(held)
+        moved = [(oid, old[ref]) for oid, ref in listed if ref in old and oid not in have]  # in pairs, since two may meet there at one commit
+        shorter = lambda got: moved and gitindex.count(root, tips, held + got + [was for oid, was in moved if oid not in got]) < gitindex.count(root, tips, held + got)
+        if not shorter([]):
+            return [], None
+        brought = gitindex.present(root, [oid for oid, _ in moved])
+        return brought, UNFETCHED if shorter(brought) else None
+    except gitindex.GitError:
+        return [], None
+
+
 def asked(root, arguments, tips, sent, new):
     """What the push's destination has besides `sent`, asked of it at that moment (decision 169): the objects its refs name that
     this clone holds; and the line that says why the whole history, or a part of it, was read again, or None. A remote that
@@ -387,15 +403,10 @@ def asked(root, arguments, tips, sent, new):
     try:
         listed = gitindex.remote_objects(root, destination, lambda: print(WAITING, file=sys.stderr, flush=True))
         held = gitindex.here(root, [oid for oid, _ in listed])
-        old, have = {f"refs/heads/{name}": oid for name, oid in gitindex.tracked(root, remote).items()}, set(held)
-        moved = {oid: old[ref] for oid, ref in listed if ref in old and oid not in have}
-        shorter = lambda: moved and gitindex.count(root, tips, sent + held + list(moved.values())) < gitindex.count(root, tips, sent + held)
-        if shorter():  # what is read again came from the remote: a partial clone's Git fetches those branches, one connection each
-            held += gitindex.present(root, list(moved))
-            moved = {oid: was for oid, was in moved.items() if oid not in held}
+        brought, note = behind(root, remote, listed, tips, sent + held)
+        held += brought
         if gitindex.count(root, tips, sent + held) > PAST:  # and, as before, every other (decision 76)
             held += gitindex.present(root, [oid for oid, _ in listed])
-        note = UNFETCHED if shorter() else None
         if note and gitindex.count(root, tips, sent + held) > PAST:  # a long reading: said before it too, while there is time to stop it
             print(note, file=sys.stderr, flush=True)
         return held, note

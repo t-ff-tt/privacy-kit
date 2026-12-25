@@ -87,26 +87,33 @@ def run(args, data=None, inherit=False, trailers=False, waiting=None, thrown=Fal
     except FileNotFoundError:
         raise GitMissing from None
     with child:
-        for seconds, then in ((QUIET, waiting), (WHOLE - QUIET, None)):
-            try:
-                out, _ = child.communicate(timeout=seconds)
-                return subprocess.CompletedProcess(args, child.returncode, out)
-            except subprocess.TimeoutExpired:
-                if then:
-                    then()
         try:
-            table = subprocess.run(["ps", "-A", "-o", "pid=", "-o", "ppid="], capture_output=True).stdout
-        except FileNotFoundError:
-            table = b""
-        tree = under(table, child.pid)
-        for sign, after in ((signal.SIGTERM, 0.5), (signal.SIGKILL, 0)):  # the first lets what asks for a password give the terminal its echo back
-            for pid in tree:
+            for seconds, then in ((QUIET, waiting), (WHOLE - QUIET, None)):
                 try:
-                    os.kill(pid, sign)
-                except OSError:  # it has ended already
-                    pass
-            time.sleep(after)
-    raise Silent
+                    out, _ = child.communicate(timeout=seconds)
+                    return subprocess.CompletedProcess(args, child.returncode, out)
+                except subprocess.TimeoutExpired:
+                    if then:
+                        then()
+            raise Silent
+        finally:
+            if child.returncode is None:  # it leaves with no answer, whatever the reason: the `with` would wait for the remote with no limit
+                try:
+                    table = subprocess.run(["ps", "-A", "-o", "pid=", "-o", "ppid="], capture_output=True).stdout
+                except OSError:  # none, or one that may not run, as macOS's inside a sandbox: Git alone is asked, and passes the word on
+                    table = b""
+                end(under(table, child.pid))
+
+
+def end(tree):
+    """These processes, ended: asked to, so that what waits for a password gives the terminal its echo back, and made to half a second later."""
+    for sign, after in ((signal.SIGTERM, 0.5), (signal.SIGKILL, 0)):
+        for pid in tree:
+            try:
+                os.kill(pid, sign)
+            except OSError:  # it has ended already
+                pass
+        time.sleep(after)
 
 
 def under(table, pid):
@@ -256,12 +263,17 @@ def partial(root):
 def checked(root, oids):
     """Git's line on each object, by `git cat-file --batch-check`. What a partial clone lacks of them is brought first, in one
     connection, by the fetch that `git pack-objects` makes of what it is given to pack, in the environment as it is, as
-    `ls-remote`; its output is thrown away (P13a, B)."""
+    `ls-remote`; its output is thrown away (P13a, B). That asks a remote for the whole list: when two remotes hold a part each,
+    what is still missing is asked for one by one, each remote in turn."""
     found = lines_of(git(root, "cat-file", "--batch-check", data=lines(oids)))
     lacking = [oid for oid, line in zip(oids, found) if line.endswith(b" missing")]
     if lacking and partial(root):
-        run(["-C", root, "pack-objects", "-q", "--stdout", "--window=0"], lines(lacking), inherit=True, thrown=True)
-        found = lines_of(git(root, "cat-file", "--batch-check", data=lines(oids)))
+        for command in (["pack-objects", "-q", "--stdout", "--window=0"], ["cat-file", "--batch-check"]):
+            run(["-C", root, *command], lines(lacking), inherit=True, thrown=True)
+            found = lines_of(git(root, "cat-file", "--batch-check", data=lines(oids)))
+            lacking = [oid for oid, line in zip(oids, found) if line.endswith(b" missing")]
+            if not lacking:
+                break
     return found
 
 

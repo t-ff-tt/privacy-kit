@@ -15,6 +15,7 @@ import pytest
 
 from privacy_kit import cli, gitindex
 from repos import ENVIRONMENT, committed, git, head, made, write
+from ready import ready_first
 from venvs import SRC
 from test_push import GIT_FAILED, UNANSWERED, bare, blocked, clean, line, long_clone, long_history, push, token  # noqa: F401  the fixture among them
 
@@ -25,6 +26,13 @@ SILENT = "kit: pre-push: the remote did not say in 60 s what it already has; pus
 UNFETCHED = ("kit: pre-push: a branch of the remote moved after this clone's last fetch, so commits that came from there were read "
              "again; a git fetch before the push avoids it")
 NEW = "refs/heads/new"
+
+
+@pytest.fixture(autouse=True)
+def no_ssh_of_this_machine_s(monkeypatch):
+    """Git takes these before `core.sshCommand`, by which each case names its own script."""
+    for name in ("GIT_SSH_COMMAND", "GIT_SSH", "GIT_SSH_VARIANT"):
+        monkeypatch.delenv(name, raising=False)
 
 
 @pytest.fixture
@@ -44,9 +52,9 @@ def team(tmp_path, monkeypatch):
     return work, remote
 
 
-def refused(work, *more):
+def refused(work, *more, first=()):
     """What the push mode says when it reads the two commits of someone else's again, their author on no list."""
-    return (1, blocked(*[f"{oid[:12]} author: identity" for oid in git(work, "rev-list", "--reverse", "--author=out@example.org", "HEAD").decode().split()]), list(more))
+    return (1, blocked(*first, *[f"{oid[:12]} author: identity" for oid in git(work, "rev-list", "--reverse", "--author=out@example.org", "HEAD").decode().split()]), list(more))
 
 
 def moved(work, remote, branch="main", **files):
@@ -86,8 +94,7 @@ def test_a_commit_that_left_a_branch_that_moved_is_still_read(team, capsys, monk
     git(work, "push", "-q", "origin", "new:main")
     git(remote, "update-ref", "refs/heads/main", f"{leaked}~1")
     moved(work, remote)
-    code, out, err = push(capsys, monkeypatch, line(leaked, ref=NEW), location=str(remote))
-    assert (code, f"{leaked[:12]} k.txt:1: token" in out, err) == (1, True, [UNFETCHED])
+    assert push(capsys, monkeypatch, line(leaked, ref=NEW), location=str(remote)) == refused(work, UNFETCHED, first=[f"{leaked[:12]} k.txt:1: token"])
 
 
 def test_a_push_over_what_this_clone_lacks_asks_too(team, capsys, monkeypatch):  # AR3: another branch of the remote's has what is here
@@ -117,7 +124,7 @@ def test_a_forced_push_past_1000_commits_never_stops_for_the_question(tmp_path, 
     committed(work, {"a.txt": "a\n"})
     tip = committed(work, {"b.txt": "b\n"})
     gone = str(tmp_path / "gone.git")
-    assert push(capsys, monkeypatch, line(tip, "e" * 40, ref=NEW), location=gone)[0::2] == (0, [UNANSWERED])
+    assert push(capsys, monkeypatch, line(tip, "e" * 40, ref=NEW), location=gone) == (0, clean(2, 5, 0, 1), [UNANSWERED])
 
 
 def test_the_destination_is_asked_and_not_the_fetch_side(team, capsys, monkeypatch):  # AR7, RM1's case under 1,000 commits
@@ -142,13 +149,28 @@ def test_a_tag_alone_reads_no_commit_that_the_remote_has(team, capsys, monkeypat
     assert push(capsys, monkeypatch, line(head(work, "refs/tags/v1"), ref="refs/tags/v1"), location=str(remote)) == (0, clean(0, 0, tags, 1), [])
 
 
-def test_an_object_that_git_cannot_read_leaves_things_as_they_were(team, capsys, monkeypatch):  # AR10: someone else's branch, damaged here
+def damaged(work, oid):
+    loose = work / ".git/objects" / oid[:2] / oid[2:]
+    loose.unlink()
+    loose.write_bytes(b"damaged")
+
+
+@pytest.mark.parametrize("past", [1000, 1])
+def test_a_branch_damaged_here_refuses_nothing(team, capsys, monkeypatch, past):  # AR10: someone else's, on both sides of the limit; as in v1.0.0, it is not here
     work, remote = team
     other = moved(work, remote, "theirs")
     git(work, "fetch", "-q", "origin", "theirs")
-    loose = work / ".git/objects" / other[:2] / other[2:]
-    loose.unlink()
-    loose.write_bytes(b"damaged")
+    damaged(work, other)
+    monkeypatch.setattr(cli, "PAST", past)
+    assert push(capsys, monkeypatch, line(head(work), ref=NEW), location=str(remote)) == (0, clean(0, 0, 0, 1), [])
+
+
+def test_an_object_that_git_cannot_read_leaves_things_as_they_were(team, capsys, monkeypatch):  # AR10b: damaged below a commit that is here, so that no reading can leave it out
+    work, remote = team
+    below = moved(work, remote, "theirs")
+    git(work.parent / "other-theirs", "push", "-q", "origin", f"{committed(work.parent / 'other-theirs', {'more.txt': 'more'})}:refs/heads/theirs")
+    git(work, "fetch", "-q", "origin", "theirs")
+    damaged(work, below)
     assert push(capsys, monkeypatch, line(head(work), ref=NEW), location=str(remote)) == refused(work, UNANSWERED)
 
 
@@ -182,8 +204,15 @@ def mute(team, monkeypatch, request):
     monkeypatch.setenv("SSH_AUTH_SOCK", "a-socket")
     monkeypatch.setattr(gitindex, "QUIET", 0.5, raising=False)  # the code before has neither, and no end to its wait
     monkeypatch.setattr(gitindex, "WHOLE", 1, raising=False)
+    return work, *by_mute_ssh(work, remote, monkeypatch, request.param)
+
+
+def by_mute_ssh(work, remote, monkeypatch, kind):
+    """Its limits count from the script's own word that its trap is set (decision 108), and no sleep of its ends beside one."""
     (work.parent / "asked").write_text("")
-    return work, *by_ssh(work, remote, f"exec 2> /dev/null\ntrap 'echo asked > {work.parent}/asked; [ {request.param} = stay ] || exit' TERM\nfor n in 1 2 3 4 5 6 7 8; do sleep 1; done\necho by itself > {work.parent}/asked")
+    ready_first(monkeypatch, gitindex, work.parent / "ready")
+    return by_ssh(work, remote, f"exec 2> /dev/null\ntrap 'echo asked > {work.parent}/asked; [ {kind} = stay ] || exit' TERM\n: > {work.parent}/ready\n"
+                  f"for n in 1 2 3 4 5 6 7 8 9 10 11 12; do sleep 0.7; done\necho by itself > {work.parent}/asked")
 
 
 def ended(notes):
@@ -216,10 +245,48 @@ def test_a_remote_that_answers_soon_is_waited_for_in_silence(team, capsys, monke
     work, remote = team
     monkeypatch.setenv("SSH_AUTH_SOCK", "a-socket")
     monkeypatch.setattr(gitindex, "QUIET", 0.7, raising=False)
-    address, _ = by_ssh(work, remote, "sleep 0.2; exec sh -c \"$last\"")
+    ready_first(monkeypatch, gitindex, work.parent / "ready")  # the silence counts from the script's own start (decision 108)
+    address, _ = by_ssh(work, remote, f": > {work.parent}/ready; sleep 0.2; exec sh -c \"$last\"")
     quick = push(capsys, monkeypatch, line(head(work), ref=NEW), location=address)
     address, _ = by_ssh(work, remote, "sleep 1; exec sh -c \"$last\"")
     assert (quick, push(capsys, monkeypatch, line(head(work), ref=NEW), location=address)) == ((0, clean(0, 0, 0, 1), []), (0, clean(0, 0, 0, 1), [WAITING]))
+
+
+@pytest.mark.parametrize("ps", [None, "#!/bin/sh\n"], ids=["none", "one that may not run"])
+def test_a_mute_remote_s_connection_ends_with_no_ps_to_ask(team, capsys, monkeypatch, tmp_path, ps):  # AR15: macOS's own, setuid, is refused inside a sandbox
+    work, remote = team
+    monkeypatch.setenv("SSH_AUTH_SOCK", "a-socket")
+    monkeypatch.setattr(gitindex, "QUIET", 0.5, raising=False)
+    monkeypatch.setattr(gitindex, "WHOLE", 1, raising=False)
+    address, notes = by_mute_ssh(work, remote, monkeypatch, "exit")
+    folder = tmp_path / "path"
+    folder.mkdir()
+    for name in ("git", "sleep"):
+        (folder / name).symlink_to(shutil.which(name))
+    if ps:
+        (folder / "ps").write_text(ps)
+    monkeypatch.setenv("PATH", str(folder))
+    assert (push(capsys, monkeypatch, line(head(work), ref=NEW), location=address), ended(notes), (work.parent / "asked").read_text()) == (refused(work, WAITING, UNANSWERED), True, "asked\n")
+
+
+def test_a_notice_that_cannot_be_written_ends_the_connection_too(team, monkeypatch):  # AR16
+    work, remote = team
+    monkeypatch.setenv("SSH_AUTH_SOCK", "a-socket")
+    monkeypatch.setattr(gitindex, "QUIET", 0.5, raising=False)
+    address, notes = by_mute_ssh(work, remote, monkeypatch, "exit")
+
+    def gone():
+        raise BrokenPipeError
+    with pytest.raises(BrokenPipeError):
+        gitindex.run(["ls-remote", "--", address], inherit=True, waiting=gone)
+    assert (ended(notes), (work.parent / "asked").read_text()) == (True, "asked\n")
+
+
+def test_a_remote_that_answers_has_nothing_ended(team, capsys, monkeypatch):  # AR17
+    work, remote = team
+    trees = []
+    monkeypatch.setattr(gitindex, "end", trees.append, raising=False)
+    assert (push(capsys, monkeypatch, line(head(work), ref=NEW), location=str(remote)), trees) == ((0, clean(0, 0, 0, 1), []), [])
 
 
 # C. What the output says of a `git fetch`, and when it says nothing
@@ -233,15 +300,31 @@ def test_a_branch_that_moved_since_the_last_fetch_is_said(team, capsys, monkeypa
     assert (before, push(capsys, monkeypatch, line(head(work), ref=NEW), location=str(remote))) == (refused(work, UNFETCHED), (0, clean(0, 0, 0, 1), []))
 
 
-def test_it_is_said_past_1000_commits_too_and_the_exit_stays(team, capsys, monkeypatch):  # GF2: all of them on the list, so the push goes on passing; said before the reading too
+def test_it_is_said_past_1000_commits_too_and_the_exit_stays(team):  # GF2: all of them on the list, so the push goes on passing; said before the reading too
     work, remote = team
     git(work, "checkout", "-q", "--orphan", "ours")
     for n in range(3):
         committed(work, {f"ours{n}.txt": f"{n}\n"})
     git(work, "push", "-q", "origin", "ours")
     moved(work, remote, "ours")
-    monkeypatch.setattr(cli, "PAST", 1)
-    assert push(capsys, monkeypatch, line(head(work), ref=NEW), location=str(remote)) == (0, clean(3, 6, 0, 1), [UNFETCHED] * 2)
+    assert as_shown(work, remote, 1) == (0, [UNFETCHED, *clean(3, 6, 0, 1), UNFETCHED])
+
+
+def as_shown(work, remote, past=1000):
+    """The push mode in a process of its own, its two outputs in one, as `git push` shows them: its exit code and its lines, the terms' own apart."""
+    code = f"import sys; sys.path.insert(0, {str(SRC)!r}); from privacy_kit import cli; cli.PAST = {past}; sys.exit(cli.main(['--no-private-terms', 'hook', 'pre-push', '--', 'origin', {str(remote)!r}]))"
+    done = subprocess.run([sys.executable, "-c", code], input=line(head(work), ref=NEW).encode(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    return done.returncode, [item for item in done.stdout.decode().splitlines() if "private terms" not in item]
+
+
+def test_two_branches_that_moved_to_one_commit_are_said(team, capsys, monkeypatch):  # GF8: the one that shortens the reading is not hidden by the other
+    work, remote = team
+    older = head(work, "main~2")
+    for ref in ("refs/heads/production", "refs/tags/v1"):
+        git(remote, "update-ref", ref, older)
+    git(work, "fetch", "-q", "--tags", "origin")
+    git(remote, "update-ref", "refs/heads/production", moved(work, remote))
+    assert push(capsys, monkeypatch, line(head(work), ref=NEW), location=str(remote)) == refused(work, UNFETCHED)
 
 
 def test_a_colleague_s_branch_and_a_pull_request_are_no_reason_to_say_it(team, capsys, monkeypatch):  # GF3: neither is here, and no fetch would shorten the reading
@@ -266,12 +349,11 @@ def test_a_forced_push_over_a_branch_that_moved_says_it(team, capsys, monkeypatc
     assert push(capsys, monkeypatch, line(head(work), ahead, ref=NEW, remote_ref="refs/heads/main"), location=str(remote)) == refused(work, UNFETCHED)
 
 
-def test_it_is_the_last_line_of_all(team, monkeypatch):  # GF7: the two outputs in one, as `git push` shows them
+def test_it_is_the_last_line_of_all(team):  # GF7
     work, remote = team
     moved(work, remote)
-    code = f"import sys; sys.path.insert(0, {str(SRC)!r}); from privacy_kit.cli import main; sys.exit(main(['--no-private-terms', 'hook', 'pre-push', '--', 'origin', {str(remote)!r}]))"
-    done = subprocess.run([sys.executable, "-c", code], input=line(head(work), ref=NEW).encode(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    assert (done.returncode, done.stdout.decode().splitlines()[-2:]) == (1, ["kit: blocked: 2 findings", UNFETCHED])
+    code, out = as_shown(work, remote)
+    assert (code, out[-2:]) == (1, ["kit: blocked: 2 findings", UNFETCHED])
 
 
 # B. A partial clone: by path and by ssh, what it lacks fetched, one connection at a time, and no more than the reading needs
@@ -338,7 +420,7 @@ def test_a_commit_after_a_soft_reset_in_a_clone_with_no_trees(thin, capsys, way)
     work, _, notes, _ = thin(way, ["--filter=tree:0"])
     git(work, "reset", "-q", "--soft", "HEAD~3")
     connections(notes)
-    assert (commit_mode(capsys), connections(notes) > 0) == ((0, ["kit: clean: 1 file"]), True)
+    assert (commit_mode(capsys), connections(notes)) == ((0, ["kit: clean: 1 file"]), 1)
 
 
 @pytest.mark.parametrize("way, opened", [("path", 0), ("ssh", 1)], ids=["path", "ssh"])
@@ -374,6 +456,26 @@ def test_the_whole_repository_brings_what_a_partial_clone_lacks_at_once(thin, ca
     monkeypatch.delenv("SSH_AUTH_SOCK")
     monkeypatch.setenv("A_HELPERS_OWN_NAME", "a-socket")
     assert (whole(capsys), connections(notes)) == ((0, ["kit: clean: 7 commits, 7 files, 0 tags, 3 names"], []), 1)
+
+
+def test_two_remotes_with_a_part_each_give_what_they_have(thin, capsys, tmp_path):  # PC9: neither can give the whole list at once
+    work, _, _, remote = thin("path", ["--filter=blob:none"])
+    git(tmp_path, "clone", "-q", "--bare", str(remote), str(tmp_path / "second.git"))
+    for key in ("uploadpack.allowFilter", "uploadpack.allowAnySHA1InWant"):
+        git(tmp_path / "second.git", "config", key, "true")
+    for place, name in ((tmp_path / "whole", "first"), (tmp_path / "third", "second")):
+        if not place.exists():
+            git(tmp_path, "clone", "-q", str(tmp_path / "second.git"), str(place))
+        for n in range(2):
+            committed(place, {f"{name}.txt": f"{name} {n}\n"})
+    git(tmp_path / "whole", "push", "-q", str(remote), "HEAD:refs/heads/first")
+    git(tmp_path / "third", "push", "-q", "origin", "HEAD:refs/heads/second")
+    git(work, "remote", "add", "second", f"file://{tmp_path / 'second.git'}")
+    git(work, "config", "remote.second.promisor", "true")
+    git(work, "config", "remote.second.partialclonefilter", "blob:none")
+    for name in ("origin", "second"):
+        git(work, "fetch", "-q", name)
+    assert (whole(capsys)[0::2]) == (0, [])
 
 
 def test_a_partial_clone_whose_remote_is_gone_says_so_once(thin, capsys, monkeypatch):  # PC8

@@ -79,3 +79,23 @@ FAILED tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SIGNED
 FAILED tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SSH SIGNATURE] - AssertionError
 FAILED tests/test_p13a_trailers.py::test_a_tag_signed_by_a_key - AssertionError
 6 failed, 12 passed
+
+## 5. what the step's checker found, mended (AR10, AR15, AR16, GF8, PC9), on the amendment's commit; and the line on the missing answer, in its new words
+
+FAILED tests/test_p13a_push.py::test_a_branch_damaged_here_refuses_nothing[1000] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_branch_damaged_here_refuses_nothing[1] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_forced_push_past_1000_commits_never_stops_for_the_question - AssertionError
+FAILED tests/test_p13a_push.py::test_a_mute_remote_is_said_and_given_up_and_its_connection_ends[exit] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_mute_remote_is_said_and_given_up_and_its_connection_ends[stay] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_notice_that_cannot_be_written_ends_the_connection_too - AssertionError
+FAILED tests/test_p13a_push.py::test_a_remote_that_fails_leaves_the_whole_history_read - AssertionError
+FAILED tests/test_p13a_push.py::test_a_rewritten_destination_leaves_the_whole_history_read - AssertionError
+FAILED tests/test_p13a_push.py::test_an_object_that_git_cannot_read_leaves_things_as_they_were - AssertionError
+FAILED tests/test_p13a_push.py::test_two_branches_that_moved_to_one_commit_are_said - AssertionError
+FAILED tests/test_p13a_push.py::test_two_remotes_with_a_part_each_give_what_they_have - AssertionError
+FAILED tests/test_push.py::test_below_1000_commits_a_remote_that_does_not_answer_refuses_nothing - AssertionError
+12 failed, 23 passed, 11 deselected
+1 failed, 10 passed, 35 deselected
+1 failed, 49 deselected

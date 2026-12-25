@@ -34,7 +34,7 @@ WAY = "to let it pass, add a whole-file exception to .privacy-kit/exceptions.jso
 GRAFTS = "kit: a grafts file: Git's walk of this repository is not the history a push sends; take .git/info/grafts out, then run again"
 REWRITTEN = ("kit: pre-push: Git's configuration rewrites the push's destination for git ls-remote (url.<base>.insteadOf); push "
              "without that setting, then run again")
-UNANSWERED = "kit: pre-push: the remote did not say what it already has, so the whole history was read"  # P13a
+UNANSWERED = "kit: pre-push: what the remote already has could not be learned, so what it may have was read again"  # P13a
 OTHER = "Other One <other@example.org>"  # a co-author off the list, of a reserved domain, so that only the identity check reads it
 
 
