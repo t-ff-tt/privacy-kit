@@ -1,0 +1,124 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2379,
+   "excerpt": "part 6: 126 passed in "
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2397,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2406,
+   "excerpt": "30266c8..6d9d432  main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2426,
+   "excerpt": "passed 2512 of the 2512 collected; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2590,
+   "excerpt": "2512 passed in "
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2640,
+   "excerpt": "with no red: 13; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2648,
+   "excerpt": "83 mutants, 83 at an assertion of its own case, 0 not;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2656,
+   "excerpt": "tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2875,
+   "excerpt": "kit, with_word: the clean set: 40 files; hits: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2883,
+   "excerpt": "against P1 to P5: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2891,
+   "excerpt": "against P1 to P5: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2906,
+   "excerpt": "judged: every line is the approved expectation's own; held 7, not 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2927,
+   "excerpt": "1,371 the whole diff, from 796040d;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2936,
+   "excerpt": "30266c8..6d9d432  main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2943,
+   "excerpt": "push, completed, success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2983,
+   "excerpt": "tests (ubuntu-latest, 3.15): success; Git 2.56.1; its suite: 2512 passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2995,
+   "excerpt": "the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 3005,
+   "excerpt": "the scan: clean but for the classes decision 148 accepts, both planted ones as expected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 3016,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 3023,
+   "excerpt": "109.17 dollars at the list prices"
+  }
+ ]
+}

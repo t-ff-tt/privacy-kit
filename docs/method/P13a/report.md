@@ -1,6 +1,6 @@
 # P13a's report: the push and the clone
 
-*Written as the step goes, against [its expectation](../expectations/P13a.md), number by number. No time typed (decision 110). P13a, the fourth step of v1.1: its base is `796040d`. Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named. Its acceptance and its first push, whose CI fell, have a section of their own, further down.*
+*Written as the step goes, against [its expectation](../expectations/P13a.md), number by number. No time typed (decision 110). P13a, the fourth step of v1.1: its base is `796040d`. Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named. Its acceptance and its first push, whose CI fell, have a section of their own, further down, and so have its second ones, with what the step cost.*
 
 ## The result
 
@@ -72,6 +72,15 @@ Pinned again after the mend of the first push's CI, the suite whole on its commi
 - **The size:** 1,307 lines, within the estimate, 1,125 to 1,355, and under the ceiling, 2,030 (75). The acceptance's own line counted the same and printed P12's estimate and ceiling, 1,594 to 1,724 and 2,586, which its script still held (74).
 - **Pushed** (`c012c39..30266c8`) with the owner's ok, by `push_close.sh` of decision 97's sha256, through the kit's own pre-push alone: 12 commits and 124 files, clean (76). The remote's 4 refs as expected, the tag unmoved (79); the 41 runs' logs scanned, clean but for the classes decision 148 accepts (80), and the runs listed the same as the scanned (81); and secret scanning's alerts, counted by the owner: 0 open and 0 closed right before the push, and the same after it.
 - **Its CI fell, on the four systems, at the same 2 tests of 2,509** (77 and 78): AR15's two forms, a mute remote on a machine with no `ps`. There the kit ended Git alone and trusted it to end its ssh, which only Git 2.54.0, this machine's, does (82). No commit went unread by it; an ssh stayed with no owner. The step had proved the case on this machine's Git alone, though the owner had warned that the CI runs another: [the expectation's second amendment](../expectations/P13a.md) mends it, and decision 184 is the rule that comes of it.
+
+## Its second acceptance, its second push and its cost
+
+*Added at the next step's opening, with the outputs 96 to 115.*
+
+- **Before the mend's commit was judged whole:** the test files that call Git, on Git 2.56.1, the CI's: 1,730 passed, none fallen (96).
+- **The second acceptance, once, on `6d9d432`:** the checks before publishing, each zero beside its planted one, but for the one line of a test that decision 152's note accepts (97); the dry run (98); the suite, 2,512 of 2,512, on this machine's Git, 2.54.0 (99), and again whole in the CI's steps, in a clone, on the CI's (100; decision 184); the 13 tests with no red, by 15 mutants, each at an assertion of its own case (101); the step's 83 mutants, the same way (102); the None-check, 2,512 judged and 0 passing (103); the planted and the clean sets, 0 hits in the clean one's 40 files (104); 435 random worlds, 329 of whole clones and 106 of partial ones, none against what is asked of them (105 and 106); the check of deleted tests, its 7 lines the expectation's own (107); and the size, 1,371 lines, past the estimate's top, 1,355, as approved, and under the ceiling, 2,030 (108).
+- **Pushed** (`30266c8..6d9d432`) with the owner's ok, by `push_close.sh` of decision 97's sha256, through the kit's own pre-push alone: 3 commits and 23 files, clean (109). The CI green, four systems of four (110), each on Git 2.56.1, its suite 2,512 passed (111): the way by `/proc` is proved on a real Linux. The remote's 4 refs as expected, the tag unmoved (112); the 42 runs' logs scanned, clean but for the classes decision 148 accepts (113), and the runs listed the same as the scanned (114); and secret scanning's alerts, counted by the owner: 0 open and 0 closed right before the push, and the same after it.
+- **What it cost,** at the list prices: its one session, on Claude Opus 5.6, 322,967,199 tokens in 585 answers, most of them read again from the cache, and 109.17 dollars, by its own transcript alone (115); its checker, 8.40 dollars ([checker-launch.txt](checker-launch.txt)); in all 117.57 dollars.
 
 ## For the release's note
 
