@@ -409,6 +409,7 @@ def test_a_line_full_of_keys_is_walked_once():  # counted, with no clock: howeve
     for at in (0, 4, 8, 13, 14, 16):
         line.move(at)
     assert (Text.asked, line.start, line.end) == (2, 14, 18)
+    assert len(engine.read_again([rules.PasswordAssignment()], "\\t" + 50 * filled("full", ' <K>="<v>"'), "content", "a.py", [])) == 50  # and each key of the line gives its hit
 
 
 EXCEPTED = {  # a form, the type and the excerpt that a list of v1.0.0's has, and what is left
@@ -440,6 +441,8 @@ def test_a_phone_after_its_country_s_letters_is_one_type(searched):  # MI5: its 
 def test_the_countries_are_iso_3166_s():
     from privacy_kit import personal
     assert (len(personal.COUNTRIES), {"BR", "US", "PT", "AX", "ZW"} <= personal.COUNTRIES, {"XK", "OS", "UK", "EU"} & personal.COUNTRIES) == (249, True, set())
+    meta = next(rule for rule in personal.rules(False) if rule.type == "meta_user_id")
+    assert [country for country in sorted(personal.COUNTRIES) if not meta(f"{country}." + 4 * "12345", "content", "a.txt")] == []  # and the rule knows each one
 
 
 @pytest.mark.parametrize("text", ["Bras\\u00edlia", "Bras%C3%ADlia", "Bras\\xedlia"], ids=["JSON's", "a link's", "in two digits"])
@@ -472,6 +475,7 @@ def slow(text, place, path):
 
 
 def test_a_rule_that_fails_in_the_second_reading_alone_sends_to_review():  # ES11: never a silence, nor half of a finding
+    assert (engine.second_reading("one\\ntwo") or [""])[0] == "one  two"  # what the second reads holds no escape, so that the rule fails there
     with Engine([fails_on_the_second]) as searcher:
         assert searcher.search("one\\ntwo") == (None, "failed")
 
@@ -530,22 +534,21 @@ def test_a_url_s_repeated_default_is_judged_once(monkeypatch):  # counted, with 
     judged, drawn = [], rules.DRAWN
     monkeypatch.setattr(rules, "DRAWN", type("Counted", (), {"search": staticmethod(lambda value: (judged.append(value), drawn.search(value))[1])}))
     text = filled("repeated", "a<u>" + 1000 * "${a:-<w><w>}" + ":x<at>db")
-    assert (rules.UrlCredentials()(text, "content", "a.txt"), len(judged)) == ([], 1)
+    assert (engine.read_again([rules.UrlCredentials()], text + "\\n", "content", "a.txt", []), len(judged)) == ([], 1)
 
 
 def test_a_token_s_expression_is_asked_only_where_its_prefix_is(monkeypatch):  # decision 168, its note: counted, with no clock
     asked = []
     monkeypatch.setattr(rules, "TOKENS", tuple(Counted(one, asked) if isinstance(one, re.Pattern) else (one[0], Counted(one[1], asked)) for one in rules.TOKENS))
     counts = []
-    for text in ("a text with no token", "a name, sk-y, of one vendor's"):
+    for text in ("a text with no token\\n", "a name, sk-y, of one vendor's\\n"):
         asked.clear()
-        rules.Token()(text, "content", "a.txt")
-        counts.append(len(asked))
-    assert counts == [0, 1]
+        counts.append((engine.read_again([rules.Token()], text, "content", "a.txt", []), len(asked)))
+    assert counts == [([], 0), ([], 1)]
 
 
 @pytest.mark.parametrize("name", ["rules.py", "personal.py", "engine.py"])
 def test_no_name_is_given_twice_in_a_module(name):  # Git merges two of a name with no conflict, and the second one's shape breaks the first one's search
-    given = Counter(target.id for node in ast.parse((SRC / name).read_text()).body if isinstance(node, ast.Assign) for part in node.targets
+    given = Counter(target.id for node in ast.parse(engine.decode((SRC / name).read_bytes())).body if isinstance(node, ast.Assign) for part in node.targets
                     for target in ast.walk(part) if isinstance(target, ast.Name))
     assert (bool(given), [one for one, times in given.items() if times > 1]) == (True, [])

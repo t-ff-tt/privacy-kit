@@ -3114,5 +3114,13 @@
  {"id": "email-url-user-tilde-off", "kills": "tests/test_p12_rules.py::test_these_forms_pass[email, a tilde in a URL's user]", "file": "src/privacy_kit/personal.py",
   "old": "$~!*", "new": "$"},
  {"id": "limits-to-come-counted", "kills": "tests/test_p10_readme.py::test_a_limit_of_the_version_to_come_is_not_the_installed_one_s", "file": "tools/readme.py",
-  "old": "not line.startswith('- From v1.1.0') for line", "new": "True for line"}
+  "old": "not line.startswith('- From v1.1.0') for line", "new": "True for line"},
+ {"id": "meta-13", "kills": "tests/test_p12_rules.py::test_a_phone_after_its_country_s_letters_is_one_type", "file": "src/privacy_kit/personal.py",
+  "old": "[0-9]{15,128}", "new": "[0-9]{13,128}"},
+ {"id": "escaped-identity-stops", "kills": "tests/test_p12_rules.py::test_an_escaped_address_in_the_identities_list_passes", "file": "src/privacy_kit/cli.py",
+  "old": "        hits = identities.excepted(hits, identities.spans(text, people))", "new": "        hits = list(hits)"},
+ {"id": "needle-pem-short-in-the-set", "kills": "tests/test_p9_values.py::test_the_rule_reads_the_planted_set_s_secrets_with_no_extra_and_no_short_needle", "file": "evaluation/gitleaks.py",
+  "old": "    return [(\"windows\", piece) for piece in pieces if len(piece) >= WINDOW and BASE64.fullmatch(piece)]", "new": "    return [(\"windows\", piece) for piece in pieces if piece and BASE64.fullmatch(piece)]"},
+ {"id": "timing-one-history", "kills": "tests/test_timing.py::test_timing_passes_within_its_limits", "file": "tools/timing.py",
+  "old": "((False, \"\"), (True, \", a co-author in each\"))", "new": "((False, \"\"),)"}
 ]
