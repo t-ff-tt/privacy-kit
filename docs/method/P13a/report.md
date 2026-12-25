@@ -61,6 +61,8 @@ Nothing of the order of a cut was used.
 
 By decision 48, once the mends were in, the suite whole on their commit (2,509 tests, 61): the wheel of `f29a06d`, the pin before, kept (56); `e325cab` pinned (57); the times through the pinned Python, 12 of 12 within their limits: the push of ten commits 0.43 s and 0.46 s, of 3 and 5, the co-author's history 52.2 s of 60 and a whole `git commit` 0.71 s of 1 (58); the proof through its own hooks, in a throwaway clone (59); and the session's checks with the two arguments of the next one, that commit and the freeze's sha256 (60).
 
+Pinned again after the mend of the first push's CI, the suite whole on its commit (2,512 tests, 94): the wheel of `e325cab` kept (89); `5e58981` pinned (90); 12 of 12 times within their limits, the push of ten commits 0.65 s and 0.68 s, of 3 and 5, more than at the first pin for the files of the last ten commits, which are others and larger: over the same files, the kit before the mend and this one give the same (95); the co-author's history 53.2 s of 60 and a whole `git commit` 0.71 s of 1 (91); the proof through its own hooks (92); and the session's checks with the two arguments of the next one (93).
+
 ## Its acceptance, its first push and its CI
 
 *Added after that push, with the outputs 62 to 82.*
