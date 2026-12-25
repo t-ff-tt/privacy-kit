@@ -1,6 +1,6 @@
 # P13a's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked. The clock at this bring, by bring.py's `date`: Fri Dec 25 03:08:58 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0. The clock at this bring, by bring.py's `date`: Fri Dec 25 03:22:10 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13a.out: P13a's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments; STATUS, the checks at P13a's start
 
@@ -682,3 +682,47 @@ timing: 12 measures; within their limits: 11
 quiet from its start to its end: 35 readings, 0 with another session's run; the load before 3.20; attempt 1
 exit 1
 Fri Dec 25 03:08:42 -03 2026
+
+## 33. silent-forms-2-p13a.out: the shapes of decision 183 once more, a second round: a JDBC address with its password first, and each kind of string in a file that the kit takes for configuration; docs/not-caught.md
+
+Fri Dec 25 03:04:38 -03 2026
+v1.0.0: kit 1.0.0; its 13 modules against Git's at v1.0.0: 0 differ
+main: kit 1.1.0.dev0; its 13 modules against Git's at HEAD: 0 differ
+a JDBC address: the password first, after its ?, in Java: v1.0.0: exit 0, silent; main: exit 0, silent
+a JDBC address: the password first, after its ?, in XML: v1.0.0: exit 0, silent; main: exit 0, silent
+a JDBC address: the password first, after its ?, in a .properties: v1.0.0: exit 1 password_assignment; main: exit 1 password_assignment
+a database's connection string: in a .properties: v1.0.0: exit 1 password_assignment; main: exit 1 password_assignment
+a database's connection string: in VB.NET: v1.0.0: exit 0, silent; main: exit 0, silent
+Postgres's own string: in a .properties: v1.0.0: exit 1 password_assignment; main: exit 1 password_assignment
+Postgres's own string: in a shell script: v1.0.0: exit 1 password_assignment; main: exit 1 password_assignment
+Azure's storage key: in a .properties: v1.0.0: exit 0, silent; main: exit 0, silent
+v1.0.0: the hooks installed: exit 0; one commit of its 4 silent forms, through its own hooks: exit 0; ['kit: clean: the message']
+v1.0.0: the control's commit, through the same hooks: exit 1; ['kit: blocked: 1 finding']
+main: the hooks installed: exit 0; one commit of its 4 silent forms, through its own hooks: exit 0; ['kit: clean: the message']
+main: the control's commit, through the same hooks: exit 1; ['kit: blocked: 1 finding']
+forms: 8; silent on v1.0.0: 4; silent on main: 4; what is not as it has to be: 0
+exit 0
+Fri Dec 25 03:04:46 -03 2026
+
+## 34. cases-v1.0.0-p13a.out: P13a's cases on v1.0.0's own code: the same answers as on the pinned kit, the expectation's Before; docs/not-caught.md
+
+Fri Dec 25 03:21:10 -03 2026
+the cases of P13a on src/ of the tag v1.0.0, c058b4f: 8 failed, 2 passed, 28 deselected; 25 failed, 3 passed, 10 deselected; 13 failed, 18 passed
+cases that ran the kit: 68, answers 127; on the pinned kit 68, 127; cases with another answer: 0
+exit 0
+Fri Dec 25 03:22:03 -03 2026
+
+## 35. trailer-other-p13a.out: an identity in a trailer that is neither of the two the kit checks, by real commits through the hooks of v1.0.0 and of the pinned kit; docs/not-caught.md
+
+Fri Dec 25 03:10:33 -03 2026
+v1.0.0: Reviewed-by, an address no rule knows: the commit's exit 0; no alarm
+v1.0.0: Acked-by, an address no rule knows: the commit's exit 0; no alarm
+v1.0.0: Reviewed-by, an address of the e-mail rule's shape: the commit's exit 1; ['message:3: email']
+v1.0.0: control: Co-authored-by, an address no rule knows: the commit's exit 1; ['trailer:3: identity']
+main: Reviewed-by, an address no rule knows: the commit's exit 0; no alarm
+main: Acked-by, an address no rule knows: the commit's exit 0; no alarm
+main: Reviewed-by, an address of the e-mail rule's shape: the commit's exit 1; ['message:3: email']
+main: control: Co-authored-by, an address no rule knows: the commit's exit 1; ['trailer:3: identity']
+claims not as written: 0
+exit 0
+Fri Dec 25 03:10:37 -03 2026

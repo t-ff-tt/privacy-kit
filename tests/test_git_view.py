@@ -22,9 +22,14 @@ LOCATING = {"GIT_DIR": "/nowhere/.git", "GIT_WORK_TREE": "/nowhere", "GIT_COMMON
             "GIT_CEILING_DIRECTORIES": "/", "GIT_DISCOVERY_ACROSS_FILESYSTEM": "1", "GIT_OBJECT_DIRECTORY": "/nowhere/objects",  # of 21:04
             "GIT_ALTERNATE_OBJECT_DIRECTORIES": "/elsewhere/objects", "GIT_CONFIG_GLOBAL": "/nowhere/gitconfig",
             "GIT_CONFIG_SYSTEM": "/nowhere/system", "GIT_CONFIG_NOSYSTEM": "1", "XDG_CONFIG_HOME": "/nowhere/config"}
+REACHING = {"GIT_SSH": "/nowhere/ssh", "GIT_SSH_COMMAND": "ssh -i key", "GIT_SSH_VARIANT": "simple", "GIT_ASKPASS": "/nowhere/ask",  # and how to reach
+            "GIT_TERMINAL_PROMPT": "0", "GIT_SSL_CAINFO": "/nowhere/ca", "GIT_SSL_NO_VERIFY": "1", "GIT_HTTP_PROXY_AUTHMETHOD": "basic",  # them, when a
+            "GIT_PROXY_COMMAND": "/nowhere/proxy", "GIT_PROXY_SSL_CERT": "/nowhere/cert", "GIT_ALLOW_PROTOCOL": "ssh",  # partial clone left them at
+            "GIT_PROTOCOL_FROM_USER": "0", "SSH_AUTH_SOCK": "/nowhere/agent", "SSH_ASKPASS": "/nowhere/ask", "https_proxy": "http://proxy.example",  # its
+            "NO_PROXY": "example.org", "A_HELPERS_OWN": "x"}  # remote (P13a, B): Git's by name, and whatever is not Git's
 LEVERS = {"GIT_CONFIG_PARAMETERS": "'core.usereplacerefs'='true'", "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "trailer.separators",
           "GIT_CONFIG_VALUE_0": "#", "GIT_GRAFT_FILE": "/nowhere/grafts", "GIT_REPLACE_REF_BASE": "refs/elsewhere/",
-          "GIT_NAMESPACE": "elsewhere", "GIT_NO_REPLACE_OBJECTS": "0", "SOMETHING_ELSE": "x"}
+          "GIT_NAMESPACE": "elsewhere", "GIT_NO_REPLACE_OBJECTS": "0", "GIT_SHALLOW_FILE": "/nowhere/shallow", "GIT_SOMETHING_ELSE": "x"}
 
 
 def sites(test):
@@ -58,13 +63,13 @@ def test_git_runs_through_one_function_alone():  # VW15
 
 
 def test_the_reading_commands_environment_is_an_allowlist():  # VW16: the commit's variables in the commit and message modes alone
-    parent = {**SYSTEM, **LOCATING, **COMMIT, **LEVERS}  # what locates enters; what changes what is read stays out (21:04)
-    assert (gitindex.environment(parent, commit=True), gitindex.environment(parent, commit=False)) == (
-        {**SYSTEM, **LOCATING, **COMMIT, "GIT_NO_REPLACE_OBJECTS": "1"}, {**SYSTEM, **LOCATING, "GIT_NO_REPLACE_OBJECTS": "1"})
+    parent = {**SYSTEM, **LOCATING, **REACHING, **COMMIT, **LEVERS}  # what locates enters; what changes what is read stays out (21:04)
+    kept = {**SYSTEM, **LOCATING, "GIT_NO_REPLACE_OBJECTS": "1", "GIT_NO_LAZY_FETCH": "1"}
+    assert (gitindex.environment(parent, commit=True), gitindex.environment(parent, commit=False)) == ({**kept, **COMMIT}, kept)
 
 
 def test_the_trailers_are_read_outside_any_repository_with_no_configuration():  # VW17
-    env, folder = gitindex.outside({**SYSTEM, **LOCATING, **COMMIT, **LEVERS})
+    env, folder = gitindex.outside({**SYSTEM, **LOCATING, **REACHING, **COMMIT, **LEVERS})
     inside = subprocess.run(["git", "rev-parse", "--git-dir"], cwd=folder, env=env, capture_output=True).returncode
     assert ({k: v for k, v in env.items() if k.startswith("GIT_")}, {k: v for k, v in env.items() if not k.startswith("GIT_")},
             inside, os.listdir(folder)) == (

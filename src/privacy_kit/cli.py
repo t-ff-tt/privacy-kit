@@ -42,9 +42,15 @@ BAD_LINE = "kit: pre-push: a line Git gave the hook is not four fields of refs a
 GRAFTS = "kit: a grafts file: Git's walk of this repository is not the history a push sends; take .git/info/grafts out, then run again"
 REWRITTEN = ("kit: pre-push: Git's configuration rewrites the push's destination for git ls-remote (url.<base>.insteadOf); push "
              "without that setting, then run again")  # decision 79: the destination itself is never printed
+WAITING = ("kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is "
+           "for this")  # P13a, A
+SILENT = f"kit: pre-push: the remote did not say in {gitindex.WHOLE} s what it already has; push again"
+UNANSWERED = "kit: pre-push: the remote did not say what it already has, so the whole history was read"
+UNFETCHED = ("kit: pre-push: a branch of the remote moved after this clone's last fetch, so commits that came from there were read "
+             "again; a git fetch before the push avoids it")  # P13a, C
 NAMED = "review: it names a {}, which the kit does not read; point it at a commit"
 PUSH_LINE = re.compile(r"(.*) ([0-9a-f]{40}|[0-9a-f]{64}) ([^ ]+) ([0-9a-f]{40}|[0-9a-f]{64})")  # read from the right (decision 79)
-PAST = 1000  # the generated history's limit (PLAN.md, 2.3): past it, a push's new refs ask the remote (decision 76)
+PAST = 1000  # the generated history's limit (PLAN.md, 2.3): past it, a push whose remote does not say what it has stops (decision 76)
 
 
 class Stop(Exception):
@@ -358,11 +364,41 @@ def peeled(root, oid, kind, tags):
     return oid, kind
 
 
+def asked(root, arguments, tips, sent, new):
+    """What the push's destination has besides `sent`, asked of it at that moment (decision 169): the objects its refs name that
+    this clone holds; and the line that says why the whole history, or a part of it, was read again, or None. A remote that
+    fails or keeps quiet, or a destination that Git would rewrite, leaves things as they were: the whole history read, and a
+    stop past PAST commits when a ref is `new` (decision 76)."""
+    remote, destination = arguments[0] if arguments else "", (arguments or [""])[-1]  # as Git gives it, after its own rewriting (decision 79)
+    try:
+        listed = gitindex.remote_objects(root, destination, lambda: print(WAITING, file=sys.stderr, flush=True))
+        held = gitindex.here(root, [oid for oid, _ in listed])
+        old, have = {f"refs/heads/{name}": oid for name, oid in gitindex.tracked(root, remote).items()}, set(held)
+        moved = {oid: old[ref] for oid, ref in listed if ref in old and oid not in have}
+        shorter = lambda: moved and gitindex.count(root, tips, sent + held + list(moved.values())) < gitindex.count(root, tips, sent + held)
+        if shorter():  # what is read again came from the remote: a partial clone's Git fetches those branches, one connection each
+            held += gitindex.present(root, list(moved))
+            moved = {oid: was for oid, was in moved.items() if oid not in held}
+        if gitindex.count(root, tips, sent + held) > PAST:  # and, as before, every other (decision 76)
+            held += gitindex.present(root, [oid for oid, _ in listed])
+        note = UNFETCHED if shorter() else None
+        if note and gitindex.count(root, tips, sent + held) > PAST:  # a long reading: said before it too, while there is time to stop it
+            print(note, file=sys.stderr, flush=True)
+        return held, note
+    except (gitindex.GitError, gitindex.Rewritten, gitindex.Silent) as error:
+        if not new or gitindex.count(root, tips, sent) <= PAST:
+            return [], UNANSWERED
+        if isinstance(error, gitindex.GitError):
+            raise
+        raise Stop(REWRITTEN if isinstance(error, gitindex.Rewritten) else SILENT) from None
+
+
 def pushed(root, args, tags):
-    """The push mode's reading (PLAN.md, 2.6 and 2.8; decisions 72 and 76): each line Git gives the hook that is not a deletion,
-    its local object and the name it pushes to; what the remote has comes from the lines alone, each the remote's of that
-    moment, and, past PAST commits for new refs, from the remote asked: never from the remote-tracking refs, which may be stale.
-    The commits' tips and what they leave out, the names, and the refs that name no commit."""
+    """The push mode's reading (PLAN.md, 2.6 and 2.8; decisions 72, 76 and 169): each line Git gives the hook that is not a
+    deletion, its local object and the name it pushes to; what the remote has comes from the lines alone, each the remote's of
+    that moment, and, for a ref it does not have or whose object this clone lacks, from the remote asked: never from the
+    remote-tracking refs, which may be stale. The commits' tips and what they leave out, the names, the refs that name no
+    commit, and what to say of the reading at its end, or None."""
     updates = []
     for raw in gitindex.lines_of(sys.stdin.buffer.read()):
         raw = raw.decode("utf-8", "surrogateescape")
@@ -382,13 +418,12 @@ def pushed(root, args, tags):
             tips.append(oid)
         else:
             unread.append((name, kind))
-    sent = gitindex.present(root, [remote for _, _, remote in updates if not gitindex.zero(remote)])
-    if any(gitindex.zero(remote) for _, _, remote in updates) and gitindex.count(root, tips, sent) > PAST:
-        try:  # the push's destination, the hook's second argument, which Git gives after its own rewriting (decision 79)
-            sent += gitindex.present(root, gitindex.remote_objects(root, (args.arguments or [""])[-1]))
-        except gitindex.Rewritten:
-            raise Stop(REWRITTEN) from None
-    return tips, sent, names, unread
+    there = [remote for _, _, remote in updates if not gitindex.zero(remote)]
+    sent, note = gitindex.present(root, there), None
+    if len(there) < len(updates) or len(sent) < len(there):
+        more, note = asked(root, args.arguments, tips, sent, len(there) < len(updates))
+        sent += more
+    return tips, sent, names, unread, note
 
 
 def every_ref(root, tags):
@@ -403,7 +438,7 @@ def every_ref(root, tags):
             tips.append(oid)
         else:
             unread.append((shown, kind))
-    return tips, [], names, unread
+    return tips, [], names, unread, None
 
 
 def history(args, detectors):
@@ -418,7 +453,7 @@ def history(args, detectors):
     if gitindex.grafted(root):
         raise Stop(GRAFTS)
     tags: dict[str, bytes] = {}
-    tips, sent, names, unread = every_ref(root, tags) if whole else pushed(root, args, tags)
+    tips, sent, names, unread, note = every_ref(root, tags) if whole else pushed(root, args, tags)
     listed, configuration = gitindex.indexed(root, FILE), gitindex.indexed(root, CONFIGURATION)
     try:
         exceptions = load(listed)
@@ -491,7 +526,11 @@ def history(args, detectors):
             f"kit: exception: {show(e['path'])}: {show(e['type'])}: {e['sha256']}: {show(e['reason'])}" for e in exceptions]
         order = identities.in_order(people_data)
         lines += [f"kit: identities: {len(order)}"] + [f"kit: identity: {show(line)}" for line in order]
-    return told(lines, findings, reviews, (len(walked), len(brought), len(tags), len(distinct)))
+    code = told(lines, findings, reviews, (len(walked), len(brought), len(tags), len(distinct)))
+    if note:  # last, after everything the mode printed, where it is seen
+        sys.stdout.flush()
+        print(note, file=sys.stderr)
+    return code
 
 
 def one_message(data, root, people, searcher):

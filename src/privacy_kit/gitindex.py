@@ -5,17 +5,19 @@ The paths come as Git's raw bytes (`-z`), relative to the repository's root, dec
 objects reaches, each commit's (path, blob) pairs against its first parent, the objects' bytes, every ref, and what a remote's
 refs name now; each read by one Git command over every object, never one command per object.
 
-From decision 79, `run` is the one way the kit runs Git, and the local reading commands read the objects as they are: their
-environment is an allowlist, the system's own variables and, of Git's, only what Git gives a hook about the commit being made,
-with the replacements off; the trailers are read outside any repository with no configuration at all; `ls-remote` alone keeps
+From decision 79, `run` is the one way the kit runs Git, and the local reading commands read the objects as they are: of
+Git's own variables their environment holds an allowlist, what Git gives a hook about the commit being made among it,
+with the replacements off; the trailers are read outside any repository with no configuration at all; `ls-remote` keeps
 the environment it inherits, for the credentials; and Git's output is cut at the line feed alone, by `lines_of`.
 """
 import atexit
 import os
 import re
 import shutil
+import signal
 import subprocess
 import tempfile
+import time
 
 SUBMODULE, LINK = "160000", "120000"
 SYSTEM = ("PATH", "HOME", "TMPDIR", "USER", "LOGNAME", "LANG", "LC_ALL", "LC_CTYPE")
@@ -26,6 +28,7 @@ COMMIT = ("GIT_INDEX_FILE", "GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_AUTHOR_D
           "GIT_COMMITTER_DATE")  # what Git gives a hook about the commit being made: `git commit -a`, `--author`
 FOLDER: list[str] = []  # the trailers' folder, in no repository, made once a process
 KEPT = [False]  # whether COMMIT is kept: the commit and message modes', set by the kit's entry (decision 79, its note of 20:02)
+QUIET, WHOLE = 2, 60  # seconds that a remote is waited for: before the wait is said, and in all (P13a, A)
 
 
 class NotARepository(Exception):
@@ -44,13 +47,18 @@ class Rewritten(Exception):
     """A push's destination that Git's configuration would rewrite for `ls-remote` (decision 79)."""
 
 
+class Silent(Exception):
+    """A remote that did not answer within WHOLE seconds (P13a, A)."""
+
+
 def environment(parent, commit=False):
     """The local reading commands' environment (decision 79): an allowlist of the parent's, with the replacements off, so that
     neither the repository's replace refs nor a push's own `git -c`, nor a grafts file named by the environment, bends what
     Git shows away from the objects a push sends; the commit's own variables only in the modes of a commit being made
-    (`commit`), so that an inherited index never gives the history modes another index's lists."""
+    (`commit`), so that an inherited index never gives the history modes another index's lists. No reading opens a connection
+    (`GIT_NO_LAZY_FETCH`, of Git 2.45): what a partial clone lacks is brought by `checked` and `git` (P13a, B)."""
     kept = SYSTEM + LOCATE + (COMMIT if commit else ())  # what locates enters; what changes what is read stays out
-    return {**{key: parent[key] for key in kept if key in parent}, "GIT_NO_REPLACE_OBJECTS": "1"}
+    return {**{key: parent[key] for key in kept if key in parent}, "GIT_NO_REPLACE_OBJECTS": "1", "GIT_NO_LAZY_FETCH": "1"}
 
 
 def outside(parent):
@@ -65,18 +73,54 @@ def outside(parent):
             "GIT_CEILING_DIRECTORIES": os.path.dirname(FOLDER[0])}, FOLDER[0]
 
 
-def run(args, data=None, inherit=False, trailers=False):
+def run(args, data=None, inherit=False, trailers=False, waiting=None, thrown=False):
     """Git, the one way the kit runs it (decision 79): a local reading command in its allowlisted environment; the trailers
-    outside any repository; `inherit`, for `ls-remote` alone, the environment as it is."""
+    outside any repository; `inherit`, the environment as it is. With `waiting`, for a remote asked (P13a, A): called once the
+    remote has kept quiet for QUIET seconds; past WHOLE of them, Git and all it runs, an ssh among it, are ended, and Silent is
+    raised. They stay in the terminal's own group, or an ssh could no longer ask for a password there. `thrown`, an answer nobody reads."""
     env, folder = outside(os.environ) if trailers else (dict(os.environ) if inherit else environment(os.environ, KEPT[0]), None)
     try:
-        return subprocess.run(["git", *args], input=data, capture_output=True, env=env, cwd=folder)
+        if waiting is None:
+            return subprocess.run(["git", *args], input=data, stdout=subprocess.DEVNULL if thrown else subprocess.PIPE, stderr=subprocess.PIPE, env=env, cwd=folder)
+        child = subprocess.Popen(["git", *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, cwd=folder)
     except FileNotFoundError:
         raise GitMissing from None
+    with child:
+        for seconds, then in ((QUIET, waiting), (WHOLE - QUIET, None)):
+            try:
+                out, _ = child.communicate(timeout=seconds)
+                return subprocess.CompletedProcess(args, child.returncode, out)
+            except subprocess.TimeoutExpired:
+                if then:
+                    then()
+        try:
+            table = subprocess.run(["ps", "-A", "-o", "pid=", "-o", "ppid="], capture_output=True).stdout
+        except FileNotFoundError:
+            table = b""
+        tree = under(table, child.pid)
+        for sign, after in ((signal.SIGTERM, 0.5), (signal.SIGKILL, 0)):  # the first lets what asks for a password give the terminal its echo back
+            for pid in tree:
+                try:
+                    os.kill(pid, sign)
+                except OSError:  # it has ended already
+                    pass
+            time.sleep(after)
+    raise Silent
+
+
+def under(table, pid):
+    """A process and every one below it, by `ps`'s pairs of a pid and its parent's."""
+    pairs, found = [tuple(map(int, line.split())) for line in lines_of(table)], [pid]
+    for one in found:
+        found += [child for child, parent in pairs if parent == one]
+    return found
 
 
 def git(root, *args, data=None, inherit=False):
     done = run(["-C", root, *args], data, inherit)
+    if done.returncode and not inherit and partial(root):  # it may be a tree or a file left at the remote: Git fetches it in the environment as it is, that answer thrown away
+        run(["-C", root, *args], data, inherit=True)
+        done = run(["-C", root, *args], data)
     if done.returncode:
         raise GitError(args[0])
     return done.stdout
@@ -107,9 +151,12 @@ def staged(root):
 
 
 def sizes(root, oids):
-    """Each blob's size, or None when it is not a blob of this repository."""
-    lines = lines_of(git(root, "cat-file", "--batch-check", data="".join(f"{oid}\n" for oid in oids).encode()))
-    return [int(parts[2]) if len(parts) == 3 and parts[1] == b"blob" else None for parts in map(bytes.split, lines)]
+    """Each blob's size, or None when it is not a blob of this repository; one that a partial clone's remote did not give is a
+    Git error, said once, and not each content's own (P13a, B)."""
+    found = checked(root, oids)
+    if any(line.endswith(b" missing") for line in found) and partial(root):
+        raise GitError("pack-objects")
+    return [int(parts[2]) if len(parts) == 3 and parts[1] == b"blob" else None for parts in map(bytes.split, found)]
 
 
 def blobs(root, oids):
@@ -183,10 +230,35 @@ def kinds(root, oids):
     return found
 
 
+def partial(root):
+    """Whether this clone left objects at a remote (`git clone --filter`)."""
+    return run(["-C", root, "config", "--get-regexp", r"^(extensions\.partialclone|remote\..*\.promisor)$"]).returncode == 0
+
+
+def checked(root, oids):
+    """Git's line on each object, by `git cat-file --batch-check`. What a partial clone lacks of them is brought first, in one
+    connection, by the fetch that `git pack-objects` makes of what it is given to pack, in the environment as it is, as
+    `ls-remote`; its output is thrown away (P13a, B)."""
+    found = lines_of(git(root, "cat-file", "--batch-check", data=lines(oids)))
+    lacking = [oid for oid, line in zip(oids, found) if line.endswith(b" missing")]
+    if lacking and partial(root):
+        run(["-C", root, "pack-objects", "-q", "--stdout", "--window=0"], lines(lacking), inherit=True, thrown=True)
+        found = lines_of(git(root, "cat-file", "--batch-check", data=lines(oids)))
+    return found
+
+
 def present(root, oids):
-    """The objects among these that this repository has; the others are left out, never an error (decision 76)."""
-    checked = lines_of(git(root, "cat-file", "--batch-check", data=lines(oids))) if oids else []
-    return [oid for oid, parts in zip(oids, map(bytes.split, checked)) if len(parts) == 3]
+    """The objects among these that this repository has, or that its partial clone's remote gives; the others are left out, never
+    an error (decision 76)."""
+    return [oid for oid, parts in zip(oids, map(bytes.split, checked(root, oids) if oids else [])) if len(parts) == 3]
+
+
+def here(root, oids):
+    """The objects among these that this clone holds now, with nothing fetched. A Git before 2.45, which cannot be told not to
+    fetch, is not asked in a partial clone, where it would open a connection for each: none is known to be here (P13a, B)."""
+    option = ["--no-lazy-fetch"] if oids and partial(root) else []
+    found = lines_of(run([*option, "-C", root, "cat-file", "--batch-check"], lines(oids)).stdout) if oids else []
+    return [oid for oid, parts in zip(oids, map(bytes.split, found)) if len(parts) == 3]
 
 
 def lines(items):
@@ -269,12 +341,25 @@ def refs(root):
     return found
 
 
-def remote_objects(root, destination):
-    """The objects the push's destination's refs name now, by `git ls-remote` (decisions 76 and 79), with the environment it
-    inherits, for the credentials: the destination as Git gives it to the hook, after its own rewriting, which `ls-remote`
-    must not rewrite again (`--get-url`), or Rewritten; a failure is a Git error that names `ls-remote` alone, never the
-    destination."""
+def tracked(root, remote):
+    """A remote's branches as this clone last saw them, {their names: their objects}, by its remote-tracking refs: never what a
+    push leaves out (decision 76), only whether a `git fetch` would have shortened its reading (P13a, C)."""
+    prefix, found = f"refs/remotes/{remote}/", {}
+    for line in lines_of(git(root, "for-each-ref", "--format=%(objectname) %(refname)", prefix)):
+        oid, _, name = os.fsdecode(line).partition(" ")
+        found[name[len(prefix):]] = oid
+    return found
+
+
+def remote_objects(root, destination, waiting):
+    """What the push's destination's refs name now, each (the object, the ref), by `git ls-remote` (decisions 76, 79 and 169), with
+    the environment it inherits, for the credentials: the destination as Git gives it to the hook, after its own rewriting, which
+    `ls-remote` must not rewrite again (`--get-url`), or Rewritten; a failure is a Git error that names `ls-remote` alone, never
+    the destination. `waiting` is `run`'s."""
     if git(root, "ls-remote", "--get-url", "--", destination, inherit=True).rstrip(b"\n") != os.fsencode(destination):
         raise Rewritten
-    return [line.split(b"\t")[0].decode() for line in lines_of(git(root, "ls-remote", "--", destination, inherit=True))
-            if b"\t" in line]
+    done = run(["-C", root, "ls-remote", "--", destination], inherit=True, waiting=waiting)
+    if done.returncode:
+        raise GitError("ls-remote")
+    pairs = [line.decode("utf-8", "surrogateescape").partition("\t") for line in lines_of(done.stdout)]
+    return [(oid, name) for oid, _, name in pairs if OBJECT.fullmatch(oid)]

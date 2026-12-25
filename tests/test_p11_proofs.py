@@ -46,6 +46,7 @@ def here(tmp_path, monkeypatch):
         monkeypatch.setenv(key, value)
     monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
     monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path))
+    git(tmp_path, "init", "-q", "--bare", "remote.git")  # what a new ref asks: a remote that has nothing (P13a)
     folder = tmp_path / "r"
     folder.mkdir()
     monkeypatch.chdir(folder)

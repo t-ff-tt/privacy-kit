@@ -13,3 +13,48 @@ FAILED tests/test_timing.py::test_timing_times_a_hook_by_its_python - AssertionE
 2 failed, 1 passed, 9 deselected
 1 failed, 11 deselected
 1 failed, 22 deselected
+
+## 2. the remote asked, a partial clone and `git fetch` said (AR1 to AR14, GF1 to GF7, PC1 to PC8, VW16 and VW17, LR4, T3), on the push's time's commit; SR1, the proof, passes on it, as it has to
+
+FAILED tests/test_git_view.py::test_the_reading_commands_environment_is_an_allowlist - AssertionError
+FAILED tests/test_p13a_push.py::test_a_branch_that_moved_since_the_last_fetch_is_said - AssertionError
+FAILED tests/test_p13a_push.py::test_a_colleague_s_branch_and_a_pull_request_are_no_reason_to_say_it - AssertionError
+FAILED tests/test_p13a_push.py::test_a_commit_after_a_soft_reset_in_a_clone_with_no_trees[ssh] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_commit_in_a_partial_clone_fetches_what_it_lacks[ssh] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_commit_that_left_a_branch_that_moved_is_still_read - AssertionError
+FAILED tests/test_p13a_push.py::test_a_commit_that_left_the_remote_is_still_read - AssertionError
+FAILED tests/test_p13a_push.py::test_a_forced_push_over_a_branch_that_moved_says_it - AssertionError
+FAILED tests/test_p13a_push.py::test_a_forced_push_past_1000_commits_never_stops_for_the_question - AssertionError
+FAILED tests/test_p13a_push.py::test_a_git_that_cannot_be_told_not_to_fetch_is_not_asked_of_each_ref - AssertionError
+FAILED tests/test_p13a_push.py::test_a_mute_remote_is_said_and_given_up_and_its_connection_ends[exit] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_mute_remote_is_said_and_given_up_and_its_connection_ends[stay] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_mute_remote_past_the_limit_refuses_the_push[exit] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_mute_remote_past_the_limit_refuses_the_push[stay] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[blob:none-path] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[blob:none-ssh] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[tree:0-path] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[tree:0-ssh] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_new_branch_reads_only_what_the_remote_lacks - AssertionError
+FAILED tests/test_p13a_push.py::test_a_partial_clone_fetches_the_branch_that_moved_by_itself - AssertionError
+FAILED tests/test_p13a_push.py::test_a_partial_clone_whose_remote_is_gone_says_so_once - AssertionError
+FAILED tests/test_p13a_push.py::test_a_push_over_what_this_clone_lacks_asks_too - AssertionError
+FAILED tests/test_p13a_push.py::test_a_remote_that_answers_soon_is_waited_for_in_silence - AssertionError
+FAILED tests/test_p13a_push.py::test_a_remote_that_fails_leaves_the_whole_history_read - AssertionError
+FAILED tests/test_p13a_push.py::test_a_rewritten_destination_leaves_the_whole_history_read - AssertionError
+FAILED tests/test_p13a_push.py::test_a_tag_alone_reads_no_commit_that_the_remote_has[annotated] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_tag_alone_reads_no_commit_that_the_remote_has[lightweight] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_tag_alone_reads_no_commit_that_the_remote_has[signed] - AssertionError
+FAILED tests/test_p13a_push.py::test_an_object_that_git_cannot_read_leaves_things_as_they_were - AssertionError
+FAILED tests/test_p13a_push.py::test_it_is_said_past_1000_commits_too_and_the_exit_stays - AssertionError
+FAILED tests/test_p13a_push.py::test_it_is_the_last_line_of_all - AssertionError
+FAILED tests/test_p13a_push.py::test_the_whole_repository_brings_what_a_partial_clone_lacks_at_once - AssertionError
+FAILED tests/test_p13a_push.py::test_two_new_refs_ask_once - AssertionError
+FAILED tests/test_p13a_push.py::test_what_only_a_pull_request_holds_is_not_read_again - AssertionError
+FAILED tests/test_push.py::test_below_1000_commits_a_remote_that_does_not_answer_refuses_nothing - AssertionError
+FAILED tests/test_timing.py::test_timing_times_a_hook_by_its_python - AssertionError
+12 failed, 2 passed, 24 deselected
+21 failed, 3 passed, 14 deselected
+13 passed
+1 failed, 3 passed
+1 failed, 97 passed
+1 failed, 11 deselected

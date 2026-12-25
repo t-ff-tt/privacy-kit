@@ -1,0 +1,22 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 703,
+   "excerpt": "forms: 8; silent on v1.0.0: 4; silent on main: 4; what is not as it has to be: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 711,
+   "excerpt": "cases with another answer: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 726,
+   "excerpt": "claims not as written: 0"
+  }
+ ]
+}

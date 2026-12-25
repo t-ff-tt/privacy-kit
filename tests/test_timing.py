@@ -54,11 +54,11 @@ def test_a_co_author_stands_in_every_message_of_the_second_history(capsys, monke
 
 def test_timing_times_a_hook_by_its_python(tmp_path, capsys):  # T3, the expectation of P3
     python = make_venv(tmp_path / "venv")
-    code = caught((SystemExit,), lambda: timing.main(["--small", "--python", str(python), "--push-limits", "3", "60"]))  # a new branch's whole history is read until the remote is asked
+    code = timing.main(["--small", "--python", str(python)])
     out = capsys.readouterr().out.splitlines()
     assert (code, labels(out)) == (0, LABELS[:-1] + HOOKED + PUSHED + ["timing"])  # and LM3, the whole commit (decision 180); and TP1, the push
     assert ([", exit 0; limit 1 s: within" in line for line in out[-5:-3]], [line.partition(", exit ")[2] for line in out[-3:-1]], out[-1]) == (
-        [True, True], ["0, 2 commits read; limit 3 s: within", "0, 20 commits read; limit 60 s: within"], "timing: 12 measures; within their limits: 12")
+        [True, True], ["0, 2 commits read; limit 3 s: within", "0, 2 commits read; limit 5 s: within"], "timing: 12 measures; within their limits: 12")
 
 
 def test_timing_fails_a_hook_that_fails(tmp_path, capsys):  # T4: a kit's line on its output, so only its exit fails it; and its install, a hook that refuses

@@ -34,6 +34,7 @@ WAY = "to let it pass, add a whole-file exception to .privacy-kit/exceptions.jso
 GRAFTS = "kit: a grafts file: Git's walk of this repository is not the history a push sends; take .git/info/grafts out, then run again"
 REWRITTEN = ("kit: pre-push: Git's configuration rewrites the push's destination for git ls-remote (url.<base>.insteadOf); push "
              "without that setting, then run again")
+UNANSWERED = "kit: pre-push: the remote did not say what it already has, so the whole history was read"  # P13a
 OTHER = "Other One <other@example.org>"  # a co-author off the list, of a reserved domain, so that only the identity check reads it
 
 
@@ -43,6 +44,7 @@ def here(tmp_path, monkeypatch):
         monkeypatch.setenv(key, value)
     monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
     monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path))
+    git(tmp_path, "-c", "init.defaultBranch=main", "init", "-q", "--bare", "remote.git")  # what a new ref asks: a remote that has nothing (P13a)
     folder = tmp_path / "r"
     folder.mkdir()
     monkeypatch.chdir(folder)
@@ -365,12 +367,12 @@ def test_a_failed_ls_remote_refuses_the_push(tmp_path, capsys, monkeypatch, long
     assert (code, out, err, gone in "\n".join(out + err)) == (4, [], [GIT_FAILED.format("ls-remote")], False)
 
 
-def test_below_1000_commits_the_remote_is_never_asked(here, capsys, monkeypatch, tmp_path):  # LR4
+def test_below_1000_commits_a_remote_that_does_not_answer_refuses_nothing(here, capsys, monkeypatch, tmp_path):  # LR4, from P13a on
     made(here)
     git(here, "remote", "add", "origin", str(tmp_path / "gone.git"))
     new = committed(here, {"a.txt": "one\n"})
     assert push(capsys, monkeypatch, line(new, ref="refs/heads/new"), location=str(tmp_path / "gone.git")) == (
-        0, clean(2, 2, 0, 1), [])
+        0, clean(2, 2, 0, 1), [UNANSWERED])
 
 
 def test_the_read_list_holds_what_the_mode_read(here, capsys, monkeypatch, tmp_path):  # RL1 (decision 76)
