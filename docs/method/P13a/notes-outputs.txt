@@ -1,6 +1,6 @@
 # P13a's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it. The clock at this bring, by bring.py's `date`: Fri Dec 25 03:23:40 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it; section 37 at the owner's decision on the review of the password's rule. The clock at this bring, by bring.py's `date`: Fri Dec 25 03:54:04 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13a.out: P13a's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments; STATUS, the checks at P13a's start
 
@@ -740,3 +740,37 @@ the copy: the push of what was committed: exit 0
 claims not as written: 0
 exit 0
 Fri Dec 25 03:10:54 -03 2026
+
+## 37. review-forms-p13a.out: the points of the outside review of the password's rule, run again on v1.0.0 and on the pinned kit, whose rules are main's, each by its class; decision 183, its note
+
+Fri Dec 25 03:53:15 -03 2026
+kit 1.0.0; kit 1.1.0.dev0, whose rules are main's: yes
+1. a literal given to a command inside another command's argument: a loss: v1.0.0 stops it, main does not: 1 of 1 lines
+2. a template's default that ends in a key's word, or reads as a file's name: a loss: v1.0.0 stops it, main does not: 3 of 3 lines
+3. a user's pair whose user holds a / or an =, or more than 64 characters: a loss: v1.0.0 stops it, main does not: 3 of 3 lines
+4. a secret of more than 256 characters between Rust's hashed quotes: silent in both: 1 of 1 lines
+5. an address after a bare web address and a *, a ~ or a !: silent in both: 3 of 3 lines
+6. a variable before the next field of a connection string or of an options' list: an alarm of both: 3 of 3 lines
+7. percent-encoded text sent by a command: an alarm of both: 1 of 1 lines
+8. a reference that a prefix resolves, inside another or in a URL: an alarm of both: 2 of 2 lines
+9. a URL whose user has a default of 8 letters or more, its password a variable: an alarm of both: 2 of 2 lines
+10. the shell's ${NAME:+text}: an alarm of both: 2 of 2 lines
+11. a command inside a text whose quote opened on an earlier line, or inside quotes of the other kind: an alarm of both: 2 of 2 lines
+12. a lookup of two arguments, or an included template's name, of 8 characters or more: an alarm of both: 2 of 2 lines
+13. code after a prompt's closing escaped quote, in a notebook: a new alarm: main alone: 2 of 2 lines
+14. a resource's name with an acronym and a number: an alarm of both: 1 of 1 lines
+15. a printed variable whose default is another variable: an alarm of both: 1 of 1 lines
+16. a variable between single quotes inside double ones: an alarm of both: 1 of 1 lines
+17. a one-dash option whose name holds a u: an alarm of both: 1 of 1 lines
+18. a key searched for in a file whose name has no extension: an alarm of both: 1 of 1 lines
+19. a date in UTC inside a command: an alarm of both: 1 of 1 lines
+20. an OAuth password grant in JSON: an alarm of both: 1 of 1 lines
+21. an option that names a key and takes no value: an alarm of both: 2 of 2 lines
+3, a line of the review's own that comes out otherwise: a user named <name>/token, whose word is a key's own: an alarm of both
+10, a line of the review's own that comes out otherwise: the same ${NAME:+text} as an option of a command that prints nothing of it: silent in both
+16, a line of the review's own that comes out otherwise: the same variable given to echo, and not to printf: silent in both
+22. the triage's record says 151 places: yes; its outputs say 152 placements: 2 times
+23. the list holds 74 items, 5 of them of v1.1.0 alone, which the README's count leaves out; its own top says so: no
+points of code 21: losses 3, silent in both 2, alarms of both 15, new alarms 1; lines not of their class: 0
+exit 0
+Fri Dec 25 03:53:28 -03 2026

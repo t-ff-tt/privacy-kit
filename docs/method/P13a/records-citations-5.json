@@ -1,0 +1,10 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 774,
+   "excerpt": "points of code 21: losses 3, silent in both 2, alarms of both 15, new alarms 1; lines not of their class: 0"
+  }
+ ]
+}
