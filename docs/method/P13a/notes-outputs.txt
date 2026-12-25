@@ -1,6 +1,6 @@
 # P13a's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it; section 37 at the owner's decision on the review of the password's rule; sections 38 to 44 at the step's report, the measures on the code that lands; sections 45 and 46 at its checker's triage, what was proved of its findings; sections 47 and 48 at the expectation's amendment, what its cases gave before and after; sections 49 to 55 at the checker's mends, the measures on the mended code; sections 56 to 61 at the new pinned kit; sections 62 to 86 after its first push, the acceptance's, the push's, its CI's and what its second amendment asks. The clock at this bring, by bring.py's `date`: Fri Dec 25 16:40:59 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it; section 37 at the owner's decision on the review of the password's rule; sections 38 to 44 at the step's report, the measures on the code that lands; sections 45 and 46 at its checker's triage, what was proved of its findings; sections 47 and 48 at the expectation's amendment, what its cases gave before and after; sections 49 to 55 at the checker's mends, the measures on the mended code; sections 56 to 61 at the new pinned kit; sections 62 to 86 after its first push, the acceptance's, the push's, its CI's and what its second amendment asks; sections 87 and 88 at the second mend. The clock at this bring, by bring.py's `date`: Fri Dec 25 16:43:03 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13a.out: P13a's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments; STATUS, the checks at P13a's start
 
@@ -2097,3 +2097,60 @@ tests/test_p13a_push.py::test_what_the_ssh_started_ends_too	push	(1, ['5df4bdbeb
 tests/test_p13a_push.py::test_what_the_ssh_started_ends_too	ended	True
 tests/test_p13a_push.py::test_a_system_with_no_table_of_processes_still_ends_the_wait	push	(1, ['1da673d434e2 author: identity', 'b2acfaf12d7f author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
 tests/test_p13a_push.py::test_a_system_with_no_table_of_processes_still_ends_the_wait	asked	''
+
+## 87. instrument-w3.out: the mutants of the function that the second amendment changes, by the acceptance's own instrument, on the mended code; the report
+
+Fri Dec 25 16:42:05 -03 2026
+Fri Dec 25 16:27:20 -03 2026
+the kit: sha256 ded2d3a8f12727c883c7eb301a66613f4f3e489db70b684b2eae30718f7d8d54 (src/privacy_kit/, the runner and the reader)
+ask-waiting-unsaid: at an assertion of its own case
+ask-notice-lost-waits: at an assertion of its own case
+ask-no-table-waits: at an assertion of its own case
+mutants: 3; each at an assertion of its own case: 3
+exit 0
+Fri Dec 25 16:29:14 -03 2026
+Fri Dec 25 16:27:20 -03 2026
+the kit: sha256 ded2d3a8f12727c883c7eb301a66613f4f3e489db70b684b2eae30718f7d8d54 (src/privacy_kit/, the runner and the reader)
+ask-waiting-said-at-once: at an assertion of its own case
+ask-ssh-left-alive: at an assertion of its own case
+ask-answered-ended-too: at an assertion of its own case
+proc-name-cut-at-the-first: at an assertion of its own case
+mutants: 4; each at an assertion of its own case: 4
+exit 0
+Fri Dec 25 16:29:02 -03 2026
+Fri Dec 25 16:27:20 -03 2026
+the kit: sha256 ded2d3a8f12727c883c7eb301a66613f4f3e489db70b684b2eae30718f7d8d54 (src/privacy_kit/, the runner and the reader)
+ask-killed-with-no-word: at an assertion of its own case
+ask-ps-asked-again: at an assertion of its own case
+proc-missing-read-as-empty: at an assertion of its own case
+mutants: 3; each at an assertion of its own case: 3
+exit 0
+Fri Dec 25 16:28:59 -03 2026
+Fri Dec 25 16:27:20 -03 2026
+the kit: sha256 ded2d3a8f12727c883c7eb301a66613f4f3e489db70b684b2eae30718f7d8d54 (src/privacy_kit/, the runner and the reader)
+ask-waits-for-ever: at an assertion of its own case
+ask-only-told-to-end: at an assertion of its own case
+ask-below-one-level: at an assertion of its own case
+mutants: 3; each at an assertion of its own case: 3
+exit 0
+Fri Dec 25 16:29:15 -03 2026
+exit 0
+Fri Dec 25 16:42:05 -03 2026
+
+## 88. size-second-2-p13a.out: the step's lines outside docs/, the second mend among them, by item; the report
+
+Fri Dec 25 16:43:01 -03 2026
+?: 2 lines; tests 2
+A: 508 lines; src 133, tests 323, mutants 52
+B: 202 lines; src 39, tests 145, mutants 18
+C: 128 lines; src 33, tests 81, mutants 14
+E: 154 lines; src 33, tests 103, mutants 18
+F: 78 lines; src 9, tests 51, mutants 18
+the README's count: 2 lines; README 2
+the older mutants moved: 19 lines; mutants 19
+the page's numbers: 21 lines; tests 9, mutants 2, tools 10
+the proof: 165 lines; tests 165
+the push's time: 92 lines; tests 24, mutants 8, tools 60
+in all: 1371 lines added outside docs/; with no owner 2 ['tests/test_push.py:370', 'tests/test_push.py:375']
+exit 0
+Fri Dec 25 16:43:03 -03 2026

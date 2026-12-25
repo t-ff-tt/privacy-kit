@@ -99,3 +99,17 @@ FAILED tests/test_push.py::test_below_1000_commits_a_remote_that_does_not_answer
 12 failed, 23 passed, 11 deselected
 1 failed, 10 passed, 35 deselected
 1 failed, 49 deselected
+
+## 6. what the CI of the first push found, mended (AR15, AR20), on this machine's Git, 2.54.0
+
+FAILED tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run] - AssertionError
+FAILED tests/test_p13a_push.py::test_who_started_whom_is_read_from_proc - AssertionError
+3 failed, 2 passed, 44 deselected
+
+## 7. the same cases, on the CI's Git, 2.56.1
+
+FAILED tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none] - AssertionError
+FAILED tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run] - AssertionError
+FAILED tests/test_p13a_push.py::test_who_started_whom_is_read_from_proc - AssertionError
+3 failed, 2 passed, 44 deselected

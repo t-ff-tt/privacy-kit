@@ -5,8 +5,10 @@ Each case is the push mode in process, as in tests/test_push.py, on repositories
 disk. Where a connection is counted, the address is an ssh one and the ssh a script of the case's own, which answers only if it
 sees the agent's socket: nothing here reads this machine's ssh, its keys nor its agent, and nothing leaves it.
 """
+import contextlib
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -258,7 +260,7 @@ def test_a_mute_remote_s_connection_ends_with_no_ps_to_ask(team, capsys, monkeyp
     monkeypatch.setenv("SSH_AUTH_SOCK", "a-socket")
     monkeypatch.setattr(gitindex, "QUIET", 0.5, raising=False)
     monkeypatch.setattr(gitindex, "WHOLE", 1, raising=False)
-    address, notes = by_mute_ssh(work, remote, monkeypatch, "exit")
+    address, notes = by_mute_ssh(work, remote, monkeypatch, "stay")  # one that Git 2.54, the only one that ends its ssh with it, cannot end either
     folder = tmp_path / "path"
     folder.mkdir()
     for name in ("git", "sleep"):
@@ -280,6 +282,45 @@ def test_a_notice_that_cannot_be_written_ends_the_connection_too(team, monkeypat
     with pytest.raises(BrokenPipeError):
         gitindex.run(["ls-remote", "--", address], inherit=True, waiting=gone)
     assert (ended(notes), (work.parent / "asked").read_text()) == (True, "asked\n")
+
+
+def test_what_the_ssh_started_ends_too(team, capsys, monkeypatch):  # AR18: as a ProxyCommand's own process
+    work, remote = team
+    monkeypatch.setenv("SSH_AUTH_SOCK", "a-socket")
+    monkeypatch.setattr(gitindex, "QUIET", 0.5, raising=False)
+    monkeypatch.setattr(gitindex, "WHOLE", 1, raising=False)
+    ready_first(monkeypatch, gitindex, work.parent / "ready")
+    address, notes = by_ssh(work, remote, f"sh -c 'echo $$ >> {work.parent}/connections; : > {work.parent}/ready; exec sleep 9' 2> /dev/null &\nwait")
+    assert (push(capsys, monkeypatch, line(head(work), ref=NEW), location=address), len(notes.read_text().split()), ended(notes)) == (refused(work, WAITING, UNANSWERED), 2, True)
+
+
+def test_a_system_with_no_table_of_processes_still_ends_the_wait(team, capsys, monkeypatch):  # AR19: neither /proc nor pgrep; the ssh is let alone
+    work, remote = team
+    monkeypatch.setenv("SSH_AUTH_SOCK", "a-socket")
+    monkeypatch.setattr(gitindex, "QUIET", 0.5, raising=False)
+    monkeypatch.setattr(gitindex, "WHOLE", 1, raising=False)
+    monkeypatch.setattr(gitindex, "PROC", str(work.parent / "no-proc"), raising=False)
+    monkeypatch.setattr(gitindex, "PGREP", str(work.parent / "no-pgrep"), raising=False)
+    address, notes = by_mute_ssh(work, remote, monkeypatch, "exit")
+    got = push(capsys, monkeypatch, line(head(work), ref=NEW), location=address)
+    said = (work.parent / "asked").read_text()
+    for pid in map(int, notes.read_text().split()):
+        with contextlib.suppress(ProcessLookupError):  # a Git that ended it already
+            os.kill(pid, signal.SIGKILL)
+    assert (got, said in ("", "asked\n")) == (refused(work, WAITING, UNANSWERED), True)
+
+
+def test_who_started_whom_is_read_from_proc(tmp_path, monkeypatch):  # AR20: a name may hold spaces and parentheses; one that ended while it was read is left out
+    for number, text in {"7": "7 (git) S 1 7", "8": "8 (a) S 1 (b) c) S 7 7", "9": "9 (ssh) S 8 7", "10": "10 (sleep) R 7 7"}.items():
+        (tmp_path / number).mkdir()
+        (tmp_path / number / "stat").write_text(text + " 0 0\n")
+    for name in ("11", "self"):
+        (tmp_path / name).mkdir()
+    monkeypatch.setattr(gitindex, "PROC", str(tmp_path), raising=False)
+    started = getattr(gitindex, "started", lambda pid: [])
+    got = [sorted(started(pid)) for pid in (7, 8, 9)]
+    monkeypatch.setattr(gitindex, "PROC", str(tmp_path / "none"), raising=False)
+    assert (got, started(7)) == ([[8, 10], [9], []], None)
 
 
 def test_a_remote_that_answers_has_nothing_ended(team, capsys, monkeypatch):  # AR17

@@ -7,7 +7,7 @@
 | # | Severity | What it found | Proved here | Done |
 |---|---|---|---|---|
 | S-01 | medium | past 1,000 commits, an object of someone else's branch that is damaged here refuses the push of a new branch, which v1.0.0 lets through | yes: exit 4, and exit 0 in v1.0.0 (45) | mended, with its case and its mutant, by the owner's word |
-| S-02 | medium | a `ps` that may not run leaves the wait for a mute remote with no end | yes (45); and macOS refuses its own `ps` inside a sandbox, one that allows everything else too | mended, with its case and its mutant, by the owner's word |
+| S-02 | medium | a `ps` that may not run leaves the wait for a mute remote with no end | yes (45); and macOS refuses its own `ps` inside a sandbox, one that allows everything else too | mended, with its case and its mutant, by the owner's word; and again, by another design, once the first push's CI showed that the mend leaned on one version of Git ([the second amendment](../expectations/P13a.md)) |
 | S-03 | medium | two branches that this clone follows, moved to one commit, hide each other: `git fetch` goes unsaid | yes (45) | mended, with its case and its mutant, by the owner's word |
 | S-04 | medium | seven new mutants stop the kit and declare nothing, so the acceptance's instrument takes them for errors | yes, by that instrument (46) | declared |
 | S-05 | medium | `ls-remote-by-name` declares its stop at the function that no longer makes it | yes (46) | declared where it is |

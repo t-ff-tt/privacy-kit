@@ -1,0 +1,16 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2133,
+   "excerpt": "ask-below-one-level: at an assertion of its own case"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2154,
+   "excerpt": "in all: 1371 lines added outside docs/"
+  }
+ ]
+}

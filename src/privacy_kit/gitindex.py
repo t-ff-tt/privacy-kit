@@ -30,6 +30,7 @@ COMMIT = ("GIT_INDEX_FILE", "GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_AUTHOR_D
 FOLDER: list[str] = []  # the trailers' folder, in no repository, made once a process
 KEPT = [False]  # whether COMMIT is kept: the commit and message modes', set by the kit's entry (decision 79, its note of 20:02)
 QUIET, WHOLE = 2, 60  # seconds that a remote is waited for: before the wait is said, and in all (P13a, A)
+PROC, PGREP = "/proc", "/usr/bin/pgrep"  # who started whom: Linux's own table, with no program to run, and macOS's program, which a sandbox lets run, and not `ps`
 
 
 class NotARepository(Exception):
@@ -98,11 +99,16 @@ def run(args, data=None, inherit=False, trailers=False, waiting=None, thrown=Fal
             raise Silent
         finally:
             if child.returncode is None:  # it leaves with no answer, whatever the reason: the `with` would wait for the remote with no limit
-                try:
-                    table = subprocess.run(["ps", "-A", "-o", "pid=", "-o", "ppid="], capture_output=True).stdout
-                except OSError:  # none, or one that may not run, as macOS's inside a sandbox: Git alone is asked, and passes the word on
-                    table = b""
-                end(under(table, child.pid))
+                tree = [child.pid]
+                for one in tree:  # and all that each one started, since no Git but 2.54 ends its ssh with it
+                    below = started(one)
+                    if below is None:
+                        try:
+                            below = subprocess.run([PGREP, "-P", str(one)], capture_output=True).stdout.split()
+                        except OSError:  # neither: Git alone is ended, and the wait with it
+                            below = []
+                    tree += map(int, below)
+                end(tree)
 
 
 def end(tree):
@@ -116,11 +122,20 @@ def end(tree):
         time.sleep(after)
 
 
-def under(table, pid):
-    """A process and every one below it, by `ps`'s pairs of a pid and its parent's."""
-    pairs, found = [tuple(map(int, line.split())) for line in lines_of(table)], [pid]
-    for one in found:
-        found += [child for child, parent in pairs if parent == one]
+def started(pid):
+    """The processes that this one started, by /proc, or None where there is none."""
+    try:
+        numbers = [name for name in os.listdir(PROC) if name.isdigit()]
+    except OSError:
+        return None
+    found = []
+    for number in numbers:
+        try:
+            with open(os.path.join(PROC, number, "stat"), "rb") as handle:
+                parent = handle.read().rpartition(b")")[2].split()[1]  # after its state, and that after its name, which may hold anything
+        except OSError:  # it has ended already
+            continue
+        found += [int(number)] if int(parent) == pid else []
     return found
 
 
