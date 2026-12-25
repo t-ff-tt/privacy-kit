@@ -1,6 +1,6 @@
 # P13a's report: the push and the clone
 
-*Written as the step goes, against [its expectation](../expectations/P13a.md), number by number. No time typed (decision 110). P13a, the fourth step of v1.1: its base is `796040d`. Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named. The outputs of its pinned kit, its acceptance and its push come after this text.*
+*Written as the step goes, against [its expectation](../expectations/P13a.md), number by number. No time typed (decision 110). P13a, the fourth step of v1.1: its base is `796040d`. Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named. The outputs of its acceptance and its push come after this text.*
 
 ## The result
 
@@ -56,6 +56,10 @@ Nothing of the order of a cut was used.
 ## Its checker
 
 16 findings and 9 doubts, no commit unread among them: [the triage](../skeptic/session-p13a-checker.md). What is of text was mended in this report and in the public list. What asked for code, four defects of the step's own, went in by the owner's word after [the expectation's amendment](../expectations/P13a.md), with the tests and the mutants that follow it.
+
+## The new pinned kit
+
+By decision 48, once the mends were in, the suite whole on their commit (2,509 tests, 61): the wheel of `f29a06d`, the pin before, kept (56); `e325cab` pinned (57); the times through the pinned Python, 12 of 12 within their limits: the push of ten commits 0.43 s and 0.46 s, of 3 and 5, the co-author's history 52.2 s of 60 and a whole `git commit` 0.71 s of 1 (58); the proof through its own hooks, in a throwaway clone (59); and the session's checks with the two arguments of the next one, that commit and the freeze's sha256 (60).
 
 ## For the release's note
 

@@ -1,6 +1,6 @@
 # P13a's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it; section 37 at the owner's decision on the review of the password's rule; sections 38 to 44 at the step's report, the measures on the code that lands; sections 45 and 46 at its checker's triage, what was proved of its findings; sections 47 and 48 at the expectation's amendment, what its cases gave before and after; sections 49 to 55 at the checker's mends, the measures on the mended code. The clock at this bring, by bring.py's `date`: Fri Dec 25 05:35:34 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it; section 37 at the owner's decision on the review of the password's rule; sections 38 to 44 at the step's report, the measures on the code that lands; sections 45 and 46 at its checker's triage, what was proved of its findings; sections 47 and 48 at the expectation's amendment, what its cases gave before and after; sections 49 to 55 at the checker's mends, the measures on the mended code; sections 56 to 61 at the new pinned kit. The clock at this bring, by bring.py's `date`: Fri Dec 25 05:45:56 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13a.out: P13a's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments; STATUS, the checks at P13a's start
 
@@ -1152,3 +1152,206 @@ the push's time: 92 lines; tests 24, mutants 8, tools 60
 in all: 1307 lines added outside docs/; with no owner 2 ['tests/test_push.py:370', 'tests/test_push.py:375']
 exit 0
 Fri Dec 25 05:27:11 -03 2026
+
+## 56. pin-wheel-f29a06d.out: the wheel of the pin before, f29a06d, kept (decision 48); P13a's close
+
+Fri Dec 25 05:43:22 -03 2026
+pin: wheel of f29a06d460aca980353cb1f9d8c549ad374f4947 built: privacy_kit-1.1.0.dev0-py3-none-any.whl; sha256 dc6b715160cb6de8003be731542f772f8b9a103fea78827422dc73c0c5a70b97 (recorded beside it); the venv untouched
+wheel exit 0
+Fri Dec 25 05:43:23 -03 2026
+
+## 57. pin-close-p13a.out: the pin of the commit with the checker's mends; P13a's close
+
+Fri Dec 25 05:43:23 -03 2026
+before: f29a06d460aca980353cb1f9d8c549ad374f4947
+pin: kit 1.1.0.dev0; pinned commit: e325cabcda380642497fa3ec4adbf51e1ad98962
+pin exit 0
+the commit recorded beside the venv: e325cabcda380642497fa3ec4adbf51e1ad98962
+
+## 58. timing-pin-p13a.out: tools/timing.py whole, through the pinned Python; P13a's close
+
+Fri Dec 25 05:43:24 -03 2026
+the kit: sha256 084c9b4afa981a6a39a9cb772c8b9a3de2d2151d688b269096b5782d5accf15c (src/privacy_kit/, the runner and the reader)
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path, meta_user_id), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.610 s, exit 0; limit 1 s: within
+a commit of 1000 files: 8.162 s, exit 0; limit 10 s: within
+the trap: 2.183 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 604; limit 1048576 bytes: within
+the slowest search: 0.295 s, in this process; limit 2 s: within
+a dense file: 0.659 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 43.031 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 52.222 s, exit 0; limit 60 s: within
+the installed hook: 0.592 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.708 s, exit 0; limit 1 s: within
+a push to a branch the remote has, 10 commits of 1000: 0.430 s, exit 0, 10 commits read; limit 3 s: within
+a push of a new branch, 10 commits of 1000: 0.460 s, exit 0, 10 commits read; limit 5 s: within
+timing: 12 measures; within their limits: 12
+timing exit 0
+Fri Dec 25 05:45:29 -03 2026
+
+## 59. proof-close-p13a.out: the pinned kit's proof through its own hooks, in a throwaway clone; P13a's close
+
+Fri Dec 25 05:45:29 -03 2026
+the clone at e325cabcda38; the pinned commit e325cabcda38; the same; the Python: the pinned one
+the remote seeded with the clone's history, before any hook: exit 0
+kit install exit 0; kit status exit 0: kit: the 3 hooks are active
+the categories, by their whole names: leak_check.sh's 10 in a content and the message and 1 in a file's name; this script's 10, and the file's name: the same
+
+## a clean push: exit 0; as expected
+   kit: clean: 1 commit, 1 file, 0 tags, 1 name
+
+## absolute home paths, in a content: exit 1; as expected
+   0f24d8249091 proof-content-0.txt:2: home_path
+   kit: blocked: 1 finding
+
+## absolute home paths, in the message: exit 1; as expected
+   5d7312a2de4a message:3: home_path
+   kit: blocked: 1 finding
+
+## private key blocks, in a content: exit 1; as expected
+   ae2597100c78 proof-content-1.txt:2: private_key
+   kit: blocked: 1 finding
+
+## private key blocks, in the message: exit 1; as expected
+   5a36b1bf6be1 message:3: private_key
+   kit: blocked: 1 finding
+
+## token formats, in a content: exit 1; as expected
+   b58f419af3e6 proof-content-2.txt:2: token
+   kit: blocked: 1 finding
+
+## token formats, in the message: exit 1; as expected
+   8f4a7d99e750 message:3: token
+   kit: blocked: 1 finding
+
+## assignments with a value, in a content: exit 1; as expected
+   f3ad95304e09 proof-content-4.yaml:2: password_assignment
+   kit: blocked: 1 finding
+
+## assignments with a value, in the message: exit 1; as expected
+   d6d480c1bc1d message:3: password_assignment
+   kit: blocked: 1 finding
+
+## URLs with credentials, in a content: exit 1; as expected
+   4780779ec43c proof-content-4.txt:2: url_credentials
+   kit: blocked: 1 finding
+
+## URLs with credentials, in the message: exit 1; as expected
+   63010698087c message:3: url_credentials
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in a content: exit 1; as expected
+   39eb874cea1d proof-content-5.txt:2: cpf
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in the message: exit 1; as expected
+   072b3f84d959 message:3: cpf
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in a content: exit 1; as expected
+   663d3a11c0cf proof-content-6.txt:2: cnpj_numeric
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in the message: exit 1; as expected
+   26a349b122b7 message:3: cnpj_numeric
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in a content: exit 1; as expected
+   8ae5e145da81 proof-content-7.txt:2: phone
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in the message: exit 1; as expected
+   09aca30d67fc message:3: phone
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in a content: exit 1; as expected
+   34ab2404fe97 proof-content-8.txt:2: email
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in the message: exit 1; as expected
+   0e500cc9e7fa message:3: email
+   kit: blocked: 1 finding
+
+## private terms, in a content: exit 1; as expected
+   766d74a2d027 proof-content-9.txt:2: private_term
+   kit: blocked: 1 finding
+
+## private terms, in the message: exit 1; as expected
+   5373b36b6694 message:3: private_term
+   kit: blocked: 1 finding
+
+## private terms, in a file's name: exit 1; as expected
+   ba2a8e10d8d3 notes-[private_term].txt: in the path: private_term
+   kit: blocked: 1 finding
+
+## an author off the list: exit 1; as expected
+   72e9a198b148 author: identity
+   kit: blocked: 1 finding
+
+## a tagger off the list: exit 1; as expected
+   tag proof-tagged: tagger: identity
+   kit: blocked: 1 finding
+
+## a branch's name: exit 1; as expected
+   ref proof-[cpf]: in the name: cpf
+   kit: blocked: 1 finding
+
+## a tag's name: exit 1; as expected
+   ref proof-[cpf]: in the name: cpf
+   kit: blocked: 1 finding
+
+## a deletion of a ref whose name holds a value (made with the hooks off): exit 0; as expected
+   kit: clean: 0 commits, 0 files, 0 tags, 0 names
+
+## a clean push, at the end: exit 0; as expected
+   kit: clean: 1 commit, 1 file, 0 tags, 1 name
+
+the remote's refs at the end: 1 (refs/heads/main)
+attempts: 28; as expected: 28; not: 0
+proof exit 0
+Fri Dec 25 05:45:37 -03 2026
+
+## 60. session-checks-close-p13a.out: the session's checks with the two arguments of the next session; P13a's close
+
+Fri Dec 25 05:45:37 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (e325cabcda380642497fa3ec4adbf51e1ad98962)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (8ccb136fc5b5f464ceb0f5437d1b0220a7d447c8ae11875007758aaf7a85ec16)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+checks exit 0
+
+## 61. suite-p13a-c10.out: the whole suite on the commit with the checker's mends; P13a's close
+
+Fri Dec 25 05:36:09 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 373.02s (0:06:13); expected 411 s of tests
+  no failure
+part 2, 293 functions: exit 0; 435 passed in 337.31s (0:05:37); expected 368 s of tests
+  no failure
+part 3, 293 functions: exit 0; 475 passed in 339.40s (0:05:39); expected 368 s of tests
+  no failure
+part 4, 294 functions: exit 0; 700 passed in 339.42s (0:05:39); expected 368 s of tests
+  no failure
+part 5, 294 functions: exit 0; 895 passed in 343.99s (0:05:43); expected 368 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 2506 deselected in 4.65s
+the longest files: test_timing.py 390 s; test_counts.py 373 s; test_af_instrument.py 164 s; test_rules.py 123 s; test_af2_instrument.py 78 s; test_tools.py 75 s; test_p13a_push.py 69 s; test_install.py 36 s
+the longest tests: test_counts_with_the_kit 372 s; test_timing_takes_a_dense_file 72 s; test_timing_fails_a_hook_that_fails 42 s; test_timing_times_a_hook_by_its_python 41 s; test_timing_fails_a_program_that_is_not_the_kit 41 s; test_timing_runs_the_kits_rules 41 s; test_a_co_author_stands_in_every_message_of_the_second_histo 38 s; test_timing_fails_past_a_limit 37 s
+passed 2509 of the 2509 collected; the tree still: yes (c1db7f35beb0d85e); 379 s
+exit 0
+Fri Dec 25 05:42:28 -03 2026
