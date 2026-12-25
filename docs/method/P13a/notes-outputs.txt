@@ -1,6 +1,6 @@
 # P13a's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it; section 37 at the owner's decision on the review of the password's rule; sections 38 to 44 at the step's report, the measures on the code that lands; sections 45 and 46 at its checker's triage, what was proved of its findings; sections 47 and 48 at the expectation's amendment, what its cases gave before and after; sections 49 to 55 at the checker's mends, the measures on the mended code; sections 56 to 61 at the new pinned kit. The clock at this bring, by bring.py's `date`: Fri Dec 25 05:45:56 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183; section 32 at the push's time, the tool's own lines before the remote is asked; sections 33 to 35 at the remote asked, what the new lines of the public list say of v1.0.0; section 36 at the comment character, the false alarm that comes with it; section 37 at the owner's decision on the review of the password's rule; sections 38 to 44 at the step's report, the measures on the code that lands; sections 45 and 46 at its checker's triage, what was proved of its findings; sections 47 and 48 at the expectation's amendment, what its cases gave before and after; sections 49 to 55 at the checker's mends, the measures on the mended code; sections 56 to 61 at the new pinned kit; sections 62 to 86 after its first push, the acceptance's, the push's, its CI's and what its second amendment asks. The clock at this bring, by bring.py's `date`: Fri Dec 25 16:40:59 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13a.out: P13a's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments; STATUS, the checks at P13a's start
 
@@ -1355,3 +1355,745 @@ the longest tests: test_counts_with_the_kit 372 s; test_timing_takes_a_dense_fil
 passed 2509 of the 2509 collected; the tree still: yes (c1db7f35beb0d85e); 379 s
 exit 0
 Fri Dec 25 05:42:28 -03 2026
+
+## 62. publication-checks-close-1.out: P13a's first acceptance: the checks before publishing (decision 152)
+
+Fri Dec 25 05:54:54 -03 2026
+the clone: HEAD 30266c865345, the source's 30266c865345; its branches 1 and tags 1, each equal to the source's: yes
+planted: a branch of 2 commits, the token's file in the history alone; an annotated tag; the rehearsal's unplanted token: no
+(1, the owner's terms) the kit's exit 1; its summary: kit: blocked: 1 finding
+(1, the owner's terms) the terms off: no; planted found: the token 1; other finding or review lines: 0
+(1, the owner's terms) HOLDS
+(2, a fabricated list of one invented term) the kit's exit 1; its summary: kit: blocked: 2 findings
+(2, a fabricated list of one invented term) the terms off: no; planted found: the token 1, the term 1; other finding or review lines: 0
+(2, a fabricated list of one invented term) HOLDS
+(3)   accepted by its place (decision 152, its note): 1, in 798bb26
+(3, gitleaks ba52fb1b..., its default configuration; a .gitleaks.toml at the clone's root: no) its exit 1; findings 2; the planted token 1; others 0
+(3) HOLDS
+the checks before publishing: every one holds
+exit 0
+Fri Dec 25 05:56:40 -03 2026
+
+## 63. dry-run-close-1.out: P13a's first acceptance: the dry run of the push, by the script of decision 97
+
+Fri Dec 25 05:56:40 -03 2026
+kit: clean: 12 commits, 124 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   c012c39..30266c8  main -> main
+dry-run exit 0
+Fri Dec 25 05:56:46 -03 2026
+
+## 64. suite-close-1.out: P13a's first acceptance: the whole suite, in five parts and the clock's tests alone
+
+Fri Dec 25 05:56:46 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 329.04s (0:05:29); expected 420 s of tests
+  no failure
+part 2, 293 functions: exit 0; 1049 passed in 291.61s (0:04:51); expected 365 s of tests
+  no failure
+part 3, 293 functions: exit 0; 481 passed in 288.73s (0:04:48); expected 365 s of tests
+  no failure
+part 4, 294 functions: exit 0; 481 passed in 284.74s (0:04:44); expected 365 s of tests
+  no failure
+part 5, 294 functions: exit 0; 494 passed in 291.62s (0:04:51); expected 365 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 2506 deselected in 5.67s
+the longest files: test_counts.py 329 s; test_timing.py 299 s; test_af_instrument.py 139 s; test_rules.py 96 s; test_af2_instrument.py 68 s; test_p13a_push.py 65 s; test_tools.py 64 s; test_push.py 35 s
+the longest tests: test_counts_with_the_kit 328 s; test_timing_takes_a_dense_file 56 s; test_timing_times_a_hook_by_its_python 33 s; test_timing_fails_a_hook_that_fails 31 s; test_timing_fails_a_program_that_is_not_the_kit 31 s; test_timing_runs_the_kits_rules 30 s; test_timing_fails_past_a_limit 30 s; test_a_co_author_stands_in_every_message_of_the_second_histo 29 s
+passed 2509 of the 2509 collected; the tree still: yes (da902d8c303efe5a); 336 s
+exit 0
+Fri Dec 25 06:02:22 -03 2026
+
+## 65. ci-steps-close-1.out: P13a's first acceptance: the CI's steps in a clone, on this machine's Git
+
+Fri Dec 25 06:02:42 -03 2026
+ci_steps: the workflow is the expected one, alone in its folder
+Processing ./.
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pytest==9.2.0 (from privacy-kit==1.1.0.dev0)
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting ruff==0.17.8 (from privacy-kit==1.1.0.dev0)
+  Using cached ruff-0.17.8-py3-none-macosx_11_0_arm64.whl.metadata (20 kB)
+Collecting mypy==2.5.0 (from privacy-kit==1.1.0.dev0)
+  Using cached mypy-2.5.0-cp313-cp313-macosx_11_0_arm64.whl.metadata (2.4 kB)
+Collecting typing_extensions>=4.6.0 (from mypy==2.5.0->privacy-kit==1.1.0.dev0)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting mypy_extensions>=1.2.0 (from mypy==2.5.0->privacy-kit==1.1.0.dev0)
+  Using cached mypy_extensions-1.2.0-py3-none-any.whl.metadata (1.1 kB)
+Collecting pathspec>=1.0.0 (from mypy==2.5.0->privacy-kit==1.1.0.dev0)
+  Using cached pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+Collecting librt>=0.17.0 (from mypy==2.5.0->privacy-kit==1.1.0.dev0)
+  Using cached librt-0.17.0-cp313-cp313-macosx_11_0_arm64.whl.metadata (1.3 kB)
+Collecting ast-serialize<1.0.0,>=0.13.1 (from mypy==2.5.0->privacy-kit==1.1.0.dev0)
+  Using cached ast_serialize-0.13.1-cp39-abi3-macosx_11_0_arm64.whl.metadata (1.4 kB)
+Collecting iniconfig>=2 (from pytest==9.2.0->privacy-kit==1.1.0.dev0)
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting packaging>=24 (from pytest==9.2.0->privacy-kit==1.1.0.dev0)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pluggy<2,>=1.6 (from pytest==9.2.0->privacy-kit==1.1.0.dev0)
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest==9.2.0->privacy-kit==1.1.0.dev0)
+  Using cached pygments-2.21.1-py3-none-any.whl.metadata (2.5 kB)
+Using cached mypy-2.5.0-cp313-cp313-macosx_11_0_arm64.whl (14.3 MB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached ruff-0.17.8-py3-none-macosx_11_0_arm64.whl (9.6 MB)
+Using cached ast_serialize-0.13.1-cp39-abi3-macosx_11_0_arm64.whl (1.2 MB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Using cached librt-0.17.0-cp313-cp313-macosx_11_0_arm64.whl (178 kB)
+Using cached mypy_extensions-1.2.0-py3-none-any.whl (5.1 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pathspec-1.1.1-py3-none-any.whl (57 kB)
+Using cached pygments-2.21.1-py3-none-any.whl (1.3 MB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Building wheels for collected packages: privacy-kit
+  Building wheel for privacy-kit (pyproject.toml): started
+  Building wheel for privacy-kit (pyproject.toml): finished with status 'done'
+  Created wheel for privacy-kit: filename=privacy_kit-1.1.0.dev0-py3-none-any.whl size=55672 sha256=e0e9aad3239252371bb926786ce893ed272cb2c9ae80bc80b16581f4ff0508e6
+  Stored in directory: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/pip-ephem-wheel-cache-74rl7kep/wheels/29/d4/e3/415ccea99c403571225454b5fd3ac18ca21ce8f891e634b1a4
+Successfully built privacy-kit
+Installing collected packages: typing_extensions, ruff, pygments, privacy-kit, pluggy, pathspec, packaging, mypy_extensions, iniconfig, ast-serialize, pytest, librt, mypy
+
+Successfully installed ast-serialize-0.13.1 iniconfig-2.3.1 librt-0.17.0 mypy-2.5.0 mypy_extensions-1.2.0 packaging-26.4 pathspec-1.1.1 pluggy-1.7.0 privacy-kit-1.1.0.dev0 pygments-2.21.1 pytest-9.2.0 ruff-0.17.8 typing_extensions-4.16.0
+kit 1.1.0.dev0
+All checks passed!
+Success: no issues found in 13 source files
+clock_times: no clock time typed in a line added since b22f465
+excerpts: 1622 mutants, each occurs once
+readme: every block and every number of the prose equal to its source, on 5 pages
+============================= test session starts ==============================
+platform darwin -- Python 3.13.13, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/z3/nkd_m51d00b3k8zlfbqfh26m0000gn/T/tmp6q9wx_jm/clone
+configfile: pyproject.toml
+testpaths: tests
+collected 2509 items
+
+tests/test_af2_block.py ..........                                       [  0%]
+tests/test_af2_harness.py ...................                            [  1%]
+tests/test_af2_identity.py ...............................               [  2%]
+tests/test_af2_instrument.py .....................                       [  3%]
+tests/test_af2_keys.py ...........................................       [  4%]
+tests/test_af2_product.py ....                                           [  5%]
+tests/test_af2_red.py .........                                          [  5%]
+tests/test_af_build.py ........................                          [  6%]
+tests/test_af_forms.py ............                                      [  6%]
+tests/test_af_instrument.py ............................................ [  8%]
+.                                                                        [  8%]
+tests/test_af_run.py ..............................................      [ 10%]
+tests/test_ci.py ........                                                [ 10%]
+tests/test_citations.py ................................................ [ 12%]
+.........                                                                [ 13%]
+tests/test_clean.py .......                                              [ 13%]
+tests/test_cli.py ..........................                             [ 14%]
+tests/test_commit.py ...................                                 [ 15%]
+tests/test_corpus.py ................................................... [ 17%]
+...                                                                      [ 17%]
+tests/test_counts.py ..........                                          [ 17%]
+tests/test_digits.py ........                                            [ 18%]
+tests/test_engine.py ......................                              [ 18%]
+tests/test_errors.py ......................                              [ 19%]
+tests/test_exceptions.py .....................                           [ 20%]
+tests/test_freeze.py ......                                              [ 20%]
+tests/test_git_view.py ....                                              [ 21%]
+tests/test_history.py .............................................      [ 22%]
+tests/test_identities.py ............................................... [ 24%]
+.........                                                                [ 25%]
+tests/test_install.py ................................................   [ 26%]
+tests/test_lists.py ...........                                          [ 27%]
+tests/test_masked.py ....                                                [ 27%]
+tests/test_no_red.py ........                                            [ 27%]
+tests/test_own_config.py .....                                           [ 28%]
+tests/test_p10_clean_clone.py ..........                                 [ 28%]
+tests/test_p10_false_alarms.py ......                                    [ 28%]
+tests/test_p10_readme.py ............................................... [ 30%]
+...........                                                              [ 31%]
+tests/test_p10_reserve.py ....                                           [ 31%]
+tests/test_p10b_architecture.py ........                                 [ 31%]
+tests/test_p10b_pages.py .......................                         [ 32%]
+tests/test_p11_proofs.py ............................................... [ 34%]
+.                                                                        [ 34%]
+tests/test_p12_rules.py ................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+....................................................................     [ 61%]
+tests/test_p13a_push.py ..............................................   [ 63%]
+tests/test_p13a_sent.py .............                                    [ 64%]
+tests/test_p13a_trailers.py ..................                           [ 65%]
+tests/test_p8_amendments.py ...                                          [ 65%]
+tests/test_p8_corpus.py .......                                          [ 65%]
+tests/test_p8_gitleaks.py ............................................   [ 67%]
+tests/test_p8_runner.py .........                                        [ 67%]
+tests/test_p8_start_race.py ...                                          [ 67%]
+tests/test_p8_url.py .......                                             [ 67%]
+tests/test_p9_blind.py ........................                          [ 68%]
+tests/test_p9_clock.py .........................................         [ 70%]
+tests/test_p9_excerpts.py .....                                          [ 70%]
+tests/test_p9_gitleaks.py ................                               [ 71%]
+tests/test_p9_isolation.py ..                                            [ 71%]
+tests/test_p9_launch.py .................                                [ 72%]
+tests/test_p9_probes.py .......                                          [ 72%]
+tests/test_p9_values.py .............................                    [ 73%]
+tests/test_personal.py ................................................. [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+.........                                                                [ 81%]
+tests/test_planted.py ............                                       [ 82%]
+tests/test_proof.py ..                                                   [ 82%]
+tests/test_push.py ..................................................    [ 84%]
+tests/test_reader.py ................................................... [ 86%]
+......                                                                   [ 86%]
+tests/test_rules.py .................................................... [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+...................                                                      [ 94%]
+tests/test_runner.py ................                                    [ 95%]
+tests/test_terms.py .................................................... [ 97%]
+......                                                                   [ 97%]
+tests/test_timing.py ............                                        [ 98%]
+tests/test_tools.py ........................................             [100%]
+
+====================== 2509 passed in 1531.38s (0:25:31) =======================
+functions rewritten: 493; tests run: 2509; tests still passing: 0
+kit: exceptions: 1
+kit: exception: docs/method/expectations/P12.md: password_assignment: 5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8: the approved expectation's own example of a common word that a typed key blocks, no secret
+kit: identities: 7
+kit: clean: 246 commits, 2124 files, 1 tag, 4 names
+clean_clone: commands: 13
+clean_clone: command 1: exit 0
+clean_clone: command 2: exit 0
+clean_clone: command 3: exit 0
+clean_clone: command 4: exit 0
+clean_clone: command 5: exit 0
+clean_clone: command 6: exit 0
+clean_clone: command 7: exit 0
+clean_clone: command 8: exit 0
+clean_clone: command 9: exit 0
+clean_clone: command 10: exit 0
+clean_clone: command 11: exit 0
+clean_clone: command 12: exit 0
+clean_clone: command 13: exit 0
+clean_clone: refused: yes, by token
+clean_clone: status: 0
+ci_steps: tools/ci.sh passed
+
+[notice] A new release of pip is available: 26.1 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip
+kit: private terms: off: --no-private-terms
+exit 0
+Fri Dec 25 06:30:50 -03 2026
+
+## 66. no-red-close-1.out: P13a's first acceptance: the step's tests with no red, each by its mutants
+
+Fri Dec 25 06:02:42 -03 2026
+the kit: sha256 084c9b4afa981a6a39a9cb772c8b9a3de2d2151d688b269096b5782d5accf15c (src/privacy_kit/, the runner and the reader)
+trailers-outside-system-config-read: at an assertion of its own case
+timing-any-kit: at an assertion of its own case
+ask-origin-always: at an assertion of its own case
+ask-old-refs-trusted: at an assertion of its own case
+ask-moved-refs-trusted: at an assertion of its own case
+fetch-said-by-another-remote-s-refs: at an assertion of its own case
+partial-past-1000-not-asked-again: at an assertion of its own case
+comments-alone: at an assertion of its own case
+comments-in-the-push: at an assertion of its own case
+signature-alone: at an assertion of its own case
+signature-in-a-commit: at an assertion of its own case
+signature-cuts-the-search: at an assertion of its own case
+ask-answered-ended-too: at an assertion of its own case
+mutants: 13; each at an assertion of its own case: 13
+no_red: 56 tests new or changed since the base; with no red: 11; with no mutant: 0
+exit 0
+Fri Dec 25 06:29:22 -03 2026
+
+## 67. mutants-step-close-1.out: P13a's first acceptance: the step's mutants, new or changed since 796040d
+
+Fri Dec 25 06:02:42 -03 2026
+mutants new since 796040d 61, changed 18, gone 1, of 1622; 1 parts
+79 mutants, 79 at an assertion of its own case, 0 not; the parts' exits [0]; 1946 s
+none otherwise
+exit 0
+Fri Dec 25 06:35:08 -03 2026
+
+## 68. none-check-close-1.out: P13a's first acceptance: the None-check
+
+Fri Dec 25 06:02:42 -03 2026
+functions rewritten: 493; tests run: 2509; tests still passing: 0
+exit 0
+Fri Dec 25 06:04:13 -03 2026
+
+## 69. counts-close-1.out: P13a's first acceptance: the planted and the clean sets through the kit
+
+Fri Dec 25 06:04:13 -03 2026
+seed: 2026
+the freeze: evaluation/frozen.sha256, sha256 8ccb136fc5b5f464ceb0f5437d1b0220a7d447c8ae11875007758aaf7a85ec16; it holds
+planted: 257 cases, 7 near misses; their bytes' sha256 08f4578b2134c9b83c425f979d11fa971ee71bd17fb3fc5bf58afd687abcc479
+planted bare_11_digits content csv: 2
+planted bare_11_digits content json: 2
+planted bare_11_digits content md: 9
+planted bare_11_digits content py: 1
+planted bare_11_digits message -: 1
+planted bare_11_digits path -: 1
+planted cnpj_alphanumeric content csv: 1
+planted cnpj_alphanumeric content json: 2
+planted cnpj_alphanumeric content md: 6
+planted cnpj_alphanumeric content py: 2
+planted cnpj_alphanumeric content yaml: 1
+planted cnpj_alphanumeric message -: 1
+planted cnpj_numeric content csv: 2
+planted cnpj_numeric content json: 2
+planted cnpj_numeric content md: 6
+planted cnpj_numeric content py: 3
+planted cnpj_numeric message -: 1
+planted cnpj_numeric tag_message -: 1
+planted cpf content csv: 2
+planted cpf content json: 3
+planted cpf content md: 3
+planted cpf content min.js: 1
+planted cpf content py: 2
+planted cpf content yaml: 1
+planted cpf message -: 1
+planted cpf tag_message -: 1
+planted email content csv: 5
+planted email content json: 3
+planted email content md: 5
+planted email content py: 4
+planted email content txt: 8
+planted email message -: 2
+planted email path -: 1
+planted env_file path -: 10
+planted home_path content json: 5
+planted home_path content md: 5
+planted home_path content py: 3
+planted home_path content yaml: 5
+planted home_path message -: 1
+planted identity author -: 3
+planted identity committer -: 3
+planted identity tagger -: 2
+planted identity trailer -: 4
+planted meta_user_id content csv: 1
+planted meta_user_id content json: 2
+planted meta_user_id path -: 1
+planted password_assignment content c: 1
+planted password_assignment content conf: 1
+planted password_assignment content cs: 2
+planted password_assignment content go: 2
+planted password_assignment content ini: 2
+planted password_assignment content ipynb: 1
+planted password_assignment content json: 1
+planted password_assignment content kt: 1
+planted password_assignment content properties: 1
+planted password_assignment content py: 11
+planted password_assignment content rs: 3
+planted password_assignment content sh: 1
+planted password_assignment content sql: 2
+planted password_assignment content toml: 2
+planted password_assignment content ts: 4
+planted password_assignment content yaml: 2
+planted password_assignment content yml: 1
+planted phone content csv: 2
+planted phone content json: 3
+planted phone content md: 7
+planted phone content py: 2
+planted phone message -: 2
+planted private_key content json: 6
+planted private_key content pem: 5
+planted private_key content yaml: 5
+planted private_term content md: 2
+planted private_term content py: 2
+planted private_term content yaml: 1
+planted private_term message -: 3
+planted private_term path -: 3
+planted review content bin: 3
+planted review content txt: 2
+planted token content json: 7
+planted token content md: 3
+planted token content min.js: 1
+planted token content py: 6
+planted token content yaml: 3
+planted token message -: 2
+planted url_credentials content go: 1
+planted url_credentials content json: 2
+planted url_credentials content md: 2
+planted url_credentials content py: 6
+planted url_credentials content sh: 1
+planted url_credentials content yaml: 4
+planted url_credentials message -: 2
+clean: 40 files, 321 traps; their bytes' sha256 af3e6d44ecab30a7f0f63e66ec33c98e57c8c4a9a8346ef86995bd5c1399a637
+clean alnum14 content: 18
+clean bare10 content: 3
+clean base64 content: 16
+clean command content: 3
+clean container_home content: 8
+clean date content: 12
+clean decorator content: 2
+clean destructured content: 1
+clean digest content: 1
+clean env_example path: 3
+clean env_name content: 2
+clean equal_digits content: 6
+clean filter content: 1
+clean git_sha content: 12
+clean glued_55 content: 1
+clean hash content: 50
+clean home_placeholder content: 7
+clean id11 content: 30
+clean id14 content: 24
+clean interpolation content: 1
+clean invalid_phone content: 6
+clean like_meta content: 3
+clean marker content: 20
+clean message content: 1
+clean one_line_if content: 1
+clean own_name content: 2
+clean prose content: 1
+clean public_key content: 1
+clean reserved_email content: 7
+clean retina content: 1
+clean retina path: 1
+clean sk_name content: 1
+clean template content: 1
+clean text_s_end content: 2
+clean text_with_field content: 1
+clean timestamp14 content: 17
+clean timestamp14 path: 1
+clean timestamp14_valid content: 11
+clean timestamp14_valid path: 1
+clean typed_default content: 2
+clean url_fields content: 3
+clean uuid content: 30
+clean wrong_check_digit content: 6
+the kit: sha256 084c9b4afa981a6a39a9cb772c8b9a3de2d2151d688b269096b5782d5accf15c (src/privacy_kit/, the runner and the reader)
+kit, planted bare_11_digits content, without_word: 14 of 14 as expected
+kit, planted bare_11_digits message, without_word: 1 of 1 as expected
+kit, planted bare_11_digits path, without_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, without_word: 12 of 12 as expected
+kit, planted cnpj_alphanumeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, without_word: 13 of 13 as expected
+kit, planted cnpj_numeric message, without_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, without_word: 1 of 1 as expected
+kit, planted cpf content, without_word: 12 of 12 as expected
+kit, planted cpf message, without_word: 1 of 1 as expected
+kit, planted cpf tag_message, without_word: 1 of 1 as expected
+kit, planted email content, without_word: 25 of 25 as expected
+kit, planted email message, without_word: 2 of 2 as expected
+kit, planted email path, without_word: 1 of 1 as expected
+kit, planted env_file path, without_word: 10 of 10 as expected
+kit, planted home_path content, without_word: 18 of 18 as expected
+kit, planted home_path message, without_word: 1 of 1 as expected
+kit, planted identity author, without_word: 3 of 3 as expected
+kit, planted identity committer, without_word: 3 of 3 as expected
+kit, planted identity tagger, without_word: 2 of 2 as expected
+kit, planted identity trailer, without_word: 4 of 4 as expected
+kit, planted meta_user_id content, without_word: 3 of 3 as expected
+kit, planted meta_user_id path, without_word: 1 of 1 as expected
+kit, planted password_assignment content, without_word: 38 of 38 as expected
+kit, planted phone content, without_word: 14 of 14 as expected
+kit, planted phone message, without_word: 2 of 2 as expected
+kit, planted private_key content, without_word: 16 of 16 as expected
+kit, planted private_term content, without_word: 5 of 5 as expected
+kit, planted private_term message, without_word: 3 of 3 as expected
+kit, planted private_term path, without_word: 3 of 3 as expected
+kit, planted review content, without_word: 5 of 5 as expected
+kit, planted token content, without_word: 20 of 20 as expected
+kit, planted token message, without_word: 2 of 2 as expected
+kit, planted url_credentials content, without_word: 16 of 16 as expected
+kit, planted url_credentials message, without_word: 2 of 2 as expected
+kit, without_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, without_word: the clean set: 40 files; hits: 0
+kit, planted bare_11_digits content, with_word: 14 of 14 as expected
+kit, planted bare_11_digits message, with_word: 1 of 1 as expected
+kit, planted bare_11_digits path, with_word: 1 of 1 as expected
+kit, planted cnpj_alphanumeric content, with_word: 12 of 12 as expected
+kit, planted cnpj_alphanumeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric content, with_word: 13 of 13 as expected
+kit, planted cnpj_numeric message, with_word: 1 of 1 as expected
+kit, planted cnpj_numeric tag_message, with_word: 1 of 1 as expected
+kit, planted cpf content, with_word: 12 of 12 as expected
+kit, planted cpf message, with_word: 1 of 1 as expected
+kit, planted cpf tag_message, with_word: 1 of 1 as expected
+kit, planted email content, with_word: 25 of 25 as expected
+kit, planted email message, with_word: 2 of 2 as expected
+kit, planted email path, with_word: 1 of 1 as expected
+kit, planted env_file path, with_word: 10 of 10 as expected
+kit, planted home_path content, with_word: 18 of 18 as expected
+kit, planted home_path message, with_word: 1 of 1 as expected
+kit, planted identity author, with_word: 3 of 3 as expected
+kit, planted identity committer, with_word: 3 of 3 as expected
+kit, planted identity tagger, with_word: 2 of 2 as expected
+kit, planted identity trailer, with_word: 4 of 4 as expected
+kit, planted meta_user_id content, with_word: 3 of 3 as expected
+kit, planted meta_user_id path, with_word: 1 of 1 as expected
+kit, planted password_assignment content, with_word: 38 of 38 as expected
+kit, planted phone content, with_word: 14 of 14 as expected
+kit, planted phone message, with_word: 2 of 2 as expected
+kit, planted private_key content, with_word: 16 of 16 as expected
+kit, planted private_term content, with_word: 5 of 5 as expected
+kit, planted private_term message, with_word: 3 of 3 as expected
+kit, planted private_term path, with_word: 3 of 3 as expected
+kit, planted review content, with_word: 5 of 5 as expected
+kit, planted token content, with_word: 20 of 20 as expected
+kit, planted token message, with_word: 2 of 2 as expected
+kit, planted url_credentials content, with_word: 16 of 16 as expected
+kit, planted url_credentials message, with_word: 2 of 2 as expected
+kit, with_word: the planted set's other cases: 5; with a finding of the kit's types: 0
+kit, with_word: the clean set: 40 files; hits: 0
+exit 0
+Fri Dec 25 06:10:13 -03 2026
+
+## 70. fuzz-whole-close-1.out: P13a's first acceptance: random worlds of whole clones
+
+Fri Dec 25 06:10:13 -03 2026
+whole clones, seeds 40000 to 40329:   not said, and no branch that this clone follows had moved: 13;   not said, and what the followed branch was does not shorten the reading: 10;   said and no use: the branch was rewritten there: 6; arrived: 326; commits v1.0.0 reads: 849; exit 0 then 0: 259; exit 1 then 0: 29; exit 1 then 1: 41; no push: 1; the fetch line not said, and a fetch does not shorten the reading: 270; the fetch line not said, and a fetch shortens the reading: 23; the fetch line said, and a fetch does not shorten the reading: 6; the fetch line said, and a fetch shortens the reading: 30; the new one: 479; worlds: 329
+against P1 to P5: 0
+exit 0
+Fri Dec 25 06:13:59 -03 2026
+
+## 71. fuzz-partial-close-1.out: P13a's first acceptance: random worlds of partial clones
+
+Fri Dec 25 06:13:59 -03 2026
+partial clones, seeds 50000 to 50109: arrived: 122; commits v1.0.0 reads: 259; exit 0 then 0: 85; exit 1 then 0: 10; exit 1 then 1: 11; no world: Git could not give the clone its commits: 4; the fetch line not said, and a fetch does not shorten the reading: 106; the new one: 142; worlds: 106
+against P1 to P5: 0
+exit 0
+Fri Dec 25 06:15:20 -03 2026
+
+## 72. check-tests-close-1.out: P13a's first acceptance: the check of deleted tests, which ended in 1 by a renamed one
+
+Fri Dec 25 06:15:22 -03 2026
+tests: 1129 before, 1178 after
+changed: tests/test_git_view.py::test_the_reading_commands_environment_is_an_allowlist (assertions 1 -> 1, lines 4 -> 4)
+changed: tests/test_git_view.py::test_the_trailers_are_read_outside_any_repository_with_no_configuration (assertions 1 -> 1, lines 7 -> 7)
+deleted: tests/test_push.py::test_below_1000_commits_the_remote_is_never_asked
+changed: tests/test_timing.py::test_the_installed_hook_of_another_kit_is_said (assertions 1 -> 1, lines 14 -> 15)
+changed: tests/test_timing.py::test_timing_fails_a_hook_that_fails (assertions 2 -> 2, lines 8 -> 9)
+changed: tests/test_timing.py::test_timing_fails_a_program_that_is_not_the_kit (assertions 2 -> 2, lines 5 -> 5)
+changed: tests/test_timing.py::test_timing_times_a_hook_by_its_python (assertions 2 -> 2, lines 6 -> 7)
+exit 1
+Fri Dec 25 06:15:25 -03 2026
+
+## 73. check-tests-judged-close-1.out: the same check's lines against the approved expectation's list
+
+Fri Dec 25 06:36:29 -03 2026
+tools/check_tests.py 796040d 30266c8: exit 1, 8 lines
+VW16: changed, on the expectation's list: yes; assertions 1 -> 1
+VW17: changed, on the expectation's list: yes; assertions 1 -> 1
+LR4: renamed, by the expectation's row: yes; its replacement there, 1 assertion of 1, its body the same but for its first and last lines: yes
+TM1: changed, on the expectation's list: yes; assertions 1 -> 1
+T4: changed, on the expectation's list: yes; assertions 2 -> 2
+T5: changed, on the expectation's list: yes; assertions 2 -> 2
+T3: changed, on the expectation's list: yes; assertions 2 -> 2
+judged: every line is the approved expectation's own; held 7, not 0
+exit 0
+Fri Dec 25 06:36:31 -03 2026
+
+## 74. size-close-1.out: P13a's first acceptance: the step's size, whose line prints P12's estimate and ceiling
+
+Fri Dec 25 06:15:25 -03 2026
+    0  748b1cb P13a's expectation, approved by the owner, before any of its lines
+  115  98d7294 P13a: a whole `git push` gets its own time, before the push mode changes
+  812  940d4d0 P13a: the remote asked, a partial clone read, and `git fetch` said
+  153  ea86545 P13a: the trailers read with the repository's comment character too
+  107  c1fa686 P13a: a signed tag's trailers read, up to its signature too
+    0  b000ca7 P13c closes one loss more, and the public lists will say the rest by name
+    1  eaa4f4f P13a's report: the push and the clone, number by number
+    0  0efe76f P13a's checker: its return, the triage, and what was of text alone
+    0  4236a16 P13a's expectation amended after its checker, before any mend's commit
+  208  e325cab P13a: what its checker found, mended
+    0  30266c8 P13a: the new pinned kit, its times and its proof
+ 1396  the sum of the commits; 1307 the whole diff, from 796040d; the estimate 1,594 to 1,724, the ceiling 2,586
+exit 0
+Fri Dec 25 06:15:26 -03 2026
+
+## 75. size-p13a-30266c8.out: the step's size again, with P13a's own estimate and ceiling
+
+Fri Dec 25 15:56:45 -03 2026
+    0  748b1cb P13a's expectation, approved by the owner, before any of its lines
+  115  98d7294 P13a: a whole `git push` gets its own time, before the push mode changes
+  812  940d4d0 P13a: the remote asked, a partial clone read, and `git fetch` said
+  153  ea86545 P13a: the trailers read with the repository's comment character too
+  107  c1fa686 P13a: a signed tag's trailers read, up to its signature too
+    0  b000ca7 P13c closes one loss more, and the public lists will say the rest by name
+    1  eaa4f4f P13a's report: the push and the clone, number by number
+    0  0efe76f P13a's checker: its return, the triage, and what was of text alone
+    0  4236a16 P13a's expectation amended after its checker, before any mend's commit
+  208  e325cab P13a: what its checker found, mended
+    0  30266c8 P13a: the new pinned kit, its times and its proof
+ 1396  the sum of the commits; 1,307 the whole diff, from 796040d; the estimate 1,125 to 1,355: within; the ceiling 2,030: under
+exit 0
+Fri Dec 25 15:56:45 -03 2026
+
+## 76. push-1-p13a.out: P13a's first push
+
+Fri Dec 25 15:54:52 -03 2026
+kit: clean: 12 commits, 124 files, 0 tags, 1 name
+To <the remote, origin, its address not printed>
+   c012c39..30266c8  main -> main
+push exit 0
+Fri Dec 25 15:55:00 -03 2026
+
+## 77. ci-30266c8.out: the CI's run of that push, its four jobs, fallen
+
+Fri Dec 25 16:21:52 -03 2026
+the run of 30266c8653459170654b50f4824cc9fe29ea749e on main, by gh run view --json (no run id): push, completed, failure
+job tests (ubuntu-latest, 3.15): failure; steps 5 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): failure
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: skipped
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+job tests (macos-latest, 3.15): failure; steps 5 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): failure
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: skipped
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+job tests (macos-latest, 3.13): failure; steps 5 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): failure
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: skipped
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+job tests (ubuntu-latest, 3.13): failure; steps 5 of 7 success
+   Set up job: success
+   Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+   The CI's one script, which the acceptance runs too (decision 79): failure
+   Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: skipped
+   Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+   Complete job: success
+
+## 78. ci-failures-30266c8.out: what each of the four jobs says of itself: its Git, its suite's count and the tests that fell
+
+Fri Dec 25 16:39:14 -03 2026
+tests (macos-latest, 3.13): failure; Git 2.56.1; its suite: 2 failed, 2507 passed
+   fell: tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]
+   fell: tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]
+tests (macos-latest, 3.15): failure; Git 2.56.1; its suite: 2 failed, 2507 passed
+   fell: tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]
+   fell: tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]
+tests (ubuntu-latest, 3.13): failure; Git 2.56.1; its suite: 2 failed, 2507 passed
+   fell: tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]
+   fell: tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]
+tests (ubuntu-latest, 3.15): failure; Git 2.56.1; its suite: 2 failed, 2507 passed
+   fell: tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]
+   fell: tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]
+exit 0
+Fri Dec 25 16:39:21 -03 2026
+
+## 79. ls-remote-refs-30266c8.out: the remote's refs after that push
+
+Fri Dec 25 15:56:44 -03 2026
+the ls-remote text: git ls-remote origin, exit 0
+  HEAD: 30266c865345 (as expected)
+  refs/heads/main: 30266c865345 (as expected)
+  refs/tags/v1.0.0: 20104ea70376 (as expected)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as expected)
+the pushed commit 30266c865345; the remote's refs 4; expected 4; problems 0
+exit 0
+Fri Dec 25 15:56:45 -03 2026
+
+## 80. logs-scan-30266c8.out: the logs of every run, scanned after that push (decision 148)
+
+Fri Dec 25 16:22:34 -03 2026
+runs 41; attempts scanned 41; logs 41 and the two planted; 4,257,744 bytes; the identities list's addresses: 2
+the kit's scan exit 1; findings by class: {'the address': 422, "the runner's home": 0, "the identities list's print": 370, 'the planted value': 1, 'the planted stranger, outside the class': 1, 'other': 0}; other findings by type: {}
+the kit's summary: kit: blocked: 728 findings
+the scan: clean but for the classes decision 148 accepts, both planted ones as expected
+exit 0
+Fri Dec 25 16:22:48 -03 2026
+
+## 81. runs-vs-scanned-30266c8.out: the runs listed against the scanned, after that push
+
+Fri Dec 25 16:22:48 -03 2026
+gh auth status exit 0
+the scanned list: sha256 50409638cec5...; runs 41, attempts 41
+the API now: runs 41, attempts 41; not completed 0
+listed and not scanned: 0; scanned and not listed: 0
+the runs counted against the scanned: the same
+exit 0
+Fri Dec 25 16:22:50 -03 2026
+
+## 82. ssh-ends-p13a.out: which Git ends its ssh, by its source and by running two; and the push mode inside a macOS sandbox, before and after the mend
+
+Fri Dec 25 16:38:37 -03 2026
+1. Git's source, connect.c, by its tag: `conn->clean_on_exit = 1`, which ends the ssh with Git:
+   2.36.0 no; 2.40.0 no; 2.43.0 no; 2.45.0 no; 2.48.0 no; 2.50.0 no; 2.51.0 no; 2.52.0 no; 2.53.0 no; 2.54.0 yes; 2.55.0 no; 2.56.0 no; 2.56.1 no
+2. Git asked to end, by SIGTERM to it alone, while its ssh keeps quiet:
+   2.54.0: a second later its ssh is ended, asked to
+   2.56.1: a second later its ssh is alive, asked by nobody
+3. Who started whom, on this system:
+   plainly: ps: runs, 1 found; pgrep -P: runs, 2 found; /proc: none
+   inside a sandbox that allows everything else: ps: may not run: PermissionError; pgrep -P: runs, 2 found; /proc: none
+4. The push mode over a mute ssh, inside that sandbox:
+   Git 2.54.0, the code before: exit 0; the ssh ended
+   Git 2.54.0, the code after: exit 0; the ssh ended
+   Git 2.56.1, the code before: exit 0; the ssh still alive
+   Git 2.56.1, the code after: exit 0; the ssh ended
+exit 0
+Fri Dec 25 16:38:52 -03 2026
+
+## 83. amendment2-before-this-1.log: what each case of the second amendment gave on the code of the first push, on this machine's Git
+
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	push	(1, ['330641a7908f author: identity', '435d77e15feb author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	ended	False
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	asked	'asked\n'
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	push	(1, ['5df4bdbeb6e8 author: identity', '06dae9f0b0cb author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	ended	False
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	asked	'asked\n'
+tests/test_p13a_push.py::test_what_the_ssh_started_ends_too	push	(1, ['fd668bd3a51c author: identity', 'b047311622ae author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_what_the_ssh_started_ends_too	ended	True
+tests/test_p13a_push.py::test_a_system_with_no_table_of_processes_still_ends_the_wait	push	(1, ['17ff9fe6276b author: identity', 'dc6d5c685148 author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_a_system_with_no_table_of_processes_still_ends_the_wait	asked	'asked\n'
+
+## 84. amendment2-before-ci-1.log: the same on the CI's Git
+
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	push	(1, ['330641a7908f author: identity', '435d77e15feb author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	ended	False
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	asked	''
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	push	(1, ['5df4bdbeb6e8 author: identity', '06dae9f0b0cb author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	ended	False
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	asked	''
+tests/test_p13a_push.py::test_what_the_ssh_started_ends_too	push	(1, ['fd668bd3a51c author: identity', '36955c6596fc author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_what_the_ssh_started_ends_too	ended	True
+tests/test_p13a_push.py::test_a_system_with_no_table_of_processes_still_ends_the_wait	push	(1, ['ea4a1375e096 author: identity', '235f6a5ee435 author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_a_system_with_no_table_of_processes_still_ends_the_wait	asked	'asked\n'
+
+## 85. amendment2-after-this-1.log: what each gave on the copy with the mend, on this machine's Git
+
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	push	(1, ['330641a7908f author: identity', '435d77e15feb author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	ended	True
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	asked	'asked\n'
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	push	(1, ['932e3dff93bf author: identity', 'cd90ce04e13c author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	ended	True
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	asked	'asked\n'
+tests/test_p13a_push.py::test_what_the_ssh_started_ends_too	push	(1, ['5df4bdbeb6e8 author: identity', '06dae9f0b0cb author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_what_the_ssh_started_ends_too	ended	True
+tests/test_p13a_push.py::test_a_system_with_no_table_of_processes_still_ends_the_wait	push	(1, ['29a54e11abfb author: identity', '85e2f91f5174 author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_a_system_with_no_table_of_processes_still_ends_the_wait	asked	'asked\n'
+
+## 86. amendment2-after-ci-1.log: the same on the CI's Git
+
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	push	(1, ['330641a7908f author: identity', '435d77e15feb author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	ended	True
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[none]	asked	'asked\n'
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	push	(1, ['932e3dff93bf author: identity', 'cd90ce04e13c author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	ended	True
+tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]	asked	'asked\n'
+tests/test_p13a_push.py::test_what_the_ssh_started_ends_too	push	(1, ['5df4bdbeb6e8 author: identity', '06dae9f0b0cb author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_what_the_ssh_started_ends_too	ended	True
+tests/test_p13a_push.py::test_a_system_with_no_table_of_processes_still_ends_the_wait	push	(1, ['1da673d434e2 author: identity', 'b2acfaf12d7f author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: what the remote already has could not be learned, so what it may have was read again'])
+tests/test_p13a_push.py::test_a_system_with_no_table_of_processes_still_ends_the_wait	asked	''

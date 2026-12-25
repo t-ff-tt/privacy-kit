@@ -1,0 +1,154 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1373,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1383,
+   "excerpt": "dry-run exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1402,
+   "excerpt": "passed 2509 of the 2509 collected; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1565,
+   "excerpt": "2509 passed in "
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1613,
+   "excerpt": "with no red: 11; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1621,
+   "excerpt": "79 mutants, 79 at an assertion of its own case, 0 not"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1629,
+   "excerpt": "tests run: 2509; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1848,
+   "excerpt": "kit, with_word: the clean set: 40 files; hits: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1856,
+   "excerpt": "against P1 to P5: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1864,
+   "excerpt": "against P1 to P5: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1874,
+   "excerpt": "deleted: tests/test_push.py::test_below_1000_commits_the_remote_is_never_asked"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1893,
+   "excerpt": "judged: every line is the approved expectation's own; held 7, not 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1911,
+   "excerpt": "the estimate 1,594 to 1,724, the ceiling 2,586"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1929,
+   "excerpt": "the estimate 1,125 to 1,355: within; the ceiling 2,030: under"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1936,
+   "excerpt": "kit: clean: 12 commits, 124 files, 0 tags, 1 name"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1945,
+   "excerpt": "push, completed, failure"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 1991,
+   "excerpt": "tests (ubuntu-latest, 3.15): failure; Git 2.56.1; its suite: 2 failed, 2507 passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2005,
+   "excerpt": "expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2012,
+   "excerpt": "runs 41; attempts scanned 41;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2026,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2044,
+   "excerpt": "Git 2.56.1, the code before: exit 0; the ssh still alive"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2055,
+   "excerpt": "tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]\tended\tFalse"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2068,
+   "excerpt": "tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]\tended\tFalse"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2081,
+   "excerpt": "tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]\tended\tTrue"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 2094,
+   "excerpt": "tests/test_p13a_push.py::test_a_mute_remote_s_connection_ends_with_no_ps_to_ask[one that may not run]\tended\tTrue"
+  }
+ ]
+}

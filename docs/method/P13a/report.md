@@ -1,6 +1,6 @@
 # P13a's report: the push and the clone
 
-*Written as the step goes, against [its expectation](../expectations/P13a.md), number by number. No time typed (decision 110). P13a, the fourth step of v1.1: its base is `796040d`. Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named. The outputs of its acceptance and its push come after this text.*
+*Written as the step goes, against [its expectation](../expectations/P13a.md), number by number. No time typed (decision 110). P13a, the fourth step of v1.1: its base is `796040d`. Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named. Its acceptance and its first push, whose CI fell, have a section of their own, further down.*
 
 ## The result
 
@@ -60,6 +60,16 @@ Nothing of the order of a cut was used.
 ## The new pinned kit
 
 By decision 48, once the mends were in, the suite whole on their commit (2,509 tests, 61): the wheel of `f29a06d`, the pin before, kept (56); `e325cab` pinned (57); the times through the pinned Python, 12 of 12 within their limits: the push of ten commits 0.43 s and 0.46 s, of 3 and 5, the co-author's history 52.2 s of 60 and a whole `git commit` 0.71 s of 1 (58); the proof through its own hooks, in a throwaway clone (59); and the session's checks with the two arguments of the next one, that commit and the freeze's sha256 (60).
+
+## Its acceptance, its first push and its CI
+
+*Added after that push, with the outputs 62 to 82.*
+
+- **The acceptance, once, on `30266c8`:** the checks before publishing, each zero beside its planted one, but for the one line of a test that decision 152's note accepts (62); the dry run (63); the suite, 2,509 of 2,509 (64), and again in the CI's steps, in a clone (65); the 11 tests with no red, by 13 mutants, each at an assertion of its own case (66); the step's 79 mutants, the same way (67); the None-check, 2,509 judged and 0 passing (68); the planted and the clean sets, the same lines as at P12's acceptance (69); and 435 random worlds, 329 of whole clones and 106 of partial ones, none against what is asked of them (70 and 71).
+- **One of its checks ended in 1, and it is no defect:** `tools/check_tests.py` shows a renamed test as deleted, and LR4 changed its name by the approved expectation's own row (72). A script, which first said no to three invented lines, read the whole list: its 7 lines are the expectation's, with no assertion less and no new mark (73).
+- **The size:** 1,307 lines, within the estimate, 1,125 to 1,355, and under the ceiling, 2,030 (75). The acceptance's own line counted the same and printed P12's estimate and ceiling, 1,594 to 1,724 and 2,586, which its script still held (74).
+- **Pushed** (`c012c39..30266c8`) with the owner's ok, by `push_close.sh` of decision 97's sha256, through the kit's own pre-push alone: 12 commits and 124 files, clean (76). The remote's 4 refs as expected, the tag unmoved (79); the 41 runs' logs scanned, clean but for the classes decision 148 accepts (80), and the runs listed the same as the scanned (81); and secret scanning's alerts, counted by the owner: 0 open and 0 closed right before the push, and the same after it.
+- **Its CI fell, on the four systems, at the same 2 tests of 2,509** (77 and 78): AR15's two forms, a mute remote on a machine with no `ps`. There the kit ended Git alone and trusted it to end its ssh, which only Git 2.54.0, this machine's, does (82). No commit went unread by it; an ssh stayed with no owner. The step had proved the case on this machine's Git alone, though the owner had warned that the CI runs another: [the expectation's second amendment](../expectations/P13a.md) mends it, and decision 184 is the rule that comes of it.
 
 ## For the release's note
 
