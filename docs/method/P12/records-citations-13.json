@@ -1,0 +1,358 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 880,
+   "excerpt": "timing: 10 measures; within their limits: 10"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 900,
+   "excerpt": "timing: 10 measures; within their limits: 9"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 926,
+   "excerpt": "round 7: the whole commit 0.639 s, exit 0;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 940,
+   "excerpt": "32 hexadecimals: 1 of 1,000,000 pass as a name"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 968,
+   "excerpt": "claims not as written: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 987,
+   "excerpt": "WITH  ${P:-postgres}"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1008,
+   "excerpt": "claims not as written: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1022,
+   "excerpt": "stopped by both, another excerpt: 88 texts, 88 kinds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1039,
+   "excerpt": "claims not as written: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1093,
+   "excerpt": "claims not as written: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1108,
+   "excerpt": "stopped by both, another excerpt: 3402 texts, 39 kinds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1123,
+   "excerpt": "the tree stops: a.ts | type T = 'identifier' | 'operator';"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1207,
+   "excerpt": "claims not as written: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1215,
+   "excerpt": "a finding of before that is not there, or has another excerpt: 0 texts, 0 kinds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1232,
+   "excerpt": "both: 41.8 s of 60, 579 own files; quiet from its start to its end"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1242,
+   "excerpt": "kit: clean: 228 commits, 1944 files, 1 tag, 4 names"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1262,
+   "excerpt": "timing: 10 measures; within their limits: 10"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1277,
+   "excerpt": "0.75 s, 0 hits: escapes: \\\\n"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1333,
+   "excerpt": "translations, password_assignment: files before 14232; files after 14319; files with a new alarm 123;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1389,
+   "excerpt": "translations, password_assignment: files before 14319; files after 14319; files with a new alarm 0;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1443,
+   "excerpt": "the tree stops: a.ts | type T = 'identifier' | 'operator';"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1463,
+   "excerpt": "1906  the sum of the commits; 1820 the whole diff, from 4a6694b;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1484,
+   "excerpt": "findings 14, doubts 6; on 1233c8e; that fail 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1491,
+   "excerpt": "7620 outside, in 78 placements"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1582,
+   "excerpt": "0 outside, in 0 placements"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1612,
+   "excerpt": "no signs; between single quotes; 20 characters: 300, 300, 300"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1648,
+   "excerpt": "password: 806400 texts; the old side stops 187050, the new 230070"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1723,
+   "excerpt": "translations, password_assignment: files before 14232; files after 14319; files with a new alarm 123;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1779,
+   "excerpt": "translations, password_assignment: files before 14319; files after 14319; files with a new alarm 0;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1787,
+   "excerpt": "a co-author in every message: 581 own files, 1000 commits: 51.9 s of 60, exit 0, read whole True;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1802,
+   "excerpt": "0.76 s, 0 hits: escapes: \\u00a0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1811,
+   "excerpt": "wheel exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1820,
+   "excerpt": "the commit recorded beside the venv: f29a06d460aca980353cb1f9d8c549ad374f4947"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1837,
+   "excerpt": "timing: 10 measures; within their limits: 10"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1959,
+   "excerpt": "attempts: 28; as expected: 28; not: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1985,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 1991,
+   "excerpt": "tests still passing: 8"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2006,
+   "excerpt": "with no mutant: 4"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2170,
+   "excerpt": "2430 passed in "
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2203,
+   "excerpt": "passed 2430 of the 2430 collected; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2211,
+   "excerpt": "400 mutants, 400 at an assertion of its own case, 0 not;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2431,
+   "excerpt": "kit, with_word: the clean set: 40 files; hits: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2449,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2458,
+   "excerpt": "4a6694b..53f2ef0  main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2478,
+   "excerpt": "passed 2430 of the 2430 collected; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2493,
+   "excerpt": "accepted by its place (decision 152, its note): 1, in 798bb26"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2505,
+   "excerpt": "4a6694b..c012c39  main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2512,
+   "excerpt": "tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2549,
+   "excerpt": "with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2568,
+   "excerpt": "mutants: 11; each at an assertion of its own case: 11"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2750,
+   "excerpt": "ci_steps: tools/ci.sh passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2761,
+   "excerpt": "tests: 1104 before, 1129 after"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2814,
+   "excerpt": "2279  the sum of the commits;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2823,
+   "excerpt": "4a6694b..c012c39  main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2830,
+   "excerpt": "push, completed, success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2872,
+   "excerpt": "the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2882,
+   "excerpt": "the scan: clean but for the classes decision 148 accepts, both planted ones as expected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2893,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P12/notes-outputs.txt",
+   "line": 2900,
+   "excerpt": "125.81 dollars at the list prices"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # P12's report: the rules
 
-*Written as the step goes, against [its expectation](../expectations/P12.md), number by number. No time typed (decision 110). P12, the third step of v1.1: its base is `4a6694b`. Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named. Its acceptance is of the push's last commit, so its outputs, and the two reviews', come after this text.*
+*Written as the step goes, against [its expectation](../expectations/P12.md), number by number. No time typed (decision 110). P12, the third step of v1.1: its base is `4a6694b`. Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named. Its acceptance is of the push's last commit: its outputs, the two reviews', the push's and the step's cost have sections of their own, further down.*
 
 ## The result
 
@@ -107,6 +107,15 @@ The checker and the outside review tool read `1233c8e`; [one triage](../skeptic/
 - **The acceptance's first run,** on `53f2ef0`, failed at the None-check, since 8 of this step's tests passed with every module-level function returning None; at `tools/no_red.py`, since no mutant named 4 tests that have no red; and so at the CI's steps. The 8 ask a function of the kit too, and each of the 4 has its mutant. No line of `src/` changed, so what it proved of the code holds.
 - **The pin** (decision 48): the wheel of `704b0cd`, the pin before, kept (58); `f29a06d` pinned (59); the times through the pinned Python, each within its limit, the co-author's history 52.4 s of 60 and a whole `git commit` 0.702 s of 1 (60); the proof through its own hooks, in a throwaway clone (61); and the session's checks with the two new arguments, that commit and the freeze's sha256 (62).
 - **What the outside check of leaks found, no leak:** gitleaks takes a test's form in marks for a password (decision 152, its note).
+
+## Its acceptance, its push and its cost
+
+*Added after the push, with the outputs 63 to 85.*
+
+- **The first run, on `53f2ef0`, failed in three lanes, none of them by the clock:** the None-check, at 8 tests (63); `tools/no_red.py`, at 4 (64); and the CI's steps in a clone, at the None-check, its own suite whole (65). The others passed: the suite, 2,430 of 2,430 (66); the step's 400 mutants, new or changed, each at an assertion of its own case (67); the planted and the clean sets (68); the checks before publishing (69); and the dry run (70). The commit after it changes only tests and mutants, so what these say of `src/` holds.
+- **On the push's last commit, `c012c39`:** the suite, on the frozen copy that became it, 2,430 of 2,430 (71); the checks before publishing, each zero beside its planted one, but for the one line of a test that decision 152's note accepts (72); the dry run (73); the None-check, 2,430 judged and 0 passing (74); the 21 tests with no red, by 28 mutants, each at an assertion of its own case (75); the 11 mutants that this commit brings or whose tests it changed (76); the CI's steps in a clone (77); no test deleted, weakened or skipped (78); and the size, 2,279 lines of a ceiling of 2,586 (79).
+- **Pushed** (`4a6694b..c012c39`) with the owner's ok, by `push_close.sh` of decision 97's sha256, through the kit's own pre-push alone: 17 commits and 220 files, clean (80). The CI green, four systems of four (81); the remote's refs as expected, the tag unmoved, read again at the next session's opening (82); the 40 runs' logs scanned, clean but for the classes decision 148 accepts (83), and the runs listed the same as the scanned (84); and secret scanning's alerts, counted by the owner: 0 open right before the push, and 0 open and 0 closed after it.
+- **What it cost,** at the list prices: its one session, on Claude Opus 5.6, 361,166,693 tokens in 660 answers, most of them read again from the cache, and 125.81 dollars, by its own transcript alone (85); its checker, 8.16 dollars ([checker-launch.txt](checker-launch.txt)); in all 133.97 dollars; and the outside review tool, 10 credits.
 
 ## For the release's note
 
