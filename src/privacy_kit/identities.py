@@ -17,6 +17,7 @@ from privacy_kit import lists
 FILE = ".privacy-kit/identities"
 TRAILER = re.compile(r"([A-Za-z0-9-]+)[ \t]*:[ \t]*(.*)")
 KEYS = {"signed-off-by", "co-authored-by"}
+SIGNATURE = re.compile(r"^-----BEGIN (?:PGP SIGNATURE|PGP MESSAGE|SIGNED MESSAGE|SSH SIGNATURE)-----", re.MULTILINE)  # Git's four
 STRIPPED = set(",:;<>\"\\'")  # Git strips these at a name's and an e-mail's ends, with every character up to the space
 TRIMMED = " \t\r\n"  # what Git trims of a trailer's value, its ASCII white space alone
 EXCEPTED = {"email", "private_term"}
@@ -136,6 +137,12 @@ def keyed(message):
     trailers (P12, D)."""
     lowered = message.lower()
     return any(key in lowered for key in KEYS)
+
+
+def unsigned(message):
+    """A tag's message up to its signature, which Git keeps at its end: cut, as Git cuts it, at the last line that opens one."""
+    starts = [found.start() for found in SIGNATURE.finditer(message)]
+    return message[:starts[-1]] if starts else message
 
 
 def trailers(message, parsed):

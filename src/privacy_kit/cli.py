@@ -320,23 +320,26 @@ def message(args, detectors):
 BINARY = "message: review: binary; write the message as text"
 
 
-def identity_trailers(text, root, making):
+def identity_trailers(text, root, making, tag):
     """The identity trailers of a message by each reading of it, joined, so that no reading takes away what another finds: with
-    no configuration (decision 79); and, of a message being made, with its comment character too, since the file that Git gives
-    the hook still holds the lines Git takes out after it (P13a, E). What the rules search is never cut."""
+    no configuration (decision 79); of a message being made, with its comment character too, since the file that Git gives the
+    hook still holds the lines Git takes out after it (P13a, E); of a tag's, up to its signature too, where Git ends its
+    trailers (P13a, F). What the rules search is never cut."""
     if not identities.keyed(text):
         return [], 0
     readings = [(text,)] + [(text, comment) for comment in (gitindex.comments(root, text) if making else [])]
+    if tag and identities.unsigned(text) != text:
+        readings.append((identities.unsigned(text),))
     read = [identities.trailers(reading[0], gitindex.parsed_trailers(root, *reading)) for reading in readings]
     return sorted({trailer for found, _ in read for trailer in found}), sum(unplaced for _, unplaced in read)
 
 
-def judged(text, root, people, searcher, making=False):
+def judged(text, root, people, searcher, making=False, tag=False):
     """One judgment of a message, the message mode's, a commit's and a tag's (P7, B): its lines, its findings, its places in
     review and the lines of its trailers off the list. Every rule and the terms; each identity trailer by the list; a trailer
     Git reads and the kit cannot place, and a search that fails or passes its limit, to review (decision 69)."""
     lines, reviews = [], 0
-    found, unplaced = identity_trailers(text, root, making)
+    found, unplaced = identity_trailers(text, root, making, tag)
     if unplaced:  # a trailer that Git reads and the kit cannot place goes to review, never away (decision 69)
         lines, reviews = [UNPLACED], 1
     hits, why = searcher.search(text, "message", "")
@@ -522,7 +525,7 @@ def history(args, detectors):
         for data in tags.values():
             head, message_data = gitindex.headers(data)
             where = f"tag {shown.get(head.get('tag', ''), '[a name not searched]')}"
-            out, found, in_review = one_message(message_data, root, people, searcher)
+            out, found, in_review = one_message(message_data, root, people, searcher, tag=True)
             lines, findings, reviews = lines + [f"{where}: {line}" for line in out], findings + found, reviews + in_review
             if identities.undated(head.get("tagger", "")) not in people:
                 lines.append(f"{where}: tagger: identity")
@@ -544,12 +547,12 @@ def history(args, detectors):
     return code
 
 
-def one_message(data, root, people, searcher):
+def one_message(data, root, people, searcher, tag=False):
     """A commit's or a tag's message, from its object's bytes: its lines, findings and places in review."""
     text = decode(data)
     if text is None:
         return [BINARY], 0, 1
-    return judged(text, root, people, searcher)[:3]
+    return judged(text, root, people, searcher, tag=tag)[:3]
 
 
 def told(lines, findings, reviews, counts):

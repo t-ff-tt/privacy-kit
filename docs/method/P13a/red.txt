@@ -69,3 +69,13 @@ FAILED tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_r
 FAILED tests/test_p13a_trailers.py::test_a_value_below_the_cut_line_is_still_searched - AssertionError
 FAILED tests/test_p13a_trailers.py::test_only_the_comment_character_is_taken_from_the_configuration - AssertionError
 7 failed, 3 passed
+
+## 4. a signed tag (ST1 to ST5), on the comment character's commit
+
+FAILED tests/test_p13a_trailers.py::test_a_signature_is_cut_where_git_cuts_it - AssertionError
+FAILED tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP MESSAGE] - AssertionError
+FAILED tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP SIGNATURE] - AssertionError
+FAILED tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SIGNED MESSAGE] - AssertionError
+FAILED tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SSH SIGNATURE] - AssertionError
+FAILED tests/test_p13a_trailers.py::test_a_tag_signed_by_a_key - AssertionError
+6 failed, 12 passed
