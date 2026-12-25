@@ -1,0 +1,556 @@
+# P13b's outputs from the session notes: the numbers its records cite (decision 80)
+
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first. The clock at this bring, by bring.py's `date`: Fri Dec 25 20:43:51 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+
+## 1. session-checks-start-p13b.out: P13b's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
+
+Fri Dec 25 19:22:05 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (5e58981da923800ea43f90c5620bf251f069a280)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (8ccb136fc5b5f464ceb0f5437d1b0220a7d447c8ae11875007758aaf7a85ec16)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+exit 0
+Fri Dec 25 19:22:08 -03 2026
+
+## 2. p13b-start-credential.out: P13b's opening: the credentials of gh and of Git, the account's name taken out
+
+github.com
+  ✓ Logged in to github.com account <the account> (GH_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+
+  ✓ Logged in to github.com account <the account> (keyring)
+  - Active account: false
+  - Git operations protocol: https
+gh auth status exit 0
+api privacy-kit: ok
+git ls-remote origin: ok
+
+## 3. cc-version-start-p13b.out: P13b's opening: Claude Code's version, by ps
+
+Fri Dec 25 19:22:08 -03 2026
+this session's process, the first ancestor of this script named claude, by ps: pid 22284, started Fri Dec 25 19:19:32 2026
+  its executable: ~/.vscode/extensions/anthropic.claude-code-2.1.358-darwin-arm64/resources/native-binary/claude
+  its --version: 2.1.358 (Claude Code) (exit 0)
+the last version recorded: 2.1.336; this session's: 2.1.358; CHANGED: the CHANGELOG entries between them, before any run
+the home folder's absolute path and the users' root folder in this output: 0
+exit 0
+Fri Dec 25 19:22:08 -03 2026
+
+## 4. p13b-start-ci-last-run.out: P13b's opening: the CI's last run, 6d9d432's
+
+the last runs, by gh run list --json (no run id):
+  {"conclusion": "success", "createdAt": "2026-12-25T21:01:23Z", "displayTitle": "P13a: the pinned kit again, its times and its proof", "event": "push", "headBranch": "main", "headSha": "6d9d432bc82b9a50c42a2f089859e826df23c0a5", "status": "completed"}
+  {"conclusion": "failure", "createdAt": "2026-12-25T18:55:03Z", "displayTitle": "P13a: the new pinned kit, its times and its proof", "event": "push", "headBranch": "main", "headSha": "30266c8653459170654b50f4824cc9fe29ea749e", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-25T01:04:00Z", "displayTitle": "P12: eight tests that could not fail by the kit's functions, and four\u2026", "event": "push", "headBranch": "main", "headSha": "c012c39e62c01c3dc3c93a85f00318e9ed849b66", "status": "completed"}
+the last run, by gh run view --json: 6d9d432bc82b9a50c42a2f089859e826df23c0a5 completed success
+  tests (ubuntu-latest, 3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (macos-latest, 3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (ubuntu-latest, 3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (macos-latest, 3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+
+## 5. ls-remote-refs-start-2-p13b.out: P13b's opening: the remote's refs against the expected
+
+Fri Dec 25 19:22:19 -03 2026
+the ls-remote text: git ls-remote origin, exit 0
+  HEAD: 6d9d432bc82b (as expected)
+  refs/heads/main: 6d9d432bc82b (as expected)
+  refs/tags/v1.0.0: 20104ea70376 (as expected)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as expected)
+the pushed commit 6d9d432bc82b; the remote's refs 4; expected 4; problems 0
+exit 0
+Fri Dec 25 19:22:19 -03 2026
+
+## 6. runs-vs-scanned-start-p13b.out: P13b's opening: the runs listed by the API against the runs whose logs were scanned
+
+Fri Dec 25 19:22:19 -03 2026
+gh auth status exit 0
+the scanned list: sha256 b9c58d2df284...; runs 42, attempts 42
+the API now: runs 42, attempts 42; not completed 0
+listed and not scanned: 0; scanned and not listed: 0
+the runs counted against the scanned: the same
+exit 0
+Fri Dec 25 19:22:21 -03 2026
+
+## 7. busy-start-p13b.out: P13b's opening: whether another session's runs hold the machine
+
+Fri Dec 25 19:22:08 -03 2026
+not this session's: pytest 0, gitleaks 0, a Python at work 0, a long run under another session 0; other claude processes 2: free
+exit 0
+Fri Dec 25 19:22:08 -03 2026
+
+## 8. before-11-p13b-v1.0.0.out: what v1.0.0 answers to an accented term that a file's bytes hide, to six failures of Git, step by step of the terms list's path, and to a person's own pre-push before the kit's
+
+Fri Dec 25 19:53:27 -03 2026
+=== kit 1.0.0 3.13.13
+(1) an accented term, in five places:
+  whole UTF-8: exits {'scan': 1, 'commit': 1, 'push': 1, 'repository': 1, 'message': 1}
+  one byte not UTF-8 on another line: exits {'scan': 0, 'commit': 0, 'push': 0, 'repository': 0, 'message': 0}
+  cut inside a letter: exits {'scan': 0, 'commit': 0, 'push': 0, 'repository': 0, 'message': 0}
+  encoded twice, by Latin-1: exits {'scan': 0, 'commit': 0, 'push': 0, 'repository': 0, 'message': 0}
+  encoded twice, by cp1252, in capitals: exits {'scan': 0, 'commit': 0, 'push': 0, 'repository': 0, 'message': 0}
+(2) four more failures of Git, in commit, repository, install and status; and what git status says:
+  the repository's configuration broken: {'kit: not a Git repository': 4}; git status: exit 128; fatal: bad config line 1 in file .git/config
+  the home's .gitconfig broken: {'kit: not a Git repository': 4}; git status: exit 128; fatal: bad config line 1 in file <folder>/home-8/.gitcon
+  inside the .git folder: {'kit: not a Git repository': 4}; git status: exit 128; fatal: this operation must be run in a work tree
+  an extension Git does not know: {'kit: not a Git repository': 4}; git status: exit 128; fatal: unknown repository extension found: | 	fromthefuture
+(3) each step of the list's path, a term in the file:
+  as this Python answers: clean, exit 0, in 6 of 12: ['the home, a link to nothing', 'the home, a link to itself', '.config, a link to nothing', '.config, a link to itself', 'privacy-kit, a link to nothing', 'privacy-kit, a link to itself']
+  as Python 3.14 answers: clean, exit 0, in 9 of 12: ['the home, refused', 'the home, a link to nothing', 'the home, a link to itself', '.config, refused', '.config, a link to nothing', '.config, a link to itself', 'privacy-kit, refused', 'privacy-kit, a link to nothing', 'privacy-kit, a link to itself']
+  the list in UTF-16 with its mark: exit 3; ~/.config/privacy-kit/private-terms.txt: review: the private terms list is unreadable; make it readable | kit: review: 1 file
+  the list in UTF-16 with no mark: exit 3; ~/.config/privacy-kit/private-terms.txt: review: the private terms list is unreadable; make it readable | kit: review: 1 file
+  the list in the same, a term in ASCII: exit 0; kit: clean: 1 file
+  HOME empty: exit 0; kit: clean: 1 file | kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+(4) the guide's pre-push, a person's own hook before the kit's:
+  the push: exit 1; the person's hook had uploaded already: True
+(5) `kit commit` by hand in the middle of a conflict:
+  in conflict: 2 versions; kit commit: exit 0; kit: clean: 0 files
+exit 0
+Fri Dec 25 19:53:37 -03 2026
+
+## 9. before-12-p13b.out: a private term written another common way, on v1.0.0 and on the kit pinned at P13a's close: each form beside its control
+
+Fri Dec 25 19:53:16 -03 2026
+=== kit 1.0.0
+  control: as the list has it: {'with an accent': 'blocked', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  JSON as Python writes it by default: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  Python's ascii(): {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  a link, %20 for the space: {'with an accent': 'clean', 'with neither': 'clean', 'with an apostrophe': 'clean'}
+  a link, + for the space: {'with an accent': 'clean', 'with neither': 'clean', 'with an apostrophe': 'clean'}
+  HTML, named entities: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  HTML, decimal entities: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  HTML, hexadecimal entities: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  quoted-printable: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  RTF: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  a space that does not break: {'with an accent': 'clean', 'with neither': 'clean', 'with an apostrophe': 'clean'}
+  two spaces in a row: {'with an accent': 'clean', 'with neither': 'clean', 'with an apostrophe': 'clean'}
+  broken at the line's end: {'with an accent': 'clean', 'with neither': 'clean', 'with an apostrophe': 'clean'}
+  the same, inside a comment: {'with an accent': 'clean', 'with neither': 'clean', 'with an apostrophe': 'clean'}
+  a curly apostrophe: {'with an accent': 'blocked', 'with neither': 'blocked', 'with an apostrophe': 'clean'}
+  a byte that is not UTF-8 on another line: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  cut inside a letter: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  encoded twice: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  cp850: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  the accented term comes out clean in 17 of the 18 forms, the control apart
+=== kit 1.1.0.dev0
+  control: as the list has it: {'with an accent': 'blocked', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  JSON as Python writes it by default: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  Python's ascii(): {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  a link, %20 for the space: {'with an accent': 'clean', 'with neither': 'clean', 'with an apostrophe': 'clean'}
+  a link, + for the space: {'with an accent': 'clean', 'with neither': 'clean', 'with an apostrophe': 'clean'}
+  HTML, named entities: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  HTML, decimal entities: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  HTML, hexadecimal entities: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  quoted-printable: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  RTF: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  a space that does not break: {'with an accent': 'clean', 'with neither': 'clean', 'with an apostrophe': 'clean'}
+  two spaces in a row: {'with an accent': 'clean', 'with neither': 'clean', 'with an apostrophe': 'clean'}
+  broken at the line's end: {'with an accent': 'clean', 'with neither': 'clean', 'with an apostrophe': 'clean'}
+  the same, inside a comment: {'with an accent': 'clean', 'with neither': 'clean', 'with an apostrophe': 'clean'}
+  a curly apostrophe: {'with an accent': 'blocked', 'with neither': 'blocked', 'with an apostrophe': 'clean'}
+  a byte that is not UTF-8 on another line: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  cut inside a letter: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  encoded twice: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  cp850: {'with an accent': 'clean', 'with neither': 'blocked', 'with an apostrophe': 'blocked'}
+  the accented term comes out clean in 17 of the 18 forms, the control apart
+exit 0
+Fri Dec 25 19:53:27 -03 2026
+
+## 10. copy-cases-p13b.out: what each case gives, in words, on the code of before and on the copy, on Python 3.13 and on 3.15.3: the tables' two columns
+
+Fri Dec 25 20:42:32 -03 2026
+test_p13b_doors.py::test_a_ctrl_c_ends_with_one_line[a commit's hook-while it loads]: before: a traceback, 11 lines or so, and the signal's exit; after: one line, and the signal's exit
+test_p13b_doors.py::test_a_ctrl_c_ends_with_one_line[a commit's hook-while it searches]: before: a traceback, 31 lines or so, and the signal's exit; after: one line, and the signal's exit
+test_p13b_doors.py::test_a_ctrl_c_ends_with_one_line[a scan-while it loads]: before: a traceback, 11 lines or so, and the signal's exit; after: one line, and the signal's exit
+test_p13b_doors.py::test_a_ctrl_c_ends_with_one_line[a scan-while it searches]: before: a traceback, 31 lines or so, and the signal's exit; after: one line, and the signal's exit
+test_p13b_doors.py::test_a_ctrl_c_ends_with_one_line[the kit command-while it searches]: before: a traceback, 29 lines or so, and the signal's exit; after: one line, and the signal's exit
+test_p13b_doors.py::test_a_hooks_folder_that_may_not_be_read_is_never_empty[refused by the test]: before: 3.13: 0 of 3 active: each "missing"; then exit 4, "unexpected error (PermissionError)" | 3.15: 0 of 3 active: each "missing"; then exit 4, "unexpected error (FileExistsError)"; after: 0 of 3 active: each cannot be read; then exit 4: the folder cannot be read
+test_p13b_doors.py::test_a_hooks_folder_that_may_not_be_read_is_never_empty[with no permission]: before: 0 of 3 active: each "missing"; then exit 4, "unexpected error (PermissionError)"; after: 0 of 3 active: each cannot be read; then exit 4: the folder cannot be read
+test_p13b_doors.py::test_a_kit_inside_the_tree_is_refused_wherever_its_git_folder_is[a repository that stands inside a submodule]: before: installed; then refused: the hooks are there already; after: refused: the kit is inside; then installed
+test_p13b_doors.py::test_a_kit_inside_the_tree_is_refused_wherever_its_git_folder_is[a submodule]: before: installed; then refused: the hooks are there already; after: refused: the kit is inside; then installed
+test_p13b_doors.py::test_a_kit_inside_the_tree_is_refused_wherever_its_git_folder_is[its Git folder apart]: before: installed; then refused: the hooks are there already; after: refused: the kit is inside; then installed
+test_p13b_doors.py::test_a_kit_inside_the_tree_is_refused_wherever_its_git_folder_is[the same, from a linked worktree]: before: installed; then refused: the hooks are there already; after: refused: the kit is inside; then installed
+test_p13b_doors.py::test_a_relative_hooks_path_is_refused_for_a_linked_worktree_s_sake: before: refused: it is set; then 0 of 3 active: "Git does not run the hooks in this folder"; after: refused: it is relative; then 0 of 3 active: a linked worktree does not find them
+test_p13b_doors.py::test_an_old_git_is_named_only_when_it_is_the_cause[2.35.1-; it needs Git 2.36 or newer, and this one is 2.35]: before: refused, no version named; after: refused; Git 2.36 named
+test_p13b_doors.py::test_an_old_git_is_named_only_when_it_is_the_cause[2.36.0-]: before: refused, no version named; after: refused, no version named
+test_p13b_doors.py::test_an_old_git_is_named_only_when_it_is_the_cause[3.0.0-]: before: refused, no version named; after: refused, no version named
+test_p13b_doors.py::test_any_other_hooks_path_goes_on_refused[another folder]: before: refused: it is set; then 0 of 3 active: "Git does not run the hooks in this folder"; after: refused: it is set; then 0 of 3 active: "Git does not run the hooks in this folder"
+test_p13b_doors.py::test_any_other_hooks_path_goes_on_refused[empty]: before: refused: it is set; then 0 of 3 active: "Git does not run the hooks in this folder"; after: refused: it is set; then 0 of 3 active: "Git does not run the hooks in this folder"
+test_p13b_doors.py::test_any_other_hooks_path_goes_on_refused[one that Git cannot expand]: before: refused: it is set; then 0 of 3 active: "Git does not run the hooks in this folder"; after: refused: it is set; then 0 of 3 active: "Git does not run the hooks in this folder"
+test_p13b_doors.py::test_any_other_hooks_path_goes_on_refused[under the home]: before: refused: it is set; then 0 of 3 active: "Git does not run the hooks in this folder"; after: refused: it is set; then 0 of 3 active: "Git does not run the hooks in this folder"
+test_p13b_doors.py::test_no_failure_of_git_is_taken_for_no_repository[a bare repository]: before: exit 4: "not a Git repository"; after: exit 4: no working tree here, and `git status` says why
+test_p13b_doors.py::test_no_failure_of_git_is_taken_for_no_repository[an extension that Git does not know]: before: exit 4: "not a Git repository"; after: exit 4: no working tree here, and `git status` says why
+test_p13b_doors.py::test_no_failure_of_git_is_taken_for_no_repository[another owner's folder]: before: exit 4: "not a Git repository"; after: exit 4: no working tree here, and `git status` says why
+test_p13b_doors.py::test_no_failure_of_git_is_taken_for_no_repository[inside the Git folder]: before: exit 4: "not a Git repository"; after: exit 4: no working tree here, and `git status` says why
+test_p13b_doors.py::test_no_failure_of_git_is_taken_for_no_repository[the global one broken]: before: exit 4: "not a Git repository"; after: exit 4: no working tree here, and `git status` says why
+test_p13b_doors.py::test_no_failure_of_git_is_taken_for_no_repository[the repository's configuration broken]: before: exit 4: "not a Git repository"; after: exit 4: no working tree here, and `git status` says why
+test_p13b_doors.py::test_status_says_the_truth_of_the_repository_s_own_hooks_folder[from ~]: before: refused: it is set; then 0 of 3 active: "Git does not run the hooks in this folder"; after: refused: it names the repository's own folder; then active, exit 0
+test_p13b_doors.py::test_status_says_the_truth_of_the_repository_s_own_hooks_folder[whole]: before: refused: it is set; then 0 of 3 active: "Git does not run the hooks in this folder"; after: refused: it names the repository's own folder; then active, exit 0
+test_p13b_doors.py::test_with_no_git_each_command_says_so: before: exit 4: Git was not found; then exit 4, "unexpected error (FileNotFoundError)"; after: exit 4: Git was not found
+test_p13b_said.py::test_a_bracket_leaves_no_letter_of_the_value_beside_it[a home folder's name, decomposed]: before: blocked by the home folder's path; shown as `bkp ([home_path]\u0303o.silva/x).txt`; after: blocked by the home folder's path; shown as `bkp ([home_path]/x).txt`
+test_p13b_said.py::test_a_bracket_leaves_no_letter_of_the_value_beside_it[a term that ends in an accent, decomposed]: before: blocked by the term; shown as `docs/[private_term]\u0301.md`; after: blocked by the term; shown as `docs/[private_term].md`
+test_p13b_said.py::test_a_bracket_leaves_no_letter_of_the_value_beside_it[an address after an accented letter]: before: blocked by the e-mail; shown as `cv/jo\xe3[email]`; after: blocked by the e-mail; shown as `cv/[email]`
+test_p13b_said.py::test_a_bracket_leaves_no_letter_of_the_value_beside_it[the same, decomposed]: before: blocked by the e-mail; shown as `cv/joa\u0303[email]`; after: blocked by the e-mail; shown as `cv/[email]`
+test_p13b_said.py::test_a_field_whose_search_fails_is_never_printed: before: review: its search failed; its fields printed whole; after: review: its search failed; "[not searched]", the three
+test_p13b_said.py::test_a_file_is_one_however_it_is_written[both with ./]: before: clean; after: clean
+test_p13b_said.py::test_a_file_is_one_however_it_is_written[typed with ./]: before: blocked by the CPF; after: clean
+test_p13b_said.py::test_a_file_is_one_however_it_is_written[typed with a doubled slash]: before: blocked by the CPF; after: clean
+test_p13b_said.py::test_a_file_is_one_however_it_is_written[written with ./]: before: blocked by the CPF; after: clean
+test_p13b_said.py::test_a_folder_and_a_path_that_is_not_there_are_said: before: review: unreadable; after: review: a folder, not there, unreadable
+test_p13b_said.py::test_a_long_reading_says_how_much_before_it[push]: before: clean; after: clean; then clean; how much it holds, said before it
+test_p13b_said.py::test_a_long_reading_says_how_much_before_it[repository]: before: clean; after: clean; then clean; how much it holds, said before it
+test_p13b_said.py::test_a_sign_that_the_terminal_lacks_comes_out_escaped: before: exit 4, "unexpected error (UnicodeEncodeError)"; after: blocked by the token, the sign escaped
+test_p13b_said.py::test_a_step_back_after_a_link_is_never_folded: before: blocked by the CPF; after: blocked by the CPF
+test_p13b_said.py::test_an_exception_s_excerpt_does_not_change_with_the_bracket: before: clean; after: clean
+test_p13b_said.py::test_an_exception_s_fields_hide_what_a_finding_hides: before: blocked by the CPF and the e-mail; its fields printed whole; after: blocked by the CPF and the e-mail; its fields hidden
+test_p13b_said.py::test_an_exception_s_key_given_twice_is_refused[commit]: before: clean; after: exit 4: a key given twice
+test_p13b_said.py::test_an_exception_s_key_given_twice_is_refused[repository]: before: clean; after: exit 4: a key given twice
+test_p13b_said.py::test_an_exception_s_key_given_twice_is_refused[scan]: before: clean; after: exit 4: a key given twice
+test_p13b_said.py::test_each_version_s_sha256_is_said_with_its_commit: before: review: binary; then clean; after: review: binary; its sha256 said, with its commit; then clean
+test_p13b_said.py::test_past_the_bytes_read_for_it_the_way_to_take_the_sha256_is_said[commit]: before: review: over 1 MiB; after: review: over 1 MiB; its sha256 said; past the bytes, the way to take it
+test_p13b_said.py::test_past_the_bytes_read_for_it_the_way_to_take_the_sha256_is_said[push]: before: review: over 1 MiB; after: review: over 1 MiB; its sha256 said, with its commit; past the bytes, the way to take it
+test_p13b_said.py::test_past_the_bytes_read_for_it_the_way_to_take_the_sha256_is_said[scan]: before: review: over 1 MiB; after: review: over 1 MiB; its sha256 said; past the bytes, the way to take it
+test_p13b_said.py::test_the_corpus_counts_as_the_kit_does: before: counted as read; after: counted in review
+test_p13b_said.py::test_the_help_and_the_package_say_the_listed_shapes: before: "Blocks secrets and personal data before they reach a repository."; after: the README's own shapes
+test_p13b_said.py::test_the_push_hook_takes_no_list_to_write: before: clean; after: exit 2: no such option
+test_p13b_said.py::test_the_sha256_of_a_file_in_review_is_said_after_the_summary: before: review: binary; after: review: binary; its sha256 said, after the summary
+test_p13b_unread.py::test_a_file_in_conflict_is_never_left_out_of_a_commit_in_silence[partial]: before: clean; after: review: in conflict
+test_p13b_unread.py::test_a_file_in_conflict_is_never_left_out_of_a_commit_in_silence[whole]: before: clean; after: review: in conflict
+test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the configuration-commit]: before: clean, "off: no list"; after: exit 4: in conflict in the index
+test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the configuration-message]: before: clean, "off: no list"; after: exit 4: in conflict in the index
+test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the configuration-push]: before: clean, "off: no list"; after: exit 4: in conflict in the index
+test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the configuration-repository]: before: clean, "off: no list"; after: exit 4: in conflict in the index
+test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the exceptions-commit]: before: clean, "off: no list"; after: exit 4: in conflict in the index
+test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the exceptions-message]: before: clean, "off: no list"; after: clean, "off: no list"
+test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the exceptions-push]: before: clean, "off: no list"; after: exit 4: in conflict in the index
+test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the exceptions-repository]: before: clean, "off: no list"; after: exit 4: in conflict in the index
+test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the identities-commit]: before: exit 4: the identities are missing; after: exit 4: in conflict in the index
+test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the identities-message]: before: exit 4: the identities are missing; after: exit 4: in conflict in the index
+test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the identities-push]: before: exit 4: the identities are missing; after: exit 4: in conflict in the index
+test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the identities-repository]: before: exit 4: the identities are missing; after: exit 4: in conflict in the index
+test_p13b_unread.py::test_a_file_where_a_folder_should_stand_is_never_missing[.config]: before: clean, "off: no list"; after: review: the list is unreadable
+test_p13b_unread.py::test_a_file_where_a_folder_should_stand_is_never_missing[its folder]: before: clean, "off: no list"; after: review: the list is unreadable
+test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[the address of today]: before: clean; after: review: a Git LFS pointer
+test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[the first one]: before: clean; after: review: a Git LFS pointer
+test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[the one before it]: before: clean; after: review: a Git LFS pointer
+test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[with CRLF line ends]: before: clean; after: review: a Git LFS pointer
+test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[with an extension's line]: before: clean; after: review: a Git LFS pointer
+test_p13b_unread.py::test_a_home_that_names_no_folder_is_the_account_s[empty]: before: clean, "off: no list"; after: blocked by the term
+test_p13b_unread.py::test_a_home_that_names_no_folder_is_the_account_s[relative]: before: clean, "off: no list"; after: blocked by the term
+test_p13b_unread.py::test_a_list_in_utf_16_with_no_mark_is_unreadable: before: clean; after: review: the list is unreadable
+test_p13b_unread.py::test_a_list_of_the_folder_s_that_is_a_link_to_nothing_stops_the_scan[the configuration]: before: clean, "off: no list"; after: exit 4: unreadable
+test_p13b_unread.py::test_a_list_of_the_folder_s_that_is_a_link_to_nothing_stops_the_scan[the exceptions]: before: clean, "off: no list"; after: exit 4: unreadable
+test_p13b_unread.py::test_a_list_that_is_not_there_turns_the_check_off_and_says_so[.config]: before: clean, "off: no list"; after: clean, "off: no list"
+test_p13b_unread.py::test_a_list_that_is_not_there_turns_the_check_off_and_says_so[a home that is no folder]: before: clean, "off: no list"; after: clean, "off: no list"
+test_p13b_unread.py::test_a_list_that_is_not_there_turns_the_check_off_and_says_so[its folder]: before: clean, "off: no list"; after: clean, "off: no list"
+test_p13b_unread.py::test_a_list_that_is_not_there_turns_the_check_off_and_says_so[the home]: before: clean, "off: no list"; after: clean, "off: no list"
+test_p13b_unread.py::test_a_message_that_starts_as_a_pdf_is_a_message: before: clean; after: clean
+test_p13b_unread.py::test_a_pdf_s_exception_never_lifts_what_was_found: before: blocked by the CPF; after: blocked by the CPF
+test_p13b_unread.py::test_a_pdf_whose_text_is_encoded_goes_to_review[after a byte order mark]: before: clean; after: review: a PDF
+test_p13b_unread.py::test_a_pdf_whose_text_is_encoded_goes_to_review[after blank lines]: before: clean; after: review: a PDF
+test_p13b_unread.py::test_a_pdf_whose_text_is_encoded_goes_to_review[first]: before: clean; after: review: a PDF
+test_p13b_unread.py::test_a_pdf_with_a_cpf_in_clear_is_blocked_and_in_review: before: blocked by the CPF; after: blocked by the CPF, and in review: a PDF
+test_p13b_unread.py::test_a_pdf_with_a_nul_is_binary: before: review: binary; after: review: binary
+test_p13b_unread.py::test_a_refusal_is_said_as_one[by --terms]: before: 3.13: exit 4, "unexpected error (PermissionError)" | 3.15: review: the list is missing; after: review: the list is unreadable
+test_p13b_unread.py::test_a_refusal_is_said_as_one[by default]: before: 3.13: exit 4, "unexpected error (PermissionError)" | 3.15: clean, "off: no list"; after: review: the list is unreadable
+test_p13b_unread.py::test_a_refusal_is_said_as_one[required]: before: 3.13: exit 4, "unexpected error (PermissionError)" | 3.15: review: the list is missing; after: review: the list is unreadable
+test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[.config-to itself]: before: clean, "off: no list"; after: review: the list is unreadable
+test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[.config-to nothing]: before: clean, "off: no list"; after: review: the list is unreadable
+test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[its folder-to itself]: before: clean, "off: no list"; after: review: the list is unreadable
+test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[its folder-to nothing]: before: clean, "off: no list"; after: review: the list is unreadable
+test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[the folder above the home-to itself]: before: clean, "off: no list"; after: review: the list is unreadable
+test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[the folder above the home-to nothing]: before: clean, "off: no list"; after: review: the list is unreadable
+test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[the home-to itself]: before: clean, "off: no list"; after: review: the list is unreadable
+test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[the home-to nothing]: before: clean, "off: no list"; after: review: the list is unreadable
+test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[the list-to itself]: before: review: the list is unreadable; after: review: the list is unreadable
+test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[the list-to nothing]: before: review: the list is unreadable; after: review: the list is unreadable
+test_p13b_unread.py::test_a_step_that_may_not_be_read_is_never_missing[.config]: before: 3.13: exit 4, "unexpected error (PermissionError)" | 3.15: clean, "off: no list"; after: review: the list is unreadable
+test_p13b_unread.py::test_a_step_that_may_not_be_read_is_never_missing[its folder]: before: 3.13: exit 4, "unexpected error (PermissionError)" | 3.15: clean, "off: no list"; after: review: the list is unreadable
+test_p13b_unread.py::test_a_step_that_may_not_be_read_is_never_missing[the folder above the home]: before: 3.13: exit 4, "unexpected error (PermissionError)" | 3.15: clean, "off: no list"; after: review: the list is unreadable
+test_p13b_unread.py::test_a_step_that_may_not_be_read_is_never_missing[the home]: before: 3.13: exit 4, "unexpected error (PermissionError)" | 3.15: clean, "off: no list"; after: review: the list is unreadable
+test_p13b_unread.py::test_a_step_that_may_not_be_read_is_never_missing[the list]: before: review: the list is unreadable; after: review: the list is unreadable
+test_p13b_unread.py::test_a_text_that_speaks_of_one_is_a_text[a PDF's mark past the start]: before: clean; after: clean
+test_p13b_unread.py::test_a_text_that_speaks_of_one_is_a_text[one line more, with a token]: before: blocked by the token; after: blocked by the token
+test_p13b_unread.py::test_a_text_that_speaks_of_one_is_a_text[past 1,023 bytes]: before: clean; after: clean
+test_p13b_unread.py::test_a_text_that_speaks_of_one_is_a_text[the first line and no more]: before: clean; after: clean
+test_p13b_unread.py::test_a_text_that_speaks_of_one_is_a_text[the first line quoted in the middle]: before: clean; after: clean
+test_p13b_unread.py::test_a_whole_file_exception_lifts_the_review_of_its_own_bytes_alone[a PDF]: before: clean; after: clean; then review: a PDF
+test_p13b_unread.py::test_a_whole_file_exception_lifts_the_review_of_its_own_bytes_alone[a pointer]: before: clean; after: clean; then review: a Git LFS pointer
+test_p13b_unread.py::test_the_folder_s_own_lists_are_unreadable_under_a_file_of_that_name: before: exit 4: unreadable; after: exit 4: unreadable
+test_p13b_unread.py::test_the_list_s_own_control: before: blocked by the term; after: blocked by the term
+cases: 119; with the same answer before and after: 27
+exit 0
+Fri Dec 25 20:42:32 -03 2026
+
+## 11. copy-instrument-p13b.out: the mutants new or moved, by the acceptance's instrument on the copy, round by round
+
+Fri Dec 25 20:42:32 -03 2026
+round d1: commit-symlink-skipped: at an assertion of its own case
+round d1: install-hookspath-ignored: at an assertion of its own case
+round d1: runner-branch-ignored: at an assertion of its own case
+round d1: history-submodule-read: at an assertion of its own case
+round d1: history-review-uncounted: at an assertion of its own case
+round d1: review-any-path: at an assertion of its own case
+round d1: pdf-mark-anywhere: at an assertion of its own case
+round d1: pointer-old-address-off: at an assertion of its own case
+round d1: pointer-and-more: at an assertion of its own case
+round d1: exception-type-printed: at an assertion of its own case
+round d1: bracket-leaves-the-home-s-rest: at an assertion of its own case
+round d1: step-back-folded: at an assertion of its own case
+round d1: sha256-past-its-bytes: at an assertion of its own case
+round d1: hooks-path-not-expanded: at an assertion of its own case
+round d1: no-working-tree-guessed: at an assertion of its own case
+round d1: hook-refused-as-missing: at an assertion of its own case
+round d1: kit-s-folder-a-file-as-missing: at an assertion of its own case
+round d1: conflict-asked-by-the-message: not at its own assertion (the kit stopped: Conflicted at gitindex.indexed)
+round d1: ctrl-c-traceback-of-the-command: at an assertion of its own case
+round d1: hook-text-changed: at an assertion of its own case
+round d1: path-hits-not-merged: at an assertion of its own case
+round d1: commit-size-read: at an assertion of its own case
+round d1: install-inside-allowed: at an assertion of its own case
+round d1: scan-path-as-typed: at an assertion of its own case
+round d1: repository-exceptions-off: at an assertion of its own case
+round d1: run-coherence-off: at an assertion of its own case
+round d1: review-any-type: at an assertion of its own case
+round d1: pdf-in-review-unsearched: at an assertion of its own case
+round d1: pointer-first-address-off: at an assertion of its own case
+round d1: pointer-past-its-size: at an assertion of its own case
+round d1: exception-reason-printed: at an assertion of its own case
+round d1: bracket-changes-the-excerpt: at an assertion of its own case
+round d1: folder-as-unreadable: at an assertion of its own case
+round d1: sha256-way-with-no-id-at-the-commit: at an assertion of its own case
+round d1: relative-hooks-path-as-its-own: at an assertion of its own case
+round d1: no-git-in-the-installer: not at its own assertion (the kit stopped: FileNotFoundError at subprocess._execute_child)
+round d1: refusal-as-missing: at an assertion of its own case
+round d1: conflict-s-id-asked-for: not at its own assertion (the kit stopped: GitError at gitindex.sizes)
+round d1: scan-s-dead-link-as-missing: at an assertion of its own case
+round d1: ctrl-c-ends-by-a-code: at an assertion of its own case
+round d1: unreadable-skipped: at an assertion of its own case
+round d1: commit-gitlink-read: at an assertion of its own case
+round d1: install-folder-local: at an assertion of its own case
+round d1: terms-flag-path-ignored: at an assertion of its own case
+round d1: repository-terms-off: at an assertion of its own case
+round d1: old-trap-cause-swapped: at an assertion of its own case
+round d1: fetch-said-before-the-rest: at an assertion of its own case
+round d1: pdf-exception-lifts-findings: at an assertion of its own case
+round d1: pointer-extension-off: at an assertion of its own case
+round d1: unread-never-lifted: at an assertion of its own case
+round d1: exception-field-not-searched-printed: at an assertion of its own case
+round d1: terminal-encoding-strict: not at its own assertion (the kit stopped: UnicodeEncodeError at cli.summary)
+round d1: missing-as-unreadable: at an assertion of its own case
+round d1: sha256-way-with-no-id-in-the-push: at an assertion of its own case
+round d1: empty-hooks-path-as-not-set: not at its own assertion (exit 1)
+round d1: old-git-unnamed: at an assertion of its own case
+round d1: dead-link-at-the-list-alone: at an assertion of its own case
+round d1: terms-never-read: at an assertion of its own case
+round d1: conflict-left-out-of-the-commit: at an assertion of its own case
+round d1: ctrl-c-reaches-the-child: at an assertion of its own case
+round d1: review-no-way-out: at an assertion of its own case
+round d1: exception-review-lifts-findings: at an assertion of its own case
+round d1: status-hookspath-ignored: at an assertion of its own case
+round d1: config-after-search: at an assertion of its own case
+round d1: push-failed-passes: at an assertion of its own case
+round d1: required-never-met: at an assertion of its own case
+round d1: pdf-read-as-text: at an assertion of its own case
+round d1: pdf-with-a-nul-as-a-pdf: at an assertion of its own case
+round d1: pointer-crlf-off: at an assertion of its own case
+round d1: review-lifted-by-any-bytes: at an assertion of its own case
+round d1: bracket-address-as-its-rule: at an assertion of its own case
+round d1: typed-dot-kept: at an assertion of its own case
+round d1: sha256-unsaid: at an assertion of its own case
+round d1: long-reading-unsaid: at an assertion of its own case
+round d1: any-hooks-path-as-its-own: at an assertion of its own case
+round d1: oldest-git-refused-by-name: at an assertion of its own case
+round d1: nothing-is-ever-missing: not at its own assertion (the kit stopped: Stop at cli.list_on_disk)
+round d1: empty-home-taken: at an assertion of its own case
+round d1: kit-s-own-repository-not-asked: at an assertion of its own case
+round d1: help-broad-again: at an assertion of its own case
+round d1: commit-working-folder: at an assertion of its own case
+round d1: commit-retyped-skipped: at an assertion of its own case
+round d1: runner-exit-unchecked: at an assertion of its own case
+round d1: kit-home-fixed: at an assertion of its own case
+round d1: commit-needs-head: at an assertion of its own case
+round d1: terms-dangling-link-off: at an assertion of its own case
+round d1: pdf-mark-first-alone: at an assertion of its own case
+round d1: pdf-in-the-message-s-reader: at an assertion of its own case
+round d1: pointer-by-its-first-line: at an assertion of its own case
+round d1: corpus-counts-a-pdf-as-read: at an assertion of its own case
+round d1: bracket-address-stops-at-a-mark: at an assertion of its own case
+round d1: written-dot-kept: at an assertion of its own case
+round d1: sha256-before-the-summary: at an assertion of its own case
+round d1: short-reading-said-too: at an assertion of its own case
+round d1: other-hooks-path-as-not-set: not at its own assertion (exit 1)
+round d1: git-s-version-by-its-minor: at an assertion of its own case
+round d1: home-that-is-no-folder-refused: at an assertion of its own case
+round d1: list-with-a-nul-read: at an assertion of its own case
+round d1: tree-of-now-not-asked: at an assertion of its own case
+round d1: walked-and-not-searched: at an assertion of its own case
+round d1: commit-deleted-read: at an assertion of its own case
+round d1: install-follows-a-link: at an assertion of its own case
+round d1: runner-line-dropped: at an assertion of its own case
+round d1: runner-files-no-flag: at an assertion of its own case
+round d1: commit-reads-from-the-second-line: at an assertion of its own case
+round d1: history-review-off: at an assertion of its own case
+round d1: pdf-blank-lines-off: at an assertion of its own case
+round d1: pointer-read-as-text: at an assertion of its own case
+round d1: pointer-anywhere: at an assertion of its own case
+round d1: exception-path-printed: at an assertion of its own case
+round d1: bracket-leaves-the-mark: at an assertion of its own case
+round d1: doubled-slash-kept: at an assertion of its own case
+round d1: sha256-with-no-commit: at an assertion of its own case
+round d1: own-hooks-path-as-any-other: at an assertion of its own case
+round d1: hooks-path-that-fails-as-its-own: at an assertion of its own case
+round d1: hooks-folder-refused-as-empty: not at its own assertion (the kit stopped: PermissionError at test_p13b_unread.refused)
+round d1: file-for-a-folder-as-missing: at an assertion of its own case
+round d1: conflict-as-missing: at an assertion of its own case
+round d1: ctrl-c-traceback-as-it-loads: at an assertion of its own case
+round d1: key-twice-the-last-holds: at an assertion of its own case
+round d1b: empty-hooks-path-as-not-set: at an assertion of its own case
+round d1b: hooks-path-that-fails-as-its-own: at an assertion of its own case
+round d1b: nothing-is-ever-missing: at an assertion of its own case
+round d1b: conflict-asked-by-the-message: at an assertion of its own case
+round d1b: other-hooks-path-as-not-set: at an assertion of its own case
+round d1b: no-git-in-the-installer: at an assertion of its own case
+round d1b: hooks-folder-refused-as-empty: at an assertion of its own case
+round d1b: conflict-s-id-asked-for: at an assertion of its own case
+round d1b: terminal-encoding-strict: at an assertion of its own case
+round d1b: any-hooks-path-as-its-own: at an assertion of its own case
+mutants: 120; at an assertion of its own case, by the last round of each: 120
+exit 0
+Fri Dec 25 20:42:32 -03 2026
+
+## 12. copy-size-p13b.out: the copy's lines outside docs/, by item (decision 32's unit)
+
+Fri Dec 25 20:42:32 -03 2026
+A, a PDF and a pointer: 227 lines; src 38, tests 145, mutants 40, tools 4
+B, what is printed: 154 lines; src 26, tests 108, mutants 20
+C, the messages and the paths: 443 lines; src 122, tests 267, mutants 54
+the line before a long reading (question 6): 27 lines; src 3, tests 20, mutants 4
+D, never "not there", and its two doors: 371 lines; src 82, tests 249, mutants 40
+E, the help and the docstrings: 24 lines; src 8, tests 14, mutants 2
+F, what nobody uses: 130 lines; src 5, tests 114, mutants 2, tools 9
+G, a key given twice: 17 lines; src 4, tests 11, mutants 2
+the older mutants whose line moves: 40 lines; mutants 40
+unplaced: 0
+in all: 1,433 lines added outside docs/; src 288
+exit 0
+Fri Dec 25 20:42:33 -03 2026
+
+## 13. suite-p13b-copy-1.out: the whole suite on the copy
+
+Fri Dec 25 20:28:23 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 377.02s (0:06:17); expected 335 s of tests
+  no failure
+part 2, 305 functions: exit 0; 1065 passed in 331.76s (0:05:31); expected 292 s of tests
+  no failure
+part 3, 305 functions: exit 0; 541 passed in 339.10s (0:05:39); expected 292 s of tests
+  no failure
+part 4, 306 functions: exit 0; 473 passed in 336.97s (0:05:36); expected 292 s of tests
+  no failure
+part 5, 306 functions: exit 0; 548 passed in 341.10s (0:05:41); expected 292 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 2628 deselected in 5.61s
+the longest files: test_counts.py 377 s; test_timing.py 315 s; test_af_instrument.py 159 s; test_rules.py 100 s; test_af2_instrument.py 77 s; test_p13a_push.py 76 s; test_tools.py 75 s; test_p13b_unread.py 43 s
+the longest tests: test_counts_with_the_kit 376 s; test_timing_takes_a_dense_file 57 s; test_timing_fails_a_program_that_is_not_the_kit 34 s; test_timing_runs_the_kits_rules 33 s; test_timing_fails_past_a_limit 32 s; test_the_history_s_limit_is_a_limit 32 s; test_timing_times_a_hook_by_its_python 32 s; test_timing_passes_within_its_limits 30 s
+passed 2631 of the 2631 collected; the tree still: yes (043dc43bb84d8da4); 384 s
+exit 0
+Fri Dec 25 20:34:47 -03 2026
+
+## 14. copy-none-2-p13b.out: the None-check on the copy
+
+Fri Dec 25 20:26:39 -03 2026
+functions rewritten: 502; tests run: 2631; tests still passing: 0
+exit 0
+Fri Dec 25 20:27:59 -03 2026
+
+## 15. copy-history-p13b.out: this repository's whole history read by the copy's code
+
+Fri Dec 25 20:24:23 -03 2026
+kit: exceptions: 1
+kit: exception: docs/method/expectations/P12.md: password_assignment: 5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8: the approved expectation's own example of a common word that a typed key blocks, no secret
+kit: identities: 7
+kit: clean: 250 commits, 2153 files, 1 tag, 4 names
+kit: private terms: off: --no-private-terms
+kit: reading 250 commits and 2153 files before anything else is said
+exit 0
+Fri Dec 25 20:25:53 -03 2026
+
+## 16. image-times-b1-2.out: the push and the history with a new image in each commit, on the code of before, alone on the machine
+
+Fri Dec 25 20:03:11 -03 2026
+b1: 612 own files, 1000 commits, a new image in each, 99 of them over 1 MiB
+a push of 10 commits to a branch the remote has: 0.517 s of 3, exit 1: within
+the same as a new branch: 0.543 s of 5, exit 1: within
+the history: 55.9 s of 60, exit 3, ['kit: review: 999 places']: within; with its making, 66 s
+exit 0
+Fri Dec 25 20:04:30 -03 2026
+
+## 17. image-times-d1-2.out: the same on the copy, which says each image's sha256
+
+Fri Dec 25 20:04:30 -03 2026
+d1: 613 own files, 1000 commits, a new image in each, 99 of them over 1 MiB
+a push of 10 commits to a branch the remote has: 0.515 s of 3, exit 1: within
+the same as a new branch: 0.548 s of 5, exit 1: within
+the history: 57.3 s of 60, exit 3, ['kit: review: 999 places']: within; with its making, 68 s
+exit 0
+Fri Dec 25 20:05:51 -03 2026
+
+## 18. interrupts-before-p13b.out: a Ctrl-C at 180 drawn moments of `kit scan` and of a real `git commit`, on the code of before
+
+Fri Dec 25 19:54:50 -03 2026
+the code of before, scan: a traceback, exit -2: 83; a traceback, exit 4: 1; finished, exit 0: 3; no word, exit -2: 1; no word, exit 4: 2
+the code of before, commit: a traceback, exit -2: 86; no word, exit -2: 4
+exit 0
+Fri Dec 25 19:55:01 -03 2026
+
+## 19. interrupts-copy-p13b.out: the same on the copy
+
+Fri Dec 25 19:54:50 -03 2026
+the copy, scan: finished, exit 0: 3; one line, exit -2: 87
+the copy, commit: no word, exit -2: 2; one line, exit -2: 88
+exit 0
+Fri Dec 25 19:55:01 -03 2026

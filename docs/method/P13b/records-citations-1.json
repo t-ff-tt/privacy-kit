@@ -1,0 +1,118 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 27,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 43,
+   "excerpt": "git ls-remote origin: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 50,
+   "excerpt": "its --version: 2.1.358 (Claude Code) (exit 0)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 62,
+   "excerpt": "the last run, by gh run view --json: 6d9d432bc82b9a50c42a2f089859e826df23c0a5 completed success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 104,
+   "excerpt": "the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 115,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 122,
+   "excerpt": "a long run under another session 0; other claude processes 2: free"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 143,
+   "excerpt": "as Python 3.14 answers: clean, exit 0, in 9 of 12:"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 158,
+   "excerpt": "=== kit 1.0.0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 325,
+   "excerpt": "cases: 119; with the same answer before and after: 27"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 462,
+   "excerpt": "mutants: 120; at an assertion of its own case, by the last round of each: 120"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 479,
+   "excerpt": "in all: 1,433 lines added outside docs/"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 499,
+   "excerpt": "passed 2631 of the 2631 collected; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 506,
+   "excerpt": "tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 516,
+   "excerpt": "kit: clean: 250 commits, 2153 files, 1 tag, 4 names"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 528,
+   "excerpt": "the history: 55.9 s of 60, exit 3,"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 538,
+   "excerpt": "the history: 57.3 s of 60, exit 3,"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 546,
+   "excerpt": "the code of before, commit: a traceback, exit -2: 86;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 554,
+   "excerpt": "the copy, commit: no word, exit -2: 2; one line, exit -2: 88"
+  }
+ ]
+}
