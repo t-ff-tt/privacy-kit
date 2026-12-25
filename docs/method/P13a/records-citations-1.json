@@ -1,0 +1,190 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 27,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 43,
+   "excerpt": "git ls-remote origin: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 50,
+   "excerpt": "its --version: 2.1.358 (Claude Code) (exit 0)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 65,
+   "excerpt": "Neither changes the kit, the harness or the CI."
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 75,
+   "excerpt": "the last run, by gh run view --json: c012c39e62c01c3dc3c93a85f00318e9ed849b66 completed success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 117,
+   "excerpt": "the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 128,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 138,
+   "excerpt": "uploaded: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 145,
+   "excerpt": "other claude processes 1: free"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 155,
+   "excerpt": "(b) a new branch: the whole git push: 49.012 s; the middle 49.012 s; exit 0,"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 167,
+   "excerpt": "(b) a new branch: the whole git push: 0.470, 0.469, 0.472 s; the middle 0.470 s; exit 0,"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 179,
+   "excerpt": "(b) a new branch: the whole git push: 45.948 s; the middle 45.948 s; exit 0,"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 202,
+   "excerpt": "timing: 12 measures; within their limits: 12"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 211,
+   "excerpt": "the last ten commits change 50 of them, 1,355,913 bytes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 221,
+   "excerpt": "::test_a_commit_that_left_the_remote_is_still_read"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 355,
+   "excerpt": "::test_a_commit_that_left_the_remote_is_still_read"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 485,
+   "excerpt": "72 mutants: 72 die at an assertion of their own case"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 501,
+   "excerpt": "in all: 1147 lines added outside docs/"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 521,
+   "excerpt": "passed 2500 of the 2500 collected; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 527,
+   "excerpt": "tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 535,
+   "excerpt": "kit: clean: 235 commits, 2006 files, 1 tag, 4 names"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 541,
+   "excerpt": "against P1 to P5: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 546,
+   "excerpt": "against P1 to P5: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 551,
+   "excerpt": "against P1 to P5: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 557,
+   "excerpt": "the copy: the remote is a shallow copy of one commit; the kit's exit 0, commits read 1; the push's exit 1; commits that arrived 0; of them unread 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 566,
+   "excerpt": "kubernetes/kubernetes: 127,723 refs;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 573,
+   "excerpt": "SIGKILL -> git's exit -9 | the ssh ALIVE"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 583,
+   "excerpt": "RESULT a group apart -> never answered: stopped"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 591,
+   "excerpt": "blob:none, as it stands: the whole-repository mode: exit 0, 44 connections,"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 605,
+   "excerpt": "blob:none, by path, new: kit repository: exit 0, 1 connections, 0.56 s;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13a/notes-outputs.txt",
+   "line": 660,
+   "excerpt": "forms: 33; silent on v1.0.0: 27; silent on main: 27; what is not as it has to be: 0"
+  }
+ ]
+}

@@ -1,0 +1,662 @@
+# P13a's outputs from the session notes: the numbers its records cite (decision 80)
+
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 31 at P13a's expectation, with the opening's checks, the push's time before any change, what the expectation cites of the throwaway copy where the step was written first, and the shapes of decision 183. The clock at this bring, by bring.py's `date`: Fri Dec 25 02:57:17 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+
+## 1. session-checks-start-p13a.out: P13a's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments; STATUS, the checks at P13a's start
+
+Fri Dec 25 00:54:24 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (f29a06d460aca980353cb1f9d8c549ad374f4947)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (8ccb136fc5b5f464ceb0f5437d1b0220a7d447c8ae11875007758aaf7a85ec16)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+exit 0
+Fri Dec 25 00:54:27 -03 2026
+
+## 2. p13a-start-credential.out: P13a's opening: the credentials of gh and of Git, the account's name taken out; STATUS, the checks at P13a's start
+
+github.com
+  ✓ Logged in to github.com account <the account> (GH_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+
+  ✓ Logged in to github.com account <the account> (keyring)
+  - Active account: false
+  - Git operations protocol: https
+gh auth status exit 0
+api privacy-kit: ok
+git ls-remote origin: ok
+
+## 3. cc-version-start-p13a.out: P13a's opening: Claude Code's version, by ps; STATUS, the checks at P13a's start
+
+Fri Dec 25 00:54:35 -03 2026
+this session's process, the first ancestor of this script named claude, by ps: pid 60467, started Fri Dec 25 00:50:57 2026
+  its executable: ~/.vscode/extensions/anthropic.claude-code-2.1.358-darwin-arm64/resources/native-binary/claude
+  its --version: 2.1.358 (Claude Code) (exit 0)
+the last version recorded: 2.1.336; this session's: 2.1.358; CHANGED: the CHANGELOG entries between them, before any run
+the home folder's absolute path and the users' root folder in this output: 0
+exit 0
+Fri Dec 25 00:54:35 -03 2026
+
+## 4. changelog-start-p13a.out: P13a's opening: the entries of Claude Code's changelog since P12's session, read whole; STATUS, the checks at P13a's start
+
+Fri Dec 25 00:55:20 -03 2026
+the session's version, by ps: cc-version-start-p13a.out
+the CHANGELOG.md, downloaded by curl -q --proto '=https' -f -sS -L with no credential from raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md into a new empty folder: sha256 41c273f528b08b5d5528e87f5e6d8d93bfc62d5b9a9746b506e28a756debc294
+the entries after 2.1.356, up to 2.1.358: 2, 2.1.357 to 2.1.358; lines that are not blank nor a heading: 2; their sha256 68e976ed6d9e29116094c4d1cd44c3fbfca54df076ecb72b6c44af1707a99a37
+The orchestrator's reading, before any run of this session: both entries, read whole, two lines.
+- 2.1.358: on Windows alone, the auto mode's check of an `rm` in Git Bash whose target is not written out.
+- 2.1.357: "Bug fixes and reliability improvements", with no more said.
+Neither changes the kit, the harness or the CI.
+exit 0
+Fri Dec 25 00:55:20 -03 2026
+
+## 5. p13a-start-ci-last-run.out: P13a's opening: the CI's last run, c012c39's; STATUS, the checks at P13a's start
+
+the last runs, by gh run list --json (no run id):
+  {"conclusion": "success", "createdAt": "2026-12-25T01:04:00Z", "displayTitle": "P12: eight tests that could not fail by the kit's functions, and four\u2026", "event": "push", "headBranch": "main", "headSha": "c012c39e62c01c3dc3c93a85f00318e9ed849b66", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-24T16:09:53Z", "displayTitle": "Decision 180: a whole `git commit` gets its own time, at P12", "event": "push", "headBranch": "main", "headSha": "4a6694b0d0f0097bc2381408d2ebc401141d3e75", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-24T00:36:06Z", "displayTitle": "P11's second green: what its two reviews found, fixed at its roots", "event": "push", "headBranch": "main", "headSha": "4222f6078d87daf27f0179b9f0a7bec20f005cca", "status": "completed"}
+the last run, by gh run view --json: c012c39e62c01c3dc3c93a85f00318e9ed849b66 completed success
+  tests (macos-latest, 3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (ubuntu-latest, 3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (ubuntu-latest, 3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (macos-latest, 3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+
+## 6. ls-remote-refs-start-p13a.out: P13a's opening: the remote's refs against the expected; STATUS, the checks at P13a's start
+
+Fri Dec 25 00:54:40 -03 2026
+the ls-remote text: git ls-remote origin, exit 0
+  HEAD: c012c39e62c0 (as expected)
+  refs/heads/main: c012c39e62c0 (as expected)
+  refs/tags/v1.0.0: 20104ea70376 (as expected)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as expected)
+the pushed commit c012c39e62c0; the remote's refs 4; expected 4; problems 0
+exit 0
+Fri Dec 25 00:54:41 -03 2026
+
+## 7. runs-vs-scanned-start-p13a.out: P13a's opening: the runs listed by the API against the runs whose logs were scanned; STATUS, the checks at P13a's start
+
+Fri Dec 25 00:55:03 -03 2026
+gh auth status exit 0
+the scanned list: sha256 cac557696336...; runs 40, attempts 40
+the API now: runs 40, attempts 40; not completed 0
+listed and not scanned: 0; scanned and not listed: 0
+the runs counted against the scanned: the same
+exit 0
+Fri Dec 25 00:55:06 -03 2026
+
+## 8. bundle-recheck-start-p13a.out: P13a's opening: the bundle of every ref made at P12's close, against its record; STATUS, the checks at P13a's start
+
+Fri Dec 25 00:55:03 -03 2026
+privacy-kit-2026-12-24-c012c39.bundle: 2,975,983 bytes (recorded 2,975,983), sha256 c669ce1a6de54e7465ad55c1b72f6ef1b354719ca9395b9f7242191465df02d9
+the sha256 equal to bundle-c012c39.out's: yes
+its upload state now: {"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUploadedKey":true,"NSURLUbiquitousItemIsUploadingKey":false}
+uploaded: yes
+exit 0
+Fri Dec 25 00:55:03 -03 2026
+
+## 9. busy-start-p13a.out: P13a's opening: whether another session's runs hold the machine; STATUS, the checks at P13a's start
+
+Fri Dec 25 00:54:35 -03 2026
+not this session's: pytest 0, gitleaks 0, a Python at work 0, a long run under another session 0; other claude processes 1: free
+exit 0
+Fri Dec 25 00:54:35 -03 2026
+
+## 10. push-times-before-2-p13a.out: the push's time on the code as it is, before any change of P13a: the red of the measure; P13a's expectation, the push's time
+
+Fri Dec 25 01:09:38 -03 2026
+the history: 1000 commits, 584 own files, the remote's main 10 commits before the tip; the kit: kit 1.1.0.dev0
+(a) a branch the remote has: the whole git push: 0.448, 0.453, 0.453 s; the middle 0.453 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name; the remote has the tip: yes
+(a) a branch the remote has: the hook alone:     0.395, 0.394, 0.397 s; the middle 0.395 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name
+(b) a new branch: the whole git push: 49.012 s; the middle 49.012 s; exit 0, kit: clean: 1000 commits, 5580 files, 0 tags, 1 name; the remote has the tip: yes
+(b) a new branch: the hook alone:     48.490 s; the middle 48.490 s; exit 0, kit: clean: 1000 commits, 5580 files, 0 tags, 1 name
+quiet from its start to its end: 21 readings, 0 with another session's run; the load before 1.95; attempt 1
+exit 0
+Fri Dec 25 01:11:21 -03 2026
+
+## 11. push-times-copy-3-p13a.out: the push's time on the throwaway copy where the step was written first; P13a's expectation, the push's time
+
+Fri Dec 25 02:42:50 -03 2026
+the history: 1000 commits, 584 own files, the remote's main 10 commits before the tip; the kit: kit 1.1.0.dev0
+(a) a branch the remote has: the whole git push: 0.442, 0.446, 0.447 s; the middle 0.446 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name; the remote has the tip: yes
+(a) a branch the remote has: the hook alone:     0.385, 0.385, 0.390 s; the middle 0.385 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name
+(b) a new branch: the whole git push: 0.470, 0.469, 0.472 s; the middle 0.470 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name; the remote has the tip: yes
+(b) a new branch: the hook alone:     0.414, 0.418, 0.416 s; the middle 0.416 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name
+quiet from its start to its end: 2 readings, 0 with another session's run; the load before 3.86; attempt 1
+exit 0
+Fri Dec 25 02:42:59 -03 2026
+
+## 12. push-times-v1.0.0-2-p13a.out: the push's time on v1.0.0, for the page of the times, whose numbers are v1.0.0's until v1.1.0's tag; P13a's expectation, the push's time
+
+Fri Dec 25 02:02:27 -03 2026
+the history: 1000 commits, 584 own files, the remote's main 10 commits before the tip; the kit: kit 1.0.0
+(a) a branch the remote has: the whole git push: 0.431, 0.429, 0.432 s; the middle 0.431 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name; the remote has the tip: yes
+(a) a branch the remote has: the hook alone:     0.376, 0.379, 0.391 s; the middle 0.379 s; exit 0, kit: clean: 10 commits, 50 files, 0 tags, 1 name
+(b) a new branch: the whole git push: 45.948 s; the middle 45.948 s; exit 0, kit: clean: 1000 commits, 5580 files, 0 tags, 1 name; the remote has the tip: yes
+(b) a new branch: the hook alone:     46.048 s; the middle 46.048 s; exit 0, kit: clean: 1000 commits, 5580 files, 0 tags, 1 name
+quiet from its start to its end: 20 readings, 0 with another session's run; the load before 1.48; attempt 1
+exit 0
+Fri Dec 25 02:04:05 -03 2026
+
+## 13. timing-copy-p13a.out: tools/timing.py whole, on the copy's first form, with the push's two lines; P13a's expectation, the push's time
+
+Fri Dec 25 01:58:02 -03 2026
+the kit: sha256 db0900be178b97198531c0474b9169507195f7c9d65a1e01c8debd2dcc0903fb (src/privacy_kit/, the runner and the reader)
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path, meta_user_id), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.582 s, exit 0; limit 1 s: within
+a commit of 1000 files: 8.068 s, exit 0; limit 10 s: within
+the trap: 2.185 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 587; limit 1048576 bytes: within
+the slowest search: 0.293 s, in this process; limit 2 s: within
+a dense file: 0.663 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 43.049 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 51.840 s, exit 0; limit 60 s: within
+the installed hook: 0.583 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.699 s, exit 0; limit 1 s: within
+a push to a branch the remote has, 10 commits of 1000: 0.872 s, exit 0, 10 commits read; limit 3 s: within
+a push of a new branch, 10 commits of 1000: 0.902 s, exit 0, 10 commits read; limit 5 s: within
+timing: 12 measures; within their limits: 12
+quiet from its start to its end: 25 readings, 0 with another session's run; the load before 3.01; attempt 1
+exit 0
+Fri Dec 25 02:00:07 -03 2026
+
+## 14. last-ten-p13a.out: what the last ten commits of the timed history change, in the pinned kit's tree and in the copy's: why the tool's push and the script's differ; P13a's expectation, the push's time
+
+Fri Dec 25 02:17:41 -03 2026
+privacy-kit: 584 own files; the last ten commits change 50 of them, 424,465 bytes
+dev: 587 own files; the last ten commits change 50 of them, 1,355,913 bytes
+exit 0
+Fri Dec 25 02:17:41 -03 2026
+
+## 15. copy-cases-before-p13a.out: the cases' own answers on the code of the pinned kit: the tables' Before, each line a case, the helper that ran the kit and what it gave; P13a's expectation, the cases
+
+Fri Dec 25 02:54:51 -03 2026
+tests/test_p13a_push.py::test_a_new_branch_reads_only_what_the_remote_lacks	push	(1, ['e2111b095c99 author: identity', 'ba14776039bd author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_push.py::test_a_new_branch_reads_only_what_the_remote_lacks	push	(1, ['e2111b095c99 author: identity', 'ba14776039bd author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[a_new_branch]	sent	(0, 2, set(), 5)
+tests/test_p13a_push.py::test_a_commit_that_left_the_remote_is_still_read	push	(1, ['113da7fc56a4 k.txt:1: token', '3414f47f389c author: identity', 'ddb90c5e45fe author: identity', 'kit: blocked: 3 findings'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[nothing_of_its_own]	sent	(0, 0, set(), 3)
+tests/test_p13a_push.py::test_a_commit_that_left_a_branch_that_moved_is_still_read	push	(1, ['3b707992b622 k.txt:1: token', '3cd6432b0344 author: identity', '8579d2ff54ed author: identity', 'kit: blocked: 3 findings'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[two_new_branches]	sent	(0, 3, set(), 6)
+tests/test_p13a_push.py::test_a_push_over_what_this_clone_lacks_asks_too	push	(1, ['62a3f26cbf74 author: identity', 'c6079b879d76 author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[an_update]	sent	(0, 1, set(), 1)
+tests/test_p13a_push.py::test_a_remote_that_fails_leaves_the_whole_history_read	push	(1, ['e6fe6a3a7dd6 author: identity', '20763e9e2973 author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_push.py::test_a_rewritten_destination_leaves_the_whole_history_read	push	(1, ['c644ec8c8ea9 author: identity', '90740dc704f4 author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[one_that_left_the_remote]	sent	(0, 2, set(), 5)
+tests/test_p13a_push.py::test_a_forced_push_past_1000_commits_never_stops_for_the_question	push	(0, ['kit: clean: 2 commits, 5 files, 0 tags, 1 name'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[one_that_left_a_branch_that_moved]	sent	(0, 2, set(), 5)
+tests/test_p13a_push.py::test_the_destination_is_asked_and_not_the_fetch_side	push	(1, ['7caab43bbe3b author: identity', '26be3f58e6dd author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_push.py::test_what_only_a_pull_request_holds_is_not_read_again	push	(1, ['3a20976062b5 k.txt:1: token', 'b94948dac436 author: identity', '7fadb6e8ab4c author: identity', 'kit: blocked: 3 findings'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[the_remote_moved]	sent	(0, 1, set(), 4)
+tests/test_p13a_push.py::test_a_tag_alone_reads_no_commit_that_the_remote_has[lightweight]	push	(1, ['8ae1c8a7c9a2 author: identity', '9751a1392019 author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[forced_over_what_this_clone_lacks]	sent	(0, 1, set(), 4)
+tests/test_p13a_push.py::test_a_tag_alone_reads_no_commit_that_the_remote_has[annotated]	push	(1, ['4e0079c02796 author: identity', 'b7588325db41 author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[a_tag_alone]	sent	(0, 2, set(), 5)
+tests/test_p13a_push.py::test_a_tag_alone_reads_no_commit_that_the_remote_has[signed]	push	(1, ['096d2bc6eea0 author: identity', 'e11b2ce65481 author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[a_tag_of_a_tag]	sent	(0, 2, set(), 5)
+tests/test_p13a_push.py::test_an_object_that_git_cannot_read_leaves_things_as_they_were	push	(1, ['5bc27ba36b72 author: identity', 'b5417dc62150 author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[the_remote_s_other_side]	sent	(0, 4, set(), 4)
+tests/test_p13a_push.py::test_two_new_refs_ask_once	push	(1, ['c126a3c78eb7 author: identity', 'efc00ce03ff3 author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_push.py::test_a_mute_remote_is_said_and_given_up_and_its_connection_ends[exit]	push	(1, ['3e7d2fa2ab6f author: identity', '9adfce28b3e0 author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_push.py::test_a_mute_remote_is_said_and_given_up_and_its_connection_ends[exit]	ended	False
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[only_a_pull_request_has_it]	sent	(0, 0, set(), 4)
+tests/test_p13a_push.py::test_a_mute_remote_is_said_and_given_up_and_its_connection_ends[stay]	push	(1, ['794b0b4f02b9 author: identity', '53972875fdc5 author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_push.py::test_a_mute_remote_is_said_and_given_up_and_its_connection_ends[stay]	ended	False
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[unrelated_to_all]	sent	(0, 1, set(), 1)
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[none]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[none]	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[none]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[none]	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[char]	said	(1, ['message:3: email', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[char]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[char]	said	(1, ['message:3: email', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[char]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[string]	said	(1, ['message:3: email', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[string]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[string]	said	(1, ['message:3: email', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[string]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[auto]	said	(1, ['message:3: email', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[auto]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[auto]	said	(1, ['message:3: email', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[auto]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[the last one read]	said	(1, ['message:3: email', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[the last one read]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[the last one read]	said	(1, ['message:3: email', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[the last one read]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_comment_character_of_the_commit_s_own_or_of_the_global_configuration	said	(1, ['message:3: email', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_comment_character_of_the_commit_s_own_or_of_the_global_configuration	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_comment_character_of_the_commit_s_own_or_of_the_global_configuration	said	(1, ['message:3: email', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_comment_character_of_the_commit_s_own_or_of_the_global_configuration	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_comment_character_takes_no_trailer_away	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_comment_character_takes_no_trailer_away	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_push.py::test_a_mute_remote_past_the_limit_refuses_the_push[exit]	push	(4, [], ['kit: a Git command failed: git ls-remote; check the repository and Git, then run again'])
+tests/test_p13a_push.py::test_a_mute_remote_past_the_limit_refuses_the_push[exit]	ended	True
+tests/test_p13a_trailers.py::test_only_the_comment_character_is_taken_from_the_configuration	said	(1, ['message:3: email', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_only_the_comment_character_is_taken_from_the_configuration	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_the_push_reads_no_comment_character	push	(0, ['kit: clean: 2 commits, 2 files, 0 tags, 1 name'], [])
+tests/test_p13a_trailers.py::test_a_value_below_the_cut_line_is_still_searched	said	(1, ['message:3: email', 'message:9: cpf', 'kit: blocked: 2 findings'])
+tests/test_p13a_trailers.py::test_a_value_below_the_cut_line_is_still_searched	said	(1, ['message:9: cpf', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP SIGNATURE]	push	(1, ['tag v1: message:3: email', 'kit: blocked: 1 finding'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP SIGNATURE]	whole	(1, ['tag v1: message:3: email', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP SIGNATURE]	push	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 1 name'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP SIGNATURE]	whole	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 2 names'])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP MESSAGE]	push	(1, ['tag v1: message:3: email', 'kit: blocked: 1 finding'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP MESSAGE]	whole	(1, ['tag v1: message:3: email', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP MESSAGE]	push	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 1 name'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP MESSAGE]	whole	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 2 names'])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SIGNED MESSAGE]	push	(1, ['tag v1: message:3: email', 'kit: blocked: 1 finding'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SIGNED MESSAGE]	whole	(1, ['tag v1: message:3: email', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SIGNED MESSAGE]	push	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 1 name'], [])
+tests/test_p13a_push.py::test_a_mute_remote_past_the_limit_refuses_the_push[stay]	push	(4, [], ['kit: a Git command failed: git ls-remote; check the repository and Git, then run again'])
+tests/test_p13a_push.py::test_a_mute_remote_past_the_limit_refuses_the_push[stay]	ended	True
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SIGNED MESSAGE]	whole	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 2 names'])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SSH SIGNATURE]	push	(1, ['tag v1: message:3: email', 'kit: blocked: 1 finding'], [])
+tests/test_p13a_push.py::test_a_remote_that_answers_soon_is_waited_for_in_silence	push	(1, ['0ee749ef9e2d author: identity', 'a0fc48facbf2 author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SSH SIGNATURE]	whole	(1, ['tag v1: message:3: email', 'kit: blocked: 1 finding'])
+tests/test_p13a_push.py::test_a_remote_that_answers_soon_is_waited_for_in_silence	push	(1, ['0ee749ef9e2d author: identity', 'a0fc48facbf2 author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SSH SIGNATURE]	push	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 1 name'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SSH SIGNATURE]	whole	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 2 names'])
+tests/test_p13a_push.py::test_a_branch_that_moved_since_the_last_fetch_is_said	push	(1, ['47aa36ce77e7 author: identity', '83ec658ebc3a author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_push.py::test_a_branch_that_moved_since_the_last_fetch_is_said	push	(1, ['47aa36ce77e7 author: identity', '83ec658ebc3a author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_trailers.py::test_a_tag_that_quotes_a_signature_is_searched_whole	push	(1, ['tag v1: message:5: cpf', 'tag v1: trailer:7: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_trailers.py::test_a_commit_that_quotes_a_signature_is_read_as_git_reads_it	push	(0, ['kit: clean: 2 commits, 2 files, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_it_is_said_past_1000_commits_too_and_the_exit_stays	push	(0, ['kit: clean: 3 commits, 6 files, 0 tags, 1 name'], [])
+tests/test_p13a_trailers.py::test_a_signature_is_cut_where_git_cuts_it	push	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 1 name'], [])
+tests/test_p13a_trailers.py::test_a_tag_signed_by_a_key	push	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 1 name'], [])
+tests/test_p13a_push.py::test_a_colleague_s_branch_and_a_pull_request_are_no_reason_to_say_it	push	(1, ['38219f57aa5d author: identity', 'b364b3efca2b author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_push.py::test_another_remote_s_branches_are_no_reason_to_say_it	push	(1, ['bfa2bbf8cae7 author: identity', 'bb388f97a435 author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_push.py::test_a_forced_push_over_a_branch_that_moved_says_it	push	(1, ['84ad892bdb95 author: identity', '828bc2435db6 author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_push.py::test_a_commit_in_a_partial_clone_fetches_what_it_lacks[path]	commit_mode	(0, ['kit: clean: 1 file'])
+tests/test_p13a_push.py::test_a_commit_in_a_partial_clone_fetches_what_it_lacks[path]	connections	1
+tests/test_p13a_push.py::test_a_commit_in_a_partial_clone_fetches_what_it_lacks[ssh]	commit_mode	(4, [])
+tests/test_p13a_push.py::test_a_commit_in_a_partial_clone_fetches_what_it_lacks[ssh]	connections	0
+tests/test_p13a_push.py::test_a_commit_after_a_soft_reset_in_a_clone_with_no_trees[path]	connections	0
+tests/test_p13a_push.py::test_a_commit_after_a_soft_reset_in_a_clone_with_no_trees[path]	commit_mode	(0, ['kit: clean: 1 file'])
+tests/test_p13a_push.py::test_a_commit_after_a_soft_reset_in_a_clone_with_no_trees[path]	connections	1
+tests/test_p13a_push.py::test_a_commit_after_a_soft_reset_in_a_clone_with_no_trees[ssh]	connections	0
+tests/test_p13a_push.py::test_a_commit_after_a_soft_reset_in_a_clone_with_no_trees[ssh]	commit_mode	(4, [])
+tests/test_p13a_push.py::test_a_commit_after_a_soft_reset_in_a_clone_with_no_trees[ssh]	connections	0
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[blob:none-path]	connections	0
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[blob:none-path]	push	(0, ['kit: clean: 8 commits, 8 files, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[blob:none-path]	connections	5
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[blob:none-ssh]	connections	0
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[blob:none-ssh]	push	(4, [], ['kit: a Git command failed: git cat-file; check the repository and Git, then run again'])
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[blob:none-ssh]	connections	0
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[tree:0-path]	connections	0
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[tree:0-path]	push	(0, ['kit: clean: 8 commits, 8 files, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[tree:0-path]	connections	11
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[tree:0-ssh]	connections	0
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[tree:0-ssh]	push	(4, [], ['kit: a Git command failed: git diff-tree; check the repository and Git, then run again'])
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[tree:0-ssh]	connections	0
+tests/test_p13a_push.py::test_a_partial_clone_fetches_the_branch_that_moved_by_itself	connections	0
+tests/test_p13a_push.py::test_a_partial_clone_fetches_the_branch_that_moved_by_itself	push	(4, [], ['kit: a Git command failed: git cat-file; check the repository and Git, then run again'])
+tests/test_p13a_push.py::test_a_partial_clone_fetches_the_branch_that_moved_by_itself	connections	0
+tests/test_p13a_push.py::test_past_1000_commits_a_partial_clone_asks_for_every_ref_as_before	push	(0, ['kit: clean: 0 commits, 0 files, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_the_whole_repository_brings_what_a_partial_clone_lacks_at_once	whole	(4, [], ['kit: a Git command failed: git cat-file; check the repository and Git, then run again'])
+tests/test_p13a_push.py::test_the_whole_repository_brings_what_a_partial_clone_lacks_at_once	connections	0
+tests/test_p13a_push.py::test_a_partial_clone_whose_remote_is_gone_says_so_once	whole	(4, [], ['kit: a Git command failed: git cat-file; check the repository and Git, then run again'])
+tests/test_p13a_push.py::test_a_git_that_cannot_be_told_not_to_fetch_is_not_asked_of_each_ref	connections	0
+tests/test_p13a_push.py::test_a_git_that_cannot_be_told_not_to_fetch_is_not_asked_of_each_ref	push	(0, ['kit: clean: 8 commits, 8 files, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_a_git_that_cannot_be_told_not_to_fetch_is_not_asked_of_each_ref	connections	5
+exit 0
+Fri Dec 25 02:54:51 -03 2026
+
+## 16. copy-cases-after-p13a.out: the same cases on the copy: the tables' After; P13a's expectation, the cases
+
+Fri Dec 25 02:54:51 -03 2026
+tests/test_p13a_push.py::test_a_new_branch_reads_only_what_the_remote_lacks	push	(0, ['kit: clean: 0 commits, 0 files, 0 tags, 1 name'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[a_new_branch]	sent	(0, 2, set(), 2)
+tests/test_p13a_push.py::test_a_new_branch_reads_only_what_the_remote_lacks	push	(0, ['kit: clean: 1 commit, 1 file, 0 tags, 1 name'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[nothing_of_its_own]	sent	(0, 0, set(), 0)
+tests/test_p13a_push.py::test_a_commit_that_left_the_remote_is_still_read	push	(1, ['113da7fc56a4 k.txt:1: token', 'kit: blocked: 1 finding'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[two_new_branches]	sent	(0, 3, set(), 3)
+tests/test_p13a_push.py::test_a_commit_that_left_a_branch_that_moved_is_still_read	push	(1, ['14b715554749 k.txt:1: token', '56ce40eb1b0f author: identity', '1aa95eb6f184 author: identity', 'kit: blocked: 3 findings'], ["kit: pre-push: a branch of the remote moved after this clone's last fetch, so commits that came from there were read again; a git fetch before the push avoids it"])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[an_update]	sent	(0, 1, set(), 1)
+tests/test_p13a_push.py::test_a_push_over_what_this_clone_lacks_asks_too	push	(0, ['kit: clean: 1 commit, 1 file, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_a_remote_that_fails_leaves_the_whole_history_read	push	(1, ['c52a234486aa author: identity', '21bd33648b97 author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: the remote did not say what it already has, so the whole history was read'])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[one_that_left_the_remote]	sent	(0, 2, set(), 2)
+tests/test_p13a_push.py::test_a_rewritten_destination_leaves_the_whole_history_read	push	(1, ['0bda63d55f9d author: identity', '8890459011fb author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: the remote did not say what it already has, so the whole history was read'])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[one_that_left_a_branch_that_moved]	sent	(0, 2, set(), 5)
+tests/test_p13a_push.py::test_a_forced_push_past_1000_commits_never_stops_for_the_question	push	(0, ['kit: clean: 2 commits, 5 files, 0 tags, 1 name'], ['kit: pre-push: the remote did not say what it already has, so the whole history was read'])
+tests/test_p13a_push.py::test_the_destination_is_asked_and_not_the_fetch_side	push	(1, ['8ae1c8a7c9a2 author: identity', '9751a1392019 author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[the_remote_moved]	sent	(0, 1, set(), 4)
+tests/test_p13a_push.py::test_what_only_a_pull_request_holds_is_not_read_again	push	(0, ['kit: clean: 0 commits, 0 files, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_a_tag_alone_reads_no_commit_that_the_remote_has[lightweight]	push	(0, ['kit: clean: 0 commits, 0 files, 0 tags, 1 name'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[forced_over_what_this_clone_lacks]	sent	(0, 1, set(), 4)
+tests/test_p13a_push.py::test_a_tag_alone_reads_no_commit_that_the_remote_has[annotated]	push	(0, ['kit: clean: 0 commits, 0 files, 1 tag, 1 name'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[a_tag_alone]	sent	(0, 2, set(), 2)
+tests/test_p13a_push.py::test_a_tag_alone_reads_no_commit_that_the_remote_has[signed]	push	(0, ['kit: clean: 0 commits, 0 files, 1 tag, 1 name'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[a_tag_of_a_tag]	sent	(0, 2, set(), 2)
+tests/test_p13a_push.py::test_an_object_that_git_cannot_read_leaves_things_as_they_were	push	(1, ['c126a3c78eb7 author: identity', 'efc00ce03ff3 author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: the remote did not say what it already has, so the whole history was read'])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[the_remote_s_other_side]	sent	(0, 4, set(), 4)
+tests/test_p13a_push.py::test_two_new_refs_ask_once	push	(0, ['kit: clean: 0 commits, 0 files, 0 tags, 2 names'], [])
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[only_a_pull_request_has_it]	sent	(0, 0, set(), 0)
+tests/test_p13a_sent.py::test_every_commit_that_arrives_was_read[unrelated_to_all]	sent	(0, 1, set(), 1)
+tests/test_p13a_push.py::test_a_mute_remote_is_said_and_given_up_and_its_connection_ends[exit]	push	(1, ['794b0b4f02b9 author: identity', '411d9005d716 author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: the remote did not say what it already has, so the whole history was read'])
+tests/test_p13a_push.py::test_a_mute_remote_is_said_and_given_up_and_its_connection_ends[exit]	ended	True
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[none]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[none]	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[none]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[none]	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[char]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[char]	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[char]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[char]	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_push.py::test_a_mute_remote_is_said_and_given_up_and_its_connection_ends[stay]	push	(1, ['97a954b325aa author: identity', '3063851d5200 author: identity', 'kit: blocked: 2 findings'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: the remote did not say what it already has, so the whole history was read'])
+tests/test_p13a_push.py::test_a_mute_remote_is_said_and_given_up_and_its_connection_ends[stay]	ended	True
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[string]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[string]	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[string]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[string]	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[auto]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[auto]	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[auto]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[auto]	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_push.py::test_a_mute_remote_past_the_limit_refuses_the_push[exit]	push	(4, [], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: the remote did not say in 60 s what it already has; push again'])
+tests/test_p13a_push.py::test_a_mute_remote_past_the_limit_refuses_the_push[exit]	ended	True
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[the last one read]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[the last one read]	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[the last one read]	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[the last one read]	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_comment_character_of_the_commit_s_own_or_of_the_global_configuration	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_comment_character_of_the_commit_s_own_or_of_the_global_configuration	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_comment_character_of_the_commit_s_own_or_of_the_global_configuration	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_comment_character_of_the_commit_s_own_or_of_the_global_configuration	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_push.py::test_a_mute_remote_past_the_limit_refuses_the_push[stay]	push	(4, [], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this', 'kit: pre-push: the remote did not say in 60 s what it already has; push again'])
+tests/test_p13a_push.py::test_a_mute_remote_past_the_limit_refuses_the_push[stay]	ended	True
+tests/test_p13a_trailers.py::test_a_comment_character_takes_no_trailer_away	said	(0, ['kit: clean: the message'])
+tests/test_p13a_trailers.py::test_a_comment_character_takes_no_trailer_away	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_only_the_comment_character_is_taken_from_the_configuration	said	(0, ['kit: clean: the message'])
+tests/test_p13a_push.py::test_a_remote_that_answers_soon_is_waited_for_in_silence	push	(0, ['kit: clean: 0 commits, 0 files, 0 tags, 1 name'], [])
+tests/test_p13a_trailers.py::test_only_the_comment_character_is_taken_from_the_configuration	said	(1, ['trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_the_push_reads_no_comment_character	push	(0, ['kit: clean: 2 commits, 2 files, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_a_remote_that_answers_soon_is_waited_for_in_silence	push	(0, ['kit: clean: 0 commits, 0 files, 0 tags, 1 name'], ['kit: pre-push: waiting for the remote to say what it already has; if a key asks for its touch or its password, it is for this'])
+tests/test_p13a_trailers.py::test_a_value_below_the_cut_line_is_still_searched	said	(1, ['message:9: cpf', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_value_below_the_cut_line_is_still_searched	said	(1, ['trailer:3: identity', 'message:9: cpf', 'kit: blocked: 2 findings'])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP SIGNATURE]	push	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 1 name'], [])
+tests/test_p13a_push.py::test_a_branch_that_moved_since_the_last_fetch_is_said	push	(1, ['8d2a6f0aabfb author: identity', '1dd7d7b1d7b4 author: identity', 'kit: blocked: 2 findings'], ["kit: pre-push: a branch of the remote moved after this clone's last fetch, so commits that came from there were read again; a git fetch before the push avoids it"])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP SIGNATURE]	whole	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 2 names'])
+tests/test_p13a_push.py::test_a_branch_that_moved_since_the_last_fetch_is_said	push	(0, ['kit: clean: 0 commits, 0 files, 0 tags, 1 name'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP SIGNATURE]	push	(1, ['tag v2: trailer:3: identity', 'kit: blocked: 1 finding'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP SIGNATURE]	whole	(1, ['tag v2: trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP MESSAGE]	push	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 1 name'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP MESSAGE]	whole	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 2 names'])
+tests/test_p13a_push.py::test_it_is_said_past_1000_commits_too_and_the_exit_stays	push	(0, ['kit: clean: 3 commits, 6 files, 0 tags, 1 name'], ["kit: pre-push: a branch of the remote moved after this clone's last fetch, so commits that came from there were read again; a git fetch before the push avoids it", "kit: pre-push: a branch of the remote moved after this clone's last fetch, so commits that came from there were read again; a git fetch before the push avoids it"])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP MESSAGE]	push	(1, ['tag v2: trailer:3: identity', 'kit: blocked: 1 finding'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[PGP MESSAGE]	whole	(1, ['tag v2: trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_push.py::test_a_colleague_s_branch_and_a_pull_request_are_no_reason_to_say_it	push	(0, ['kit: clean: 0 commits, 0 files, 0 tags, 1 name'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SIGNED MESSAGE]	push	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 1 name'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SIGNED MESSAGE]	whole	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 2 names'])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SIGNED MESSAGE]	push	(1, ['tag v2: trailer:3: identity', 'kit: blocked: 1 finding'], [])
+tests/test_p13a_push.py::test_another_remote_s_branches_are_no_reason_to_say_it	push	(1, ['47aa36ce77e7 author: identity', '83ec658ebc3a author: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SIGNED MESSAGE]	whole	(1, ['tag v2: trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SSH SIGNATURE]	push	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 1 name'], [])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SSH SIGNATURE]	whole	(0, ['kit: clean: 1 commit, 1 file, 1 tag, 2 names'])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SSH SIGNATURE]	push	(1, ['tag v2: trailer:3: identity', 'kit: blocked: 1 finding'], [])
+tests/test_p13a_push.py::test_a_forced_push_over_a_branch_that_moved_says_it	push	(1, ['a1f5df81bbf4 author: identity', 'f853ec25e9f8 author: identity', 'kit: blocked: 2 findings'], ["kit: pre-push: a branch of the remote moved after this clone's last fetch, so commits that came from there were read again; a git fetch before the push avoids it"])
+tests/test_p13a_trailers.py::test_a_signed_tag_s_trailers_are_read[SSH SIGNATURE]	whole	(1, ['tag v2: trailer:3: identity', 'kit: blocked: 1 finding'])
+tests/test_p13a_trailers.py::test_a_tag_that_quotes_a_signature_is_searched_whole	push	(1, ['tag v1: message:5: cpf', 'tag v1: trailer:7: identity', 'kit: blocked: 2 findings'], [])
+tests/test_p13a_trailers.py::test_a_commit_that_quotes_a_signature_is_read_as_git_reads_it	push	(0, ['kit: clean: 2 commits, 2 files, 0 tags, 1 name'], [])
+tests/test_p13a_trailers.py::test_a_signature_is_cut_where_git_cuts_it	push	(1, ['tag v1: trailer:5: identity', 'kit: blocked: 1 finding'], [])
+tests/test_p13a_push.py::test_a_commit_in_a_partial_clone_fetches_what_it_lacks[path]	commit_mode	(0, ['kit: clean: 1 file'])
+tests/test_p13a_push.py::test_a_commit_in_a_partial_clone_fetches_what_it_lacks[path]	connections	1
+tests/test_p13a_trailers.py::test_a_tag_signed_by_a_key	push	(1, ['tag v1: trailer:3: identity', 'kit: blocked: 1 finding'], [])
+tests/test_p13a_push.py::test_a_commit_in_a_partial_clone_fetches_what_it_lacks[ssh]	commit_mode	(0, ['kit: clean: 1 file'])
+tests/test_p13a_push.py::test_a_commit_in_a_partial_clone_fetches_what_it_lacks[ssh]	connections	1
+tests/test_p13a_push.py::test_a_commit_after_a_soft_reset_in_a_clone_with_no_trees[path]	connections	0
+tests/test_p13a_push.py::test_a_commit_after_a_soft_reset_in_a_clone_with_no_trees[path]	commit_mode	(0, ['kit: clean: 1 file'])
+tests/test_p13a_push.py::test_a_commit_after_a_soft_reset_in_a_clone_with_no_trees[path]	connections	1
+tests/test_p13a_push.py::test_a_commit_after_a_soft_reset_in_a_clone_with_no_trees[ssh]	connections	0
+tests/test_p13a_push.py::test_a_commit_after_a_soft_reset_in_a_clone_with_no_trees[ssh]	commit_mode	(0, ['kit: clean: 1 file'])
+tests/test_p13a_push.py::test_a_commit_after_a_soft_reset_in_a_clone_with_no_trees[ssh]	connections	1
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[blob:none-path]	connections	0
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[blob:none-path]	push	(0, ['kit: clean: 1 commit, 1 file, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[blob:none-path]	connections	0
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[blob:none-ssh]	connections	0
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[blob:none-ssh]	push	(0, ['kit: clean: 1 commit, 1 file, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[blob:none-ssh]	connections	1
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[tree:0-path]	connections	0
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[tree:0-path]	push	(0, ['kit: clean: 1 commit, 1 file, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[tree:0-path]	connections	0
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[tree:0-ssh]	connections	0
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[tree:0-ssh]	push	(0, ['kit: clean: 1 commit, 1 file, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_a_new_branch_of_a_partial_clone_fetches_nothing[tree:0-ssh]	connections	1
+tests/test_p13a_push.py::test_a_partial_clone_fetches_the_branch_that_moved_by_itself	connections	0
+tests/test_p13a_push.py::test_a_partial_clone_fetches_the_branch_that_moved_by_itself	push	(0, ['kit: clean: 1 commit, 1 file, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_a_partial_clone_fetches_the_branch_that_moved_by_itself	connections	2
+tests/test_p13a_push.py::test_past_1000_commits_a_partial_clone_asks_for_every_ref_as_before	push	(0, ['kit: clean: 0 commits, 0 files, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_the_whole_repository_brings_what_a_partial_clone_lacks_at_once	whole	(0, ['kit: clean: 7 commits, 7 files, 0 tags, 3 names'], [])
+tests/test_p13a_push.py::test_the_whole_repository_brings_what_a_partial_clone_lacks_at_once	connections	1
+tests/test_p13a_push.py::test_a_partial_clone_whose_remote_is_gone_says_so_once	whole	(4, [], ['kit: a Git command failed: git pack-objects; check the repository and Git, then run again'])
+tests/test_p13a_push.py::test_a_git_that_cannot_be_told_not_to_fetch_is_not_asked_of_each_ref	connections	0
+tests/test_p13a_push.py::test_a_git_that_cannot_be_told_not_to_fetch_is_not_asked_of_each_ref	push	(0, ['kit: clean: 1 commit, 1 file, 0 tags, 1 name'], [])
+tests/test_p13a_push.py::test_a_git_that_cannot_be_told_not_to_fetch_is_not_asked_of_each_ref	connections	0
+exit 0
+Fri Dec 25 02:54:51 -03 2026
+
+## 17. copy-judge-p13a.out: the mutants new or moved, by the quick judge on the copy, each case run first with no mutant; P13a's expectation, the mutants
+
+Fri Dec 25 02:54:05 -03 2026
+the 65 cases with no mutant: exit 0; 65 passed in 76.31s (0:01:16)
+72 mutants: 72 die at an assertion of their own case
+exit 0
+Fri Dec 25 02:55:56 -03 2026
+
+## 18. copy-size-p13a.out: the copy's lines outside docs/, by item (decision 32's unit); P13a's expectation, the size
+
+Fri Dec 25 02:54:51 -03 2026
+?: 2 lines; tests 2
+A: 367 lines; src 116, tests 215, mutants 36
+B: 175 lines; src 34, tests 125, mutants 16
+C: 95 lines; src 17, tests 66, mutants 12
+E: 154 lines; src 33, tests 103, mutants 18
+F: 78 lines; src 9, tests 51, mutants 18
+the older mutants moved: 19 lines; mutants 19
+the proof: 165 lines; tests 165
+the push's time: 92 lines; tests 24, mutants 8, tools 60
+in all: 1147 lines added outside docs/; with no owner 2 ['tests/test_push.py:370', 'tests/test_push.py:375']
+exit 0
+Fri Dec 25 02:54:51 -03 2026
+
+## 19. suite-p13a-dev3-1.out: the whole suite on the copy; P13a's expectation, the copy
+
+Fri Dec 25 02:32:58 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 346.62s (0:05:46); expected 403 s of tests
+  no failure
+part 2, 292 functions: exit 0; 774 passed in 313.19s (0:05:13); expected 339 s of tests
+  no failure
+part 3, 291 functions: exit 0; 452 passed in 303.92s (0:05:03); expected 339 s of tests
+  no failure
+part 4, 292 functions: exit 0; 417 passed in 305.65s (0:05:05); expected 339 s of tests
+  no failure
+part 5, 292 functions: exit 0; 853 passed in 300.87s (0:05:00); expected 339 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 2497 deselected in 5.47s
+the longest files: test_counts.py 347 s; test_timing.py 325 s; test_af_instrument.py 160 s; test_rules.py 107 s; test_af2_instrument.py 76 s; test_tools.py 72 s; test_p13a_push.py 53 s; test_push.py 34 s
+the longest tests: test_counts_with_the_kit 346 s; test_timing_takes_a_dense_file 61 s; test_timing_times_a_hook_by_its_python 34 s; test_timing_fails_a_hook_that_fails 34 s; test_timing_runs_the_kits_rules 33 s; test_the_history_s_limit_is_a_limit 32 s; test_a_co_author_stands_in_every_message_of_the_second_histo 32 s; test_timing_fails_past_a_limit 31 s
+passed 2500 of the 2500 collected; the tree still: yes (e7b863f43d25bd22); 353 s
+exit 0
+Fri Dec 25 02:38:51 -03 2026
+
+## 20. copy-none3-p13a.out: the None-check on the copy; P13a's expectation, the copy
+
+functions rewritten: 490; tests run: 2500; tests still passing: 0
+
+## 21. copy-hr3-p13a.out: this repository's whole history read by the copy's code; P13a's expectation, the copy
+
+kit: private terms: off: --no-private-terms
+kit: exceptions: 1
+kit: exception: docs/method/expectations/P12.md: password_assignment: 5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8: the approved expectation's own example of a common word that a typed key blocks, no secret
+kit: identities: 7
+kit: clean: 235 commits, 2006 files, 1 tag, 4 names
+exit 0
+
+## 22. copy-fz-a3-p13a.out: random worlds of whole clones, v1.0.0's code beside the copy's, each really pushed; P13a's expectation, the proof
+
+whole clones, seeds 20000 to 20329:   not said, and no branch that this clone follows had moved: 15;   not said, and what the followed branch was does not shorten the reading: 10;   said and no use: the branch was rewritten there: 8; arrived: 304; commits v1.0.0 reads: 770; exit 0 then 0: 234; exit 1 then 0: 34; exit 1 then 1: 51; no push: 11; the fetch line not said, and a fetch does not shorten the reading: 266; the fetch line not said, and a fetch shortens the reading: 25; the fetch line said, and a fetch does not shorten the reading: 8; the fetch line said, and a fetch shortens the reading: 20; the new one: 411; worlds: 319
+against P1 to P5: 0
+
+## 23. copy-fz-b3-p13a.out: random worlds of partial clones, the same way; P13a's expectation, the proof
+
+partial clones, seeds 30000 to 30109:   not said, and no branch that this clone follows had moved: 2; arrived: 93; commits v1.0.0 reads: 239; exit 0 then 0: 89; exit 1 then 0: 7; exit 1 then 1: 9; no push: 1; no world: Git could not give the clone its commits: 4; the fetch line not said, and a fetch does not shorten the reading: 103; the fetch line not said, and a fetch shortens the reading: 2; the new one: 99; worlds: 105
+against P1 to P5: 0
+
+## 24. copy-fz-c-p13a.out: the worlds of whole clones again, each `git fetch` said, or not said, by its cause; P13a's expectation, the design
+
+whole clones, seeds 20000 to 20329:   not said, and no branch that this clone follows had moved: 15;   not said, and what the followed branch was does not shorten the reading: 10;   said and no use: the branch was rewritten there: 8; arrived: 304; commits v1.0.0 reads: 770; exit 0 then 0: 234; exit 1 then 0: 34; exit 1 then 1: 51; no push: 11; the fetch line not said, and a fetch does not shorten the reading: 266; the fetch line not said, and a fetch shortens the reading: 25; the fetch line said, and a fetch does not shorten the reading: 8; the fetch line said, and a fetch shortens the reading: 20; the new one: 411; worlds: 319
+against P1 to P5: 0
+
+## 25. shallow-remote-p13a.out: a push to a shallow remote, which lists a commit and lacks those before it; P13a's expectation, the proof
+
+Fri Dec 25 02:17:41 -03 2026
+v1.0.0: the remote is a shallow copy of one commit; the kit's exit 0, commits read 4; the push's exit 1; commits that arrived 0; of them unread 0
+the copy: the remote is a shallow copy of one commit; the kit's exit 0, commits read 1; the push's exit 1; commits that arrived 0; of them unread 0
+exit 0
+Fri Dec 25 02:17:42 -03 2026
+
+## 26. refs-time-p13a.out: how long GitHub takes to list a repository's refs, by https and with no credential; P13a's expectation, the design
+
+Fri Dec 25 01:40:19 -03 2026
+git/git: 5,535 refs; 0.55, 0.55, 0.62, 0.56, 0.57 s; the middle 0.56 s
+microsoft/vscode: 89,381 refs; 1.14, 0.74, 0.82, 0.96, 1.52 s; the middle 0.96 s
+kubernetes/kubernetes: 127,723 refs; 0.96, 0.79, 0.86, 0.88, 1.57 s; the middle 0.88 s
+exit 0
+Fri Dec 25 01:40:32 -03 2026
+
+## 27. ssh-kill-p13a.out: what becomes of a mute ssh when the Git that opened it is ended, by each signal and by its whole tree; P13a's expectation, the design
+
+Fri Dec 25 02:17:41 -03 2026
+SIGKILL -> git's exit -9 | the ssh ALIVE
+SIGTERM -> git's exit -15 | the ssh ended
+tree -> git's exit -9 | the ssh ended
+exit 0
+Fri Dec 25 02:17:42 -03 2026
+
+## 28. tty-p13a.out: who can still ask on the terminal: a child in the same process group, in a group apart and in a session apart; P13a's expectation, the design
+
+Fri Dec 25 02:17:41 -03 2026
+RESULT the same group -> got:hello
+RESULT a group apart -> never answered: stopped
+RESULT a session apart -> none | sh: /dev/tty: Device not configured
+exit 0
+Fri Dec 25 02:17:44 -03 2026
+
+## 29. partial-whole-p13a.out: `kit repository` in a partial clone, on the pinned kit: its connections, as it stands and after two ways of bringing what is missing; P13a's expectation, the design
+
+Fri Dec 25 02:17:41 -03 2026
+blob:none, as it stands: the whole-repository mode: exit 0, 44 connections, ['kit: clean: 45 commits, 46 files, 0 tags, 4 names']
+blob:none, git backfill (exit 0, 1 connections): the whole-repository mode: exit 0, 5 connections, ['kit: clean: 45 commits, 46 files, 0 tags, 4 names']
+blob:none, git fetch --refetch --no-filter origin (exit 0, 1 connections): the whole-repository mode: exit 0, 0 connections, ['kit: clean: 45 commits, 46 files, 0 tags, 4 names']
+tree:0, as it stands: the whole-repository mode: exit 0, 88 connections, ['kit: clean: 45 commits, 46 files, 0 tags, 4 names']
+tree:0, git backfill (exit 0, 40 connections): the whole-repository mode: exit 0, 10 connections, ['kit: clean: 45 commits, 46 files, 0 tags, 4 names']
+tree:0, git fetch --refetch --no-filter origin (exit 0, 1 connections): the whole-repository mode: exit 0, 0 connections, ['kit: clean: 45 commits, 46 files, 0 tags, 4 names']
+exit 0
+Fri Dec 25 02:17:51 -03 2026
+
+## 30. path-b-proof-p13a.out: the two paths for what a partial clone lacks, and v1.0.0's: connections, times, files left and refs, by path and by an ssh that asks for a variable of an invented name; P13a's expectation, the design; decision 182
+
+Fri Dec 25 02:21:05 -03 2026
+blob:none, by path, v1.0.0: kit repository: exit 0, 44 connections, 3.80 s; 176 files more in objects/; the refs the same
+blob:none, by path, first: kit repository: exit 0, 44 connections, 2.90 s; 176 files more in objects/; the refs the same
+blob:none, by path, new: kit repository: exit 0, 1 connections, 0.56 s; 4 files more in objects/; the refs the same
+blob:none, by ssh with an invented variable, v1.0.0: a commit: exit 4, 0 connections; the push of a new branch: exit 4, 0 connections; kit repository: exit 4, 0 connections
+blob:none, by ssh with an invented variable, first: a commit: exit 0, 1 connections; the push of a new branch: exit 0, 1 connections; kit repository: exit 0, 44 connections
+blob:none, by ssh with an invented variable, new: a commit: exit 0, 1 connections; the push of a new branch: exit 0, 1 connections; kit repository: exit 0, 1 connections
+tree:0, by path, v1.0.0: kit repository: exit 0, 88 connections, 6.54 s; 352 files more in objects/; the refs the same
+tree:0, by path, first: kit repository: exit 0, 88 connections, 5.82 s; 352 files more in objects/; the refs the same
+tree:0, by path, new: kit repository: exit 0, 45 connections, 3.07 s; 180 files more in objects/; the refs the same
+tree:0, by ssh with an invented variable, v1.0.0: a commit: exit 4, 0 connections; the push of a new branch: exit 4, 0 connections; kit repository: exit 4, 0 connections
+tree:0, by ssh with an invented variable, first: a commit: exit 0, 1 connections; the push of a new branch: exit 0, 1 connections; kit repository: exit 0, 87 connections
+tree:0, by ssh with an invented variable, new: a commit: exit 0, 1 connections; the push of a new branch: exit 0, 1 connections; kit repository: exit 0, 44 connections
+exit 0
+Fri Dec 25 02:21:51 -03 2026
+
+## 31. silent-forms-p13a.out: the password's shapes of decision 183, each on v1.0.0 and on the pinned kit, beside a control that stops the same value, and the silent ones in one real commit through each kit's own hooks; decision 183; docs/not-caught.md
+
+Fri Dec 25 02:54:51 -03 2026
+v1.0.0: kit 1.0.0; its 13 modules against Git's at v1.0.0: 0 differ
+main: kit 1.1.0.dev0; its 13 modules against Git's at HEAD: 0 differ
+a database's connection string: in C#: v1.0.0: exit 0, silent; main: exit 0, silent
+a database's connection string: in appsettings.json: v1.0.0: exit 0, silent; main: exit 0, silent
+a database's connection string: in web.config: v1.0.0: exit 0, silent; main: exit 0, silent
+a database's connection string: its key written Pwd, in C#: v1.0.0: exit 0, silent; main: exit 0, silent
+a database's connection string: in a .yml, between quotes: v1.0.0: exit 1 password_assignment; main: exit 1 password_assignment
+a database's connection string: in a .env, no quotes: v1.0.0: exit 1 env_file, password_assignment; main: exit 1 env_file, password_assignment
+a JDBC address: in Java: v1.0.0: exit 0, silent; main: exit 0, silent
+a JDBC address: in XML: v1.0.0: exit 0, silent; main: exit 0, silent
+a JDBC address: in a .properties: v1.0.0: exit 1 password_assignment; main: exit 1 password_assignment
+a JDBC address: in a .yml: v1.0.0: exit 1 password_assignment; main: exit 1 password_assignment
+Postgres's own string: in Python: v1.0.0: exit 0, silent; main: exit 0, silent
+Postgres's own string: in Go: v1.0.0: exit 0, silent; main: exit 0, silent
+Postgres's own string: in JSON: v1.0.0: exit 0, silent; main: exit 0, silent
+Postgres's own string: in a .yml: v1.0.0: exit 1 password_assignment; main: exit 1 password_assignment
+Azure's storage key: in C#: v1.0.0: exit 0, silent; main: exit 0, silent
+Azure's storage key: in appsettings.json: v1.0.0: exit 0, silent; main: exit 0, silent
+Azure's storage key: in local.settings.json: v1.0.0: exit 0, silent; main: exit 0, silent
+Azure's storage key: in a .yml: v1.0.0: exit 0, silent; main: exit 0, silent
+Azure's storage key: in a shell script: v1.0.0: exit 0, silent; main: exit 0, silent
+Azure's storage key: in a .env: v1.0.0: exit 1 env_file; main: exit 1 env_file
+Azure's shared access key: in C#: v1.0.0: exit 0, silent; main: exit 0, silent
+Azure's shared access key: in JSON: v1.0.0: exit 0, silent; main: exit 0, silent
+Azure's shared access key: in a .yml: v1.0.0: exit 0, silent; main: exit 0, silent
+a literal inside a template: Helm's, b64enc: v1.0.0: exit 0, silent; main: exit 0, silent
+a literal inside a template: Helm's, b64enc | quote: v1.0.0: exit 0, silent; main: exit 0, silent
+a literal inside a template: Ansible's, password_hash: v1.0.0: exit 0, silent; main: exit 0, silent
+a literal inside a template: known: a template's default (decision 64): v1.0.0: exit 0, silent; main: exit 0, silent
+a tool's own credentials: .npmrc, _authToken: v1.0.0: exit 0, silent; main: exit 0, silent
+a tool's own credentials: .npmrc, _password: v1.0.0: exit 0, silent; main: exit 0, silent
+a tool's own credentials: .npmrc, _auth: v1.0.0: exit 0, silent; main: exit 0, silent
+a tool's own credentials: .pypirc: v1.0.0: exit 0, silent; main: exit 0, silent
+a tool's own credentials: .netrc: v1.0.0: exit 0, silent; main: exit 0, silent
+a tool's own credentials: .netrc, on one line: v1.0.0: exit 0, silent; main: exit 0, silent
+v1.0.0: the hooks installed: exit 0; one commit of its 27 silent forms, through its own hooks: exit 0; ['kit: clean: the message']
+v1.0.0: the control's commit, through the same hooks: exit 1; ['kit: blocked: 1 finding']
+main: the hooks installed: exit 0; one commit of its 27 silent forms, through its own hooks: exit 0; ['kit: clean: the message']
+main: the control's commit, through the same hooks: exit 1; ['kit: blocked: 1 finding']
+forms: 33; silent on v1.0.0: 27; silent on main: 27; what is not as it has to be: 0
+exit 0
+Fri Dec 25 02:55:07 -03 2026
