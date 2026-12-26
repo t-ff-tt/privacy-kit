@@ -1,0 +1,40 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1720,
+   "excerpt": "the landed code: exits {0: 288, 3: 360}; the value printed in 360; another answer than v1.0.0's in 648"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1721,
+   "excerpt": "the mended code: exits {1: 648}; the value printed in 0; another answer than v1.0.0's in 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1729,
+   "excerpt": "what v1.0.0 stops and the mended code does not, or a value printed by it: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1880,
+   "excerpt": "by the last round of each"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1890,
+   "excerpt": "kit: clean: "
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1910,
+   "excerpt": "in all: 1,593 lines added outside docs/"
+  }
+ ]
+}

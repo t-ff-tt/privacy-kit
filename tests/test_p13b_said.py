@@ -130,6 +130,27 @@ def write_plain(folder, files):
         (folder / name).write_bytes(data if isinstance(data, bytes) else data.encode())
 
 
+@pytest.mark.parametrize("typed, written", [("./logo.png", "logo.png"), ("logo.png", "./logo.png")], ids=["typed with ./", "written with ./"])
+def test_a_whole_file_s_exception_is_of_one_file_however_it_is_written(here, capsys, typed, written):  # C1d
+    write_plain(here, {"logo.png": IMAGE, **exceptions((written, "review", sha(IMAGE), "a test"))})
+    assert run(capsys, NO_TERMS, "scan", typed) == (0, ["kit: clean: 1 file"], [])
+
+
+@pytest.mark.parametrize("there", [False, True], ids=["no file there", "a clean file there"])
+def test_a_typed_path_is_searched_as_it_was_typed(here, capsys, there):  # C1e: a URL typed where a path goes, whose `//` its rule reads
+    word = planted.secret(random.Random("P13b:C1e"))
+    path, shown = f"https://user:{word}{AT}10.0.0.5/backup.sql", f"https://user:[url_credentials]{AT}10.0.0.5/backup.sql"
+    if there:
+        write_plain(here, {path: "one\n"})
+    code, out, _ = run(capsys, NO_TERMS, "scan", path)
+    assert (code, out[0], word in "".join(out)) == (1, f"{shown}: in the path: url_credentials", False)
+
+
+def test_a_finding_is_shown_under_the_path_as_it_was_typed(here, capsys):  # C1e
+    write_plain(here, {"b.md": f"by {cpf('C1e')} here\n"})
+    assert run(capsys, NO_TERMS, "scan", "./b.md") == (1, ["./b.md:1: cpf", "kit: blocked: 1 finding"], [])
+
+
 def test_a_step_back_after_a_link_is_never_folded(here, capsys, tmp_path):  # C1c: link/../b.md is the neighbour of where the link leads
     write_plain(tmp_path, {"away/inner/x": "one\n", "away/b.md": f"by {cpf('C1c')} here\n"})
     write_plain(here, {"b.md": "one\n", **exceptions(("b.md", "cpf", sha(cpf("C1c")), "a test"))})

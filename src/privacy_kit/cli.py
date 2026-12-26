@@ -24,7 +24,7 @@ from typing import Callable
 import privacy_kit
 from privacy_kit import engine, gitindex, identities, install, lists, rules, terms
 from privacy_kit.engine import SIZE_LIMIT, Engine, decode, unread
-from privacy_kit.exceptions import FILE, Malformed, digest, excepted, index, lifts_review, load, plain
+from privacy_kit.exceptions import FILE, Malformed, digest, excepted, index, lifts_review, load
 from privacy_kit.findings import BLOCKED, CONFIG, REVIEW, Finding, Lines, content_findings, outcome, redact_path, show
 
 RULES = rules.RULES  # the kit's detectors: the secrets, from P4
@@ -82,9 +82,9 @@ class Entry:
 def relative(path):
     """A typed path as the rules read it: an absolute one relative to the current folder, so that the folders above a
     file, a home folder among them, never block it by themselves (the expectation of P5, its note of 16:18); a relative one
-    without its `./`, as its exception's."""
+    as it was typed, since a rule reads its `//`."""
     if not os.path.isabs(path):
-        return plain(path)
+        return path
     real = os.path.join(os.path.realpath(os.path.dirname(path)), os.path.basename(path))
     return os.path.relpath(real, os.path.realpath(os.getcwd()))
 

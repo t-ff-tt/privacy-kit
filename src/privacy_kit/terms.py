@@ -77,6 +77,8 @@ def load(flag_path, required):
     path, shown = (flag_path, flag_path) if flag_path is not None else (default_path(), SHOWN)
     try:
         data = None if flag_path is None and os.path.exists(home()) and not os.path.isdir(home()) else lists.found(path)  # HOME=/dev/null: no home, so no list
+        if data is None and flag_path is None and not os.path.isabs(os.environ.get("HOME", "/")):
+            data = lists.found(Path.home() / ".config" / "privacy-kit" / "private-terms.txt")  # where v1.0.0, and a shell's `~`, look with such a HOME
         found = None if data is None else parse(data)
     except (lists.Unreadable, UnicodeDecodeError):
         return None, None, f"{shown}: review: the private terms list is unreadable; make it readable"

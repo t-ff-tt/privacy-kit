@@ -178,3 +178,18 @@ FAILED tests/test_p13b_said.py::test_the_push_hook_takes_no_list_to_write - Asse
 4 failed, 52 passed
 13 passed
 51 passed
+
+## 9. the second amendment's rows (C1e, D10c), on the triage's commit, whose code is the one that landed
+
+FAILED tests/test_p13b_said.py::test_a_finding_is_shown_under_the_path_as_it_was_typed - AssertionError
+FAILED tests/test_p13b_said.py::test_a_typed_path_is_searched_as_it_was_typed[a clean file there] - AssertionError
+FAILED tests/test_p13b_said.py::test_a_typed_path_is_searched_as_it_was_typed[no file there] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_home_by_half_a_path_still_has_its_own_list - AssertionError
+3 failed, 32 deselected
+1 failed, 73 deselected
+
+## 10. the exception of a whole file, however it is written (C1d), on B's commit
+
+FAILED tests/test_p13b_said.py::test_a_whole_file_s_exception_is_of_one_file_however_it_is_written[typed with ./] - AssertionError
+FAILED tests/test_p13b_said.py::test_a_whole_file_s_exception_is_of_one_file_however_it_is_written[written with ./] - AssertionError
+2 failed, 33 deselected

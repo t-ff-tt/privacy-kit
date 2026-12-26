@@ -249,6 +249,13 @@ def test_a_home_that_names_no_folder_is_the_account_s(here, tmp_path, monkeypatc
     assert run(capsys, "scan", "a.txt") == (1, ["a.txt:1: private_term", "kit: blocked: 1 finding"], [])
 
 
+def test_a_home_by_half_a_path_still_has_its_own_list(here, tmp_path, monkeypatch, capsys):  # D10c: where v1.0.0, and a shell's `~`, look
+    listed(tmp_path, monkeypatch)
+    monkeypatch.setattr(pwd, "getpwuid", lambda uid: SimpleNamespace(pw_dir=str(tmp_path)))  # the account's own home holds no list
+    monkeypatch.setenv("HOME", os.path.relpath(tmp_path / STEPS["the home"], here))
+    assert run(capsys, "scan", "a.txt") == (1, ["a.txt:1: private_term", "kit: blocked: 1 finding"], [])
+
+
 def test_a_home_of_no_account_holds_no_list(here, tmp_path, monkeypatch, capsys):  # D10b: HOME empty, and a user that the system does not know, as in a container
     def unknown(uid):
         raise KeyError(uid)

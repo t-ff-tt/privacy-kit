@@ -18,7 +18,7 @@ class Unreadable(Exception):
 
 
 def absent(path, error):
-    """Whether this refusal says that the file is not there: the system finds neither it nor a folder above it, and no link on the way leads
+    """Whether this refusal says that the file is not there: the system says it of the file, or of a folder above it, and no link on the way leads
     nowhere, as an unmounted disk's (decision 174). A file where a folder should stand is no such answer: Git writes one for a link, with
     `core.symlinks` off."""
     return isinstance(error, FileNotFoundError) and not any(

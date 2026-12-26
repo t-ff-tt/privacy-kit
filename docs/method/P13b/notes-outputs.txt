@@ -1,6 +1,6 @@
 # P13b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy; section 30 at the commit of the terms list taken for missing, what the new lines of the public list say of v1.0.0; section 31 at the commit of a PDF and a Git LFS pointer, what the new lines of the public list say of v1.0.0; section 32 at the commit of what is printed of an exception and of a path, what the new lines of the public list say of v1.0.0; section 33 at the commit of the messages and the paths, what the new lines of the public list say of v1.0.0; sections 34 to 44 at the report, what was measured on the code that lands; on 2026-12-26, sections 45 to 52 at the triage of its two readers, what each finding that asked for a run was proved by. The clock at this bring, by bring.py's `date`: Sat Dec 26 00:37:22 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy; section 30 at the commit of the terms list taken for missing, what the new lines of the public list say of v1.0.0; section 31 at the commit of a PDF and a Git LFS pointer, what the new lines of the public list say of v1.0.0; section 32 at the commit of what is printed of an exception and of a path, what the new lines of the public list say of v1.0.0; section 33 at the commit of the messages and the paths, what the new lines of the public list say of v1.0.0; sections 34 to 44 at the report, what was measured on the code that lands; on 2026-12-26, sections 45 to 52 at the triage of its two readers, what each finding that asked for a run was proved by; sections 53 to 56 at the commit of the two mends, the typed forms, the mutants, the history and the size on the mended code. The clock at this bring, by bring.py's `date`: Sat Dec 26 00:55:28 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13b.out: P13b's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
 
@@ -1711,3 +1711,202 @@ the kit's rule, src/privacy_kit/engine.py:
   35: + EXT + r"oid sha256:[0-9a-f]{64}(?:\r?\n)+" + EXT + r"size [+-]?[0-9]+", re.A)
 exit 0
 Sat Dec 26 00:32:52 -03 2026
+
+## 53. typed-forms-p13b.out: a URL with a password typed where a path goes, in 648 forms, and the terms list by an empty and by a relative HOME, on v1.0.0, on the landed code and on the mended one
+
+Sat Dec 26 00:46:16 -03 2026
+(1) 648 typed forms of a URL with a password
+    v1.0.0: exits {1: 648}; the value printed in 0; another answer than v1.0.0's in 0
+    the landed code: exits {0: 288, 3: 360}; the value printed in 360; another answer than v1.0.0's in 648
+    the mended code: exits {1: 648}; the value printed in 0; another answer than v1.0.0's in 0
+(2) the terms list, a term in the file
+    HOME empty, the list in the account's own home: exits v1.0.0 0; the landed code 1; the mended code 1
+    HOME empty, the list in neither: exits v1.0.0 0; the landed code 0; the mended code 0
+    HOME relative, the list in the account's own home: exits v1.0.0 0; the landed code 1; the mended code 1
+    HOME relative, the list in the HOME's own place: exits v1.0.0 1; the landed code 0; the mended code 1
+    HOME relative, the list in both: exits v1.0.0 1; the landed code 1; the mended code 1
+    HOME relative, the list in neither: exits v1.0.0 0; the landed code 0; the mended code 0
+what v1.0.0 stops and the mended code does not, or a value printed by it: 0
+exit 0
+Sat Dec 26 00:47:16 -03 2026
+
+## 54. mends-instrument-p13b.out: every mutant of the step, new or moved, by the acceptance's instrument on the mended code
+
+Sat Dec 26 00:55:28 -03 2026
+round w7: refusal-as-missing: at an assertion of its own case
+round w7: missing-terms-list-as-unreadable: at an assertion of its own case
+round w7: kit-s-folder-a-file-as-missing: at an assertion of its own case
+round w7: empty-home-taken: at an assertion of its own case
+round w7: list-with-a-nul-read: at an assertion of its own case
+round w7: conflict-asked-by-the-message: at an assertion of its own case
+round w7: pdf-read-as-text: at an assertion of its own case
+round w7: pdf-mark-anywhere: at an assertion of its own case
+round w7: pdf-with-a-nul-as-a-pdf: at an assertion of its own case
+round w7: pointer-old-address-off: at an assertion of its own case
+round w7: pointer-extension-first-off: at an assertion of its own case
+round w7: pointer-blank-line-off: at an assertion of its own case
+round w7: pointer-crlf-off: at an assertion of its own case
+round w7: pointer-and-more: at an assertion of its own case
+round w7: review-lifted-by-any-bytes: at an assertion of its own case
+round w7: dead-link-at-the-list-alone: at an assertion of its own case
+round w7: home-that-is-no-folder-refused: at an assertion of its own case
+round w7: conflict-s-id-asked-for: at an assertion of its own case
+round w7: home-by-half-a-path-not-asked: at an assertion of its own case
+round w7: nul-in-a-comment-refused: at an assertion of its own case
+round w7: scan-s-dead-link-as-missing: at an assertion of its own case
+round w7: pdf-mark-first-alone: at an assertion of its own case
+round w7: pdf-in-review-unsearched: at an assertion of its own case
+round w7: pdf-in-the-message-s-reader: at an assertion of its own case
+round w7: pointer-first-address-off: at an assertion of its own case
+round w7: pointer-extension-last-off: at an assertion of its own case
+round w7: pointer-ends-kept: at an assertion of its own case
+round w7: pointer-by-its-first-line: at an assertion of its own case
+round w7: pointer-past-its-size: at an assertion of its own case
+round w7: corpus-counts-a-pdf-as-read: at an assertion of its own case
+round w7: nothing-is-ever-missing: at an assertion of its own case
+round w7: file-for-a-folder-as-missing: at an assertion of its own case
+round w7: terms-never-read: at an assertion of its own case
+round w7: home-of-no-account-asked: at an assertion of its own case
+round w7: conflict-as-missing: at an assertion of its own case
+round w7: conflict-left-out-of-the-commit: at an assertion of its own case
+round w7: pdf-blank-lines-off: at an assertion of its own case
+round w7: pdf-exception-lifts-findings: at an assertion of its own case
+round w7: pointer-read-as-text: at an assertion of its own case
+round w7: pointer-extension-off: at an assertion of its own case
+round w7: pointer-extension-s-name-narrow: at an assertion of its own case
+round w7: pointer-sign-off: at an assertion of its own case
+round w7: pointer-anywhere: at an assertion of its own case
+round w7: unread-never-lifted: at an assertion of its own case
+round w7: exception-path-printed: at an assertion of its own case
+round w7: exception-field-not-searched-printed: at an assertion of its own case
+round w7: bracket-leaves-the-mark: at an assertion of its own case
+round w7: terminal-encoding-strict: at an assertion of its own case
+round w7: typed-path-searched-plain: at an assertion of its own case
+round w7: typed-dot-kept-of-a-whole-file: at an assertion of its own case
+round w7: folder-as-unreadable: at an assertion of its own case
+round w7: sha256-before-the-summary: at an assertion of its own case
+round w7: sha256-way-with-no-id-at-the-commit: at an assertion of its own case
+round w7: closed-output-flushed: at an assertion of its own case
+round w7: help-broad-again: at an assertion of its own case
+round w7: exception-type-printed: at an assertion of its own case
+round w7: bracket-address-as-its-rule: at an assertion of its own case
+round w7: bracket-leaves-the-home-s-rest: at an assertion of its own case
+round w7: key-twice-the-last-holds: at an assertion of its own case
+round w7: written-dot-kept: at an assertion of its own case
+round w7: doubled-slash-kept: at an assertion of its own case
+round w7: missing-as-unreadable: at an assertion of its own case
+round w7: sha256-with-no-commit: at an assertion of its own case
+round w7: sha256-way-with-no-id-in-the-push: at an assertion of its own case
+round w7: long-reading-unsaid: at an assertion of its own case
+round w7: exception-reason-printed: at an assertion of its own case
+round w7: bracket-address-stops-at-a-mark: at an assertion of its own case
+round w7: bracket-changes-the-excerpt: at an assertion of its own case
+round w7: typed-dot-kept: at an assertion of its own case
+round w7: written-dot-kept-of-a-whole-file: at an assertion of its own case
+round w7: step-back-folded: at an assertion of its own case
+round w7: sha256-unsaid: at an assertion of its own case
+round w7: sha256-past-its-bytes: at an assertion of its own case
+round w7: output-flushed-for-nothing: at an assertion of its own case
+round w7: short-reading-said-too: at an assertion of its own case
+round w7: kit-s-own-repository-not-asked: at an assertion of its own case
+round w7: ctrl-c-traceback-as-it-loads: at an assertion of its own case
+round w7: ctrl-c-reaches-the-child: at an assertion of its own case
+round w7: relative-hooks-path-as-its-own: at an assertion of its own case
+round w7: other-hooks-path-as-not-set: at an assertion of its own case
+round w7: no-working-tree-guessed: at an assertion of its own case
+round w7: oldest-git-refused-by-name: at an assertion of its own case
+round w7: hook-refused-as-missing: at an assertion of its own case
+round w7: tree-of-now-not-asked: at an assertion of its own case
+round w7: ctrl-c-traceback-of-the-command: at an assertion of its own case
+round w7: own-hooks-path-as-any-other: at an assertion of its own case
+round w7: empty-hooks-path-as-not-set: at an assertion of its own case
+round w7: hooks-path-that-fails-as-its-own: at an assertion of its own case
+round w7: no-git-in-the-installer: at an assertion of its own case
+round w7: git-s-version-by-its-minor: at an assertion of its own case
+round w7: hook-text-changed: at an assertion of its own case
+round w7: kit-s-question-with-a-git-dir: at an assertion of its own case
+round w7: ctrl-c-ends-by-a-code: at an assertion of its own case
+round w7: hooks-path-not-expanded: at an assertion of its own case
+round w7: any-hooks-path-as-its-own: at an assertion of its own case
+round w7: installer-s-top-in-another-environment: at an assertion of its own case
+round w7: old-git-unnamed: at an assertion of its own case
+round w7: hooks-folder-refused-as-empty: at an assertion of its own case
+round w7: commit-working-folder: at an assertion of its own case
+round w7: commit-deleted-read: at an assertion of its own case
+round w7: commit-symlink-skipped: at an assertion of its own case
+round w7: commit-size-read: at an assertion of its own case
+round w7: commit-gitlink-read: at an assertion of its own case
+round w7: commit-retyped-skipped: at an assertion of its own case
+round w7: commit-needs-head: at an assertion of its own case
+round w7: install-follows-a-link: at an assertion of its own case
+round w7: install-hookspath-ignored: at an assertion of its own case
+round w7: install-inside-allowed: at an assertion of its own case
+round w7: install-folder-local: at an assertion of its own case
+round w7: status-hookspath-ignored: at an assertion of its own case
+round w7: linked-worktree-not-a-repository: at an assertion of its own case
+round w7: history-submodule-read: at an assertion of its own case
+round w7: repository-exceptions-off: at an assertion of its own case
+round w7: repository-terms-off: at an assertion of its own case
+round w7: history-review-uncounted: at an assertion of its own case
+round w7: old-trap-cause-swapped: at an assertion of its own case
+round w7: path-hits-not-merged: at an assertion of its own case
+round w7: unreadable-skipped: at an assertion of its own case
+round w7: review-no-way-out: at an assertion of its own case
+round w7: scan-path-as-typed: at an assertion of its own case
+round w7: exception-any-path: at an assertion of its own case
+round w7: exception-any-type: at an assertion of its own case
+round w7: exception-any-excerpt: at an assertion of its own case
+round w7: exception-review-lifts-findings: at an assertion of its own case
+round w7: runner-exit-unchecked: at an assertion of its own case
+round w7: runner-line-dropped: at an assertion of its own case
+round w7: runner-branch-ignored: at an assertion of its own case
+round w7: runner-files-no-flag: at an assertion of its own case
+round w7: terms-flag-path-ignored: at an assertion of its own case
+round w7: config-after-search: at an assertion of its own case
+round w7: kit-home-fixed: at an assertion of its own case
+round w7: required-never-met: at an assertion of its own case
+round w7: terms-dangling-link-off: at an assertion of its own case
+round w7: history-review-off: at an assertion of its own case
+round w7: review-any-path: at an assertion of its own case
+round w7: review-any-type: at an assertion of its own case
+round w7: run-coherence-off: at an assertion of its own case
+round w7: files-run-summary-unread: at an assertion of its own case
+round w7: exceptions-excepted-scan: at an assertion of its own case
+round w7: push-failed-passes: at an assertion of its own case
+round w7: commit-reads-from-the-second-line: at an assertion of its own case
+round w7: fetch-said-before-the-rest: at an assertion of its own case
+round w7: walked-and-not-searched: at an assertion of its own case
+round w7: files-run-first-file: at an assertion of its own case
+mutants: 144; at an assertion of its own case, by the last round of each: 144
+exit 0
+Sat Dec 26 00:55:28 -03 2026
+
+## 55. history-w7-p13b.out: this repository's whole history read by the mended code
+
+Sat Dec 26 00:46:16 -03 2026
+kit: exceptions: 1
+kit: exception: docs/method/expectations/P12.md: password_assignment: 5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8: the approved expectation's own example of a common word that a typed key blocks, no secret
+kit: identities: 7
+kit: clean: 260 commits, 2305 files, 1 tag, 4 names
+kit: private terms: off: --no-private-terms
+kit: reading 260 commits and 2305 files before anything else is said
+exit 0
+Sat Dec 26 00:47:44 -03 2026
+
+## 56. size-mends-p13b.out: the step's lines outside docs/, by item, from its start to the two mends (decision 32's unit)
+
+Sat Dec 26 00:46:16 -03 2026
+the README's count of the public list: 2 lines; tools 2
+A, a PDF and a pointer: 250 lines; src 40, tests 153, mutants 52, tools 5
+B, what is printed: 155 lines; src 26, tests 109, mutants 20
+C, the messages and the paths: 525 lines; src 128, tests 331, mutants 66
+the line before a long reading (question 6): 27 lines; src 3, tests 20, mutants 4
+D, never "not there", and its two doors: 421 lines; src 90, tests 281, mutants 50
+E, the help and the docstrings: 24 lines; src 8, tests 14, mutants 2
+F, what nobody uses: 127 lines; src 5, tests 107, mutants 6, tools 9
+G, a key given twice: 17 lines; src 4, tests 11, mutants 2
+the older mutants whose line moves: 45 lines; mutants 45
+unplaced: 0
+in all: 1,593 lines added outside docs/; src 304
+exit 0
+Sat Dec 26 00:46:17 -03 2026

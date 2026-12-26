@@ -54,6 +54,14 @@ Nothing of the order of a cut was used.
 
 A blind reviewer, on Claude Fable 5.2, and a checker, on Claude Opus 5.6, at the same time and in one triage: 27 findings and 18 doubts, and no leak; every finding held ([review.md](review.md); [the checker's](../skeptic/session-p13b-checker.md)). The two took 32 and 18 minutes, and 20.35 dollars. What is of text, of a test or of a mutant is mended. Two change the code, by the owner's word, after [the expectation's second amendment](../expectations/P13b.md): a password that came out whole, and a terms list that was no longer read. The others are said, and wait (decision 188).
 
+## The two mends, after its readers
+
+*By decision 188, after [the expectation's second amendment](../expectations/P13b.md); its rows are C1d, C1e and D10c.*
+
+- **A typed path is searched and shown as it was typed,** and an exception alone compares its plain form. Of 648 typed forms of a URL with a password, the code of before printed the value in 360 and answered otherwise than v1.0.0 in 648; the mended code, in none (53).
+- **With a `HOME` that names no folder,** and no list in the account's own home, the list is looked for where v1.0.0 looks: what v1.0.0 stops, by an empty `HOME` or by a relative one, stops (53).
+- 8 lines of `src/`, one of them a docstring's. The red is 140 failures in 10 sections now. 101 mutants are new in the step, 43 moved and 2 out, all 144 at an assertion of their own case, by the acceptance's instrument on the mended code (54). This repository's history by that code is clean: 260 commits and 2,305 files (55). The step is 1,593 lines of 2,580 (56).
+
 ## For the release's note
 
 *Decision 176: what changes for whoever uses v1.0.0. Each line is a row of [the expectation](../expectations/P13b.md).*
