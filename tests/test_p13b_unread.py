@@ -134,7 +134,7 @@ def test_a_whole_file_exception_lifts_the_review_of_its_own_bytes_alone(here, ca
     other.mkdir()
     monkeypatch.chdir(other)
     again = four(other, capsys, monkeypatch, "f.dat", changed, excepting("f.dat", data))
-    assert (lifted, {mode: (code, len(lines)) for mode, (code, lines) in again.items()}) == (the_four(0), dict.fromkeys(MODES, (3, 1)))
+    assert (lifted, again) == (the_four(0), the_four(3, f"f.dat: review: {A_POINTER if data.startswith(b'version') else A_PDF}; {WAY}"))
 
 
 def counted(folder):

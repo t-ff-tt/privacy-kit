@@ -1,0 +1,70 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1454,
+   "excerpt": "(1) a term in the file: exit 0 in 8 of 15"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1470,
+   "excerpt": "(1) a term in the file: exit 0 in 12 of 15"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1497,
+   "excerpt": "=== kit 1.1.0.dev0, the code of P13b, on Python 3.15.3"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1539,
+   "excerpt": "commits, or readings, with something wrong: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1553,
+   "excerpt": "function find(stream, signature, limit = 1024, backwards = false) {"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1586,
+   "excerpt": "mutants: 13; at an assertion of its own case, by the last round of each: 13"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1608,
+   "excerpt": "R-01 a URL with a password typed as a path, no file there: exit 3; the value printed: YES"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1609,
+   "excerpt": "R-01 the same, with a clean file there: exit 0; the value printed: no; kit: clean: 1 file"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1650,
+   "excerpt": "kit repository: exit 4; kit: Git gives no working tree here"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1697,
+   "excerpt": "a Ctrl-C at 24 drawn moments: 24 ended by it; left in the temporary folder: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1705,
+   "excerpt": "oidRE       = regexp.MustCompile(`\\A[0-9a-f]{64}\\z`)"
+  }
+ ]
+}

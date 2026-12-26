@@ -1,6 +1,6 @@
 # P13b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy; section 30 at the commit of the terms list taken for missing, what the new lines of the public list say of v1.0.0; section 31 at the commit of a PDF and a Git LFS pointer, what the new lines of the public list say of v1.0.0; section 32 at the commit of what is printed of an exception and of a path, what the new lines of the public list say of v1.0.0; section 33 at the commit of the messages and the paths, what the new lines of the public list say of v1.0.0; sections 34 to 44 at the report, what was measured on the code that lands. The clock at this bring, by bring.py's `date`: Fri Dec 25 23:05:11 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy; section 30 at the commit of the terms list taken for missing, what the new lines of the public list say of v1.0.0; section 31 at the commit of a PDF and a Git LFS pointer, what the new lines of the public list say of v1.0.0; section 32 at the commit of what is printed of an exception and of a path, what the new lines of the public list say of v1.0.0; section 33 at the commit of the messages and the paths, what the new lines of the public list say of v1.0.0; sections 34 to 44 at the report, what was measured on the code that lands; on 2026-12-26, sections 45 to 52 at the triage of its two readers, what each finding that asked for a run was proved by. The clock at this bring, by bring.py's `date`: Sat Dec 26 00:37:22 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13b.out: P13b's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
 
@@ -1446,3 +1446,268 @@ a push of a new branch, 10 commits of 1000: 1.506 s, exit 0, 10 commits read; li
 timing: 12 measures; within their limits: 12
 exit 0
 Fri Dec 25 23:02:53 -03 2026
+
+## 45. triage-proofs-p13b.out: the triage: v1.0.0 and the landed code, each on Python 3.13 and on 3.15.3: every step of the terms list's path, a relative HOME, the output's reader gone, and a term with an accent inside a link
+
+Sat Dec 26 00:32:51 -03 2026
+=== kit 1.0.0, v1.0.0, on Python 3.13.13
+(1) a term in the file: exit 0 in 8 of 15, 6 of the 12 without the folder above the home; by exit: 0: 8; 3: 3; 4: 4
+    clean: the folder above the home, a link to nothing
+    clean: the folder above the home, a link to itself
+    clean: the home, a link to nothing
+    clean: the home, a link to itself
+    clean: .config, a link to nothing
+    clean: .config, a link to itself
+    clean: the list's folder, a link to nothing
+    clean: the list's folder, a link to itself
+(2) a relative HOME: exit 0; kit: clean: 1 file
+(3) the output's reader gone, clean.txt: exit 120; the kit's own line of an unexpected error: no; the sha256 said: no
+(3) the output's reader gone, a.txt: exit 120; the kit's own line of an unexpected error: no; the sha256 said: no
+(3) the output's reader gone, logo.png: exit 120; the kit's own line of an unexpected error: no; the sha256 said: no
+(4) a term with an accent, of one word: exits {'as written (the control)': 1, 'in a link, whole': 0, 'in a link, the space alone': 1}
+(4) a term with an accent, of two words: exits {'as written (the control)': 1, 'in a link, whole': 0, 'in a link, the space alone': 0}
+=== kit 1.0.0, v1.0.0, on Python 3.15.3
+(1) a term in the file: exit 0 in 12 of 15, 9 of the 12 without the folder above the home; by exit: 0: 12; 3: 3
+    clean: the folder above the home, refused
+    clean: the folder above the home, a link to nothing
+    clean: the folder above the home, a link to itself
+    clean: the home, refused
+    clean: the home, a link to nothing
+    clean: the home, a link to itself
+    clean: .config, refused
+    clean: .config, a link to nothing
+    clean: .config, a link to itself
+    clean: the list's folder, refused
+    clean: the list's folder, a link to nothing
+    clean: the list's folder, a link to itself
+(2) a relative HOME: exit 0; kit: clean: 1 file
+(3) the output's reader gone, clean.txt: exit 120; the kit's own line of an unexpected error: no; the sha256 said: no
+(3) the output's reader gone, a.txt: exit 120; the kit's own line of an unexpected error: no; the sha256 said: no
+(3) the output's reader gone, logo.png: exit 120; the kit's own line of an unexpected error: no; the sha256 said: no
+(4) a term with an accent, of one word: exits {'as written (the control)': 1, 'in a link, whole': 0, 'in a link, the space alone': 1}
+(4) a term with an accent, of two words: exits {'as written (the control)': 1, 'in a link, whole': 0, 'in a link, the space alone': 0}
+=== kit 1.1.0.dev0, the code of P13b, on Python 3.13.13
+(1) a term in the file: exit 0 in 0 of 15, 0 of the 12 without the folder above the home; by exit: 3: 15
+(2) a relative HOME: not run here, since it takes the account's own list (tests/test_p13b_unread.py, D10, on an account of the test's)
+(3) the output's reader gone, clean.txt: exit 120; the kit's own line of an unexpected error: no; the sha256 said: no
+(3) the output's reader gone, a.txt: exit 120; the kit's own line of an unexpected error: no; the sha256 said: no
+(3) the output's reader gone, logo.png: exit 120; the kit's own line of an unexpected error: yes; the sha256 said: no
+(4) a term with an accent, of one word: exits {'as written (the control)': 1, 'in a link, whole': 0, 'in a link, the space alone': 1}
+(4) a term with an accent, of two words: exits {'as written (the control)': 1, 'in a link, whole': 0, 'in a link, the space alone': 0}
+=== kit 1.1.0.dev0, the code of P13b, on Python 3.15.3
+(1) a term in the file: exit 0 in 0 of 15, 0 of the 12 without the folder above the home; by exit: 3: 15
+(2) a relative HOME: not run here, since it takes the account's own list (tests/test_p13b_unread.py, D10, on an account of the test's)
+(3) the output's reader gone, clean.txt: exit 120; the kit's own line of an unexpected error: no; the sha256 said: no
+(3) the output's reader gone, a.txt: exit 120; the kit's own line of an unexpected error: no; the sha256 said: no
+(3) the output's reader gone, logo.png: exit 120; the kit's own line of an unexpected error: yes; the sha256 said: no
+(4) a term with an accent, of one word: exits {'as written (the control)': 1, 'in a link, whole': 0, 'in a link, the space alone': 1}
+(4) a term with an accent, of two words: exits {'as written (the control)': 1, 'in a link, whole': 0, 'in a link, the space alone': 0}
+exit 0
+Sat Dec 26 00:33:13 -03 2026
+
+## 46. landed-checks-p13b.out: what the checks of the tests said on each of the five commits of code, and tools/check_tests.py over each, landed
+
+Sat Dec 26 00:32:51 -03 2026
+1d052e3 P13b: what could not be read is never "not there"
+  the None-check: functions rewritten: 497; tests run: 2571; tests still passing: 0; exit 0
+  tools/no_red.py, over the commit's own test files: 18 tests new or changed since the base; with no red: 3; with no mutant: 0; mutants: 4; each at an assertion of its own case: 4; exit 0
+  tools/broad_except.py: 125 files read; generic excepts: 0
+  tools/check_tests.py: tests: 1181 before, 1199 after; judged: every line is the approved expectation's own; held 1, not 0; exit 0
+80f3c39 P13b: a PDF and a Git LFS pointer go to review, each with its cause
+  the None-check: functions rewritten: 498; tests run: 2597; tests still passing: 0; exit 0
+  tools/no_red.py, over the commit's own test files: 9 tests new or changed since the base; with no red: 4; with no mutant: 0; mutants: 8; each at an assertion of its own case: 8; exit 0
+  tools/broad_except.py: 125 files read; generic excepts: 0
+  tools/check_tests.py: tests: 1199 before, 1208 after; judged: every line is the approved expectation's own; held 1, not 0; exit 0
+4519227 P13b: what is printed of an exception and of a path hides the value whole
+  the None-check: functions rewritten: 500; tests run: 2608; tests still passing: 0; exit 0
+  tools/no_red.py, over the commit's own test files: 6 tests new or changed since the base; with no red: 1; with no mutant: 0; mutants: 1; each at an assertion of its own case: 1; exit 0
+  tools/broad_except.py: 126 files read; generic excepts: 0
+  tools/check_tests.py: tests: 1208 before, 1214 after; judged: every line is the approved expectation's own; held 1, not 0; exit 0
+e093cce P13b: the messages and the paths that sent the wrong way
+  the None-check: functions rewritten: 504; tests run: 2646; tests still passing: 0; exit 0
+  tools/no_red.py, over the commit's own test files: 31 tests new or changed since the base; with no red: 3; with no mutant: 0; mutants: 6; each at an assertion of its own case: 6; exit 0
+  tools/broad_except.py: 126 files read; generic excepts: 0
+  tools/check_tests.py: tests: 1214 before, 1232 after; judged: every line is the approved expectation's own; held 11, not 0; exit 0
+ff6ebfe P13b: `kit --help` says the listed shapes, and what nobody uses goes out
+  the None-check: functions rewritten: 502; tests run: 2646; tests still passing: 0; exit 0
+  tools/no_red.py, over the commit's own test files: 6 tests new or changed since the base; with no red: 3; with no mutant: 0; mutants: 3; each at an assertion of its own case: 3; exit 0
+  tools/broad_except.py: 127 files read; generic excepts: 0
+  tools/check_tests.py: tests: 1232 before, 1232 after; judged: every line is the approved expectation's own; held 7, not 0; exit 0
+this repository's history by the code of 80f3c39: kit: clean: 253 commits, 2194 files, 1 tag, 4 names; exit 0
+this repository's history by the code of 4519227: kit: clean: 254 commits, 2210 files, 1 tag, 4 names; exit 0
+this repository's history by the code of e093cce: kit: clean: 255 commits, 2223 files, 1 tag, 4 names; exit 0
+commits, or readings, with something wrong: 0
+exit 0
+Sat Dec 26 00:33:17 -03 2026
+
+## 47. pdfjs-page-p13b.out: how Firefox's own reader looks for a PDF's mark, at its source
+
+Sat Dec 26 00:32:51 -03 2026
+https://raw.githubusercontent.com/mozilla/pdf.js/master/src/core/document.js: 70,568 bytes, sha256 209a1cc1b159ce0e2ff22e61cfcf91c159f1b6f5dbf4a48ff5da12e92ab8db35
+986: const PDF_HEADER_SIGNATURE = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d]);
+992: function find(stream, signature, limit = 1024, backwards = false) {
+1191: checkHeader() {
+1195: if (!find(stream, PDF_HEADER_SIGNATURE)) {
+1203: stream.skip(PDF_HEADER_SIGNATURE.length);
+the search, whole:
+function find(stream, signature, limit = 1024, backwards = false) {
+  if (typeof PDFJSDev === "undefined" || PDFJSDev.test("TESTING")) {
+    assert(limit > 0, 'The "limit" must be a positive integer.');
+  }
+  const signatureLength = signature.length;
+
+  const scanBytes = stream.peekBytes(limit);
+  const scanLength = scanBytes.length - signatureLength;
+
+  if (scanLength <= 0) {
+    return false;
+  }
+  if (backwards) {
+    const signatureEnd = signatureLength - 1;
+exit 0
+Sat Dec 26 00:32:52 -03 2026
+
+## 48. triage-instrument-2-p13b.out: the mutants of the cases that the triage changed, and the new one, by the acceptance's instrument
+
+Sat Dec 26 00:36:11 -03 2026
+round w3a: exception-path-printed: at an assertion of its own case
+round w3a: exception-type-printed: at an assertion of its own case
+round w3a: exception-reason-printed: at an assertion of its own case
+round w3a: exception-field-not-searched-printed: at an assertion of its own case
+round w3a: sha256-with-no-commit: at an assertion of its own case
+round w3a: sha256-past-its-bytes: at an assertion of its own case
+round w3a: sha256-way-with-no-id-at-the-commit: at an assertion of its own case
+round w3a: sha256-way-with-no-id-in-the-push: at an assertion of its own case
+round w3a: nothing-is-ever-missing: at an assertion of its own case
+round w3a: missing-terms-list-as-unreadable: at an assertion of its own case
+round w3a: home-that-is-no-folder-refused: at an assertion of its own case
+round w3a: unread-never-lifted: at an assertion of its own case
+round w3a: review-lifted-by-any-bytes: at an assertion of its own case
+mutants: 13; at an assertion of its own case, by the last round of each: 13
+exit 0
+Sat Dec 26 00:36:11 -03 2026
+
+## 49. reviewer-proofs-2-p13b.out: the reviewer's findings on v1.0.0 and on the landed code, each value drawn at run time and hidden
+
+Sat Dec 26 00:37:07 -03 2026
+=== kit 1.0.0, v1.0.0 or the code of before
+R-01 a URL with a password typed as a path, no file there: exit 1; the value printed: no; https://user:[url_credentials]<at>10.0.0.5/backup.sql: in the path: url_credentials
+R-01 the same, with a clean file there: exit 1; the value printed: no; kit: blocked: 1 finding
+R-01 a home folder's path after a doubled slash: exit 0; kit: clean: 1 file
+R-01 a finding of a file typed with ./: exit 1; ./b.txt:1: password_assignment
+R-02 a folder of another owner, trusted by the environment alone, kit install: exit 0; kit: 3 hooks installed; they run <its Python>
+R-02 a folder of another owner, trusted by the environment alone, kit status: exit 0; kit: the 3 hooks are active
+R-02 a folder of another owner, trusted by the environment alone, kit commit: exit 0; kit: private terms: off: --no-private-terms
+R-02 a folder of another owner, trusted by the environment alone, kit repository: exit 0; kit: private terms: off: --no-private-terms
+R-02 git status there: exit 0, 0 bytes of error
+R-02 a real commit there, by the installed hook: exit 0; the hook's lines: ['kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt', 'kit: clean: the message']
+R-05 the standard error closed, an image: exit 3; the standard output's lines: ['kit: private terms: off: --no-private-terms', 'logo.png: review: binary; to let it pass, add a whole-file exception t', 'kit: review: 1 file']
+R-07 an address whose domain goes on outside ASCII: exit 1; cv/[email].são.br.txt: in the path: email
+R-03 with an empty HOME, the list is looked for in: the root, /.config
+=== kit 1.1.0.dev0, the code of P13b
+R-01 a URL with a password typed as a path, no file there: exit 3; the value printed: YES; https:/user:<THE VALUE><at>10.0.0.5/backup.sql: review: not there; name a file that is there
+R-01 the same, with a clean file there: exit 0; the value printed: no; kit: clean: 1 file
+R-01 a home folder's path after a doubled slash: exit 0; kit: clean: 1 file
+R-01 a finding of a file typed with ./: exit 1; b.txt:1: password_assignment
+R-02 a folder of another owner, trusted by the environment alone, kit install: exit 0; kit: 3 hooks installed; they run <its Python>
+R-02 a folder of another owner, trusted by the environment alone, kit status: exit 0; kit: the 3 hooks are active
+R-02 a folder of another owner, trusted by the environment alone, kit commit: exit 0; kit: private terms: off: --no-private-terms
+R-02 a folder of another owner, trusted by the environment alone, kit repository: exit 0; kit: private terms: off: --no-private-terms
+R-02 git status there: exit 0, 0 bytes of error
+R-02 a real commit there, by the installed hook: exit 0; the hook's lines: ['kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt', 'kit: clean: the message']
+R-05 the standard error closed, an image: exit 3; the standard output's lines: ['kit: private terms: off: --no-private-terms', 'logo.png: review: binary; to let it pass, add a whole-file exception t', 'kit: review: 1 file', "kit: logo.png: its whole-file exception's sha256: 3d5ccb0cef4d3fd8b247"]
+R-06 a small image after a big file past the bytes read: exit 3; ['shasum -a 256, of the file itself', 'shasum -a 256, of the file itself']
+R-07 an address whose domain goes on outside ASCII: exit 1; cv/[email].são.br.txt: in the path: email
+R-03 with an empty HOME, the list is looked for in: the account's own home
+exit 0
+Sat Dec 26 00:37:10 -03 2026
+
+## 50. reviewer-owner-p13b.out: a folder that Git takes for another owner's, trusted by its variables alone and then by a file, command by command
+
+Sat Dec 26 00:32:51 -03 2026
+=== v1.0.0
+the control, trusted by nothing: git status exit 128
+trusted by the environment alone: git status exit 0
+  kit install: exit 0; kit: 3 hooks installed; they run <its Python>
+  kit status: exit 0; kit: the 3 hooks are active
+  kit commit: exit 4; kit: not a Git repository: the commit mode reads the index
+  kit repository: exit 4; kit: not a Git repository: the whole-repository mode reads the index
+  kit scan: exit 0; kit: clean: 1 file
+  a real commit, by the installed hook: exit 0; ['kit: clean: the message']
+trusted by the account's own configuration file: git status exit 0
+  kit install: exit 0; kit: 3 hooks installed; they run <its Python>
+  kit status: exit 0; kit: the 3 hooks are active
+  kit commit: exit 0; kit: clean: 0 files
+  kit repository: exit 0; kit: clean: 2 commits, 2 files, 0 tags, 1 name
+  kit scan: exit 0; kit: clean: 1 file
+  a real commit, by the installed hook: exit 0; ['kit: clean: the message']
+=== the code of P13b
+the control, trusted by nothing: git status exit 128
+trusted by the environment alone: git status exit 0
+  kit install: exit 0; kit: 3 hooks installed; they run <its Python>
+  kit status: exit 0; kit: the 3 hooks are active
+  kit commit: exit 4; kit: Git gives no working tree here; git status says why: the commit mode reads the index
+  kit repository: exit 4; kit: Git gives no working tree here; git status says why: the whole-repository mode reads the index
+  kit scan: exit 0; kit: clean: 1 file
+  a real commit, by the installed hook: exit 0; ['kit: clean: the message']
+trusted by the account's own configuration file: git status exit 0
+  kit install: exit 0; kit: 3 hooks installed; they run <its Python>
+  kit status: exit 0; kit: the 3 hooks are active
+  kit commit: exit 0; kit: clean: 0 files
+  kit repository: exit 0; kit: clean: 2 commits, 2 files, 0 tags, 1 name
+  kit scan: exit 0; kit: clean: 1 file
+  a real commit, by the installed hook: exit 0; ['kit: clean: the message']
+exit 0
+Sat Dec 26 00:33:03 -03 2026
+
+## 51. reviewer-doubts-p13b.out: a kit inside the repository reached by a path in another case, on a disk that folds it, and what a Ctrl-C leaves in the temporary folder
+
+Sat Dec 26 00:32:51 -03 2026
+=== v1.0.0; the disk folds case: yes
+  the repository itself, as it is: exit 4, refused as inside
+  the repository itself, the kit's path in another case: exit 4, refused as inside
+  the repository itself, the current folder in another case: exit 4, refused as inside
+  the repository itself, both: exit 4, refused as inside
+  a submodule, as it is: exit 0, INSTALLED
+  a submodule, the kit's path in another case: exit 0, INSTALLED
+  a submodule, the current folder in another case: exit 0, INSTALLED
+  a submodule, both: exit 0, INSTALLED
+  its Git folder apart, as it is: exit 0, INSTALLED
+  its Git folder apart, the kit's path in another case: exit 0, INSTALLED
+  its Git folder apart, the current folder in another case: exit 0, INSTALLED
+  its Git folder apart, both: exit 0, INSTALLED
+  a repository nested in it, as it is: exit 4, refused as inside
+  a repository nested in it, the kit's path in another case: exit 4, refused as inside
+  a Ctrl-C at 24 drawn moments: 23 ended by it; left in the temporary folder: 0
+=== the code of P13b; the disk folds case: yes
+  the repository itself, as it is: exit 4, refused as inside
+  the repository itself, the kit's path in another case: exit 4, refused as inside
+  the repository itself, the current folder in another case: exit 4, refused as inside
+  the repository itself, both: exit 4, refused as inside
+  a submodule, as it is: exit 4, refused as inside
+  a submodule, the kit's path in another case: exit 4, refused as inside
+  a submodule, the current folder in another case: exit 4, refused as inside
+  a submodule, both: exit 4, refused as inside
+  its Git folder apart, as it is: exit 4, refused as inside
+  its Git folder apart, the kit's path in another case: exit 4, refused as inside
+  its Git folder apart, the current folder in another case: exit 4, refused as inside
+  its Git folder apart, both: exit 4, refused as inside
+  a repository nested in it, as it is: exit 4, refused as inside
+  a repository nested in it, the kit's path in another case: exit 4, refused as inside
+  a Ctrl-C at 24 drawn moments: 24 ended by it; left in the temporary folder: 0
+exit 0
+Sat Dec 26 00:33:17 -03 2026
+
+## 52. lfs-source-p13b.out: what Git LFS's own reader asks of an oid, at its source, beside the kit's rule
+
+Sat Dec 26 00:32:51 -03 2026
+https://raw.githubusercontent.com/git-lfs/git-lfs/main/lfs/pointer.go: 7,736 bytes, sha256 d0f9eeb624f4b4f65a8ee56e3040caa2b73087e9a8860e703feb5101d9363ae5
+  28: oidRE       = regexp.MustCompile(`\A[0-9a-f]{64}\z`)
+  30: extRE       = regexp.MustCompile(`\Aext-\d{1}-\w+`)
+  224: if !oidRE.MatchString(oid) {
+  294: if !extRE.MatchString(key) {
+the kit's rule, src/privacy_kit/engine.py:
+  33: EXT = r"(?:ext-[0-9]-\w[^ \n]* sha256:[0-9a-f]{64}(?:\r?\n)+)*"  # an extension's line; Git LFS's own reader takes it before any of the three, and bla
+  35: + EXT + r"oid sha256:[0-9a-f]{64}(?:\r?\n)+" + EXT + r"size [+-]?[0-9]+", re.A)
+exit 0
+Sat Dec 26 00:32:52 -03 2026

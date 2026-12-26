@@ -54,17 +54,18 @@ def exceptions(*entries):
 
 def test_an_exception_s_fields_hide_what_a_finding_hides(here, capsys):  # B1: the list's own content stops the run, and what is printed of it hides the same
     digest = sha("a value")
-    made(here, exceptions((f"notes {cpf('B1')}.txt", f"ana{AT}fazenda-b1.com.br", digest, f"the client is {cpf('B1r')}, by ana{AT}fazenda-b1.com.br")))
+    first = made(here, exceptions((f"notes {cpf('B1')}.txt", f"ana{AT}fazenda-b1.com.br", digest, f"the client is {cpf('B1r')}, by ana{AT}fazenda-b1.com.br")))
     code, out, err = run(capsys, NO_TERMS, "repository")
-    assert (code, out[1:], err) == (1, ["kit: exceptions: 1", f"kit: exception: notes [cpf].txt: [email]: {digest}: the client is [cpf], by [email]", "kit: identities: 1",
-                                        f"kit: identity: {IDENTITY}", "kit: blocked: 1 finding"], [])
+    assert (code, out, err) == (1, [f"{first[:12]} .privacy-kit/exceptions.json:1: cpf, email", "kit: exceptions: 1", f"kit: exception: notes [cpf].txt: [email]: {digest}: the client is [cpf], by [email]",
+                                   "kit: identities: 1", f"kit: identity: {IDENTITY}", "kit: blocked: 1 finding"], [])
 
 
 def test_a_field_whose_search_fails_is_never_printed(here, capsys):  # B1b
     digest = sha("a value")
-    made(here, exceptions(("KITRAISE.txt", "KITRAISE", digest, "KITRAISE, a reason")))
-    out = run(capsys, NO_TERMS, "repository", detectors=(raises,))[1]
-    assert [line for line in out if line.startswith("kit: exception:")] == [f"kit: exception: [not searched]: [not searched]: {digest}: [not searched]"]
+    first = made(here, exceptions(("KITRAISE.txt", "KITRAISE", digest, "KITRAISE, a reason")))
+    code, out, _ = run(capsys, NO_TERMS, "repository", detectors=(raises,))
+    assert (code, out[0], [line for line in out if line.startswith("kit: exception:")]) == (
+        3, f"{first[:12]} .privacy-kit/exceptions.json: review: its search failed; {WAY}", [f"kit: exception: [not searched]: [not searched]: {digest}: [not searched]"])
 
 
 PATHS = {"an address after an accented letter": ("cv/jo\u00e3o{at}fazenda-b2.com.br.txt", "cv/[email]"), "the same, decomposed": ("cv/joa\u0303o{at}fazenda-b2.com.br.txt", "cv/[email]"),
@@ -168,6 +169,8 @@ def test_each_version_s_sha256_is_said_with_its_commit(here, capsys, monkeypatch
     old, new = committed(here, {"logo.png": IMAGE}), committed(here, {"logo.png": IMAGE + b"\3"})
     said = [takes(f"{old[:12]} logo.png", IMAGE), takes(f"{new[:12]} logo.png", IMAGE + b"\3")]
     pushed, whole = push(capsys, monkeypatch, new, first), run(capsys, NO_TERMS, "repository")
+    causes = [f"{oid[:12]} logo.png: review: binary; {WAY}" for oid in (old, new)]
+    assert [[line for line in out if " logo.png: " in line] for _, out, _ in (pushed, whole)] == [causes, causes]
     digests = [line.rsplit(" ", 1)[1] for line in said]
     write(here, exceptions(*[("logo.png", "review", digest, "a test") for digest in digests]))
     assert (pushed[0], pushed[2], whole[0], whole[2], push(capsys, monkeypatch, new, first)[0]) == (3, said, 3, said, 0)
@@ -186,6 +189,7 @@ def test_past_the_bytes_read_for_it_the_way_to_take_the_sha256_is_said(here, cap
     else:
         answer = run(capsys, NO_TERMS, *({"scan": ["scan", "a.bin", "b.bin"], "commit": ["commit"]}[mode]))
     way = "shasum -a 256, of the file itself" if mode == "scan" else f"git cat-file blob {oid} | shasum -a 256"
+    assert answer[1][:2] == [f"{where}{name}: review: over 1 MiB; {WAY}" for name in ("a.bin", "b.bin")]
     assert (answer[0], answer[2]) == (3, [takes(f"{where}a.bin", big), f"kit: {where}b.bin: its whole-file exception's sha256: {way}"])
     if mode != "scan":  # the way it says gives the digits that the exception takes
         assert subprocess.run(way, shell=True, capture_output=True, text=True).stdout.split()[0] == sha(big + b"\2")

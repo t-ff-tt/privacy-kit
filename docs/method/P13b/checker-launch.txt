@@ -21,3 +21,9 @@ the ceiling: 75 minutes or 16 dollars, the owner's; the stop: either of them, a 
 ## The model and the effort, passed explicitly at the launch: Claude Opus 5.6 (claude-opus-5-6), effort max, by decision 61's note and the owner's word
 
 ## The brief: docs/method/briefs/session-p13b-checker.md, sha256 49a1c0fb1ed95fe6977647e01de0127ca9378aae585b2b43c9d5e5770646b7f7, 6,436 bytes
+
+# Its stop, while it ran, and its return
+the brief handed whole, word for word, in its first message, checked by a script; every 15 seconds, its transcript read by the watcher: no call outside its brief
+what else reached it: the owner's message that gave the word for the launch, which the session's program hands to each agent launched in its turn; it names D3, which the release's note left out, and says that another reader runs. The brief says that no message beside it is part of it.
+the agent finished, under the stop: the context's peak 402,706 tokens, 75 calls, model claude-opus-5-6; 18 minutes; 6.40 dollars, against 8 to 10 expected
+its return: findings 19 (high 0, medium 9, low 10), doubts 9; each excerpt once in its file, each citation on its line, by a script

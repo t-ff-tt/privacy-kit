@@ -3253,6 +3253,8 @@
   "old": "for step in (path, *Path(path).parents))", "new": "for step in (path,))"},
  {"id": "nothing-is-ever-missing", "kills": "tests/test_p13b_unread.py::test_a_list_that_is_not_there_turns_the_check_off_and_says_so[its folder]", "file": "src/privacy_kit/lists.py",
   "old": "        if absent(path, error):\n            return None\n", "new": "", "declared": ["Stop at cli.list_on_disk"]},
+ {"id": "missing-terms-list-as-unreadable", "kills": "tests/test_p13b_unread.py::test_a_list_that_is_not_there_turns_the_check_off_and_says_so[its folder]", "file": "src/privacy_kit/lists.py",
+  "old": "        if absent(path, error):\n", "new": "        if absent(path, error) and Path(path).name != \"private-terms.txt\":\n"},
  {"id": "home-that-is-no-folder-refused", "kills": "tests/test_p13b_unread.py::test_a_list_that_is_not_there_turns_the_check_off_and_says_so[a home that is no folder]", "file": "src/privacy_kit/terms.py",
   "old": "None if flag_path is None and os.path.exists(home()) and not os.path.isdir(home()) else lists.found(path)", "new": "lists.found(path)"},
  {"id": "file-for-a-folder-as-missing", "kills": "tests/test_p13b_unread.py::test_a_file_where_a_folder_should_stand_is_never_missing[.config]", "file": "src/privacy_kit/lists.py",

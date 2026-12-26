@@ -1,0 +1,185 @@
+{
+ "checked": [
+  "Clock: started 23:51:46, returned about 00:23 (-03), by `date`; one pass over the eight items, in their order. Nothing was run: no test, no tool, no kit, no code of my own; no file written; no network; no other agent; `reserve/`, `.git/` and `.venv` not read. Every finding's rung is therefore reading, never a script.",
+  "Source 1, whole: src/privacy_kit/lists.py, terms.py, cli.py, install.py, gitindex.py, engine.py, exceptions.py, findings.py, __init__.py, __main__.py; `git diff fba7283 HEAD -- src`, whole; v1.0.0's hook text by `git show v1.0.0:src/privacy_kit/install.py` (lines 18 to 30) and `git diff v1.0.0 HEAD -- src/privacy_kit/install.py` filtered for the hook text's lines (none changed).",
+  "Source 2, whole: tests/test_p13b_unread.py, tests/test_p13b_said.py, tests/test_p13b_doors.py, tests/files_run.py; `git diff fba7283 HEAD -- tests` for the 16 older files, whole: its changes are the expectation's table and no other that I saw.",
+  "Source 3, whole: docs/method/expectations/P13b.md with its amendment.",
+  "Source 4: docs/method/P13b/report.md, whole, only after the findings were printed by one `cat` of a quoted here-document (eight findings and three doubts, a line each).",
+  "Outside the listed files, excerpts only, to follow a path to its end; said here since the brief lists none of them: src/privacy_kit/personal.py (lines 14 to 60, 86 to 125, 228 to 287), src/privacy_kit/rules.py (lines 55, 95 to 125, 255 to 270, 341 to 388), src/privacy_kit/identities.py (lines 48 to 51), tests/test_p11_proofs.py (the fixture `here`, `run`, `push`), tests/test_install.py (HOOK), tests/repos.py (the helpers' names), tests/conftest.py (one grep for HOME), tests/test_p13a_sent.py (the fixture and the scenarios' names), tools/corpus.py (lines 238 to 256).",
+  "Item 1 (a clean that is not): followed `found`/`absent` by errno (ENOENT with and without a dead link at each step, ENOTDIR, EACCES, ELOOP, EISDIR, ENAMETOOLONG), `home` (HOME absolute, empty, relative, unset; account known or not), `load` (flag, default, required; a home that is no folder), `parse` (UTF-16 with and without mark, UTF-32, Latin-1, a NUL in a term, in a comment, after `word:`), `indexed` (stage 0, unmerged, absent, a link's or a gitlink's mode, intent to add, sparse index), `staged` (the U line's fields), `toplevel`, `list_on_disk`, `content_of`, `check`. One state ends in exit 0 where v1.0.0 blocks: R-03; one more by a typed path: R-01.",
+  "Item 2 (a refusal outside the list; an exit or an output line that changes): every new refusal I could build is in the expectation's tables or its list; the output changes that no row names are R-01's (what is shown of a typed `./x`) and R-05's.",
+  "Item 3 (the environment): Git's variables in `inside`, `folder`, `hookspath`, `toplevel`; HOME; descriptors 0, 1 and 2 closed, and their numbers taken again by the engine's pipe and its child; a reader gone on either output; the current folder gone; the locale in `install.git`. Two more of the family: R-02 and R-05.",
+  "Item 4 (a PDF or a pointer): `PDF`, `POINTER` and `unread` against the amendment's forms and Git LFS's reader as I remember it (see the first doubt); no finding lost on the way to review; a whole-file exception lifts the review alone, and never 'unreadable', 'missing', 'folder' or 'conflict'. Both expressions run in the parent, outside the search's limit, and are linear on what they are given.",
+  "Item 5 (a value printed; time): `hidden`, `whole`, `redact_path`, `taken`, each new message. R-01 prints a value; R-07 leaves letters beside a bracket as v1.0.0 did; time grows by one sha256 a held file and by three searches an exception, both bounded.",
+  "Item 6 (the installer): no write but by O_CREAT|O_EXCL, after every refusal; `taken`, `hookspath` ('own', 'relative', 'other', empty, one that Git cannot expand), `inside` (submodule, Git folder apart, linked worktree, nested repository, a `core.worktree`, GIT_DIR in the environment), `one`, `status`; the hooks' text is v1.0.0's, line by line, and its test compares with a literal. No finding.",
+  "Item 7 (the interrupted run): the hook of `sys.excepthook` passes every other error to Python's own; the child holds SIGINT back and the parent's mask is put back in a `finally`; the child is ended by `Engine.__exit__` and, failing that, at exit; the temporary folder goes at exit. No finding; one doubt on the line's wording in `kit install`.",
+  "Item 8 (the tests): each of the 56 rows and of the amendment's 8 has a case that would fail with its rule gone, by reading; one rule has no case nor mutant (R-04); A7's second half reads less than its row says (a doubt).",
+  "Read less closely: the parts of gitindex.py and cli.py that P13a wrote and this step does not touch (`run` with `waiting`, `behind`, `asked`, `pushed`); the older tests beyond their diff; the list of mutants was not read nor run; Git's and Git LFS's own behaviour is from memory wherever a finding or a doubt leans on it, and says so."
+ ],
+ "findings": [
+  {
+   "id": "R-01",
+   "severity": "blocks",
+   "blocks": true,
+   "rung": "the path followed until it does not get through (by reading; no script: this reader runs nothing)",
+   "file": "src/privacy_kit/cli.py",
+   "text_excerpt": "        return plain(path)",
+   "source": "src/privacy_kit/cli.py, line 87",
+   "source_excerpt": "        return plain(path)",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/cli.py",
+    "line": 87,
+    "excerpt": "        return plain(path)"
+   },
+   "problem": "`relative()` now gives `plain(path)` for a relative typed path, and that text is what the path's own rules search and what is shown (`check`: `searcher.search(entry.path, \"path\", entry.path)`, then `show(redact_path(entry.path, hits))`). So a doubled slash is gone before any rule sees it, and the URL rule needs `://` (src/privacy_kit/rules.py, line 99: `[A-Za-z][A-Za-z0-9+.-]*://`). State, step by step, in an empty folder: (1) build at run time a URL with a user, a drawn password of 12 letters and digits, and a host with no top-level name, an IP address: `https://user:<value>@10.0.0.5/backup.sql`; (2) run `kit --no-private-terms scan '<that URL>'`, a URL typed where a path goes. v1.0.0: the path is searched as typed; the standard output says `https://user:[url_credentials]<at>10.0.0.5/backup.sql: in the path: url_credentials` and its review line; exit 1. HEAD: `plain()` gives `https:/user:<value>@10.0.0.5/backup.sql`, no rule finds anything (the address rule wants a top-level name), and the standard output says `https:/user:<value>@10.0.0.5/backup.sql: review: not there; name a file that is there`, the password whole; exit 3. (3) With a file at that path (`mkdir -p 'https:/user:<value>@10.0.0.5'`, one clean line in `backup.sql` inside it), the same command: v1.0.0 exit 1; HEAD `kit: clean: 1 file`, exit 0. So: a value printed that v1.0.0 hides; a block of v1.0.0 that passes with no exception written (promise 3); and 'what every rule searches', which the expectation's 'What stays' says does not change, changed, in the scan mode alone (Git's own paths never hold `//`). The same root changes what is shown for every `kit scan ./x` with a finding: `x:1: cpf` where v1.0.0 says `./x:1: cpf`; no row names it and no case reads it, since C1's four cases all end clean. Root: C1 needs the plain form only where an exception is compared, never in what is searched and shown. The mend is three lines, and `src/` is the owner's: `relative()` gives the typed path again (the edit below); `exceptions.excepted` compares `(plain(path), kind, ...)`; `exceptions.lifts_review` compares `plain(e[\"path\"]) == plain(path)`; red first by the case above, and the mutant `typed-dot-kept` moves to the comparison.",
+   "new_text": "        return path",
+   "its_severity": "medium"
+  },
+  {
+   "id": "R-02",
+   "severity": "list",
+   "blocks": false,
+   "rung": "the path followed until it does not get through (by reading; through an installed hook it is to be validated, see the doubts)",
+   "file": "src/privacy_kit/cli.py",
+   "text_excerpt": "        raise Stop(f\"{install.NOWHERE}: the {mode} mode reads the index\") from None",
+   "source": "src/privacy_kit/install.py, line 30",
+   "source_excerpt": "NOWHERE = \"kit: Git gives no working tree here; git status says why\"",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/install.py",
+    "line": 30,
+    "excerpt": "NOWHERE = \"kit: Git gives no working tree here; git status says why\""
+   },
+   "problem": "The line is false where the cause is the kit's own reading environment, which keeps an allowlist and leaves out a configuration given by Git's variables (src/privacy_kit/gitindex.py, line 67: `kept = SYSTEM + LOCATE + (COMMIT if commit else ())`; neither GIT_CONFIG_COUNT with its keys and values nor GIT_CONFIG_PARAMETERS is in it). State, step by step, C5b's own (tests/test_p13b_doors.py, line 130): (1) a repository in a folder that Git takes for another owner's; (2) trusted by the environment alone: GIT_CONFIG_COUNT=1, GIT_CONFIG_KEY_0=safe.directory, GIT_CONFIG_VALUE_0=*; (3) `kit install`: exit 0; `kit status`: `kit: the 3 hooks are active`, exit 0 (C5b's After); (4) `kit --no-private-terms commit` there (or `repository`, or the push's hook): `repository()` asks `gitindex.toplevel()` in the allowlisted environment, Git refuses the folder, and the kit says `kit: Git gives no working tree here; git status says why: the commit mode reads the index`, exit 4; (5) `git status` in that same shell: exit 0, and nothing of it. The same with a `git -c safe.directory=...`. The refusal is v1.0.0's own (exit 4, 'not a Git repository'), so it is no new refusal; the new line is what sends the wrong way, in the state that the amendment itself mended for `kit install` and `kit status` only: C5's 'true of each' does not hold there, and a commit that is always refused with a line that leads nowhere is how `--no-verify` is learned. C5b's test reads `install` and `status`, never a commit. The mend below asks once more in the environment as it is, only to tell the two causes apart, and says the second by its name; it changes `src/` and a message, so it is the owner's.",
+   "new_text": "        try:\n            gitindex.toplevel(inherit=True)\n        except gitindex.NotARepository:\n            raise Stop(f\"{install.NOWHERE}: the {mode} mode reads the index\") from None\n        raise Stop(f\"kit: Git gives a working tree here only by its own variables in the environment (a git -c, or GIT_CONFIG_COUNT), which the kit's reading leaves out; write that setting in a configuration file, then run again: the {mode} mode reads the index\") from None",
+   "its_severity": "medium"
+  },
+  {
+   "id": "R-03",
+   "severity": "list",
+   "blocks": false,
+   "rung": "the path followed until it does not get through (by reading)",
+   "file": "src/privacy_kit/terms.py",
+   "text_excerpt": "        found = None if data is None else parse(data)",
+   "source": "src/privacy_kit/terms.py, line 31",
+   "source_excerpt": "        return Path(pwd.getpwuid(os.getuid()).pw_dir)",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/terms.py",
+    "line": 31,
+    "excerpt": "        return Path(pwd.getpwuid(os.getuid()).pw_dir)"
+   },
+   "problem": "The other side of D10, which no row names. With HOME set and empty, v1.0.0's `Path.home()` is `/` (Python's `expanduser` gives the root for an empty HOME), so v1.0.0 reads `/.config/privacy-kit/private-terms.txt`, which is also where a shell's `~/.config/privacy-kit` leads with that HOME, so where a person who followed the README there wrote the list. State, step by step: (1) HOME='' in the environment; (2) the account is known and its own home holds no list; (3) a list at `/.config/privacy-kit/private-terms.txt` with one term; (4) a file with that term; (5) `kit scan a.txt`. v1.0.0: `a.txt:1: private_term`, exit 1. HEAD: `home()` gives the account's folder, `lists.found` answers None, the standard error says `kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt`, the standard output `kit: clean: 1 file`, exit 0; and that `~` is the very place where the person's shell shows the list. The same in D10b's state (an account that the system does not know: `home()` is the null device, and v1.0.0's place is never looked at). It is against promise (3), 'nothing that v1.0.0 blocks passes', and it is the decision's own consequence (174, D10), so it does not block here: it is the owner's. The cheapest mend that keeps both: when HOME is empty or relative and the account's home gives no list, look where v1.0.0 looked (the two lines below, before this one); the other choice is a review that names both places.",
+   "new_text": "        if data is None and flag_path is None and not os.path.isabs(os.environ.get(\"HOME\", \"/\")):\n            data = lists.found(Path.home() / \".config\" / \"privacy-kit\" / \"private-terms.txt\")  # where v1.0.0, and a shell's ~, look with such a HOME\n        found = None if data is None else parse(data)",
+   "its_severity": "medium"
+  },
+  {
+   "id": "R-04",
+   "severity": "list",
+   "blocks": false,
+   "rung": "the line pointed at (to be validated by a mutant's run)",
+   "file": "tests/test_p13b_said.py",
+   "text_excerpt": "def test_a_step_back_after_a_link_is_never_folded(here, capsys, tmp_path):  # C1c: link/../b.md is the neighbour of where the link leads",
+   "source": "src/privacy_kit/exceptions.py, line 74",
+   "source_excerpt": "    wanted = {e[\"sha256\"] for e in exceptions if plain(e[\"path\"]) == path and e[\"type\"] == \"review\"}",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/exceptions.py",
+    "line": 74,
+    "excerpt": "    wanted = {e[\"sha256\"] for e in exceptions if plain(e[\"path\"]) == path and e[\"type\"] == \"review\"}"
+   },
+   "problem": "C1's rule, 'a file is one, however it is written, for its exception too', lives in two places: `index()`, for an excerpt's exception, and `lifts_review()`, for a whole file's. C1's cases (tests/test_p13b_said.py, lines 119 to 123) use an exception of the type `cpf` alone; no case of the three new files, nor of tests/test_exceptions.py, writes or types a whole-file exception with `./`. So `plain()` taken out of `lifts_review` leaves the suite green, by reading: a new rule with no case and no mutant (AGENTS.md, 3.4). Outside the tables, so it goes to the list. The case below is clean today in its two forms and kills that mutant by the second; if R-01's mend is taken, it holds the typed side too.",
+   "new_text": "@pytest.mark.parametrize(\"typed, written\", [(\"./logo.png\", \"logo.png\"), (\"logo.png\", \"./logo.png\")], ids=[\"typed with ./\", \"written with ./\"])\ndef test_a_whole_file_exception_is_of_one_file_however_it_is_written(here, capsys, typed, written):  # C1, for the exception of a whole file\n    write_plain(here, {\"logo.png\": IMAGE, **exceptions((written, \"review\", sha(IMAGE), \"a test\"))})\n    assert run(capsys, NO_TERMS, \"scan\", typed) == (0, [\"kit: clean: 1 file\"], [])\n\n\ndef test_a_step_back_after_a_link_is_never_folded(here, capsys, tmp_path):  # C1c: link/../b.md is the neighbour of where the link leads",
+   "its_severity": "low"
+  },
+  {
+   "id": "R-05",
+   "severity": "list",
+   "blocks": false,
+   "rung": "the path followed until it does not get through (by reading, on Python's documented `print`; to be validated by a run)",
+   "file": "src/privacy_kit/cli.py",
+   "text_excerpt": "    sys.excepthook = privacy_kit.interrupted",
+   "source": "src/privacy_kit/cli.py, line 233",
+   "source_excerpt": "        print(TAKEN.format(shown, said or way), file=sys.stderr)",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/cli.py",
+    "line": 233,
+    "excerpt": "        print(TAKEN.format(shown, said or way), file=sys.stderr)"
+   },
+   "problem": "One more of the amendment's family (C2d, C2e), on the other descriptor. With the standard error closed at the start, as in `kit scan logo.png 2>&-`, Python sets `sys.stderr` to None, and `print(..., file=None)` writes to the standard output. State: (1) an image `logo.png` in an empty folder; (2) `kit --no-private-terms scan logo.png 2>&-`. v1.0.0: the standard output is the off line, the review line and the summary, the summary last. HEAD: the same, and after the summary `kit: logo.png: its whole-file exception's sha256: ...`; in the push and whole-repository modes, the line of a long reading comes out on the standard output before everything, and the push's note after. The exit does not change, and the family is older (the off line already went there), so it does not block: a line on the standard output, after the summary, that no row names; whoever reads the last line for the summary, as tests/files_run.py does, reads another. The two lines below give every line meant for the standard error nowhere to go when there is none; it is `src/`, so the owner's.",
+   "new_text": "    sys.excepthook = privacy_kit.interrupted\n    if sys.stderr is None:  # closed, as by 2>&-: print(file=None) would write to the standard output\n        sys.stderr = open(os.devnull, \"w\")",
+   "its_severity": "low"
+  },
+  {
+   "id": "R-06",
+   "severity": "list",
+   "blocks": false,
+   "rung": "the line pointed at",
+   "file": "src/privacy_kit/cli.py",
+   "text_excerpt": "            said = digest(entry.read()) if left >= 0 else None",
+   "source": "src/privacy_kit/cli.py, line 229",
+   "source_excerpt": "            said = digest(entry.read()) if left >= 0 else None",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/cli.py",
+    "line": 229,
+    "excerpt": "            said = digest(entry.read()) if left >= 0 else None"
+   },
+   "problem": "`left` is spent by the files over 1 MiB alone (line 227: 'the others were read already'), but once it is below zero every later file gets the command and not its sha256, the small ones too, whose bytes cost nothing more (in the index and in the history they are in memory). State: a push whose first file in review is over 256 MiB, or whose big files pass 256 MiB together, and N small images after it: N lines of `git cat-file blob <id> | shasum -a 256` to run by hand, where the docstring promises the command only 'past BYTES read for this alone'. C2c's case holds two big files and no small one after them. Wording and a better order: the list.",
+   "new_text": "            said = digest(entry.read()) if left >= 0 or entry.size <= SIZE_LIMIT else None",
+   "its_severity": "low"
+  },
+  {
+   "id": "R-07",
+   "severity": "list",
+   "blocks": false,
+   "rung": "the line pointed at",
+   "file": "src/privacy_kit/findings.py",
+   "text_excerpt": "    while end < len(path) and (marks(path[end]) or hit.type == \"home_path\" and (path[end].isalnum() or path[end] in \"_.@+-\")):",
+   "source": "src/privacy_kit/findings.py, line 73",
+   "source_excerpt": "    while end < len(path) and (marks(path[end]) or hit.type == \"home_path\" and (path[end].isalnum() or path[end] in \"_.@+-\")):",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/findings.py",
+    "line": 73,
+    "excerpt": "    while end < len(path) and (marks(path[end]) or hit.type == \"home_path\" and (path[end].isalnum() or path[end] in \"_.@+-\")):"
+   },
+   "problem": "B says that a bracket 'takes in the letters outside ASCII beside an address'; `whole` does it at the address's start alone (line 71). At its end only the combining marks are taken, so a domain that goes on in a letter outside ASCII keeps its tail in clear: for a path `cv/ana<at>correio.empresa.são.br.txt` the rule's hit ends at `empresa` (its domain is ASCII), and what is shown is `cv/[email].são.br.txt`, as in v1.0.0. No regression, and outside B2's rows (they are all of the start), so the list; the name of B2's test, 'leaves no letter of the value beside it', says more than its four forms prove. A local part with a sign outside `._%+-`, an apostrophe, keeps its start in clear the same way. The edit widens the end for an address as for a home folder's name, in what is shown alone; B4's excerpt does not change.",
+   "new_text": "    while end < len(path) and (marks(path[end]) or hit.type in (\"home_path\", \"email\") and (path[end].isalnum() or path[end] in \"_.@+-\")):",
+   "its_severity": "low"
+  },
+  {
+   "id": "R-08",
+   "severity": "list",
+   "blocks": false,
+   "rung": "the line pointed at; to be validated: only `files_of` was read (tools/corpus.py, lines 238 to 256), not what calls it",
+   "file": "tools/corpus.py",
+   "text_excerpt": "            why = \"binary\" if text is None or unread(data, text) else None  # a PDF and a pointer, in review too (P13b)",
+   "source": "tools/corpus.py, line 255",
+   "source_excerpt": "            why = \"binary\" if text is None or unread(data, text) else None  # a PDF and a pointer, in review too (P13b)",
+   "citation": {
+    "type": "repository",
+    "file": "tools/corpus.py",
+    "line": 255,
+    "excerpt": "            why = \"binary\" if text is None or unread(data, text) else None  # a PDF and a pointer, in review too (P13b)"
+   },
+   "problem": "A8's test is named 'the corpus counts as the kit does', and its row asks only that a PDF be counted in review, which it is. But the tool gives a PDF and a pointer no text at all (the next line yields `None if why else text`) and the cause 'binary', while the kit searches their text and says what it finds besides the review (A2): a PDF of the corpus with an address in clear is an alarm for the kit and none for the measure. The row is kept; what the name says is not. To be validated in what calls `files_of`, which I did not read; the edit below is only the first half (the cause by its name), and the line after it would have to give the text when the cause is 'pdf' or 'pointer'. The list.",
+   "new_text": "            why = \"binary\" if text is None else unread(data, text)  # a PDF and a pointer, in review too (P13b), each by its cause",
+   "its_severity": "low"
+  }
+ ],
+ "after_the_report": "The report changes none of the eight findings, and none of them is in it. Three of its sentences do not hold beside them: (1) docs/method/P13b/report.md, line 58, 'By this step, nothing else.', of what passes now and stopped before: R-01 (a typed path with a doubled slash whose own finding is gone, with no exception) and R-03 (an empty HOME with the list at v1.0.0's place) are two more; (2) line 61, 'one line that sends to `git status`, whenever Git gives no working tree': not in R-02's state, where `git status` says nothing; (3) line 57, what stops now: its list of the terms list's causes is '(D5b, D6, D8, D11)' and leaves D3 out, a folder that may not be read, from Python 3.14 on, which the expectation's own list names (docs/method/expectations/P13b.md, line 16: 'D3, D5b, D6, D7, D11'). Its section 'What it does not see' names C2e's other half, the account with no HOME at all and the sha256 read again; I had seen the three by the code and hold none of them as a finding. The report says the mutants and the suite ran; I ran neither.",
+ "doubts": [
+  "To be validated at its source, with no network here and no copy of it in this repository: Git LFS's own reader, as I remember it, takes for an oid any 64 letters and digits, with no anchor at their end, and the same for an extension's value; `POINTER` asks for 64 lowercase hexadecimal digits and nothing after (src/privacy_kit/engine.py, lines 33 to 35). If so, a pointer whose oid holds a capital, or more after its 64 signs, is one for Git LFS and a text for the kit, and the 200,000 drawn texts would not show it unless their pieces draw such an oid. The other way, the rule takes a little more than that reader (a negative size, two extensions of one priority): the safe side.",
+  "R-02 through an installed hook, and not only by `kit commit` typed: it holds unless Git gives the hook a GIT_DIR, which the allowlist keeps and which, as far as I know, spares Git its question about the folder's owner. To be validated by a real `git commit` in C5b's state.",
+  "R-01's other face, if its mend is not taken: `kit scan ./x` shows `x:1: ...` where v1.0.0 shows `./x:1: ...`; the release's note says the exception's side of C1 and not this one, and no case reads a line of a file typed with `./`.",
+  "tests/test_p13b_unread.py, line 137 (A7): the second half asserts exit 3 and one line that names the file, not that line's text, where the row says 'review: a PDF' and 'review: a Git LFS pointer'. It would still fail with the rule gone; said for the list.",
+  "src/privacy_kit/__init__.py, line 12: 'kit: interrupted; nothing passed' is also what a Ctrl-C says in `kit install`, where one or two hooks may be written already and the next `kit install` refuses them as there; the line says nothing of that.",
+  "`hidden` counts no review when a field's search does not end: `kit repository` can print '[not searched]' and end clean when the index's exceptions list is not the one of any commit read. Nothing of the value is printed, and the staged list is read at its commit; said so that the row B1b's 'review: its search failed' is known to come from the file's own search, not from the field's.",
+  "On a disk that folds case (this machine's), `inside` compares the worktrees with the kit's folder letter by letter, and `hookspath` by `realpath`, which does not fold: a kit inside a nested repository reached by a path written in another case would be accepted, and a `core.hooksPath` to the repository's own folder written in another case is said 'other', 0 of 3 active, the safe side. The first is v1.0.0's own limit; neither was followed further.",
+  "`kit status` under a relative `core.hooksPath` that reaches the common hooks folder from every worktree (as `../main/.git/hooks` between sibling worktrees) says 'a linked worktree does not find the hooks there' and 0 of 3 active, though Git finds them: the safe side, and very rare.",
+  "What I could not check by reading alone, since each leans on Git's own behaviour: that `git diff --cached --raw` gives one U line a path in conflict, with zeros in its second mode and id (D9's parse); that `git ls-files --unmerged -- <path>` fails nowhere that `rev-parse` answers; and that Python's finalization still runs the `atexit` calls after an unhandled KeyboardInterrupt (the temporary folder). The tests' cases D7, D9 and D4 cover the first two and the exit, by the report's word that they pass."
+ ]
+}

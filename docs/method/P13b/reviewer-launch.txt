@@ -20,3 +20,9 @@ the ceiling: 75 minutes or 22 dollars, the owner's; the stop: either of them, a 
 ## The model and the effort, passed explicitly at the launch: Claude Fable 5.2 (claude-fable-5-2), effort max, by decision 61's note and the owner's word: Claude Opus 5.6 wrote the code, and another model sees what that one does not
 
 ## The brief: docs/method/briefs/p13b-reviewer.md, sha256 d968f3da12aca466d66527fb21a0b6b8fb7b2df32c6a67a6fcef3fae9af2e44a, 7,834 bytes
+
+# Its stop, while it ran, and its return
+the brief handed whole, word for word, in its first message, checked by a script; every 15 seconds, its transcript read by the watcher: no call outside its brief
+what else reached it: the owner's message that gave the word for the launch, which the session's program hands to each agent launched in its turn; it names D3, which the release's note left out, and says that another reader runs. The brief says that no message beside it is part of it.
+the agent finished, under the stop: the context's peak 358,487 tokens, 39 calls, model claude-fable-5-2; 32 minutes; 13.95 dollars, against 15 to 18 expected
+its return: findings 8 (blocking 1; medium 3, low 5), doubts 9; each excerpt once in its file, each citation on its line, by a script; its findings printed at its call 33, the report first opened at its call 34

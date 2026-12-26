@@ -1,0 +1,367 @@
+{
+ "checked": [
+  "Item 1: the 56 rows and the amendment's 8, each against its case in the three test files and against sections 10 and 21. Every row has a case, and every Before and After is what the output gives. Three cases assert less than their row (C-12 to C-14). The older tests: the diff gives the report's 14 functions, and the two that are out.",
+  "Item 2: each entry that the step adds to tools/mutants.json, its edit read against its case's assertion, and the rows with no red, each against its mutant: one at fault (C-11). Of the moved entries, only the new text. Section 39 gives where each dies, never the reason, so the reason was read in the entries and in the code.",
+  "Item 3: docs/not-caught.md whole; each new or changed line against sections 8, 9, 29, 30, 31, 32 and 33, and against v1.0.0's own terms.py, findings.py and personal.py by git show. The lines on Windows, the submodule, the PDF, the pointer, the encoded texts, the subfolder, Git LFS's pre-push and the terms written another way hold. C-01 to C-03 do not. The CI's matrix has Ubuntu and macOS, and v1.0.0 uses neither pwd nor pthread_sigmask.",
+  "Item 4: each sentence that the report's list for P14 quotes was found in its page as quoted (one drops a link's markup). usage.md, false-alarms.md and the README were read whole for others: one is missing (C-05).",
+  "Item 5: each line of 'For the release's note' against the rows and the code: C-06 and C-07.",
+  "Item 6: PLAN.md's notes and its rows of P13b and P13c, decisions 185 to 187 and the dated notes, STATUS, the start page and the glossary; the report's table against sections 12 to 19, 25 to 28 and 34 to 44, and red.txt's titles and counts: C-04, C-08 to C-10 and C-15 to C-19.",
+  "Item 7: every added line of the diff and the nine commits' messages, by kind, counts only. Home paths: 0 (2 matches are the tests' own invented folders). The owner's names: 0. Addresses: 2, both in reserved domains. Tokens, private keys, CPF, CNPJ, phones: 0. A subject of the owner's private life: 4 lines, none about it. The account's own folder names: 3 lines, of a kind that earlier published outputs already hold. Ids of a session or an account: 0. Links to an account: 0. The commits carry GitHub's no-reply address. No leak found.",
+  "Read less closely: sections 11, 13 to 15, 22 to 24 and 34 to 38, by their result lines; the records-citations files and P10's readme-sentences files, only by the leak read. One pass, some 16 minutes by date. Nothing was run but reading commands; no fix proposed here was tested."
+ ],
+ "findings": [
+  {
+   "id": "C-01",
+   "severity": "medium",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "On `main`, each goes to review or stops the run, by its name",
+   "source": "docs/method/P13b/notes-outputs.txt, line 610 (and 282); src/privacy_kit/terms.py, lines 26 to 34 and 84 to 85",
+   "source_excerpt": "test_a_home_of_no_account_holds_no_list: before: clean, \"off: no list\"; the copy as approved: exit 4, \"unexpected error (KeyError)\"; after: clean, \"off: no list\"",
+   "problem": "\"Each\" takes in the empty `HOME`, which the same line lists. On `main` it neither goes to review nor stops by its name: `home()` takes the account's own home and its list is read. With no list there, the run ends clean, \"off: no list\"; with a term that the files hold, it is blocked by the term (row D10). The public sentence promises a stop that the code does not make.",
+   "new_text": "On `main`, an empty `HOME`, or a relative one, gives way to the account's own home, whose list is read, and each of the others goes to review or stops the run, by its name",
+   "blocks": true,
+   "rung": "the path followed until it does not get through (default_path, home, found, load)",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13b/notes-outputs.txt",
+    "line": 610,
+    "excerpt": "test_a_home_of_no_account_holds_no_list: before: clean, \"off: no list\"; the copy as approved: exit 4, \"unexpected error (KeyError)\"; after: clean, \"off: no list\""
+   }
+  },
+  {
+   "id": "C-02",
+   "severity": "medium",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "what is printed of a path beside an address that follows an accented letter, or after a term or a home folder's name written decomposed, as macOS writes it, a letter or two of the value; and an exception one of whose keys is given twice, of which the last holds, in silence. On `main`, the first two are hidden with the value, and the third is refused, exit 4 (decisions 174 and 185; [method/P13b/notes-outputs.txt](method/P13b/notes-outputs.txt), 32).",
+   "source": "docs/method/P13b/notes-outputs.txt, line 234 (and 235, 1110)",
+   "source_excerpt": "before: blocked by the home folder's path; shown as `bkp ([home_path]\\u0303o.silva/x).txt`",
+   "problem": "\"A letter or two of the value\" is less than what v1.0.0 leaves in sight. After a decomposed home folder's name, all the rest of the name stays (line 234). Before an address, everything up to its last accented letter stays: three letters of a four-letter name in the cited section itself (line 1110). And section 32, the one cited, holds neither the term nor the home folder's name: they are in section 10, on the pinned kit, whose bracket and home rule are v1.0.0's by git diff.",
+   "new_text": "what is printed of a path beside the value that a finding hides: an address's start, up to its last accented letter; and, in a name written decomposed, as macOS writes it, the accent that ends a term, or all that follows the first accent of a home folder's name; and an exception one of whose keys is given twice, of which the last holds, in silence. On `main`, the first two are hidden with the value, and the third is refused, exit 4 (decisions 174 and 185; [method/P13b/notes-outputs.txt](method/P13b/notes-outputs.txt), 10 and 32).",
+   "blocks": true,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13b/notes-outputs.txt",
+    "line": 234,
+    "excerpt": "before: blocked by the home folder's path; shown as `bkp ([home_path]\\u0303o.silva/x).txt`"
+   }
+  },
+  {
+   "id": "C-03",
+   "severity": "low",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "when the kit cannot read it and takes it for missing, so that the run ends clean: a link that leads nowhere in the place of the home folder, of `.config` or of the list's own folder; a file where one of the last two should stand; from Python 3.14 on, one of the three with no permission to read; a list in UTF-16 with no mark whose terms are in ASCII; and an empty `HOME`, whatever the account's own home holds.",
+   "source": "docs/method/P13b/notes-outputs.txt, line 283 (and 305, 306, 313, 1069)",
+   "source_excerpt": "test_a_home_that_names_no_folder_is_the_account_s[relative]: before: clean, \"off: no list\"; after: blocked by the term",
+   "problem": "The line leaves out two forms that the step knows to pass on the code of before, whose terms.py is v1.0.0's: a relative `HOME` (line 283) and the folder above the home, as a dead link (305 and 306) or, on 3.15, with no permission (313). And the UTF-16 list is not \"taken for missing\": v1.0.0 reads it as terms that match nothing, and the run does not even say \"off: no list\" (line 1069).",
+   "new_text": "when the kit cannot read it and takes it for missing, so that the run ends clean: a link that leads nowhere in the place of the home folder, of a folder above it, of `.config` or of the list's own folder; a file where `.config` or the list's own folder should stand; from Python 3.14 on, any of those folders with no permission to read; and an empty `HOME`, or a relative one, whatever the account's own home holds. So too a list in UTF-16 with no mark whose terms are in ASCII, which it reads as terms that match nothing, and says nothing of it.",
+   "blocks": true,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13b/notes-outputs.txt",
+    "line": 283,
+    "excerpt": "test_a_home_that_names_no_folder_is_the_account_s[relative]: before: clean, \"off: no list\"; after: blocked by the term"
+   }
+  },
+  {
+   "id": "C-04",
+   "severity": "medium",
+   "file": "docs/method/P13b/report.md",
+   "text_excerpt": "every one as written, on the code that lands, which is the copy they were read from, byte by byte outside `docs/`; the same on Python 3.13 with Git 2.54.0 and on 3.15.3 with Git 2.56.1 (10 and 21)",
+   "source": "docs/method/P13b/notes-outputs.txt, line 1388 (and 257, 477 to 479, 1043, 1047)",
+   "source_excerpt": "F, what nobody uses: 127 lines; src 5, tests 107, mutants 6, tools 9",
+   "problem": "Sections 10 and 21 were read from two copies, and neither is the code that lands. The 56 rows come from the copy as approved, which the amendment then changed (src 288 lines in section 12, 302 in 28 and 40), and where A8's case stood in tests/test_p13b_said.py (line 257), not in tests/test_p13b_unread.py. The mended copy has 2 lines of mutants under F (line 1043), and the code that lands 6 (line 1388), by the two entries of the expectation's last note; tools/mutants.json is outside docs/. No section compares the trees.",
+   "new_text": "every one as written: the 56 on the copy as it was approved (10) and the 8 on the mended one (21), each the same on Python 3.13 with Git 2.54.0 and on 3.15.3 with Git 2.56.1; and, on the code that lands, by each commit's suite (34 to 38)",
+   "blocks": true,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13b/notes-outputs.txt",
+    "line": 1388,
+    "excerpt": "F, what nobody uses: 127 lines; src 5, tests 107, mutants 6, tools 9"
+   }
+  },
+  {
+   "id": "C-05",
+   "severity": "medium",
+   "file": "docs/method/P13b/report.md",
+   "text_excerpt": "- **[usage.md](../../usage.md), \"Beside a hook you already have\":**",
+   "source": "src/privacy_kit/cli.py, line 213 (and 212); docs/usage.md, line 48",
+   "source_excerpt": "# a whole-file exception lifts the review, and never a finding",
+   "problem": "The list for P14, which STATUS.md calls \"listed one by one\", leaves out a sentence of usage.md that P13b makes false on `main`: \"but a file let through whole passes unread, its terms too\" (line 48). A PDF and a Git LFS pointer are searched first, and their exception lifts the review alone (row A3), so a private term in one stops the run all the same. The list already says it of the same sentence in false-alarms.md.",
+   "new_text": "- **[usage.md](../../usage.md), \"The private terms list\":** \"but a file let through whole passes unread, its terms too\": a PDF and a Git LFS pointer are searched first, and their exception lifts no finding, so a term in one stops all the same.\n- **[usage.md](../../usage.md), \"Beside a hook you already have\":**",
+   "blocks": true,
+   "rung": "the path followed until it does not get through (content_of, lifted, check)",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/cli.py",
+    "line": 213,
+    "excerpt": "# a whole-file exception lifts the review, and never a finding"
+   }
+  },
+  {
+   "id": "C-06",
+   "severity": "medium",
+   "file": "docs/method/P13b/report.md",
+   "text_excerpt": "a PDF, and a Git LFS pointer, each in review with its cause: whoever keeps one on purpose adds a whole-file exception, one a version, whose sha256 the kit says (A1, A5, A5b, C2). A terms list, or the configuration that requires it, that could not be read: a link that leads nowhere at any step of its path, a file where a folder should stand, UTF-16 with no mark (D5b, D6, D8, D11). One of the kit's own files in conflict in the index (D7), and any other file in conflict, in `kit commit` typed by hand (D9). An empty `HOME`, when the account's own home holds a list with a term that the files have (D10).",
+   "source": "docs/method/expectations/P13b.md, line 104 (and 44, 90, 101)",
+   "source_excerpt": "| D10 | E | `HOME` empty, and relative: the account's own home holds the list | clean, \"off: no list\" | blocked by the term |",
+   "problem": "Four points of the rows against \"What stops now, and passed before\". A relative `HOME` (D10) is not there. Nor is an exceptions list that is a dead link, in `kit scan` (D8, line 101: clean before, exit 4 now). Nor is a folder of the list's path with no permission, clean from Python 3.14 on (D3, line 90; see the first doubt on where this one came from). And \"a PDF ... passed before\" is false of one with a NUL byte, which stopped already as a binary (A4, line 44).",
+   "new_text": "a PDF with no NUL byte (one with a NUL stopped already, as a binary), and a Git LFS pointer, each in review with its cause: whoever keeps one on purpose adds a whole-file exception, one a version, whose sha256 the kit says (A1, A5, A5b, C2). A terms list, or the configuration that requires it, that could not be read: a link that leads nowhere at any step of its path, a file where a folder should stand, UTF-16 with no mark, and, from Python 3.14 on, a folder of the list's path with no permission (D3, D5b, D6, D8, D11); and, in `kit scan`, an exceptions list that is such a link (D8). One of the kit's own files in conflict in the index (D7), and any other file in conflict, in `kit commit` typed by hand (D9). An empty `HOME`, or a relative one, when the account's own home holds a list with a term that the files have (D10).",
+   "blocks": true,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P13b.md",
+    "line": 104,
+    "excerpt": "| D10 | E | `HOME` empty, and relative: the account's own home holds the list | clean, \"off: no list\" | blocked by the term |"
+   }
+  },
+  {
+   "id": "C-07",
+   "severity": "medium",
+   "file": "docs/method/P13b/report.md",
+   "text_excerpt": "how much a reading of more than 1,000 files holds, before it starts; one line at a Ctrl-C; and `kit repository` hides in an exception's fields what a finding hides (B1, C2, C5 to C11, D4).",
+   "source": "docs/method/expectations/P13b.md, line 74 (and 24, 58 to 61, 81, 114)",
+   "source_excerpt": "refused: it names the repository's own folder; then active, exit 0",
+   "problem": "Rows that change what a user of v1.0.0 sees, and that no line of the note holds: C3 and C4 (`kit status` goes from 0 of 3, exit 1, to active, exit 0, under the repository's own `core.hooksPath`; the line above says \"By this step, nothing else\" passes now), B2 (the path's bracket), B3 (exit 4 becomes the finding) and E1. And two lines promise more than the code: the line before a long reading is printed only by the push and `kit repository` (`history`, in cli.py), never by `kit commit` or `kit scan`; and the `kit` command interrupted as it loads still shows a traceback (the expectation, line 24).",
+   "new_text": "how much a reading of more than 1,000 files holds, before it starts, in a push and in `kit repository`; one line at a Ctrl-C, but for the `kit` command typed by hand, in the instant that it loads; `kit repository` hides in an exception's fields what a finding hides, and a path as shown hides the letters that v1.0.0 left beside the bracket; a sign that the terminal's encoding lacks comes out escaped, and a folder of the list's path, or the hooks folder, that may not be read is said by its name, where v1.0.0 ended in an unexpected error; `kit --help` names the shapes; and, under a `core.hooksPath` that names the repository's own hooks folder, `kit status` says the hooks active, exit 0, where it said 0 of 3, exit 1, while `kit install` goes on refusing it, with its own reason (B1 to B3, C2 to C11, D2, D4, E1).",
+   "blocks": true,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P13b.md",
+    "line": 74,
+    "excerpt": "refused: it names the repository's own folder; then active, exit 0"
+   }
+  },
+  {
+   "id": "C-08",
+   "severity": "low",
+   "file": "docs/method/P13b/report.md",
+   "text_excerpt": "the cause that Git gives",
+   "source": "docs/PLAN.md, line 173",
+   "source_excerpt": "Where Git gives no working tree, whatever the reason, the kit says that `git status` tells it, and guesses none.",
+   "problem": "The result's bold line says that the kit says \"the cause that Git gives\". It never does: it says that Git gives no working tree here and sends to `git status` (row C5; NOWHERE, in src/privacy_kit/install.py), as the plan's own note has it.",
+   "new_text": "`git status` for Git's own cause",
+   "blocks": true,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/PLAN.md",
+    "line": 173,
+    "excerpt": "Where Git gives no working tree, whatever the reason, the kit says that `git status` tells it, and guesses none."
+   }
+  },
+  {
+   "id": "C-09",
+   "severity": "medium",
+   "file": "docs/method/P13b/report.md",
+   "text_excerpt": "none passes with the kit's functions returning None, 2,646 judged on the last; each test with no red has its mutant; no generic `except`",
+   "source": "docs/method/P13b/notes-outputs.txt, line 506",
+   "source_excerpt": "functions rewritten: 502; tests run: 2631; tests still passing: 0",
+   "problem": "The report says that each number cites its section, and this row cites none, because none holds it. The one None-check in the outputs is the approved copy's, over 2,631 tests; no section holds the landed code's, nor `tools/no_red.py`'s, nor `tools/broad_except.py`'s. The same goes for the row of the older tests (`tools/check_tests.py` after each commit) and for \"clean each time\", of which section 41 holds the last run alone. Better than the text below: bring those outputs and cite them.",
+   "new_text": "none passes with the kit's functions returning None; each test with no red has its mutant; no generic `except`: by the session's own runs, whose outputs this record does not hold; the acceptance runs the first two again, and its section cites them",
+   "blocks": true,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13b/notes-outputs.txt",
+    "line": 506,
+    "excerpt": "functions rewritten: 502; tests run: 2631; tests still passing: 0"
+   }
+  },
+  {
+   "id": "C-10",
+   "severity": "low",
+   "file": "docs/method/P13b/report.md",
+   "text_excerpt": "none that Git LFS's own reader takes passes (26)",
+   "source": "docs/method/expectations/P13b.md, line 191; docs/method/P13b/notes-outputs.txt, line 975",
+   "source_excerpt": "It was written again in Python, function by function, and held beside the rule",
+   "problem": "What judged the 200,000 texts is a rewrite of that reader in Python, by the same session; the expectation adds \"No program of Git LFS ran\". The result's line reads as if Git LFS's own reader had judged them; the report says otherwise only in its later table.",
+   "new_text": "none that Git LFS's own reader, written again in Python, takes passes (26)",
+   "blocks": true,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P13b.md",
+    "line": 191,
+    "excerpt": "It was written again in Python, function by function, and held beside the rule"
+   }
+  },
+  {
+   "id": "C-11",
+   "severity": "medium",
+   "file": "tools/mutants.json",
+   "text_excerpt": "\"new\": \"\", \"declared\": [\"Stop at cli.list_on_disk\"]}",
+   "source": "src/privacy_kit/cli.py, line 306 (the terms come after it, at 314)",
+   "source_excerpt": "listed, configuration = list_on_disk(), list_on_disk(CONFIGURATION)",
+   "problem": "`nothing-is-ever-missing` is the mutant of D5 (no terms list: no folder of its own, no `.config`, no home), a row with no red. In its case, `kit scan` reads the folder's own exceptions list first; with the mutant, that missing file stops the run, exit 4, as the entry itself declares, and the terms list is never asked for. So D5's first three forms have no mutant in this step that proves them; `home-that-is-no-folder-refused` proves the fourth alone. The edit below takes only the terms list, when missing, for unreadable, so the case should fall at its own answer. To be run by the instrument.",
+   "new_text": "\"new\": \"        if absent(path, error) and not str(path).endswith(\\\"private-terms.txt\\\"):\\n            return None\\n\"}",
+   "blocks": true,
+   "rung": "the path followed until it does not get through (files, list_on_disk, found, Stop)",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/cli.py",
+    "line": 306,
+    "excerpt": "listed, configuration = list_on_disk(), list_on_disk(CONFIGURATION)"
+   }
+  },
+  {
+   "id": "C-12",
+   "severity": "low",
+   "file": "tests/test_p13b_said.py",
+   "text_excerpt": "    made(here, exceptions((\"KITRAISE.txt\", \"KITRAISE\", digest, \"KITRAISE, a reason\")))\n    out = run(capsys, NO_TERMS, \"repository\", detectors=(raises,))[1]\n    assert [line for line in out if line.startswith(\"kit: exception:\")] == [f\"kit: exception: [not searched]: [not searched]: {digest}: [not searched]\"]",
+   "source": "docs/method/expectations/P13b.md, line 57",
+   "source_excerpt": "| B1b | N | the same, each field's search failing | review: its search failed; its fields printed whole | review: its search failed; \"[not searched]\", the three |",
+   "problem": "The row says that the run goes to review because its search failed; the case throws the exit away (`[1]`) and looks only at the exception's line, so it would pass with a run that ended clean. Of the same kind and smaller: C2b and C2c check the exit and the sha256's lines, not the review's cause. The edit was not run.",
+   "new_text": "    first = made(here, exceptions((\"KITRAISE.txt\", \"KITRAISE\", digest, \"KITRAISE, a reason\")))\n    code, out, _ = run(capsys, NO_TERMS, \"repository\", detectors=(raises,))\n    assert (code, out[0], [line for line in out if line.startswith(\"kit: exception:\")]) == (\n        3, f\"{first[:12]} .privacy-kit/exceptions.json: review: its search failed; {WAY}\", [f\"kit: exception: [not searched]: [not searched]: {digest}: [not searched]\"])",
+   "blocks": true,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P13b.md",
+    "line": 57,
+    "excerpt": "| B1b | N | the same, each field's search failing | review: its search failed; its fields printed whole | review: its search failed; \"[not searched]\", the three |"
+   }
+  },
+  {
+   "id": "C-13",
+   "severity": "low",
+   "file": "tests/test_p13b_said.py",
+   "text_excerpt": "    made(here, exceptions((f\"notes {cpf('B1')}.txt\", f\"ana{AT}fazenda-b1.com.br\", digest, f\"the client is {cpf('B1r')}, by ana{AT}fazenda-b1.com.br\")))\n    code, out, err = run(capsys, NO_TERMS, \"repository\")\n    assert (code, out[1:], err) == (1, [\"kit: exceptions: 1\",",
+   "source": "docs/method/expectations/P13b.md, line 56",
+   "source_excerpt": "blocked by the CPF and the e-mail; its fields hidden",
+   "problem": "The row says \"blocked by the CPF and the e-mail\"; the case drops the finding's own line (`out[1:]`), so neither type is looked at. The edit was not run.",
+   "new_text": "    first = made(here, exceptions((f\"notes {cpf('B1')}.txt\", f\"ana{AT}fazenda-b1.com.br\", digest, f\"the client is {cpf('B1r')}, by ana{AT}fazenda-b1.com.br\")))\n    code, out, err = run(capsys, NO_TERMS, \"repository\")\n    assert (code, out, err) == (1, [f\"{first[:12]} .privacy-kit/exceptions.json:1: cpf, email\", \"kit: exceptions: 1\",",
+   "blocks": true,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P13b.md",
+    "line": 56,
+    "excerpt": "blocked by the CPF and the e-mail; its fields hidden"
+   }
+  },
+  {
+   "id": "C-14",
+   "severity": "low",
+   "file": "tests/test_p13b_unread.py",
+   "text_excerpt": "    assert (lifted, {mode: (code, len(lines)) for mode, (code, lines) in again.items()}) == (the_four(0), dict.fromkeys(MODES, (3, 1)))",
+   "source": "docs/method/expectations/P13b.md, line 49",
+   "source_excerpt": "clean; then review: a PDF / clean; then review: a Git LFS pointer",
+   "problem": "The row names the cause of the second review; the case counts one line and does not read it, so any cause would pass. The edit was not run.",
+   "new_text": "    cause = A_POINTER if data.startswith(b\"version\") else A_PDF\n    assert (lifted, again) == (the_four(0), the_four(3, f\"f.dat: review: {cause}; {WAY}\"))",
+   "blocks": true,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P13b.md",
+    "line": 49,
+    "excerpt": "clean; then review: a PDF / clean; then review: a Git LFS pointer"
+   }
+  },
+  {
+   "id": "C-15",
+   "severity": "low",
+   "file": "docs/STATUS.md",
+   "text_excerpt": "P13b, the other doors, its expectation approved, its code to come",
+   "source": "docs/STATUS.md, line 26 (and 43)",
+   "source_excerpt": "Its code is in, five commits, each with its suite, 2,646 tests on the last",
+   "problem": "The page's heading still says that the code is to come; the same page says below that it is in, with its report, and that the close is next. The log of line 3 also stops at \"at P13b's expectation\", though the step's line, the next step and what waits for the owner speak of the report.",
+   "new_text": "P13b, what the kit does not read, prints and says, its code and its report in, its close to come",
+   "blocks": true,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/STATUS.md",
+    "line": 26,
+    "excerpt": "Its code is in, five commits, each with its suite, 2,646 tests on the last"
+   }
+  },
+  {
+   "id": "C-16",
+   "severity": "low",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "And a Ctrl-C ends the kit with one line and no traceback, in a hook as in the command, by the signal's own exit.",
+   "source": "docs/method/expectations/P13b.md, line 24; pyproject.toml, line 18",
+   "source_excerpt": "the traceback of the `kit` command typed by hand and interrupted in the instant that it loads (a hook's has none)",
+   "problem": "The installed `kit` command imports `privacy_kit.cli` before `main` sets the hook, so a Ctrl-C in that instant shows Python's traceback. The expectation says so under \"What stays out\"; the plan's note says the contrary, \"in a hook as in the command\". The report's result (line 7) says it without the exception too, and \"What it does not see\" does not name it.",
+   "new_text": "And a Ctrl-C ends the kit with one line and no traceback, in a hook as in the command, by the signal's own exit; but for the `kit` command typed by hand, in the instant that it loads, which still shows Python's traceback.",
+   "blocks": true,
+   "rung": "the path followed until it does not get through",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P13b.md",
+    "line": 24,
+    "excerpt": "the traceback of the `kit` command typed by hand and interrupted in the instant that it loads (a hook's has none)"
+   }
+  },
+  {
+   "id": "C-17",
+   "severity": "low",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "nothing the kit did not read comes out as clean, but a text that carries its content encoded, which the public list says (decision 185)",
+   "source": "docs/not-caught.md, line 53 (and 52)",
+   "source_excerpt": "Another binary with no NUL byte in it: the kit takes it for text too, and calls it clean when nothing is found there",
+   "problem": "The row's criterion leaves one exception, and the public list has two more of the same kind, both still true of `main`: a PDF whose mark does not come first, and another binary with no NUL byte. The plan promises more than the list and the code.",
+   "new_text": "nothing the kit did not read comes out as clean, but what the public list says: a text that carries its content encoded (decision 185), a PDF whose mark does not come first and another binary with no NUL byte",
+   "blocks": true,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/not-caught.md",
+    "line": 53,
+    "excerpt": "Another binary with no NUL byte in it: the kit takes it for text too, and calls it clean when nothing is found there"
+   }
+  },
+  {
+   "id": "C-18",
+   "severity": "low",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "The list is missing only when the system finds neither it nor a folder above it, and no link on the way leads nowhere;",
+   "source": "docs/usage.md, line 50; src/privacy_kit/lists.py, `absent`",
+   "source_excerpt": "With no list, each run says so and goes on.",
+   "problem": "Read as written, a list whose folder is there is not \"missing\", since the system finds a folder above it, and so would be unreadable and block. The code takes it for missing (any FileNotFoundError with no dead link on the way), and the run goes on. The expectation (line 9) and the docstring of `absent` have the same wording.",
+   "new_text": "The list is missing only when the system does not find it, or a folder above it, and no link on the way leads nowhere;",
+   "blocks": false,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/usage.md",
+    "line": 50,
+    "excerpt": "With no list, each run says so and goes on."
+   }
+  },
+  {
+   "id": "C-19",
+   "severity": "low",
+   "file": "docs/method/P13b/report.md",
+   "text_excerpt": "2,571, 2,597, 2,608, 2,646 and 2,646, all passed (34 to 38)",
+   "source": "docs/method/P13b/notes-outputs.txt, line 1133 (and 1134, 1143, 1144)",
+   "source_excerpt": "part 2, 298 functions: exit 1; 1 failed, 557 passed in 441.59s (0:07:21); expected 404 s of tests",
+   "problem": "On D's commit one test fell in its part, and passed when run once more, alone; the section's last line counts it as passed. The report says \"all passed\" and not that.",
+   "new_text": "2,571, 2,597, 2,608, 2,646 and 2,646, all passed; on D's, one of them, a linearity test of `tests/test_rules.py`, fell in its part and passed once more, alone (34 to 38)",
+   "blocks": false,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13b/notes-outputs.txt",
+    "line": 1133,
+    "excerpt": "part 2, 298 functions: exit 1; 1 failed, 557 passed in 441.59s (0:07:21); expected 404 s of tests"
+   }
+  }
+ ],
+ "doubts": [
+  "Independence. A text that reached me at the launch, beside the brief (words of the owner's to the orchestrator, copied in as context), names D3's absence from \"What stops now\", says that it is for the triage and not for the readers, and tells me that a blind reviewer runs beside me. I took it for no instruction. The rows show the same omission, but C-06's part on D3 is not an independent finding; its other three points come from the rows alone. Whoever launches the next readers may want to know that this context goes with them.",
+  "The report's line 9 says that v1.0.0 comes out clean \"on 3.15\" in 9 of 12. Section 8 gives v1.0.0 on 3.13 alone, its 9 being \"as Python 3.14 answers\"; section 10 gives 3.15.3 for the pinned kit. The two agree, and terms.py did not change between them, so the number holds by inference and not by one output.",
+  "The amendment and the report say that the exit stays 120 for an image in review whose reader has left. The only output with that image (section 22) gives \"exit 0\" for both kits, which looks like the pipe's own exit; 120 is recorded for the clean file alone (C2e). To be validated.",
+  "Section 26: the pointer's rule also takes 10,735 texts that the rewritten reader refuses (a negative size, one priority twice). They go to review, which blocks, so nothing passes; but no text outside the output says so, and decision 170's note defines a pointer as \"what Git LFS's own reader takes for one\".",
+  "To be validated: a term of one word with an accent inside a link, written with `%C3%A7`. The list names only the space in a link, and section 9's link forms use a term that has a space.",
+  "To be validated: what docs/not-caught.md, line 52, says of Firefox's reader (the mark looked for in the first 1,024 bytes). The section cited there, 31, holds the kit's answer alone; no output that I opened holds the page's text, and I had no network.",
+  "docs/not-caught.md, line 58, \"A file the exceptions list lifts whole, which passes unread\", is no longer so on `main` for a PDF or a pointer. It errs on the safe side, so it is not a finding. The opening of the last section, \"the code on `main` stops each\", does not fit the empty `HOME` (C-01) nor what is only hidden in print.",
+  "red.txt holds 134 FAILED lines, the report's number; the groups' counts add to one more, since section 3's two selections seem to share a test. STATUS says Claude Code \"unchanged\" where section 3 of the outputs says \"CHANGED\": its script compares with an older version, and P13a's opening already had this one. Neither is an error.",
+  "On my own calls: one long diff was over the harness's limit, and the harness saved it by itself in a file outside the repository; I did not open it, and read the same diff in parts. Besides the commands that the brief names I used date, git status, ls, wc, cat, cut, sort, uniq, sed in pipes and small shell functions around git diff and grep, all reading only. I also opened a few lines outside the listed files, where a claim rested on them: pyproject.toml, the CI's workflow, tools/readme.py, tests/canary.py, tests/repos.py, and the records of P12 and P13a."
+ ]
+}
