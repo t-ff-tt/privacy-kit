@@ -19,7 +19,8 @@ import tomllib
 from dataclasses import dataclass
 from typing import Callable
 
-from privacy_kit import __version__, engine, gitindex, identities, install, lists, rules, terms
+import privacy_kit
+from privacy_kit import engine, gitindex, identities, install, lists, rules, terms
 from privacy_kit.engine import SIZE_LIMIT, Engine, decode
 from privacy_kit.exceptions import FILE, Malformed, excepted, index, lifts_review, load
 from privacy_kit.findings import BLOCKED, CONFIG, REVIEW, Finding, Lines, content_findings, outcome, redact_path, show
@@ -27,9 +28,12 @@ from privacy_kit.findings import BLOCKED, CONFIG, REVIEW, Finding, Lines, conten
 RULES = rules.RULES  # the kit's detectors: the secrets, from P4
 
 WAY = "to let it pass, add a whole-file exception to .privacy-kit/exceptions.json"
+CAUSES = {"size": "over 1 MiB", "binary": "binary", "time": "its search passed {:g} s", "failed": "its search failed", "unreadable": "unreadable", "conflict": "in conflict"}
+WAYS = {"unreadable": "make it readable, or leave it out", "conflict": "resolve it and stage it"}  # no exception lifts these
 CONFIGURATION = ".privacy-kit/config.toml"
 GIT_FAILED = "kit: a Git command failed: git {}; check the repository and Git, then run again"
 GIT_MISSING = "kit: Git was not found: install it, or put it on the PATH"
+CONFLICT = "kit: {}: in conflict in the index, so there is no version of it to read; resolve it and stage it, then run again"
 MESSAGE_MISSING = "kit: the message file is missing: the commit-msg hook reads the file Git gives it"
 HINT = ("kit: trailer:{}: if that trailer's identity is yours, or the pair of a model you use, add it to "
         ".privacy-kit/identities, as Git records it")
@@ -65,6 +69,7 @@ class Entry:
     size: int | None
     read: Callable[[], bytes]
     content: bool = True
+    why: str = "unreadable"  # the cause, when it has no size
 
 
 def relative(path):
@@ -91,11 +96,8 @@ def list_on_disk(name=FILE):
     """A list of the current folder, read in the scan mode: its bytes, or None if it is missing; unreadable, the run stops
     with the line that names it (R-05; decision 69)."""
     try:
-        with open(name, "rb") as handle:
-            return handle.read()
-    except FileNotFoundError:
-        return None
-    except OSError:
+        return lists.found(name)
+    except lists.Unreadable:
         raise Stop(f"kit: {name}: unreadable") from None
 
 
@@ -147,23 +149,21 @@ def from_blob(root, loaded, oid):
 def in_index(root):
     """The staged entries, their contents read by blob id."""
     staged = gitindex.staged(root)
-    oids = [oid for _, mode, oid in staged if mode != gitindex.SUBMODULE]
+    oids = [oid for _, mode, oid in staged if mode != gitindex.SUBMODULE and not gitindex.zero(oid)]  # all zeros: in conflict, nothing to ask for
     size_of = dict(zip(oids, gitindex.sizes(root, oids)))
     loaded = gitindex.blobs(root, [oid for oid, size in size_of.items() if size is not None and size <= SIZE_LIMIT])
     return [Entry(path, size_of.get(oid), from_blob(root, loaded, oid),
-                  content=mode != gitindex.SUBMODULE) for path, mode, oid in staged]
+                  content=mode != gitindex.SUBMODULE, why="conflict" if gitindex.zero(oid) else "unreadable") for path, mode, oid in staged]
 
 
 def review_line(shown, why):
-    reason = {"size": "over 1 MiB", "binary": "binary", "time": f"its search passed {engine.TIMEOUT:g} s",
-              "failed": "its search failed", "unreadable": "unreadable"}[why]
-    return f"{shown}: review: {reason}; " + ("make it readable, or leave it out" if why == "unreadable" else WAY)
+    return f"{shown}: review: {CAUSES[why].format(engine.TIMEOUT)}; {WAYS.get(why, WAY)}"
 
 
 def content_of(entry, searcher):
     """The content's text and hits, or the cause of its review; a file in review is not searched."""
     if entry.size is None:
-        return None, None, "unreadable"
+        return None, None, entry.why
     if entry.size > SIZE_LIMIT:
         return None, None, "size"
     try:
@@ -198,7 +198,7 @@ def check(entry, searcher, exceptions, named, people=None):
     found = [Finding("path", shown, None, tuple(sorted({hit.type for hit in hits})))] if hits else []
     if entry.content:
         text, hits, why = content_of(entry, searcher)
-        if why and why != "unreadable" and lifts_review(exceptions, entry.path, entry.read):
+        if why and why not in WAYS and lifts_review(exceptions, entry.path, entry.read):
             text, hits, why = "", [], None  # a whole-file exception: the file passes unread
         if why:
             return [str(f) for f in found] + [review_line(shown, why)], len(found), 1
@@ -212,8 +212,9 @@ def plural(count, word):
 
 def main(argv=None, detectors=None):
     """The `kit` command. The tests pass detectors of their own, which never go into the kit."""
+    sys.excepthook = privacy_kit.interrupted
     parser = argparse.ArgumentParser(prog="kit", description="Blocks secrets and personal data before they reach a repository.")
-    parser.add_argument("--version", action="version", version=f"kit {__version__}")
+    parser.add_argument("--version", action="version", version=f"kit {privacy_kit.__version__}")
     listing = parser.add_mutually_exclusive_group()
     listing.add_argument("--terms", metavar="FILE", help=f"read the private terms from FILE, not from {terms.SHOWN}")
     listing.add_argument("--no-private-terms", action="store_true", help="check no private term, and say so")
@@ -235,6 +236,8 @@ def main(argv=None, detectors=None):
         print(stop.args[0], file=sys.stderr)
     except gitindex.GitMissing:
         print(GIT_MISSING, file=sys.stderr)
+    except gitindex.Conflicted as error:
+        print(CONFLICT.format(error.args[0]), file=sys.stderr)
     except gitindex.GitError as error:
         print(GIT_FAILED.format(error.args[0]), file=sys.stderr)
     except Exception as error:  # the root of the family (decision 69): any error that escapes a mode, one fixed line

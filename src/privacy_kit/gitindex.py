@@ -37,6 +37,10 @@ class NotARepository(Exception):
     pass
 
 
+class Conflicted(Exception):
+    """A file of the kit's that the index holds in conflict, with no version of its own to read: its name (decision 174)."""
+
+
 class GitError(Exception):
     """A Git command that failed: its subcommand, never its output, which may hold a path (PLAN.md, 3)."""
 
@@ -164,8 +168,9 @@ def toplevel():
 
 
 def staged(root):
-    """Each added, copied, modified or retyped entry, a rename read whole: (path, mode, blob id)."""
-    raw = git(root, "diff", "--cached", "--raw", "-z", "--no-abbrev", "--no-renames", "--ignore-submodules=none", "--diff-filter=ACMT").split(b"\0")
+    """Each added, copied, modified or retyped entry, a rename read whole: (path, mode, blob id); and each one in conflict, whose id is all
+    zeros, so that it goes to review and never unsaid."""
+    raw = git(root, "diff", "--cached", "--raw", "-z", "--no-abbrev", "--no-renames", "--ignore-submodules=none", "--diff-filter=ACMTU").split(b"\0")
     entries = []
     for meta, path in zip(raw[0::2], raw[1::2]):
         _, mode, _, oid, _ = meta.decode().split(" ")
@@ -198,10 +203,13 @@ def blob(root, oid):
 
 
 def indexed(root, path):
-    """A file's bytes as the index holds it, or None when the index has no such file; a Git that fails otherwise raises."""
+    """A file's bytes as the index holds it, or None when the index has no such file; one in conflict there is Conflicted, never missing
+    (decision 174); a Git that fails otherwise raises."""
     done = run(["-C", root, "rev-parse", "--verify", "-q", f":{path}"])
     if done.returncode not in (0, 1):
         raise GitError("rev-parse")
+    if done.returncode and git(root, "ls-files", "--unmerged", "--", path):
+        raise Conflicted(path)
     return blob(root, done.stdout.strip().decode()) if done.returncode == 0 else None
 
 

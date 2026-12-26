@@ -1361,6 +1361,7 @@
 - When it is closed: when each has its case, red first.
 - **Note of 2026-12-24, no time typed (the orchestrator, at P12): the marks of AWS and of OpenAI stay out.** No page of either vendor writes them: AWS's give the prefix and say only that the id is alphanumeric, and OpenAI's own say nothing of a key's inside, which its forum alone does. By P12's expectation a mark with no page of its vendor stays out, so the four planted tokens keep their bytes.
 - **Note of 2026-12-25, no time typed (at P13a):** its three findings have their cases, red first: `git fetch` said past 1,000 commits (GF2); a partial clone by ssh (PC1 to PC4, and PC7); and there, a fetch for every ref that the remote lists (PC3).
+- **Note of 2026-12-25, no time typed (at P13b):** its three findings have their cases, red first: a kit inside a submodule, or a repository with its Git folder apart (D1); the list whose folder cannot be read, and every other way that it could be taken for missing (D2, D3, D5b, D6, D8, D10 and D11); and the interrupted hook (D4). Closed.
 
 175. **The outside review tool passes twice more in v1.1: at the end of the rules, and at the end of the doors.** (2026-12-23, recorded after P11's close, no time typed; the owner; where: v1.1's block of questions; decisions 68, 161 and 163.)
 - The why: in the rehearsal, most of what went wrong was where two changes meet, and P12 is that meeting; a defect of its found only at the end of the doors would already have them on top.

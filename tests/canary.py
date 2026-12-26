@@ -7,6 +7,7 @@ hexadecimal digits, built at run time from a seed, each carried in a masked valu
 import os
 import random
 import re
+import signal
 import sys
 import time
 
@@ -120,3 +121,11 @@ class Unborn:
 
     def __reduce__(self):
         return ended, ()
+
+
+class Held:
+    """A detector whose one hit says that the child that runs it holds a Ctrl-C back (P13b's D4)."""
+    type = "held"
+
+    def __call__(self, text, *_):
+        return [Hit(0, 1, self.type)] if signal.SIGINT in signal.pthread_sigmask(signal.SIG_BLOCK, []) else []

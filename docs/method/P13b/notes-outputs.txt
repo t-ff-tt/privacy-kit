@@ -1,6 +1,6 @@
 # P13b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy. The clock at this bring, by bring.py's `date`: Fri Dec 25 21:43:59 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy; section 30 at the commit of the terms list taken for missing, what the new lines of the public list say of v1.0.0. The clock at this bring, by bring.py's `date`: Fri Dec 25 21:52:32 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13b.out: P13b's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
 
@@ -1055,3 +1055,30 @@ https://docs.python.org/3/library/pwd.html, 20,995 bytes, sha256 294899436cd6fa5
 https://docs.python.org/3/library/signal.html, 113,645 bytes, sha256 22e435b20ac84758...: after "signal.pthread_sigmask(how, mask)": "Availability: Unix."
 exit 0
 Fri Dec 25 21:27:10 -03 2026
+
+## 30. list-lines-D-p13b.out: what the public list's new lines say of v1.0.0, on it, each beside a control: the terms list, and the configuration that requires it, taken for missing; a conflict in `kit commit`; and a kit that lives inside the repository
+
+Fri Dec 25 21:52:28 -03 2026
+=== kit 1.0.0
+  control, the list whole: exit 1; a.txt:1: private_term | kit: blocked: 1 finding
+  a link that leads nowhere in the place of the home folder: exit 0; kit: clean: 1 file | kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+  a link that leads nowhere in the place of .config: exit 0; kit: clean: 1 file | kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+  a file in the place of .config: exit 0; kit: clean: 1 file | kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+  a link that leads nowhere in the place of the list's own folder: exit 0; kit: clean: 1 file | kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+  a file in the place of the list's own folder: exit 0; kit: clean: 1 file | kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+  the list in UTF-16 with no mark, its term in ASCII: exit 0; kit: clean: 1 file
+  the list required and missing, kit commit: exit 3; ~/.config/privacy-kit/private-terms.txt: review: the private terms list is missing, and this repository requires it; write it, one term a line | kit: review: 1 file
+  the list required and missing, the push: exit 3; ~/.config/privacy-kit/private-terms.txt: review: the private terms list is missing, and this repository requires it; write it, one term a line | kit: review: 1 place
+  the list required and missing, kit repository: exit 3; kit: identities: 1 | kit: identity: Kit Test <[email]> | kit: review: 1 place
+  the same, .privacy-kit/config.toml in conflict in the index, kit commit: exit 0; kit: clean: 0 files | kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+  the same, .privacy-kit/config.toml in conflict in the index, the push: exit 0; kit: clean: 1 commit, 3 files, 0 tags, 1 name | kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+  the same, .privacy-kit/config.toml in conflict in the index, kit repository: exit 0; kit: identity: Kit Test <[email]> | kit: clean: 1 commit, 3 files, 0 tags, 1 name | kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+  the same, c.txt in conflict in the index, kit commit: exit 0; kit: clean: 0 files | kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+  the same, c.txt in conflict in the index, the push: exit 0; kit: clean: 1 commit, 3 files, 0 tags, 1 name | kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+  the same, c.txt in conflict in the index, kit repository: exit 0; kit: identity: Kit Test <[email]> | kit: clean: 1 commit, 3 files, 0 tags, 1 name | kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+  kit scan, .privacy-kit/config.toml a link that leads nowhere, no list: exit 0; kit: clean: 1 file | kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+  kit install, the kit inside a repository, the control: exit 4; kit: this kit runs from inside the repository: its hooks would run the code being edited; install the kit outside the repository, from a fixed commit,
+  kit install, the kit inside a submodule: exit 0; installed: commit-msg | installed: pre-push | kit: 3 hooks installed; they run <top>/venv-a-submodule/bin/python
+  kit install, the kit inside a repository with its Git folder apart: exit 0; installed: commit-msg | installed: pre-push | kit: 3 hooks installed; they run <top>/venv-a-repository-with-its-Git-folder-apart/bin/python
+exit 0
+Fri Dec 25 21:52:32 -03 2026

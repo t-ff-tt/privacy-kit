@@ -16,6 +16,7 @@ import bisect
 import multiprocessing
 import os
 import re
+import signal
 import sys
 from typing import Any
 
@@ -133,8 +134,12 @@ class Engine:
     def start(self):
         context = multiprocessing.get_context("spawn")
         self.conn, other = context.Pipe()
-        self.child = context.Process(target=serve, args=(other, self.detectors), daemon=True)
-        self.child.start()
+        held = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGINT})  # the child keeps this mask: a Ctrl-C is the parent's alone, which ends it
+        try:
+            self.child = context.Process(target=serve, args=(other, self.detectors), daemon=True)
+            self.child.start()
+        finally:
+            signal.pthread_sigmask(signal.SIG_SETMASK, held)
         other.close()
         self.children += 1
         try:  # the child's start is not counted in a search's time

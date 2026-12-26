@@ -1,0 +1,16 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1074,
+   "excerpt": "the same, .privacy-kit/config.toml in conflict in the index, the push: exit 0;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1081,
+   "excerpt": "kit install, the kit inside a submodule: exit 0;"
+  }
+ ]
+}

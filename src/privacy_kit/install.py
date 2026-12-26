@@ -34,8 +34,8 @@ NOT_THIS_KIT = ("kit: the hooks' Python does not import this kit: run as the hoo
 WORKTREES = "kit: git worktree list failed: the kit cannot tell whether it runs from inside the repository"
 
 
-def git(*args):
-    done = subprocess.run(["git", *args], capture_output=True, text=True)
+def git(*args, **more):
+    done = subprocess.run(["git", *args], capture_output=True, text=True, **more)
     return done.stdout.rstrip("\n") if done.returncode == 0 else None
 
 
@@ -58,14 +58,20 @@ def hookspath_set():
     return git("config", "--get", "core.hooksPath") is not None  # any scope Git reads
 
 
-def inside():
-    """Whether this kit lives inside any worktree of the repository; None when Git cannot list them, which
-    refuses too, never passes."""
+def inside(root, common):
+    """Whether this kit lives inside any worktree of the repository; None when Git cannot list them, which refuses too, never passes. In a
+    submodule, or with its Git folder apart, the list names that folder and not the tree (decision 174): so the tree of now is asked first, and
+    Git, from the kit's own folder, whether it stands in this same repository, with none of Git's own variables, since a GIT_DIR there, as a
+    clone's post-checkout hook has it, answers for the repository of now."""
     package = Path(__file__).resolve().parent
     listed = git("worktree", "list", "--porcelain", "-z")
     if listed is None:
         return None
-    trees = [Path(item[len("worktree "):]).resolve() for item in listed.split("\0") if item.startswith("worktree ")]
+    its = git("-C", str(package), "-c", "safe.directory=*", "rev-parse", "--path-format=absolute", "--git-common-dir",
+              env={key: value for key, value in os.environ.items() if not key.startswith("GIT_")})
+    if its is not None and Path(its).resolve() == common.resolve():
+        return True
+    trees = [root.resolve()] + [Path(item[len("worktree "):]).resolve() for item in listed.split("\0") if item.startswith("worktree ")]
     return any(tree == package or tree in package.parents for tree in trees)
 
 
@@ -85,7 +91,7 @@ def install():
     refusals = [f"kit: {name}: already exists: the kit never overwrites a hook; move it away, then run kit install again"
                 for name in NAMES if taken(hooks / name)]
     refusals += [HOOKSPATH] if hookspath_set() else []
-    where = inside()
+    where = inside(Path(git("rev-parse", "--show-toplevel")), hooks.parent)
     refusals += [WORKTREES] if where is None else [INSIDE] if where else []
     refusals += [NOT_THIS_KIT] if imported(sys.executable) != Path(__file__).resolve().parent / "__init__.py" else []
     if refusals:

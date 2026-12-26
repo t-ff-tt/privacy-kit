@@ -1,0 +1,63 @@
+# P13b's red: each commit's cases on a code that does not hold it
+
+*Each section holds the lines of the tests that fell and each group's count, on a throwaway clone whose code stayed as it was: only the commit's test files put over it. The code is the commit before, unless the title says another: the step's copy as its expectation was approved, for what the amendment mends.*
+
+## 1. what could not be read is never "not there", and the two doors (D0 to D11, D1, D4), on the amendment's commit
+
+FAILED tests/test_p13b_doors.py::test_a_ctrl_c_ends_with_one_line[a commit's hook-while it loads] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_ctrl_c_ends_with_one_line[a commit's hook-while it searches] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_ctrl_c_ends_with_one_line[a scan-while it loads] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_ctrl_c_ends_with_one_line[a scan-while it searches] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_ctrl_c_ends_with_one_line[the kit command-while it searches] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_git_dir_in_the_environment_does_not_say_where_the_kit_is[an alias, in a linked worktree] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_kit_inside_the_tree_is_refused_wherever_its_git_folder_is[a repository that stands inside a submodule] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_kit_inside_the_tree_is_refused_wherever_its_git_folder_is[a submodule] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_kit_inside_the_tree_is_refused_wherever_its_git_folder_is[its Git folder apart] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_kit_inside_the_tree_is_refused_wherever_its_git_folder_is[the same, from a linked worktree] - AssertionError
+FAILED tests/test_p13b_doors.py::test_the_search_s_child_leaves_the_ctrl_c_to_the_kit - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_file_in_conflict_is_never_left_out_of_a_commit_in_silence[partial] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_file_in_conflict_is_never_left_out_of_a_commit_in_silence[whole] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the configuration-commit] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the configuration-message] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the configuration-push] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the configuration-repository] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the exceptions-commit] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the exceptions-push] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the exceptions-repository] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the identities-commit] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the identities-message] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the identities-push] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_file_of_the_kit_s_in_conflict_is_never_missing[the identities-repository] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_file_where_a_folder_should_stand_is_never_missing[.config] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_file_where_a_folder_should_stand_is_never_missing[its folder] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_home_that_names_no_folder_is_the_account_s[empty] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_home_that_names_no_folder_is_the_account_s[relative] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_list_in_utf_16_with_no_mark_is_unreadable - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_list_of_the_folder_s_that_is_a_link_to_nothing_stops_the_scan[the configuration] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_list_of_the_folder_s_that_is_a_link_to_nothing_stops_the_scan[the exceptions] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_refusal_is_said_as_one[by --terms] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_refusal_is_said_as_one[by default] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_refusal_is_said_as_one[required] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[.config-to itself] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[.config-to nothing] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[its folder-to itself] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[its folder-to nothing] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[the folder above the home-to itself] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[the folder above the home-to nothing] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[the home-to itself] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_step_that_is_a_link_that_leads_nowhere_is_never_missing[the home-to nothing] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_step_that_may_not_be_read_is_never_missing[.config] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_step_that_may_not_be_read_is_never_missing[its folder] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_step_that_may_not_be_read_is_never_missing[the folder above the home] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_step_that_may_not_be_read_is_never_missing[the home] - AssertionError
+35 failed, 12 passed
+11 failed, 1 passed
+
+## 2. the amendment's rows of D (D1b, D10b, D11b), on the step's copy as its expectation was approved
+
+FAILED tests/test_p13b_doors.py::test_a_git_dir_in_the_environment_does_not_say_where_the_kit_is[a clone's post-checkout hook] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_git_dir_in_the_environment_does_not_say_where_the_kit_is[an alias, in a linked worktree] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_home_of_no_account_holds_no_list - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_nul_in_a_comment_of_the_list_is_no_term - AssertionError
+2 failed, 10 deselected
+2 failed, 45 deselected
