@@ -1,6 +1,6 @@
 # P13b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy; section 30 at the commit of the terms list taken for missing, what the new lines of the public list say of v1.0.0; section 31 at the commit of a PDF and a Git LFS pointer, what the new lines of the public list say of v1.0.0; section 32 at the commit of what is printed of an exception and of a path, what the new lines of the public list say of v1.0.0; section 33 at the commit of the messages and the paths, what the new lines of the public list say of v1.0.0; sections 34 to 44 at the report, what was measured on the code that lands; on 2026-12-26, sections 45 to 52 at the triage of its two readers, what each finding that asked for a run was proved by; sections 53 to 56 at the commit of the two mends, the typed forms, the mutants, the history and the size on the mended code; sections 57 to 65 at the new pinned kit's commit; sections 66 to 87 after the push, the acceptance, the push and its CI. The clock at this bring, by bring.py's `date`: Sat Dec 26 02:41:09 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy; section 30 at the commit of the terms list taken for missing, what the new lines of the public list say of v1.0.0; section 31 at the commit of a PDF and a Git LFS pointer, what the new lines of the public list say of v1.0.0; section 32 at the commit of what is printed of an exception and of a path, what the new lines of the public list say of v1.0.0; section 33 at the commit of the messages and the paths, what the new lines of the public list say of v1.0.0; sections 34 to 44 at the report, what was measured on the code that lands; on 2026-12-26, sections 45 to 52 at the triage of its two readers, what each finding that asked for a run was proved by; sections 53 to 56 at the commit of the two mends, the typed forms, the mutants, the history and the size on the mended code; sections 57 to 65 at the new pinned kit's commit; sections 66 to 87 after the push, the acceptance, the push and its CI; sections 88 to 90 at the next step's opening, its last bundle's and its session's cost. The clock at this bring, by bring.py's `date`: Sat Dec 26 13:11:02 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13b.out: P13b's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
 
@@ -2876,3 +2876,31 @@ listed and not scanned: 0; scanned and not listed: 0
 the runs counted against the scanned: the same
 exit 0
 Sat Dec 26 02:41:08 -03 2026
+
+## 88. bundle-a40c650.out: the bundle of every ref, made at P13b's last close with a40c650
+
+Sat Dec 26 02:47:52 -03 2026
+git bundle create --all: exit 0
+git bundle verify: exit 0; ~/Library/Mobile Documents/com~apple~CloudDocs/privacy-kit-reserve/privacy-kit-2026-12-26-a40c650.bundle is okay
+the bundle's refs 5; the repository's 4; every ref of the repository in the bundle: yes
+privacy-kit-2026-12-26-a40c650.bundle: 3,307,363 bytes, sha256 925d05eac88b19c4407c42ba69be66964f397635d5c8f88d6c3760db234a37e8
+its upload state now: {"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUploadedKey":false,"NSURLUbiquitousItemIsUploadingKey":false}
+exit 0
+Sat Dec 26 02:47:52 -03 2026
+
+## 89. bundle-recheck-a40c650-start-p13c.out: that bundle read again at the next step's opening
+
+Sat Dec 26 11:42:22 -03 2026
+privacy-kit-2026-12-26-a40c650.bundle: 3,307,363 bytes (recorded 3,307,363), sha256 925d05eac88b19c4407c42ba69be66964f397635d5c8f88d6c3760db234a37e8
+the sha256 equal to bundle-a40c650.out's: yes
+its upload state now: {"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUploadedKey":true,"NSURLUbiquitousItemIsUploadingKey":false}
+uploaded: yes
+exit 0
+Sat Dec 26 11:42:22 -03 2026
+
+## 90. session-cost-p13b.out: what P13b's session cost, by its own transcript alone
+
+Sat Dec 26 11:42:43 -03 2026
+the main session of P13b, claude-opus-5-6: 497 answers, 269,708,061 tokens, of them output 974,635 and read again from the cache 265,644,741; 97.33 dollars at the list prices
+exit 0
+Sat Dec 26 11:42:43 -03 2026
