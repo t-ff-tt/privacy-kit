@@ -1,4 +1,5 @@
-"""The privacy kit: a pre-commit gate that blocks secrets and personal data (PLAN.md, 1)."""
+"""A pre-commit gate that stops a commit or a push holding a shape it knows: private keys, tokens of six vendors, password assignments, URLs with credentials, .env files,
+CPF and CNPJ (Brazil's tax numbers), Brazilian phone numbers, e-mail addresses, home-folder paths, and the terms of your private list."""
 import sys
 
 __version__ = "1.1.0.dev0"

@@ -165,3 +165,16 @@ FAILED tests/test_p13b_said.py::test_a_closed_output_changes_no_exit[in review] 
 FAILED tests/test_p13b_said.py::test_a_reader_that_left_changes_nothing_of_a_clean_run - AssertionError
 4 failed, 24 deselected
 1 failed, 32 deselected
+
+## 8. the help and what nobody uses (E1, F1, SH1), on C's commit; SR1, whose list comes from the search now, passes on it, where the option still is, and so do the tests that call run() from its new place
+
+FAILED tests/test_identities.py::test_git_is_asked_for_the_trailers_only_when_a_key_is_there[in capitals] - AssertionError
+FAILED tests/test_identities.py::test_git_is_asked_for_the_trailers_only_when_a_key_is_there[in the body] - AssertionError
+FAILED tests/test_identities.py::test_git_is_asked_for_the_trailers_only_when_a_key_is_there[listed] - AssertionError
+FAILED tests/test_identities.py::test_git_is_asked_for_the_trailers_only_when_a_key_is_there[off the list] - AssertionError
+FAILED tests/test_p13b_said.py::test_the_help_and_the_package_say_the_listed_shapes - AssertionError
+FAILED tests/test_p13b_said.py::test_the_push_hook_takes_no_list_to_write - AssertionError
+2 failed, 28 passed
+4 failed, 52 passed
+13 passed
+51 passed

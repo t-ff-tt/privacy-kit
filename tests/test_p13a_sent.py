@@ -1,19 +1,47 @@
 """What a push sends is read (the expectation of P13a, SR; decision 169): in each case a real `git push` to a bare repository on
 this disk goes through a pre-push hook that runs this tree's push mode, and what the remote gained, by the reach of its own refs
-before and after, is compared with the list the mode wrote of what it read (`--read-list`). The kit's own count proves nothing
-here: only what arrived does. It does not cover an address whose fetch side names what its push side lacks, nor a remote that
+before and after, is compared with the messages that the mode's own search was given, each of one commit or tag alone (P13b). The
+kit's own count proves nothing here, nor its walk's list: only what arrived, and what was searched, do. It does not cover an address whose fetch side names what its push side lacks, nor a remote that
 changes between Git's question and the kit's.
 """
+import itertools
+import json
 import os
 import subprocess
 import sys
 
 import pytest
 
-from repos import ENVIRONMENT, IDENTITY, committed, git, head, made
+import repos
+from repos import ENVIRONMENT, IDENTITY, git, head, made
 from venvs import SRC
 
 OTHERS = {"GIT_AUTHOR_NAME": "Out Side", "GIT_AUTHOR_EMAIL": "out@example.org"}  # someone else, on the list here, so that a push that reads them goes through
+
+NUMBERS = itertools.count(1)
+HOOK = """import json, sys
+sys.path.insert(0, {src!r})
+from privacy_kit import engine
+from privacy_kit.cli import main
+real = engine.Engine.search
+
+
+def search(self, text, place="content", path=""):
+    if place == "message":
+        with open({listing!r}, "a") as handle:
+            handle.write(json.dumps(text) + "\\n")
+    return real(self, text, place, path)
+
+
+engine.Engine.search = search
+if __name__ == "__main__":  # the engine's child imports it again
+    sys.exit(main(["--no-private-terms", "hook", "pre-push", "--", *sys.argv[1:]]))
+"""
+
+
+def committed(folder, files, env=None):
+    """A commit whose message is its own, so that a message searched says which commit was read."""
+    return repos.committed(folder, files, f"commit {next(NUMBERS)}\n", env)
 
 
 @pytest.fixture
@@ -41,13 +69,15 @@ def sent(work, remote, *given, to="origin"):
     that the mode did not read, and how many it read."""
     hook, listing, before = work / ".git/hooks/pre-push", work.parent / "read.txt", reach(remote)
     hook.parent.mkdir(exist_ok=True)
-    hook.write_text(f'#!/bin/sh\nexec "{sys.executable}" -c \'import sys; sys.path.insert(0, "{SRC}"); from privacy_kit.cli import main; '
-                    f'sys.exit(main(["--no-private-terms", "hook", "pre-push", "--read-list", "{listing}", "--", *sys.argv[1:]]))\' "$@"\n')
+    program = work.parent / "hook.py"
+    program.write_text(HOOK.format(src=str(SRC), listing=str(listing)))
+    hook.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{program}" "$@"\n')
     hook.chmod(0o755)
     listing.unlink(missing_ok=True)
     done = subprocess.run(["git", "push", "-q", to, *given], cwd=work, capture_output=True)
-    gained, read = reach(remote) - before, set(listing.read_text().split()) if listing.exists() else set()
-    return done.returncode, len(gained), gained - read, len(read)
+    gained = {git(remote, "cat-file", git(remote, "cat-file", "-t", oid).decode().strip(), oid).decode().partition("\n\n")[2]: oid for oid in reach(remote) - before}
+    read = [json.loads(line) for line in listing.read_text().splitlines()] if listing.exists() else []
+    return done.returncode, len(gained), {gained[text] for text in set(gained) - set(read)}, len(read)
 
 
 def elsewhere(work, remote):

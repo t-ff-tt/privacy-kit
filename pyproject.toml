@@ -51,5 +51,4 @@ mccabe = { max-complexity = 20 }
 "tests/caught.py" = ["B030"]  # it reads its types at the exception, by a call: a name the code lacks fails there, never at the import
 "tests/proof/proof_fails_on_purpose.py" = ["B011"]  # a proof that must fail
 "evaluation/clean.py" = ["C901"]  # frozen (decision 57)
-"evaluation/runner.py" = ["C901"]  # its bytes are the measured ones until its own step changes them (P13)
-"evaluation/reader.py" = ["F401", "B904"]  # the same
+"evaluation/runner.py" = ["C901"]  # `answered` alone: one reading of the three modes' lines, as the reserve's single run had it (decision 84)

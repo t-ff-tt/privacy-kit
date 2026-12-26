@@ -21,7 +21,7 @@ import subprocess
 import tempfile
 import time
 
-SUBMODULE, LINK = "160000", "120000"
+SUBMODULE = "160000"
 SYSTEM = ("PATH", "HOME", "TMPDIR", "USER", "LOGNAME", "LANG", "LC_ALL", "LC_CTYPE")
 LOCATE = ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_CEILING_DIRECTORIES", "GIT_DISCOVERY_ACROSS_FILESYSTEM",
           "GIT_OBJECT_DIRECTORY", "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM", "GIT_CONFIG_NOSYSTEM",
@@ -188,17 +188,6 @@ def sizes(root, oids):
     return [int(parts[2]) if len(parts) == 3 and parts[1] == b"blob" else None for parts in map(bytes.split, found)]
 
 
-def blobs(root, oids):
-    """The blobs' bytes, by their ids."""
-    out, at, found = git(root, "cat-file", "--batch", data="".join(f"{oid}\n" for oid in oids).encode()), 0, {}
-    for oid in oids:
-        end = out.index(b"\n", at)
-        size = int(out[at:end].split()[2])
-        found[oid] = out[end + 1:end + 1 + size]
-        at = end + 2 + size
-    return found
-
-
 def blob(root, oid):
     return git(root, "cat-file", "blob", oid)
 
@@ -237,7 +226,7 @@ def comments(root, message):
     return [[part for setting in found for part in ("-c", setting)]] if found else []
 
 
-def parsed_trailers(root, message, comment=()):
+def parsed_trailers(message, comment=()):
     """The message's trailers, as Git reads a commit's message (`git log` reads past a line of three hyphens, so
     `--no-divider`; decision 66, its note): one `Key: value` a line, split at the line feed alone, as Git splits them; with no
     configuration but `comment`, one of `comments`."""

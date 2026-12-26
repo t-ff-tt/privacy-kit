@@ -179,7 +179,7 @@ def test_a_trailers_key_ignores_case(repo, capsys, key):  # ID15
 def test_git_is_asked_for_the_trailers_only_when_a_key_is_there(repo, capsys, monkeypatch, ending, asked, refused):  # SH1 and SH2 (P12, D)
     listed(repo)
     calls, real = [], gitindex.parsed_trailers
-    monkeypatch.setattr(gitindex, "parsed_trailers", lambda root, text: calls.append(text) or real(root, text))
+    monkeypatch.setattr(gitindex, "parsed_trailers", lambda text: calls.append(text) or real(text))
     done = message(capsys, "A subject\n\n" + ending.format(listed=IDENTITY, other="Someone Else <else@example.com>") + "\n")[:2]
     assert (len(calls), done) == (asked, (1, found("trailer:3: identity")) if refused else (0, [MESSAGE_CLEAN]))
 

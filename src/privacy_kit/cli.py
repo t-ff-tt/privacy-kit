@@ -161,7 +161,7 @@ def in_index(root):
     staged = gitindex.staged(root)
     oids = [oid for _, mode, oid in staged if mode != gitindex.SUBMODULE and not gitindex.zero(oid)]  # all zeros: in conflict, nothing to ask for
     size_of = dict(zip(oids, gitindex.sizes(root, oids)))
-    loaded = gitindex.blobs(root, [oid for oid, size in size_of.items() if size is not None and size <= SIZE_LIMIT])
+    loaded = gitindex.objects(root, [oid for oid, size in size_of.items() if size is not None and size <= SIZE_LIMIT])
     return [Entry(path, size_of.get(oid), from_blob(root, loaded, oid),
                   content=mode != gitindex.SUBMODULE, oid=oid, why="conflict" if gitindex.zero(oid) else "unreadable") for path, mode, oid in staged]
 
@@ -244,7 +244,7 @@ def main(argv=None, detectors=None):
     sys.excepthook = privacy_kit.interrupted
     if isinstance(sys.stdout, io.TextIOWrapper):  # a sign that the terminal's encoding lacks comes out escaped, and no finding is lost with it
         sys.stdout.reconfigure(errors="backslashreplace")
-    parser = argparse.ArgumentParser(prog="kit", description="Blocks secrets and personal data before they reach a repository.")
+    parser = argparse.ArgumentParser(prog="kit", description=privacy_kit.__doc__)
     parser.add_argument("--version", action="version", version=f"kit {privacy_kit.__version__}")
     listing = parser.add_mutually_exclusive_group()
     listing.add_argument("--terms", metavar="FILE", help=f"read the private terms from FILE, not from {terms.SHOWN}")
@@ -258,7 +258,6 @@ def main(argv=None, detectors=None):
                                         "identities, tags and names; then print the exceptions and the identities lists")
     hook = modes.add_parser("hook", help="what each of the kit's hooks runs")
     hook.add_argument("name", choices=install.NAMES)
-    hook.add_argument("--read-list", metavar="FILE", help="the push mode: write the ids of the commits and tags it read to FILE")
     hook.add_argument("arguments", nargs="*", help="the hook's own, from Git")
     args = parser.parse_args(argv)
     try:
@@ -369,7 +368,7 @@ def identity_trailers(text, root, making, tag):
     readings = [(text,)] + [(text, comment) for comment in (gitindex.comments(root, text) if making else [])]
     if tag and identities.unsigned(text) != text:
         readings.append((identities.unsigned(text),))
-    read = [identities.trailers(reading[0], gitindex.parsed_trailers(root, *reading)) for reading in readings]
+    read = [identities.trailers(reading[0], gitindex.parsed_trailers(*reading)) for reading in readings]
     return sorted({trailer for found, _ in read for trailer in found}), sum(unplaced for _, unplaced in read)
 
 
@@ -540,7 +539,7 @@ def history(args, detectors):
         print(READING.format(plural(len(walked), "commit"), plural(len(brought), "file")), file=sys.stderr, flush=True)
     blobs = sorted({oid for _, _, mode, oid in brought if mode != gitindex.SUBMODULE})
     size_of = dict(zip(blobs, gitindex.sizes(root, blobs)))
-    loaded = gitindex.blobs(root, [oid for oid, size in size_of.items() if size is not None and size <= SIZE_LIMIT])
+    loaded = gitindex.objects(root, [oid for oid, size in size_of.items() if size is not None and size <= SIZE_LIMIT])
     messages = gitindex.objects(root, walked)
     names += [("tag", gitindex.headers(data)[0].get("tag", "")) for data in tags.values()]
     first: dict[str, str] = {}
@@ -589,9 +588,6 @@ def history(args, detectors):
                    f"{hidden(searcher, e['reason'], 'message')}" for e in exceptions] if whole else []
     lines += said + [f"ref {shown.get(name, show(name))}: {NAMED.format(kind)}" for name, kind in unread]
     reviews += len(unread)
-    if getattr(args, "read_list", None):
-        with open(args.read_list, "w") as handle:
-            handle.write("".join(f"{oid}\n" for oid in walked + list(tags)))
     if whole:
         lines += [f"kit: exceptions: {len(exceptions)}"] + printed
         order = identities.in_order(people_data)

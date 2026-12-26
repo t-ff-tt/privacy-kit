@@ -1,11 +1,11 @@
 """The runner (P4; PLAN.md, 2.12 and 4.1): one for the planted, the clean and, in P9, the blind sets.
 
-run() writes each case's files under a folder of its own, runs the kit once, as a process, over all of
-them, and reads its output back into each case's outcome, in the planted set's form. The output is never
-printed nor stored, since a path may hold a value. match() finds a shown path's file: each [<types>] in
-it stands for any characters, and the rest must be the file's path as the kit shows it; a shown path that
-matches no file of its case, or more than one, stops the run, never guessed: two paths that print alike,
-such as a byte that is not UTF-8 and a character of the same code point, are refused so (P2's reviewer, R-09).
+run_places() builds each case, runs the kit on it as the hooks do, and reads its output back into the case's
+outcome, in the planted set's form. The output is never printed nor stored, since a path may hold a value.
+placed() finds each line's file: each [<types>] in a shown path stands for its types' characters, and the rest
+must be the file's path as the kit shows it; lines that fit no placement, or more than one, stop the run, never
+guessed: two paths that print alike, such as a byte that is not UTF-8 and a character of the same code point,
+are refused so (P2's reviewer, R-09).
 """
 import os
 import re
@@ -20,14 +20,10 @@ SRC = str(Path(__file__).resolve().parent.parent / "src")
 sys.path.insert(0, SRC)
 from privacy_kit.findings import show  # noqa: E402
 
-RUN = ("import sys; sys.path.insert(0, sys.argv[1]); from privacy_kit import rules; from privacy_kit.cli import main; "
-       "word = {'ships': None, 'with': True, 'without': False}[sys.argv[2]]; "
-       "sys.exit(main(['--no-private-terms', 'scan', *sys.argv[3:]], detectors=None if word is None else rules.build(word)))")  # R-09: a flag, always
 TYPES = r"[a-z0-9_]+(?:, [a-z0-9_]+)*"
 FINDING = re.compile(rf"(?P<shown>.+?)(?::(?P<line>[1-9][0-9]*)|: in the path): (?P<types>{TYPES})")
 REVIEW = re.compile(r"(?P<shown>.+?): review: .*")
 BRACKET = re.compile(rf"\[{TYPES}\]")
-CASE = re.compile(r"c([0-9]+)/(.*)", re.S)
 
 
 class RunnerError(Exception):
@@ -84,44 +80,6 @@ def placed(lines, raws, case):
         for n in members:
             found[n] = after
     return found
-
-
-def run(cases, python=sys.executable, word_required=None):
-    """Each case, a list of (raw path, bytes): its outcome, in the planted set's form. With word_required None, the kit
-    runs as it ships, as P9 runs it; True or False runs that branch of the context word (the expectation of P5)."""
-    branch = {None: "ships", True: "with", False: "without"}[word_required]
-    with tempfile.TemporaryDirectory() as work:
-        paths = []
-        for n, files in enumerate(cases):
-            for raw, data in files:
-                target = Path(work, f"c{n}", raw)
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(data)
-                paths.append(f"c{n}/{raw}")
-        done = subprocess.run([python, "-I", "-c", RUN, SRC, branch, *paths], cwd=work, capture_output=True)  # -I: no PYTHON* variable read
-    if done.returncode not in (0, 1, 3):
-        raise RunnerError(f"the kit exited {done.returncode}")
-    findings, reviews, read_lines = [[] for _ in cases], [[] for _ in cases], [[] for _ in cases]
-    lines = done.stdout.decode("utf-8", "surrogateescape").split("\n")
-    summary = lines[-2] if len(lines) >= 2 else None
-    for line in lines[:-2]:
-        read = REVIEW.fullmatch(line) or FINDING.fullmatch(line)
-        where = CASE.fullmatch(read.group("shown")) if read else None
-        if where is None or int(where.group(1)) >= len(cases):
-            raise RunnerError("a line of the kit's output was not read")
-        place = "review" if read.re is REVIEW else int(read.group("line")) if read.group("line") else "path"
-        read_lines[int(where.group(1))].append((where.group(2), place, None if read.re is REVIEW else read.group("types")))
-    for n, got in enumerate(read_lines):  # the scan mode reads a case's files in its arguments' order, the case's own
-        for (_, place, types), index in zip(got, placed([(shown, place) for shown, place, _ in got], [raw for raw, _ in cases[n]], n)):
-            if place == "review":
-                reviews[n].append(index)
-            else:
-                findings[n].append({"types": types.split(", "), "place": "path" if place == "path" else "content",
-                                    "file": index, "line": None if place == "path" else place})
-    if not coherent(done.returncode, summary, sum(map(len, findings)), sum(map(len, reviews))):
-        raise RunnerError(INCOHERENT)  # an exit with no coherent summary is never pass, as in the places' run (AF2's item 16)
-    return [{"outcome": "block", "findings": found} if found else {"outcome": "review", "files": reviewed} if reviewed
-            else {"outcome": "pass"} for found, reviewed in zip(findings, reviews)]
 
 
 # P6: the runner of the places that are not a file (the expectation of P6, J), the one P9 uses for the blind reserve;

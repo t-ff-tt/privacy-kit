@@ -203,13 +203,6 @@ def test_normalize_masks_every_value():
     assert kinds == ["path", "data", "message", "author", "committer", "terms", "tag_name", "tag_tagger", "tag_message"]
 
 
-def test_outcome_follows_the_branch():
-    case = reader.normalize(raw_case())
-    assert reader.outcome(case, "with_word") == {"outcome": "pass"}
-    assert reader.outcome(case, "without_word") == block("content", 0, 1, "cpf")
-    assert caught((ValueError,), lambda: reader.outcome(case, "neither")) == "ValueError: no branch 'neither'"
-
-
 TWO = {"outcome": "block", "findings": [{"types": ["cpf"], "place": "content", "file": 0, "line": 3},
                                         {"types": ["phone"], "place": "content", "file": 0, "line": 3}]}
 

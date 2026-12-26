@@ -1094,6 +1094,7 @@
 - What was discarded, and why: `kit --help` narrowed now, by the cost above; the README's first line and the About alone, the `pyproject` left broad at no measured cost.
 - When it is closed: when the test checks the four from one source, red first; the two of `src/` at v1.1.
 - **Note of 2026-12-23, no time typed (decision 154):** the first line's words change by decision 156, from the same one source and under the same test.
+- **Note of 2026-12-25, no time typed (at P13b):** the two of `src/` say the README's own sentence, `kit --help` by the package's docstring, under its test (`tests/test_p13b_said.py`, E1), red first. Closed.
 
 142. **A decision is cited by the file and its number in v1.0.0: the README says once, with a link, where the decisions live; each repository link of the README is checked at the commit by a script, its file and any anchor it names; anchors on the decisions wait for v1.1.** (2026-12-02, recorded at P10's second session, no time typed; the owner, on the orchestrator's recommendation; where: the publication's pre-mortem, its block, Q-C; the owner's criterion for P10's close and its additions.)
 - The why: `docs/DECISIONS.md` holds no anchor, its 139 items in the form `N. **` that `tools/readme.py` counts; a link to the file opens the file that holds the decision.
@@ -1398,6 +1399,7 @@
 - What was discarded, and why: keeping it, with a line that says who uses it.
 - When it is closed, and what would reopen it: closed when it is out; another comparison of the same kind.
 - **Note of 2026-12-25, no time typed (at P13a):** the proof that no commit leaves unread (`tests/test_p13a_sent.py`, SR1) reads by `--read-list` until P13b, which takes the option out and has the proof take its list from the reading itself, in its own hook.
+- **Note of 2026-12-25, no time typed (at P13b):** it is out, with its test and its mutant. The proof takes each message that the search was given, its commit's own, green on the code that still had the option before it went. Closed.
 
 180. **The time of a whole `git commit` becomes a line of `tools/timing.py`, at P12, before its rules change.** (2026-12-23, recorded after P11's close, no time typed; the owner, on the orchestrator's recommendation, right after v1.1's block of questions; decisions 154, 163 and 173.)
 - The why: the README and the table of times give the pre-commit hook alone. A whole commit runs the commit-msg hook too, and took 1.50 times the pre-commit hook's time on ten files, measured once, by a script of the session notes ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 19). P12 changes what both hooks do, a second reading of a text with written escapes and Git asked less often for a message's trailers, so that number ages there.

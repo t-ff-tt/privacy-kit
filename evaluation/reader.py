@@ -2,7 +2,7 @@
 
 load() runs a generator of the reserve's interface in a child process, whose output is never printed,
 checks each case against that interface and turns it into the planted set's form: every value in a
-masked value, every file named by its index. outcome() picks the context word's branch; same()
+masked value, every file named by its index. same()
 compares two outcomes by their pairs of place, file, line and type (PLAN.md, 4.4, its note for P9);
 build() makes a case's repository by Git's plumbing, with no filter, so that no exclude and no attribute applies, and reads
 back what Git recorded, refused otherwise by its field (decision 82); commit() makes its commit and its tag the same way, from
@@ -12,7 +12,6 @@ either set, with none of the caller's Git configuration. An identity is split by
 import base64
 import json
 import os
-import re
 import subprocess
 import sys
 import tempfile
@@ -71,7 +70,7 @@ def load(folder, wrapper=()):
         try:
             done = subprocess.run(command, cwd=cwd, capture_output=True, timeout=LIMIT)
         except subprocess.TimeoutExpired:
-            raise ReaderError(f"the generator ran past its limit of {LIMIT} s")
+            raise ReaderError(f"the generator ran past its limit of {LIMIT} s") from None
         lines = out.read_text().splitlines() if out.exists() else []
         if done.returncode:
             kind = json.loads(lines[-1]).get("error") if lines else None
@@ -185,13 +184,6 @@ def normalize(raw):
             **{key: None if raw[key] is None else MaskedValue(key, raw[key]) for key in ("message", "author", "committer", "terms")},
             "tag": None if tag is None else {key: MaskedValue(f"tag_{key}", tag[key]) for key in ("name", "tagger", "message")},
             "expected": {branch: form(raw["expected"][branch]) for branch in BRANCHES}}
-
-
-def outcome(case, branch):
-    """The outcome of the context word's branch that P5 decides."""
-    if branch not in BRANCHES:
-        raise ValueError(f"no branch {branch!r}")
-    return case["expected"][branch]
 
 
 def pairs(found):

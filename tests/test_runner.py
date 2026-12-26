@@ -9,7 +9,8 @@ from evaluation import planted
 from evaluation.masked import MaskedValue
 from caught import caught
 from evaluation import runner
-from evaluation.runner import RunnerError, run
+from evaluation.runner import RunnerError
+from files_run import run
 
 
 def refused(call, *args, **options):

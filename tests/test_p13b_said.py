@@ -1,6 +1,7 @@
-"""What the kit prints and says (the expectation of P13b, B, C and G; decisions 9, 170 and 174): an exception's fields and a path's
+"""What the kit prints and says (the expectation of P13b, B, C, E and G; decisions 9, 141, 170 and 174): an exception's fields and a path's
 neighbours hidden with the value; a sign that the terminal lacks; one file however it is written; the sha256 that a file in review asks of its
-exception, after the summary, with its commit; how much a long reading holds, before it; and a folder and a path that is not there, each by its name.
+exception, after the summary, with its commit; how much a long reading holds, before it; a folder and a path that is not there, each by its name;
+and what `kit --help` says the kit stops.
 
 Each case runs the kit in process, from a folder or a repository of its own; every planted value is built at run time.
 """
@@ -15,6 +16,7 @@ import unicodedata
 
 import pytest
 
+import privacy_kit
 import test_p11_proofs
 from canary import raises
 from caught import caught
@@ -22,6 +24,7 @@ from evaluation import planted
 from privacy_kit import cli, gitindex
 from repos import IDENTITY, committed, git, made, takes, write
 from test_p11_proofs import NO_TERMS, OFF_FLAG, WAY, push, run
+from tools import readme
 from venvs import SRC
 
 here = test_p11_proofs.here  # its fixture: an empty folder, the current one
@@ -231,6 +234,20 @@ def test_a_long_reading_says_how_much_before_it(here, capsys, monkeypatch, mode)
     assert (small[2], before, answer[0], answer[2]) == ([], [[line]], 0, [line])
 
 
+# E. What the kit says of itself
+
+
+def helped(capsys):
+    with pytest.raises(SystemExit) as ended:
+        cli.main(["--help"])
+    return ended.value.code, [" ".join(part.split()) for part in capsys.readouterr().out.split("\n\n")], []
+
+
+def test_the_help_and_the_package_say_the_listed_shapes(capsys):  # E1 (decision 141): the README's own source
+    said, sentence = helped(capsys), f"{readme.GATE} {readme.WHAT}."
+    assert (sentence in " ".join(said[1]), " ".join(privacy_kit.__doc__.split())) == (True, sentence)
+
+
 # G. An exception's key given twice
 
 
@@ -240,3 +257,13 @@ def test_an_exception_s_key_given_twice_is_refused(here, capsys, mode):  # G1
     text = f'[{{"path": "a.txt", "path": "b.txt", "type": "cpf", "sha256": "{sha(value)}", "reason": "a test"}}]'
     made(here, {".privacy-kit/exceptions.json": text, "b.txt": f"by {value} here\n"})
     assert run(capsys, NO_TERMS, *(["scan", "b.txt"] if mode == "scan" else [mode])) == (4, [], ["kit: .privacy-kit/exceptions.json: exception 1: a key given twice"])
+
+
+# F. What nobody uses is out
+
+
+def test_the_push_hook_takes_no_list_to_write(here, capsys, monkeypatch):  # F1 (decision 179)
+    tip = made(here)
+    monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO(f"refs/heads/main {tip} refs/heads/main {'0' * 40}\n".encode())))
+    code, _, err = in_process(capsys, NO_TERMS, "hook", "pre-push", "--read-list", os.devnull, "--", "origin", "../remote.git")
+    assert (code, "unrecognized arguments: --read-list" in err[-1]) == (2, True)

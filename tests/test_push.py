@@ -56,12 +56,11 @@ def line(local, remote_object=ZERO, ref="refs/heads/main", remote_ref=None):
 
 
 def push(capsys, monkeypatch, *lines, flags=("--no-private-terms",), remote="origin", location="../remote.git",
-         detectors=None, read_list=None):
+         detectors=None):
     """The push mode on these lines: its exit code, its standard output's lines and its standard error's, the off line apart;
     an exception that escapes it rises, seen by the mutants' instrument (decision 88)."""
     monkeypatch.setattr(sys, "stdin", io.TextIOWrapper(io.BytesIO("".join(lines).encode())))
-    listing = ["--read-list", str(read_list)] if read_list else []
-    code = main([*flags, "hook", "pre-push", *listing, "--", remote, location], detectors=detectors)
+    code = main([*flags, "hook", "pre-push", "--", remote, location], detectors=detectors)
     out = capsys.readouterr()
     return code, out.out.splitlines(), [item for item in out.err.splitlines() if item != OFF_FLAG]
 
@@ -373,19 +372,6 @@ def test_below_1000_commits_a_remote_that_does_not_answer_refuses_nothing(here, 
     new = committed(here, {"a.txt": "one\n"})
     assert push(capsys, monkeypatch, line(new, ref="refs/heads/new"), location=str(tmp_path / "gone.git")) == (
         0, clean(2, 2, 0, 1), [UNANSWERED])
-
-
-def test_the_read_list_holds_what_the_mode_read(here, capsys, monkeypatch, tmp_path):  # RL1 (decision 76)
-    made(here)
-    sent = committed(here, {"a.txt": "one\n"})
-    committed(here, {"b.txt": "two\n"})
-    tip = committed(here, {"c.txt": "three\n"})
-    git(here, "tag", "-a", "v1", "-m", "a tag")
-    tag = head(here, "refs/tags/v1")
-    listing = tmp_path / "read.txt"
-    result = push(capsys, monkeypatch, line(tip, sent), line(tag, ref="refs/tags/v1"), read_list=listing)
-    expected = git(here, "rev-list", "--reverse", "--topo-order", tip, f"^{sent}").decode().split() + [tag]
-    assert (result, listing.read_text().split()) == ((0, clean(2, 2, 1, 2), []), expected)
 
 
 # The fixes of decision 79 (the expectation of P7, its note "The fixes")

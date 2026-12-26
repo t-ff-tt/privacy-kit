@@ -5,6 +5,7 @@ is refused, never guessed. Every value is built at run time.
 """
 import random
 
+import files_run
 from caught import caught
 from evaluation import planted, runner
 from evaluation.masked import MaskedValue
@@ -38,7 +39,7 @@ def test_two_files_in_one_folder_a_value_in_one_name_by_the_commit_mode():  # PO
 
 def test_two_files_in_one_folder_a_value_in_one_name_by_the_scan_mode():  # PO2
     plain, named = ("docs/notes.txt", b"one\n"), (f"docs/{cpf('PO2')}.txt", b"one\n")
-    got = caught((runner.RunnerError,), lambda: runner.run([[plain, named]]))
+    got = caught((runner.RunnerError,), lambda: files_run.run([[plain, named]]))
     assert got == [{"outcome": "block", "findings": [{"types": ["cpf"], "place": "path", "file": 1, "line": None}]}]
 
 

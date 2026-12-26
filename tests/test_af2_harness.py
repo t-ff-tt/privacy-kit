@@ -11,6 +11,7 @@ import sys
 
 import pytest
 
+import files_run
 from caught import caught
 from evaluation import reader, runner
 from evaluation.masked import MaskedValue
@@ -117,13 +118,13 @@ def fake_kit(folder, lines, code):
 
 def test_the_files_run_refuses_an_exit_1_with_no_output(tmp_path):  # RX1
     python = fake_kit(tmp_path, [], 1)
-    assert caught(named, lambda: runner.run([[("a.txt", b"one\n")]], python=python)) == (
+    assert caught(named, lambda: files_run.run([[("a.txt", b"one\n")]], python=python)) == (
         "RunnerError: the kit's summary does not agree with its exit and its lines")
 
 
 def test_the_files_run_refuses_an_exit_1_that_says_clean(tmp_path):  # RX2
     python = fake_kit(tmp_path, ["kit: clean: 1 file"], 1)
-    assert caught(named, lambda: runner.run([[("a.txt", b"one\n")]], python=python)) == (
+    assert caught(named, lambda: files_run.run([[("a.txt", b"one\n")]], python=python)) == (
         "RunnerError: the kit's summary does not agree with its exit and its lines")
 
 
