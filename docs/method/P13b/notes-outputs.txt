@@ -1,6 +1,6 @@
 # P13b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy; section 30 at the commit of the terms list taken for missing, what the new lines of the public list say of v1.0.0; section 31 at the commit of a PDF and a Git LFS pointer, what the new lines of the public list say of v1.0.0; section 32 at the commit of what is printed of an exception and of a path, what the new lines of the public list say of v1.0.0; section 33 at the commit of the messages and the paths, what the new lines of the public list say of v1.0.0. The clock at this bring, by bring.py's `date`: Fri Dec 25 21:58:19 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy; section 30 at the commit of the terms list taken for missing, what the new lines of the public list say of v1.0.0; section 31 at the commit of a PDF and a Git LFS pointer, what the new lines of the public list say of v1.0.0; section 32 at the commit of what is printed of an exception and of a path, what the new lines of the public list say of v1.0.0; section 33 at the commit of the messages and the paths, what the new lines of the public list say of v1.0.0; sections 34 to 44 at the report, what was measured on the code that lands. The clock at this bring, by bring.py's `date`: Fri Dec 25 23:05:11 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13b.out: P13b's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
 
@@ -1124,3 +1124,325 @@ Fri Dec 25 21:55:57 -03 2026
   kit status, the kit under the home: exit 0; pre-push: the kit's; it runs <top>/someone/tools/venv/bin/python
 exit 0
 Fri Dec 25 21:55:58 -03 2026
+
+## 34. suite-p13b-k1.out: the whole suite on D's commit
+
+Fri Dec 25 21:55:52 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 480.23s (0:08:00); expected 442 s of tests
+  no failure
+part 2, 298 functions: exit 1; 1 failed, 557 passed in 441.59s (0:07:21); expected 404 s of tests
+FAILED tests/test_rules.py::test_every_rule_is_linear_in_its_hits[stamp_cnpj-line-shipped]
+part 3, 299 functions: exit 0; 798 passed in 446.24s (0:07:26); expected 404 s of tests
+  no failure
+part 4, 299 functions: exit 0; 754 passed in 430.28s (0:07:10); expected 404 s of tests
+  no failure
+part 5, 299 functions: exit 0; 457 passed in 444.18s (0:07:24); expected 404 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 2568 deselected in 4.68s
+the 1 tests that fell in a part, once more, alone: exit 0; 23 passed in 47.58s
+  fell in a part, and passed alone: tests/test_rules.py::test_every_rule_is_linear_in_its_hits[stamp_cnpj-line-shipped]
+the longest files: test_timing.py 546 s; test_counts.py 480 s; test_af_instrument.py 205 s; test_rules.py 169 s; test_af2_instrument.py 92 s; test_tools.py 90 s; test_p13a_push.py 88 s; test_push.py 42 s
+the longest tests: test_counts_with_the_kit 479 s; test_timing_takes_a_dense_file 108 s; test_timing_fails_past_a_limit 59 s; test_timing_times_a_hook_by_its_python 59 s; test_timing_runs_the_kits_rules 59 s; test_timing_fails_a_hook_that_fails 54 s; test_timing_passes_within_its_limits 51 s; test_a_co_author_stands_in_every_message_of_the_second_histo 51 s
+passed 2571 of the 2571 collected; the tree still: yes (180cdccec3cb5e9d); 534 s
+exit 0
+Fri Dec 25 22:04:45 -03 2026
+
+## 35. suite-p13b-k2.out: the same on A's
+
+Fri Dec 25 22:13:07 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 410.07s (0:06:50); expected 479 s of tests
+  no failure
+part 2, 297 functions: exit 0; 806 passed in 376.54s (0:06:16); expected 439 s of tests
+  no failure
+part 3, 296 functions: exit 0; 469 passed in 352.67s (0:05:52); expected 439 s of tests
+  no failure
+part 4, 314 functions: exit 0; 533 passed in 371.35s (0:06:11); expected 439 s of tests
+  no failure
+part 5, 297 functions: exit 0; 785 passed in 361.64s (0:06:01); expected 439 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 2594 deselected in 5.49s
+the longest files: test_counts.py 410 s; test_timing.py 338 s; test_af_instrument.py 184 s; test_rules.py 107 s; test_af2_instrument.py 87 s; test_tools.py 85 s; test_p13a_push.py 85 s; test_p13b_unread.py 50 s
+the longest tests: test_counts_with_the_kit 409 s; test_timing_takes_a_dense_file 59 s; test_timing_fails_a_program_that_is_not_the_kit 38 s; test_the_history_s_limit_is_a_limit 37 s; test_a_co_author_stands_in_every_message_of_the_second_histo 36 s; test_timing_passes_within_its_limits 36 s; test_timing_times_a_hook_by_its_python 33 s; test_timing_fails_a_hook_that_fails 33 s
+passed 2597 of the 2597 collected; the tree still: yes (fef707f06e1f2a99); 416 s
+exit 0
+Fri Dec 25 22:20:04 -03 2026
+
+## 36. suite-p13b-k3b.out: the same on B's and G's
+
+Fri Dec 25 22:23:03 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 413.67s (0:06:53); expected 409 s of tests
+  no failure
+part 2, 299 functions: exit 0; 921 passed in 375.13s (0:06:15); expected 364 s of tests
+  no failure
+part 3, 298 functions: exit 0; 499 passed in 382.44s (0:06:22); expected 364 s of tests
+  no failure
+part 4, 300 functions: exit 0; 470 passed in 367.69s (0:06:07); expected 364 s of tests
+  no failure
+part 5, 313 functions: exit 0; 714 passed in 365.02s (0:06:05); expected 364 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 2605 deselected in 5.57s
+the longest files: test_counts.py 414 s; test_timing.py 359 s; test_af_instrument.py 182 s; test_rules.py 111 s; test_p13a_push.py 85 s; test_af2_instrument.py 85 s; test_tools.py 84 s; test_p13b_unread.py 52 s
+the longest tests: test_counts_with_the_kit 413 s; test_timing_takes_a_dense_file 64 s; test_timing_times_a_hook_by_its_python 43 s; test_timing_fails_a_hook_that_fails 40 s; test_timing_runs_the_kits_rules 38 s; test_timing_fails_past_a_limit 38 s; test_timing_passes_within_its_limits 34 s; test_a_co_author_stands_in_every_message_of_the_second_histo 33 s
+passed 2608 of the 2608 collected; the tree still: yes (8af6af3db8e2ea0d); 420 s
+exit 0
+Fri Dec 25 22:30:03 -03 2026
+
+## 37. suite-p13b-k4b.out: the same on C's
+
+Fri Dec 25 22:35:41 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 429.52s (0:07:09); expected 413 s of tests
+  no failure
+part 2, 304 functions: exit 0; 608 passed in 400.75s (0:06:40); expected 372 s of tests
+  no failure
+part 3, 315 functions: exit 0; 813 passed in 389.65s (0:06:29); expected 372 s of tests
+  no failure
+part 4, 305 functions: exit 0; 499 passed in 391.58s (0:06:31); expected 372 s of tests
+  no failure
+part 5, 304 functions: exit 0; 722 passed in 395.06s (0:06:35); expected 372 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 2643 deselected in 5.61s
+the longest files: test_counts.py 430 s; test_timing.py 401 s; test_af_instrument.py 184 s; test_rules.py 126 s; test_af2_instrument.py 86 s; test_tools.py 85 s; test_p13a_push.py 84 s; test_p13b_unread.py 52 s
+the longest tests: test_counts_with_the_kit 429 s; test_timing_takes_a_dense_file 74 s; test_timing_fails_a_program_that_is_not_the_kit 42 s; test_timing_times_a_hook_by_its_python 42 s; test_a_co_author_stands_in_every_message_of_the_second_histo 41 s; test_the_history_s_limit_is_a_limit 41 s; test_timing_passes_within_its_limits 40 s; test_timing_fails_past_a_limit 39 s
+passed 2646 of the 2646 collected; the tree still: yes (daed3d3ff993b94d); 436 s
+exit 0
+Fri Dec 25 22:42:57 -03 2026
+
+## 38. suite-p13b-k5c.out: the same on E's and F's, the last of code
+
+Fri Dec 25 22:53:47 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 393.17s (0:06:33); expected 429 s of tests
+  no failure
+part 2, 306 functions: exit 0; 515 passed in 361.43s (0:06:01); expected 393 s of tests
+  no failure
+part 3, 307 functions: exit 0; 1084 passed in 356.58s (0:05:56); expected 393 s of tests
+  no failure
+part 4, 307 functions: exit 0; 507 passed in 348.87s (0:05:48); expected 393 s of tests
+  no failure
+part 5, 308 functions: exit 0; 536 passed in 360.02s (0:06:00); expected 393 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 2643 deselected in 5.60s
+the longest files: test_counts.py 393 s; test_timing.py 349 s; test_af_instrument.py 167 s; test_rules.py 108 s; test_af2_instrument.py 80 s; test_p13a_push.py 78 s; test_tools.py 76 s; test_p13b_unread.py 49 s
+the longest tests: test_counts_with_the_kit 392 s; test_timing_takes_a_dense_file 64 s; test_timing_fails_a_hook_that_fails 38 s; test_timing_fails_past_a_limit 36 s; test_timing_runs_the_kits_rules 36 s; test_timing_passes_within_its_limits 36 s; test_timing_times_a_hook_by_its_python 35 s; test_a_co_author_stands_in_every_message_of_the_second_histo 34 s
+passed 2646 of the 2646 collected; the tree still: yes (c4f9acfda6601be4); 400 s
+exit 0
+Fri Dec 25 23:00:27 -03 2026
+
+## 39. landed-instrument-p13b.out: the step's mutants, commit by commit, by the acceptance's instrument on the code of each
+
+Fri Dec 25 23:04:16 -03 2026
+round k1: refusal-as-missing: at an assertion of its own case
+round k1: nothing-is-ever-missing: at an assertion of its own case
+round k1: file-for-a-folder-as-missing: at an assertion of its own case
+round k1: conflict-s-id-asked-for: at an assertion of its own case
+round k1: empty-home-taken: at an assertion of its own case
+round k1: list-with-a-nul-read: at an assertion of its own case
+round k1: conflict-as-missing: at an assertion of its own case
+round k1: scan-s-dead-link-as-missing: at an assertion of its own case
+round k1: dead-link-at-the-list-alone: at an assertion of its own case
+round k1: home-that-is-no-folder-refused: at an assertion of its own case
+round k1: kit-s-folder-a-file-as-missing: at an assertion of its own case
+round k1: terms-never-read: at an assertion of its own case
+round k1: home-of-no-account-asked: at an assertion of its own case
+round k1: nul-in-a-comment-refused: at an assertion of its own case
+round k1: conflict-asked-by-the-message: at an assertion of its own case
+round k1: conflict-left-out-of-the-commit: at an assertion of its own case
+round k1: commit-working-folder: at an assertion of its own case
+round k1: commit-deleted-read: at an assertion of its own case
+round k1: commit-symlink-skipped: at an assertion of its own case
+round k1: commit-size-read: at an assertion of its own case
+round k1: commit-gitlink-read: at an assertion of its own case
+round k1: commit-retyped-skipped: at an assertion of its own case
+round k1: commit-needs-head: at an assertion of its own case
+round k1: kit-s-own-repository-not-asked: at an assertion of its own case
+round k1: tree-of-now-not-asked: at an assertion of its own case
+round k1: kit-s-question-with-a-git-dir: at an assertion of its own case
+round k1: ctrl-c-traceback-as-it-loads: at an assertion of its own case
+round k1: ctrl-c-traceback-of-the-command: at an assertion of its own case
+round k1: ctrl-c-ends-by-a-code: at an assertion of its own case
+round k1: ctrl-c-reaches-the-child: at an assertion of its own case
+round k1: terms-flag-path-ignored: at an assertion of its own case
+round k1: kit-home-fixed: at an assertion of its own case
+round k1: required-never-met: at an assertion of its own case
+round k1: unreadable-skipped: at an assertion of its own case
+round k1: review-no-way-out: at an assertion of its own case
+round k1: old-trap-cause-swapped: at an assertion of its own case
+round k1: terms-dangling-link-off: at an assertion of its own case
+round k1: commit-reads-from-the-second-line: at an assertion of its own case
+round k1: exception-review-lifts-findings: at an assertion of its own case
+round k2: pdf-read-as-text: at an assertion of its own case
+round k2: pdf-mark-anywhere: at an assertion of its own case
+round k2: pdf-with-a-nul-as-a-pdf: at an assertion of its own case
+round k2: pointer-old-address-off: at an assertion of its own case
+round k2: pointer-extension-first-off: at an assertion of its own case
+round k2: pointer-blank-line-off: at an assertion of its own case
+round k2: pointer-crlf-off: at an assertion of its own case
+round k2: pointer-and-more: at an assertion of its own case
+round k2: review-lifted-by-any-bytes: at an assertion of its own case
+round k2: pdf-mark-first-alone: at an assertion of its own case
+round k2: pdf-in-review-unsearched: at an assertion of its own case
+round k2: pdf-in-the-message-s-reader: at an assertion of its own case
+round k2: pointer-first-address-off: at an assertion of its own case
+round k2: pointer-extension-last-off: at an assertion of its own case
+round k2: pointer-ends-kept: at an assertion of its own case
+round k2: pointer-by-its-first-line: at an assertion of its own case
+round k2: pointer-past-its-size: at an assertion of its own case
+round k2: corpus-counts-a-pdf-as-read: at an assertion of its own case
+round k2: pdf-blank-lines-off: at an assertion of its own case
+round k2: pdf-exception-lifts-findings: at an assertion of its own case
+round k2: pointer-read-as-text: at an assertion of its own case
+round k2: pointer-extension-off: at an assertion of its own case
+round k2: pointer-extension-s-name-narrow: at an assertion of its own case
+round k2: pointer-sign-off: at an assertion of its own case
+round k2: pointer-anywhere: at an assertion of its own case
+round k2: unread-never-lifted: at an assertion of its own case
+round k2: unreadable-skipped: at an assertion of its own case
+round k2: commit-reads-from-the-second-line: at an assertion of its own case
+round k2: exception-review-lifts-findings: at an assertion of its own case
+round k3b: exception-path-printed: at an assertion of its own case
+round k3b: exception-reason-printed: at an assertion of its own case
+round k3b: bracket-address-as-its-rule: at an assertion of its own case
+round k3b: bracket-leaves-the-mark: at an assertion of its own case
+round k3b: bracket-changes-the-excerpt: at an assertion of its own case
+round k3b: key-twice-the-last-holds: at an assertion of its own case
+round k3b: exception-type-printed: at an assertion of its own case
+round k3b: exception-field-not-searched-printed: at an assertion of its own case
+round k3b: bracket-address-stops-at-a-mark: at an assertion of its own case
+round k3b: bracket-leaves-the-home-s-rest: at an assertion of its own case
+round k3b: terminal-encoding-strict: at an assertion of its own case
+round k3b: path-hits-not-merged: at an assertion of its own case
+round k4b: typed-dot-kept: at an assertion of its own case
+round k4b: doubled-slash-kept: at an assertion of its own case
+round k4b: folder-as-unreadable: at an assertion of its own case
+round k4b: sha256-unsaid: at an assertion of its own case
+round k4b: sha256-with-no-commit: at an assertion of its own case
+round k4b: sha256-way-with-no-id-at-the-commit: at an assertion of its own case
+round k4b: output-flushed-for-nothing: at an assertion of its own case
+round k4b: long-reading-unsaid: at an assertion of its own case
+round k4b: written-dot-kept: at an assertion of its own case
+round k4b: step-back-folded: at an assertion of its own case
+round k4b: missing-as-unreadable: at an assertion of its own case
+round k4b: sha256-before-the-summary: at an assertion of its own case
+round k4b: sha256-past-its-bytes: at an assertion of its own case
+round k4b: sha256-way-with-no-id-in-the-push: at an assertion of its own case
+round k4b: closed-output-flushed: at an assertion of its own case
+round k4b: short-reading-said-too: at an assertion of its own case
+round k4b: own-hooks-path-as-any-other: at an assertion of its own case
+round k4b: relative-hooks-path-as-its-own: at an assertion of its own case
+round k4b: any-hooks-path-as-its-own: at an assertion of its own case
+round k4b: hooks-path-that-fails-as-its-own: at an assertion of its own case
+round k4b: no-working-tree-guessed: at an assertion of its own case
+round k4b: old-git-unnamed: at an assertion of its own case
+round k4b: git-s-version-by-its-minor: at an assertion of its own case
+round k4b: hook-refused-as-missing: at an assertion of its own case
+round k4b: hooks-path-not-expanded: at an assertion of its own case
+round k4b: empty-hooks-path-as-not-set: at an assertion of its own case
+round k4b: other-hooks-path-as-not-set: at an assertion of its own case
+round k4b: installer-s-top-in-another-environment: at an assertion of its own case
+round k4b: no-git-in-the-installer: at an assertion of its own case
+round k4b: oldest-git-refused-by-name: at an assertion of its own case
+round k4b: hooks-folder-refused-as-empty: at an assertion of its own case
+round k4b: hook-text-changed: at an assertion of its own case
+round k4b: install-follows-a-link: at an assertion of its own case
+round k4b: install-hookspath-ignored: at an assertion of its own case
+round k4b: install-inside-allowed: at an assertion of its own case
+round k4b: install-folder-local: at an assertion of its own case
+round k4b: status-hookspath-ignored: at an assertion of its own case
+round k4b: linked-worktree-not-a-repository: at an assertion of its own case
+round k4b: history-submodule-read: at an assertion of its own case
+round k4b: repository-exceptions-off: at an assertion of its own case
+round k4b: repository-terms-off: at an assertion of its own case
+round k4b: history-review-uncounted: at an assertion of its own case
+round k4b: history-review-off: at an assertion of its own case
+round k4b: review-any-path: at an assertion of its own case
+round k4b: review-any-type: at an assertion of its own case
+round k4b: commit-symlink-skipped: at an assertion of its own case
+round k4b: commit-gitlink-read: at an assertion of its own case
+round k4b: scan-path-as-typed: at an assertion of its own case
+round k4b: config-after-search: at an assertion of its own case
+round k4b: push-failed-passes: at an assertion of its own case
+round k4b: fetch-said-before-the-rest: at an assertion of its own case
+round k5c: runner-exit-unchecked: at an assertion of its own case
+round k5c: runner-line-dropped: at an assertion of its own case
+round k5c: runner-branch-ignored: at an assertion of its own case
+round k5c: runner-files-no-flag: at an assertion of its own case
+round k5c: run-coherence-off: at an assertion of its own case
+round k5c: files-run-summary-unread: at an assertion of its own case
+round k5c: commit-symlink-skipped: at an assertion of its own case
+round k5c: help-broad-again: at an assertion of its own case
+round k5c: walked-and-not-searched: at an assertion of its own case
+round k5c: files-run-first-file: at an assertion of its own case
+mutants: 135; at an assertion of its own case, by the last round of each: 135
+exit 0
+Fri Dec 25 23:04:16 -03 2026
+
+## 40. size-landed-3-p13b.out: the step's lines outside docs/, by item, from its start (decision 32's unit)
+
+Fri Dec 25 23:04:36 -03 2026
+the README's count of the public list: 1 lines; tools 1
+A, a PDF and a pointer: 250 lines; src 40, tests 153, mutants 52, tools 5
+B, what is printed: 154 lines; src 26, tests 108, mutants 20
+C, the messages and the paths: 495 lines; src 128, tests 307, mutants 60
+the line before a long reading (question 6): 27 lines; src 3, tests 20, mutants 4
+D, never "not there", and its two doors: 408 lines; src 88, tests 274, mutants 46
+E, the help and the docstrings: 24 lines; src 8, tests 14, mutants 2
+F, what nobody uses: 127 lines; src 5, tests 107, mutants 6, tools 9
+G, a key given twice: 17 lines; src 4, tests 11, mutants 2
+the older mutants whose line moves: 41 lines; mutants 41
+unplaced: 0
+in all: 1,544 lines added outside docs/; src 302
+exit 0
+Fri Dec 25 23:04:36 -03 2026
+
+## 41. history-k4b-p13b.out: this repository's whole history read by the code of C's commit
+
+Fri Dec 25 22:34:30 -03 2026
+kit: exceptions: 1
+kit: exception: docs/method/expectations/P12.md: password_assignment: 5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8: the approved expectation's own example of a common word that a typed key blocks, no secret
+kit: identities: 7
+kit: clean: 255 commits, 2223 files, 1 tag, 4 names
+kit: private terms: off: --no-private-terms
+kit: reading 255 commits and 2223 files before anything else is said
+exit 0
+Fri Dec 25 22:35:17 -03 2026
+
+## 42. image-times-landed-p13b.out: the push and the history with a new image in each commit, on the code that lands, alone on the machine
+
+Fri Dec 25 23:02:53 -03 2026
+k5c: 622 own files, 1000 commits, a new image in each, 99 of them over 1 MiB
+a push of 10 commits to a branch the remote has: 1.444 s of 3, exit 1: within
+the same as a new branch: 1.483 s of 5, exit 1: within
+the history: 57.3 s of 60, exit 3, ['kit: review: 999 places']: within; with its making, 67 s
+exit 0
+Fri Dec 25 23:04:16 -03 2026
+
+## 43. image-pushes-k4b-p13b.out: the same two pushes by the code of before and by the code of C's commit, one after another, over the same files
+
+Fri Dec 25 22:46:38 -03 2026
+k4b: 621 own files; in the last ten commits 2,117,625 bytes; the largest: docs/DECISIONS.md 538,373, tools/mutants.json 503,061, docs/method/AF/notes-outputs.txt 227,066
+kit-b1: to a branch the remote has 1.428 s, exit 1; as a new branch 1.466 s, exit 1
+kit-k4b: to a branch the remote has 1.461 s, exit 1; as a new branch 1.473 s, exit 1
+kit-b1: to a branch the remote has 1.425 s, exit 1; as a new branch 1.464 s, exit 1
+kit-k4b: to a branch the remote has 1.434 s, exit 1; as a new branch 1.469 s, exit 1
+exit 0
+Fri Dec 25 22:47:39 -03 2026
+
+## 44. timing-landed-p13b.out: the kit's times on the code that lands, alone on the machine
+
+Fri Dec 25 23:00:43 -03 2026
+the kit: sha256 3575ec5dc979833047f43b4165e5fdc55dd7543b8d9f1f7e156a773d27ebf316 (src/privacy_kit/, the runner and the reader)
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path, meta_user_id), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.630 s, exit 0; limit 1 s: within
+a commit of 1000 files: 8.248 s, exit 0; limit 10 s: within
+the trap: 2.210 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 622; limit 1048576 bytes: within
+the slowest search: 0.299 s, in this process; limit 2 s: within
+a dense file: 0.681 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 44.113 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 53.424 s, exit 0; limit 60 s: within
+the installed hook: 0.620 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.732 s, exit 0; limit 1 s: within
+a push to a branch the remote has, 10 commits of 1000: 1.558 s, exit 0, 10 commits read; limit 3 s: within
+a push of a new branch, 10 commits of 1000: 1.506 s, exit 0, 10 commits read; limit 5 s: within
+timing: 12 measures; within their limits: 12
+exit 0
+Fri Dec 25 23:02:53 -03 2026

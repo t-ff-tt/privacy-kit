@@ -1,0 +1,70 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1146,
+   "excerpt": "passed 2571 of the 2571 collected; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1166,
+   "excerpt": "passed 2597 of the 2597 collected; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1186,
+   "excerpt": "passed 2608 of the 2608 collected; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1206,
+   "excerpt": "passed 2646 of the 2646 collected; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1226,
+   "excerpt": "passed 2646 of the 2646 collected; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1374,
+   "excerpt": "by the last round of each"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1392,
+   "excerpt": "in all: 1,544 lines added outside docs/"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1402,
+   "excerpt": "kit: clean: 255 commits, 2223 files, 1 tag,"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1414,
+   "excerpt": "the history: 57.3 s of 60, exit 3,"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1422,
+   "excerpt": "kit-b1: to a branch the remote has 1.428 s, exit 1; as a new branch 1.466 s, exit 1"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1446,
+   "excerpt": "timing: 12 measures; within their limits: 12"
+  }
+ ]
+}
