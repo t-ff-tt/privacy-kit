@@ -1,6 +1,6 @@
 # P13c's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say; section 27 at the commit of the private term written another way, what the public lists' lines say; section 28 at the commit of the CPF and the CNPJ with their punctuation, glued, what the public lists' lines say; section 29 at the commit of the texts that decision 183's note left, what the public lists' lines say. The clock at this bring, by bring.py's `date`: Sat Dec 26 14:09:38 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say; section 27 at the commit of the private term written another way, what the public lists' lines say; section 28 at the commit of the CPF and the CNPJ with their punctuation, glued, what the public lists' lines say; section 29 at the commit of the texts that decision 183's note left, what the public lists' lines say; sections 30 to 34 at the step's report, what its commits answered to their checks, its size, and what it says of an exception of v1.0.0. The clock at this bring, by bring.py's `date`: Sat Dec 26 14:46:35 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13c.out: the session's checks at P13c's start, with the two arguments of P13b's close
 
@@ -693,3 +693,58 @@ the way out, the code after a prompt: with no exception exit 1, with the page's 
 X: 43 forms and 3 ways out; not as said: 0
 exit 0
 Sat Dec 26 14:09:38 -03 2026
+
+## 30. commits-digest-p13c.out: what each of the step's commits answered to its own checks: the suite, the None-check, no_red, broad_except, the instrument over its mutants, and this repository's history by its code where a rule changed
+
+Sat Dec 26 14:46:32 -03 2026
+a, 427f4aa: the suite 2681 of 2681; the None-check, 2681 judged, 0 still passing; no_red, 4 test functions new or changed, 4 with no red, whose 4 mutants die at an assertion of their own case; broad_except 0; the instrument 4 of 4
+w, 70de2a2: the suite 2734 of 2734; the None-check, 2734 judged, 0 still passing; no_red, 6 test functions new or changed, 2 with no red, whose 13 mutants die at an assertion of their own case; broad_except 0; the instrument 42 of 42; this repository's history by its code, clean: 267 commits, 2364 files, 1 tag, 4 names
+s, 3fbd6f2: the suite 2804 of 2804, 5 of them, that measure time, once more alone, and passed there: test_rules.py::test_every_rule_is_linear_in_its_hits; test_timing.py::test_timing_times_a_hook_by_its_python; the None-check, 2804 judged, 0 still passing; no_red, 7 test functions new or changed, 5 with no red, whose 28 mutants die at an assertion of their own case; broad_except 0; the instrument 35 of 35, 1 of them run again alone, after a test of time in its file had fallen beside the suite; this repository's history by its code, clean: 268 commits, 2378 files, 1 tag, 4 names
+t, 20dc284: the suite 2898 of 2898, 4 of them, that measure time, once more alone, and passed there: test_rules.py::test_every_rule_is_linear_in_its_hits; test_timing.py::test_timing_times_a_hook_by_its_python; the None-check, 2898 judged, 0 still passing; no_red, 6 test functions new or changed, 4 with no red, whose 12 mutants die at an assertion of their own case; broad_except 0; the instrument 63 of 64, and terms-point-past-the-last: at its declared fall; this repository's history by its code, clean: 269 commits, 2393 files, 1 tag, 4 names
+n, b14f6cd: the suite 2911 of 2911; the None-check, 2911 judged, 0 still passing; no_red, 5 test functions new or changed, 3 with no red, whose 28 mutants die at an assertion of their own case; broad_except 0; the instrument 11 of 11; this repository's history by its code, clean: 270 commits, 2406 files, 1 tag, 4 names
+x, 571c9f5: the suite 2911 of 2911
+not as asked: 0
+exit 0
+Sat Dec 26 14:46:32 -03 2026
+
+## 31. size-landed-p13c.out: the step's size on the commits that landed, outside docs/, by commit and by file, beside the estimate and the ceiling
+
+Sat Dec 26 14:46:32 -03 2026
+a, 427f4aa: 98 lines: tests/test_p13c_rules.py 41, tests/test_p13c_terms.py 48, tools/mutants.json 9
+w, 70de2a2: 207 lines: README.md 1, src/privacy_kit/rules.py 61, tests/test_p13c_rules.py 70, tools/mutants.json 75
+s, 3fbd6f2: 181 lines: README.md 1, src/privacy_kit/rules.py 42, tests/test_p13c_rules.py 73, tools/mutants.json 65
+t, 20dc284: 352 lines: README.md 1, src/privacy_kit/personal.py 13, src/privacy_kit/terms.py 132, tests/test_p13c_terms.py 89, tools/mutants.json 117
+n, b14f6cd: 41 lines: README.md 1, src/privacy_kit/personal.py 3, tests/test_p13c_rules.py 17, tests/test_personal.py 1, tools/mutants.json 19
+x, 571c9f5: 1 lines: README.md 1
+the sum of the commits: 880
+the step, from a34faf4 to 571c9f5: 849 lines added outside docs/, 250 of them in src/: README.md 1, src/privacy_kit/personal.py 16, src/privacy_kit/rules.py 102, src/privacy_kit/terms.py 132, tests/test_p13c_rules.py 187, tests/test_p13c_terms.py 133, tests/test_personal.py 1, tools/mutants.json 277
+the estimate: 850 to 1000; the ceiling: 1500
+exit 0
+Sat Dec 26 14:46:32 -03 2026
+
+## 32. same-code-p13c.out: the code that the expectation's measures ran on is the code that landed: each file of src/, and the measured kit's own sha256
+
+Sat Dec 26 14:37:17 -03 2026
+the commit: b14f6cd
+the files of src/ equal to the frozen copy's, by sha256: 13 of 13; others there: 0
+the measured kit's sha256 on the commit: 9ab052fb9e32b0475751be0e86257d8afdf0f0f8ed481b0700ad3382ed815b00; the times' own: 9ab052fb9e32b0475751be0e86257d8afdf0f0f8ed481b0700ad3382ed815b00; equal: yes
+exit 0
+Sat Dec 26 14:37:17 -03 2026
+
+## 33. excerpts-p13c.out: whether an exception that lifts a line under v1.0.0 still lifts it, over the passwords' grid: the forms where it no longer does
+
+Sat Dec 26 14:37:26 -03 2026
+41314 lines, 21732 stopped by v1.0.0; lifted by its own exceptions under the code before the step: 21267; under the new code: 21249; no longer lifted: 18; lifted again: 0
+  a.py 'postgres://${U:-app}:${PW:-§}@db/x': 6 lines, by their kind: one that ends in a key's word
+  a.txt 'postgres://${U:-app}:${PW:-§}@db/x': 6 lines, by their kind: one that ends in a key's word
+  a.yml 'postgres://${U:-app}:${PW:-§}@db/x': 6 lines, by their kind: one that ends in a key's word
+exit 0
+Sat Dec 26 14:37:28 -03 2026
+
+## 34. check-tests-p13c.out: the tests deleted, changed or marked since the step's start, by tools/check_tests.py
+
+Sat Dec 26 14:46:32 -03 2026
+tests: 1236 before, 1255 after
+changed: tests/test_personal.py::test_a_cpf_glued_passes (assertions 1 -> 1, lines 3 -> 3)
+exit 0
+Sat Dec 26 14:46:34 -03 2026

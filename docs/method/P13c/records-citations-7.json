@@ -1,0 +1,88 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 157,
+   "excerpt": "the copy: v1.0.0 alone stops 722 lines, in 39 places; it alone stops 5967"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 156,
+   "excerpt": "the code before the step: v1.0.0 alone stops 1888 lines, in 134 places; it alone stops 3194"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 176,
+   "excerpt": "all: 100000 texts, 226081 hits of before, texts that lose one: 0; hits added: 35071"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 190,
+   "excerpt": "all: 57200 lines, lost 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 700,
+   "excerpt": "a, 427f4aa: the suite 2681 of 2681; the None-check, 2681 judged, 0 still passing; no_red, 4 test functions new or changed, 4 with no red, whose 4 mutants die at an assertion of their own case; broad_except 0; the instrument 4 of 4"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 703,
+   "excerpt": "t, 20dc284: the suite 2898 of 2898, 4 of them, that measure time, once more alone, and passed there: test_rules.py::test_every_rule_is_linear_in_its_hits; test_timing.py::test_timing_times_a_hook_by_its_python; the None-check, 2898 judged, 0 still passing; no_red, 6 test functions new or changed, 4 with no red, whose 12 mutants die at an assertion of their own case; broad_except 0; the instrument 63 of 64, and terms-point-past-the-last: at its declared fall; this repository's history by its code, clean: 269 commits, 2393 files, 1 tag, 4 names"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 705,
+   "excerpt": "x, 571c9f5: the suite 2911 of 2911"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 720,
+   "excerpt": "the step, from a34faf4 to 571c9f5: 849 lines added outside docs/, 250 of them in src/: README.md 1, src/privacy_kit/personal.py 16, src/privacy_kit/rules.py 102, src/privacy_kit/terms.py 132, tests/test_p13c_rules.py 187, tests/test_p13c_terms.py 133, tests/test_personal.py 1, tools/mutants.json 277"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 729,
+   "excerpt": "the files of src/ equal to the frozen copy's, by sha256: 13 of 13; others there: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 737,
+   "excerpt": "41314 lines, 21732 stopped by v1.0.0; lifted by its own exceptions under the code before the step: 21267; under the new code: 21249; no longer lifted: 18; lifted again: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 748,
+   "excerpt": "changed: tests/test_personal.py::test_a_cpf_glued_passes (assertions 1 -> 1, lines 3 -> 3)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 337,
+   "excerpt": "a history of 1000 commits: 40.818 s, exit 0; limit 60 s: within"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 353,
+   "excerpt": "the history: 55.4 s of 60, exit 3, ['kit: review: 999 places']: within; with its making, 66 s"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 438,
+   "excerpt": "5 mutants: 0 die at an assertion of their own case"
+  }
+ ]
+}
