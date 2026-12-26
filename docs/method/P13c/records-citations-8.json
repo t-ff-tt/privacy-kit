@@ -1,0 +1,88 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 767,
+   "excerpt": "C-01 Serverless's references in a URL: v1.0.0 stops, before stops, now stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 788,
+   "excerpt": "C-03 a password that reads as a call: v1.0.0 passes, before passes, now passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 808,
+   "excerpt": "C-08 npm's _auth, a file with Windows' line ends: v1.0.0 passes, before passes, now passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 820,
+   "excerpt": "C-10 a term listed with a hyphen, written with a _: v1.0.0 passes, before passes, now passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 849,
+   "excerpt": "R-01 (a) a default in a call given to tpl, super and a key's word: v1.0.0 stops, before passes, now passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 921,
+   "excerpt": "R-02 a default of words with an escaped quote in it: v1.0.0 stops, before passes, now passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 932,
+   "excerpt": "R-05 a key inside a template with no quotes around it: v1.0.0 stops, before stops, now stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 949,
+   "excerpt": "T2 a field with two blanks before its sign: v1.0.0 passes, before passes, now passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 952,
+   "excerpt": "T3 an index with a blank before its bracket: v1.0.0 stops, before passes, now stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 958,
+   "excerpt": "92 forms on three versions; not as said 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 975,
+   "excerpt": "10 ways out, on two versions; not as said 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 992,
+   "excerpt": "Portuguese, 1,048,239 characters: 1 terms 0.93 to 0.94 s; 25 terms 0.99 to 0.99 s; 100 terms 1.12 to 1.12 s; 500 terms 1.84 to 1.85 s"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1003,
+   "excerpt": "docker-compose.yml: v1.0.0 passes; the step's code stops, password_assignment"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1025,
+   "excerpt": "2 of the two lived before; 8 mutants of the three cases, each at an assertion of its own: yes"
+  }
+ ]
+}

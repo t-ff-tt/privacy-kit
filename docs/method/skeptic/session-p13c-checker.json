@@ -1,0 +1,419 @@
+{
+ "checked": [
+  "Clock and tree: start 15:58, last look 16:14, by date. HEAD fe0ae02, tree clean, nothing written. Everything below was read, nothing was run: no rung here is above the path followed in the code.",
+  "The expectation, whole, against outputs 8 to 24. Every Before and After of its table is given by output 12, and the numbers of the grid, the terms, the alarms, the times and the size by outputs 9 to 23. Not in any output: 613, 44 and the reading of the 13 files.",
+  "The report, whole, against outputs 25 to 34, red.txt (titles, counts, each FAILED line ends in AssertionError) and the commits' list.",
+  "The step's words: git diff -U0 a34faf4 HEAD over docs and the README without docs/method; the notes in P12's list and in session-p12-checker.md (152 is what P12's outputs 50 and 51 say). Whole: not-caught.md, usage.md, false-alarms.md. In part: the README, START-HERE, STATUS (open items), PLAN.md 2.2, 2.5 and P13c's row, decisions 58, 64, 165, 181, 183, 186, 188 and 189.",
+  "1, rows and cases: both test files whole. Every row has its forms; one case asserts less than its row (C-05).",
+  "2, mutants: the old and new text of every new one read against its case, and of the moved ones of the password's and the URL's rules. None found that dies for another reason than its name says. U2, which has no red, is held by url-default-named and url-default-of-the-url, on P12's same forms; W6 by password-shell-default-passes. Read less closely: the moved mutants of terms.py and personal.py.",
+  "3, the public list: each new or changed line against its section (25 to 29) and against the code.",
+  "4, the false alarms' page: the new items against 15, 25 and 29, and the corrected sentence of its last section.",
+  "5 and 6: the list for P14 (its quotes are literal) and the lines for the release's note.",
+  "7, the other words: PLAN.md's four notes, the decisions' notes, STATUS, the start page, the glossary.",
+  "8, the leak read, over all the added lines, by kind: absolute paths with a user name 0, the owner's names 0, account names 0, e-mail addresses 0 (11 look-alikes, all Python decorators), token prefixes and key blocks 0, CPF, CNPJ or phone with punctuation 0, a subject of the owner's private life 0 (1 look-alike, the title of a decision on the README), runs of 40 characters or more: 4, each of 64, the length of a sha256. Read by pattern and by sample only: the six records-citations files and the regenerated readme-sentences files."
+ ],
+ "findings": [
+  {
+   "id": "C-01",
+   "severity": "medium",
+   "file": "docs/false-alarms.md",
+   "text_excerpt": "an exception for the excerpt, the value up to its end,",
+   "source": "tests/test_p13c_rules.py:28; src/privacy_kit/rules.py:458",
+   "source_excerpt": "\"a chart's template\": (\"a.yaml\", '<K>: \"{{ include \"§\" . }}\"', \"{{ include \")",
+   "problem": "The way out does not work for two of the item's own shapes. (1) A template between quotes: the excerpt is what v1.0.0 took, up to the first inner quote, `{{ include ` or `${lookup(var.db, `, and not the value up to its end. (2) A URL whose user has the default and whose password is a variable: the hit starts at `m.start(\"user\") + user.index(\":\") + 1`, on v1.0.0 as on main, so the excerpt is `-postgres}:${POSTGRES_PASSWORD}`, while the page's head says `the password alone of a URL`. Whoever follows the page takes the sha256 of another text and stays blocked. Output 29 ran only the first shape, the variable before the next field.",
+   "new_text": "an exception for the excerpt, which is the value up to its end; in a template between quotes, what comes before the first quote inside it, as `{{ include ` with its last space; and, in a URL whose user has a default or such a reference, what stands between its first colon and the `@`, as `-postgres}:${POSTGRES_PASSWORD}` (from v1.1.0, for Serverless's, the password alone): for the first,",
+   "blocks": true,
+   "rung": "the path followed in the code until the excerpt; for (1), also the test's third column",
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_p13c_rules.py",
+    "line": 28,
+    "excerpt": "\"a chart's template\": (\"a.yaml\", '<K>: \"{{ include \"§\" . }}\"', \"{{ include \")"
+   }
+  },
+  {
+   "id": "C-02",
+   "severity": "medium",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "On `main`, each is found, in cp850 by the letters that a line above names",
+   "source": "docs/method/P13c/notes-outputs.txt:602",
+   "source_excerpt": "still open: Mac Roman: v1.0.0 passes, this commit passes",
+   "problem": "The line's fourth form is `one in another encoding of one byte a letter, as cp850`, and the sentence says that main finds each. Main reads cp850 alone: Mac Roman passes, by output 27 and by the list's own line 49. The last section so promises a form that main still lets through.",
+   "new_text": "On `main`, each is found, but of the last cp850 alone, by the letters that a line above names",
+   "blocks": true,
+   "rung": "the recorded output",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13c/notes-outputs.txt",
+    "line": 602,
+    "excerpt": "still open: Mac Roman: v1.0.0 passes, this commit passes"
+   }
+  },
+  {
+   "id": "C-03",
+   "severity": "medium",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "one that reads as a key's name; one with a space, a `;`, an `&`, a `<` or a `>` in its first 8 characters; one with no other field in its string, as Redis's `host:6380,password=...,ssl=True`, or parted from it by a line's end or by a comma of its own;",
+   "source": "src/privacy_kit/rules.py:118, with 113 (FIELD), 114 (BESIDE), 116 (ENDS) and 369 (at - 500)",
+   "source_excerpt": "CALLED = re.compile(r\"[\\w.]+\\([^()]*\\)?[,);]*\\Z\")",
+   "problem": "Line 116 says that main stops each password in a connection string `but for the forms that a line above names`; this is that line, and it leaves out forms that the code lets by. (a) One that reads as a call: letters, digits, `_` or `.`, then a `(` with no other bracket but its closing one, signs allowed after it, as in a.cs `\"Server=db;Password=<letters and digits>(<letters, digits and signs>;\"`. PLAN.md's note says `a call`; the public list does not. A password manager that draws signs writes this form. (b) A `\\`, a quote or a backtick in the first 8 characters, which FIELD excludes with the five signs that the line names. (c) A neighbour that BESIDE does not know, as `Provider=` or `Driver=`: `no other field` says less than the code asks. (d) A neighbour behind a quote, as in a string joined by `+`, behind a bracket, or more than 500 characters back.",
+   "new_text": "one that reads as a key's name, or as a call, letters and digits and then a `(`, as `ab12(cd34`; one with a space, a `;`, an `&`, a `<`, a `>`, a `\\`, a quote or a backtick in its first 8 characters; one beside none of the fields that the kit takes for a connection's, a server, a host, an address, a user, a database, a port or an endpoint, as Redis's `host:6380,password=...,ssl=True`, or parted from it by a line's end, a quote, a bracket or a comma, its own among them, or by more than 500 characters before it;",
+   "blocks": true,
+   "rung": "the path followed until it does not get through; not run",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 118,
+    "excerpt": "CALLED = re.compile(r\"[\\w.]+\\([^()]*\\)?[,);]*\\Z\")"
+   }
+  },
+  {
+   "id": "C-04",
+   "severity": "medium",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "`changeme`, `<...>`, `your-...-key` or one character repeated;",
+   "source": "tests/test_p13c_rules.py:75; docs/method/P13c/notes-outputs.txt:557",
+   "source_excerpt": "\"a key's word alone\": (\"a.yml\", \"\\\"{{ pw | default('<K>') }}\\\"\")",
+   "problem": "Line 115 says that main stops a template's default `but for the forms that a line above names`. The step lets two more by on purpose, each with its case and its mutant (template-key-s-word-counts, template-example-s-mark-counts): a key's word alone, as `password`, and `CHANGE_ME`. No line names either. The same word as the default of a URL's password is a loss against v1.0.0 that output 26 records (`passes on purpose, a URL's default that is a key's word alone: v1.0.0 stops, this commit passes`) and that no line of this list says.",
+   "new_text": "`changeme`, `<...>`, `your-...-key` or one character repeated; in a value's place of a template's expression, `CHANGE_ME` or a key's word alone, as in `{{ pw | default('password') }}`; from v1.1.0, that word as the default of a URL's password, after a user that has a default too, or the user's own there (decision 189);",
+   "blocks": true,
+   "rung": "the test that asserts it, and the recorded output for the URL",
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_p13c_rules.py",
+    "line": 75,
+    "excerpt": "\"a key's word alone\": (\"a.yml\", \"\\\"{{ pw | default('<K>') }}\\\"\")"
+   }
+  },
+  {
+   "id": "C-05",
+   "severity": "low",
+   "file": "tests/test_p13c_rules.py",
+   "text_excerpt": "    names = {\"admin_<K>\", \"super<S>\", \"my<S><K>\", \"verde/campo/novo\", \"acme.prod\"}\n    found = {kind for kind in KINDS if searched(f\"{place}, {kind}\", file, form.replace(\"§\", kind), taken) == {(\"password_assignment\", True)}}\n    assert (names & found, {\"<v>\", \"<words>\", \"azul$verde99\"} - found) == (set(), set())",
+   "source": "docs/method/expectations/P13c.md:55; tests/test_p13c_rules.py:106",
+   "source_excerpt": "assert (names & found, {\"<v>\", \"<words>\", \"azul$verde99\"} - found) == (set(), set())",
+   "problem": "Row W2 says 66 forms, 30 stopped and 36 clean. The case asserts 8 of the 11 kinds in each of the 6 places, so 18 forms are held by nothing: `Primavera.2024`, which the code lets by as a file's name, and `pa$$<words>` and `${x}<words>`, which it stops. By output 12's totals and the code, the whole assertion below holds.",
+   "new_text": "    names = {\"admin_<K>\", \"super<S>\", \"my<S><K>\", \"Primavera.2024\", \"verde/campo/novo\", \"acme.prod\"}\n    found = {kind for kind in KINDS if searched(f\"{place}, {kind}\", file, form.replace(\"§\", kind), taken) == {(\"password_assignment\", True)}}\n    assert found == set(KINDS) - names",
+   "blocks": true,
+   "rung": "the line pointed at; the new assertion not run",
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_p13c_rules.py",
+    "line": 106,
+    "excerpt": "assert (names & found, {\"<v>\", \"<words>\", \"azul$verde99\"} - found) == (set(), set())"
+   }
+  },
+  {
+   "id": "C-06",
+   "severity": "low",
+   "file": "docs/false-alarms.md",
+   "text_excerpt": "Each way out was run on v1.0.0 ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 13, 22, 38 and 82).*",
+   "source": "docs/method/P13c/notes-outputs.txt:489",
+   "source_excerpt": "a false alarm: a resource's name: v1.0.0 passes, this commit stops",
+   "problem": "The head of the page says it of every way out. It cannot be so of the new items on a template's name and on a notebook's prompt, which v1.0.0 lets pass; and for the two new items that both versions stop, outputs 25 and 29 do not say on which version the way out ran. The sentence was already loose for the items of P12 and P13a, whose ways out I did not check. The report's list for P14 does not hold it either (C-21).",
+   "new_text": "Each way out that the page had before v1.1's rules was run on v1.0.0 ([method/P10b/notes-outputs.txt](method/P10b/notes-outputs.txt), 13, 22, 38 and 82); those that P13c brought, on its code ([method/P13c/notes-outputs.txt](method/P13c/notes-outputs.txt), 25 and 29).*",
+   "blocks": true,
+   "rung": "the recorded output; that 25 and 29 ran on P13c's code is to be validated",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13c/notes-outputs.txt",
+    "line": 489,
+    "excerpt": "a false alarm: a resource's name: v1.0.0 passes, this commit stops"
+   }
+  },
+  {
+   "id": "C-07",
+   "severity": "low",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "On `main`, each is found, a space or an apostrophe written another way as whole words alone",
+   "source": "docs/method/P13c/notes-outputs.txt:595",
+   "source_excerpt": "still open: SQL's comment: v1.0.0 passes, this commit passes",
+   "problem": "The line lists `broken at a line's end, inside a comment too` and says that main finds each. After SQL's `--` it does not, by output 27 and by line 48. Lines 115, 116 and 121 point to the line above that names what is left; this one does not. The same holds of its curly apostrophe in a file in cp1252 (C-09).",
+   "new_text": "On `main`, each is found, but for the forms that a line above names, and a space or an apostrophe written another way as whole words alone",
+   "blocks": true,
+   "rung": "the recorded output",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13c/notes-outputs.txt",
+    "line": 595,
+    "excerpt": "still open: SQL's comment: v1.0.0 passes, this commit passes"
+   }
+  },
+  {
+   "id": "C-08",
+   "severity": "low",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "`.pypirc` and `.netrc`. On `main`, each is stopped",
+   "source": "src/privacy_kit/rules.py:120",
+   "source_excerpt": "(re.compile(r\"(?m)_auth[ \\t]*=[ \\t]*\\\"?(?P<field>[A-Za-z0-9+/]{8,}={0,2})\\\"?[ \\t]*$\"), \".npmrc\")",
+   "problem": "In a `.npmrc` with Windows' line ends, `_auth` passes: the expression ends in `[ \\t]*$`, `$` stands only before the line feed, the carriage return before it is in neither class, and engine.decode does not change line ends. No other rule knows `_auth`. `_authToken` and `_password` are read as any key and do stop. If the code is mended instead, one optional carriage return before the `$` closes it.",
+   "new_text": "`.pypirc` and `.netrc`. On `main`, each is stopped, but for `_auth` in a file with Windows' line ends",
+   "blocks": true,
+   "rung": "the path followed until it does not get through; not run",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 120,
+    "excerpt": "(re.compile(r\"(?m)_auth[ \\t]*=[ \\t]*\\\"?(?P<field>[A-Za-z0-9+/]{8,}={0,2})\\\"?[ \\t]*$\"), \".npmrc\")"
+   }
+  },
+  {
+   "id": "C-09",
+   "severity": "low",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "with LaTeX's accents;",
+   "source": "src/privacy_kit/terms.py:24 (GAP), 26 (PLAIN), 32 to 34 (WRITTEN) and 37 (TERMINAL)",
+   "source_excerpt": "GAP = re.compile(r\"[^\\S\\n]*\\n[^\\S\\n]*(?:(?:#+|//+|\\*|>+)[^\\S\\n]+)?|[^\\S\\n]+|[+_-]\")",
+   "problem": "Two usual writings that main lets by, and v1.0.0 too, and that no line names. (a) A space that a shell escapes, `Blue\\ Heron`, as in a script's path: GAP takes no bar, and neither second reading undoes one before a space. (b) A curly quote or a dash in a file in cp1252: its byte is no UTF-8, Latin-1 gives a control character, and none of PLAIN, WRITTEN and TERMINAL takes it alone. Line 49 names cp1252 among the encodings that are read, so a reader takes (b) for found.",
+   "new_text": "with LaTeX's accents; with a space that a shell escapes, as `Blue\\ Heron`; with a curly quote or a dash in a file in cp1252, whose byte Latin-1 gives no sign;",
+   "blocks": false,
+   "rung": "the path followed until it does not get through; not run",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/terms.py",
+    "line": 24,
+    "excerpt": "GAP = re.compile(r\"[^\\S\\n]*\\n[^\\S\\n]*(?:(?:#+|//+|\\*|>+)[^\\S\\n]+)?|[^\\S\\n]+|[+_-]\")"
+   }
+  },
+  {
+   "id": "C-10",
+   "severity": "low",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "`BlueHeron`, `blue.heron` or `blue--heron` for `Blue Heron`; each asks for a line of its own",
+   "source": "src/privacy_kit/terms.py:152",
+   "source_excerpt": "other = GAP.sub(\" \", plain) if len(term.split()) > 1 or plain != low else \"\"",
+   "problem": "A term listed with a hyphen or an apostrophe and no space, as `Rio-Sul`, is one word for this line, so its gaps are never looked for: `rio_sul`, `rio sul` and `riosul` pass on main, as on v1.0.0. The public line reads as if one `_` were always found, and no line says otherwise. A company's name with a hyphen is common.",
+   "new_text": "`BlueHeron`, `blue.heron` or `blue--heron` for `Blue Heron`; or, when your list has it with a hyphen or an apostrophe and no space, with another sign or none there, as `rio_sul` for `Rio-Sul`; each asks for a line of its own",
+   "blocks": false,
+   "rung": "the path followed until it does not get through; not run",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/terms.py",
+    "line": 152,
+    "excerpt": "other = GAP.sub(\" \", plain) if len(term.split()) > 1 or plain != low else \"\""
+   }
+  },
+  {
+   "id": "C-11",
+   "severity": "low",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "from v1.1.0, one inside a connection string is stopped there too.",
+   "source": "docs/not-caught.md:18",
+   "source_excerpt": "A password in a connection string, outside a configuration file, that the kit cannot tell from what stands there with no secret",
+   "problem": "Read alone, the sentence promises every password in a connection string of a README or a message. The forms that pass are four lines below, and it does not say so.",
+   "new_text": "from v1.1.0, one inside a connection string is stopped there too, but for the forms of a line below.",
+   "blocks": false,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/not-caught.md",
+    "line": 18,
+    "excerpt": "A password in a connection string, outside a configuration file, that the kit cannot tell from what stands there with no secret"
+   }
+  },
+  {
+   "id": "C-12",
+   "severity": "low",
+   "file": "docs/false-alarms.md",
+   "text_excerpt": "a command, a variable or a template between quotes that holds quotes of its own;",
+   "source": "tests/test_p13c_rules.py:15",
+   "source_excerpt": "\"a default\": (\"a.yaml\", '<K>: \"{{ .Values.pw | default \"§\" }}\"', \"{{ .Values.pw | default \")",
+   "problem": "In the last section's sentence, corrected by this step for the URL: these shapes `pass` under the code on main. A template between quotes that holds quotes of its own passes only when the text inside does not count. W1 asserts 21 such places stopped on main, a name such as `acme.prod` among the values.",
+   "new_text": "a command, a variable or a template between quotes that holds quotes of its own and no text that the rule counts as a value;",
+   "blocks": true,
+   "rung": "the test that asserts it",
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_p13c_rules.py",
+    "line": 15,
+    "excerpt": "\"a default\": (\"a.yaml\", '<K>: \"{{ .Values.pw | default \"§\" }}\"', \"{{ .Values.pw | default \")"
+   }
+  },
+  {
+   "id": "C-13",
+   "severity": "low",
+   "file": "docs/false-alarms.md",
+   "text_excerpt": "or a program's, as a workflow's `${{ env.X || 'agent-router' }}`.",
+   "source": "docs/method/expectations/P13c.md:100",
+   "source_excerpt": "a program's name, in 7 files of one project, an option's name, a script's path and two placeholders",
+   "problem": "The page is the one list of the known false alarms, and its item names a resource's, an option's and a program's name. The 13 files that were read also held a script's path and two placeholders, which it does not say.",
+   "new_text": "or a program's, as a workflow's `${{ env.X || 'agent-router' }}`; and another text there that is no secret, as a script's path or an example's placeholder.",
+   "blocks": false,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P13c.md",
+    "line": 100,
+    "excerpt": "a program's name, in 7 files of one project, an option's name, a script's path and two placeholders"
+   }
+  },
+  {
+   "id": "C-14",
+   "severity": "low",
+   "file": "docs/false-alarms.md",
+   "text_excerpt": "an exception for the expression, whole, a workflow's `$` with it,",
+   "source": "tests/test_p13c_rules.py:15",
+   "source_excerpt": "\"a default\": (\"a.yaml\", '<K>: \"{{ .Values.pw | default \"§\" }}\"', \"{{ .Values.pw | default \")",
+   "problem": "The same class as C-01, in the item on a template's name. When the expression stands between quotes like its own, a usual form in Helm, the excerpt ends at the first inner quote, on v1.0.0 as on main, so the sha256 of the whole expression does not lift it. Output 25 ran the way out for the item's own examples alone.",
+   "new_text": "an exception for the expression, whole, a workflow's `$` with it, or, when the quotes around it are the same as those inside, for what comes before the first one inside, as `{{ .Values.x | default ` with its last space,",
+   "blocks": false,
+   "rung": "the test's third column",
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_p13c_rules.py",
+    "line": 15,
+    "excerpt": "\"a default\": (\"a.yaml\", '<K>: \"{{ .Values.pw | default \"§\" }}\"', \"{{ .Values.pw | default \")"
+   }
+  },
+  {
+   "id": "C-15",
+   "severity": "low",
+   "file": "docs/method/P12/what-stops-being-blocked.md",
+   "text_excerpt": "and so does any other text of a template that v1.0.0 stopped, but a key's name or a path where one is asked for,",
+   "source": "src/privacy_kit/rules.py:281; tests/test_p12_rules.py:271",
+   "source_excerpt": "if given in (\"[\", \"==\") or not literal(",
+   "problem": "An index's text and one compared pass too, whatever they say. `<K> = \"${aws_ssm_parameter.db[\"production-primary\"].value}\"`, which P12's tests keep among the forms that pass and which v1.0.0 stops at its inner quote, holds neither a key's name nor a path. PLAN.md's note says it right: `but an index's and one compared`.",
+   "new_text": "and so does any other text of a template that v1.0.0 stopped, but an index's, one compared, and a key's name or a path where one is asked for,",
+   "blocks": true,
+   "rung": "the path followed in the code",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 281,
+    "excerpt": "if given in (\"[\", \"==\") or not literal("
+   }
+  },
+  {
+   "id": "C-16",
+   "severity": "low",
+   "file": "docs/DECISIONS.md",
+   "text_excerpt": "and so is any other that v1.0.0 stopped by its cut, but a key's name or a path where one is asked for.",
+   "source": "src/privacy_kit/rules.py:281",
+   "source_excerpt": "if given in (\"[\", \"==\") or not literal(",
+   "problem": "Decision 58's note says the same as C-15, and leaves out the same two.",
+   "new_text": "and so is any other that v1.0.0 stopped by its cut, but an index's, one compared, and a key's name or a path where one is asked for.",
+   "blocks": true,
+   "rung": "the path followed in the code",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 281,
+    "excerpt": "if given in (\"[\", \"==\") or not literal("
+   }
+  },
+  {
+   "id": "C-17",
+   "severity": "low",
+   "file": "docs/PLAN.md",
+   "text_excerpt": "**In a URL** whose user has a default too, a default counts unless it is a key's word alone, as `password`, or stands twice there.",
+   "source": "src/privacy_kit/rules.py:457",
+   "source_excerpt": "if \":\" in user and any(counts(value, MINIMUM) for value in others):",
+   "problem": "The user's default counts from 8 characters on; the password's, whatever its size. The note gives one rule for both, and contradicts false-alarms.md, whose corrected sentence says `unless the user's has 8 characters or more`.",
+   "new_text": "**In a URL** whose user has a default too, the password's default counts, and the user's from 8 characters on, unless it is a key's word alone, as `password`, or stands twice there.",
+   "blocks": true,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 457,
+    "excerpt": "if \":\" in user and any(counts(value, MINIMUM) for value in others):"
+   }
+  },
+  {
+   "id": "C-18",
+   "severity": "low",
+   "file": "docs/method/P13c/report.md",
+   "text_excerpt": "which lost it in 613 of 20,000 texts",
+   "source": "docs/method/P13c/report.md:3",
+   "source_excerpt": "Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named.",
+   "problem": "The number is in no section of P13c's outputs, by a search of that file; only the expectation repeats it. Bring the output, or say that none holds it.",
+   "new_text": "which lost it in 613 of 20,000 texts, by a run that no output here holds",
+   "blocks": true,
+   "rung": "the whole outputs file searched",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13c/report.md",
+    "line": 3,
+    "excerpt": "Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named."
+   }
+  },
+  {
+   "id": "C-19",
+   "severity": "low",
+   "file": "docs/method/P13c/report.md",
+   "text_excerpt": "the whole of the older ones of the three files judged on the copy (22); the five wait for P14",
+   "source": "docs/method/P13c/notes-outputs.txt:429",
+   "source_excerpt": "## 22. older-mutants-p13c.out: five older mutants, on the code before the step",
+   "problem": "Output 22 holds the five alone, and on the code before the step. The judging of all the older ones on the copy, and the row's `six older mutants that the new code had loosened`, are in no output.",
+   "new_text": "the whole of the older ones of the three files judged on the copy, which no output here holds; the five, on the code before the step (22), wait for P14",
+   "blocks": true,
+   "rung": "the recorded output",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13c/notes-outputs.txt",
+    "line": 429,
+    "excerpt": "## 22. older-mutants-p13c.out: five older mutants, on the code before the step"
+   }
+  },
+  {
+   "id": "C-20",
+   "severity": "low",
+   "file": "docs/STATUS.md",
+   "text_excerpt": "five commits, the two proofs first, each with its suite, its red and its mutants",
+   "source": "docs/method/P13c/red.txt:3",
+   "source_excerpt": "The two proofs' own commit, the first, has no red: each of its four tests has a mutant.",
+   "problem": "The first of the five has no red, by the red's own record.",
+   "new_text": "five commits, the two proofs first, each with its suite and its mutants, and the four after the proofs with their red",
+   "blocks": true,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13c/red.txt",
+    "line": 3,
+    "excerpt": "The two proofs' own commit, the first, has no red: each of its four tests has a mutant."
+   }
+  },
+  {
+   "id": "C-21",
+   "severity": "low",
+   "file": "docs/method/P13c/report.md",
+   "text_excerpt": "in the items on a template's name, on a term of two common words and on a notebook's prompt.",
+   "source": "docs/usage.md:3; docs/not-caught.md:3; docs/false-alarms.md:3",
+   "source_excerpt": "each shape the kit blocks and where it looks for it",
+   "problem": "The list for P14 lacks three sentences. (1) usage.md says that it holds each shape the kit blocks, and its `What it blocks` has none of this step's, while P12 wrote Meta's id there with `from v1.1.0`. (2) not-caught.md's head has the new sentence of this step, `In the README, the count is of the limits of v1.0.0, the version that it installs`, which the tag makes false. (3) The head of false-alarms.md (C-06).",
+   "new_text": "in the items on a template's name, on a term of two common words and on a notebook's prompt; and its head, on the version on which each way out was run.\n- **[not-caught.md](../../not-caught.md), its head:** \"In the README, the count is of the limits of v1.0.0, the version that it installs\": at the tag the version is another, the last section is empty, and no line starts by \"From v1.1.0\".\n- **[usage.md](../../usage.md), \"What it blocks\":** the page says that it holds \"each shape the kit blocks\": from v1.1.0, also a password inside a connection string, Azure's two keys, and what `.npmrc`, `.pypirc` and `.netrc` keep.",
+   "blocks": false,
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/usage.md",
+    "line": 3,
+    "excerpt": "each shape the kit blocks and where it looks for it"
+   }
+  },
+  {
+   "id": "C-22",
+   "severity": "low",
+   "file": "docs/method/P13c/report.md",
+   "text_excerpt": "glued to a letter or to `_`, as in a file's name (N1).",
+   "source": "tests/test_p13c_rules.py:91",
+   "source_excerpt": "\"a CNPJ after a capital\": (\"a.txt\", \"CNPJ<cnpj>\")",
+   "problem": "The release's note would say that a CNPJ glued to a letter stops. Right after a capital it passes, by N2, and the word CNPJ in capitals before the number is a likely glued form. The two public lines on it say the exception; this one does not.",
+   "new_text": "glued to a letter or to `_`, as in a file's name, but for a CNPJ right after a capital (N1 and N2).",
+   "blocks": true,
+   "rung": "the test that asserts it",
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_p13c_rules.py",
+    "line": 91,
+    "excerpt": "\"a CNPJ after a capital\": (\"a.txt\", \"CNPJ<cnpj>\")"
+   }
+  }
+ ],
+ "doubts": [
+  "To be validated, from general knowledge and with no source in this repository: Azure's local storage emulator has one public key, the same for everyone, that stands after `AccountKey=` in many compose files and development settings, with the size and the end that the rule asks (rules.py:119). If so, it is a common false alarm of this step that false-alarms.md does not say; the ten lots gave none. A line there, with its way out, would do. I do not write the key here.",
+  "The three classes of decision 189 (75 lines of the grid: a key's name or a path where a template asks for a name, a value with signs that a shell or a template reads as its own, the message after `:?`) are in the release's note and in no line of not-caught.md, while the report says that what the step goes on letting by is there by name. Decision 189 says that none is a password written where it would work, so this may be on purpose; if so, one word in the report would say it.",
+  "The report (lines 34 and 59) says that the excerpt of Serverless's references in a URL becomes the password alone. By the code it is right (KEY_ALONE takes the place of NAMED in `counts`), but no output holds it: 33 lists only the default that ends in a key's word, and 29 says only that both versions stop the form.",
+  "Small words, not worth a finding each: STATUS.md's open item on the password's shapes still says `a template's default that `main` lets through and v1.0.0 stops`, which the code on main now stops; and decision 183's last note says `The two losses and the two silent forms, each a line`, while the two losses share line 7 of not-caught.md."
+ ]
+}

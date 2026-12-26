@@ -21,3 +21,10 @@ the ceiling: 75 minutes or 22 dollars, the owner's; the stop: either of them, a 
 ## The model and the effort, passed explicitly at the launch: Claude Fable 5.2 (claude-fable-5-2), effort max, by decision 61's note, decision 189 and the owner's word: Claude Opus 5.6 wrote the code, and another model sees what that one does not
 
 ## The brief: docs/method/briefs/p13c-reviewer.md, sha256 0efa588593094fdd3bfb0f5ef059a2222700124a0e09918d79ba981e9e7e3314, 7,820 bytes
+
+# Its stop, while it ran, and its return
+the brief handed whole, word for word, in its first message, checked by a script; every 15 seconds, its transcript read by the watcher: no call outside its brief; the watch stopped once by its own mistake, a search whose text holds quotes and a `>` taken for a write: the call was read whole, nothing was written, and the watch began again
+the ceiling, raised once while it ran, by the owner's word: from 22 to 28 dollars
+what else reached it: the owner's last two messages to the session, which the session's program hands to each agent launched; the second gives the word for the launch, and says that two others read. The brief says that no message beside it is part of it
+the agent finished, under the stop: the context's peak 411,738 tokens, 40 calls, model claude-fable-5-2; 43 minutes; 22.33 dollars, against 10 to 14 expected
+its return: findings 7 (blocking 4; high 0, medium 1, low 6), doubts 7; each excerpt once in its file, each citation on its line, by a script; its findings printed at its call 31, the report first opened at its call 32

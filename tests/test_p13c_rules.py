@@ -101,9 +101,9 @@ def test_a_template_s_text_counts_wherever_v1_0_0_stops_it(searched, place):  # 
 @pytest.mark.parametrize("place", NAMES)
 def test_where_a_name_is_asked_for_a_password_counts_and_a_name_does_not(searched, place):  # noqa: F811  # W2
     file, form, taken = NAMES[place]
-    names = {"admin_<K>", "super<S>", "my<S><K>", "verde/campo/novo", "acme.prod"}
-    found = {kind for kind in KINDS if searched(f"{place}, {kind}", file, form.replace("§", kind), taken) == {("password_assignment", True)}}
-    assert (names & found, {"<v>", "<words>", "azul$verde99"} - found) == (set(), set())
+    names = {"admin_<K>", "super<S>", "my<S><K>", "Primavera.2024", "verde/campo/novo", "acme.prod"}
+    found = {kind: searched(f"{place}, {kind}", file, form.replace("§", kind), taken) for kind in KINDS}
+    assert found == {kind: set() if kind in names else {("password_assignment", True)} for kind in KINDS}
 
 
 @pytest.mark.parametrize("case", BLOCKS)
@@ -131,7 +131,7 @@ def test_each_function_of_a_template_has_its_place(searched):  # noqa: F811  # W
     asked = ("lookup query include template tpl index get env expandenv file templatefile glob required fail eq ne haskey secret vault split splitlist trimprefix trimsuffix trimleft trimright trimall hasprefix hassuffix "
              "contains date strftime").split()
     assert [name for name in given if searched(name, "a.yaml", f'<K>: {{{{ {name} "<words>" }}}}', f'{{{{ {name} "<words>" }}}}') != {("password_assignment", True)}] == []
-    assert [name for name in asked if searched(name, "a.yaml", f'<K>: "{{{{ {name} "app/<K>s" }}}}"') != set()] == []
+    assert [name for name in asked if searched(name, "a.yaml", f'<K>: "{{{{ x | {name} "app/<K>s" }}}}"') != set()] == []
 
 
 def test_each_neighbour_says_that_a_string_is_a_connection(searched):  # noqa: F811  # S
@@ -140,7 +140,7 @@ def test_each_neighbour_says_that_a_string_is_a_connection(searched):  # noqa: F
 
 
 def test_what_starts_as_no_password_does_is_none(searched):  # noqa: F811  # S: a variable, a field, a path, a parameter, a mark
-    values = ("$PGPASS_1", "%PGPASS_1%", "#{pgpass_1}", "{pgpass_1}", "[pgpass_1]", "/run/pg/pass_1", "~/.pg/pass_1", ":pgpass_1", "<at>pgpass_1", "?pgpass_1", "(pgpass_1", "*pgpass_1*")
+    values = ("$PGPASS_1.x", "%PGPASS_1%", "#{pgpass_1}", "{pgpass_1}", "[pgpass_1]", "/run/pg/pass_1", "~/.pg/pass_1", ":pgpass_1", "<at>pgpass_1", "?pgpass_1", "(pgpass_1", "*pgpass_1*")
     assert [value for value in values if searched(value, "a.cs", f'"Server=db;Password={value};"') != set()] == []
 
 

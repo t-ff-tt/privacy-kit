@@ -1,0 +1,167 @@
+{
+ "checked": [
+  "src/privacy_kit/rules.py, whole (482 lines), and its diff from a34faf4: PIECES, texts and holds_a_text followed by hand over the tables' forms (W1 to W6) and over forms of my own; DEFAULTED, FIELD, BESIDE, ENDS, UNNAMED, CALLED, OWN, connected, own and the overlap's filter; begins and counts for U1 and U2. Read less closely: GIVES, TOLD, GIVEN and written, the reader of what a command is told, only as far as holds_a_literal asks them.",
+  "src/privacy_kit/terms.py, whole (215 lines), and its diff: lowered against a search that ignores case, places, solid, longest, Spaced and its place, the origin with and without `again`, WRITTEN against BYTE piece by piece, put_whole, padded, readings and terminal. No hit of before lost, moved or cut, and no raise, found by reading.",
+  "src/privacy_kit/personal.py, whole (295 lines), and its diff: the fold by runs; FORMATTED_CPF, FORMATTED_CNPJ and ALONE against the edges of before.",
+  "src/privacy_kit/engine.py, whole (185 lines): read_again, second_reading and joined closely, the rest once.",
+  "git show v1.0.0:src/privacy_kit/rules.py, whole; the terms' look of before by the test's own copy of it (tests/test_p13c_terms.py, lines 54 to 65).",
+  "tests/test_p13c_rules.py (187 lines) and tests/test_p13c_terms.py (133 lines), whole; tests/test_p12_rules.py, lines 1 to 110 and 262 to 276; the diff of tests/test_personal.py.",
+  "docs/method/expectations/P13c.md (135 lines) and docs/method/P12/what-stops-being-blocked.md (57 lines), whole.",
+  "The seven items, in their order: 1, two losses (R-01, R-02); 2, none; 3, none; 4, one false alarm that no page says (R-06) and what a page leaves unsaid (R-07); 5, no growth by the square and no expression that backtracks found by reading, the time itself not measured (doubts); 6, one (R-05); 7, two (R-03, R-04).",
+  "docs/method/P13c/report.md (83 lines), whole, only after the findings were printed by one `cat` of a here-document with a quoted delimiter.",
+  "Beyond the brief's list, each only as far as an item asked (see doubts): src/privacy_kit/findings.py, lines 1 to 93; docs/DECISIONS.md, decisions 183, 186, 188 and 189; docs/not-caught.md; a search of docs/false-alarms.md.",
+  "Not read: reserve/, the corpus, the lots, docs/method/P13c/notes-outputs.txt, tools/, evaluation/, any transcript. Nothing was run and nothing was written. The round took about 43 minutes by `date`, one pass."
+ ],
+ "findings": [
+  {
+   "id": "R-01",
+   "severity": "blocks",
+   "file": "src/privacy_kit/rules.py",
+   "text_excerpt": "elif m[\"word\"] and not given:",
+   "source": "src/privacy_kit/rules.py, line 259, with lines 271 and 286; the promise it breaks: docs/method/P12/what-stops-being-blocked.md, line 55",
+   "source_excerpt": "base = \"\" if given in GIVEN_BACK else given",
+   "problem": "texts() gives a text to the nearest function that asks for a name, also when the text stands in a value's place inside that function's arguments: (a) in a bracket of its own after a space, Go's way of calling, since line 259 hands the outer function down and line 271 lets no word inside take its place; (b) after a keyword of Jinja's, since `=` changes nothing outside a map. Line 286 then lets by what ends in a key's word or reads as a path. Three lines that v1.0.0 stops by its cut and this code calls clean, by marks: a.yaml: `<K>: \"{{ tpl (default \"super<S>\" .Values.pw) . }}\"` (v1.0.0's excerpt: `{{ tpl (default `); a.yaml: `<K>: \"{{ include \"a.b\" (dict \"value\" \"admin_<K>\") }}\"` (`{{ include `); a.yml: `<K>: '{{ lookup('env', 'PW', default='super<S>') }}'` (`{{ lookup(`). The same holds for the kinds `my<S><K>`, `verde/campo/novo`, `acme.prod` and `Primavera.2024`; `<v>` and `<words>` go on blocked. Followed in each: READ matches whole and the quote follows; DEFAULTED, GIVES and TOLD find nothing; GIVEN's one match is an argument's and is skipped; holds_a_text gives the text to tpl, include or lookup, NAMED or FILE fits, and between_quotes returns `None, read.end() + 1`; the second look counts nothing under such a function. It is promise 2, outside the class where a name is asked for: line 55 of P12's list says that a default that ends in a key's word goes on blocked. P12's code let these by too; this step was to close them. The edit offered closes (a) for the four functions whose text is a fallback, and has to be measured on the lots before it lands: `print` is left out on purpose, since with it the usual `checksum/<S>: {{ include (print $.Template.BasePath \"/<S>.yaml\") . | sha256sum }}` would alarm by the second look. It leaves `dict`'s values and Jinja's `default=`, which then ask for a line of docs/not-caught.md and for the class's name to say so. The other way is to name all three there and to change no code. Either asks for its row, its cases and its mutant. Not run: to be proved by a script before it counts.",
+   "new_text": "elif m[\"word\"] and (not given or given in NAME_ASKED and piece.lower() in (\"default\", \"d\", \"coalesce\", \"ternary\") and text[end_before - 1] == \"(\"):",
+   "blocks": true,
+   "grave": "a secret or a personal datum that v1.0.0 stops and that would pass",
+   "rung": "the path followed until it does not get through, by hand; nothing was run",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 259,
+    "excerpt": "base = \"\" if given in GIVEN_BACK else given"
+   },
+   "its_severity": "medium"
+  },
+  {
+   "id": "R-02",
+   "severity": "blocks",
+   "file": "src/privacy_kit/rules.py",
+   "text_excerpt": "(?P<text>\\\"[^\\\"\\n]*\\\"|'[^'\\n]*')",
+   "source": "src/privacy_kit/rules.py, line 89, against line 67",
+   "source_excerpt": "\\\"(?:[^\\\"\\\\\\n]|\\\\.)*+\\\"",
+   "problem": "PIECES reads a text between double quotes up to the next quote, while READ, by line 67, reads an escaped quote as part of the text. So where READ matched whole, a text with an escaped quote inside is cut into a short text and a word, and holds_a_text finds no literal. Line, by marks: a.yaml: `<K>: \"{{ .Values.pw | default \"ab\\\"<w><w>\" }}\"`. v1.0.0 stops it, by its cut `{{ .Values.pw | default `; here between_quotes returns `None, read.end() + 1`, and the second look finds nothing either. Promise 2, outside the classes, since none names a quote. Rare: it asks for a password of words with a double quote in it, in a default, between quotes of the same kind; a drawn one is caught by GIVES. P12's code read it the same way. With the edit, PIECES reads the text as READ did, and the default counts. Its row, its case and its mutant are to be written. Not run: to be proved by a script before it counts.",
+   "new_text": "(?P<text>\\\"(?:[^\\\"\\\\\\n]|\\\\.)*+\\\"|'[^'\\n]*')",
+   "blocks": true,
+   "grave": "a secret or a personal datum that v1.0.0 stops and that would pass",
+   "rung": "the path followed until it does not get through, by hand; nothing was run",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 89,
+    "excerpt": "(?P<text>\\\"[^\\\"\\n]*\\\"|'[^'\\n]*')"
+   },
+   "its_severity": "low"
+  },
+  {
+   "id": "R-03",
+   "severity": "blocks",
+   "file": "tests/test_p13c_rules.py",
+   "text_excerpt": "f'<K>: \"{{{{ {name} \"app/<K>s\" }}}}\"'",
+   "source": "tests/test_p13c_rules.py, line 134",
+   "source_excerpt": "assert [name for name in asked if searched(name, \"a.yaml\", f'<K>: \"{{{{ {name} \"app/<K>s\" }}}}\"') != set()] == []",
+   "problem": "The second assertion of test_each_function_of_a_template_has_its_place asks, of each function that asks for a name, that the form be clean. For a name of three letters or fewer (eq, ne, get, env, tpl), v1.0.0's cut, `{{ eq ` or `{{ get `, has 6 or 7 characters, under the 8 of a literal: with the name taken out of NAME_ASKED, holds_a_text says yes, between_quotes falls to that cut, finds no literal and returns `None, start`, the second look counts nothing under a function, and the form is clean all the same. So the assertion proves nothing for these five. `get` is proved by W2's row of `.Files.Get`; eq, ne, env and tpl have no other case: a search of tests/ finds no form that gives a text to one of them. Whether the mutant `template-asked-one-less` cuts one of the four was not read: to be validated. With `x | ` before the name, v1.0.0's cut has 10 characters or more for every name, so each of the 31 falls when its name leaves the set; followed by hand for the 31 on today's code, `secret` among them, whose match in GIVEN is an argument's with a file's name.",
+   "new_text": "f'<K>: \"{{{{ x | {name} \"app/<K>s\" }}}}\"'",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the path followed until it does not get through, by hand; nothing was run",
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_p13c_rules.py",
+    "line": 134,
+    "excerpt": "f'<K>: \"{{{{ {name} \"app/<K>s\" }}}}\"'"
+   },
+   "its_severity": "low"
+  },
+  {
+   "id": "R-04",
+   "severity": "blocks",
+   "file": "tests/test_p13c_rules.py",
+   "text_excerpt": "values = (\"$PGPASS_1\",",
+   "source": "tests/test_p13c_rules.py, line 143; the rule: src/privacy_kit/rules.py, line 366",
+   "source_excerpt": "values = (\"$PGPASS_1\", \"%PGPASS_1%\", \"#{pgpass_1}\"",
+   "problem": "In test_what_starts_as_no_password_does_is_none, `$PGPASS_1` is, whole, a variable: PASSES takes it, literal() says no, and connected() leaves it at `not literal(field)`, before the first character is asked (rules.py, line 366). With the `$` taken out of that set the test passes still; the row of PASSES named a variable, `$PGPASSWORD`, is the same. The other eleven first characters each fall with their own. `$PGPASS_1.x` is no whole variable, has a digit and a sign, is no call and no name: only its first character lets it by. Whether the mutant `connection-any-start` cuts the `$` alone was not read: to be validated.",
+   "new_text": "values = (\"$PGPASS_1.x\",",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the path followed until it does not get through, by hand; nothing was run",
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_p13c_rules.py",
+    "line": 143,
+    "excerpt": "values = (\"$PGPASS_1\","
+   },
+   "its_severity": "low"
+  },
+  {
+   "id": "R-05",
+   "severity": "list",
+   "file": "docs/method/P13c/report.md",
+   "text_excerpt": "Over the grid, no other excerpt changes by this step (33).",
+   "source": "src/privacy_kit/rules.py, lines 345 and 346",
+   "source_excerpt": "span, at = read.span(), read.end()",
+   "problem": "When no reading of the value gives a span, the second look takes the template whole and moves `at` past it. In a configuration file, a template with no quotes around it is one that v1.0.0 reads only up to its first blank, so that a key inside it, with a literal of its own, is stopped by that literal's excerpt. Line, by marks: a.yml: `<K>: {{ {'<K>': '<v>'} | to_json }}`. v1.0.0 gives one finding, whose excerpt is `<v>`; here unquoted() returns `None, start`, the second look counts the map's value, the hit is the whole template, and the key inside is never reached. The line goes on blocked, by another excerpt: an exception recorded for `<v>` stops lifting it. Promise 4, outside the one class that it names. Rare: it asks for a key and its literal inside a template with no quotes. Nothing passes and nothing is printed, so no code is asked for: the edit says the form where the release's note is copied from. The report's sentence is true of the grid, which writes no such form.",
+   "new_text": "Over the grid, no other excerpt changes by this step (33). Outside it, one form's does: a template with no quotes around it, in a configuration file, that holds a key with a literal of its own beside a text in a value's place, as `<NAME>: {{ {'<NAME>': '<literal>'} | to_json }}`, where `<NAME>` is a key's: the second look takes the template whole, and an exception for the literal inside no longer lifts the line.",
+   "blocks": false,
+   "grave": "none",
+   "rung": "the path followed until it does not get through, by hand; nothing was run",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 346,
+    "excerpt": "span, at = read.span(), read.end()"
+   },
+   "its_severity": "low"
+  },
+  {
+   "id": "R-06",
+   "severity": "list",
+   "file": "docs/false-alarms.md",
+   "text_excerpt": "- **From v1.1.0, a private term of two words that are common in code**",
+   "source": "src/privacy_kit/rules.py, line 119",
+   "source_excerpt": "(re.compile(r\"(?:Account|SharedAccess)Key=(?P<field>[A-Za-z0-9+/]{43,88}={1,2})\"), \"\")",
+   "problem": "OWN's first rule takes for a secret whatever stands after `AccountKey=` with a key's size and end. Azure's storage emulator has one key, the same on every machine and printed in its vendor's documentation, of that size and that end (86 characters and `==`); a connection string with it stands in compose files, in tests' settings and in READMEs of projects that use the emulator. Each of them stops now, in any file and in a message, and v1.0.0 lets them by. No page says so: docs/false-alarms.md has no item of Azure's, and the report says that no connection string of the lots alarms, so the lots could not show it. The fact about the emulator, and the short form in the way out, are from memory, with no source read here: to be validated at the vendor's page before the line goes in (AGENTS.md, 6). A rare alarm for a repository with nothing of Azure's, a daily one for a project that uses the emulator, where it would be the fourth kind of decision 188: the owner's call. It goes to the list, with its way out.",
+   "new_text": "- **From v1.1.0, the public key of Azure's storage emulator**, the same on every machine, after `AccountKey=` in the connection string of its account, as in a compose file, a test's settings or a README: it has a real key's size and its end, and the rule cannot tell them apart. The rate: none measured; no connection string of the ten public lots alarms ([method/P13c/report.md](method/P13c/report.md), \"What it does not see\"). What the measures do not cover: neither the planted nor the clean set holds one. The way out: the emulator's short form, `UseDevelopmentStorage=true`, where the program takes it; or an exception for the key, its sha256 from `printf '%s' '<the key>' | shasum -a 256`, as `{\"path\": \"<the file>\", \"type\": \"password_assignment\", \"sha256\": \"<the sha256>\", \"reason\": \"<why>\"}` in `.privacy-kit/exceptions.json`.\n- **From v1.1.0, a private term of two words that are common in code**",
+   "blocks": false,
+   "grave": "none",
+   "rung": "the line pointed at, for the rule; said, for the emulator's key: to be validated",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/rules.py",
+    "line": 119,
+    "excerpt": "(re.compile(r\"(?:Account|SharedAccess)Key=(?P<field>[A-Za-z0-9+/]{43,88}={1,2})\"), \"\")"
+   },
+   "its_severity": "low"
+  },
+  {
+   "id": "R-07",
+   "severity": "list",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "one that reads as a key's name; one with a space, a `;`, an `&`, a `<` or a `>` in its first 8 characters; one with no other field in its string, as Redis's `host:6380,password=...,ssl=True`, or parted from it by a line's end or by a comma of its own;",
+   "source": "src/privacy_kit/rules.py, lines 118, 113 and 116",
+   "source_excerpt": "CALLED = re.compile(r\"[\\w.]+\\([^()]*\\)?[,);]*\\Z\")",
+   "problem": "The line names what the rule lets by in a connection string, and the code lets by three forms more. Each is clean on v1.0.0 too, so none is a loss. (1) A password that reads as a call, a name, a `(` and no other parenthesis to its end, by CALLED (line 118): a.cs: `\"Server=db;<K>=<Word>(<d8>);\"`. (2) One with a quote, a backtick or a `\\` in its first 8 characters, which FIELD's own class ends (line 113): a.cs: `\"Server=db;<K>=ab'<v>;\"`. (3) One parted from its only neighbour by a parenthesis of its own, since ENDS (line 116) ends the string there: a.cs: `\"<K>=ab)<v>;Server=db;\"`. Each followed by hand to no hit.",
+   "new_text": "one that reads as a key's name, or as a call, as `<letters>(<digits>)`; one with a space, a `;`, an `&`, a `<`, a `>`, a quote, a backtick or a `\\` in its first 8 characters; one with no other field in its string, as Redis's `host:6380,password=...,ssl=True`, or parted from it by a line's end, or by a comma or a parenthesis of its own;",
+   "blocks": false,
+   "grave": "none",
+   "rung": "the path followed until it does not get through, by hand; nothing was run",
+   "citation": {
+    "type": "repository",
+    "file": "docs/not-caught.md",
+    "line": 18,
+    "excerpt": "one that reads as a key's name; one with a space, a `;`, an `&`, a `<` or a `>` in its first 8 characters"
+   },
+   "its_severity": "low"
+  }
+ ],
+ "after_the_report": "Read after the findings were printed. It withdraws none and changes the place of one. R-05: the report's line 59 says that over the grid no other excerpt changes by this step, which is true of the grid and not of R-05's form, which the grid does not write; so the edit lands on that sentence, where the release's note is copied from. R-01: line 58 gives the accepted class as a key's name or a path where a template asks for a name, as a chart's `index`; R-01's three lines are a default's text and a map's value, not that. R-06: line 81 says that no connection string of the public lots alarms, which is why the lots could not show the emulator's key. R-03 and R-04: the report names the mutants `template-asked-one-less` and `connection-any-start`; their texts were not read, so whether either covers eq, ne, env, tpl or the `$` alone is to be validated. The doubt on time: line 67 already says that the text that costs the terms most, a JSON whose accents are escaped, is to be measured again; the doubt below is the denser case of the same.",
+ "doubts": [
+  "A default between Go's backticks with no space before it: a.yaml: `<K>: {{.Values.pw|default `<words>`}}`. v1.0.0 stops it, by its cut `{{.Values.pw|default`; here READ matches, texts() sees no text between backticks, unquoted() returns `None, read.end()`, and it is clean. The expectation names a text between backticks under what stays out, so by this brief it is no finding; but line 19 of docs/not-caught.md does not say From v1.1.0 of it, and the report's line of what passes now and stopped before does not name it. Followed by hand, not run.",
+  "The time of a text of about 1 MiB made only of `\\uXXXX` escapes, as a JSON that Python writes of a language outside ASCII: readings() turns each escape into one character and five marks, all outside ASCII, and personal.fold walks each of them in Python (src/privacy_kit/personal.py, lines 104 to 107); the engine's second reading takes the same lines, since that escape is one of its own, and runs the rule on them again. An estimate, not measured: 0.5 to 1 s more than before the step, whatever the list's length, on a file that was all ASCII before. tools/timing.py was neither read nor run, so I do not know whether one of its seven kinds of text is this one.",
+  "The texts made to attack prove an end, not the 2 s: at a quarter of the size limit and ten times the time, a search that takes 2 s at 1 MiB and grows with the square ends there in about an eighth of a second. These are P12's own bounds, by the tests' comments; said so that the 2 s are read as proved by tools/timing.py alone.",
+  "The mutants: tools/mutants.py and its list are no source of this brief and were not read. The second half of item 7, a mutant that dies for another reason than its name says, was checked only through the tests' own logic (R-03, R-04).",
+  "Read beyond the brief's list, each only as far as an item asked: src/privacy_kit/findings.py, lines 1 to 93, for the bracket of item 3; decisions 183, 186, 188 and 189 and docs/not-caught.md, for the classes and for what passes by name; four lines of docs/false-alarms.md, by a search, for item 4's question of whether a page says it. If that is past the brief's limit, it is said here.",
+  "Nothing was run: every rung is a path followed by hand, and each finding has to be proved by a script before it counts. The letters and the lengths of `<v>`, `<w>`, `<words>` and `<Word>` were taken from the marks' own lines (tests/test_p12_rules.py, lines 35 to 51), not from the generators in evaluation/, which were not read; R-02's line supposes that `<w>` is four small letters or more, and R-07's third that nothing in `<v>` is a quote or a parenthesis.",
+  "html.unescape takes a known name's start with no `;` after it (as the first four characters of `&notit;`), so padded() may put the letters that follow some places earlier, inside that entity's own span, in the second reading alone; no hit of the first look moves. Not followed further."
+ ]
+}

@@ -1,6 +1,6 @@
 # P13c's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say; section 27 at the commit of the private term written another way, what the public lists' lines say; section 28 at the commit of the CPF and the CNPJ with their punctuation, glued, what the public lists' lines say; section 29 at the commit of the texts that decision 183's note left, what the public lists' lines say; sections 30 to 34 at the step's report, what its commits answered to their checks, its size, and what it says of an exception of v1.0.0. The clock at this bring, by bring.py's `date`: Sat Dec 26 14:46:35 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say; section 27 at the commit of the private term written another way, what the public lists' lines say; section 28 at the commit of the CPF and the CNPJ with their punctuation, glued, what the public lists' lines say; section 29 at the commit of the texts that decision 183's note left, what the public lists' lines say; sections 30 to 34 at the step's report, what its commits answered to their checks, its size, and what it says of an exception of v1.0.0; sections 35 to 39 at the triage of its three readings, what each point gives when it runs. The clock at this bring, by bring.py's `date`: Sat Dec 26 16:59:42 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13c.out: the session's checks at P13c's start, with the two arguments of P13b's close
 
@@ -748,3 +748,280 @@ tests: 1236 before, 1255 after
 changed: tests/test_personal.py::test_a_cpf_glued_passes (assertions 1 -> 1, lines 3 -> 3)
 exit 0
 Sat Dec 26 14:46:34 -03 2026
+
+## 35. triage-proofs-p13c.out: the triage of P13c's readers: each point that speaks of what the kit does, made by marks and run on v1.0.0, on the code before the step and on the step's: whether it stops, by which type, and the excerpt
+
+Sat Dec 26 16:55:28 -03 2026
+C-01 a template between quotes, an included name: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: {{ include 
+    before: password_assignment: {{ include 
+    now: password_assignment: {{ include 
+C-01 a template between quotes, a lookup's key: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: ${lookup(var.db, 
+    before: password_assignment: ${lookup(var.db, 
+    now: password_assignment: ${lookup(var.db, 
+C-01 a URL whose user has a default and whose password is a variable: v1.0.0 stops, before stops, now stops
+    v1.0.0: url_credentials: -postgres}:${POSTGRES_<KEY>}
+    before: url_credentials: -postgres}:${POSTGRES_<KEY>}
+    now: url_credentials: -postgres}:${POSTGRES_<KEY>}
+C-01 Serverless's references in a URL: v1.0.0 stops, before stops, now stops
+    v1.0.0: url_credentials: custom.dbUser}:${self:custom.db<Key>}
+    before: url_credentials: custom.dbUser}:${self:custom.db<Key>}
+    now: url_credentials: ${self:custom.db<Key>}
+C-01 Serverless's in a URL, after a user written out: v1.0.0 passes, before passes, now passes
+C-01 a variable before the next field: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: ${SA_PW};TrustServerCertificate=true
+    before: password_assignment: ${SA_PW};TrustServerCertificate=true
+    now: password_assignment: ${SA_PW};TrustServerCertificate=true
+C-01 Serverless's, one inside another: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: ${ssm:/app/${sls:stage}/db-<key>}
+    before: password_assignment: ${ssm:/app/${sls:stage}/db-<key>}
+    now: password_assignment: ${ssm:/app/${sls:stage}/db-<key>}
+C-01 the shell's ${NAME:+text} in a URL: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: +:$DB_<KEY>}@db:5432/app
+    v1.0.0: url_credentials: +:$DB_<KEY>}
+    before: password_assignment: +:$DB_<KEY>}@db:5432/app
+    before: url_credentials: +:$DB_<KEY>}
+    now: password_assignment: +:$DB_<KEY>}@db:5432/app
+    now: url_credentials: +:$DB_<KEY>}
+C-02 a term in Mac Roman: v1.0.0 passes, before passes, now passes
+C-03 a password that reads as a call: v1.0.0 passes, before passes, now passes
+C-03 the same, more signs after the bracket: v1.0.0 passes, before passes, now passes
+C-03 a \ in its first 8 characters: v1.0.0 passes, before passes, now passes
+C-03 a quote there: v1.0.0 passes, before passes, now passes
+C-03 a backtick there: v1.0.0 passes, before passes, now passes
+C-03 beside a Provider alone: v1.0.0 passes, before passes, now passes
+C-03 beside a Driver alone: v1.0.0 passes, before passes, now passes
+C-03 its neighbour behind a quote: v1.0.0 passes, before passes, now passes
+C-03 its neighbour behind a bracket: v1.0.0 passes, before passes, now passes
+C-03 its neighbour more than 500 characters before: v1.0.0 passes, before passes, now passes
+C-04 a template's default, a key's word alone: v1.0.0 passes, before passes, now passes
+C-04 a template's default, CHANGE_ME: v1.0.0 passes, before passes, now passes
+C-04 the same between quotes of the same kind, a key's word: v1.0.0 stops, before passes, now stops
+    v1.0.0: password_assignment: {{ pw | default(
+    now: password_assignment: {{ pw | default(
+C-04 a URL's default, a key's word alone: v1.0.0 stops, before passes, now passes
+    v1.0.0: url_credentials: -app}:${P:-<key>}
+C-04 a URL's default, the user's own: v1.0.0 stops, before passes, now passes
+    v1.0.0: url_credentials: -<words>}:${P:-<words>}
+C-07 a term broken before SQL's comment: v1.0.0 passes, before passes, now passes
+C-08 npm's _auth, a file with Windows' line ends: v1.0.0 passes, before passes, now passes
+C-08 npm's _authToken there: v1.0.0 passes, before passes, now stops
+    now: password_assignment: <drawn>
+C-08 npm's _password there: v1.0.0 passes, before passes, now stops
+    now: password_assignment: <base64>
+C-08 .netrc's there: v1.0.0 passes, before passes, now stops
+    now: password_assignment: <drawn>
+C-08 .pypirc's there: v1.0.0 passes, before passes, now stops
+    now: password_assignment: <drawn>
+C-09 a space that a shell escapes: v1.0.0 passes, before passes, now passes
+C-09 a curly quote in a file in cp1252: v1.0.0 passes, before passes, now passes
+C-09 a dash in a file in cp1252: v1.0.0 passes, before passes, now passes
+C-10 a term listed with a hyphen, written with a _: v1.0.0 passes, before passes, now passes
+C-10 the same, with a space: v1.0.0 passes, before passes, now passes
+C-10 the same, glued: v1.0.0 passes, before passes, now passes
+C-10 a term listed with an apostrophe, written with a _: v1.0.0 passes, before passes, now passes
+C-10 its own way: v1.0.0 stops, before stops, now stops
+    v1.0.0: private_term: rio-sul
+    before: private_term: rio-sul
+    now: private_term: rio-sul
+C-14 a default between quotes of the same kind: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: {{ .Values.x | default 
+    before: password_assignment: {{ .Values.x | default 
+    now: password_assignment: {{ .Values.x | default 
+C-14 the item's own example: v1.0.0 passes, before passes, now stops
+    now: password_assignment: {{ .Values.x | default \"app-postgresql\" }}
+C-15 an index's text: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: ${aws_ssm_parameter.db[
+C-15 a text compared: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ pw if mode == 
+C-17 a URL's user with a default of 8 characters: v1.0.0 stops, before stops, now stops
+    v1.0.0: url_credentials: -postgres}:${P}
+    before: url_credentials: -postgres}:${P}
+    now: url_credentials: -postgres}:${P}
+C-17 of 3: v1.0.0 stops, before passes, now passes
+    v1.0.0: url_credentials: -app}:${P}
+C-17 a password's default of 3, another than the user's: v1.0.0 stops, before stops, now stops
+    v1.0.0: url_credentials: -app}:${P:-abc}
+    before: url_credentials: ${P:-abc}
+    now: url_credentials: ${P:-abc}
+C-22 CNPJ, in capitals, right before the number: v1.0.0 passes, before passes, now passes
+R-01 (a) a default in a call given to tpl, super and a key's word: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ tpl (default 
+R-01 (a) a default in a call given to tpl, admin_ and a key's word: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ tpl (default 
+R-01 (a) a default in a call given to tpl, a path: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ tpl (default 
+R-01 (a) a default in a call given to tpl, a file's end: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ tpl (default 
+R-01 (a) a default in a call given to tpl, a word and a year: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ tpl (default 
+R-01 (a) a default in a call given to tpl, words: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: {{ tpl (default 
+    before: password_assignment: {{ tpl (default 
+    now: password_assignment: {{ tpl (default 
+R-01 (a) a default in a call given to tpl, drawn: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: {{ tpl (default 
+    before: password_assignment: {{ tpl (default 
+    now: password_assignment: {{ tpl (default 
+R-01 (a) a default in a call given to include, super and a key's word: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ include 
+R-01 (a) a default in a call given to include, admin_ and a key's word: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ include 
+R-01 (a) a default in a call given to include, a path: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ include 
+R-01 (a) a default in a call given to include, a file's end: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ include 
+R-01 (a) a default in a call given to include, a word and a year: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ include 
+R-01 (a) a default in a call given to include, words: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: {{ include 
+    before: password_assignment: {{ include 
+    now: password_assignment: {{ include 
+R-01 (a) a default in a call given to include, drawn: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: {{ include 
+    before: password_assignment: {{ include 
+    now: password_assignment: {{ include 
+R-01 (b) a value of dict, given to include, super and a key's word: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ include 
+R-01 (b) a value of dict, given to include, admin_ and a key's word: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ include 
+R-01 (b) a value of dict, given to include, a path: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ include 
+R-01 (b) a value of dict, given to include, a file's end: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ include 
+R-01 (b) a value of dict, given to include, a word and a year: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ include 
+R-01 (b) a value of dict, given to include, words: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: {{ include 
+    before: password_assignment: {{ include 
+    now: password_assignment: {{ include 
+R-01 (b) a value of dict, given to include, drawn: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: {{ include 
+    before: password_assignment: {{ include 
+    now: password_assignment: {{ include 
+R-01 (c) Jinja's default= of lookup, super and a key's word: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ lookup(
+R-01 (c) Jinja's default= of lookup, admin_ and a key's word: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ lookup(
+R-01 (c) Jinja's default= of lookup, a path: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ lookup(
+R-01 (c) Jinja's default= of lookup, a file's end: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ lookup(
+R-01 (c) Jinja's default= of lookup, a word and a year: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ lookup(
+R-01 (c) Jinja's default= of lookup, words: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: {{ lookup(
+    before: password_assignment: {{ lookup(
+    now: password_assignment: {{ lookup(
+R-01 (c) Jinja's default= of lookup, drawn: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: {{ lookup(
+    before: password_assignment: {{ lookup(
+    now: password_assignment: {{ lookup(
+R-02 a default of words with an escaped quote in it: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{ .Values.pw | default 
+R-02 the same, the quote further in: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: {{ .Values.pw | default 
+    before: password_assignment: {{ .Values.pw | default 
+    now: password_assignment: {{ .Values.pw | default 
+R-02 the same, a drawn one: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: {{ .Values.pw | default 
+    before: password_assignment: {{ .Values.pw | default 
+    now: password_assignment: {{ .Values.pw | default 
+R-02 between single quotes, no quotes around: v1.0.0 passes, before passes, now passes
+R-05 a key inside a template with no quotes around it: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: <drawn>
+    before: password_assignment: <drawn>
+    now: password_assignment: {{ {'<key>': '<drawn>'} | to_json }}
+R-07 a password that reads as a call: v1.0.0 passes, before passes, now passes
+R-07 a quote in its first 8 characters: v1.0.0 passes, before passes, now passes
+R-07 parted by a parenthesis of its own: v1.0.0 passes, before passes, now passes
+R's doubt: a default between Go's backticks, with no space before it: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: {{.Values.pw|default
+R's doubt: the same, a drawn one: v1.0.0 stops, before stops, now stops
+    v1.0.0: password_assignment: {{.Values.pw|default
+    before: password_assignment: {{.Values.pw|default
+    now: password_assignment: {{.Values.pw|default
+R's doubt: the same, with spaces: v1.0.0 passes, before passes, now passes
+T1 a drawn text with an escaped quote in it, filtered, between single quotes: v1.0.0 passes, before passes, now passes
+T1 the same with no escaped quote: v1.0.0 passes, before passes, now stops
+    now: password_assignment: {{ \"ab<drawn>\" | b64enc }}
+T2 a field with two blanks before its sign: v1.0.0 passes, before passes, now passes
+T2 with one: v1.0.0 passes, before passes, now stops
+    now: password_assignment: <drawn>
+T3 an index with a blank before its bracket: v1.0.0 stops, before passes, now stops
+    v1.0.0: password_assignment: ${var.secrets [
+    now: password_assignment: ${var.secrets [
+T3 with none: v1.0.0 stops, before passes, now passes
+    v1.0.0: password_assignment: ${var.secrets[
+T3 between quotes of another kind: v1.0.0 passes, before passes, now passes
+92 forms on three versions; not as said 0
+exit 0
+Sat Dec 26 16:55:28 -03 2026
+
+## 36. ways-out-p13c.out: the ways out of the false alarms that P13c brought or that its triage mended, each run on v1.0.0 and on the step's code, by the page's own excerpts
+
+Sat Dec 26 16:55:28 -03 2026
+a command's text: v1.0.0 exit 1, with the page's own 0; P13c's code exit 1, with the page's own 0
+a variable before the next field: v1.0.0 exit 1, with the page's own 0; P13c's code exit 1, with the page's own 0
+a template between quotes, an included name: v1.0.0 exit 1, with the page's own 0; P13c's code exit 1, with the page's own 0
+a URL whose user has a default, its password a variable: v1.0.0 exit 1, with the page's own 0; P13c's code exit 1, with the page's own 0
+Serverless's references in a URL, the password alone: v1.0.0 exit 1, with the page's own 1; P13c's code exit 1, with the page's own 0
+the shell's ${NAME:+text} in a URL, two findings and an exception each: v1.0.0 exit 1, with the page's own 0; P13c's code exit 1, with the page's own 0
+the code after a prompt, in a notebook: v1.0.0 exit 0, with the page's own 0; P13c's code exit 1, with the page's own 0
+a resource's name in a template: v1.0.0 exit 0, with the page's own 0; P13c's code exit 1, with the page's own 0
+the same between quotes like its own: v1.0.0 exit 1, with the page's own 0; P13c's code exit 1, with the page's own 0
+a program's name in a workflow: v1.0.0 exit 0, with the page's own 0; P13c's code exit 1, with the page's own 0
+10 ways out, on two versions; not as said 0
+exit 0
+Sat Dec 26 16:55:33 -03 2026
+
+## 37. escapes-time-p13c.out: the reviewer's doubt on time: 1 MiB of a JSON's escapes, in four languages, by every rule, the terms and both readings, on v1.0.0 and on the step's code
+
+Sat Dec 26 16:57:22 -03 2026
+v1.0.0:
+  Cyrillic, 1,048,318 characters: 1 terms 0.30 to 0.31 s; 25 terms 0.38 to 0.38 s; 100 terms 0.60 to 0.60 s; 500 terms 1.80 to 1.81 s
+  Japanese, 1,048,308 characters: 1 terms 0.30 to 0.31 s; 25 terms 0.38 to 0.38 s; 100 terms 0.60 to 0.61 s; 500 terms 1.80 to 1.81 s
+  Arabic, 1,048,186 characters: 1 terms 0.30 to 0.31 s; 25 terms 0.38 to 0.38 s; 100 terms 0.60 to 0.61 s; 500 terms 1.80 to 1.80 s
+  Portuguese, 1,048,239 characters: 1 terms 0.33 to 0.33 s; 25 terms 0.41 to 0.42 s; 100 terms 0.63 to 0.64 s; 500 terms 1.83 to 1.84 s
+  Cyrillic, escapes alone, one line, 1,048,568 characters: 1 terms 0.29 to 0.29 s; 25 terms 0.36 to 0.36 s; 100 terms 0.58 to 0.58 s; 500 terms 1.79 to 1.80 s
+the step's code:
+  Cyrillic, 1,048,318 characters: 1 terms 0.98 to 0.99 s; 25 terms 1.00 to 1.01 s; 100 terms 1.09 to 1.10 s; 500 terms 1.54 to 1.55 s
+  Japanese, 1,048,308 characters: 1 terms 0.98 to 0.98 s; 25 terms 1.01 to 1.01 s; 100 terms 1.09 to 1.10 s; 500 terms 1.55 to 1.56 s
+  Arabic, 1,048,186 characters: 1 terms 0.98 to 0.98 s; 25 terms 1.01 to 1.01 s; 100 terms 1.09 to 1.10 s; 500 terms 1.57 to 1.58 s
+  Portuguese, 1,048,239 characters: 1 terms 0.93 to 0.94 s; 25 terms 0.99 to 0.99 s; 100 terms 1.12 to 1.12 s; 500 terms 1.84 to 1.85 s
+  Cyrillic, escapes alone, one line, 1,048,568 characters: 1 terms 0.95 to 0.95 s; 25 terms 0.96 to 0.96 s; 100 terms 0.98 to 0.99 s; 500 terms 1.13 to 1.13 s
+exit 0
+Sat Dec 26 16:59:20 -03 2026
+
+## 38. azure-public-key-p13c.out: the key that Microsoft publishes for its local storage emulator, read from its own page: whether each version stops it, in the files where a project keeps it; no key printed
+
+Sat Dec 26 16:57:19 -03 2026
+the page: "...ools to Azurite, you can use the following methods: Use a well-known storage account and key Azurite accepts the same well-known account and key used by the legacy Az..."; one key of 88 characters on it, 16 times, 12 of them after AccountKey=
+appsettings.Development.json: v1.0.0 passes; the step's code stops, password_assignment
+local.settings.json: v1.0.0 passes; the step's code stops, password_assignment
+docker-compose.yml: v1.0.0 passes; the step's code stops, password_assignment
+.env.development: v1.0.0 passes; the step's code stops, password_assignment
+a README: v1.0.0 passes; the step's code stops, password_assignment
+another key of the same shape: v1.0.0 passes; the step's code stops, password_assignment
+exit 0
+Sat Dec 26 16:57:19 -03 2026
+
+## 39. triage-mutants-p13c.out: the two mutants of the cases that asserted less than their rows: by the cases as they were, and by the mended ones, with the older mutants of the same cases
+
+Sat Dec 26 16:57:19 -03 2026
+the cases as the step had them, by the quick judge:
+  template-asked-a-short-one-less: LIVES
+  connection-a-variable-s-start: LIVES
+the mended cases, by tools/mutants.py --reasons:
+  template-name-pardoned-nowhere: at an assertion of its own case
+  template-map-key-counts: at an assertion of its own case
+  template-chart-file-counts: at an assertion of its own case
+  template-asked-one-less: at an assertion of its own case
+  template-given-back-one-less: at an assertion of its own case
+  connection-any-start: at an assertion of its own case
+  template-asked-a-short-one-less: at an assertion of its own case
+  connection-a-variable-s-start: at an assertion of its own case
+2 of the two lived before; 8 mutants of the three cases, each at an assertion of its own: yes
+exit 0
+Sat Dec 26 16:57:22 -03 2026

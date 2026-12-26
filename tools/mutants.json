@@ -3688,5 +3688,9 @@
  {"id": "cnpj-glued-off", "kills": "tests/test_p13c_rules.py::test_these_forms_block[cnpj, glued: to a _ before]", "file": "src/privacy_kit/personal.py",
   "old": "r\"[0-9A-Z](?<![0-9A-Z].)", "new": "r\"[0-9A-Z](?<!\\w.)"},
  {"id": "cnpj-after-a-capital", "kills": "tests/test_p13c_rules.py::test_these_forms_pass[a CNPJ after a capital]", "file": "src/privacy_kit/personal.py",
-  "old": "r\"[0-9A-Z](?<![0-9A-Z].)", "new": "r\"[0-9A-Z](?<![0-9].)"}
+  "old": "r\"[0-9A-Z](?<![0-9A-Z].)", "new": "r\"[0-9A-Z](?<![0-9].)"},
+ {"id": "template-asked-a-short-one-less", "kills": "tests/test_p13c_rules.py::test_each_function_of_a_template_has_its_place", "file": "src/privacy_kit/rules.py",
+  "old": "query include template tpl index get", "new": "query include template index get"},
+ {"id": "connection-a-variable-s-start", "kills": "tests/test_p13c_rules.py::test_what_starts_as_no_password_does_is_none", "file": "src/privacy_kit/rules.py",
+  "old": "field[0] in \"$%*#{[/~:@?(\"", "new": "field[0] in \"%*#{[/~:@?(\""}
 ]
