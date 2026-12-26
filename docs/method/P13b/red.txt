@@ -108,3 +108,60 @@ FAILED tests/test_p13b_said.py::test_an_exception_s_key_given_twice_is_refused[c
 FAILED tests/test_p13b_said.py::test_an_exception_s_key_given_twice_is_refused[repository] - AssertionError
 FAILED tests/test_p13b_said.py::test_an_exception_s_key_given_twice_is_refused[scan] - AssertionError
 10 failed, 1 passed
+
+## 6. the messages and the paths, and the line before a long reading (C1 to C11), and the older tests that the expectation names, on B's commit
+
+FAILED tests/test_cli.py::test_block_wins_over_review - AssertionError
+FAILED tests/test_cli.py::test_review_line_shows_the_redacted_path - AssertionError
+FAILED tests/test_cli.py::test_unreadable_file_goes_to_review - AssertionError
+FAILED tests/test_commit.py::test_outside_a_repository_is_a_configuration_error - AssertionError
+FAILED tests/test_exceptions.py::test_unreadable_cannot_be_excepted - AssertionError
+FAILED tests/test_history.py::test_not_a_repository - AssertionError
+FAILED tests/test_history.py::test_the_trap_in_an_old_commit_ends_in_review - AssertionError
+FAILED tests/test_install.py::test_outside_a_repository - AssertionError
+FAILED tests/test_install.py::test_status_outside_a_repository - AssertionError
+FAILED tests/test_p11_proofs.py::test_a_whole_file_exception_is_of_its_path_and_its_type[path] - AssertionError
+FAILED tests/test_p11_proofs.py::test_a_whole_file_exception_is_of_its_path_and_its_type[type] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_hooks_folder_that_may_not_be_read_is_never_empty[refused by the test] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_hooks_folder_that_may_not_be_read_is_never_empty[with no permission] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_relative_hooks_path_is_refused_for_a_linked_worktree_s_sake - AssertionError
+FAILED tests/test_p13b_doors.py::test_an_old_git_is_named_only_when_it_is_the_cause[2.35.1-; it needs Git 2.36 or newer, and this one is 2.35] - AssertionError
+FAILED tests/test_p13b_doors.py::test_no_failure_of_git_is_taken_for_no_repository[a bare repository] - AssertionError
+FAILED tests/test_p13b_doors.py::test_no_failure_of_git_is_taken_for_no_repository[an extension that Git does not know] - AssertionError
+FAILED tests/test_p13b_doors.py::test_no_failure_of_git_is_taken_for_no_repository[another owner's folder] - AssertionError
+FAILED tests/test_p13b_doors.py::test_no_failure_of_git_is_taken_for_no_repository[inside the Git folder] - AssertionError
+FAILED tests/test_p13b_doors.py::test_no_failure_of_git_is_taken_for_no_repository[the global one broken] - AssertionError
+FAILED tests/test_p13b_doors.py::test_no_failure_of_git_is_taken_for_no_repository[the repository's configuration broken] - AssertionError
+FAILED tests/test_p13b_doors.py::test_status_says_the_truth_of_the_repository_s_own_hooks_folder[from ~] - AssertionError
+FAILED tests/test_p13b_doors.py::test_status_says_the_truth_of_the_repository_s_own_hooks_folder[whole] - AssertionError
+FAILED tests/test_p13b_doors.py::test_with_no_git_each_command_says_so - AssertionError
+FAILED tests/test_p13b_said.py::test_a_closed_output_changes_no_exit[in review] - AssertionError
+FAILED tests/test_p13b_said.py::test_a_file_is_one_however_it_is_written[typed with ./] - AssertionError
+FAILED tests/test_p13b_said.py::test_a_file_is_one_however_it_is_written[typed with a doubled slash] - AssertionError
+FAILED tests/test_p13b_said.py::test_a_file_is_one_however_it_is_written[written with ./] - AssertionError
+FAILED tests/test_p13b_said.py::test_a_folder_and_a_path_that_is_not_there_are_said - AssertionError
+FAILED tests/test_p13b_said.py::test_a_long_reading_says_how_much_before_it[push] - AssertionError
+FAILED tests/test_p13b_said.py::test_a_long_reading_says_how_much_before_it[repository] - AssertionError
+FAILED tests/test_p13b_said.py::test_each_version_s_sha256_is_said_with_its_commit - AssertionError
+FAILED tests/test_p13b_said.py::test_past_the_bytes_read_for_it_the_way_to_take_the_sha256_is_said[commit] - AssertionError
+FAILED tests/test_p13b_said.py::test_past_the_bytes_read_for_it_the_way_to_take_the_sha256_is_said[push] - AssertionError
+FAILED tests/test_p13b_said.py::test_past_the_bytes_read_for_it_the_way_to_take_the_sha256_is_said[scan] - AssertionError
+FAILED tests/test_p13b_said.py::test_the_sha256_of_a_file_in_review_is_said_after_the_summary - AssertionError
+FAILED tests/test_push.py::test_a_failed_search_refuses_the_push - AssertionError
+FAILED tests/test_push.py::test_a_search_past_its_limit_refuses_the_push - AssertionError
+FAILED tests/test_push.py::test_past_1000_commits_the_push_s_destination_is_asked - AssertionError
+12 failed, 16 passed
+13 failed, 20 passed
+6 failed, 89 passed
+3 failed, 61 passed
+5 failed, 93 passed
+
+## 7. the amendment's rows of C (C2d, C2e, C5b), on the step's copy as its expectation was approved
+
+FAILED tests/test_p13b_doors.py::test_a_folder_that_the_environment_trusts_has_the_hooks_installed - AssertionError
+FAILED tests/test_p13b_said.py::test_a_closed_output_changes_no_exit[blocked] - AssertionError
+FAILED tests/test_p13b_said.py::test_a_closed_output_changes_no_exit[clean] - AssertionError
+FAILED tests/test_p13b_said.py::test_a_closed_output_changes_no_exit[in review] - AssertionError
+FAILED tests/test_p13b_said.py::test_a_reader_that_left_changes_nothing_of_a_clean_run - AssertionError
+4 failed, 24 deselected
+1 failed, 32 deselected

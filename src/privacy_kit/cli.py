@@ -15,6 +15,7 @@ import argparse
 import io
 import os
 import re
+import stat
 import sys
 import tomllib
 from dataclasses import dataclass
@@ -23,16 +24,16 @@ from typing import Callable
 import privacy_kit
 from privacy_kit import engine, gitindex, identities, install, lists, rules, terms
 from privacy_kit.engine import SIZE_LIMIT, Engine, decode, unread
-from privacy_kit.exceptions import FILE, Malformed, excepted, index, lifts_review, load
+from privacy_kit.exceptions import FILE, Malformed, digest, excepted, index, lifts_review, load, plain
 from privacy_kit.findings import BLOCKED, CONFIG, REVIEW, Finding, Lines, content_findings, outcome, redact_path, show
 
 RULES = rules.RULES  # the kit's detectors: the secrets, from P4
 
 WAY = "to let it pass, add a whole-file exception to .privacy-kit/exceptions.json"
 CAUSES = {"size": "over 1 MiB", "binary": "binary", "time": "its search passed {:g} s", "failed": "its search failed", "unreadable": "unreadable",
-          "conflict": "in conflict", "pdf": "a PDF, whose own text may be compressed, so that a search does not see it",
+          "missing": "not there", "folder": "a folder", "conflict": "in conflict", "pdf": "a PDF, whose own text may be compressed, so that a search does not see it",
           "pointer": "a Git LFS pointer, and not the file it stands for, which the kit did not read"}
-WAYS = {"unreadable": "make it readable, or leave it out", "conflict": "resolve it and stage it"}  # no exception lifts these
+WAYS = {"unreadable": "make it readable, or leave it out", "missing": "name a file that is there", "folder": "name the files inside it", "conflict": "resolve it and stage it"}  # no exception lifts these
 CONFIGURATION = ".privacy-kit/config.toml"
 GIT_FAILED = "kit: a Git command failed: git {}; check the repository and Git, then run again"
 GIT_MISSING = "kit: Git was not found: install it, or put it on the PATH"
@@ -56,6 +57,8 @@ UNANSWERED = "kit: pre-push: what the remote already has could not be learned, s
 UNFETCHED = ("kit: pre-push: a branch of the remote moved after this clone's last fetch, so commits that came from there were read "
              "again; a git fetch before the push avoids it")  # P13a, C
 NAMED = "review: it names a {}, which the kit does not read; point it at a commit"
+LONG, READING = 1000, "kit: reading {} and {} before anything else is said"  # past LONG files (decision 185)
+BYTES, TAKEN = 256 << 20, "kit: {}: its whole-file exception's sha256: {}"  # what is read, in all, only to say a sha256: past it, how to take it
 PUSH_LINE = re.compile(r"(.*) ([0-9a-f]{40}|[0-9a-f]{64}) ([^ ]+) ([0-9a-f]{40}|[0-9a-f]{64})")  # read from the right (decision 79)
 PAST = 1000  # the generated history's limit (PLAN.md, 2.3): past it, a push whose remote does not say what it has stops (decision 76)
 
@@ -73,13 +76,15 @@ class Entry:
     read: Callable[[], bytes]
     content: bool = True
     why: str = "unreadable"  # the cause, when it has no size
+    oid: str = ""  # its blob's id, in the index and in the history
 
 
 def relative(path):
     """A typed path as the rules read it: an absolute one relative to the current folder, so that the folders above a
-    file, a home folder among them, never block it by themselves (the expectation of P5, its note of 16:18)."""
+    file, a home folder among them, never block it by themselves (the expectation of P5, its note of 16:18); a relative one
+    without its `./`, as its exception's."""
     if not os.path.isabs(path):
-        return path
+        return plain(path)
     real = os.path.join(os.path.realpath(os.path.dirname(path)), os.path.basename(path))
     return os.path.relpath(real, os.path.realpath(os.getcwd()))
 
@@ -88,11 +93,13 @@ def on_disk(path):
     def read():
         with open(path, "rb") as handle:
             return handle.read()
+    size, why = None, "unreadable"
     try:
-        size = os.path.getsize(path) if os.path.isfile(path) else None
-    except OSError:
-        size = None
-    return Entry(relative(path), size, read)
+        there = os.stat(path)
+        size, why = there.st_size if stat.S_ISREG(there.st_mode) else None, "folder" if stat.S_ISDIR(there.st_mode) else why
+    except OSError as error:
+        why = "missing" if lists.absent(path, error) else why
+    return Entry(relative(path), size, read, why=why)
 
 
 def list_on_disk(name=FILE):
@@ -141,7 +148,7 @@ def repository(mode):
     try:
         return gitindex.toplevel()
     except gitindex.NotARepository:
-        raise Stop(f"kit: not a Git repository: the {mode} mode reads the index") from None
+        raise Stop(f"{install.NOWHERE}: the {mode} mode reads the index") from None
 
 
 def from_blob(root, loaded, oid):
@@ -156,7 +163,7 @@ def in_index(root):
     size_of = dict(zip(oids, gitindex.sizes(root, oids)))
     loaded = gitindex.blobs(root, [oid for oid, size in size_of.items() if size is not None and size <= SIZE_LIMIT])
     return [Entry(path, size_of.get(oid), from_blob(root, loaded, oid),
-                  content=mode != gitindex.SUBMODULE, why="conflict" if gitindex.zero(oid) else "unreadable") for path, mode, oid in staged]
+                  content=mode != gitindex.SUBMODULE, oid=oid, why="conflict" if gitindex.zero(oid) else "unreadable") for path, mode, oid in staged]
 
 
 def review_line(shown, why):
@@ -190,9 +197,9 @@ def lifted(path, text, hits, named, own=False, people=None):
     return [hit for hit in hits if not excepted(named, path, hit.type, text[hit.start:hit.end])]
 
 
-def check(entry, searcher, exceptions, named, people=None):
+def check(entry, searcher, exceptions, named, people=None, held=None):
     """One file's output lines, its number of findings, and 1 if it went to review; `named` is the exceptions' index, `people`
-    the identities list of now."""
+    the identities list of now; `held` takes each file in review that an exception would lift, for `taken`."""
     hits, why = searcher.search(entry.path, "path", entry.path)
     if why:  # a path not searched is never printed
         what = f"search passed {engine.TIMEOUT:g} s" if why == "time" else "search failed"
@@ -204,8 +211,28 @@ def check(entry, searcher, exceptions, named, people=None):
         text, hits, why = content_of(entry, searcher)
         found += content_findings(shown, text, lifted(entry.path, text, hits, named, identities.is_list(entry.path), people))
         if why and (why in WAYS or not lifts_review(exceptions, entry.path, entry.read)):  # a whole-file exception lifts the review, and never a finding
+            if held is not None and why not in WAYS:
+                held.append((shown, entry))
             return [str(f) for f in found] + [review_line(shown, why)], len(found), 1
     return [str(f) for f in found], len(found), 0
+
+
+def taken(held, note=None):
+    """What each file in review asks of its exception, once everything else is printed (N-03): its bytes' sha256, each with its commit in the
+    history; past BYTES read for this alone, the command that gives it, by the blob's id, which holds no path; and last, the push's own note."""
+    if held or note:
+        print(end="", flush=True)  # and not sys.stdout's own flush: with the output closed, there is none
+    left = BYTES
+    for shown, entry in held:
+        left -= entry.size if entry.size > SIZE_LIMIT else 0  # the others were read already
+        try:
+            said = digest(entry.read()) if left >= 0 else None
+        except OSError:
+            said = None
+        way = f"git cat-file blob {entry.oid} | shasum -a 256" if entry.oid else "shasum -a 256, of the file itself"
+        print(TAKEN.format(shown, said or way), file=sys.stderr)
+    if note:
+        print(note, file=sys.stderr)
 
 
 def plural(count, word):
@@ -240,6 +267,8 @@ def main(argv=None, detectors=None):
         print(stop.args[0], file=sys.stderr)
     except gitindex.GitMissing:
         print(GIT_MISSING, file=sys.stderr)
+    except gitindex.NotARepository:  # `kit install` and `kit status`; the other modes say their own
+        print(f"{install.NOWHERE}: the kit's hooks live in a repository's hooks folder", file=sys.stderr)
     except gitindex.Conflicted as error:
         print(CONFLICT.format(error.args[0]), file=sys.stderr)
     except gitindex.GitError as error:
@@ -288,15 +317,18 @@ def files(args, detectors):
         print(off, file=sys.stderr)
     who = [(role, identities.undated(gitindex.identity(root, role))) for role in ("author", "committer")] if root else []
     lines, findings, reviews = ([review], 0, 1) if review else ([], 0, 0)
+    held: list[tuple[str, Entry]] = []
     with Engine(detectors + ([rule] if rule else [])) as searcher:
         for entry in entries:
-            out, found, review_ = check(entry, searcher, exceptions, named, people)
+            out, found, review_ = check(entry, searcher, exceptions, named, people, held)
             lines, findings, reviews = lines + out, findings + found, reviews + review_
     for role, ident in who:  # never printed: only the role (PLAN.md, 2.4)
         if ident not in (people or ()):
             lines.append(f"{role}: identity")
             findings += 1
-    return summary(lines, findings, reviews, plural(len(entries), "file"))
+    code = summary(lines, findings, reviews, plural(len(entries), "file"))
+    taken(held)
+    return code
 
 
 def message(args, detectors):
@@ -504,10 +536,12 @@ def history(args, detectors):
         if (path, oid) not in seen:
             seen.add((path, oid))
             brought.append((commit, path, mode, oid))
+    if len(brought) > LONG:
+        print(READING.format(plural(len(walked), "commit"), plural(len(brought), "file")), file=sys.stderr, flush=True)
     blobs = sorted({oid for _, _, mode, oid in brought if mode != gitindex.SUBMODULE})
     size_of = dict(zip(blobs, gitindex.sizes(root, blobs)))
     loaded = gitindex.blobs(root, [oid for oid, size in size_of.items() if size is not None and size <= SIZE_LIMIT])
-    held = gitindex.objects(root, walked)
+    messages = gitindex.objects(root, walked)
     names += [("tag", gitindex.headers(data)[0].get("tag", "")) for data in tags.values()]
     first: dict[str, str] = {}
     for role, name in names:  # each name once, by its first role
@@ -515,6 +549,7 @@ def history(args, detectors):
     distinct = list(first.items())
     lines, findings, reviews = ([review], 0, 1) if review else ([], 0, 0)
     shown, said = {}, []
+    held: list[tuple[str, Entry]] = []
     with Engine(detectors + ([rule] if rule else [])) as searcher:
         for name, role in distinct:
             hits, why = searcher.search(name, "path", name)
@@ -529,11 +564,13 @@ def history(args, detectors):
                 findings += 1
         for commit, path, mode, oid in brought:
             entry = Entry(path, size_of.get(oid), from_blob(root, loaded, oid),
-                          content=mode != gitindex.SUBMODULE)
-            out, found, in_review = check(entry, searcher, exceptions, named, people)
+                          content=mode != gitindex.SUBMODULE, oid=oid)
+            its: list[tuple[str, Entry]] = []
+            out, found, in_review = check(entry, searcher, exceptions, named, people, its)
+            held += [(f"{commit[:12]} {place}", one) for place, one in its]
             lines, findings, reviews = lines + [f"{commit[:12]} {line}" for line in out], findings + found, reviews + in_review
         for commit in walked:
-            head, data = gitindex.headers(held[commit])
+            head, data = gitindex.headers(messages[commit])
             out, found, in_review = one_message(data, root, people, searcher)
             lines, findings, reviews = lines + [f"{commit[:12]} {line}" for line in out], findings + found, reviews + in_review
             for role in ("author", "committer"):  # never printed: only the role (PLAN.md, 2.4)
@@ -560,9 +597,7 @@ def history(args, detectors):
         order = identities.in_order(people_data)
         lines += [f"kit: identities: {len(order)}"] + [f"kit: identity: {show(line)}" for line in order]
     code = told(lines, findings, reviews, (len(walked), len(brought), len(tags), len(distinct)))
-    if note:  # last, after everything the mode printed, where it is seen
-        sys.stdout.flush()
-        print(note, file=sys.stderr)
+    taken(held, note)
     return code
 
 

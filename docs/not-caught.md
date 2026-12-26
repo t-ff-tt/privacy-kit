@@ -56,6 +56,7 @@
 - With the hook of the guide on [a hook you already have](usage.md#beside-a-hook-you-already-have), a pre-push of your own runs before the kit's: when it is Git LFS's, the file is up by the time that the kit stops the push ([method/P13b/notes-outputs.txt](method/P13b/notes-outputs.txt), 8).
 - In the scan mode, the configuration and the exceptions of a repository when `kit scan` runs from a folder inside it: it reads those of the folder where it runs, so that `private_terms = "required"` goes unseen there ([method/P13b/notes-outputs.txt](method/P13b/notes-outputs.txt), 31).
 - A file the exceptions list lifts whole, which passes unread; and a UTF-16 file with no byte-order mark, which the kit does not read as UTF-16 (P4 and P5).
+- The home folder's name in what the kit prints of its own: the path that `kit scan` or `--terms` was given, and the Python that `kit install` and `kit status` name. In a CI's log, that is the account's (decision 185; [method/P13b/notes-outputs.txt](method/P13b/notes-outputs.txt), 33).
 - In the scan mode, an absolute path through a linked folder: `kit scan` resolves the link, so the file is searched under the target's name, not the link's (P5's review, R-09).
 
 ## Git

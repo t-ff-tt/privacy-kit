@@ -8,11 +8,13 @@ inside the repository, whose hooks would run the code being edited. `kit status`
 hook is the kit's and would run. Nothing here deletes a file.
 """
 import os
+import re
 import shlex
 import subprocess
 import sys
 from pathlib import Path
 
+from privacy_kit import gitindex, lists
 from privacy_kit.findings import CONFIG
 
 NAMES = ("pre-commit", "commit-msg", "pre-push")
@@ -25,13 +27,18 @@ if [ ! -x "$python" ]; then
 fi
 exec "$python" -I -m privacy_kit hook {name} -- "$@"
 """
-NOT_A_REPO = "kit: not a Git repository: the kit's hooks live in a repository's hooks folder"
+NOWHERE = "kit: Git gives no working tree here; git status says why"
 HOOKSPATH = "kit: core.hooksPath is set: Git would not run the kit's hooks; unset it, then run kit install again"
+OWN = ("kit: core.hooksPath names this repository's own hooks folder: Git would run the hooks there, but the kit installs under no core.hooksPath; "
+       "unset it, then run kit install again")
+RELATIVE = "core.hooksPath is relative: a linked worktree does not find the hooks there"
+CLOSED = "kit: the hooks folder cannot be read, so whether a hook is there already is not known; make it readable, then run kit install again"
 INSIDE = ("kit: this kit runs from inside the repository: its hooks would run the code being edited; "
           "install the kit outside the repository, from a fixed commit, and run that kit's install")
 NOT_THIS_KIT = ("kit: the hooks' Python does not import this kit: run as the hooks run it, isolated, it finds another "
                 "privacy_kit or none; install the kit into that Python, then run its kit install")
 WORKTREES = "kit: git worktree list failed: the kit cannot tell whether it runs from inside the repository"
+OLDEST = (2, 36)  # the Git whose `worktree list` takes the `-z` that `inside` asks for (decision 176)
 
 
 def git(*args, **more):
@@ -44,18 +51,31 @@ def hook_text(name, python):
 
 
 def folder():
-    """The common hooks folder, which every worktree shares, or None outside a working tree."""
-    if git("rev-parse", "--show-toplevel") is None:
-        return None
-    return Path(git("rev-parse", "--path-format=absolute", "--git-common-dir")) / "hooks"
+    """The top of this working tree, and the common hooks folder, which every worktree shares."""
+    root = gitindex.toplevel(inherit=True)  # in the environment as it is, as every other question here, so that the two are of one repository
+    return Path(root), Path(git("rev-parse", "--path-format=absolute", "--git-common-dir")) / "hooks"
 
 
 def taken(path):
-    return os.path.lexists(path)  # a dangling link is a hook too
+    """Whether a hook is there, a dangling link too; Unreadable when the system does not say (decision 174)."""
+    try:
+        os.lstat(path)
+    except OSError as error:
+        if lists.absent(path, error):
+            return False
+        raise lists.Unreadable from None
+    return True
 
 
-def hookspath_set():
-    return git("config", "--get", "core.hooksPath") is not None  # any scope Git reads
+def hookspath(root, hooks):
+    """What `core.hooksPath` says, in any scope that Git reads: None when it is not set; "own" when it names this hooks folder whole, where Git
+    runs the hooks; "relative" when it names it from this worktree's top alone; else "other", an empty one, by which Git runs none, among them."""
+    if git("config", "--get", "core.hooksPath") is None:
+        return None
+    path = git("config", "--type=path", "--get", "core.hooksPath") or ""  # a value that Git cannot expand is no folder
+    if not path or os.path.realpath(root / path) != os.path.realpath(hooks):
+        return "other"
+    return "own" if os.path.isabs(path) else "relative"
 
 
 def inside(root, common):
@@ -75,6 +95,13 @@ def inside(root, common):
     return any(tree == package or tree in package.parents for tree in trees)
 
 
+def unlisted():
+    """Why the worktrees could not be listed: Git's version is said only when it is the cause."""
+    version = re.match(r"git version (\d+)\.(\d+)", git("version") or "")
+    old = version and (int(version[1]), int(version[2])) < OLDEST
+    return WORKTREES + (f"; it needs Git {OLDEST[0]}.{OLDEST[1]} or newer, and this one is {version[1]}.{version[2]}" if version and old else "")
+
+
 def imported(python):
     """The `privacy_kit/__init__.py` that this Python imports when run as the hooks run it, isolated, or None."""
     done = subprocess.run([python, "-I", "-c", "import privacy_kit; print(privacy_kit.__file__)"], capture_output=True, text=True)
@@ -84,15 +111,16 @@ def imported(python):
 
 def install():
     """`kit install`: every refusal is checked before any write; a hook is created only if it does not exist."""
-    hooks = folder()
-    if hooks is None:
-        print(NOT_A_REPO, file=sys.stderr)
-        return CONFIG
-    refusals = [f"kit: {name}: already exists: the kit never overwrites a hook; move it away, then run kit install again"
-                for name in NAMES if taken(hooks / name)]
-    refusals += [HOOKSPATH] if hookspath_set() else []
-    where = inside(Path(git("rev-parse", "--show-toplevel")), hooks.parent)
-    refusals += [WORKTREES] if where is None else [INSIDE] if where else []
+    root, hooks = folder()
+    try:
+        refusals = [f"kit: {name}: already exists: the kit never overwrites a hook; move it away, then run kit install again"
+                    for name in NAMES if taken(hooks / name)]
+    except lists.Unreadable:
+        refusals = [CLOSED]
+    said = hookspath(root, hooks)
+    refusals += [{"other": HOOKSPATH, "own": OWN, "relative": f"kit: {RELATIVE}; unset it, then run kit install again"}[said]] if said else []
+    where = inside(root, hooks.parent)
+    refusals += [unlisted()] if where is None else [INSIDE] if where else []
     refusals += [NOT_THIS_KIT] if imported(sys.executable) != Path(__file__).resolve().parent / "__init__.py" else []
     if refusals:
         print("\n".join(refusals), file=sys.stderr)
@@ -117,14 +145,10 @@ def install():
     return 0
 
 
-def recorded(path, name):
+def recorded(data, name):
     """The Python a hook runs, when its bytes are exactly the kit's text for that Python; else None. Bytes,
     not text, since reading text turns a CRLF into a newline, and Git cannot run a hook whose first line
     ends in a carriage return."""
-    try:
-        data = path.read_bytes()
-    except OSError:
-        return None
     lines = data.split(b"\n")
     if len(lines) < 3 or not lines[2].startswith(b"python="):
         return None
@@ -137,9 +161,13 @@ def recorded(path, name):
 
 def one(path, name):
     """A hook's state, and whether it is the kit's and would run."""
-    if not taken(path):
+    try:
+        data = lists.found(path)
+    except lists.Unreadable:
+        return "it cannot be read, so whose it is is not known", False
+    if data is None:
         return "missing", False
-    python = recorded(path, name)
+    python = recorded(data, name)
     if python is None:
         return "not the kit's", False
     if not os.access(path, os.X_OK):
@@ -153,17 +181,14 @@ def one(path, name):
 
 def status():
     """`kit status`: exit 0 only when the three hooks are the kit's and Git runs them."""
-    hooks = folder()
-    if hooks is None:
-        print(NOT_A_REPO, file=sys.stderr)
-        return CONFIG
-    hookspath = hookspath_set()
-    lines = ["core.hooksPath is set: Git does not run the hooks in this folder"] if hookspath else []
+    root, hooks = folder()
+    said = hookspath(root, hooks)
+    lines = {"other": ["core.hooksPath is set: Git does not run the hooks in this folder"], "relative": [RELATIVE]}.get(said, [])
     active = 0
     for name in NAMES:
         line, ok = one(hooks / name, name)
         lines.append(f"{name}: {line}")
-        active += ok and not hookspath
+        active += ok and said in (None, "own")
     lines.append(f"kit: the {len(NAMES)} hooks are active" if active == len(NAMES) else f"kit: {active} of {len(NAMES)} hooks active")
     print("\n".join(lines))
     return 0 if active == len(NAMES) else 1

@@ -1,6 +1,7 @@
 """The tests' repositories with an identities list (decision 67, the owner's first precision; the expectation of P6, L): one
 place that writes `.privacy-kit/identities` with the tests' own identity, of a reserved domain, and commits it with no hook,
 so that the commit and message modes, which read the list from the index, find it, and a case's staged files stay its own."""
+import hashlib
 import os
 import subprocess
 
@@ -59,3 +60,8 @@ def listed(folder, *identities):
         subprocess.run(["git", "-C", str(folder), "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", *args],
                        env={**os.environ, **ENVIRONMENT}, capture_output=True, check=True)
     return path
+
+
+def takes(shown, data):
+    """The line that says what a file in review asks of its whole-file exception, after the summary (P13b)."""
+    return f"kit: {shown}: its whole-file exception's sha256: {hashlib.sha256(data if isinstance(data, bytes) else data.encode()).hexdigest()}"

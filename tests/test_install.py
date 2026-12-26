@@ -30,7 +30,7 @@ PUSHED = "kit: clean: 2 commits, 2 files, 0 tags, 1 name"  # the push mode's, fr
 NO_RULE = "kit: no rule to check with: a run with no rule is never clean"
 EXISTS = "kit: {}: already exists: the kit never overwrites a hook; move it away, then run kit install again"
 HOOKSPATH = "kit: core.hooksPath is set: Git would not run the kit's hooks; unset it, then run kit install again"
-NOT_A_REPO = "kit: not a Git repository: the kit's hooks live in a repository's hooks folder"
+NOT_A_REPO = "kit: Git gives no working tree here; git status says why: the kit's hooks live in a repository's hooks folder"
 INSIDE = ("kit: this kit runs from inside the repository: its hooks would run the code being edited; "
           "install the kit outside the repository, from a fixed commit, and run that kit's install")
 NOT_THIS_KIT = ("kit: the hooks' Python does not import this kit: run as the hooks run it, isolated, it finds another "

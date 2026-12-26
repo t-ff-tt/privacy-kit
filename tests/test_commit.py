@@ -166,7 +166,7 @@ def test_outside_a_repository_is_a_configuration_error(tmp_path, capsys, monkeyp
     monkeypatch.chdir(tmp_path)
     code = main(["commit"], detectors=[CANARY])
     out = capsys.readouterr()
-    assert (code, out.out, "not a Git repository" in out.err) == (4, "", True)
+    assert (code, out.out, "Git gives no working tree here" in out.err) == (4, "", True)
 
 
 def test_review_blocks_the_commit(repo, capsys):  # C17

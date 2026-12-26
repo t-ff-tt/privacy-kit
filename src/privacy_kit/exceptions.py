@@ -22,6 +22,12 @@ class Malformed(Exception):
     pass
 
 
+def plain(path):
+    """A relative path with no `.` step and no doubled slash, so that a file is one however it is written; a `..` stays, since a link may
+    stand before it."""
+    return path if path.startswith("/") else "/".join(step for step in path.split("/") if step not in ("", ".")) or path
+
+
 def load(data):
     """The list from its bytes (None: no list), each exception checked."""
     if data is None:
@@ -55,7 +61,7 @@ def digest(data):
 def index(exceptions):
     """The exceptions by what they name, (path, type, sha256), so that a hit's check never grows with the list's length
     (decision 69)."""
-    return frozenset((e["path"], e["type"], e["sha256"]) for e in exceptions)
+    return frozenset((plain(e["path"]), e["type"], e["sha256"]) for e in exceptions)
 
 
 def excepted(named, path, kind, excerpt):
@@ -65,5 +71,5 @@ def excepted(named, path, kind, excerpt):
 
 def lifts_review(exceptions, path, read):
     """Whether a whole-file exception names this file's bytes; `read` gives them, only if one names its path."""
-    wanted = {e["sha256"] for e in exceptions if e["path"] == path and e["type"] == "review"}
+    wanted = {e["sha256"] for e in exceptions if plain(e["path"]) == path and e["type"] == "review"}
     return bool(wanted) and digest(read()) in wanted

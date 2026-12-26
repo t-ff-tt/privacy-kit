@@ -22,7 +22,7 @@ from canary import STALL, Unborn, raises, trap
 from evaluation import planted
 from privacy_kit import cli
 from privacy_kit.cli import main
-from repos import EMAIL, ENVIRONMENT, FILE, IDENTITY, NAME, committed, git, made, write
+from repos import EMAIL, ENVIRONMENT, FILE, IDENTITY, NAME, committed, git, made, takes, write
 from venvs import make_venv
 
 AT, DASHES, LISTED = "@", "-" * 5, "~/.config/privacy-kit/private-terms.txt"
@@ -152,10 +152,13 @@ def test_a_file_where_a_link_was_is_read(here, capsys):  # MP8
     assert run(capsys, NO_TERMS, "repository") == (1, [f"{second[:12]} a.txt:1: token", *LISTS, "kit: blocked: 1 finding"], [])
 
 
+DATA = b"\0" + random.Random("P11:image").randbytes(64)
+
+
 def image(here, **changed):
     """A repository whose first commit holds a binary file and one exception for its bytes, of the type `review` and at its path unless
     changed: the commit's id, and the lists as the whole-repository mode prints them."""
-    data = b"\0" + random.Random("P11:image").randbytes(64)
+    data = DATA
     entry = {"path": "image.bin", "type": "review", "sha256": hashlib.sha256(data).hexdigest(), "reason": "a test", **changed}
     first = made(here, {"image.bin": data, ".privacy-kit/exceptions.json": json.dumps([entry])})
     return first, ["kit: exceptions: 1", f"kit: exception: {entry['path']}: {entry['type']}: {entry['sha256']}: a test", *LISTS[1:]]
@@ -169,7 +172,7 @@ def test_a_whole_file_exception_lifts_a_binary_of_the_history(here, capsys):  # 
 @pytest.mark.parametrize("changed", [{"path": "other.bin"}, {"type": "email"}], ids=["path", "type"])
 def test_a_whole_file_exception_is_of_its_path_and_its_type(here, capsys, changed):  # MP10
     first, lists = image(here, **changed)
-    assert run(capsys, NO_TERMS, "repository") == (3, [f"{first[:12]} image.bin: review: binary; {WAY}", *lists, "kit: review: 1 place"], [])
+    assert run(capsys, NO_TERMS, "repository") == (3, [f"{first[:12]} image.bin: review: binary; {WAY}", *lists, "kit: review: 1 place"], [takes(f"{first[:12]} image.bin", DATA)])
 
 
 def test_commit_all_shows_the_message_the_list_it_commits(here, tmp_path):  # MP11, through the installed hooks

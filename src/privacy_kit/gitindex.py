@@ -3,7 +3,8 @@
 The paths come as Git's raw bytes (`-z`), relative to the repository's root, decoded with
 `surrogateescape`; the contents come by each entry's blob id, never by path. From P7, the history too: the commits a set of
 objects reaches, each commit's (path, blob) pairs against its first parent, the objects' bytes, every ref, and what a remote's
-refs name now; each read by one Git command over every object, never one command per object.
+refs name now; each read by one Git command over every object, but for a content too big to be read with the others, which is asked
+for by itself (`blob`), only when a whole-file exception names its path or its own sha256 is said.
 
 From decision 79, `run` is the one way the kit runs Git, and the local reading commands read the objects as they are: of
 Git's own variables their environment holds an allowlist, what Git gives a hook about the commit being made among it,
@@ -34,7 +35,7 @@ PROC, PGREP = "/proc", "/usr/bin/pgrep"  # who started whom: Linux's own table, 
 
 
 class NotARepository(Exception):
-    pass
+    """Git gives no working tree here, whatever the reason: `git status` says it, and the kit does not guess."""
 
 
 class Conflicted(Exception):
@@ -160,8 +161,8 @@ def lines_of(out):
     return pieces[:-1] if pieces[-1] == b"" else pieces
 
 
-def toplevel():
-    done = run(["rev-parse", "--show-toplevel"])
+def toplevel(inherit=False):
+    done = run(["rev-parse", "--show-toplevel"], inherit=inherit)
     if done.returncode:
         raise NotARepository
     return os.fsdecode(done.stdout.rstrip(b"\n"))

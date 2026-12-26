@@ -20,14 +20,14 @@ from canary import STALL, trap
 from evaluation import planted
 from privacy_kit import cli, gitindex
 from privacy_kit.cli import main
-from repos import ENVIRONMENT, FILE, IDENTITY, committed, git, head, made, write
+from repos import ENVIRONMENT, FILE, IDENTITY, committed, git, head, made, takes, write
 
 OFF_FLAG = "kit: private terms: off: --no-private-terms"
 GIT_FAILED = "kit: a Git command failed: git {}; check the repository and Git, then run again"
 SHALLOW = "kit: a shallow repository: its history is not all here; fetch it whole (git fetch --unshallow), then run again"
 MISSING = ("kit: .privacy-kit/identities: missing: write one identity a line, Name <e-mail>, as Git records it; "
            "git var GIT_AUTHOR_IDENT shows yours")
-NOT_A_REPO = "kit: not a Git repository: the whole-repository mode reads the index"
+NOT_A_REPO = "kit: Git gives no working tree here; git status says why: the whole-repository mode reads the index"
 WAY = "to let it pass, add a whole-file exception to .privacy-kit/exceptions.json"
 UNPLACED = "message: review: a trailer Git reads is not one the kit can place; write each trailer as Key: value on a line of its own"
 GRAFTS = "kit: a grafts file: Git's walk of this repository is not the history a push sends; take .git/info/grafts out, then run again"  # decision 79
@@ -400,7 +400,7 @@ def test_the_trap_in_an_old_commit_ends_in_review(here, capsys):  # WR21 (2.3)
     start = time.monotonic()
     result = run(capsys, detectors=(*cli.RULES, STALL))
     seconds = time.monotonic() - start
-    assert result == (3, reviewed(1, f"{old[:12]} trap.txt: review: its search passed 2 s; {WAY}"), [])
+    assert result == (3, reviewed(1, f"{old[:12]} trap.txt: review: its search passed 2 s; {WAY}"), [takes(f"{old[:12]} trap.txt", trap())])
     assert seconds < 5
 
 

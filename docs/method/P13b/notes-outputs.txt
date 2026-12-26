@@ -1,6 +1,6 @@
 # P13b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy; section 30 at the commit of the terms list taken for missing, what the new lines of the public list say of v1.0.0; section 31 at the commit of a PDF and a Git LFS pointer, what the new lines of the public list say of v1.0.0; section 32 at the commit of what is printed of an exception and of a path, what the new lines of the public list say of v1.0.0. The clock at this bring, by bring.py's `date`: Fri Dec 25 21:56:38 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy; section 30 at the commit of the terms list taken for missing, what the new lines of the public list say of v1.0.0; section 31 at the commit of a PDF and a Git LFS pointer, what the new lines of the public list say of v1.0.0; section 32 at the commit of what is printed of an exception and of a path, what the new lines of the public list say of v1.0.0; section 33 at the commit of the messages and the paths, what the new lines of the public list say of v1.0.0. The clock at this bring, by bring.py's `date`: Fri Dec 25 21:58:19 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13b.out: P13b's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
 
@@ -1113,3 +1113,14 @@ Fri Dec 25 21:54:52 -03 2026
   an exception, its path given twice, the last one the file's: exit 0; kit: clean: 1 file | kit: private terms: off: --no-private-terms
 exit 0
 Fri Dec 25 21:54:53 -03 2026
+
+## 33. list-lines-C-p13b.out: the same, of the home folder's name in what the kit prints of its own
+
+Fri Dec 25 21:55:57 -03 2026
+=== kit 1.0.0
+  kit scan, a whole path under the home: exit 3; ../someone/code/b.png: review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json
+  --terms, a whole path under the home: exit 3; <top>/someone/none.txt: review: the private terms list is missing; write it, one term a line
+  kit install, the kit under the home: exit 0; kit: 3 hooks installed; they run <top>/someone/tools/venv/bin/python
+  kit status, the kit under the home: exit 0; pre-push: the kit's; it runs <top>/someone/tools/venv/bin/python
+exit 0
+Fri Dec 25 21:55:58 -03 2026

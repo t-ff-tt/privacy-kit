@@ -112,6 +112,7 @@ The DDDs are the 67 of Anatel's page of local areas: 11–19, 21, 22, 24, 27, 28
 - A finding wins over review: a run with any finding exits 1, even with files in review, and exits 3 only when nothing blocks and something is in review; the output lists both (the owner, 2026-11-22, the reserve agent's doubt 13; decision 9, its note).
 - All the hits on one line of one place make one finding, with the set of their types; a file's path is one place, with no line (the owner, 2026-11-22, doubt 14; decision 9, its note).
 - The tests check the type, the line and the count of each finding, never only the exit code ([AGENTS.md](../AGENTS.md), 3.4).
+- *Note of 2026-12-25, no time typed (decisions 174 and 185; P13b):* after the summary, on the standard error, the kit says the sha256 that a whole-file exception asks of each file in review that one would lift, with its commit in the history; past 256 MiB read for that alone, the command that gives it. Before a reading of more than 1,000 files, it says how many commits and files they are. `kit scan` says a folder, and a path that is not there, each by its name, exit 3; and a typed path is one file whatever way it is written, for its exception too, a `..` never folded.
 
 ### 2.5 The private terms (decision 11)
 
@@ -168,6 +169,8 @@ The push mode, which no step of section 3 held, comes in P7, beside the whole-re
 - The other repositories: on this machine, the same pinned installation serves them all; each repository's CI installs the kit from its public repository, by a tag (v1.0.0, in P10), checked by the commit's sha. Until the kit opens, no other repository of the portfolio exists.
 
 *Note of 2026-12-25, no time typed (decisions 174, 185 and 187; P13b): `kit install` refuses a kit that lives inside the repository also when that is a submodule, or keeps its Git folder apart, where the list of worktrees names the folder and not the tree: the tree of now is asked first, and Git, from the kit's own folder and with none of its own variables, whether it stands in this same repository. A home folder that a bare repository keeps, with the kit inside it, is refused so too. And a Ctrl-C ends the kit with one line and no traceback, in a hook as in the command, by the signal's own exit.*
+
+*Note of 2026-12-25, no time typed (decisions 7, 174 and 185; P13b): under a `core.hooksPath` that names the repository's own hooks folder, whole or from `~`, `kit status` says the hooks active, since Git runs them there; `kit install` goes on refusing it, with that reason; a relative one is refused with its own, since a linked worktree does not find the hooks there. Where Git gives no working tree, whatever the reason, the kit says that `git status` tells it, and guesses none.*
 
 *Note of 2026-12-03, no time typed (decision 137): the other repositories' CI installs the kit by the repository's owner read at run time, GitHub Actions' `github.repository_owner`, with no name written; the README's install writes `<this repository's URL>`, and `<repository-url>` since 2026-12-23 (decision 137, its note).*
 

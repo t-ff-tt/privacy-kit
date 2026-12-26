@@ -20,7 +20,7 @@ from canary import STALL, raises, trap
 from evaluation import planted
 from privacy_kit import cli
 from privacy_kit.cli import main
-from repos import ENVIRONMENT, FILE, IDENTITY, committed, git, head, made, write
+from repos import ENVIRONMENT, FILE, IDENTITY, committed, git, head, made, takes, write
 
 ZERO = "0" * 40
 OFF_FLAG = "kit: private terms: off: --no-private-terms"
@@ -200,14 +200,14 @@ def test_a_failed_search_refuses_the_push(here, capsys, monkeypatch):  # PM14
     made(here)
     failing = committed(here, {"a.txt": "KITRAISE here\n"})
     assert push(capsys, monkeypatch, line(failing), detectors=(raises,)) == (
-        3, [f"{failing[:12]} a.txt: review: its search failed; {WAY}", "kit: review: 1 place"], [])
+        3, [f"{failing[:12]} a.txt: review: its search failed; {WAY}", "kit: review: 1 place"], [takes(f"{failing[:12]} a.txt", "KITRAISE here\n")])
 
 
 def test_a_search_past_its_limit_refuses_the_push(here, capsys, monkeypatch):  # PM15
     made(here)
     stalled = committed(here, {"trap.txt": trap()})
     assert push(capsys, monkeypatch, line(stalled), detectors=(*cli.RULES, STALL)) == (
-        3, [f"{stalled[:12]} trap.txt: review: its search passed 2 s; {WAY}", "kit: review: 1 place"], [])
+        3, [f"{stalled[:12]} trap.txt: review: its search passed 2 s; {WAY}", "kit: review: 1 place"], [takes(f"{stalled[:12]} trap.txt", trap())])
 
 
 def test_an_unexpected_error_refuses_the_push(here, capsys, monkeypatch):  # PM16
@@ -498,7 +498,7 @@ def test_past_1000_commits_the_push_s_destination_is_asked(tmp_path, capsys, mon
     destination = bare(tmp_path / "push.git")
     git(work, "config", "remote.origin.pushurl", str(destination))
     assert push(capsys, monkeypatch, line(tip, ref="refs/heads/new"), location=str(destination)) == (
-        1, blocked(f"{leaked[:12]} k.txt:1: token"), [])
+        1, blocked(f"{leaked[:12]} k.txt:1: token"), ["kit: reading 1004 commits and 1004 files before anything else is said"])
 
 
 def test_a_destination_ls_remote_would_rewrite_refuses_the_push(tmp_path, capsys, monkeypatch, long_history):  # RM2

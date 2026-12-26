@@ -106,17 +106,17 @@ def test_overlapping_path_hits_are_one_redaction():
 def test_block_wins_over_review(here, capsys):
     write(here, "a.txt", plant(seeded()).reveal() + "\n")
     code, out, _ = run(capsys, ["a.txt", "missing.txt"])
-    assert (code, out) == (1, ["a.txt:1: canary", "missing.txt: review: unreadable; make it readable, or leave it out", "kit: blocked: 1 finding; 1 file in review"])
+    assert (code, out) == (1, ["a.txt:1: canary", "missing.txt: review: not there; name a file that is there", "kit: blocked: 1 finding; 1 file in review"])
 
 
 def test_unreadable_file_goes_to_review(here, capsys):
-    assert run(capsys, ["missing.txt"])[:2] == (3, ["missing.txt: review: unreadable; make it readable, or leave it out", "kit: review: 1 file"])
+    assert run(capsys, ["missing.txt"])[:2] == (3, ["missing.txt: review: not there; name a file that is there", "kit: review: 1 file"])
 
 
 def test_review_line_shows_the_redacted_path(here, capsys):
     value = plant(seeded())
     code, out, err = run(capsys, [f"gone-{value.reveal()}.txt"])
-    assert (code, out) == (1, ["gone-[canary].txt: in the path: canary", "gone-[canary].txt: review: unreadable; make it readable, or leave it out",
+    assert (code, out) == (1, ["gone-[canary].txt: in the path: canary", "gone-[canary].txt: review: not there; name a file that is there",
                                "kit: blocked: 1 finding; 1 file in review"])
     assert value.reveal() not in "\n".join(out) + err
 

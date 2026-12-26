@@ -1,12 +1,15 @@
-"""What the kit prints of an exception and of a path (the expectation of P13b, B and G; decisions 9 and 174): an exception's fields and a path's
-neighbours hidden with the value; a sign that the terminal lacks, escaped; and an exception whose key is given twice, refused.
+"""What the kit prints and says (the expectation of P13b, B, C and G; decisions 9, 170 and 174): an exception's fields and a path's
+neighbours hidden with the value; a sign that the terminal lacks; one file however it is written; the sha256 that a file in review asks of its
+exception, after the summary, with its commit; how much a long reading holds, before it; and a folder and a path that is not there, each by its name.
 
 Each case runs the kit in process, from a folder or a repository of its own; every planted value is built at run time.
 """
 import hashlib
 import io
 import json
+import os
 import random
+import subprocess
 import sys
 import unicodedata
 
@@ -14,13 +17,16 @@ import pytest
 
 import test_p11_proofs
 from canary import raises
+from caught import caught
 from evaluation import planted
-from privacy_kit import cli
-from repos import IDENTITY, git, made, write
-from test_p11_proofs import NO_TERMS, run
+from privacy_kit import cli, gitindex
+from repos import IDENTITY, committed, git, made, takes, write
+from test_p11_proofs import NO_TERMS, OFF_FLAG, WAY, push, run
+from venvs import SRC
 
 here = test_p11_proofs.here  # its fixture: an empty folder, the current one
 AT = "@"
+IMAGE = b"\0\1\2"
 
 
 def cpf(name):
@@ -95,6 +101,134 @@ def test_a_sign_that_the_terminal_lacks_comes_out_escaped(here, monkeypatch):  #
     name = "caf\u00e9 \u20ac.txt"
     (here / name).write_text(f"key {token('B3')}\n")
     assert on_screen(monkeypatch, "latin-1", "scan", name)[:2] == (1, ["caf\u00e9 \\u20ac.txt:1: token", "kit: blocked: 1 finding"])
+
+
+def in_process(capsys, *args):
+    """The kit's exit, a usage error's too, and its two outputs' lines."""
+    code = caught((SystemExit,), lambda: cli.main(list(args)))
+    out = capsys.readouterr()
+    return int(code.rpartition(" ")[2]) if isinstance(code, str) else code, out.out.splitlines(), out.err.splitlines()
+
+
+# C. One file, however it is written; and a typed path that is no file
+
+
+@pytest.mark.parametrize("typed, written", [("./b.md", "b.md"), ("b.md", "./b.md"), (".//b.md", "b.md"), ("./b.md", "./b.md")],
+                         ids=["typed with ./", "written with ./", "typed with a doubled slash", "both with ./"])
+def test_a_file_is_one_however_it_is_written(here, capsys, typed, written):  # C1, C1b
+    write_plain(here, {"b.md": f"by {cpf('C1')} here\n", **exceptions((written, "cpf", sha(cpf("C1")), "a test"))})
+    assert run(capsys, NO_TERMS, "scan", typed) == (0, ["kit: clean: 1 file"], [])
+
+
+def write_plain(folder, files):
+    for name, data in files.items():
+        (folder / name).parent.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_bytes(data if isinstance(data, bytes) else data.encode())
+
+
+def test_a_step_back_after_a_link_is_never_folded(here, capsys, tmp_path):  # C1c: link/../b.md is the neighbour of where the link leads
+    write_plain(tmp_path, {"away/inner/x": "one\n", "away/b.md": f"by {cpf('C1c')} here\n"})
+    write_plain(here, {"b.md": "one\n", **exceptions(("b.md", "cpf", sha(cpf("C1c")), "a test"))})
+    (here / "link").symlink_to(tmp_path / "away/inner")
+    assert run(capsys, NO_TERMS, "scan", "link/../b.md") == (1, ["link/../b.md:1: cpf", "kit: blocked: 1 finding"], [])
+
+
+def test_a_folder_and_a_path_that_is_not_there_are_said(here, capsys):  # C10
+    write_plain(here, {"docs/a.txt": "one\n"})
+    (here / "gone").symlink_to(here / "nothing")
+    assert run(capsys, NO_TERMS, "scan", "docs", "none.txt", "gone") == (3, [
+        "docs: review: a folder; name the files inside it", "none.txt: review: not there; name a file that is there", "gone: review: unreadable; make it readable, or leave it out",
+        "kit: review: 3 files"], [])
+
+
+# C. The sha256 that a file in review asks of its exception
+
+
+KIT = "import sys; sys.path.insert(0, sys.argv[1]); from privacy_kit.cli import main; sys.exit(main(sys.argv[2:]))"
+
+
+def in_one_pipe(*args):
+    """The kit as a process, its two outputs in one pipe, as a terminal shows them."""
+    done = subprocess.run([sys.executable, "-c", KIT, str(SRC), NO_TERMS, *args],
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    return done.returncode, done.stdout.splitlines(), []
+
+
+def test_the_sha256_of_a_file_in_review_is_said_after_the_summary(here):  # C2
+    write_plain(here, {"logo.png": IMAGE, "a.txt": "one\n"})
+    code, out, _ = in_one_pipe("scan", "logo.png", "a.txt")
+    assert (code, out[-3:]) == (3, [f"logo.png: review: binary; {WAY}", "kit: review: 1 file", takes("logo.png", IMAGE)])
+
+
+def test_each_version_s_sha256_is_said_with_its_commit(here, capsys, monkeypatch):  # C2b (N-03), and an exception for each lets it pass
+    first = made(here)
+    old, new = committed(here, {"logo.png": IMAGE}), committed(here, {"logo.png": IMAGE + b"\3"})
+    said = [takes(f"{old[:12]} logo.png", IMAGE), takes(f"{new[:12]} logo.png", IMAGE + b"\3")]
+    pushed, whole = push(capsys, monkeypatch, new, first), run(capsys, NO_TERMS, "repository")
+    digests = [line.rsplit(" ", 1)[1] for line in said]
+    write(here, exceptions(*[("logo.png", "review", digest, "a test") for digest in digests]))
+    assert (pushed[0], pushed[2], whole[0], whole[2], push(capsys, monkeypatch, new, first)[0]) == (3, said, 3, said, 0)
+
+
+@pytest.mark.parametrize("mode", ["scan", "commit", "push"])
+def test_past_the_bytes_read_for_it_the_way_to_take_the_sha256_is_said(here, capsys, monkeypatch, mode):  # C2c
+    first, big = made(here), b"\1" * ((1 << 20) + 1)
+    monkeypatch.setattr(cli, "BYTES", len(big), raising=False)  # the first is read, and the second is past it
+    write(here, {"a.bin": big, "b.bin": big + b"\2"})
+    oid = git(here, "rev-parse", ":b.bin").decode().strip()
+    where = ""
+    if mode == "push":
+        tip = committed(here, {})
+        where, answer = f"{tip[:12]} ", push(capsys, monkeypatch, tip, first)
+    else:
+        answer = run(capsys, NO_TERMS, *({"scan": ["scan", "a.bin", "b.bin"], "commit": ["commit"]}[mode]))
+    way = "shasum -a 256, of the file itself" if mode == "scan" else f"git cat-file blob {oid} | shasum -a 256"
+    assert (answer[0], answer[2]) == (3, [takes(f"{where}a.bin", big), f"kit: {where}b.bin: its whole-file exception's sha256: {way}"])
+    if mode != "scan":  # the way it says gives the digits that the exception takes
+        assert subprocess.run(way, shell=True, capture_output=True, text=True).stdout.split()[0] == sha(big + b"\2")
+
+
+def unheard(how, *args):
+    """The kit as a process whose output nobody hears: closed, as by `>&-`, or a pipe whose reader has left, as in `| :`. Its exit, and the kit's own
+    lines on its error."""
+    ours, its = os.pipe()
+    os.close(ours)
+    shell = ["/bin/sh", "-c", 'exec "$@" >&-', "sh"] if how == "closed" else []
+    done = subprocess.run([*shell, sys.executable, "-c", KIT, str(SRC), NO_TERMS, *args], stdout=its, stderr=subprocess.PIPE, text=True)
+    os.close(its)
+    return done.returncode, [], [line for line in done.stderr.splitlines() if line.startswith("kit: ")]
+
+
+@pytest.mark.parametrize("name, code", [("clean.txt", 0), ("blocked.txt", 1), ("logo.png", 3)], ids=["clean", "blocked", "in review"])
+def test_a_closed_output_changes_no_exit(here, name, code):  # C2d: there, the kit has no standard output at all
+    write_plain(here, {"clean.txt": "one\n", "blocked.txt": f"by {cpf('C2d')} here\n", "logo.png": IMAGE})
+    assert unheard("closed", "scan", name) == (code, [], [OFF_FLAG] + ([takes(name, IMAGE)] if code == 3 else []))
+
+
+def test_a_reader_that_left_changes_nothing_of_a_clean_run(here):  # C2e: by Python's own exit for an output that it could not end
+    write_plain(here, {"clean.txt": "one\n"})
+    assert unheard("its reader left", "scan", "clean.txt") == (120, [], [OFF_FLAG])
+
+
+# C. A long reading, said before it
+
+
+@pytest.mark.parametrize("mode", ["push", "repository"])
+def test_a_long_reading_says_how_much_before_it(here, capsys, monkeypatch, mode):  # C11: the limit set low, so that the case reads little
+    monkeypatch.setattr(cli, "LONG", 2, raising=False)
+    first = made(here)
+    short, tip = committed(here, {"a.txt": "1\n", "b.txt": "2\n"}), committed(here, {"c.txt": "3\n"})
+    small, before, real = push(capsys, monkeypatch, short, first), [], gitindex.sizes
+
+    def asked(*given):  # what is out before the first content is asked for
+        out = capsys.readouterr().err
+        before.append(out.splitlines()[-1:])
+        print(out, end="", file=sys.stderr)
+        return real(*given)
+    monkeypatch.setattr(gitindex, "sizes", asked)
+    answer = push(capsys, monkeypatch, tip, first) if mode == "push" else run(capsys, NO_TERMS, "repository")
+    line = f"kit: reading {'2 commits and 3' if mode == 'push' else '3 commits and 4'} files before anything else is said"
+    assert (small[2], before, answer[0], answer[2]) == ([], [[line]], 0, [line])
 
 
 # G. An exception's key given twice

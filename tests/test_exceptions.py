@@ -100,7 +100,7 @@ def test_a_whole_file_exception_lifts_no_finding(here, capsys):  # X8
 
 def test_unreadable_cannot_be_excepted(here, capsys):  # X9
     excepting(here, exception("missing.txt", "review", sha(b"")))
-    assert run(capsys, ["missing.txt"]) == (3, ["missing.txt: review: unreadable; make it readable, or leave it out",
+    assert run(capsys, ["missing.txt"]) == (3, ["missing.txt: review: not there; name a file that is there",
                                                 "kit: review: 1 file"])
 
 
