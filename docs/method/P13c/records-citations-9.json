@@ -1,0 +1,46 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1032,
+   "excerpt": "240000 expressions drawn, 60000 of each language, from seed 100000; v1.0.0 stops 69223"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1054,
+   "excerpt": "the mended code: lets by 13603 that v1.0.0 stops; accepted, each text in a name's place, compared, an index or a map's key: 13603; NOT ACCEPTED: 0; it alone stops 77852"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1063,
+   "excerpt": "a loss, a line with a secret that v1.0.0 stops and the mended code lets by: 0; of them the landed code lets by 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1064,
+   "excerpt": "a secret whose excerpt is another than the landed code's: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1079,
+   "excerpt": "V2: by the landed code's own excerpts, 13 of 13"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1096,
+   "excerpt": "all: 129801 files read; files with a new alarm 0; findings gone 73"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1110,
+   "excerpt": "one key of 88 characters on it, 2 times, 1 of them after AccountKey="
+  }
+ ]
+}

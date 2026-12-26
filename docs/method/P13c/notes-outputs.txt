@@ -1,6 +1,6 @@
 # P13c's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say; section 27 at the commit of the private term written another way, what the public lists' lines say; section 28 at the commit of the CPF and the CNPJ with their punctuation, glued, what the public lists' lines say; section 29 at the commit of the texts that decision 183's note left, what the public lists' lines say; sections 30 to 34 at the step's report, what its commits answered to their checks, its size, and what it says of an exception of v1.0.0; sections 35 to 39 at the triage of its three readings, what each point gives when it runs. The clock at this bring, by bring.py's `date`: Sat Dec 26 16:59:42 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say; section 27 at the commit of the private term written another way, what the public lists' lines say; section 28 at the commit of the CPF and the CNPJ with their punctuation, glued, what the public lists' lines say; section 29 at the commit of the texts that decision 183's note left, what the public lists' lines say; sections 30 to 34 at the step's report, what its commits answered to their checks, its size, and what it says of an exception of v1.0.0; sections 35 to 39 at the triage of its three readings, what each point gives when it runs; sections 40 to 44 at the amendment that follows, before its code, what its mended copy gives. The clock at this bring, by bring.py's `date`: Sat Dec 26 17:22:23 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13c.out: the session's checks at P13c's start, with the two arguments of P13b's close
 
@@ -1025,3 +1025,93 @@ the mended cases, by tools/mutants.py --reasons:
 2 of the two lived before; 8 mutants of the three cases, each at an assertion of its own: yes
 exit 0
 Sat Dec 26 16:57:22 -03 2026
+
+## 40. nested-templates-p13c.out: P13c's amendment, on its mended copy: template expressions of four languages drawn with calls inside calls, by a generator that knows where each text stands; what v1.0.0 stops and each code lets by
+
+Sat Dec 26 17:16:04 -03 2026
+240000 expressions drawn, 60000 of each language, from seed 100000; v1.0.0 stops 69223
+the landed code: lets by 18188 that v1.0.0 stops; accepted, each text in a name's place, compared, an index or a map's key: 13559; NOT ACCEPTED: 4629; it alone stops 73740
+    Terraform's: a value's place, with an escaped quote: 811
+    Terraform's: a name's place, with an escaped quote: 555
+    Helm's: a value's place, with an escaped quote: 461
+    Helm's: a name's place, with an escaped quote: 326
+    Terraform's: another function's place, with an escaped quote: 325
+    Helm's: another function's place, with an escaped quote: 281
+    Terraform's: a value's place, a path: 170
+    Terraform's: a value's place, two words: 169
+    Terraform's: a value's place, a file's end: 168
+    Terraform's: a value's place, words: 163
+    Terraform's: a value's place, a $: 151
+    Terraform's: a value's place, a word and a year: 147
+    Jinja's: a value's place, with an escaped quote: 146
+    Jinja's: a map's key place, with an escaped quote: 124
+       a.yaml <K>: "{{ get ("<a file's end>") }}"
+       a.yaml <K>: "{{ env ("<a file's end>") }}"
+       a.yaml <K>: "{{ tpl ("<a file's end>") }}"
+       a.yaml <K>: {{squote "<with an escaped quote>"}}
+       a.yaml <K>: "{{index ("<a file's end>") .}}"
+       a.yaml <K>: "{{ tpl . ("<a file's end>") }}"
+the mended code: lets by 13603 that v1.0.0 stops; accepted, each text in a name's place, compared, an index or a map's key: 13603; NOT ACCEPTED: 0; it alone stops 77852
+exit 0
+Sat Dec 26 17:16:23 -03 2026
+
+## 41. shell-variables-p13c.out: P13c's amendment, on its mended copy: a shell's variable named as a key, its whole family, by a generator that knows which line holds a secret; the losses, the excerpts, and what goes on stopped with no secret
+
+Sat Dec 26 17:16:04 -03 2026
+65613 lines, 38106 of them with a secret; v1.0.0 stops 46553, the landed code 44915, the mended 43302
+with no secret, stopped by v1.0.0 17686, by the landed code 16008, by the mended 14395
+a loss, a line with a secret that v1.0.0 stops and the mended code lets by: 0; of them the landed code lets by 0
+a secret whose excerpt is another than the landed code's: 0
+still stopped, with no secret: a key's value, :-, empty, glued 45; a key's value, :-, a short one, glued 45; a key's value, :-, a marker, glued 45; a key's value, :-, a variable, glued 45; a key's value, :-, one between braces, glued 45; a key's value, :-, a key's own, glued 45; a key's value, :-, one with a short default, glued 45; a key's value, :-, a command, glued 45
+exit 0
+Sat Dec 26 17:16:06 -03 2026
+
+## 42. amendment-table-p13c.out: P13c's amendment: each row of its table, on v1.0.0, on the code that landed and on the copy
+
+Sat Dec 26 17:16:59 -03 2026
+W7: 55 forms; v1.0.0 55 stopped; the landed code 21 stopped and 34 clean; the copy 55 stopped
+W8: 2 forms; v1.0.0 1 stopped and 1 clean; the landed code 2 clean; the copy 2 stopped
+W9: 2 forms; v1.0.0 2 clean; the landed code 2 clean; the copy 2 clean
+S6: 2 forms; v1.0.0 2 clean; the landed code 2 stopped; the copy 2 clean
+S7: 2 forms; v1.0.0 2 clean; the landed code 2 clean; the copy 2 stopped
+V1: 12 forms; v1.0.0 12 stopped; the landed code 12 stopped; the copy 12 clean
+V2: 13 forms; v1.0.0 13 stopped; the landed code 13 stopped; the copy 13 stopped
+V2: by the landed code's own excerpts, 13 of 13
+exit 0
+Sat Dec 26 17:16:59 -03 2026
+
+## 43. lots-mended-p13c.out: P13c's amendment, on its mended copy: the ten public lots beside the code that landed, and why each alarm that goes away does
+
+Sat Dec 26 17:18:04 -03 2026
+actions: 9527 files read, searches that did not end 0 and 0; files with a new alarm 0; findings gone 73
+ansible: 19854 files read, searches that did not end 0 and 0; files with a new alarm 0; findings gone 0
+csharp: 5946 files read, searches that did not end 0 and 0; files with a new alarm 0; findings gone 0
+helm: 4115 files read, searches that did not end 0 and 0; files with a new alarm 0; findings gone 0
+javascript: 4180 files read, searches that did not end 0 and 0; files with a new alarm 0; findings gone 0
+packages: 964 files read, searches that did not end 0 and 0; files with a new alarm 0; findings gone 0
+prose: 5355 files read, searches that did not end 0 and 0; files with a new alarm 0; findings gone 0
+python: 2261 files read, searches that did not end 0 and 0; files with a new alarm 0; findings gone 0
+ruby: 14217 files read, searches that did not end 0 and 0; files with a new alarm 0; findings gone 0
+typed: 63382 files read, searches that did not end 0 and 0; files with a new alarm 0; findings gone 0
+all: 129801 files read; files with a new alarm 0; findings gone 73
+a URL's user named as a key, its password a variable: 71 findings, 58 files; a required variable's message: 2 findings, 2 files
+exit 0
+Sat Dec 26 17:18:04 -03 2026
+
+## 44. public-keys-p13c.out: the two keys that Microsoft publishes for its local emulators, read from its own pages: whether each version stops them; no key printed
+
+Sat Dec 26 17:17:20 -03 2026
+the storage emulator's, by its maker's page: "...cations or tools to Azurite, you can use the following methods: Use a well-known storage account and key Azuri..."; one key of 88 characters on it, 16 times, 12 of them after AccountKey=
+  appsettings.Development.json: v1.0.0 passes; the landed code stops; the mended code passes
+  docker-compose.yml: v1.0.0 passes; the landed code stops; the mended code passes
+  .env.development: v1.0.0 passes; the landed code stops; the mended code passes
+  a README: v1.0.0 passes; the landed code stops; the mended code passes
+  another key of the same shape: v1.0.0 passes; the landed code stops; the mended code stops
+the Cosmos DB emulator's, by its maker's page: "...TLS/SSL. The emulator ships with a single account configured to use a well-known authentication key. By defaul..."; one key of 88 characters on it, 2 times, 1 of them after AccountKey=
+  appsettings.Development.json: v1.0.0 passes; the landed code stops; the mended code passes
+  docker-compose.yml: v1.0.0 passes; the landed code stops; the mended code passes
+  .env.development: v1.0.0 passes; the landed code stops; the mended code passes
+  a README: v1.0.0 passes; the landed code stops; the mended code passes
+  another key of the same shape: v1.0.0 passes; the landed code stops; the mended code stops
+exit 0
+Sat Dec 26 17:17:20 -03 2026

@@ -13,7 +13,7 @@
 | C-05 | low | W2's case asserts 8 of its 11 kinds of value | yes: 18 of the row's 66 forms were held by nothing | the case asserts the 66 |
 | C-06 | low | the page's head says that each way out ran on v1.0.0, which lets some of its shapes pass | yes | the head says which ran where, and P13c's ran on both versions (36) |
 | C-07 | low | the last section says that `main` finds a term broken inside a comment; it does not before SQL's mark | yes (27) | it points to the line above that names the forms |
-| C-08 | low | npm's `_auth` passes in a file with Windows' line ends | yes; v1.0.0 stops no `_auth` (35) | said in the public list, and left to the next version (decision 188) |
+| C-08 | low | npm's `_auth` passes in a file with Windows' line ends | yes; v1.0.0 stops no `_auth` (35) | mended in the code by the owner's word (decision 190), after [the expectation's amendment](../expectations/P13c.md) |
 | C-09 | low | two usual writings of a term pass, and no line names them: a space that a shell escapes, and a curly quote or a dash in cp1252 | yes, as on v1.0.0 (35) | in the public list |
 | C-10 | low | a term listed with a hyphen or an apostrophe and no space is not found with another sign there, and the list reads as if it were | yes, as on v1.0.0 (35) | in the public list |
 | C-11 | low | a line promises every password in a connection string of a README | yes, by the line below it | it sends to that line |
@@ -33,7 +33,7 @@
 
 | The doubt | What came out | Done |
 |---|---|---|
-| Azure's storage emulator has one public key, the same for everyone, and the rule of Azure's keys stops it | yes, at Microsoft's own page, after `AccountKey=` in 12 places; the step stops it in five usual files, and v1.0.0 lets it by (38) | the owner's word: a needless refusal in everyday use (decision 188) |
+| Azure's storage emulator has one public key, the same for everyone, and the rule of Azure's keys stops it | yes, at Microsoft's own page, after `AccountKey=` in 12 places; the step stops it in five usual files, and v1.0.0 lets it by (38) | mended in the code by the owner's word (decision 190), after [the expectation's amendment](../expectations/P13c.md) |
 | the three classes of decision 189 are in no line of the public list | on purpose: none is a password written where it would work | said in the report |
 | no output holds what the report says of Serverless's references in a URL | run now: the excerpt becomes the password alone (35) | cited |
 | two small words, in STATUS and in decision 183's last note | yes | mended |
@@ -43,5 +43,5 @@
 | # | What it found | Proved here | Done |
 |---|---|---|---|
 | T1 | a text with an escaped quote in it passes in a template that v1.0.0 lets by, where the same text with none stops | yes: the other face of the reviewer's R-02 (35) | with R-02's |
-| T2 | a connection string's field passes when two blanks or more stand before its sign | yes, as on v1.0.0 (35) | said in the public list, and left to the next version (decision 188) |
+| T2 | a connection string's field passes when two blanks or more stand before its sign | yes, as on v1.0.0 (35) | mended in the code by the owner's word (decision 190), after [the expectation's amendment](../expectations/P13c.md) |
 | T3 | an index with a blank before its bracket is stopped | yes, as on v1.0.0; P12's code let it by (35) | said in the false alarms' page, and left to the next version (decision 188) |
