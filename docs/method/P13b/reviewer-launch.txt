@@ -1,0 +1,22 @@
+# P13b: the launch of its blind reviewer; this part is written before it starts, its return after it
+
+## What its brief lists, in bytes, by git's own diff and the files' sizes, on the commit that brings it
+the ten files of the code, now: 91,518
+what changed in them: 49,081
+the step's tests: 50,797
+what changed in the older tests: 22,933
+the expectation: 35,187
+the report, read last: 11,509
+the brief: 7,834
+in all: 268,859; besides, only what a finding rests on: v1.0.0's own code, by git show
+
+## The expected cost: by P13a's checker, the last round at the same effort on this repository, by its transcript: 474,302 tokens written to the cache, 8,878,930 read from it, 212,711 of output, for a list of 251,572 bytes
+at the list prices of its own model, Claude Opus 5.6: 8.40 dollars; the same tokens at Claude Fable 5.2's: 15.03 (the price page, read on 2026-12-25: 8 dollars a million of input, 10 of a write of five minutes, 0.20 of a read, 40 of output)
+by the bytes of this list: 16.06
+the last blind reviewer on this model, P7's, at the effort high: 10.03 dollars, 1,357.7 s (docs/method/P7/reviewer-launch.txt)
+the estimate: 15 to 18 dollars, and 30 to 45 minutes
+the ceiling: 75 minutes or 22 dollars, the owner's; the stop: either of them, a context of 800,000 tokens, another model, or a call outside its brief, read in its transcript by the session notes' readers_watch_p13b.py
+
+## The model and the effort, passed explicitly at the launch: Claude Fable 5.2 (claude-fable-5-2), effort max, by decision 61's note and the owner's word: Claude Opus 5.6 wrote the code, and another model sees what that one does not
+
+## The brief: docs/method/briefs/p13b-reviewer.md, sha256 d968f3da12aca466d66527fb21a0b6b8fb7b2df32c6a67a6fcef3fae9af2e44a, 7,834 bytes

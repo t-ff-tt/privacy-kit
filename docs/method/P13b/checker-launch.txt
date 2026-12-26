@@ -1,0 +1,23 @@
+# P13b: the launch of its checker; this part is written before it starts, its return after it
+
+## What its brief lists, in bytes, by git's own diff and the files' sizes, on the commit that brings it
+the step's words outside docs/method, before this commit's own: 44,728
+the three public pages: 53,526
+the report: 11,509
+the expectation: 35,187
+the step's three test files: 47,167
+what changed in the code: 49,081
+the brief: 6,436
+in all: 247,634; besides, only what a claim rests on: of P13b's outputs, 118,156 bytes in all, the sections that a text cites; of the red, its titles and its counts; and the mutants it doubts
+
+## The expected cost: by the rounds of the same model at the same effort on this repository, each by its transcript, at the list prices of the price page
+P13a's checker: a list of 251,572 bytes; 28 minutes; its context's peak 474,304 tokens; 8.40 dollars
+P12's checker: a list of 338,770 bytes; 28 minutes; its context's peak 440,522 tokens; 8.16 dollars
+P11's checker: a list of 225,525 bytes; 19 minutes; its context's peak 461,916 tokens; 6.83 dollars
+P10b's checker: 19 minutes; its context's peak 502,019 tokens; 8.02 dollars
+the estimate: 8 to 10 dollars, and some 30 minutes
+the ceiling: 75 minutes or 16 dollars, the owner's; the stop: either of them, a context of 800,000 tokens, another model, or a call outside its brief, read in its transcript by the session notes' readers_watch_p13b.py
+
+## The model and the effort, passed explicitly at the launch: Claude Opus 5.6 (claude-opus-5-6), effort max, by decision 61's note and the owner's word
+
+## The brief: docs/method/briefs/session-p13b-checker.md, sha256 49a1c0fb1ed95fe6977647e01de0127ca9378aae585b2b43c9d5e5770646b7f7, 6,436 bytes
