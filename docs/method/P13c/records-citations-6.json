@@ -1,0 +1,76 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 647,
+   "excerpt": "1. a literal given to a command inside another command's argument: v1.0.0 stops, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 651,
+   "excerpt": "3a. a user's pair whose user holds a / or an =, or more than 64 characters: v1.0.0 stops, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 654,
+   "excerpt": "4. a secret of more than 256 characters between Rust's hashed quotes: v1.0.0 passes, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 655,
+   "excerpt": "5a. an address after a bare web address and a *, a ~ or a !: v1.0.0 passes, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 661,
+   "excerpt": "7. percent-encoded text sent by a command: v1.0.0 stops, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 658,
+   "excerpt": "6a. a variable before the next field of a connection string or of an options' list: v1.0.0 stops, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 672,
+   "excerpt": "13a. code after a prompt's closing escaped quote, in a notebook: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 690,
+   "excerpt": "the way out, a command's text: with no exception exit 1, with the page's own exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 691,
+   "excerpt": "the way out, a variable before the next field: with no exception exit 1, with the page's own exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 692,
+   "excerpt": "the way out, the code after a prompt: with no exception exit 1, with the page's own exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 684,
+   "excerpt": "of 8 letters, the password's another: v1.0.0 stops, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 689,
+   "excerpt": "another of 8 characters or more: v1.0.0 stops, this commit stops"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # P13c's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say; section 27 at the commit of the private term written another way, what the public lists' lines say; section 28 at the commit of the CPF and the CNPJ with their punctuation, glued, what the public lists' lines say. The clock at this bring, by bring.py's `date`: Sat Dec 26 13:50:44 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say; section 27 at the commit of the private term written another way, what the public lists' lines say; section 28 at the commit of the CPF and the CNPJ with their punctuation, glued, what the public lists' lines say; section 29 at the commit of the texts that decision 183's note left, what the public lists' lines say. The clock at this bring, by bring.py's `date`: Sat Dec 26 14:09:38 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13c.out: the session's checks at P13c's start, with the two arguments of P13b's close
 
@@ -640,3 +640,56 @@ still open: bare digits after a terminal's colour: v1.0.0 passes, this commit pa
 N: 28 forms and 0 ways out; not as said: 0
 exit 0
 Sat Dec 26 13:50:44 -03 2026
+
+## 29. list-lines-X-p13c.out: the points of the outside review of the password's rule, each run again on v1.0.0 and on P13c's code, beside the forms of the two corrected sentences; and the false alarms' ways out, by the page's own commands
+
+Sat Dec 26 14:09:35 -03 2026
+1. a literal given to a command inside another command's argument: v1.0.0 stops, this commit passes
+2a. a template's default that ends in a key's word, or reads as a file's name: v1.0.0 stops, this commit stops
+2b. a template's default that ends in a key's word, or reads as a file's name: v1.0.0 stops, this commit stops
+2c. a template's default that ends in a key's word, or reads as a file's name: v1.0.0 stops, this commit stops
+3a. a user's pair whose user holds a / or an =, or more than 64 characters: v1.0.0 stops, this commit passes
+3b. a user's pair whose user holds a / or an =, or more than 64 characters: v1.0.0 stops, this commit passes
+3c. a user's pair whose user holds a / or an =, or more than 64 characters: v1.0.0 stops, this commit passes
+4. a secret of more than 256 characters between Rust's hashed quotes: v1.0.0 passes, this commit passes
+5a. an address after a bare web address and a *, a ~ or a !: v1.0.0 passes, this commit passes
+5b. an address after a bare web address and a *, a ~ or a !: v1.0.0 passes, this commit passes
+5c. an address after a bare web address and a *, a ~ or a !: v1.0.0 passes, this commit passes
+6a. a variable before the next field of a connection string or of an options' list: v1.0.0 stops, this commit stops
+6b. a variable before the next field of a connection string or of an options' list: v1.0.0 stops, this commit stops
+6c. a variable before the next field of a connection string or of an options' list: v1.0.0 stops, this commit stops
+7. percent-encoded text sent by a command: v1.0.0 stops, this commit stops
+8a. a reference that a prefix resolves, inside another or in a URL: v1.0.0 stops, this commit stops
+8b. a reference that a prefix resolves, inside another or in a URL: v1.0.0 stops, this commit stops
+9a. a URL whose user has a default of 8 letters or more, its password a variable: v1.0.0 stops, this commit stops
+9b. a URL whose user has a default of 8 letters or more, its password a variable: v1.0.0 stops, this commit stops
+10a. the shell's ${NAME:+text}: v1.0.0 stops, this commit stops
+10b. the shell's ${NAME:+text}: v1.0.0 stops, this commit stops
+11a. a command inside a text whose quote opened on an earlier line, or inside quotes of the other kind: v1.0.0 stops, this commit stops
+11b. a command inside a text whose quote opened on an earlier line, or inside quotes of the other kind: v1.0.0 stops, this commit stops
+12a. a lookup of two arguments, or an included template's name, of 8 characters or more: v1.0.0 stops, this commit stops
+12b. a lookup of two arguments, or an included template's name, of 8 characters or more: v1.0.0 stops, this commit stops
+13a. code after a prompt's closing escaped quote, in a notebook: v1.0.0 passes, this commit stops
+13b. code after a prompt's closing escaped quote, in a notebook: v1.0.0 passes, this commit stops
+14. a resource's name with an acronym and a number: v1.0.0 stops, this commit stops
+15. a printed variable whose default is another variable: v1.0.0 stops, this commit stops
+16. a variable between single quotes inside double ones: v1.0.0 stops, this commit stops
+17. a one-dash option whose name holds a u: v1.0.0 stops, this commit stops
+18. a key searched for in a file whose name has no extension: v1.0.0 stops, this commit stops
+19. a date in UTC inside a command: v1.0.0 stops, this commit stops
+20. an OAuth password grant in JSON: v1.0.0 stops, this commit stops
+21a. an option that names a key and takes no value: v1.0.0 stops, this commit stops
+21b. an option that names a key and takes no value: v1.0.0 stops, this commit stops
+the sentence on a URL: a user's default of 3 letters, the password's the same: v1.0.0 stops, this commit passes
+of 8 letters, the password's another: v1.0.0 stops, this commit stops
+of 8 letters, the password's the same: v1.0.0 stops, this commit passes
+the sentence on a lookup: a key of 2 letters: v1.0.0 stops, this commit passes
+a key's name: v1.0.0 stops, this commit passes
+a path: v1.0.0 stops, this commit passes
+another of 8 characters or more: v1.0.0 stops, this commit stops
+the way out, a command's text: with no exception exit 1, with the page's own exit 0
+the way out, a variable before the next field: with no exception exit 1, with the page's own exit 0
+the way out, the code after a prompt: with no exception exit 1, with the page's own exit 0
+X: 43 forms and 3 ways out; not as said: 0
+exit 0
+Sat Dec 26 14:09:38 -03 2026
