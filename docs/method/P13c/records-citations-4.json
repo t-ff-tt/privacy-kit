@@ -1,0 +1,76 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 567,
+   "excerpt": "fixed: blue_heron: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 569,
+   "excerpt": "fixed: a link's %20: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 575,
+   "excerpt": "fixed: a curly apostrophe: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 577,
+   "excerpt": "fixed: JSON's escape: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 579,
+   "excerpt": "fixed: HTML's entity by name: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 584,
+   "excerpt": "fixed: UTF-8 with one byte that is not: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 586,
+   "excerpt": "fixed: encoded twice: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 587,
+   "excerpt": "fixed: cp850: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 589,
+   "excerpt": "still open: BlueHeron: v1.0.0 passes, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 592,
+   "excerpt": "still open: a tag between its words: v1.0.0 passes, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 602,
+   "excerpt": "still open: Mac Roman: v1.0.0 passes, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 603,
+   "excerpt": "still open: cp850, its only accent an á: v1.0.0 passes, this commit passes"
+  }
+ ]
+}

@@ -84,3 +84,66 @@ FAILED tests/test_p13c_rules.py::test_these_forms_block[password, npm's user and
 FAILED tests/test_p13c_rules.py::test_these_forms_block[password, the same in a configuration file] - AssertionError
 FAILED tests/test_p13c_rules.py::test_these_forms_block[url, a default that ends in a key's word] - AssertionError
 26 failed, 111 passed, 13 deselected
+
+## 3. a private term written another way (T1 and T5), on the commit of the connection string; T3 and T4, green on both, came with the proofs; the two counted tests, which read names that are this commit's own, are left to their mutants
+
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[Git's own of a path] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[JSON's escape] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[RTF's] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[a byte that is not UTF-8, on another line] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[a capital so, by cp1252] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[a file cut inside a letter] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[a letter and its mark, each escaped] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[a letter outside the list's own case] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[a link's in one byte] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[a link's, twice] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[a link's] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[a point between braces] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[a program's, in two digits] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[a saved e-mail's broken line, inside a letter] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[a saved e-mail's in one byte] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[a saved e-mail's] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[a terminal's old letters] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[a whole word's mark] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[after one that is no whole word] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[an accent and a space] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[an entity by name] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[between two letters] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[in decimal] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[in hexadecimal] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its apostrophe: a curly one] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its apostrophe: a link's] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its apostrophe: a plain one's entity] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its apostrophe: an entity] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its apostrophe: in JSON] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its apostrophe: its bytes read one by one] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its bytes read one by one] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its bytes] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: a break written in JSON] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: a dash] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: a hyphen] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: a line's break] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: a link's plus] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: a link's] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: a tab] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: an entity] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: an underscore] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: in a block's] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: in a comment of two bars] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: in a comment] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: in a quotation] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: one that does not break] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: two of them] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[its space: with Windows' own] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[the last letter, at the text's end] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[the last letter, up to its end] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[the list's own has two spaces] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[the list's own is curly] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[the same inside another JSON] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[the same, by another word] - AssertionError
+FAILED tests/test_p13c_terms.py::test_a_term_written_another_way_is_found[three words, a gap of each kind] - AssertionError
+FAILED tests/test_p13c_terms.py::test_no_piece_of_a_term_stays_on_the_screen[Arau%C3%A1%C3%A9.pdf] - AssertionError
+FAILED tests/test_p13c_terms.py::test_no_piece_of_a_term_stays_on_the_screen[Arau%C3%A1.pdf] - AssertionError
+FAILED tests/test_p13c_terms.py::test_no_piece_of_a_term_stays_on_the_screen[blue_heron-2.pdf] - AssertionError
+FAILED tests/test_p13c_terms.py::test_no_piece_of_a_term_stays_on_the_screen[x_Itapuama\\303\\247u_y.pdf] - AssertionError
+59 failed, 25 passed, 12 deselected

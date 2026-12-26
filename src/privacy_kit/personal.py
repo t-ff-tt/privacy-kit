@@ -51,6 +51,7 @@ WORDS = {"cpf": "cpf", "cnpj": "cnpj", **dict.fromkeys(("tel", "telefone", "fone
                                                         "phone", "mobile", "cell"), "phone")}
 STARTS = re.compile("(?i)(?=" + "|".join(WORDS) + ")")
 GAP, LONGEST = 40, max(map(len, WORDS))
+RUNS = re.compile("[\x00-\x7f]+|[^\x00-\x7f]+")
 
 
 def equal(text):
@@ -92,12 +93,18 @@ def fold(line):
     """The line with each character's accents dropped and its case kept, and where each folded character came from."""
     if line.isascii():
         return line, None
-    chars, origin = [], []
-    for at, char in enumerate(line):
-        for part in unicodedata.normalize("NFD", char):
-            if not unicodedata.combining(part):
-                chars.append(part)
-                origin.append(at)
+    chars: list[str] = []
+    origin: list[int] = []
+    for m in RUNS.finditer(line):
+        if m[0].isascii():  # it stays as it is, copied whole
+            chars.append(m[0])
+            origin += range(m.start(), m.end())
+            continue
+        for at, char in enumerate(m[0], m.start()):
+            for part in unicodedata.normalize("NFD", char):
+                if not unicodedata.combining(part):
+                    chars.append(part)
+                    origin.append(at)
     return "".join(chars), origin
 
 

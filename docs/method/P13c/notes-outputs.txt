@@ -1,6 +1,6 @@
 # P13c's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say. The clock at this bring, by bring.py's `date`: Sat Dec 26 13:48:31 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say; section 27 at the commit of the private term written another way, what the public lists' lines say. The clock at this bring, by bring.py's `date`: Sat Dec 26 13:50:26 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13c.out: the session's checks at P13c's start, with the two arguments of P13b's close
 
@@ -558,3 +558,50 @@ passes on purpose, a URL's default that is a key's word alone: v1.0.0 stops, thi
 S: 57 forms and 0 ways out; not as said: 0
 exit 0
 Sat Dec 26 13:48:31 -03 2026
+
+## 27. list-lines-T-p13c.out: the same, of a private term written another way, in a file of crooked bytes too
+
+Sat Dec 26 13:50:25 -03 2026
+the control, the term as listed: v1.0.0 stops, this commit stops
+the control, with its accent: v1.0.0 stops, this commit stops
+fixed: blue_heron: v1.0.0 passes, this commit stops
+fixed: blue-heron: v1.0.0 passes, this commit stops
+fixed: a link's %20: v1.0.0 passes, this commit stops
+fixed: a link's +: v1.0.0 passes, this commit stops
+fixed: a space that does not break: v1.0.0 passes, this commit stops
+fixed: two spaces: v1.0.0 passes, this commit stops
+fixed: a line's end: v1.0.0 passes, this commit stops
+fixed: a line's end inside a comment: v1.0.0 passes, this commit stops
+fixed: a curly apostrophe: v1.0.0 passes, this commit stops
+fixed: a link that escapes its accent: v1.0.0 passes, this commit stops
+fixed: JSON's escape: v1.0.0 passes, this commit stops
+fixed: ascii()'s: v1.0.0 passes, this commit stops
+fixed: HTML's entity by name: v1.0.0 passes, this commit stops
+fixed: in decimal: v1.0.0 passes, this commit stops
+fixed: in hexadecimal: v1.0.0 passes, this commit stops
+fixed: quoted-printable: v1.0.0 passes, this commit stops
+fixed: an RTF's: v1.0.0 passes, this commit stops
+fixed: UTF-8 with one byte that is not: v1.0.0 passes, this commit stops
+fixed: cut inside a letter: v1.0.0 passes, this commit stops
+fixed: encoded twice: v1.0.0 passes, this commit stops
+fixed: cp850: v1.0.0 passes, this commit stops
+fixed: cp850, in capitals with a Ç: v1.0.0 passes, this commit stops
+still open: BlueHeron: v1.0.0 passes, this commit passes
+still open: blue.heron: v1.0.0 passes, this commit passes
+still open: blue--heron: v1.0.0 passes, this commit passes
+still open: a tag between its words: v1.0.0 passes, this commit passes
+still open: an empty line: v1.0.0 passes, this commit passes
+still open: a hyphen inside a word: v1.0.0 passes, this commit passes
+still open: SQL's comment: v1.0.0 passes, this commit passes
+still open: a saved e-mail's =20: v1.0.0 passes, this commit passes
+still open: LaTeX's accent: v1.0.0 passes, this commit passes
+still open: one byte in octal: v1.0.0 passes, this commit passes
+still open: =E7 outside a saved e-mail: v1.0.0 passes, this commit passes
+still open: \'e7 outside an RTF: v1.0.0 passes, this commit passes
+still open: inside a longer word: v1.0.0 passes, this commit passes
+still open: Mac Roman: v1.0.0 passes, this commit passes
+still open: cp850, its only accent an á: v1.0.0 passes, this commit passes
+still open: cp850, in capitals with a Ã: v1.0.0 passes, this commit passes
+T: 40 forms and 0 ways out; not as said: 0
+exit 0
+Sat Dec 26 13:50:25 -03 2026

@@ -75,7 +75,9 @@
 | review | the gate's third outcome, besides blocking and passing: a file it could not read in time, too big, binary, unreadable or in conflict, or one that it read and that stands for more than a search sees, a PDF or a Git LFS pointer (P13b) (and, until P2, one whose bytes are not valid UTF-8); it blocks, with the exit code 3, and a finding wins over it | skipped, undetermined |
 | trap file | a file built to stall the search; it has to end in review within 5 s | ReDoS file |
 | baseline scanner | gitleaks, the open-source secret scanner the kit is measured against, on the same sets | competitor |
-| private terms list | the owner's terms that must never reach a repository, read from a file outside every repository, matched as a substring ignoring case and accents | blocklist |
+| private terms list | the owner's terms that must never reach a repository, read from a file outside every repository, matched as a substring ignoring case and accents, and, from P13c, written another common way too (decision 186) | blocklist |
+| gap (of a private term) | what the rule takes for a term's space: a run of blanks, one line's break with a comment's or a quotation's mark after it, a link's `+`, one `_` or one `-` ([PLAN.md](PLAN.md), 2.5; decisions 186 and 189) | separator |
+| put whole | said of a character that a text writes by an escape, by its bytes or by an entity: in the terms' own second reading it stands at the start of its signs, whose places stay (decision 186) | decoded, unescaped |
 | blind reserve | the evaluation cases and their generator, written before any code by an agent that never sees the code, frozen by sha256, kept outside the repository until its one run, and in [reserve/](../reserve/) since | reserve 2 (the interview's working name), test set, holdout |
 | earlier reserve | the reserve of the attempt of 2026-11-17, archived there, unread and uncopied | reserve 1 |
 | divergence | a case of the blind reserve where the kit's outcome differs from the expected result; the owner writes its reason | failure, miss |
