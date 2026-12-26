@@ -1,0 +1,64 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 561,
+   "excerpt": "=== kit 1.0.0, v100"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 612,
+   "excerpt": "cases: 15; on Python 3.13 and on 3.15.3 the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 619,
+   "excerpt": "861 cells"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 718,
+   "excerpt": "456 cells"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 776,
+   "excerpt": "1010 runs of each kit, over 152 lists"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 978,
+   "excerpt": "of them, the kit's rule lets 50,556 by"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 988,
+   "excerpt": "of them, the kit's rule lets 0 by"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1030,
+   "excerpt": "mutants: 29; at an assertion of its own case, by the last round of each: 29"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1047,
+   "excerpt": "in all: 1,539 lines added outside docs/"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1054,
+   "excerpt": "Availability: Unix, not WASI, not iOS."
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # P13b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first. The clock at this bring, by bring.py's `date`: Fri Dec 25 20:43:51 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy. The clock at this bring, by bring.py's `date`: Fri Dec 25 21:43:59 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13b.out: P13b's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
 
@@ -554,3 +554,504 @@ the copy, scan: finished, exit 0: 3; one line, exit -2: 87
 the copy, commit: no word, exit -2: 2; one line, exit -2: 88
 exit 0
 Fri Dec 25 19:55:01 -03 2026
+
+## 20. three-a4-p13b.out: the three behaviours that the owner's reader brought, on v1.0.0, on the copy as it was approved and on the mended one
+
+Fri Dec 25 21:35:19 -03 2026
+=== kit 1.0.0, v100
+  1. GIT_DIR whole, set by the script: exit 0; kit: 3 hooks installed; they run <its Python>; hooks 3 of 3
+  1. a clone's post-checkout, by a template: the clone's exit 0; GIT_DIR whole; kit: 3 hooks installed; they run <its Python>; hooks 3 of 3
+  1. an alias, from a linked worktree: exit 0; kit: 3 hooks installed; they run <its Python>; hooks 3 of 3
+  1. a kit that lives inside, GIT_DIR whole: exit 4; kit: this kit runs from inside the repository: its hooks would run the code being edited; install the kit outside the repository, from a fixed commit,; hooks 0 of 3
+  2. the standard output closed, clean.txt: exit 0; the last line of the error: kit: private terms: off: --no-private-terms
+  2. the standard output closed, blocked.txt: exit 1; the last line of the error: kit: private terms: off: --no-private-terms
+  2. the standard output closed, review.bin: exit 3; the last line of the error: kit: private terms: off: --no-private-terms
+  3. a home kept by a bare repository, the kit inside it: exit 0; kit: 3 hooks installed; they run <its Python>; hooks 3 of 3
+  3. a home kept by git init, the kit inside it: exit 4; kit: this kit runs from inside the repository: its hooks would run the code being edited; install the kit outside the repository, from a fixed commit,; hooks 0 of 3
+=== kit 1.1.0.dev0, d1
+  1. GIT_DIR whole, set by the script: exit 4; kit: this kit runs from inside the repository: its hooks would run the code being edited; install the kit outside the repository, from a fixed commit,; hooks 0 of 3
+  1. a clone's post-checkout, by a template: the clone's exit 4; GIT_DIR whole; kit: this kit runs from inside the repository: its hooks would run the code being edited; install the kit outside the repository, from a fixed commit,; hooks 0 of 3
+  1. an alias, from a linked worktree: exit 4; kit: this kit runs from inside the repository: its hooks would run the code being edited; install the kit outside the repository, from a fixed commit,; hooks 0 of 3
+  1. a kit that lives inside, GIT_DIR whole: exit 4; kit: this kit runs from inside the repository: its hooks would run the code being edited; install the kit outside the repository, from a fixed commit,; hooks 0 of 3
+  2. the standard output closed, clean.txt: exit 4; the last line of the error: kit: scan: stopped by an unexpected error (AttributeError); nothing passed: run it again, and keep the files as they are
+  2. the standard output closed, blocked.txt: exit 4; the last line of the error: kit: scan: stopped by an unexpected error (AttributeError); nothing passed: run it again, and keep the files as they are
+  2. the standard output closed, review.bin: exit 4; the last line of the error: kit: scan: stopped by an unexpected error (AttributeError); nothing passed: run it again, and keep the files as they are
+  3. a home kept by a bare repository, the kit inside it: exit 4; kit: this kit runs from inside the repository: its hooks would run the code being edited; install the kit outside the repository, from a fixed commit,; hooks 0 of 3
+  3. a home kept by git init, the kit inside it: exit 4; kit: this kit runs from inside the repository: its hooks would run the code being edited; install the kit outside the repository, from a fixed commit,; hooks 0 of 3
+=== kit 1.1.0.dev0, f2
+  1. GIT_DIR whole, set by the script: exit 0; kit: 3 hooks installed; they run <its Python>; hooks 3 of 3
+  1. a clone's post-checkout, by a template: the clone's exit 0; GIT_DIR whole; kit: 3 hooks installed; they run <its Python>; hooks 3 of 3
+  1. an alias, from a linked worktree: exit 0; kit: 3 hooks installed; they run <its Python>; hooks 3 of 3
+  1. a kit that lives inside, GIT_DIR whole: exit 4; kit: this kit runs from inside the repository: its hooks would run the code being edited; install the kit outside the repository, from a fixed commit,; hooks 0 of 3
+  2. the standard output closed, clean.txt: exit 0; the last line of the error: kit: private terms: off: --no-private-terms
+  2. the standard output closed, blocked.txt: exit 1; the last line of the error: kit: private terms: off: --no-private-terms
+  2. the standard output closed, review.bin: exit 3; the last line of the error: kit: review.bin: its whole-file exception's sha256: ae4b3280e56e2faf83f414a6e3dabe9d5fbe18976544c05fed121accb85b53fc
+  3. a home kept by a bare repository, the kit inside it: exit 4; kit: this kit runs from inside the repository: its hooks would run the code being edited; install the kit outside the repository, from a fixed commit,; hooks 0 of 3
+  3. a home kept by git init, the kit inside it: exit 4; kit: this kit runs from inside the repository: its hooks would run the code being edited; install the kit outside the repository, from a fixed commit,; hooks 0 of 3
+exit 0
+Fri Dec 25 21:35:34 -03 2026
+
+## 21. amendment-cases-a3-p13b.out: what each case of the amendment gives on the code of before, on the copy as approved and on the mended one, on Python 3.13 and on 3.15.3
+
+Fri Dec 25 21:35:56 -03 2026
+D1b: test_p13b_doors.py::test_a_git_dir_in_the_environment_does_not_say_where_the_kit_is[a clone's post-checkout hook]: before: refused: the kit is inside; then installed; the copy as approved: refused: the kit is inside; after: refused: the kit is inside; then installed
+D1b: test_p13b_doors.py::test_a_git_dir_in_the_environment_does_not_say_where_the_kit_is[an alias, in a linked worktree]: before: installed; then refused: the hooks are there already; the copy as approved: refused: the kit is inside; after: refused: the kit is inside; then installed
+C2d: test_p13b_said.py::test_a_closed_output_changes_no_exit[clean]: before: exit 0; the copy as approved: exit 4, "unexpected error (AttributeError)"; after: exit 0
+C2d: test_p13b_said.py::test_a_closed_output_changes_no_exit[blocked]: before: exit 1; the copy as approved: exit 4, "unexpected error (AttributeError)"; after: exit 1
+C2d: test_p13b_said.py::test_a_closed_output_changes_no_exit[in review]: before: exit 3; the copy as approved: exit 4, "unexpected error (AttributeError)"; after: exit 3; its sha256 said
+A5b: test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[with blank lines before and after it]: before: clean; the copy as approved: clean; after: review: a Git LFS pointer
+A5b: test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[with blank lines inside it]: before: clean; the copy as approved: clean; after: review: a Git LFS pointer
+A5b: test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[its extension's line first]: before: clean; the copy as approved: clean; after: review: a Git LFS pointer
+A5b: test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[its extension's line before the size]: before: clean; the copy as approved: clean; after: review: a Git LFS pointer
+A5b: test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[another sign in its extension's name]: before: clean; the copy as approved: clean; after: review: a Git LFS pointer
+A5b: test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[a sign before its size]: before: clean; the copy as approved: clean; after: review: a Git LFS pointer
+C2e: test_p13b_said.py::test_a_reader_that_left_changes_nothing_of_a_clean_run: before: exit 120; the copy as approved: exit 120, "unexpected error (BrokenPipeError)"; after: exit 120
+C5b: test_p13b_doors.py::test_a_folder_that_the_environment_trusts_has_the_hooks_installed: before: installed; then active, exit 0; the copy as approved: exit 4: no working tree here, and `git status` says why; after: installed; then active, exit 0
+D10b: test_p13b_unread.py::test_a_home_of_no_account_holds_no_list: before: clean, "off: no list"; the copy as approved: exit 4, "unexpected error (KeyError)"; after: clean, "off: no list"
+D11b: test_p13b_unread.py::test_a_nul_in_a_comment_of_the_list_is_no_term: before: blocked by the term; the copy as approved: review: the list is unreadable; after: blocked by the term
+cases: 15; on Python 3.13 and on 3.15.3 the same
+exit 0
+Fri Dec 25 21:35:56 -03 2026
+
+## 22. worlds-environments-a3-p13b.out: the pinned kit beside the mended copy, command by command under each environment
+
+Fri Dec 25 21:31:00 -03 2026
+861 cells, 1722 answers; pinned -> copy: 16 cells differ
+
+== 4 cells: normal; PATH empty; install | normal; PATH empty; install, in no repository | normal; PATH without Git; install | normal; PATH without Git; install, in no repository
+-- pinned
+exit 4
+  err kit: install: stopped by an unexpected error (FileNotFoundError); nothing passed: run it again, and keep the files as they are if it stays
+-- copy
+exit 4
+  err kit: Git was not found: install it, or put it on the PATH
+
+== 4 cells: normal; PATH empty; status | normal; PATH empty; status, in no repository | normal; PATH without Git; status | normal; PATH without Git; status, in no repository
+-- pinned
+exit 4
+  err kit: status: stopped by an unexpected error (FileNotFoundError); nothing passed: run it again, and keep the files as they are if it stays
+-- copy
+exit 4
+  err kit: Git was not found: install it, or put it on the PATH
+
+== 2 cells: normal; PATH empty; install, then status | normal; PATH without Git; install, then status
+-- pinned
+exit 4
+  err kit: install: stopped by an unexpected error (FileNotFoundError); nothing passed: run it again, and keep the files as they are if it stays
+then exit 4
+  out kit: status: stopped by an unexpected error (FileNotFoundError); nothing passed: run it again, and keep the files as they are if it stays
+-- copy
+exit 4
+  err kit: Git was not found: install it, or put it on the PATH
+then exit 4
+  out kit: Git was not found: install it, or put it on the PATH
+
+== 1 cells: normal; as it is; scan a folder
+-- pinned
+exit 3
+  out docs: review: unreadable; make it readable, or leave it out
+  out kit: review: 1 file
+-- copy
+exit 3
+  out docs: review: a folder; name the files inside it
+  out kit: review: 1 file
+
+== 1 cells: normal; as it is; scan none
+-- pinned
+exit 3
+  out none.txt: review: unreadable; make it readable, or leave it out
+  out kit: review: 1 file
+-- copy
+exit 3
+  out none.txt: review: not there; name a file that is there
+  out kit: review: 1 file
+
+== 1 cells: normal; output to a closed pipe; scan logo.png
+-- pinned
+exit 0
+  err Exception ignored on flushing sys.stdout:
+  err BrokenPipeError: [Errno 32] Broken pipe
+-- copy
+exit 0
+  err kit: scan: stopped by an unexpected error (BrokenPipeError); nothing passed: run it again, and keep the files as they are if it stays
+  err Exception ignored on flushing sys.stdout:
+  err BrokenPipeError: [Errno 32] Broken pipe
+
+== 1 cells: normal; output to a closed pipe; commit, image
+-- pinned
+exit 0
+  err Exception ignored on flushing sys.stdout:
+  err BrokenPipeError: [Errno 32] Broken pipe
+-- copy
+exit 0
+  err kit: commit: stopped by an unexpected error (BrokenPipeError); nothing passed: run it again, and keep the files as they are if it stays
+  err Exception ignored on flushing sys.stdout:
+  err BrokenPipeError: [Errno 32] Broken pipe
+
+== 1 cells: normal; output to a closed pipe; push, image
+-- pinned
+exit 0
+  err Exception ignored on flushing sys.stdout:
+  err BrokenPipeError: [Errno 32] Broken pipe
+-- copy
+exit 0
+  err kit: push: stopped by an unexpected error (BrokenPipeError); nothing passed: run it again, and keep the files as they are if it stays
+  err Exception ignored on flushing sys.stdout:
+  err BrokenPipeError: [Errno 32] Broken pipe
+
+== 1 cells: normal; output to a closed pipe; repository, image
+-- pinned
+exit 0
+  err Exception ignored on flushing sys.stdout:
+  err BrokenPipeError: [Errno 32] Broken pipe
+-- copy
+exit 0
+  err kit: repository: stopped by an unexpected error (BrokenPipeError); nothing passed: run it again, and keep the files as they are if it stays
+  err Exception ignored on flushing sys.stdout:
+  err BrokenPipeError: [Errno 32] Broken pipe
+exit 0
+Fri Dec 25 21:35:00 -03 2026
+
+## 23. worlds-states-a3-p13b.out: the same over each state of a repository
+
+Fri Dec 25 21:31:00 -03 2026
+456 cells, 912 answers; pinned -> copy: 32 cells differ
+
+== 14 cells: no commit; as it is; scan a folder | linked; as it is; scan a folder | Git folder apart; as it is; scan a folder | submodule; as it is; scan a folder | detached; as it is; scan a folder | conflict; as it is; scan a folder | added by intent; as it is; scan a folder | a hook there; as it is; scan a folder | no hooks folder; as it is; scan a folder | ...
+-- pinned
+exit 3
+  out docs: review: unreadable; make it readable, or leave it out
+  out kit: review: 1 file
+-- copy
+exit 3
+  out docs: review: a folder; name the files inside it
+  out kit: review: 1 file
+
+== 14 cells: no commit; as it is; scan none | linked; as it is; scan none | Git folder apart; as it is; scan none | submodule; as it is; scan none | detached; as it is; scan none | conflict; as it is; scan none | added by intent; as it is; scan none | a hook there; as it is; scan none | no hooks folder; as it is; scan none | ...
+-- pinned
+exit 3
+  out none.txt: review: unreadable; make it readable, or leave it out
+  out kit: review: 1 file
+-- copy
+exit 3
+  out none.txt: review: not there; name a file that is there
+  out kit: review: 1 file
+
+== 2 cells: conflict; as it is; commit, clean | conflict; as it is; commit, from a subfolder
+-- pinned
+exit 0
+  out kit: clean: 1 file
+-- copy
+exit 3
+  out w.txt: review: in conflict; resolve it and stage it
+  out kit: review: 1 file
+
+== 1 cells: conflict; as it is; commit, blocked
+-- pinned
+exit 1
+  out c.txt:1: cpf
+  out kit: blocked: 1 finding
+-- copy
+exit 1
+  out c.txt:1: cpf
+  out w.txt: review: in conflict; resolve it and stage it
+  out kit: blocked: 1 finding; 1 file in review
+
+== 1 cells: conflict; as it is; commit, image
+-- pinned
+exit 3
+  out logo.png: review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json
+  out kit: review: 1 file
+-- copy
+exit 3
+  out logo.png: review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json
+  out w.txt: review: in conflict; resolve it and stage it
+  out kit: review: 2 files
+exit 0
+Fri Dec 25 21:33:44 -03 2026
+
+## 24. forms-a3-p13b.out: the same over the forms of a typed path, of an exceptions list and of a file, the planted values named and never printed
+
+Fri Dec 25 21:35:00 -03 2026
+1010 runs of each kit, over 152 lists; 687 differ, in 39 groups
+
+== 125: exit 1 -> 1; the error the same
+  gone: ['cpf']
+  come: ['cpf']
+  e.g. no list; scan './b.md' | no list; scan './/b.md' | no list; scan '././b.md' | no list; scan './dir/../b.md' | no list; scan 'dir//../b.md' | no list; scan './dir/b.md' | no list; scan './/dir/b.md'
+
+== 75: exit 1 -> 0; the error the same
+  gone: ['blocked: 1 finding', 'cpf']
+  come: ['clean: 1 file']
+  e.g. 'b.md' excepted, cpf, right; scan './b.md' | 'b.md' excepted, cpf, right; scan './/b.md' | 'b.md' excepted, cpf, right; scan '././b.md' | './b.md' excepted, cpf, right; scan 'b.md' | './b.md' excepted, cpf, right; scan './/b.md' | './b.md' excepted, cpf, right; scan '././b.md' | './b.md' excepted, cpf, right; scan '<top>/b.md'
+
+== 59: exit 3 -> 3; the error the same
+  gone: ['review: unreadable; make it readable, or leave it out']
+  come: ['review: not there; name a file that is there']
+  e.g. no list; scan '/b.md' | no list; scan '/c.md' | no list; scan '/logo.png' | no list; scan '/d.pdf' | no list; scan '/e.pdf' | no list; scan '/model.bin' | no list; scan '/big.bin'
+
+== 52: exit 1 -> 1; the error the same
+  gone: ['in the path: email']
+  come: ['in the path: email']
+  e.g. no list; scan 'joão<an address>.txt' | no list; scan './joão<an address>.txt' | no list; scan './/joão<an address>.txt' | no list; scan '././joão<an address>.txt' | no list; scan 'dir/../joão<an address>.txt' | no list; scan './dir/../joão<an address>.txt' | no list; scan 'dir//../joão<an address>.txt'
+
+== 45: exit 3 -> 3; the error the same
+  gone: ['review: unreadable; make it readable, or leave it out']
+  come: ['review: unreadable; make it readable, or leave it out']
+  e.g. no list; scan 'b.md/' | no list; scan 'c.md/' | no list; scan 'logo.png/' | no list; scan 'd.pdf/' | no list; scan 'e.pdf/' | no list; scan 'model.bin/' | no list; scan 'big.bin/'
+
+== 32: exit 3 -> 3; the error the same
+  gone: ['review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  come: ['review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. no list; scan './logo.png' | no list; scan './/logo.png' | no list; scan '././logo.png' | no list; scan './dir/../logo.png' | no list; scan 'dir//../logo.png' | 'logo.png' excepted, review, right; scan './dir/../logo.png' | 'logo.png' excepted, review, right; scan 'dir//../logo.png'
+
+== 32: exit 0 -> 3; the error the same
+  gone: ['clean: 1 file']
+  come: ['review: 1 file', 'review: a PDF, whose own text may be compressed, so that a search does not see it; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. no list; scan 'd.pdf' | no list; scan './d.pdf' | no list; scan './/d.pdf' | no list; scan '././d.pdf' | no list; scan 'dir/../d.pdf' | no list; scan './dir/../d.pdf' | no list; scan 'dir//../d.pdf'
+
+== 32: exit 0 -> 3; the error the same
+  gone: ['clean: 1 file']
+  come: ['review: 1 file', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. no list; scan 'model.bin' | no list; scan './model.bin' | no list; scan './/model.bin' | no list; scan '././model.bin' | no list; scan 'dir/../model.bin' | no list; scan './dir/../model.bin' | no list; scan 'dir//../model.bin'
+
+== 29: exit 3 -> 3; the error the same
+  gone: ['review: unreadable; make it readable, or leave it out']
+  come: ['review: a folder; name the files inside it']
+  e.g. no list; scan 'dir' | no list; scan './dir' | no list; scan './/dir' | no list; scan '././dir' | no list; scan 'dir/../dir' | no list; scan './dir/../dir' | no list; scan 'dir/'
+
+== 25: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 2 files in review', 'in the path: email']
+  come: ['blocked: 8 findings; 5 files in review', 'in the path: email', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. 'dir/../b.md' excepted, cpf, right; commit | 'b.md' excepted, cpf, wrong; commit | './b.md' excepted, cpf, wrong; commit | './/b.md' excepted, cpf, wrong; commit | 'dir/../b.md' excepted, cpf, wrong; commit | 'dir/../logo.png' excepted, review, right; commit | 'logo.png' excepted, review, wrong; commit
+
+== 25: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 2 places in review', 'in the path: email']
+  come: ['blocked: 8 findings; 5 places in review', 'in the path: email', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. 'dir/../b.md' excepted, cpf, right; repository | 'b.md' excepted, cpf, wrong; repository | './b.md' excepted, cpf, wrong; repository | './/b.md' excepted, cpf, wrong; repository | 'dir/../b.md' excepted, cpf, wrong; repository | 'dir/../logo.png' excepted, review, right; repository | 'logo.png' excepted, review, wrong; repository
+
+== 18: exit 1 -> 1; the error the same
+  gone: ['blocked: 1 finding']
+  come: ['blocked: 1 finding; 1 file in review', 'review: a PDF, whose own text may be compressed, so that a search does not see it; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. no list; scan 'e.pdf' | no list; scan 'dir/../e.pdf' | no list; scan 'E.PDF' | no list; scan '<top>/e.pdf' | no list; scan '<top>/./e.pdf' | no list; scan '<top>/linked/e.pdf' | no list; scan '../none/e.pdf'
+
+== 15: exit 3 -> 0; the error the same
+  gone: ['review: 1 file', 'review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  come: ['clean: 1 file']
+  e.g. 'logo.png' excepted, review, right; scan './logo.png' | 'logo.png' excepted, review, right; scan './/logo.png' | 'logo.png' excepted, review, right; scan '././logo.png' | './logo.png' excepted, review, right; scan 'logo.png' | './logo.png' excepted, review, right; scan './/logo.png' | './logo.png' excepted, review, right; scan '././logo.png' | './logo.png' excepted, review, right; scan '<top>/logo.png'
+
+== 15: exit 3 -> 0; the error the same
+  gone: ['review: 1 file', 'review: over 1 MiB; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  come: ['clean: 1 file']
+  e.g. 'big.bin' excepted, review, right; scan './big.bin' | 'big.bin' excepted, review, right; scan './/big.bin' | 'big.bin' excepted, review, right; scan '././big.bin' | './big.bin' excepted, review, right; scan 'big.bin' | './big.bin' excepted, review, right; scan './/big.bin' | './big.bin' excepted, review, right; scan '././big.bin' | './big.bin' excepted, review, right; scan '<top>/big.bin'
+
+== 14: exit 1 -> 1; the error the same
+  gone: ['blocked: 1 finding', 'cpf']
+  come: ['blocked: 1 finding; 1 file in review', 'cpf', 'review: a PDF, whose own text may be compressed, so that a search does not see it; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. no list; scan './e.pdf' | no list; scan './/e.pdf' | no list; scan '././e.pdf' | no list; scan './dir/../e.pdf' | no list; scan 'dir//../e.pdf' | 'e.pdf' excepted, review, right; scan './dir/../e.pdf' | 'e.pdf' excepted, review, right; scan 'dir//../e.pdf'
+
+== 14: exit 3 -> 3; the error the same
+  gone: ['review: over 1 MiB; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  come: ['review: over 1 MiB; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. no list; scan './big.bin' | no list; scan './/big.bin' | no list; scan '././big.bin' | no list; scan './dir/../big.bin' | no list; scan 'dir//../big.bin' | 'big.bin' excepted, review, right; scan './dir/../big.bin' | 'big.bin' excepted, review, right; scan 'dir//../big.bin'
+
+== 14: exit 1 -> 1; the error the same
+  gone: ['blocked: 7 findings; 2 places in review', 'in the path: email']
+  come: ['blocked: 7 findings; 5 places in review', 'in the path: email', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. 'b.md' excepted, cpf, right; repository | 'dir/b.md' excepted, cpf, right; repository | 'a b.md' excepted, cpf, right; repository | 'ação.md' excepted, cpf, right; repository | a reason 'a test'; repository | a reason 'caf\xe9, \u20ac 3'; repository | a reason 'line one\nline two'; repository
+
+== 8: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 2 files in review', 'cpf', 'in the path: email']
+  come: ['blocked: 7 findings; 5 files in review', 'in the path: email', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. './b.md' excepted, cpf, right; commit | './/b.md' excepted, cpf, right; commit | './dir/b.md' excepted, cpf, right; commit | './/dir/b.md' excepted, cpf, right; commit | './a b.md' excepted, cpf, right; commit | './/a b.md' excepted, cpf, right; commit | './ação.md' excepted, cpf, right; commit
+
+== 8: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 2 places in review', 'cpf', 'in the path: email']
+  come: ['blocked: 7 findings; 5 places in review', 'in the path: email', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. './b.md' excepted, cpf, right; repository | './/b.md' excepted, cpf, right; repository | './dir/b.md' excepted, cpf, right; repository | './/dir/b.md' excepted, cpf, right; repository | './a b.md' excepted, cpf, right; repository | './/a b.md' excepted, cpf, right; repository | './ação.md' excepted, cpf, right; repository
+
+== 6: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 2 files in review', 'in the path: email']
+  come: ['blocked: 8 findings; 4 files in review', 'in the path: email', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. 'd.pdf' excepted, review, right; commit | './d.pdf' excepted, review, right; commit | './/d.pdf' excepted, review, right; commit | 'e.pdf' excepted, review, right; commit | './e.pdf' excepted, review, right; commit | './/e.pdf' excepted, review, right; commit
+
+== 6: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 2 places in review', 'in the path: email']
+  come: ['blocked: 8 findings; 4 places in review', 'in the path: email', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. 'd.pdf' excepted, review, right; repository | './d.pdf' excepted, review, right; repository | './/d.pdf' excepted, review, right; repository | 'e.pdf' excepted, review, right; repository | './e.pdf' excepted, review, right; repository | './/e.pdf' excepted, review, right; repository
+
+== 4: exit 1 -> 1; the error the same
+  gone: ['blocked: 7 findings; 2 files in review', 'in the path: email']
+  come: ['blocked: 7 findings; 5 files in review', 'in the path: email', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. 'b.md' excepted, cpf, right; commit | 'dir/b.md' excepted, cpf, right; commit | 'a b.md' excepted, cpf, right; commit | 'ação.md' excepted, cpf, right; commit
+
+== 4: exit 1 -> 1; the error the same
+  gone: ['blocked: 9 findings; 2 files in review', 'in the path: email']
+  come: ['blocked: 9 findings; 5 files in review', 'in the path: email', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. 'joão<an address>.txt' excepted, email, right; commit | './joão<an address>.txt' excepted, email, right; commit | './/joão<an address>.txt' excepted, email, right; commit | 'dir/../joão<an address>.txt' excepted, email, right; commit
+
+== 3: exit 1 -> 1; the error the same
+  gone: ['in the path: email', 'review: unreadable; make it readable, or leave it out']
+  come: ['in the path: email', 'review: unreadable; make it readable, or leave it out']
+  e.g. no list; scan 'joão<an address>.txt/' | 'joão<an address>.txt' excepted, email, right; scan 'joão<an address>.txt/' | './joão<an address>.txt' excepted, email, right; scan 'joão<an address>.txt/'
+
+== 3: exit 1 -> 1; the error the same
+  gone: ['in the path: email', 'review: unreadable; make it readable, or leave it out']
+  come: ['in the path: email', 'review: not there; name a file that is there']
+  e.g. no list; scan '/joão<an address>.txt' | 'joão<an address>.txt' excepted, email, right; scan '/joão<an address>.txt' | './joão<an address>.txt' excepted, email, right; scan '/joão<an address>.txt'
+
+== 3: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 2 files in review', 'in the path: email']
+  come: ['blocked: 8 findings; 4 files in review', 'in the path: email', 'review: a PDF, whose own text may be compressed, so that a search does not see it; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. 'model.bin' excepted, review, right; commit | './model.bin' excepted, review, right; commit | './/model.bin' excepted, review, right; commit
+
+== 3: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 2 places in review', 'in the path: email']
+  come: ['blocked: 8 findings; 4 places in review', 'in the path: email', 'review: a PDF, whose own text may be compressed, so that a search does not see it; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. 'model.bin' excepted, review, right; repository | './model.bin' excepted, review, right; repository | './/model.bin' excepted, review, right; repository
+
+== 2: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 1 file in review', 'in the path: email']
+  come: ['blocked: 8 findings; 4 files in review', 'in the path: email', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. 'logo.png' excepted, review, right; commit | 'big.bin' excepted, review, right; commit
+
+== 2: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 1 place in review', 'in the path: email']
+  come: ['blocked: 8 findings; 4 places in review', 'in the path: email', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. 'logo.png' excepted, review, right; repository | 'big.bin' excepted, review, right; repository
+
+== 2: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 2 files in review', 'in the path: email', 'review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  come: ['blocked: 8 findings; 4 files in review', 'in the path: email', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. './logo.png' excepted, review, right; commit | './/logo.png' excepted, review, right; commit
+
+== 2: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 2 places in review', 'in the path: email', 'review: binary; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  come: ['blocked: 8 findings; 4 places in review', 'in the path: email', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. './logo.png' excepted, review, right; repository | './/logo.png' excepted, review, right; repository
+
+== 2: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 2 files in review', 'in the path: email', 'review: over 1 MiB; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  come: ['blocked: 8 findings; 4 files in review', 'in the path: email', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. './big.bin' excepted, review, right; commit | './/big.bin' excepted, review, right; commit
+
+== 2: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 2 places in review', 'in the path: email', 'review: over 1 MiB; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  come: ['blocked: 8 findings; 4 places in review', 'in the path: email', 'review: a Git LFS pointer, and not the file it stands for, which the kit did not read; to let it pass, add a whole-file exception to .privacy-kit/exceptions.json']
+  e.g. './big.bin' excepted, review, right; repository | './/big.bin' excepted, review, right; repository
+
+== 1: exit 1 -> 1; the error the same
+  gone: ['blocked: 9 findings; 2 places in review', 'exception: joão<an address>.txt: email: <sha256>: a reason', 'in the path: email']
+  come: ['blocked: 9 findings; 5 places in review', 'exception: [email]: email: <sha256>: a reason', 'in the path: email']
+  e.g. 'joão<an address>.txt' excepted, email, right; repository
+
+== 1: exit 1 -> 1; the error the same
+  gone: ['blocked: 9 findings; 2 places in review', 'exception: ./joão<an address>.txt: email: <sha256>: a reason', 'in the path: email']
+  come: ['blocked: 9 findings; 5 places in review', 'exception: ./[email]: email: <sha256>: a reason', 'in the path: email']
+  e.g. './joão<an address>.txt' excepted, email, right; repository
+
+== 1: exit 1 -> 1; the error the same
+  gone: ['blocked: 9 findings; 2 places in review', 'exception: .//joão<an address>.txt: email: <sha256>: a reason', 'in the path: email']
+  come: ['blocked: 9 findings; 5 places in review', 'exception: .//[email]: email: <sha256>: a reason', 'in the path: email']
+  e.g. './/joão<an address>.txt' excepted, email, right; repository
+
+== 1: exit 1 -> 1; the error the same
+  gone: ['blocked: 9 findings; 2 places in review', 'exception: dir/../joão<an address>.txt: email: <sha256>: a reason', 'in the path: email']
+  come: ['blocked: 9 findings; 5 places in review', 'exception: dir/../[email]: email: <sha256>: a reason', 'in the path: email']
+  e.g. 'dir/../joão<an address>.txt' excepted, email, right; repository
+
+== 1: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 2 places in review', 'exception: b.md: cpf: <sha256>: see <a CPF>', 'in the path: email']
+  come: ['blocked: 8 findings; 5 places in review', 'exception: b.md: cpf: <sha256>: see [cpf]', 'in the path: email']
+  e.g. a reason 'see <a CPF>'; repository
+
+== 1: exit 1 -> 1; the error the same
+  gone: ['blocked: 8 findings; 2 places in review', 'exception: b.md: cpf: <sha256>: by <an address>', 'in the path: email']
+  come: ['blocked: 8 findings; 5 places in review', 'exception: b.md: cpf: <sha256>: by [email]', 'in the path: email']
+  e.g. a reason 'by <an address>'; repository
+exit 0
+Fri Dec 25 21:35:56 -03 2026
+
+## 25. lfs-approved-a3-p13b.out: Git LFS's own reader, written again in Python, beside the rule of the copy as approved
+
+Fri Dec 25 21:35:56 -03 2026
+200,000 texts drawn; Git LFS's reader takes 93,304 for a pointer; of them, the kit's rule lets 50,556 by
+  the misses by what was done to the text: {'blank after': 6827, 'blank inside': 6750, 'space after': 6744, 'ext before version': 6723, 'blank before': 6679, 'space before': 6585, 'blank CRLF inside': 6546, 'ext before size': 6527, 'a sign': 6232, 'ext odd name': 4254, 'a minus': 3280, 'CRLF': 3021, 'ext after version': 2975, 'two exts': 2971, 'no last break': 2904, 'zeros': 2699, 'a word after': 509}
+  the misses of one change alone: {'blank after': 2878, 'ext before version': 2849, 'a sign': 2813, 'blank CRLF inside': 2854, 'space before': 2826, 'blank inside': 2870, 'blank before': 2963, 'space after': 2900, 'ext before size': 2832, 'ext odd name': 1410, 'a minus': 1450}
+  the kit's rule takes 3,929 that the reader does not; of one change alone: {'one priority twice': 2937}
+exit 0
+Fri Dec 25 21:36:04 -03 2026
+
+## 26. lfs-after-a3-p13b.out: the same beside the rule of the mended copy
+
+Fri Dec 25 21:35:56 -03 2026
+200,000 texts drawn; Git LFS's reader takes 93,304 for a pointer; of them, the kit's rule lets 0 by
+  the misses by what was done to the text: none
+  the misses of one change alone: none
+  the kit's rule takes 10,735 that the reader does not; of one change alone: {'one priority twice': 2937, 'a minus': 1437}
+exit 0
+Fri Dec 25 21:36:04 -03 2026
+
+## 27. amendment-instrument-p13b.out: the mutants of the amendment, new or with a new text, by the acceptance's instrument on the mended copy, round by round
+
+Fri Dec 25 21:43:35 -03 2026
+round a4: pdf-in-review-unsearched: at an assertion of its own case
+round a4: pointer-read-as-text: at an assertion of its own case
+round a4: pointer-extension-off: at an assertion of its own case
+round a4: pointer-extension-s-name-narrow: at an assertion of its own case
+round a4: pointer-sign-off: at an assertion of its own case
+round a4: pointer-anywhere: at an assertion of its own case
+round a4: home-of-no-account-asked: at an assertion of its own case
+round a4: list-with-a-nul-read: at an assertion of its own case
+round a4: pdf-with-a-nul-as-a-pdf: at an assertion of its own case
+round a4: pointer-old-address-off: at an assertion of its own case
+round a4: pointer-extension-first-off: at an assertion of its own case
+round a4: pointer-blank-line-off: at an assertion of its own case
+round a4: pointer-crlf-off: at an assertion of its own case
+round a4: pointer-and-more: at an assertion of its own case
+round a4: nul-in-a-comment-refused: at an assertion of its own case
+round a4: pointer-first-address-off: at an assertion of its own case
+round a4: pointer-extension-last-off: at an assertion of its own case
+round a4: pointer-ends-kept: at an assertion of its own case
+round a4: pointer-by-its-first-line: at an assertion of its own case
+round a4: pointer-past-its-size: at an assertion of its own case
+round a4: corpus-counts-a-pdf-as-read: at an assertion of its own case
+round a4: empty-home-taken: at an assertion of its own case
+round a4: installer-s-top-in-another-environment: at an assertion of its own case
+round a4: no-git-in-the-installer: at an assertion of its own case
+round a4: kit-s-question-with-a-git-dir: at an assertion of its own case
+round a4: output-flushed-for-nothing: at an assertion of its own case
+round a4: closed-output-flushed: at an assertion of its own case
+round a4: linked-worktree-not-a-repository: at an assertion of its own case
+round a4: fetch-said-before-the-rest: at an assertion of its own case
+round a5: output-flushed-for-nothing: at an assertion of its own case
+round a5: closed-output-flushed: at an assertion of its own case
+round a5: installer-s-top-in-another-environment: at an assertion of its own case
+mutants: 29; at an assertion of its own case, by the last round of each: 29
+exit 0
+Fri Dec 25 21:43:35 -03 2026
+
+## 28. copy-size-a3-p13b.out: the mended copy's lines outside docs/, by item (decision 32's unit)
+
+Fri Dec 25 21:35:56 -03 2026
+A, a PDF and a pointer: 250 lines; src 40, tests 153, mutants 52, tools 5
+B, what is printed: 154 lines; src 26, tests 108, mutants 20
+C, the messages and the paths: 488 lines; src 128, tests 300, mutants 60
+the line before a long reading (question 6): 27 lines; src 3, tests 20, mutants 4
+D, never "not there", and its two doors: 408 lines; src 88, tests 274, mutants 46
+E, the help and the docstrings: 24 lines; src 8, tests 14, mutants 2
+F, what nobody uses: 130 lines; src 5, tests 114, mutants 2, tools 9
+G, a key given twice: 17 lines; src 4, tests 11, mutants 2
+the older mutants whose line moves: 41 lines; mutants 41
+unplaced: 0
+in all: 1,539 lines added outside docs/; src 302
+exit 0
+Fri Dec 25 21:35:57 -03 2026
+
+## 29. python-pages-p13b.out: what Python's own documentation says of where `pwd` and `pthread_sigmask` exist
+
+Fri Dec 25 21:27:10 -03 2026
+https://docs.python.org/3/library/pwd.html, 20,995 bytes, sha256 294899436cd6fa5e...: after "pwd — The password database": "Availability: Unix, not WASI, not iOS."
+https://docs.python.org/3/library/signal.html, 113,645 bytes, sha256 22e435b20ac84758...: after "signal.pthread_sigmask(how, mask)": "Availability: Unix."
+exit 0
+Fri Dec 25 21:27:10 -03 2026
