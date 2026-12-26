@@ -1,6 +1,6 @@
 # P13c's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first. The clock at this bring, by bring.py's `date`: Sat Dec 26 13:18:55 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say. The clock at this bring, by bring.py's `date`: Sat Dec 26 13:43:46 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13c.out: the session's checks at P13c's start, with the two arguments of P13b's close
 
@@ -461,3 +461,36 @@ before: 33 forms that stay out, stopped: none; 3 controls, silent: ['a digit', '
 copy: 33 forms that stay out, stopped: none; 3 controls, silent: none
 exit 0
 Sat Dec 26 13:16:46 -03 2026
+
+## 25. list-lines-W-p13c.out: what the public lists' lines on a template's text say of v1.0.0 and of this commit, each form on both, beside a control; and the false alarm's way out, by the page's own command
+
+Sat Dec 26 13:43:44 -03 2026
+the control, a literal between quotes: v1.0.0 stops, this commit stops
+fixed: Helm's text that b64enc takes: v1.0.0 passes, this commit stops
+fixed: Ansible's that password_hash takes: v1.0.0 passes, this commit stops
+fixed: a default after a space: v1.0.0 passes, this commit stops
+fixed: Jinja's: v1.0.0 passes, this commit stops
+fixed: what a workflow's || gives: v1.0.0 passes, this commit stops
+still open: given to printf: v1.0.0 passes, this commit passes
+still open: to dig: v1.0.0 passes, this commit passes
+still open: to trim: v1.0.0 passes, this commit passes
+still open: to list: v1.0.0 passes, this commit passes
+still open: to a workflow's format: v1.0.0 passes, this commit passes
+still open: the default= of Jinja's lookup: v1.0.0 passes, this commit passes
+still open: joined by ~: v1.0.0 passes, this commit passes
+still open: joined by +: v1.0.0 passes, this commit passes
+still open: between Go's backticks: v1.0.0 passes, this commit passes
+still open: after an else: v1.0.0 passes, this commit passes
+still open: GitLab's own: v1.0.0 passes, this commit passes
+still open: ERB's: v1.0.0 passes, this commit passes
+still open: Terraform's with no ${ }: v1.0.0 passes, this commit passes
+still open: Python's getenv: v1.0.0 passes, this commit passes
+still open: a shell's: v1.0.0 passes, this commit passes
+a false alarm: a resource's name: v1.0.0 passes, this commit stops
+a false alarm: an option's: v1.0.0 passes, this commit stops
+a false alarm: a program's: v1.0.0 passes, this commit stops
+the way out, a resource's name: with no exception exit 1, with the page's own exit 0
+the way out, a program's, in a workflow: with no exception exit 1, with the page's own exit 0
+W: 24 forms and 2 ways out; not as said: 0
+exit 0
+Sat Dec 26 13:43:46 -03 2026

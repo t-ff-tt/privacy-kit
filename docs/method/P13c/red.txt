@@ -1,0 +1,56 @@
+# P13c's red: each commit's cases on the code before it
+
+*Each section holds the lines of the tests that fell and each group's count, on a throwaway clone whose code stayed as it was: only the commit's test files put over it. The two proofs' own commit, the first, has no red: each of its four tests has a mutant.*
+
+## 1. a template's text (W1 to W4), on the two proofs' commit
+
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[Terraform's coalesce] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[Terraform's condition] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[a default deep in a map] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[a default with no space] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[a default] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[a function of a value] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[a list's] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[a map's own value, after a colon] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[a map's own value] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[a workflow's alternative] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[after a call that closed] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[after a test that names a value] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[after a variable named as a function] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[after one named file] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[after one named index] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[after or] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[between single quotes] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[in Jinja's else] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[in Jinja's or] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[the default of Terraform's lookup] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[the first side of Terraform's condition] - AssertionError
+FAILED tests/test_p13c_rules.py::test_each_function_of_a_template_has_its_place - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, a default with braces of its own] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: Jinja's else] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: a default after a space] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: a default in a call] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: a text that a filter takes] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: a trimmed template] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: a user's own hash] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: a workflow's alternative] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: after a call that closed] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: between brackets] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: coalesce] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: one after a condition] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: one between quotes of two kinds] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: one between quotes] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: one that Ansible hashes] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: or, after a variable named as a function] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: ternary] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: the first of a list] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: the only thing there] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: what a condition gives] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, the same in a properties file] - AssertionError
+FAILED tests/test_p13c_rules.py::test_where_a_name_is_asked_for_a_password_counts_and_a_name_does_not[Helm's index] - AssertionError
+FAILED tests/test_p13c_rules.py::test_where_a_name_is_asked_for_a_password_counts_and_a_name_does_not[Terraform's file] - AssertionError
+FAILED tests/test_p13c_rules.py::test_where_a_name_is_asked_for_a_password_counts_and_a_name_does_not[Terraform's lookup] - AssertionError
+FAILED tests/test_p13c_rules.py::test_where_a_name_is_asked_for_a_password_counts_and_a_name_does_not[a chart's file] - AssertionError
+FAILED tests/test_p13c_rules.py::test_where_a_name_is_asked_for_a_password_counts_and_a_name_does_not[a chart's template] - AssertionError
+FAILED tests/test_p13c_rules.py::test_where_a_name_is_asked_for_a_password_counts_and_a_name_does_not[a map's key] - AssertionError
+49 failed, 27 passed, 4 deselected

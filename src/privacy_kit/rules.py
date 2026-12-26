@@ -84,7 +84,12 @@ GIVEN = re.compile(r"(?i:" + KEY + r")(?:\\{0,7}[\"'])?\]?[ \t]*(?::=|=>|[:=>]|(
                    r"(?=(?P<opens>(?P<bars>\\{1,7})?(?P<oq>[\"']))(?P<said>(?:(?!(?P=oq))[^\\\n]|(?(bars)\\[^\"'\n]|\\[^\n])){8,}+)|(?P<bare>[^\s\"'$`|;&)\\{}<>][^\"'\n]{0,64}))")  # or words
 QUOTES, FILE = re.compile(r"\\{0,7}[\"']"), re.compile(r"/|\.\w{1,5}\Z")
 APIECE = re.compile(r"(?:[^\s\"'`|;&)\\{}<>]|\\[^\n])+")  # one word of a command, a sign escaped in it
-TEXTS = re.compile(r"(?:(?<=[\w\])])\[|[!=]=[ \t]*)(?:\"[^\"\n]*\"|'[^'\n]*')|\"(?P<double>[^\"\n]*)\"|'(?P<single>[^'\n]*)'")  # a template's texts, but for an index's and one compared
+PIECES = re.compile(r"(?P<text>\"[^\"\n]*\"|'[^'\n]*')|(?P<word>[\w.$][\w.$-]*)|\|\||&&|[!=]=|\S")  # what a template is made of
+ALTERNATIVES = frozenset(("||", "&&", "?", ":", "|", "else"))  # what a value of its own comes after
+GIVEN_BACK = frozenset("or default d coalesce ternary b64enc quote squote print htpasswd bcrypt".split())  # a function whose text is the value itself
+NAME_ASKED = frozenset(("{ lookup query include template tpl index get env expandenv file templatefile glob required fail eq ne haskey secret vault split splitlist "
+                        "trimprefix trimsuffix trimleft trimright trimall hasprefix hassuffix contains date strftime").split())  # one that asks for a name, a path or a message; and a map's key
+NOT_A_VALUE = re.compile(r"[ \t]*(?:[!=]=|[<>%]|\|[ \t]*format\b|(?:is[ \t]+)?(?:not[ \t]+)?in\b)")  # right after a text: what compares it, or fills its fields
 AFTER_TEXT = re.compile(r"[ \t]+(?:(?:[+%.?:]|&&?|\|\|?|[!=]=|<<)[ \t]|[A-Za-z_$][\w.$]*[ \t]*[;,)])")  # code, right after the quote that ends a text
 OPENS_OR_CLOSES = re.compile(r"\\[^\n]|(?<=[A-Za-z])'(?:s|t|re|ve|ll|d|m)\b|[\"']")
 BARE, PLAIN = re.compile(r"[^\s\"']+"), {quote: re.compile(rf"[^{quote}\n]*+{quote}") for quote in "\"'"}
@@ -102,7 +107,9 @@ URL = re.compile(r"(?<![A-Za-z0-9+.-])[A-Za-z][A-Za-z0-9+.-]*://(?P<user>(?:" + 
 FIELDS = re.compile(r"(?:[#%]?\{\$?[\w.]*(?:->\w+|\([^()\n]*\)|\[[^\[\]\n]*\])*\}|%(?:\(\w+\)|[0-9]+\$)?[a-z]|\\\([\w.]+\)|\$\w+(?:->\w+)+)+")  # but PASSES's own
 CLOSED = re.compile(r"\{[^{}\n]*\}|\([^()\n]*\)|\[[^\[\]\n]*\]|\$\w+|%(?:[0-9]+\$)?[a-z]")
 DEFAULT = re.compile(r"\$\{" + DEFAULTS + r"([^{}\n]*)\}")
+DEFAULTED = re.compile(r"\$\{" + DEFAULTS + r"(?!\$)")
 NAMED = re.compile(r"(?i:[\w.-]*(?:pass|" + KEY + "))")  # a key's name, where a value would stand
+PLACED = re.compile(r"(?i:change_me|pass|" + KEY + ")")  # what an example writes in a password's place
 ENV_FILE = re.compile(r"(?i)\.env(?:\..+)?")
 ENV_EXAMPLE = re.compile(r"(?i)\.env\.(?:example|sample|template)")
 MINIMUM = 8  # a password's literal value, in characters
@@ -201,7 +208,10 @@ def holds_a_key(value):
 
 def holds_a_literal(text, start, end):
     """Whether a read holds a literal, which counts as a value does: in a command, what it prints, hashes, reads on its input or is given by a key's name; in
-    a template, any text but a key's name or a path. In doubt, it does."""
+    a template, any text but a key's name or a path where one is asked for. In doubt, it does."""
+    default = DEFAULTED.match(text, start, end)
+    if default and end - 1 - default.end() >= MINIMUM:
+        return True  # read whole, since it may have braces of its own
     if GIVES.search(text, start, end) or any(literal(written(m[1] or m[2] or "")) for m in TOLD.finditer(text, start, end)):
         return True
     seen, at = collections.Counter[str](), start  # the quotes before a place: an odd number of one kind leaves a text open
@@ -218,8 +228,53 @@ def holds_a_literal(text, start, end):
         word = APIECE.match(m["bare"] or "")
         if word and literal(written(word[0])) and (not m["gap"] or word[0][0].isalnum() and not FILE.search(word[0])):
             return True  # or one word glued to its sign; or apart from it, when it is no file's name
-    said = [m["double"] or m["single"] or "" for m in TEXTS.finditer(text, start, end)] if text.startswith(("${", "{{"), start) else []
-    return any(literal(one) and "$" not in one and not NAMED.fullmatch(one) and not FILE.search(one) for one in said)
+    return text.startswith(("${", "{{"), start) and holds_a_text(text, start, end)
+
+
+def texts(text, start, end):
+    """A template's texts, each with what it is given to: a function's name; nothing, where a value stands, as at the expression's start and in an alternative; `[`,
+    an index; `{`, a map's key; or `==`, a comparison. And with the commas before it there, and whether an index is open around it. By one walk, a piece at a time."""
+    given, base, commas, picks, name, end_before = "", "", 0, False, "", -1
+    around: list[tuple[str, str, int, bool]] = []  # the same of each bracket still open
+    for m in PIECES.finditer(text, start + 3 if text.startswith("${{", start) else start + 2, end):
+        piece = m[0]
+        if m["text"]:
+            yield m, given, commas, picks
+        elif piece in ("(", "[", "{"):
+            around.append((given, base, commas, picks))
+            if piece == "{" or name and end_before == m.start():  # a map; or a name, or what a call gave back, glued to it
+                base = piece if piece != "(" else name
+            else:
+                base = "" if given in GIVEN_BACK else given
+            given, commas, picks = base, 0, picks or base == "["
+        elif piece in (")", "]", "}"):
+            given, base, commas, picks = around.pop() if around else (given, base, commas, picks)
+        elif piece == ",":
+            given, commas = base, commas + 1
+        elif piece.lower() in ALTERNATIVES or piece == "=" and given == "{":
+            given = ""
+        elif piece in ("==", "!="):
+            given = "=="
+        elif piece in ("or", "and"):
+            given = "or"  # Go's own function, or Jinja's sign
+        elif m["word"] and not given:
+            given = piece.lower().rpartition(".files.")[2]  # Helm's .Files.Get, or a name with no function's place: a variable's
+        name, end_before = piece.lower() if m["word"] or piece in (")", "]") else "", m.end()
+
+
+def holds_a_text(text, start, end, passed=False):
+    """Whether a template holds a text that counts as a value, its own variables apart. Where a name is asked for, a key's name and a path do not count; the third
+    argument of Terraform's lookup is its default. Where v1.0.0 lets the template pass, a text counts in a value's place alone, and what an example writes there does not."""
+    for m, given, commas, picks in texts(text, start, end):
+        said = m[0][1:-1]
+        if given in ("[", "==") or not literal(re.sub(r"\$\{[^{}\n]*\}", "", said)):
+            continue
+        if passed:
+            if (not given or given in GIVEN_BACK) and not picks and not NOT_A_VALUE.match(text, m.end()) and not PLACED.fullmatch(said):
+                return True
+        elif given not in NAME_ASKED or given == "lookup" and commas > 1 and text[start] == "$" or not (NAMED.fullmatch(said) or FILE.search(said)):
+            return True
+    return False
 
 
 class Line:
@@ -276,6 +331,8 @@ class PasswordAssignment:
                 at = span[1] if span else m.end()
             else:
                 span, at = self.unquoted(m, line, shell)
+            if not span and text.startswith(("{{", "${{"), m.end()) and (read := READ.match(text, m.end())) and holds_a_text(text, m.end(), read.end(), passed=True):
+                span, at = read.span(), read.end()  # a template that v1.0.0 lets pass, whole
             if span:
                 hits.append(Hit(span[0], span[1], self.type))
         return hits

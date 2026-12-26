@@ -1,0 +1,46 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 469,
+   "excerpt": "fixed: Helm's text that b64enc takes: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 470,
+   "excerpt": "fixed: Ansible's that password_hash takes: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 471,
+   "excerpt": "fixed: a default after a space: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 473,
+   "excerpt": "fixed: what a workflow's || gives: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 474,
+   "excerpt": "still open: given to printf: v1.0.0 passes, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 486,
+   "excerpt": "still open: Terraform's with no ${ }: v1.0.0 passes, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 492,
+   "excerpt": "the way out, a resource's name: with no exception exit 1, with the page's own exit 0"
+  }
+ ]
+}
