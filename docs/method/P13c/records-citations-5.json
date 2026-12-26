@@ -1,0 +1,46 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 617,
+   "excerpt": "fixed: after a _, in a file's name: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 621,
+   "excerpt": "fixed: a CNPJ after a _: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 627,
+   "excerpt": "fixed: after a terminal's colour: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 628,
+   "excerpt": "fixed: after %250A: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 631,
+   "excerpt": "still open: a CNPJ after a capital: v1.0.0 passes, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 637,
+   "excerpt": "still open: a phone after a letter: v1.0.0 passes, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 632,
+   "excerpt": "still open: a CNPJ after %250A: v1.0.0 passes, this commit passes"
+  }
+ ]
+}

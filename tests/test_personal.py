@@ -185,7 +185,7 @@ def test_equal_digits_pass(here, capsys):  # CF4
     assert one(capsys, f"the one {dotted('7' * 11)} here\n") == CLEAN
 
 
-@pytest.mark.parametrize("before, after", [("a", ""), ("_", ""), ("", "1"), ("", "a"), ("1.", "")])
+@pytest.mark.parametrize("before, after", [("", "1"), ("1.", "")])  # a letter or a _ beside it hides none since P13c (test_p13c_rules.py)
 def test_a_cpf_glued_passes(here, capsys, before, after):  # CF5
     v = dotted(eleven(rng("CF5"), True, False))
     assert one(capsys, f"the one {before}{v}{after} here\n") == CLEAN

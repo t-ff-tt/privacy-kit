@@ -1,6 +1,6 @@
 # P13c's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say; section 27 at the commit of the private term written another way, what the public lists' lines say. The clock at this bring, by bring.py's `date`: Sat Dec 26 13:50:26 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say; section 27 at the commit of the private term written another way, what the public lists' lines say; section 28 at the commit of the CPF and the CNPJ with their punctuation, glued, what the public lists' lines say. The clock at this bring, by bring.py's `date`: Sat Dec 26 13:50:44 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13c.out: the session's checks at P13c's start, with the two arguments of P13b's close
 
@@ -605,3 +605,38 @@ still open: cp850, in capitals with a Ã: v1.0.0 passes, this commit passes
 T: 40 forms and 0 ways out; not as said: 0
 exit 0
 Sat Dec 26 13:50:25 -03 2026
+
+## 28. list-lines-N-p13c.out: the same, of a CPF and a CNPJ with their punctuation, glued to a letter, to a _ or to an escape
+
+Sat Dec 26 13:50:44 -03 2026
+the control, a CPF: v1.0.0 stops, this commit stops
+the control, a CNPJ: v1.0.0 stops, this commit stops
+the control, a phone: v1.0.0 stops, this commit stops
+the control, bare digits: v1.0.0 stops, this commit stops
+fixed: a CPF after a letter: v1.0.0 passes, this commit stops
+fixed: after a _, in a file's name: v1.0.0 passes, this commit stops
+fixed: before a letter: v1.0.0 passes, this commit stops
+fixed: before a _: v1.0.0 passes, this commit stops
+fixed: a CNPJ after a small letter: v1.0.0 passes, this commit stops
+fixed: a CNPJ after a _: v1.0.0 passes, this commit stops
+fixed: a CNPJ before a letter: v1.0.0 passes, this commit stops
+fixed: a CNPJ before a _: v1.0.0 passes, this commit stops
+fixed: a CPF after a \b: v1.0.0 passes, this commit stops
+fixed: after a \U0000000a: v1.0.0 passes, this commit stops
+fixed: after PowerShell's `n: v1.0.0 passes, this commit stops
+fixed: after a terminal's colour: v1.0.0 passes, this commit stops
+fixed: after %250A: v1.0.0 passes, this commit stops
+fixed: a CNPJ after a \b: v1.0.0 passes, this commit stops
+fixed: a CNPJ after a terminal's colour: v1.0.0 passes, this commit stops
+still open: a CNPJ after a capital: v1.0.0 passes, this commit passes
+still open: a CNPJ after %250A: v1.0.0 passes, this commit passes
+still open: a CPF after an octal: v1.0.0 passes, this commit passes
+still open: a CPF after =20: v1.0.0 passes, this commit passes
+still open: bare digits after a letter: v1.0.0 passes, this commit passes
+still open: bare digits after a _: v1.0.0 passes, this commit passes
+still open: a phone after a letter: v1.0.0 passes, this commit passes
+still open: a phone after a _: v1.0.0 passes, this commit passes
+still open: bare digits after a terminal's colour: v1.0.0 passes, this commit passes
+N: 28 forms and 0 ways out; not as said: 0
+exit 0
+Sat Dec 26 13:50:44 -03 2026

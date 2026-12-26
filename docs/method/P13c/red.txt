@@ -147,3 +147,16 @@ FAILED tests/test_p13c_terms.py::test_no_piece_of_a_term_stays_on_the_screen[Ara
 FAILED tests/test_p13c_terms.py::test_no_piece_of_a_term_stays_on_the_screen[blue_heron-2.pdf] - AssertionError
 FAILED tests/test_p13c_terms.py::test_no_piece_of_a_term_stays_on_the_screen[x_Itapuama\\303\\247u_y.pdf] - AssertionError
 59 failed, 25 passed, 12 deselected
+
+## 4. a CPF and a CNPJ with their punctuation, glued to a letter or to a _ (N1), on the commit of the private term
+
+FAILED tests/test_p13c_rules.py::test_a_glued_number_in_a_file_s_name - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[cnpj, glued: to a _ after] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[cnpj, glued: to a _ before] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[cnpj, glued: to a letter after] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[cnpj, glued: to a letter before] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[cpf, glued: to a _ after] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[cpf, glued: to a _ before] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[cpf, glued: to a letter after] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[cpf, glued: to a letter before] - AssertionError
+9 failed, 6 passed, 151 deselected

@@ -1,5 +1,5 @@
-"""The password's shapes that no list named (the expectation of P13c; decisions 58, 64 and 183): a row a form, by P12's own marks and its own search, through every rule and the engine. A row that
-blocks names its excerpt, over which an exception's sha256 is taken, and nothing else may be found; a failure shows no value.
+"""The password's shapes that no list named, and the punctuated CPF and CNPJ glued to a letter (the expectation of P13c; decisions 56, 58, 64 and 183): a row a form, by P12's own marks and
+its own search, through every rule and the engine. A row that blocks names its excerpt, over which an exception's sha256 is taken, and nothing else may be found; a failure shows no value.
 """
 import string
 
@@ -58,6 +58,9 @@ BLOCKS = {
     "password, .netrc's": (".netrc", "machine h.test login app password <v>\n", "<v>"), "password, .netrc's in the next line": ("_netrc", "machine h.test\nlogin app\npassword\n  <v>\n", "<v>"),
     # URL: a default that ends in a key's word, in a URL whose user has a default too, as v1.0.0 (class 8 keeps a key's word alone)
     "url, a default that ends in a key's word": ("compose.yml", "url: postgres<u>${U:-app}:${P:-super<S>}<at>db/x", "${P:-super<S>}"),
+    # N
+    **{f"cpf, glued: {name}": (file, form, "<cpf>") for name, (file, form) in {"to a letter before": ("a.txt", "a<cpf> x"), "to a _ before": ("a.txt", "contrato_<cpf>"), "to a letter after": ("a.txt", "<cpf>a"), "to a _ after": ("a.txt", "<cpf>_final")}.items()},
+    **{f"cnpj, glued: {name}": (file, form, "<cnpj>") for name, (file, form) in {"to a letter before": ("a.txt", "cnpj<cnpj>"), "to a _ before": ("a.txt", "nota_<cnpj>"), "to a letter after": ("a.txt", "<cnpj>a"), "to a _ after": ("a.txt", "<cnpj>_a")}.items()},
 }
 PASSES = {
     # W: a template that v1.0.0 lets pass, with no text in a value's place
@@ -84,6 +87,8 @@ PASSES = {
     "npm, a variable": (".npmrc", "//r.test/:_authToken=${NPM_TOKEN}\nregistry=https<u>r.test/\n"), "npm, its other options": (".npmrc", "save-exact=true\nauth-type=legacy\n"), ".netrc, a variable": (".netrc", "machine h login u password $TOKEN\n"),
     ".netrc, no password": (".netrc", "machine h login u password\nmachine k login u\n"), ".netrc, a key's name": (".netrc", "machine h login u password yourpassword\n"), "PyPI, a variable": (".pypirc", "[pypi]\npassword = ${PYPI_TOKEN}\n"),
     "url, a default that is a key's word": ("compose.yml", "url: postgres<u>${U:-app}:${P:-<K>}<at>db/x"), "url, a default that stands twice": ("compose.yml", "url: postgres<u>${U:-<w>}:${P:-<w>}<at>db/x"),
+    # N: what may be another number's own
+    "a CPF after a digit": ("a.txt", "1<cpf>"), "a CPF before a digit": ("a.txt", "<cpf>1"), "a CPF after a decimal": ("a.txt", "1.<cpf>"), "a CNPJ after a capital": ("a.txt", "CNPJ<cnpj>"), "a CNPJ after a digit": ("a.txt", "1<cnpj>"), "a bare CPF after a _": ("a.txt", "x_<cpf11>"),
 }
 
 
@@ -104,13 +109,21 @@ def test_where_a_name_is_asked_for_a_password_counts_and_a_name_does_not(searche
 @pytest.mark.parametrize("case", BLOCKS)
 def test_these_forms_block(searched, case):  # noqa: F811
     file, form, excerpt = BLOCKS[case]
-    kinds = {"url": "url_credentials"}
+    kinds = {"url": "url_credentials", "cpf": "cpf", "cnpj": "cnpj_numeric"}
     assert searched(case, file, form, excerpt) == {(kinds.get(case.split(",")[0], "password_assignment"), True)}
 
 
 @pytest.mark.parametrize("case", PASSES)
 def test_these_forms_pass(searched, case):  # noqa: F811
     assert searched(case, *PASSES[case]) == set()
+
+
+def test_a_glued_number_in_a_file_s_name(tmp_path, monkeypatch, capsys):  # N: the bracket hides the number alone
+    monkeypatch.chdir(tmp_path)
+    name = filled("a path", "contrato_<cpf>.pdf")
+    (tmp_path / name).write_text("x\n")
+    assert cli.main(["--no-private-terms", "scan", name]) == 1
+    assert capsys.readouterr().out.splitlines()[0] == "contrato_[cpf].pdf: in the path: cpf"
 
 
 def test_each_function_of_a_template_has_its_place(searched):  # noqa: F811  # W3: whose text is the value itself, and which asks for a name
@@ -160,7 +173,7 @@ HOSTILE = {  # as P12's: what comes first, what repeats, how it ends
     "a template's texts": ("a.yaml", "<K>: {{ ", '"a b c d e" ', "}}"), "a template's functions": ("a.yaml", "<K>: {{ ", 'include "a_b_c_d_e" ', "}}"), "a template's brackets": ("a.yaml", "<K>: {{ ", '(x "a_b_c_d" ', "}}"),
     "templates in a line": ("a.yaml", "", '<K>: {{ x | default "a" }} ', ""), "a connection's fields, no neighbour": ("a.md", "", "password=<v>;", ""), "the same between quotes": ("a.md", "", '"password=<v>" ', ""),
     "the same with a neighbour each": ("a.md", "", '"host=a;password=<v>" ', ""), "a field and blanks": ("a.md", "", "pwd =        ", ""), "keys that take a string with one": ("a.cs", "", '<K>="host=a;password=<v>" ', ""),
-    ".netrc's words": (".netrc", "", "password ", ""), "npm's": (".npmrc", "", "_auth=abcdefgh ", ""), "Azure's key, short": ("a.md", "", "AccountKey=abc", ""),
+    "a CNPJ's periods": ("a.txt", "", "11.222.", ""), ".netrc's words": (".netrc", "", "password ", ""), "npm's": (".npmrc", "", "_auth=abcdefgh ", ""), "Azure's key, short": ("a.md", "", "AccountKey=abc", ""),
 }
 
 

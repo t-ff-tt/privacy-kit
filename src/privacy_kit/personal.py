@@ -18,9 +18,10 @@ DDDS = frozenset(str(n) for n in (*range(11, 20), 21, 22, 24, 27, 28, *range(31,
                                   *range(53, 56), *range(61, 70), 71, *range(73, 76), 77, 79, *range(81, 90), *range(91, 100)))
 WEIGHTS = (6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2)  # the CNPJ's second digit's; its first takes the last twelve
 LEFT, RIGHT = r"(?<!\w)(?<!\d\.)", r"(?!\w)(?!\.\d)"  # no letter, digit or _ beside it, nor a decimal point with a digit beyond
-FORMATTED_CPF = re.compile(LEFT + r"\d{3}\.\d{3}\.\d{3}-\d{2}" + RIGHT)
+ALONE = r"(?!\d)(?!\.\d)"  # after a CPF or a CNPJ with its punctuation: a letter or a _ beside it, as in a file's name, hides none, since its check digits are right
+FORMATTED_CPF = re.compile(r"\d(?<!\d.)(?<!\d\..)\d\d\.\d{3}\.\d{3}-\d{2}" + ALONE)  # from its first character, and not from its edge, which every place would ask for
 BARE_11 = re.compile(LEFT + r"\d{11}" + RIGHT)
-FORMATTED_CNPJ = re.compile(LEFT + r"[0-9A-Z]{2}\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-\d{2}" + RIGHT)
+FORMATTED_CNPJ = re.compile(r"[0-9A-Z](?<![0-9A-Z].)(?<!\d\..)[0-9A-Z]\.[0-9A-Z]{3}\.[0-9A-Z]{3}/[0-9A-Z]{4}-\d{2}" + ALONE)  # a capital before it may be the number's own
 BARE_14 = re.compile(LEFT + r"[0-9A-Z]{12}\d{2}" + RIGHT)
 PHONE = re.compile(LEFT + r"(?:\+55[ -]?(?:\((?P<a>\d\d)\) ?|(?P<b>\d\d)[ -]?)|\((?P<c>\d\d)\) ?|(?P<d>\d\d)[ -])"
                    r"(?P<number>(?:[6-9] ?\d{4}|[2-6]\d{3})[ -]?\d{4})" + RIGHT)
