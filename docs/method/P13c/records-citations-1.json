@@ -1,0 +1,142 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 27,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 43,
+   "excerpt": "its --version: 2.1.358 (Claude Code) (exit 0)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 61,
+   "excerpt": "git ls-remote origin: ok"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 69,
+   "excerpt": "the last run, by gh run view --json: 406d85faf4324262aeb6c759f3d621066732a177 completed success"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 111,
+   "excerpt": "the pushed commit 406d85faf432; the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 122,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 148,
+   "excerpt": "Past a limit, the step stops and comes to the owner."
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 157,
+   "excerpt": "the copy: v1.0.0 alone stops 722 lines, in 39 places; it alone stops 5967"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 176,
+   "excerpt": "all: 100000 texts, 226081 hits of before, texts that lose one: 0; hits added: 35071"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 190,
+   "excerpt": "all: 57200 lines, lost 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 216,
+   "excerpt": "493 forms"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 234,
+   "excerpt": "146 failed, 115 passed, the new tests over the code before the step"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 246,
+   "excerpt": "ansible: 19854 files read; searches that did not end: 0 before, 0 after"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 299,
+   "excerpt": "typed, 20 names of two common words: 63382 files;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 315,
+   "excerpt": "all: 66419 files, 15 with a phone more"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 343,
+   "excerpt": "timing: 12 measures; within their limits: 12"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 353,
+   "excerpt": "the history: 55.4 s of 60"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 387,
+   "excerpt": "made to attack the terms: the same, a line an escape, 500 terms: 2.48"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 417,
+   "excerpt": "kit: clean: 263 commits, 2332 files, 1 tag, 4 names; exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 425,
+   "excerpt": "151 mutants: 150 die at an assertion of their own case"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 437,
+   "excerpt": "keys-reads-off: LIVES"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 452,
+   "excerpt": "the sum 844"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 461,
+   "excerpt": "copy: 33 forms that stay out, stopped: none; 3 controls, silent: none"
+  }
+ ]
+}

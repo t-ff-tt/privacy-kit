@@ -1,0 +1,463 @@
+# P13c's outputs from the session notes: the numbers its records cite (decision 80)
+
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first. The clock at this bring, by bring.py's `date`: Sat Dec 26 13:18:55 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+
+## 1. session-checks-start-p13c.out: the session's checks at P13c's start, with the two arguments of P13b's close
+
+Sat Dec 26 11:42:16 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (985de17c61cee7849436ea2b9a3328812c8068dd)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (8ccb136fc5b5f464ceb0f5437d1b0220a7d447c8ae11875007758aaf7a85ec16)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+exit 0
+Sat Dec 26 11:42:18 -03 2026
+
+## 2. busy-start-p13c.out: no other session at work on this machine, at P13c's start
+
+Sat Dec 26 11:42:18 -03 2026
+not this session's: pytest 0, gitleaks 0, a Python at work 0, a long run under another session 0; other claude processes 2: free
+exit 0
+Sat Dec 26 11:42:18 -03 2026
+
+## 3. cc-version-start-p13c.out: the version of Claude Code that this session runs, by ps
+
+Sat Dec 26 11:42:18 -03 2026
+this session's process, the first ancestor of this script named claude, by ps: pid 77955, started Sat Dec 26 11:38:21 2026
+  its executable: ~/.vscode/extensions/anthropic.claude-code-2.1.358-darwin-arm64/resources/native-binary/claude
+  its --version: 2.1.358 (Claude Code) (exit 0)
+the last version recorded: 2.1.336; this session's: 2.1.358; CHANGED: the CHANGELOG entries between them, before any run
+the home folder's absolute path and the users' root folder in this output: 0
+exit 0
+Sat Dec 26 11:42:18 -03 2026
+
+## 4. p13c-start-credential.out: the credentials of gh and of Git, at P13c's start
+
+github.com
+  ✓ Logged in to github.com account <the account> (GH_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+
+  ✓ Logged in to github.com account <the account> (keyring)
+  - Active account: false
+  - Git operations protocol: https
+gh auth status exit 0
+api privacy-kit: ok
+git ls-remote origin: ok
+
+## 5. p13c-start-ci-last-run.out: the CI's last run, at P13c's start
+
+the last runs, by gh run list --json (no run id):
+  {"conclusion": "success", "createdAt": "2026-12-26T05:06:31Z", "displayTitle": "P13b: the new pinned kit, its times and its proof", "event": "push", "headBranch": "main", "headSha": "406d85faf4324262aeb6c759f3d621066732a177", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-25T21:01:23Z", "displayTitle": "P13a: the pinned kit again, its times and its proof", "event": "push", "headBranch": "main", "headSha": "6d9d432bc82b9a50c42a2f089859e826df23c0a5", "status": "completed"}
+  {"conclusion": "failure", "createdAt": "2026-12-25T18:55:03Z", "displayTitle": "P13a: the new pinned kit, its times and its proof", "event": "push", "headBranch": "main", "headSha": "30266c8653459170654b50f4824cc9fe29ea749e", "status": "completed"}
+the last run, by gh run view --json: 406d85faf4324262aeb6c759f3d621066732a177 completed success
+  tests (macos-latest, 3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (macos-latest, 3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (ubuntu-latest, 3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (ubuntu-latest, 3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+
+## 6. ls-remote-refs-start-p13c.out: the remote's refs, at P13c's start
+
+Sat Dec 26 11:42:19 -03 2026
+the ls-remote text: git ls-remote origin, exit 0
+  HEAD: 406d85faf432 (as expected)
+  refs/heads/main: 406d85faf432 (as expected)
+  refs/tags/v1.0.0: 20104ea70376 (as expected)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as expected)
+the pushed commit 406d85faf432; the remote's refs 4; expected 4; problems 0
+exit 0
+Sat Dec 26 11:42:19 -03 2026
+
+## 7. runs-vs-scanned-start-p13c.out: the runs listed against the scanned, at P13c's start
+
+Sat Dec 26 11:42:19 -03 2026
+gh auth status exit 0
+the scanned list: sha256 07b4cd1552fc...; runs 43, attempts 43
+the API now: runs 43, attempts 43; not completed 0
+listed and not scanned: 0; scanned and not listed: 0
+the runs counted against the scanned: the same
+exit 0
+Sat Dec 26 11:42:22 -03 2026
+
+## 8. copy-limits-p13c.out: the alarms' limits, as they were written before any measure of the step's code
+
+Sat Dec 26 13:11:39 -03 2026
+limits-p13c.md, sha256 cc8dce870a9ac371b028b7604b504499c1a5d132438c97cf98c45a36b6ecf8bf, the same that limits-p13c.out recorded before any measure: True
+
+# P13c: the alarms' limits, written before any measure of this step's code
+
+The unit is P12's: a file with an alarm of a rule that the code before this step (985de17) does not give; a file counts when the kit reads it. No run of this step's code over a lot came before this file (its date is its own output's, limits-p13c.out). What stood known: the owner's map, on other lots: the password, 4 files in 29,427, 1 in some 35 thousand, and 7 in 9,526 of CI, all of one project; the terms, 19 files in 36,893 with 100 names.
+
+| Lot | Files read | The password: files with a new alarm | of them, with no password nor key written there | CPF and CNPJ (question 6) |
+|---|---|---|---|---|
+| P12's five | 26,977 | 4 | 2 | 1 |
+| P12's typed code: its code, its translations, the rest | 14,841, 43,791 and 4,750 | 3, 3 and 2 | 2, 3 and 2 | 1 |
+| C#: EF Core v10.0.105 | 5,946 | 12 | 3 | 1 |
+| Helm: Bitnami's charts at 1cadd10 | 4,115 | 12 | 6 | 1 |
+| Ansible: the package 15.1.0 | 19,854 | 15 | 6 | 1 |
+| GitHub Actions: the CI files of 140 projects | 9,527 | 10 | 8 | 1 |
+
+No other rule may give an alarm more, but for a hit of the same place that a second reading joins: 0 files.
+
+**The private terms,** never measured before, with an invented list of 100 common names, 60 of them `word:`, over the ten lots: files with a hit that today's look does not give: 1 in each 1,000 files read, and, without the `_` and the `-` of question 5, 0.3 in each 1,000. None of today's hits lost.
+
+Past a limit, the step stops and comes to the owner.
+exit 0
+Sat Dec 26 13:11:39 -03 2026
+
+## 9. copy-grid-p13c.out: the passwords' grid: v1.0.0 beside the code before the step and beside the copy, and the class of each place that is left
+
+Sat Dec 26 13:11:39 -03 2026
+454 places, 38 kinds, 41314 lines
+the code before the step: v1.0.0 alone stops 1888 lines, in 134 places; it alone stops 3194
+the copy: v1.0.0 alone stops 722 lines, in 39 places; it alone stops 5967
+  class 13, the argument of a command that a key's value runs, with no key's name right before it (decision 165): 15 places, 387 lines
+  class a user's pair whose user holds a / (decision 183, its note): 1 places, 63 lines
+  class a command inside another command's argument (decision 183, its note): 2 places, 122 lines
+  class 14, a word, or words joined by _ or ., between the braces of a URL's field (decision 165): 3 places, 75 lines
+  class where a name is asked for, a key's name or a path (this step's expectation): 3 places, 39 lines
+  class a value with signs that a shell or a template reads as its own: $, ;, |, <, >, (, { } or a space with no quotes (P12's list, 1 to 3): 14 places, 32 lines
+  class 3, a message after :? (P12's list): 1 places, 4 lines
+  in these: 722 lines of 722
+exit 0
+Sat Dec 26 13:11:39 -03 2026
+
+## 10. copy-terms-p13c.out: the terms' proof on the copy: every hit of today's look is there after
+
+Sat Dec 26 13:11:39 -03 2026
+25000 drawn texts from seed 0: 57005 hits of before, texts that lose one: 0; hits added: 8691; raised: 0
+25000 drawn texts from seed 1000000: 55719 hits of before, texts that lose one: 0; hits added: 8677; raised: 0
+25000 drawn texts from seed 2000000: 56621 hits of before, texts that lose one: 0; hits added: 8887; raised: 0
+25000 drawn texts from seed 3000000: 56736 hits of before, texts that lose one: 0; hits added: 8816; raised: 0
+all: 100000 texts, 226081 hits of before, texts that lose one: 0; hits added: 35071
+exit 0
+Sat Dec 26 13:11:39 -03 2026
+
+## 11. copy-others-p13c.out: every other rule on the copy, beside v1.0.0
+
+Sat Dec 26 13:11:39 -03 2026
+e-mail: 13000 lines; found by v1.0.0 and not by the copy 0; by the copy alone 240
+phone: 10400 lines; found by v1.0.0 and not by the copy 0; by the copy alone 0
+cpf: 3900 lines; found by v1.0.0 and not by the copy 0; by the copy alone 1254
+cnpj: 5200 lines; found by v1.0.0 and not by the copy 0; by the copy alone 877
+token: 13000 lines; found by v1.0.0 and not by the copy 0; by the copy alone 0
+private key: 3900 lines; found by v1.0.0 and not by the copy 0; by the copy alone 0
+home folder: 7800 lines; found by v1.0.0 and not by the copy 0; by the copy alone 0
+all: 57200 lines, lost 0
+exit 0
+Sat Dec 26 13:11:39 -03 2026
+
+## 12. copy-cases-p13c.out: the cases of the expectation's table, on v1.0.0, on the code before the step and on the copy
+
+Sat Dec 26 13:11:39 -03 2026
+| Id | Axis | Case | Forms | v1.0.0 | before | after |
+|---|---|---|---|---|---|---|
+| W1 | A | a text of a template, in 21 places where v1.0.0 stops the whole by its own cut: a default, an alternative, a condition, a map's value, after a variable named as a function, after a call that closed; in each, 11 kinds of value, among them one that ends in a key's word, a word and a year, a file's end, a path and a `$` | 231 | stopped | 42 stopped, 189 clean | stopped |
+| W2 | E | the same values where a name is asked for: Helm's `index`, `include` and `.Files.Get`, Terraform's `lookup` of two arguments and a file's function, a map's key | 66 | stopped | 12 stopped, 54 clean | 30 stopped, 36 clean |
+| W3 | N | a text in a value's place of a template that v1.0.0 lets pass: a default after a space, a text that `b64enc` or `password_hash` takes, a workflow's alternative and its condition, Jinja's `else`, `coalesce`, `ternary`, a list's first | 19 | clean | clean | stopped |
+| W4 | A | a shell's or a properties file's default with braces of its own, `${X:-ab{cd}...}` | 2 | stopped | clean | stopped |
+| W6 | A | a default inside a command that a key takes | 1 | stopped | stopped | stopped |
+| W5 | H | a template with no text in a value's place: a message, a chart's own template or file, a name that is built, a text compared, a branch's name, the name of a secret in an index | 25 | 1 stopped, 24 clean | clean | clean |
+| S1 | N | a password in a connection string inside a text: SQL Server's, Oracle's, JDBC's, Postgres's own; in code, in JSON, in XML, in a log, in prose, in a message; the password first, spaces around its sign, a port | 15 | clean | clean | stopped |
+| S2 | N | Azure's `AccountKey` and `SharedAccessKey`, in a configuration file too | 3 | clean | clean | stopped |
+| S3 | N | `.npmrc`, its `_authToken`, `_password` and `_auth`; `.pypirc`; `.netrc`, the value in the next line too | 6 | clean | clean | stopped |
+| S4 | H | a connection's words with no password: SQL with parameters, a call's arguments, a log that hides it, a field, a variable, a placeholder, a shell's `PWD=`, a key's own name; no neighbour in the same string | 25 | clean | clean | clean |
+| S5 | H | the tools' files with a variable, with other options, with a key's name | 6 | clean | clean | clean |
+| U1 | A | a URL's default that ends in a key's word, after a user that has a default too: `${U:-app}:${P:-super<S>}@db` | 1 | stopped | clean | stopped |
+| U2 | H | the same with a key's word alone, or a word that stands twice there | 2 | stopped | clean | clean |
+| N1 | N | a CPF and a CNPJ with their punctuation, glued to a letter or to `_`, before and after, four ways each | 8 | clean | clean | stopped |
+| N2 | H | the same after or before a digit, after a decimal, a CNPJ after a capital, and a bare CPF after a `_` | 6 | clean | clean | clean |
+| T1 | N | a private term written another way: a letter by an escape, its bytes, a link, an entity, a saved e-mail, RTF, Git's own octal, a crooked byte, a cut letter, cp1252's and cp850's; its space, by 16 ways; its apostrophe, by 6 | 55 | clean | clean | stopped |
+| T2 | H | what stays silent beside them: the words glued, two signs, two items of a list, a longer word, a plain letter's number, a color in a link, LaTeX's accent | 22 | clean | clean | clean |
+493 forms
+exit 0
+Sat Dec 26 13:11:39 -03 2026
+
+## 13. copy-red-p13c.out: the new tests over the code before the step
+
+Sat Dec 26 13:11:39 -03 2026
+tests/test_p13c_rules.py::test_a_connection_s_neighbours_are_asked_once_a_string: 1 fallen
+tests/test_p13c_rules.py::test_a_glued_number_in_a_file_s_name: 1 fallen
+tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it: 21 fallen
+tests/test_p13c_rules.py::test_each_function_of_a_template_has_its_place: 1 fallen
+tests/test_p13c_rules.py::test_each_neighbour_says_that_a_string_is_a_connection: 1 fallen
+tests/test_p13c_rules.py::test_these_forms_block: 54 fallen
+tests/test_p13c_rules.py::test_where_a_name_is_asked_for_a_password_counts_and_a_name_does_not: 6 fallen
+tests/test_p13c_terms.py::test_a_term_that_is_nowhere_asks_for_no_expression: 1 fallen
+tests/test_p13c_terms.py::test_a_term_written_another_way_is_found: 55 fallen
+tests/test_p13c_terms.py::test_a_text_s_letters_are_put_whole_once_each: 1 fallen
+tests/test_p13c_terms.py::test_no_piece_of_a_term_stays_on_the_screen: 4 fallen
+146 failed, 115 passed, the new tests over the code before the step
+exit 0
+Sat Dec 26 13:11:39 -03 2026
+
+## 14. copy-alarms-p13c.out: the alarms of the rules in the ten public lots, the first measure's too
+
+Sat Dec 26 13:11:39 -03 2026
+the first measure, before the second look let an example's marks by; ansible, the password: password_assignment: files before 682; files after 726; files with a new alarm 46; files that did not alarm 44; new 48; gone 0
+  its 48 places; and then, on the frozen copy:
+actions: 9527 files read; searches that did not end: 0 before, 0 after
+  password_assignment: files before 743; files after 743; files with a new alarm 7; files that did not alarm 0; new 14; gone 0
+  every other rule, 6: no alarm more, none gone
+ansible: 19854 files read; searches that did not end: 0 before, 0 after
+  password_assignment: files before 682; files after 684; files with a new alarm 4; files that did not alarm 2; new 4; gone 0
+  every other rule, 7: no alarm more, none gone
+csharp: 5946 files read; searches that did not end: 0 before, 0 after
+  password_assignment: files before 9; files after 9; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  every other rule, 4: no alarm more, none gone
+helm: 4115 files read; searches that did not end: 0 before, 0 after
+  password_assignment: files before 72; files after 74; files with a new alarm 2; files that did not alarm 2; new 2; gone 0
+  every other rule, 4: no alarm more, none gone
+javascript: 4180 files read; searches that did not end: 0 before, 0 after
+  password_assignment: files before 40; files after 40; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  every other rule, 5: no alarm more, none gone
+packages: 964 files read; searches that did not end: 0 before, 0 after
+  every other rule, 3: no alarm more, none gone
+prose: 5355 files read; searches that did not end: 0 before, 0 after
+  password_assignment: files before 3; files after 3; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  every other rule, 5: no alarm more, none gone
+python: 2261 files read; searches that did not end: 0 before, 0 after
+  password_assignment: files before 6; files after 6; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  every other rule, 6: no alarm more, none gone
+ruby: 14217 files read; searches that did not end: 0 before, 0 after
+  password_assignment: files before 78; files after 78; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  every other rule, 4: no alarm more, none gone
+typed: 63382 files read; searches that did not end: 0 before, 0 after
+  code, password_assignment: files before 153; files after 153; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  the rest, password_assignment: files before 466; files after 466; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  translations, password_assignment: files before 14319; files after 14319; files with a new alarm 0; files that did not alarm 0; new 0; gone 0
+  every other rule, 7: no alarm more, none gone
+exit 0
+Sat Dec 26 13:11:39 -03 2026
+
+## 15. copy-term-lots-p13c.out: the private terms in the ten lots, two invented lists, with and without question 5's signs
+
+Sat Dec 26 13:11:39 -03 2026
+csharp, 100 names of people: 5946 files; with a hit of today's 9; today's hits lost 0, 0 with no signs; files with a new hit 0, 0.00 in 1,000; with neither _ nor - 0, 0.00 in 1,000
+csharp, 20 names of two common words: 5946 files; with a hit of today's 79; today's hits lost 0, 0 with no signs; files with a new hit 85, 14.30 in 1,000; with neither _ nor - 0, 0.00 in 1,000
+helm, 100 names of people: 4115 files; with a hit of today's 0; today's hits lost 0, 0 with no signs; files with a new hit 0, 0.00 in 1,000; with neither _ nor - 0, 0.00 in 1,000
+helm, 20 names of two common words: 4115 files; with a hit of today's 121; today's hits lost 0, 0 with no signs; files with a new hit 19, 4.62 in 1,000; with neither _ nor - 0, 0.00 in 1,000
+python, 100 names of people: 2261 files; with a hit of today's 11; today's hits lost 0, 0 with no signs; files with a new hit 2, 0.88 in 1,000; with neither _ nor - 2, 0.88 in 1,000
+python, 20 names of two common words: 2261 files; with a hit of today's 61; today's hits lost 0, 0 with no signs; files with a new hit 69, 30.52 in 1,000; with neither _ nor - 10, 4.42 in 1,000
+packages, 100 names of people: 964 files; with a hit of today's 12; today's hits lost 0, 0 with no signs; files with a new hit 0, 0.00 in 1,000; with neither _ nor - 0, 0.00 in 1,000
+packages, 20 names of two common words: 964 files; with a hit of today's 20; today's hits lost 0, 0 with no signs; files with a new hit 49, 50.83 in 1,000; with neither _ nor - 1, 1.04 in 1,000
+ansible, 100 names of people: 19854 files; with a hit of today's 76; today's hits lost 0, 0 with no signs; files with a new hit 0, 0.00 in 1,000; with neither _ nor - 0, 0.00 in 1,000
+ansible, 20 names of two common words: 19854 files; with a hit of today's 1440; today's hits lost 0, 0 with no signs; files with a new hit 194, 9.77 in 1,000; with neither _ nor - 10, 0.50 in 1,000
+ruby, 100 names of people: 14217 files; with a hit of today's 75; today's hits lost 0, 0 with no signs; files with a new hit 0, 0.00 in 1,000; with neither _ nor - 0, 0.00 in 1,000
+ruby, 20 names of two common words: 14217 files; with a hit of today's 186; today's hits lost 0, 0 with no signs; files with a new hit 305, 21.45 in 1,000; with neither _ nor - 14, 0.98 in 1,000
+actions, 100 names of people: 9527 files; with a hit of today's 21; today's hits lost 0, 0 with no signs; files with a new hit 0, 0.00 in 1,000; with neither _ nor - 0, 0.00 in 1,000
+actions, 20 names of two common words: 9527 files; with a hit of today's 226; today's hits lost 0, 0 with no signs; files with a new hit 392, 41.15 in 1,000; with neither _ nor - 4, 0.42 in 1,000
+javascript, 100 names of people: 4180 files; with a hit of today's 15; today's hits lost 0, 0 with no signs; files with a new hit 3, 0.72 in 1,000; with neither _ nor - 3, 0.72 in 1,000
+javascript, 20 names of two common words: 4180 files; with a hit of today's 122; today's hits lost 0, 0 with no signs; files with a new hit 234, 55.98 in 1,000; with neither _ nor - 2, 0.48 in 1,000
+prose, 100 names of people: 5355 files; with a hit of today's 51; today's hits lost 0, 0 with no signs; files with a new hit 0, 0.00 in 1,000; with neither _ nor - 0, 0.00 in 1,000
+prose, 20 names of two common words: 5355 files; with a hit of today's 165; today's hits lost 0, 0 with no signs; files with a new hit 180, 33.61 in 1,000; with neither _ nor - 15, 2.80 in 1,000
+typed, 100 names of people: 63382 files; with a hit of today's 487; today's hits lost 0, 0 with no signs; files with a new hit 10, 0.16 in 1,000; with neither _ nor - 10, 0.16 in 1,000
+typed, 20 names of two common words: 63382 files; with a hit of today's 93; today's hits lost 0, 0 with no signs; files with a new hit 290, 4.58 in 1,000; with neither _ nor - 0, 0.00 in 1,000
+exit 0
+Sat Dec 26 13:11:39 -03 2026
+
+## 16. phone-glued-p13c.out: question 7: the punctuated phone, with the glued CPF's edges, in nine lots
+
+Sat Dec 26 13:18:22 -03 2026
+csharp: 5946 files, 1 with a phone more
+helm: 4115 files, 0 with a phone more
+ansible: 19854 files, 12 with a phone more
+actions: 9527 files, 0 with a phone more
+python: 2261 files, 0 with a phone more
+packages: 964 files, 0 with a phone more
+javascript: 4180 files, 0 with a phone more
+ruby: 14217 files, 0 with a phone more
+prose: 5355 files, 2 with a phone more
+all: 66419 files, 15 with a phone more
+  csharp: "ES (N'9d999b99-9999-9999-9fef-99"
+  ansible: '9999-abcd-ef99-9999-9999abcdef99'
+  ansible: '9999-abcd-ef99-9999-9999abcdef99'
+  ansible: '9f9d-99ba-9e99-99999999cbbd:eve'
+  ansible: ': \'W/"be999a99-9999-9999-a999-f9'
+  prose: '9999 9999 9a99 9999 9999 9999 99'
+  prose: '99999999: 9e99 9999 9999 9999 99'
+exit 0
+Sat Dec 26 13:18:49 -03 2026
+
+## 17. timing-d1-2.out: the times on the copy, alone on the machine
+
+Sat Dec 26 12:45:07 -03 2026
+the kit: sha256 9ab052fb9e32b0475751be0e86257d8afdf0f0f8ed481b0700ad3382ed815b00 (src/privacy_kit/, the runner and the reader)
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path, meta_user_id), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.609 s, exit 0; limit 1 s: within
+a commit of 1000 files: 7.693 s, exit 0; limit 10 s: within
+the trap: 2.216 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 638; limit 1048576 bytes: within
+the slowest search: 0.281 s, in this process; limit 2 s: within
+a dense file: 0.708 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 40.818 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 51.000 s, exit 0; limit 60 s: within
+the installed hook: 0.601 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.715 s, exit 0; limit 1 s: within
+a push to a branch the remote has, 10 commits of 1000: 0.491 s, exit 0, 10 commits read; limit 3 s: within
+a push of a new branch, 10 commits of 1000: 0.444 s, exit 0, 10 commits read; limit 5 s: within
+timing: 12 measures; within their limits: 12
+exit 0
+Sat Dec 26 12:47:08 -03 2026
+
+## 18. image-times-d1-2.out: the images' times on the copy, alone on the machine
+
+Sat Dec 26 12:47:08 -03 2026
+d1: 638 own files, 1000 commits, a new image in each, 99 of them over 1 MiB
+a push of 10 commits to a branch the remote has: 0.388 s of 3, exit 1: within
+the same as a new branch: 0.423 s of 5, exit 1: within
+the history: 55.4 s of 60, exit 3, ['kit: review: 999 places']: within; with its making, 66 s
+exit 0
+Sat Dec 26 12:48:27 -03 2026
+
+## 19. copy-mib-p13c.out: a file of 1 MiB on the copy: usual texts and texts made to attack each new search
+
+Sat Dec 26 13:11:40 -03 2026
+1 MiB, every rule, the terms and both readings, on this machine; in seconds, of 2
+the longest word of each term all over it: JSON, its accents escaped, 25 terms: 1.22
+the longest word of each term all over it: JSON, its accents escaped, 100 terms: 1.32
+the longest word of each term all over it: JSON, its accents escaped, 500 terms: 1.85
+the longest word of each term all over it: JSON in UTF-8, 25 terms: 0.53
+the longest word of each term all over it: JSON in UTF-8, 100 terms: 0.56
+the longest word of each term all over it: JSON in UTF-8, 500 terms: 0.71
+the longest word of each term all over it: links, 25 terms: 1.18
+the longest word of each term all over it: links, 100 terms: 1.28
+the longest word of each term all over it: links, 500 terms: 1.84
+the longest word of each term all over it: HTML, 25 terms: 0.55
+the longest word of each term all over it: HTML, 100 terms: 0.60
+the longest word of each term all over it: HTML, 500 terms: 0.84
+the longest word of each term all over it: SQL, 25 terms: 1.03
+the longest word of each term all over it: SQL, 100 terms: 1.09
+the longest word of each term all over it: SQL, 500 terms: 1.40
+the longest word of each term all over it: a CSV in cp850, 25 terms: 0.64
+the longest word of each term all over it: a CSV in cp850, 100 terms: 0.70
+the longest word of each term all over it: a CSV in cp850, 500 terms: 1.01
+the longest word of each term all over it: a saved e-mail, 25 terms: 0.60
+the longest word of each term all over it: a saved e-mail, 100 terms: 0.66
+the longest word of each term all over it: a saved e-mail, 500 terms: 0.93
+made to attack the terms: JSON, its accents escaped, 100 terms: 1.27
+made to attack the terms: JSON, its accents escaped, 500 terms: 1.90
+made to attack the terms: bytes as cp850's and escapes, one line, 100 terms: 1.52
+made to attack the terms: bytes as cp850's and escapes, one line, 500 terms: 2.23
+made to attack the terms: the same, a line an escape, 100 terms: 1.50
+made to attack the terms: the same, a line an escape, 500 terms: 2.48
+made to attack the terms: bytes read one by one, 100 terms: 0.85
+made to attack the terms: bytes read one by one, 500 terms: 1.14
+made to attack the terms: curly quotes, 100 terms: 0.69
+made to attack the terms: curly quotes, 500 terms: 1.07
+made to attack the terms: entities, 100 terms: 0.43
+made to attack the terms: entities, 500 terms: 0.61
+made to attack the terms: bars and letters, 100 terms: 1.09
+made to attack the terms: bars and letters, 500 terms: 1.43
+made to attack the terms: bars alone, 100 terms: 0.49
+made to attack the terms: bars alone, 500 terms: 0.52
+made to attack the terms: = at a line's end, 100 terms: 0.53
+made to attack the terms: = at a line's end, 500 terms: 0.71
+made to attack the terms: = and hexadecimals, 100 terms: 0.71
+made to attack the terms: = and hexadecimals, 500 terms: 0.90
+made to attack the terms: links' escapes, 100 terms: 1.04
+made to attack the terms: links' escapes, 500 terms: 1.32
+made to attack the terms: Cyrillic, 100 terms: 0.57
+made to attack the terms: Cyrillic, 500 terms: 0.68
+made to attack the terms: Chinese, 100 terms: 0.54
+made to attack the terms: Chinese, 500 terms: 0.65
+made to attack the terms: Git's octal, 100 terms: 0.54
+made to attack the terms: Git's octal, 500 terms: 0.84
+made to attack the password's rule and the numbers': 24 texts, from 0.24 to 0.78
+exit 0
+Sat Dec 26 13:11:40 -03 2026
+
+## 20. copy-history-p13c.out: this repository's own history by the copy's code
+
+Sat Dec 26 13:11:40 -03 2026
+this repository's history and working tree by the copy's code: kit: clean: 263 commits, 2332 files, 1 tag, 4 names; exit 0
+exit 0
+Sat Dec 26 13:11:40 -03 2026
+
+## 21. copy-tests-p13c.out: the suite's quick part on the copy, and the step's mutants by a quick judge
+
+Sat Dec 26 13:11:40 -03 2026
+the suite's quick part on the copy: 2596 tests in 9 parts; passed 2596, fallen 0; exits [0]
+the step's mutants by a quick judge: 151 mutants: 150 die at an assertion of their own case; the others: terms-point-past-the-last: falls by ['ValueError']
+exit 0
+Sat Dec 26 13:11:40 -03 2026
+
+## 22. older-mutants-p13c.out: five older mutants, on the code before the step
+
+Sat Dec 26 13:18:22 -03 2026
+the 5 cases with no mutant: exit 0; 12 passed in 0.77s
+  password-env-read-off: LIVES
+  password-substitution-off: LIVES
+  password-actions-off: LIVES
+  template-read-off: LIVES
+  keys-reads-off: LIVES
+5 mutants: 0 die at an assertion of their own case
+exit 1
+Sat Dec 26 13:18:25 -03 2026
+
+## 23. copy-size-p13c.out: the copy's lines outside docs/, by item
+
+Sat Dec 26 13:11:40 -03 2026
+src/privacy_kit/personal.py: 16 (N 3, T 13)
+src/privacy_kit/rules.py: 102 (S 39, U 3, W 60)
+src/privacy_kit/terms.py: 132 (T 132)
+tests/test_p13c_rules.py: 186 (N 18, S 61, U 3, W 104)
+tests/test_p13c_terms.py: 133 (T 133)
+tests/test_personal.py: 1 (N 1)
+tools/mutants.json: 274 (N 18, S 57, T 117, U 7, W 74, None 1)
+by item: N 40, S 157, T 395, U 13, W 238, None 1; the sum 844
+exit 0
+Sat Dec 26 13:11:40 -03 2026
+
+## 24. stays-out-p13c.out: the forms that stay out, on the three versions
+
+Sat Dec 26 13:16:46 -03 2026
+v1.0.0: 33 forms that stay out, stopped: none; 3 controls, silent: ['a digit', 'in .npmrc']
+before: 33 forms that stay out, stopped: none; 3 controls, silent: ['a digit', 'in .npmrc']
+copy: 33 forms that stay out, stopped: none; 3 controls, silent: none
+exit 0
+Sat Dec 26 13:16:46 -03 2026
