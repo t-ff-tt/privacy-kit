@@ -94,3 +94,17 @@ FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[its exte
 FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[with blank lines before and after it] - AssertionError
 FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[with blank lines inside it] - AssertionError
 6 failed, 5 passed, 62 deselected
+
+## 5. what is printed of an exception and of a path, and a key given twice (B1 to B4, G1), on A's commit
+
+FAILED tests/test_p13b_said.py::test_a_bracket_leaves_no_letter_of_the_value_beside_it[a home folder's name, decomposed] - AssertionError
+FAILED tests/test_p13b_said.py::test_a_bracket_leaves_no_letter_of_the_value_beside_it[a term that ends in an accent, decomposed] - AssertionError
+FAILED tests/test_p13b_said.py::test_a_bracket_leaves_no_letter_of_the_value_beside_it[an address after an accented letter] - AssertionError
+FAILED tests/test_p13b_said.py::test_a_bracket_leaves_no_letter_of_the_value_beside_it[the same, decomposed] - AssertionError
+FAILED tests/test_p13b_said.py::test_a_field_whose_search_fails_is_never_printed - AssertionError
+FAILED tests/test_p13b_said.py::test_a_sign_that_the_terminal_lacks_comes_out_escaped - AssertionError
+FAILED tests/test_p13b_said.py::test_an_exception_s_fields_hide_what_a_finding_hides - AssertionError
+FAILED tests/test_p13b_said.py::test_an_exception_s_key_given_twice_is_refused[commit] - AssertionError
+FAILED tests/test_p13b_said.py::test_an_exception_s_key_given_twice_is_refused[repository] - AssertionError
+FAILED tests/test_p13b_said.py::test_an_exception_s_key_given_twice_is_refused[scan] - AssertionError
+10 failed, 1 passed

@@ -12,6 +12,7 @@ rules (`rules.py`) and the owner's private terms (`terms.py`); a run with no rul
 nor a traceback (PLAN.md, 3).
 """
 import argparse
+import io
 import os
 import re
 import sys
@@ -214,6 +215,8 @@ def plural(count, word):
 def main(argv=None, detectors=None):
     """The `kit` command. The tests pass detectors of their own, which never go into the kit."""
     sys.excepthook = privacy_kit.interrupted
+    if isinstance(sys.stdout, io.TextIOWrapper):  # a sign that the terminal's encoding lacks comes out escaped, and no finding is lost with it
+        sys.stdout.reconfigure(errors="backslashreplace")
     parser = argparse.ArgumentParser(prog="kit", description="Blocks secrets and personal data before they reach a repository.")
     parser.add_argument("--version", action="version", version=f"kit {privacy_kit.__version__}")
     listing = parser.add_mutually_exclusive_group()
@@ -545,14 +548,15 @@ def history(args, detectors):
             if identities.undated(head.get("tagger", "")) not in people:
                 lines.append(f"{where}: tagger: identity")
                 findings += 1
+        printed = [f"kit: exception: {hidden(searcher, e['path'], 'path')}: {hidden(searcher, e['type'], 'message')}: {e['sha256']}: "
+                   f"{hidden(searcher, e['reason'], 'message')}" for e in exceptions] if whole else []
     lines += said + [f"ref {shown.get(name, show(name))}: {NAMED.format(kind)}" for name, kind in unread]
     reviews += len(unread)
     if getattr(args, "read_list", None):
         with open(args.read_list, "w") as handle:
             handle.write("".join(f"{oid}\n" for oid in walked + list(tags)))
     if whole:
-        lines += [f"kit: exceptions: {len(exceptions)}"] + [
-            f"kit: exception: {show(e['path'])}: {show(e['type'])}: {e['sha256']}: {show(e['reason'])}" for e in exceptions]
+        lines += [f"kit: exceptions: {len(exceptions)}"] + printed
         order = identities.in_order(people_data)
         lines += [f"kit: identities: {len(order)}"] + [f"kit: identity: {show(line)}" for line in order]
     code = told(lines, findings, reviews, (len(walked), len(brought), len(tags), len(distinct)))
@@ -560,6 +564,13 @@ def history(args, detectors):
         sys.stdout.flush()
         print(note, file=sys.stderr)
     return code
+
+
+def hidden(searcher, text, place):
+    """A field of an exception as the list is printed: what the rules and the terms find in it hidden, as in a path (PLAN.md, 2.7); and one whose
+    search did not end, never shown."""
+    hits, why = searcher.search(text, place, text if place == "path" else "")
+    return "[not searched]" if why else show(redact_path(text, hits))
 
 
 def one_message(data, root, people, searcher, tag=False):

@@ -64,15 +64,26 @@ def content_findings(shown, text, hits):
     return [Finding("content", shown, key[0], tuple(sorted(types))) for key, types in sorted(grouped.items())]
 
 
+def whole(path, hit):
+    """Where a hit's value starts and ends in the path as shown, its own span kept for the exceptions: an address's letters outside ASCII, which
+    its rule leaves out, and the marks that combine with its last letter, with the rest of a home folder's name after them."""
+    start, end, marks = hit.start, hit.end, unicodedata.combining
+    while hit.type == "email" and start and (path[start - 1].isalnum() or marks(path[start - 1]) or path[start - 1] in "._%+-"):
+        start -= 1
+    while end < len(path) and (marks(path[end]) or hit.type == "home_path" and (path[end].isalnum() or path[end] in "_.@+-")):
+        end += 1
+    return start, end, hit.type
+
+
 def redact_path(path, hits):
     """The path with each hit replaced by [<types>], overlapping hits merged into one."""
     spans: list[Any] = []
-    for hit in sorted(hits, key=lambda hit: (hit.start, hit.end)):
-        if spans and hit.start < spans[-1][1]:
-            spans[-1][1] = max(spans[-1][1], hit.end)
-            spans[-1][2].add(hit.type)
+    for start, end, kind in sorted(whole(path, hit) for hit in hits):
+        if spans and start < spans[-1][1]:
+            spans[-1][1] = max(spans[-1][1], end)
+            spans[-1][2].add(kind)
         else:
-            spans.append([hit.start, hit.end, {hit.type}])
+            spans.append([start, end, {kind}])
     shown, at = "", 0
     for start, end, types in spans:
         shown += path[at:start] + "[" + ", ".join(sorted(types)) + "]"

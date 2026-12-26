@@ -14,6 +14,7 @@ from privacy_kit.terms import TYPE as TERM
 
 FILE = ".privacy-kit/exceptions.json"
 KEYS = {"path", "type", "sha256", "reason"}
+TWICE = object()  # an exception one of whose keys is given twice, of which JSON would keep the last in silence
 SHA256 = re.compile("[0-9a-f]{64}")
 
 
@@ -26,12 +27,14 @@ def load(data):
     if data is None:
         return []
     try:
-        items = json.loads(lists.text(data))
+        items = json.loads(lists.text(data), object_pairs_hook=lambda pairs: dict(pairs) if len(dict(pairs)) == len(pairs) else TWICE)
     except (ValueError, RecursionError):
         raise Malformed("not JSON") from None
     if not isinstance(items, list):
         raise Malformed("not a list")
     for number, item in enumerate(items, 1):
+        if item is TWICE:
+            raise Malformed(f"exception {number}: a key given twice")
         if not isinstance(item, dict):
             raise Malformed(f"exception {number} is not an object")
         if set(item) != KEYS:

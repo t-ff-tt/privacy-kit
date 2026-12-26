@@ -1,0 +1,16 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1113,
+   "excerpt": "an exception, its path given twice, the last one the file's: exit 0;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1111,
+   "excerpt": "a path that holds the same, decomposed:"
+  }
+ ]
+}
