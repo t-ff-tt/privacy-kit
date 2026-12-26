@@ -29,6 +29,11 @@ if not SIZE_LIMIT < SIZE_CEILING:
     raise ImportError("the size limit must stay below 16 MiB (PLAN.md, 2.3)")
 BINARY_WINDOW = 8000  # a NUL in the first 8000 bytes is binary, Git's own rule
 START_LIMIT = 10.0  # seconds for a child to start, apart from any search's time
+PDF = re.compile(rb"(?:\xef\xbb\xbf)?\s*%PDF-")  # at a file's start, whatever its name
+EXT = r"(?:ext-[0-9]-\w[^ \n]* sha256:[0-9a-f]{64}(?:\r?\n)+)*"  # an extension's line; Git LFS's own reader takes it before any of the three, and blank lines too
+POINTER = re.compile(EXT + r"version (?:https://(?:git-lfs|hawser)\.github\.com/spec/v1|http://git-media\.io/v/2)(?:\r?\n)+"  # its three addresses
+                     + EXT + r"oid sha256:[0-9a-f]{64}(?:\r?\n)+" + EXT + r"size [+-]?[0-9]+", re.A)
+POINTER_LIMIT = 1024  # bytes: a pointer has fewer, by its specification (git-lfs, docs/spec.md)
 ESCAPE = r"[^\n]*?(?:\\[fnrtuvx]|%[0-9A-Fa-f])[^\n]*"  # a line that holds one
 LINES = re.compile(rf"(?m)^{ESCAPE}(?:\n{ESCAPE})*")
 FOLDER = "".join(rf"(?<![\\/](?i:users)\\{{{bars}}}.)" for bars in (1, 2))  # after \Users\, the letter is a folder's first one
@@ -115,6 +120,14 @@ def decode(data):
         return data.decode("utf-8")
     except UnicodeDecodeError:
         return None if b"\0" in data else data.decode("latin-1")
+
+
+def unread(data, text):
+    """Why a file that has a text was not read whole by its search, or None: a PDF, whose own text may be compressed inside it; or a Git LFS
+    pointer, the whole file, which stands for one that is elsewhere (decision 170). A message is never asked."""
+    if PDF.match(data):
+        return "pdf"
+    return "pointer" if len(data) < POINTER_LIMIT and POINTER.fullmatch(text.strip()) else None
 
 
 class Engine:

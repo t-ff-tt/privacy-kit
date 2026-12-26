@@ -238,7 +238,7 @@ def form(hit, text):
 def files_of(manifest, folder):
     """Each file of the manifest's repositories, sorted: its path from the repository's root (the archive's top folder
     dropped), and its text, or None with the reason it goes to review unread, by the engine's own rules."""
-    from privacy_kit.engine import SIZE_LIMIT, decode
+    from privacy_kit.engine import SIZE_LIMIT, decode, unread
     for entry in json.loads(manifest.read_text()):
         target = folder / entry["repository"].replace("/", "__")
         for path in sorted(item for item in target.rglob("*") if item.is_file() and not item.is_symlink()):
@@ -247,11 +247,13 @@ def files_of(manifest, folder):
                 yield name, None, "size"
                 continue
             try:
-                text = decode(path.read_bytes())
+                data = path.read_bytes()
             except OSError:
                 yield name, None, "unreadable"
                 continue
-            yield name, text, "binary" if text is None else None
+            text = decode(data)
+            why = "binary" if text is None or unread(data, text) else None  # a PDF and a pointer, in review too (P13b)
+            yield name, None if why else text, why
 
 
 def searched(engine, name, text):

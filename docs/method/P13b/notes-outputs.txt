@@ -1,6 +1,6 @@
 # P13b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy; section 30 at the commit of the terms list taken for missing, what the new lines of the public list say of v1.0.0. The clock at this bring, by bring.py's `date`: Fri Dec 25 21:52:32 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy; section 30 at the commit of the terms list taken for missing, what the new lines of the public list say of v1.0.0; section 31 at the commit of a PDF and a Git LFS pointer, what the new lines of the public list say of v1.0.0. The clock at this bring, by bring.py's `date`: Fri Dec 25 21:54:26 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13b.out: P13b's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
 
@@ -1082,3 +1082,21 @@ Fri Dec 25 21:52:28 -03 2026
   kit install, the kit inside a repository with its Git folder apart: exit 0; installed: commit-msg | installed: pre-push | kit: 3 hooks installed; they run <top>/venv-a-repository-with-its-Git-folder-apart/bin/python
 exit 0
 Fri Dec 25 21:52:32 -03 2026
+
+## 31. list-lines-A-p13b.out: the same, of a PDF and a Git LFS pointer, of the texts that carry their content encoded, of another binary with no NUL byte, and of `kit scan` from a subfolder
+
+Fri Dec 25 21:54:23 -03 2026
+=== kit 1.0.0
+  the control, a CPF in clear: exit 1; a.txt:1: cpf | kit: blocked: 1 finding | kit: private terms: off: --no-private-terms
+  a PDF with no NUL byte, its text in ASCII85: exit 0; kit: clean: 1 file | kit: private terms: off: --no-private-terms
+  a Git LFS pointer: exit 0; kit: clean: 1 file | kit: private terms: off: --no-private-terms
+  a PDF whose mark comes after a line of text: exit 0; kit: clean: 1 file | kit: private terms: off: --no-private-terms
+  an .eml whose body is in base64: exit 0; kit: clean: 1 file | kit: private terms: off: --no-private-terms
+  an .eml in quoted-printable, the CPF broken by its soft line end: exit 0; kit: clean: 1 file | kit: private terms: off: --no-private-terms
+  an .rtf whose sign is written with an escape: exit 0; kit: clean: 1 file | kit: private terms: off: --no-private-terms
+  a PostScript whose stream is compressed and in ASCII85: exit 0; kit: clean: 1 file | kit: private terms: off: --no-private-terms
+  another binary with no NUL byte, its text compressed: exit 0; kit: clean: 1 file | kit: private terms: off: --no-private-terms
+  kit scan from the repository's top, whose configuration requires the list, which is missing: exit 3; ~/.config/privacy-kit/private-terms.txt: review: the private terms list is missing, and this repository requires it; write it, one term a line | kit: review: 1 file
+  kit scan from a subfolder, whose configuration requires the list, which is missing: exit 0; kit: clean: 1 file | kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt
+exit 0
+Fri Dec 25 21:54:25 -03 2026

@@ -61,3 +61,36 @@ FAILED tests/test_p13b_unread.py::test_a_home_of_no_account_holds_no_list - Asse
 FAILED tests/test_p13b_unread.py::test_a_nul_in_a_comment_of_the_list_is_no_term - AssertionError
 2 failed, 10 deselected
 2 failed, 45 deselected
+
+## 3. a PDF and a Git LFS pointer (A1 to A8, A5b), on D's commit
+
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[a sign before its size] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[another sign in its extension's name] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[its extension's line before the size] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[its extension's line first] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[the address of today] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[the first one] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[the one before it] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[with CRLF line ends] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[with an extension's line] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[with blank lines before and after it] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[with blank lines inside it] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_pdf_whose_text_is_encoded_goes_to_review[after a byte order mark] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_pdf_whose_text_is_encoded_goes_to_review[after blank lines] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_pdf_whose_text_is_encoded_goes_to_review[first] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_pdf_with_a_cpf_in_clear_is_blocked_and_in_review - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_whole_file_exception_lifts_the_review_of_its_own_bytes_alone[a PDF] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_whole_file_exception_lifts_the_review_of_its_own_bytes_alone[a pointer] - AssertionError
+FAILED tests/test_p13b_unread.py::test_the_corpus_counts_as_the_kit_does - AssertionError
+6 failed, 4 passed, 63 deselected
+13 failed, 5 passed, 55 deselected
+
+## 4. the amendment's A5b, on the step's copy as its expectation was approved
+
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[a sign before its size] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[another sign in its extension's name] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[its extension's line before the size] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[its extension's line first] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[with blank lines before and after it] - AssertionError
+FAILED tests/test_p13b_unread.py::test_a_git_lfs_pointer_goes_to_review[with blank lines inside it] - AssertionError
+6 failed, 5 passed, 62 deselected

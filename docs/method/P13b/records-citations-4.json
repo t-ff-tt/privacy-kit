@@ -1,0 +1,40 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1091,
+   "excerpt": "a PDF with no NUL byte, its text in ASCII85: exit 0;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1092,
+   "excerpt": "a Git LFS pointer: exit 0;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1093,
+   "excerpt": "a PDF whose mark comes after a line of text: exit 0;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1098,
+   "excerpt": "another binary with no NUL byte, its text compressed: exit 0;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1097,
+   "excerpt": "a PostScript whose stream is compressed and in ASCII85: exit 0;"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1100,
+   "excerpt": "kit scan from a subfolder, whose configuration requires the list, which is missing: exit 0;"
+  }
+ ]
+}

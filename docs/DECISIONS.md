@@ -1332,6 +1332,7 @@
 - The price: a `review` exception for each version of each file that Git LFS keeps, as an image kept outside it already asks.
 - What was discarded, and why: both straight to review, by the CPF above; the pointer as a line of the list alone, which narrows the promise.
 - When it is closed: when both stop with their cause at the commit, at the push and in the whole-repository mode.
+- **Note of 2026-12-25, no time typed (at P13b; decision 187):** both do, and in `kit scan` too (A1, A2, A5 and A5b). A pointer is what Git LFS's own reader takes for one, blank lines and an extension's line in any place included. Closed.
 
 171. **v1.1.0's README gives v1.0.0's blind number, by that version's name, and beside it the same cases run again, said to be no longer blind.** (2026-12-23, recorded after P11's close, no time typed; the owner; where: v1.1's block of questions; decisions 16, 131 and 163.)
 - The why: the reserve is public since v1.0.0, so it measures no later version blind; run again, it says whether a change broke something that another head wrote.
@@ -1352,6 +1353,7 @@
 - When it is closed, and what would reopen it: closed when the five are in the suite, in the timing or in the CI; a time past its limit comes to the owner.
 - **Note of 2026-12-24, no time typed (decision 181; the owner): (2) is amended:** a form leaves the README's top and its list at v1.1.0's tag, and not in the commit that fixes it, which moves its line to the list's last section (decision 155, its note).
 - **Note of 2026-12-25, no time typed (decision 185, the owner): (1) narrows.** A text that carries its content encoded, as an `.eml` in base64, an `.rtf` or a PostScript whose content is compressed, goes on coming out as clean, and [not-caught.md](not-caught.md) says the class.
+- **Note of 2026-12-25, no time typed (at P13b):** (1), as narrowed, has its tests: `tests/test_p13b_unread.py`, its two parts.
 
 174. **The seven findings of the second audit that waited for the rules all enter v1.1, each at the step that touches its place.** (2026-12-23, recorded after P11's close, no time typed; the owner; where: v1.1's block of questions; decisions 157, 163 and 169.)
 - At P12, in the generators' re-freeze: the marks that the planted tokens of AWS and OpenAI may lack, each read first at its vendor's page.

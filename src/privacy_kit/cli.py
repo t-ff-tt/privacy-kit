@@ -21,14 +21,16 @@ from typing import Callable
 
 import privacy_kit
 from privacy_kit import engine, gitindex, identities, install, lists, rules, terms
-from privacy_kit.engine import SIZE_LIMIT, Engine, decode
+from privacy_kit.engine import SIZE_LIMIT, Engine, decode, unread
 from privacy_kit.exceptions import FILE, Malformed, excepted, index, lifts_review, load
 from privacy_kit.findings import BLOCKED, CONFIG, REVIEW, Finding, Lines, content_findings, outcome, redact_path, show
 
 RULES = rules.RULES  # the kit's detectors: the secrets, from P4
 
 WAY = "to let it pass, add a whole-file exception to .privacy-kit/exceptions.json"
-CAUSES = {"size": "over 1 MiB", "binary": "binary", "time": "its search passed {:g} s", "failed": "its search failed", "unreadable": "unreadable", "conflict": "in conflict"}
+CAUSES = {"size": "over 1 MiB", "binary": "binary", "time": "its search passed {:g} s", "failed": "its search failed", "unreadable": "unreadable",
+          "conflict": "in conflict", "pdf": "a PDF, whose own text may be compressed, so that a search does not see it",
+          "pointer": "a Git LFS pointer, and not the file it stands for, which the kit did not read"}
 WAYS = {"unreadable": "make it readable, or leave it out", "conflict": "resolve it and stage it"}  # no exception lifts these
 CONFIGURATION = ".privacy-kit/config.toml"
 GIT_FAILED = "kit: a Git command failed: git {}; check the repository and Git, then run again"
@@ -161,20 +163,21 @@ def review_line(shown, why):
 
 
 def content_of(entry, searcher):
-    """The content's text and hits, or the cause of its review; a file in review is not searched."""
+    """The content's text, its hits and the cause of its review, or None: a file in review is not searched, but for one that was
+    searched and stands for more than its search saw (`unread`; decision 170), whose hits count too."""
     if entry.size is None:
-        return None, None, entry.why
+        return "", [], entry.why
     if entry.size > SIZE_LIMIT:
-        return None, None, "size"
+        return "", [], "size"
     try:
         data = entry.read()
     except OSError:
-        return None, None, "unreadable"
+        return "", [], "unreadable"
     text = decode(data)
     if text is None:
-        return None, None, "binary"
+        return "", [], "binary"
     hits, why = searcher.search(text, "content", entry.path)
-    return text, hits, why
+    return ("", [], why) if why else (text, hits, unread(data, text))
 
 
 def lifted(path, text, hits, named, own=False, people=None):
@@ -198,11 +201,9 @@ def check(entry, searcher, exceptions, named, people=None):
     found = [Finding("path", shown, None, tuple(sorted({hit.type for hit in hits})))] if hits else []
     if entry.content:
         text, hits, why = content_of(entry, searcher)
-        if why and why not in WAYS and lifts_review(exceptions, entry.path, entry.read):
-            text, hits, why = "", [], None  # a whole-file exception: the file passes unread
-        if why:
-            return [str(f) for f in found] + [review_line(shown, why)], len(found), 1
         found += content_findings(shown, text, lifted(entry.path, text, hits, named, identities.is_list(entry.path), people))
+        if why and (why in WAYS or not lifts_review(exceptions, entry.path, entry.read)):  # a whole-file exception lifts the review, and never a finding
+            return [str(f) for f in found] + [review_line(shown, why)], len(found), 1
     return [str(f) for f in found], len(found), 0
 
 

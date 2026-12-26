@@ -1,29 +1,154 @@
-"""What the kit could not read is never taken for what is not there (the expectation of P13b, D; decision 174): a list or a configuration of its own
-that the system, or the index, does not give, step by step of its path.
+"""What the kit could not read never comes out as clean (the expectation of P13b, A and D; decisions 170, 173 and 174): a file whose text it does
+not see, a PDF or a Git LFS pointer, in the four modes; and a list or a configuration of its own that the system, or the index, does not give, step
+by step of its path.
 
-Each case runs the kit in process, in a folder or a repository of its own, and checks the exit code and the lines. Every term is built at run time. A
-folder with no permission is read by root all the same, so each such case has a twin where the test itself raises the refusal, and none is skipped.
-No case reads the owner's list: each sets the home folder, or the account's, to one of its own.
+Each case runs the kit in process, in a folder or a repository of its own, and checks the exit code and the lines. Every value and every term is
+built at run time. A folder with no permission is read by root all the same, so each such case has a twin where the test itself raises the refusal,
+and none is skipped. No case reads the owner's list: each sets the home folder, or the account's, to one of its own.
 """
+import base64
 import builtins
 import errno
+import hashlib
 import io
+import json
 import os
 import pwd
+import random
 from types import SimpleNamespace
 
 import pytest
 
+from evaluation import planted
 import test_p11_proofs
 from privacy_kit import gitindex
-from repos import git, made
-from test_p11_proofs import NO_TERMS, OFF, push, run
+from repos import committed, git, made, write
+from test_p11_proofs import NO_TERMS, OFF, WAY, push, run
+from tools import corpus
 
 here = test_p11_proofs.here  # its fixture: an empty folder, the current one
+MODES = ("scan", "commit", "push", "repository")
+A_PDF = "a PDF, whose own text may be compressed, so that a search does not see it"
+A_POINTER = "a Git LFS pointer, and not the file it stands for, which the kit did not read"
 UNREADABLE = "~/.config/privacy-kit/private-terms.txt: review: the private terms list is unreadable; make it readable"
 REQUIRED = {".privacy-kit/config.toml": 'private_terms = "required"\n'}
 CONFLICT = "kit: {}: in conflict in the index, so there is no version of it to read; resolve it and stage it, then run again"
 TERM = "Cora\u00e7\u00e3o do Vale"  # invented
+
+
+def cpf(name):
+    d = planted.cpf(random.Random(f"P13b:{name}"))
+    return f"{d[:3]}.{d[3:6]}.{d[6:9]}-{d[9:]}"
+
+
+def pdf(name, start=b"", closed=True):
+    """A PDF with no NUL byte whose one text holds a CPF, encoded as a writer of PDFs may leave it, or in clear."""
+    text = f"BT (CPF {cpf(name)}) Tj ET".encode()
+    filtered = (b" /Filter /ASCII85Decode", base64.a85encode(text) + b"~>") if closed else (b"", text)
+    return start + b"%PDF-1.4\n1 0 obj\n<< /Length 9" + filtered[0] + b" >>\nstream\n" + filtered[1] + b"\nendstream\nendobj\n%%EOF\n"
+
+
+def pointer(address="https://git-lfs.github.com/spec/v1", ext="", after=""):
+    digest = hashlib.sha256(b"P13b:pointer").hexdigest()
+    return f"version {address}\n{ext}oid sha256:{digest}\nsize 12345\n{after}".encode()
+
+
+def excepting(name, data):
+    return [{"path": name, "type": "review", "sha256": hashlib.sha256(data).hexdigest(), "reason": "read by a person"}]
+
+
+def four(here, capsys, monkeypatch, name, data, exceptions=None):
+    """The four modes over one new file: each one's exit, and its lines on that file, the commit's id taken off."""
+    first = made(here, {".privacy-kit/exceptions.json": json.dumps(exceptions)} if exceptions else None)
+    write(here, {name: data})
+    answers = [run(capsys, NO_TERMS, "scan", name), run(capsys, NO_TERMS, "commit")]
+    tip = committed(here, {name: data})
+    answers += [push(capsys, monkeypatch, tip, first), run(capsys, NO_TERMS, "repository")]
+    return {mode: (code, [line.removeprefix(f"{tip[:12]} ") for line in out if name in line and "kit: exception" not in line]) for mode, (code, out, _) in zip(MODES, answers)}
+
+
+def the_four(code, *lines):
+    return dict.fromkeys(MODES, (code, list(lines)))
+
+
+# A. A PDF and a Git LFS pointer
+
+
+@pytest.mark.parametrize("start", [b"", b"\xef\xbb\xbf", b"\r\n\n \t"], ids=["first", "after a byte order mark", "after blank lines"])
+def test_a_pdf_whose_text_is_encoded_goes_to_review(here, capsys, monkeypatch, start):  # A1
+    assert four(here, capsys, monkeypatch, "report.dat", pdf("A1", start)) == the_four(3, f"report.dat: review: {A_PDF}; {WAY}")
+
+
+def test_a_pdf_with_a_cpf_in_clear_is_blocked_and_in_review(here, capsys, monkeypatch):  # A2
+    assert four(here, capsys, monkeypatch, "report.dat", pdf("A2", closed=False)) == the_four(1, "report.dat:5: cpf", f"report.dat: review: {A_PDF}; {WAY}")
+
+
+def test_a_pdf_s_exception_never_lifts_what_was_found(here, capsys, monkeypatch):  # A3
+    data = pdf("A3", closed=False)
+    assert four(here, capsys, monkeypatch, "report.dat", data, excepting("report.dat", data)) == the_four(1, "report.dat:5: cpf")
+
+
+def test_a_pdf_with_a_nul_is_binary(here, capsys, monkeypatch):  # A4
+    assert four(here, capsys, monkeypatch, "report.pdf", pdf("A4", closed=False) + b"\0") == the_four(3, f"report.pdf: review: binary; {WAY}")
+
+
+EXT = f"ext-0-foo sha256:{'0a' * 32}\n"
+POINTERS = {"the address of today": pointer(), "the one before it": pointer("https://hawser.github.com/spec/v1"), "the first one": pointer("http://git-media.io/v/2"),
+            "with an extension's line": pointer(ext=EXT), "with CRLF line ends": pointer().replace(b"\n", b"\r\n"),
+            # what Git LFS's own reader takes too (its lfs/pointer.go), whatever its specification asks (A5b)
+            "with blank lines before and after it": b"\n\r\n" + pointer(after="\u00a0\n\n"), "with blank lines inside it": pointer().replace(b"\n", b"\n\r\n\n"), "its extension's line first": EXT.encode() + pointer(),
+            "its extension's line before the size": pointer().replace(b"size", EXT.encode() + b"size"), "another sign in its extension's name": pointer(ext=EXT.replace("foo", "a/b")), "a sign before its size": pointer().replace(b"size ", b"size +")}
+
+
+@pytest.mark.parametrize("form", POINTERS)
+def test_a_git_lfs_pointer_goes_to_review(here, capsys, monkeypatch, form):  # A5, A5b
+    assert four(here, capsys, monkeypatch, "model.bin", POINTERS[form]) == the_four(3, f"model.bin: review: {A_POINTER}; {WAY}")
+
+
+def texts():
+    """Files that only speak of one: each with the line that it blocks by, or none."""
+    more = "".join(f"ext-{n}-{'abcdefgh'[n]}{'x' * 60} sha256:{'0b' * 32}\n" for n in range(8))
+    return {"the first line quoted in the middle": (b"see:\n" + pointer(), None), "the first line and no more": (b"version https://git-lfs.github.com/spec/v1\nand so on\n", None),
+            "past 1,023 bytes": (pointer(ext=more), None), "one line more, with a token": (pointer(after=f"key {planted.token(random.Random('P13b:A6'), 'ghp_').reveal()}\n"), "a.txt:4: token"),
+            "a PDF's mark past the start": (b"a PDF starts by %PDF-1.4\n", None)}
+
+
+@pytest.mark.parametrize("form", ["the first line quoted in the middle", "the first line and no more", "past 1,023 bytes", "one line more, with a token", "a PDF's mark past the start"])
+def test_a_text_that_speaks_of_one_is_a_text(here, capsys, monkeypatch, form):  # A6
+    data, line = texts()[form]
+    assert (len(data) > 1023 or "1,023" not in form, four(here, capsys, monkeypatch, "a.txt", data)) == (True, the_four(1, line) if line else the_four(0))
+
+
+def test_a_message_that_starts_as_a_pdf_is_a_message(here, capsys):  # A6
+    made(here)
+    (here / "msg.txt").write_text("%PDF-1.4 is what a PDF starts by\n")
+    assert run(capsys, NO_TERMS, "hook", "commit-msg", "--", "msg.txt") == (0, ["kit: clean: the message"], [])
+
+
+@pytest.mark.parametrize("built", [lambda: pdf("A7"), pointer], ids=["a PDF", "a pointer"])
+def test_a_whole_file_exception_lifts_the_review_of_its_own_bytes_alone(here, capsys, monkeypatch, tmp_path, built):  # A7
+    data = built()
+    changed = data.replace(b"5\n", b"6\n", 1) if data.startswith(b"version") else data.replace(b"1.4", b"1.5", 1)
+    lifted = four(here, capsys, monkeypatch, "f.dat", data, excepting("f.dat", data))
+    other = tmp_path / "other"
+    other.mkdir()
+    monkeypatch.chdir(other)
+    again = four(other, capsys, monkeypatch, "f.dat", changed, excepting("f.dat", data))
+    assert (lifted, {mode: (code, len(lines)) for mode, (code, lines) in again.items()}) == (the_four(0), dict.fromkeys(MODES, (3, 1)))
+
+
+def counted(folder):
+    """Why each file of a corpus goes to review, in their order, or None for one that is read."""
+    return 0, [why for _, _, why in corpus.files_of(folder / "manifest.json", folder)], []
+
+
+def test_the_corpus_counts_as_the_kit_does(tmp_path):  # A8: what the measure of the public corpus takes for read
+    folder = tmp_path / "o__r/top"
+    folder.mkdir(parents=True)
+    for name, data in {"a.pdf": b"%PDF-1.4\nno NUL here\n", "b.txt": b"one\n", "c.bin": b"\0"}.items():
+        (folder / name).write_bytes(data)
+    (tmp_path / "manifest.json").write_text(json.dumps([{"repository": "o/r"}]))
+    assert counted(tmp_path) == (0, ["binary", None, "binary"], [])
 
 
 # D. What could not be read is never "not there": the terms list, step by step of its path
