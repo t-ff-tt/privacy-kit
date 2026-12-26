@@ -1,6 +1,6 @@
 # P13b's report: what the kit does not read, prints and says
 
-*Written against [its expectation](../expectations/P13b.md) and its amendment, number by number. No time typed (decision 110). P13b, the fifth step of v1.1: its size is counted from `fba7283`. Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named. Its readers, its pinned kit, its acceptance and its push come after, each in a section of its own.*
+*Written against [its expectation](../expectations/P13b.md) and its amendment, number by number. No time typed (decision 110). P13b, the fifth step of v1.1: its size is counted from `fba7283`. Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named. Its readers, its two mends, its pinned kit, its acceptance and its push come after, each in a section of its own.*
 
 ## The result
 
@@ -60,11 +60,17 @@ A blind reviewer, on Claude Fable 5.2, and a checker, on Claude Opus 5.6, at the
 
 - **A typed path is searched and shown as it was typed,** and an exception alone compares its plain form. Of 648 typed forms of a URL with a password, the code of before printed the value in 360 and answered otherwise than v1.0.0 in 648; the mended code, in none (53).
 - **With a `HOME` that names no folder,** and no list in the account's own home, the list is looked for where v1.0.0 looks: what v1.0.0 stops, by an empty `HOME` or by a relative one, stops (53).
-- 8 lines of `src/`, one of them a docstring's. The red is 140 failures in 10 sections now. 101 mutants are new in the step, 43 moved and 2 out, all 144 at an assertion of their own case, by the acceptance's instrument on the mended code (54). This repository's history by that code is clean: 260 commits and 2,305 files (55). The step is 1,593 lines of 2,580 (56).
+- 8 lines of `src/`, two of them docstrings': `relative`'s, in `cli.py`, and `absent`'s, in `lists.py`. The red is 140 failures in 10 sections now. 101 mutants are new in the step, 43 moved and 2 out, all 144 at an assertion of their own case, by the acceptance's instrument on the mended code (54). This repository's history by that code is clean: 260 commits and 2,305 files (55). The step is 1,593 lines of 2,580 (56).
 
 ## The new pinned kit
 
 By decision 48, once the mends were in, the suite whole on the triage's commit and on theirs (2,646 and 2,652 tests, 62 and 63), none of them passing with the kit's functions returning None (64), and each new case fallen first (65): the wheel of `5e58981`, the pin before, kept (57); `985de17` pinned (58); the times through the pinned Python, 12 of 12 within their limits: the push of ten commits 0.55 s and 0.51 s, of 3 and 5, the co-author's history 53.3 s of 60 and a whole `git commit` 0.74 s of 1 (59); the proof through its own hooks, in a throwaway clone (60); and the session's checks with the two arguments of the next one, that commit and the freeze's sha256 (61).
+
+## Its acceptance, its push and its CI
+
+- **The acceptance, once, on `406d85f`:** the dry run (70); the suite, 2,652 of 2,652, on this machine's Git, 2.54.0, and Python 3.13 (71), and again whole in the CI's steps, in a clone, on the CI's Git, 2.56.1, and its newest Python, 3.15.3 (72; decision 184); the 14 tests with no red, by 23 mutants (73), and the step's 144, in one run (74), each at an assertion of its own case; the None-check, 2,652 judged and 0 passing (75); the planted and the clean sets (76); 435 random worlds, 329 of whole clones and 106 of partial ones, none against what is asked of them (77 and 78); the check of deleted tests, its 17 lines the expectation's own (79); the size, 1,593 lines, inside the estimate and under the ceiling (80); and the images' times, 57.1 s of 60 for the history and 0.43 s and 0.47 s for the two pushes (81).
+- **One of its checks fell by its own script, and ran again:** the checks before publishing counted as a finding the line that the new pinned kit prints before a long reading (C11; 67). The script was taught that line, whole, said no to a token that nobody had planted (68), and, on the same commit, found each zero beside its planted one, but for the one line of a test that decision 152's note accepts (69).
+- **Pushed** (`6d9d432..406d85f`) with the owner's ok, by `push_close.sh` of decision 97's sha256, through the kit's own pre-push alone: 13 commits and 177 files, clean (82). The CI green, four systems of four (83), each on Git 2.56.1, its suite 2,652 passed (84). The remote's 4 refs as expected, the tag unmoved (85); the 43 runs' logs scanned, clean but for the classes decision 148 accepts (86), and the runs listed the same as the scanned (87); and secret scanning's alerts, counted by the owner right before the push: 0 open and 0 closed.
 
 ## For the release's note
 

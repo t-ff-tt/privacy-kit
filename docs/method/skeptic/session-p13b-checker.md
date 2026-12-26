@@ -2,7 +2,7 @@
 
 *Written by the orchestrator, no time typed (decision 110). The checker's brief is [briefs/session-p13b-checker.md](../briefs/session-p13b-checker.md), and its launch, with its cost, its ceiling and its stop, [P13b/checker-launch.txt](../P13b/checker-launch.txt); its return, taken from its transcript by a script, word for word but for one phrase of its leak read, written "a subject of the owner's private life", as decision 151 does: [session-p13b-checker.json](session-p13b-checker.json). Each excerpt it quotes was found once in its file, and each citation on its line, by a script. The blind reviewer read the code at the same time, and the triage of the two is one: the reviewer's table is in [P13b/review.md](../P13b/review.md). Each finding was proved again here before anything changed ([P13b/notes-outputs.txt](../P13b/notes-outputs.txt), 45 to 52).*
 
-**19 findings, 0 high, 9 medium, 10 low, 17 of them blocking by its brief; and 9 doubts. No leak. Every finding held.** All are of text, of a test or of a mutant, and are mended in the commit of this record, but for one docstring, which goes with the code's.
+**19 findings, 0 high, 8 medium, 11 low, 17 of them blocking by its brief; and 9 doubts. No leak. Every finding held.** All are of text, of a test or of a mutant, and are mended in the commit of this record, but for one docstring, which goes with the code's.
 
 | # | Severity | What it found | Proved here | Done |
 |---|---|---|---|---|

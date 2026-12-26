@@ -1,0 +1,58 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 2255,
+   "excerpt": "passed 2652 of the 2652 collected; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 2490,
+   "excerpt": "144 mutants, 144 at an assertion of its own case, 0 not"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 2498,
+   "excerpt": "tests run: 2652; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 2226,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 2777,
+   "excerpt": "1,593 the whole diff, from fba7283"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 2787,
+   "excerpt": "the history: 57.1 s of 60"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 2796,
+   "excerpt": "6d9d432..406d85f  main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 2876,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 2865,
+   "excerpt": "the scan: clean but for the classes decision 148 accepts"
+  }
+ ]
+}
