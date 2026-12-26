@@ -1,6 +1,6 @@
 # P13c's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say. The clock at this bring, by bring.py's `date`: Sat Dec 26 13:43:46 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say. The clock at this bring, by bring.py's `date`: Sat Dec 26 13:48:31 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13c.out: the session's checks at P13c's start, with the two arguments of P13b's close
 
@@ -494,3 +494,67 @@ the way out, a program's, in a workflow: with no exception exit 1, with the page
 W: 24 forms and 2 ways out; not as said: 0
 exit 0
 Sat Dec 26 13:43:46 -03 2026
+
+## 26. list-lines-S-p13c.out: the same, of a connection string's password, Azure's keys, the tools' own files, a systemd unit and a URL's default
+
+Sat Dec 26 13:48:30 -03 2026
+the control, a literal between quotes: v1.0.0 stops, this commit stops
+fixed: SQL Server's in C#: v1.0.0 passes, this commit stops
+fixed: in appsettings.json: v1.0.0 passes, this commit stops
+fixed: in web.config, Pwd: v1.0.0 passes, this commit stops
+fixed: JDBC's in Java: v1.0.0 passes, this commit stops
+fixed: JDBC's in XML: v1.0.0 passes, this commit stops
+fixed: Postgres's own in Python: v1.0.0 passes, this commit stops
+fixed: in Go: v1.0.0 passes, this commit stops
+fixed: in JSON: v1.0.0 passes, this commit stops
+fixed: in a README: v1.0.0 passes, this commit stops
+fixed: in a message: v1.0.0 passes, this commit stops
+fixed: Azure's storage key: v1.0.0 passes, this commit stops
+fixed: the same in a .yml: v1.0.0 passes, this commit stops
+fixed: Azure's shared access key: v1.0.0 passes, this commit stops
+fixed: npm's token: v1.0.0 passes, this commit stops
+fixed: npm's password: v1.0.0 passes, this commit stops
+fixed: npm's user and password: v1.0.0 passes, this commit stops
+fixed: PyPI's: v1.0.0 passes, this commit stops
+fixed: .netrc's: v1.0.0 passes, this commit stops
+fixed: .netrc's in the next line: v1.0.0 passes, this commit stops
+as before: a connection string in a .yml: v1.0.0 stops, this commit stops
+as before: in a .properties: v1.0.0 stops, this commit stops
+as before: a URL's default that ends in a key's word: v1.0.0 stops, this commit stops
+still open: letters alone: v1.0.0 passes, this commit passes
+still open: letters with _, - and .: v1.0.0 passes, this commit passes
+still open: a first $: v1.0.0 passes, this commit passes
+still open: a first %: v1.0.0 passes, this commit passes
+still open: a first *: v1.0.0 passes, this commit passes
+still open: a first #: v1.0.0 passes, this commit passes
+still open: a first {: v1.0.0 passes, this commit passes
+still open: a first [: v1.0.0 passes, this commit passes
+still open: a first /: v1.0.0 passes, this commit passes
+still open: a first ~: v1.0.0 passes, this commit passes
+still open: a first :: v1.0.0 passes, this commit passes
+still open: a first @: v1.0.0 passes, this commit passes
+still open: a first ?: v1.0.0 passes, this commit passes
+still open: a first (: v1.0.0 passes, this commit passes
+still open: a key's name: v1.0.0 passes, this commit passes
+still open: a space early: v1.0.0 passes, this commit passes
+still open: an & early: v1.0.0 passes, this commit passes
+still open: a < early: v1.0.0 passes, this commit passes
+still open: a > early: v1.0.0 passes, this commit passes
+still open: Redis's, with no other field: v1.0.0 passes, this commit passes
+still open: a comma of its own, before its neighbour: v1.0.0 passes, this commit passes
+still open: a field in another line: v1.0.0 passes, this commit passes
+still open: accountKey in JSON: v1.0.0 passes, this commit passes
+still open: a .j2: v1.0.0 passes, this commit passes
+still open: a .tpl: v1.0.0 passes, this commit passes
+still open: a copy with another name: v1.0.0 passes, this commit passes
+still open: .pgpass: v1.0.0 passes, this commit passes
+still open: .my.cnf: v1.0.0 passes, this commit passes
+still open: AWS's credentials: v1.0.0 passes, this commit passes
+still open: .s3cfg: v1.0.0 passes, this commit passes
+still open: a systemd unit: v1.0.0 passes, this commit passes
+still open: the same between quotes: v1.0.0 passes, this commit passes
+still open: a README's, in no connection string: v1.0.0 passes, this commit passes
+passes on purpose, a URL's default that is a key's word alone: v1.0.0 stops, this commit passes
+S: 57 forms and 0 ways out; not as said: 0
+exit 0
+Sat Dec 26 13:48:31 -03 2026

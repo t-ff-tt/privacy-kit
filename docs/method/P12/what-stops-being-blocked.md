@@ -53,3 +53,5 @@ Not a loss, but the release's note has to say it: P12's report lists the three u
 *A fourth, accepted by the owner before the password's commit (decision 165, its note):* a line whose `if` asks for a key and whose body gives another key a command with a third key's own literal in it, `if <K>: <K> = "$(PG<K>="<words>" ...)"`. It goes on blocked, by another excerpt; this step's own grammar found it, 102 of its 806,400 texts ([P12's outputs](notes-outputs.txt), 37).
 
 *Class 15 is closed whole at P13c (decision 183, its note; decision 189):* a default that ends in a key's word, that reads as a file's name or that holds a `$`, which P12's code let by, goes on blocked too; and so does any other text of a template that v1.0.0 stopped, but a key's name or a path where one is asked for, as by a chart's `index` or by Terraform's `lookup` of two arguments.
+
+*Class 8 is read to its letter at P13c (decision 189, by the owner's answer):* the key's name that lets a default by is a key's word alone, as `password`; a default that only ends in one, as `super` and `secret` in one word, which P12's code let by, goes on blocked.

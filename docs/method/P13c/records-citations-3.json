@@ -1,0 +1,76 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 502,
+   "excerpt": "fixed: SQL Server's in C#: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 506,
+   "excerpt": "fixed: JDBC's in XML: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 507,
+   "excerpt": "fixed: Postgres's own in Python: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 512,
+   "excerpt": "fixed: Azure's storage key: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 515,
+   "excerpt": "fixed: npm's token: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 519,
+   "excerpt": "fixed: .netrc's: v1.0.0 passes, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 524,
+   "excerpt": "still open: letters alone: v1.0.0 passes, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 543,
+   "excerpt": "still open: Redis's, with no other field: v1.0.0 passes, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 550,
+   "excerpt": "still open: .pgpass: v1.0.0 passes, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 554,
+   "excerpt": "still open: a systemd unit: v1.0.0 passes, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 547,
+   "excerpt": "still open: a .j2: v1.0.0 passes, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 523,
+   "excerpt": "as before: a URL's default that ends in a key's word: v1.0.0 stops, this commit stops"
+  }
+ ]
+}

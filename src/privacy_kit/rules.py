@@ -5,6 +5,7 @@ hits; a hit's span is the secret's own characters, over which an exception's sha
 Every pattern here is written without the strings it looks for, so that the kit's own files pass its
 rules; each left edge keeps a search linear, a run of letters searched once, not once per letter.
 """
+import bisect
 import collections
 import functools
 import re
@@ -56,6 +57,7 @@ PASSES = re.compile(r"\$(?:[A-Za-z_]\w*|\{[^}\n]*\}|\{\{[^}\n]*\}\})|\$\([^)\n]*
                     r"|(?i:changeme|change-me)"
                     r"|(?i:your[-_. ](?:[A-Za-z0-9]+[-_. ])*?(?:password|token|key|secret)(?:[-_. ]here)?)")  # words with no separator in them: one split
 CONFIGURATION = (".ini", ".yaml", ".yml", ".toml", ".properties", ".conf")
+KEPT = (".npmrc", ".pypirc")  # where a tool keeps its own credential, in a configuration file's form
 SHELL = (".sh", ".bash", ".zsh")
 BACKTICKED = (".js", ".mjs", ".cjs", ".jsx", ".ts", ".mts", ".cts", ".tsx", ".vue", ".svelte", ".go")  # where a backtick opens a text
 
@@ -108,8 +110,17 @@ FIELDS = re.compile(r"(?:[#%]?\{\$?[\w.]*(?:->\w+|\([^()\n]*\)|\[[^\[\]\n]*\])*\
 CLOSED = re.compile(r"\{[^{}\n]*\}|\([^()\n]*\)|\[[^\[\]\n]*\]|\$\w+|%(?:[0-9]+\$)?[a-z]")
 DEFAULT = re.compile(r"\$\{" + DEFAULTS + r"([^{}\n]*)\}")
 DEFAULTED = re.compile(r"\$\{" + DEFAULTS + r"(?!\$)")
+FIELD = re.compile(r"[Pp](?<![\w.-].)(?i:assword|asswd|wd)[ \t]?=[ \t]*(?P<field>[^\s;&\"'`<>\\]{8,}+)")  # a password in a connection string, with no quotes of its own
+BESIDE = re.compile(r"(?i)(?<![\w.-])(?:server|data source|host(?:addr|name)?|addr(?:ess)?|user(?: ?(?:id|name))?|uid|dbname|database|initial catalog|port|endpoint)"
+                    r"[ \t]*=[ \t]*[^\s;&]|jdbc:|://")  # what says that a text is one
+ENDS = re.compile(r"[\"'`\n()]|,(?!\d)")  # what ends one: a quote, a line's end, a call's bracket or its comma, never a port's
+UNNAMED = re.compile(r"\d|[^\w.,)-]")  # what a password holds, and no name, marker or word does: a digit, or a sign
+CALLED = re.compile(r"[\w.]+\([^()]*\)?[,);]*\Z")  # a call, as SHA2(?,256)
+OWN = ((re.compile(r"(?:Account|SharedAccess)Key=(?P<field>[A-Za-z0-9+/]{43,88}={1,2})"), ""),  # Azure's keys, by their size and their end; and, in the file of a tool, by
+       (re.compile(r"(?m)_auth[ \t]*=[ \t]*\"?(?P<field>[A-Za-z0-9+/]{8,}={0,2})\"?[ \t]*$"), ".npmrc"),  # its name's end, what stands under its own key: npm's user and password,
+       (re.compile(r"(?i)(?:^|\s)password\s+(?P<field>\S{8,})"), "netrc"))  # and .netrc's password, which has no sign
 NAMED = re.compile(r"(?i:[\w.-]*(?:pass|" + KEY + "))")  # a key's name, where a value would stand
-PLACED = re.compile(r"(?i:change_me|pass|" + KEY + ")")  # what an example writes in a password's place
+KEY_ALONE, PLACED = re.compile(r"(?i:pass|" + KEY + ")"), re.compile(r"(?i:change_me|pass|" + KEY + ")")  # a key's word; and what an example writes in a password's place besides
 ENV_FILE = re.compile(r"(?i)\.env(?:\..+)?")
 ENV_EXAMPLE = re.compile(r"(?i)\.env\.(?:example|sample|template)")
 MINIMUM = 8  # a password's literal value, in characters
@@ -123,7 +134,7 @@ def literal(value):
 def unquoted_counts(place, path):
     """A content of a configuration file or a shell script, where an unquoted value is a literal (decision 53)."""
     name = path.rsplit("/", 1)[-1].lower()
-    return place == "content" and (name.startswith(".env") or name.endswith(CONFIGURATION + SHELL))
+    return place == "content" and (name.startswith(".env") or name.endswith(CONFIGURATION + SHELL + KEPT))
 
 
 def trimmed(body):
@@ -335,7 +346,33 @@ class PasswordAssignment:
                 span, at = read.span(), read.end()  # a template that v1.0.0 lets pass, whole
             if span:
                 hits.append(Hit(span[0], span[1], self.type))
-        return hits
+        if place == "path":
+            return hits
+        starts = [hit.start for hit in hits]
+        return hits + [Hit(start, end, self.type) for start, end in (*self.own(text, name), *self.connected(text))
+                       if (n := bisect.bisect_right(starts, start)) == 0 or hits[n - 1].end <= start]
+
+    def own(self, text, name):
+        """What stands under a key that no name of the rule's takes: Azure's two, in any file, and those of a tool's own file (decision 183)."""
+        return [m.span("field") for rule, ending in OWN if name.endswith(ending) for m in rule.finditer(text)
+                if literal(m["field"]) and not NAMED.fullmatch(m["field"])]
+
+    def connected(self, text):
+        """A password inside a connection string that a text holds, which another field beside it says that it is (decision 183). It counts when it is no field, no
+        path, as a shell's PWD, no parameter, as SQL's :name, @name and ?, no call and no name."""
+        end, beside = -1, False
+        for m in FIELD.finditer(text):
+            field, at = m["field"], m.start("field")
+            if not literal(field) or field[0] in "$%*#{[/~:@?(" or not UNNAMED.search(field) or CALLED.match(field) or NAMED.fullmatch(field.strip("_")):
+                continue
+            if at >= end:  # one look for each string, however many fields it has
+                start = max(0, at - 500)
+                start = max((cut.end() for cut in ENDS.finditer(text, start, m.start())), default=start)
+                cut = ENDS.search(text, at)
+                end = cut.start() if cut else len(text)
+                beside = BESIDE.search(text, start, end) is not None
+            if beside:
+                yield m.span("field")
 
     def between_quotes(self, m, line, shell):
         """A value right after its key's sign, between two quotes: v1.0.0's, up to the first quote like the one that opens it."""
@@ -404,14 +441,14 @@ class UrlCredentials:
     def begins(self, m):
         """Where a URL's secret begins, or None. Its password's, unless the whole of it is a read, a marker or fields alone, or, with no host written
         after it, a key's name or nothing outside its braces. A default inside a ${ } counts when it is drawn; and, before a written host and in a URL
-        whose user has a default too, when it is a literal that is neither a key's name nor written twice there, since v1.0.0 stops it there."""
+        whose user has a default too, when it is a literal that is neither a key's word alone nor written twice there, since v1.0.0 stops it there."""
         user, loose = m["user"], m["open"] is not None
         password = m["open"] if loose else m["password"]  # None in a URL with a user alone
         defaults, others = (collections.Counter(DEFAULT.findall(part or "")) for part in (password, user))  # each one judged once, however often it stands there
         times = defaults + others + collections.Counter([user])
 
         def counts(value, least=1):
-            return DRAWN.search(value) or not loose and ":" in user and len(value) >= least and not PASSES.fullmatch(value) and not NAMED.fullmatch(value) and times[value] == 1
+            return DRAWN.search(value) or not loose and ":" in user and len(value) >= least and not PASSES.fullmatch(value) and not KEY_ALONE.fullmatch(value) and times[value] == 1
         if password is not None:
             fields = FIELDS.fullmatch(password) or loose and re.search(r"\w", CLOSED.sub("", password)) is None
             passes = PASSES.fullmatch(password) or fields and not DRAWN.search(password) or loose and NAMED.fullmatch(password)

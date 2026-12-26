@@ -54,3 +54,33 @@ FAILED tests/test_p13c_rules.py::test_where_a_name_is_asked_for_a_password_count
 FAILED tests/test_p13c_rules.py::test_where_a_name_is_asked_for_a_password_counts_and_a_name_does_not[a chart's template] - AssertionError
 FAILED tests/test_p13c_rules.py::test_where_a_name_is_asked_for_a_password_counts_and_a_name_does_not[a map's key] - AssertionError
 49 failed, 27 passed, 4 deselected
+
+## 2. the connection string, the tools' own files and a URL's default (S1 to S5, U1 and U2), on the commit of a template's text; the counted test, which reads names that are this commit's own, is left to its two mutants
+
+FAILED tests/test_p13c_rules.py::test_each_neighbour_says_that_a_string_is_a_connection - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, .netrc's in the next line] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, .netrc's] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, Azure's shared access key] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, Azure's storage key] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, PyPI's] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: JDBC's in XML] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: JDBC's] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: Oracle's] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: Postgres's own] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: SQL Server's] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: a digit alone tells it] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: in a log] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: in a message] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: in prose] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: its short name] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: spaces around its sign] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: the password first] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: with a port] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: words and a sign] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: words and an @] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, npm's password] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, npm's token] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, npm's user and password] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, the same in a configuration file] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[url, a default that ends in a key's word] - AssertionError
+26 failed, 111 passed, 13 deselected
