@@ -1,0 +1,64 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1513,
+   "excerpt": "passed 2953 of the 2953 collected; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1761,
+   "excerpt": "180 judged; 179 at an assertion of its own case; 1 at its declared fall; the groups' exits: {'0': 12}"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1754,
+   "excerpt": "tests run: 2953; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1484,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 2015,
+   "excerpt": "960 the whole diff, from a34faf4"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 2044,
+   "excerpt": "the history: 54.4 s of 60"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 2053,
+   "excerpt": "406d85f..3e101c1  main -> main"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 2107,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 2096,
+   "excerpt": "the scan: clean but for the classes decision 148 accepts"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 2143,
+   "excerpt": "forms: 12; a way out that does not lift: 0"
+  }
+ ]
+}
