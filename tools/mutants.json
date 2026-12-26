@@ -3448,5 +3448,13 @@
  {"id": "files-run-summary-unread", "kills": "tests/test_af2_harness.py::test_the_files_run_refuses_an_exit_1_that_says_clean", "file": "tests/files_run.py",
   "old": "    if not coherent(done.returncode, summary, sum(map(len, findings)), sum(map(len, reviews))):", "new": "    if summary is None:"},
  {"id": "files-run-first-file", "kills": "tests/test_p8_runner.py::test_two_files_in_one_folder_a_value_in_one_name_by_the_scan_mode", "file": "tests/files_run.py",
-  "old": "\"file\": index, \"line\"", "new": "\"file\": 0, \"line\""}
+  "old": "\"file\": index, \"line\"", "new": "\"file\": 0, \"line\""},
+ {"id": "template-map-value-pardoned", "kills": "tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[a map's own value]", "file": "src/privacy_kit/rules.py",
+  "old": "\\[|[!=]=[ \\t]*)(?:", "new": "\\[|[!=]?=[ \\t]*)(?:"},
+ {"id": "template-name-pardoned-nowhere", "kills": "tests/test_p13c_rules.py::test_where_a_name_is_asked_for_a_password_counts_and_a_name_does_not[Helm's index]", "file": "src/privacy_kit/rules.py",
+  "old": " and not NAMED.fullmatch(one) and not FILE.search(one) for one in said)", "new": " for one in said)"},
+ {"id": "terms-case-of-two-signs", "kills": "tests/test_p13c_terms.py::test_nothing_of_the_look_of_before_is_lost", "file": "src/privacy_kit/terms.py",
+  "old": "re.finditer(pattern, folded, re.IGNORECASE):", "new": "re.finditer(pattern, folded, re.IGNORECASE | re.ASCII):"},
+ {"id": "fold-run-shifted", "kills": "tests/test_p13c_terms.py::test_the_fold_is_the_one_of_before", "file": "src/privacy_kit/personal.py",
+  "old": "                origin.append(at)\n", "new": "                origin.append(len(origin))\n"}
 ]
