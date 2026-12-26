@@ -1,0 +1,40 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1124,
+   "excerpt": "a required variable's message: v1.0.0 stops, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1126,
+   "excerpt": "two short defaults in a URL: v1.0.0 stops, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1136,
+   "excerpt": "a password where a variable says that it has none: v1.0.0 stops, this commit passes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1134,
+   "excerpt": "a name in a call of its own: v1.0.0 stops, this commit stops"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1145,
+   "excerpt": "22 forms and 1 way out; not as said: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1190,
+   "excerpt": "every one as asked: yes"
+  }
+ ]
+}

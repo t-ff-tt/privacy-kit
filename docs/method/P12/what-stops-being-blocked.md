@@ -54,4 +54,6 @@ Not a loss, but the release's note has to say it: P12's report lists the three u
 
 *Class 15 is closed whole at P13c (decision 183, its note; decision 189):* a default that ends in a key's word, that reads as a file's name or that holds a `$`, which P12's code let by, goes on blocked too; and so does any other text of a template that v1.0.0 stopped, but an index's, one compared, and a key's name or a path where one is asked for, as by a chart's `index` or by Terraform's `lookup` of two arguments.
 
+*Class 3 grows at P13c (decision 190, by the owner's word):* what a required variable says, after `:?`, is no value when the variable's own name is a key either, as in `${DB_PASSWORD:?Variable not set}`, in a URL too. And two shapes more stop being blocked, none with a secret in it: a URL whose user is named as a key and whose password is a variable, whole, `https://x-access-token:${GH_TOKEN}@...`; and a shell's variable named as a key whose default is short, a marker or another variable.
+
 *Class 8 is read to its letter at P13c (decision 189, by the owner's answer):* the key's name that lets a default by is a key's word alone, as `password`; a default that only ends in one, as `super` and `secret` in one word, which P12's code let by, goes on blocked.

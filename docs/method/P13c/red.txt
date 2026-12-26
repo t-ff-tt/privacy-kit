@@ -160,3 +160,30 @@ FAILED tests/test_p13c_rules.py::test_these_forms_block[cpf, glued: to a _ befor
 FAILED tests/test_p13c_rules.py::test_these_forms_block[cpf, glued: to a letter after] - AssertionError
 FAILED tests/test_p13c_rules.py::test_these_forms_block[cpf, glued: to a letter before] - AssertionError
 9 failed, 6 passed, 151 deselected
+
+## 5. what the step's readings asked of the code (W7, W8, S6, S7 and V1), on the commit of their rows
+
+FAILED tests/test_p13c_rules.py::test_a_shell_s_variable_is_no_password[a marker] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_shell_s_variable_is_no_password[a message alone] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_shell_s_variable_is_no_password[a message in a URL] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_shell_s_variable_is_no_password[a message in a command] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_shell_s_variable_is_no_password[a message] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_shell_s_variable_is_no_password[a short default in a URL] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_shell_s_variable_is_no_password[a user named as a key, in a script] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_shell_s_variable_is_no_password[another variable] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_shell_s_variable_is_no_password[from a command] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_shell_s_variable_is_no_password[in a workflow] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_shell_s_variable_is_no_password[one with a lone quote] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_shell_s_variable_is_no_password[with no braces] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[a default between backticks] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[a default in a call of its own] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[a map's value, given to one] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[the default of Jinja's lookup] - AssertionError
+FAILED tests/test_p13c_rules.py::test_a_template_s_text_counts_wherever_v1_0_0_stops_it[the same, given to a chart's template] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, a default with an escaped quote in it] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a connection string: aligned signs] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, in a value's place: one with an escaped quote in it] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_block[password, the same with Windows' line ends] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_pass[a connection, the key that Microsoft publishes for its storage emulator] - AssertionError
+FAILED tests/test_p13c_rules.py::test_these_forms_pass[a connection, the one of its Cosmos DB emulator] - AssertionError
+23 failed, 185 passed

@@ -9,7 +9,7 @@ from privacy_kit import cli, engine, rules
 from privacy_kit.engine import Engine
 from test_p12_rules import MARKS, filled, of, searched  # noqa: F401
 
-MARKS |= {"az88": lambda g: of(string.ascii_letters + string.digits, 86)(g) + "==", "az44": lambda g: of(string.ascii_letters + string.digits, 43)(g) + "=", "b": lambda g: of(string.ascii_letters + string.digits, 20)(g)}
+MARKS |= {"az88": lambda g: of(string.ascii_letters + string.digits, 86)(g) + "==", "azpub": lambda g: "Eby8vdM02xN" + of(string.ascii_letters + string.digits, 75)(g) + "==", "cosmos": lambda g: "C2y6yDjf5/" + of(string.ascii_letters + string.digits, 76)(g) + "==", "az44": lambda g: of(string.ascii_letters + string.digits, 43)(g) + "=", "b": lambda g: of(string.ascii_letters + string.digits, 20)(g)}
 KINDS = ("<v>", "super<S>", "admin_<K>", "my<S><K>", "Primavera.2024", "acme.prod", "verde/campo/novo", "azul$verde99", "pa$$<words>", "<words>", "${x}<words>")  # one that reads as a key's name, a file's, a path, a variable
 FIRST = {  # W: a template's text, where v1.0.0 stops the whole, by its own cut: (the file, the form, what v1.0.0 took)
     "a default": ("a.yaml", '<K>: "{{ .Values.pw | default "§" }}"', "{{ .Values.pw | default "), "a default with no space": ("a.yaml", '<K>: {{.Values.pw|default "§"}}', "{{.Values.pw|default"),
@@ -23,6 +23,10 @@ FIRST = {  # W: a template's text, where v1.0.0 stops the whole, by its own cut:
     "the default of Terraform's lookup": ("a.tf", '<K> = "${lookup(var.db, "pw", "§")}"', "${lookup(var.db, "), "a function of a value": ("a.tf", '<K> = "${base64encode("§")}"', "${base64encode("),
     "a map's own value": ("a.tf", '<K> = "${templatefile("a.tpl", {pw = "§"})}"', "${templatefile("), "a list's": ("a.tf", '<K> = "${joined("", ["§"])}"', "${joined("),
     "a default deep in a map": ("a.yaml", '<K>: "{{ (dig "db" "pw" "§" .Values) }}"', "{{ (dig "),
+    # W7: in a call or a keyword of its own, inside a function that asks for a name; and between backticks
+    "a default in a call of its own": ("a.yaml", '<K>: "{{ tpl (default "§" .Values.pw) . }}"', "{{ tpl (default "), "the same, given to a chart's template": ("a.yaml", '<K>: "{{ include "a.b" (default "§" .Values.pw) }}"', "{{ include "),
+    "a map's value, given to one": ("a.yaml", '<K>: "{{ include "a.b" (dict "value" "§") }}"', "{{ include "), "the default of Jinja's lookup": ("a.yml", "<K>: '{{ lookup('env', 'PW', default='§') }}'", "{{ lookup("),
+    "a default between backticks": ("a.yaml", "<K>: {{.Values.pw|default `§`}}", "{{.Values.pw|default"),
 }
 NAMES = {  # W: where a name is asked for, a key's name and a path are one, and a password is not
     "Helm's index": ("a.yaml", '<K>: "{{ index .Values.map "§" }}"', "{{ index .Values.map "), "a chart's template": ("a.yaml", '<K>: "{{ include "§" . }}"', "{{ include "),
@@ -38,7 +42,9 @@ BLOCKS = {
         "or, after a variable named as a function": ("a.yaml", '{{ or .Values.<S>.pw "<words>" }}'), "ternary": ("a.yaml", '{{ ternary "<words>" .Values.pw .Values.dev }}'), "a default in a call": ("a.yaml", '{{ default "<words>" (get .Values "pw") }}'),
         "a user's own hash": ("a.yaml", '{{ htpasswd .Values.user "<words>" }}'), "the first of a list": ("a.yml", "\"{{ ['<words>'] | first }}\""), "a trimmed template": ("a.yaml", '{{- .Values.pw | default "<words>" -}}'),
         "what a condition gives": ("a.yml", "${{ github.ref == 'x' && '<words>' || secrets.B }}"), "between brackets": ("a.yaml", '{{ .Values.pw | default ("<words>") }}'), "the only thing there": ("a.yml", "\"{{ '<words>' }}\""), "after a call that closed": ("a.yml", "\"{{ lookup('env', 'PW') | default('<words>') }}\""),
+        "one with an escaped quote in it": ("a.yaml", "'{{ \"ab\\\"<words>\" | b64enc }}'"),
     }.items()},
+    "password, a default with an escaped quote in it": ("a.yaml", '<K>: "{{ .Values.pw | default "ab\\"<words>" }}"', "{{ .Values.pw | default "),  # W8
     "password, a default with braces of its own": ("a.sh", "<K>=${X:-ab{cd}<w>}", "${X:-ab{cd}<w>}"), "password, the same in a properties file": ("a.properties", "db.<K>=${PW:a{b}<w>}", "${PW:a{b}<w>}"),
     "password, one inside a command": ("a.sh", '<K>="$(longcommand -p "${PW:-<words>}")"', "$(longcommand -p "),  # as before: what reads a default that starts the value does not see it
     # S: a connection string inside a text
@@ -47,14 +53,14 @@ BLOCKS = {
         "Oracle's": ("a.cs", 'Open("Data Source=//db:1521/x;User Id=app;Password=<v>;")'), "the password first": ("a.cs", '"Password=<v>;Server=db;"'), "spaces around its sign": ("a.cs", '"Server = db; User Id = app; Password = <v>;"'),
         "JDBC's": ("a.java", 'String u = "jdbc:postgresql<u>db/x?user=app&password=<v>";'), "JDBC's in XML": ("a.xml", "<url>jdbc:mysql<u>db/x?user=app&amp;password=<v></url>"), "Postgres's own": ("a.py", 'connect("host=db user=app password=<v> dbname=x")'),
         "in a message": ("message", "try host=db user=app password=<v>\n"), "in a log": ("a.log", "2024-01-02 dsn host=db port=5432 passwd=<v> sslmode=require"), "in prose": ("README.md", "Use `Server=db;Uid=app;Pwd=<v>;` here."),
-        "a digit alone tells it": ("a.cs", '"Host=db;Username=app;Password=<v>"'),
+        "a digit alone tells it": ("a.cs", '"Host=db;Username=app;Password=<v>"'), "aligned signs": ("a.cs", '"Server    =db;Password  =<v>;"'),
     }.items()},
     "password, in a connection string: words and a sign": ("a.cs", '"Server=db;Password=<Word>!;"', "<Word>!"), "password, in a connection string: words and an @": ("a.cs", '"Server=db;Password=p<at><Word>;"', "p<at><Word>"),
     "password, Azure's storage key": ("a.cs", '"AccountName=x;AccountKey=<az88>;EndpointSuffix=y"', "<az88>"), "password, the same in a configuration file": ("a.yml", "conn: AccountName=x;AccountKey=<az88>", "<az88>"),
     "password, Azure's shared access key": ("a.json", '"Endpoint=sb<u>x/;SharedAccessKeyName=y;SharedAccessKey=<az44>"', "<az44>"),
     # S: the files where a tool keeps its own credential
     "password, npm's token": (".npmrc", "//r.test/:_authToken=<v>\n", "<v>"), "password, npm's password": ("web/.npmrc", "//r.test/:_<K>=<b64>", "<b64>"),
-    "password, npm's user and password": (".npmrc", "//r.test/:_auth=<b>==\n", "<b>=="), "password, PyPI's": (".pypirc", "[pypi]\nusername = __token__\n<K> = <v>\n", "<v>"),
+    "password, npm's user and password": (".npmrc", "//r.test/:_auth=<b>==\n", "<b>=="), "password, the same with Windows' line ends": (".npmrc", "//r.test/:_auth=<b>==\r\nx=1\r\n", "<b>=="), "password, PyPI's": (".pypirc", "[pypi]\nusername = __token__\n<K> = <v>\n", "<v>"),
     "password, .netrc's": (".netrc", "machine h.test login app password <v>\n", "<v>"), "password, .netrc's in the next line": ("_netrc", "machine h.test\nlogin app\npassword\n  <v>\n", "<v>"),
     # URL: a default that ends in a key's word, in a URL whose user has a default too, as v1.0.0 (class 8 keeps a key's word alone)
     "url, a default that ends in a key's word": ("compose.yml", "url: postgres<u>${U:-app}:${P:-super<S>}<at>db/x", "${P:-super<S>}"),
@@ -73,6 +79,7 @@ PASSES = {
         "a hash of files": ("a.yml", "${{ hashFiles('**/package-lock.json') }}"), "the name of a secret": ("a.yml", "${{ secrets[github.ref == 'refs/heads/main' && 'PROD_DEPLOY_KEY' || 'STAGING_DEPLOY_KEY'] }}"),
         "one that is built": ("a.yml", "${{ secrets[format('DEPLOY_KEY_{0}', matrix.env)] }}"), "a default given to another call": ("a.yml", "\"{{ pw | default(creds.get('db_main_pw')) }}\""), "a variable alone": ("a.yaml", "{{ .Values.secrets.awsSecretsmanagerSessionToken }}"),
         "a short text": ("a.yaml", '{{ .Values.pw | default "short" }}'), "a marker": ("a.yaml", '{{ .Values.pw | default "changeme" }}'), "an example's mark": ("a.yml", "\"{{ lookup('env', 'PW') | default('CHANGE_ME', true) }}\""), "a key's word alone": ("a.yml", "\"{{ pw | default('<K>') }}\""), "its own variables alone": ("a.tf", '"${format("%s", "${var.a}-${var.b}")}"'), "a file by a variable": ("a.tf", '"${file("${path.module}/tls.key")}"'),
+        "a name in a call of its own": ("a.yaml", '{{ include (default "postgresql.fullname" .Values.x) . }}'), "a default between backticks": ("a.yaml", "{{ .Values.pw | default `<words>` }}"),
         "another's text, in the next line": ("a.yaml", '{{ .Values.pw }}\nname: {{ .Values.name | default "<words>" }}'),
     }.items()},
     # S: what has a connection's words and no password
@@ -83,6 +90,8 @@ PASSES = {
         "a variable": ("a.md", "`host=db password=$PGPASSWORD`"), "a placeholder": ("a.md", "`Server=db;Password=<your-password>;`"), "a build's own": ("web.config", '"Server=__DB_HOST__;Password=__DB_PASSWORD__;"'), "a key's own name": ("a.md", "`Server=db;Password=MyPassword;`"), "the same with a digit in it": ("web.config", '"Server=db;Password=__DB1_PASSWORD__;"'),
         "a shell's folder": ("a.log", "HOME=/root USER=root PWD=/srv/app/2024"), "no field beside it": ("a.md", "then password=<v> as said"), "a field on another line": ("a.md", "host=db\npassword=<v>"), "one after a quote": ("a.md", '"host=db" password=<v>'),
         "a longer key": ("a.txt", "host=db my.password=<v>"), "a short one": ("a.cs", '"Server=db;Password=a1b2c3;"'), "a name of Azure's": ("a.md", "AccountKey=<your-account-key>"), "a short key of Azure's": ("a.md", "AccountKey=<v>=="),
+        "the key that Microsoft publishes for its storage emulator": ("compose.yml", "STORAGE: AccountName=devstoreaccount1;AccountKey=<azpub>;BlobEndpoint=x"),
+        "the one of its Cosmos DB emulator": ("appsettings.Development.json", '"Cosmos": "AccountEndpoint=https<u>localhost:8081/;AccountKey=<cosmos>"'),
     }.items()},
     "npm, a variable": (".npmrc", "//r.test/:_authToken=${NPM_TOKEN}\nregistry=https<u>r.test/\n"), "npm, its other options": (".npmrc", "save-exact=true\nauth-type=legacy\n"), ".netrc, a variable": (".netrc", "machine h login u password $TOKEN\n"),
     ".netrc, no password": (".netrc", "machine h login u password\nmachine k login u\n"), ".netrc, a key's name": (".netrc", "machine h login u password yourpassword\n"), "PyPI, a variable": (".pypirc", "[pypi]\npassword = ${PYPI_TOKEN}\n"),
@@ -90,6 +99,31 @@ PASSES = {
     # N: what may be another number's own
     "a CPF after a digit": ("a.txt", "1<cpf>"), "a CPF before a digit": ("a.txt", "<cpf>1"), "a CPF after a decimal": ("a.txt", "1.<cpf>"), "a CNPJ after a capital": ("a.txt", "CNPJ<cnpj>"), "a CNPJ after a digit": ("a.txt", "1<cnpj>"), "a bare CPF after a _": ("a.txt", "x_<cpf11>"),
 }
+
+
+VARIABLES = {  # V: a shell's variable named as a key, in the names that people write: (the file, the form, what stops it, each type with its excerpt)
+    "a user named as a key, in a script": ("deploy.sh", 'git push "https<u>x-access-token:${GH_TOKEN}<at>github.com/o/r.git" HEAD', {}), "in a workflow": ("ci.yml", "run: git clone https<u>x-access-token:${{secrets.GH_TOKEN}}<at>github.com/o/r", {}),
+    "with no braces": ("deploy.sh", "git push https<u>x-access-token:$GH_TOKEN<at>github.com/o/r", {}), "from a command": ("deploy.sh", 'git push "https<u>x-access-token:$(app-token)<at>github.com/o/r"', {}),
+    "a message": ("compose.yml", "DB_PASSWORD: ${DB_PASSWORD:?Variable not set}", {}), "a message alone": ("a.sh", ': "${DB_PASSWORD:?Variable not set}"', {}), "one with a lone quote": ("compose.yml", "DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD isn't set}", {}),
+    "a message in a URL": ("compose.yml", "url: postgres<u>app:${DB_PASSWORD:?Variable not set}<at>db/app", {}), "a message in a command": ("a.sh", '<K>="$(cmd "${DB_PASSWORD:?Variable not set}")"', {}),
+    "a short default in a URL": ("compose.yml", "DATABASE_URL: postgres<u>${DB_USER:-app}:${DB_PASSWORD:-app}<at>db/app", {}), "a marker": ("compose.yml", "url: postgres<u>app:${DB_PASSWORD:-changeme}<at>db/app", {}), "another variable": ("a.sh", 'curl -H "X: ${GITHUB_TOKEN:-${GH_TOKEN}}" x', {}),
+    # what goes on stopped, by the excerpt of before
+    "a default of eight letters in a URL": ("compose.yml", "url: postgres<u>app:${DB_PASSWORD:-postgres}<at>db/app", {"password_assignment": "-postgres}<at>db/app"}), "the same alone": ("a.sh", 'run "${DB_PASSWORD:-postgres}"', {"password_assignment": "-postgres}"}),
+    "a drawn default in a URL": ("compose.yml", "url: postgres<u>app:${DB_PASSWORD:-<v>}<at>db/app", {"password_assignment": "-<v>}<at>db/app", "url_credentials": "${DB_PASSWORD:-<v>}"}), "a drawn one alone": ("a.sh", 'run "${DB_PASSWORD:-<v>}"', {"password_assignment": "-<v>}"}),
+    "what is glued after the brace": ("a.sh", "run ${DB_PASSWORD:-abc}def1234", {"password_assignment": "-abc}def1234"}), "what is drawn after an @": ("a.sh", "run ${DB_PASSWORD:-app}<at><v>", {"password_assignment": "-app}<at><v>"}),
+    "a command that prints words": ("a.sh", 'run "${DB_PASSWORD:-$(printf <words>)}"', {"password_assignment": "-$(printf"}), "a key given one in a message": ("a.sh", ': "${DB_PASSWORD:?run with DB_PASSWORD=<v> first}"', {"password_assignment": "<v>"}),
+    "a token written in the URL": ("deploy.sh", 'git push "https<u>x-access-token:<v><at>github.com/o/r"', {"password_assignment": "<v><at>github.com/o/r", "url_credentials": "<v>"}),
+    "one glued to a variable": ("deploy.sh", 'git push "https<u>x-access-token:${X}<v><at>github.com/o/r"', {"password_assignment": "${X}<v><at>github.com/o/r", "url_credentials": "${X}<v>"}),
+    "a default of words in it": ("deploy.sh", 'git push "https<u>x-access-token:${X:-<words>}<at>github.com/o/r"', {"password_assignment": "${X:-<words>}<at>github.com/o/r"}),
+    "a variable and an @ in no URL": ("a.yml", "<K>: ${X}<at><v>", {"password_assignment": "${X}<at><v>"}), "a key before :? in a command, in no braces": ("a.sh", '<K>="$(cmd password:?Variable7 "x")"', {"password_assignment": "$(cmd password:?Variable7 "}),
+}
+
+
+@pytest.mark.parametrize("case", VARIABLES)
+def test_a_shell_s_variable_is_no_password(case):
+    file, form, stops = VARIABLES[case]
+    text = filled(case, form)
+    assert {(hit.type, text[hit.start:hit.end]) for rule in cli.RULES for hit in rule(text, "content", file)} == {(kind, filled(case, excerpt)) for kind, excerpt in stops.items()}
 
 
 @pytest.mark.parametrize("place", FIRST)
@@ -174,6 +208,7 @@ HOSTILE = {  # as P12's: what comes first, what repeats, how it ends
     "templates in a line": ("a.yaml", "", '<K>: {{ x | default "a" }} ', ""), "a connection's fields, no neighbour": ("a.md", "", "password=<v>;", ""), "the same between quotes": ("a.md", "", '"password=<v>" ', ""),
     "the same with a neighbour each": ("a.md", "", '"host=a;password=<v>" ', ""), "a field and blanks": ("a.md", "", "pwd =        ", ""), "keys that take a string with one": ("a.cs", "", '<K>="host=a;password=<v>" ', ""),
     "a CNPJ's periods": ("a.txt", "", "11.222.", ""), ".netrc's words": (".netrc", "", "password ", ""), "npm's": (".npmrc", "", "_auth=abcdefgh ", ""), "Azure's key, short": ("a.md", "", "AccountKey=abc", ""),
+    "a variable's own name": ("a.sh", "", "${DB_PASSWORD:-app}<at>", ""), "a message that never closes": ("a.sh", "", "${DB_PASSWORD:?it is ", ""), "variables in variables": ("a.sh", "", "${DB_PASSWORD:-", ""), "a URL's user, over and over": ("a.sh", "", "https<u>x-token:$X<at>", ""),
 }
 
 

@@ -1,6 +1,6 @@
 # P13c's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say; section 27 at the commit of the private term written another way, what the public lists' lines say; section 28 at the commit of the CPF and the CNPJ with their punctuation, glued, what the public lists' lines say; section 29 at the commit of the texts that decision 183's note left, what the public lists' lines say; sections 30 to 34 at the step's report, what its commits answered to their checks, its size, and what it says of an exception of v1.0.0; sections 35 to 39 at the triage of its three readings, what each point gives when it runs; sections 40 to 44 at the amendment that follows, before its code, what its mended copy gives. The clock at this bring, by bring.py's `date`: Sat Dec 26 17:22:23 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say; section 27 at the commit of the private term written another way, what the public lists' lines say; section 28 at the commit of the CPF and the CNPJ with their punctuation, glued, what the public lists' lines say; section 29 at the commit of the texts that decision 183's note left, what the public lists' lines say; sections 30 to 34 at the step's report, what its commits answered to their checks, its size, and what it says of an exception of v1.0.0; sections 35 to 39 at the triage of its three readings, what each point gives when it runs; sections 40 to 44 at the amendment that follows, before its code, what its mended copy gives; sections 45 and 46 at the commit of that code, what the pages say and what it answers to its checks. The clock at this bring, by bring.py's `date`: Sat Dec 26 17:31:21 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13c.out: the session's checks at P13c's start, with the two arguments of P13b's close
 
@@ -1115,3 +1115,78 @@ the Cosmos DB emulator's, by its maker's page: "...TLS/SSL. The emulator ships w
   another key of the same shape: v1.0.0 passes; the landed code stops; the mended code stops
 exit 0
 Sat Dec 26 17:17:20 -03 2026
+
+## 45. lines-mended-p13c.out: what the pages say after the code that P13c's readings asked for: each form, in the names that people write, on v1.0.0 and on this commit; and the way out, by the page's own excerpt
+
+Sat Dec 26 17:29:40 -03 2026
+a URL's user named as a key, its password a variable, in a script: v1.0.0 stops, this commit passes
+the same in a workflow: v1.0.0 stops, this commit passes
+a required variable's message: v1.0.0 stops, this commit passes
+the same in short names: v1.0.0 stops, this commit passes
+two short defaults in a URL: v1.0.0 stops, this commit passes
+a shell's read with a space in it: v1.0.0 stops, this commit passes
+a command between quotes, with quotes of its own: v1.0.0 stops, this commit passes
+a template between quotes, with quotes of its own: v1.0.0 stops, this commit passes
+a program between backticks: v1.0.0 stops, this commit passes
+a URL built from fields: v1.0.0 stops, this commit passes
+one of %s: v1.0.0 stops, this commit passes
+a prompt's quote: v1.0.0 stops, this commit passes
+a name in a call of its own: v1.0.0 stops, this commit stops
+something glued after the brace: v1.0.0 stops, this commit stops
+a password where a variable says that it has none: v1.0.0 stops, this commit passes
+the storage emulator's public key: v1.0.0 passes, this commit passes
+the Cosmos DB emulator's: v1.0.0 passes, this commit passes
+a field with two blanks before its sign: v1.0.0 passes, this commit stops
+npm's _auth with Windows' line ends: v1.0.0 passes, this commit stops
+a default between backticks, with spaces: v1.0.0 passes, this commit passes
+the same, glued: v1.0.0 stops, this commit stops
+Jinja's default= where v1.0.0 lets by: v1.0.0 passes, this commit passes
+the way out, a URL's user named as a key, on v1.0.0: with no exception exit 1, with the page's own exit 0
+22 forms and 1 way out; not as said: 0
+exit 0
+Sat Dec 26 17:29:41 -03 2026
+
+## 46. code-checks-p13c.out: what this commit answers to its checks: its mutants by the instrument, the older ones of the file by the quick judge, the None-check, no_red and broad_except
+
+Sat Dec 26 17:31:21 -03 2026
+the new and the moved mutants, by tools/mutants.py --reasons:
+  azure-public-key-counts: at an assertion of its own case
+  azure-second-public-key-counts: at an assertion of its own case
+  connection-aligned-sign-off: at an assertion of its own case
+  connection-spaced-sign-off: at an assertion of its own case
+  npm-auth-off: at an assertion of its own case
+  npm-auth-one-line-end: at an assertion of its own case
+  password-cut-message-off: at an assertion of its own case
+  password-passing-read-searched: at an assertion of its own case
+  template-backtick-gives: at an assertion of its own case
+  template-backtick-unread: at an assertion of its own case
+  template-escaped-quote-cuts: at an assertion of its own case
+  template-group-asks: at an assertion of its own case
+  template-inner-call-gives: at an assertion of its own case
+  template-inner-call-pardoned: at an assertion of its own case
+  template-keyword-pardoned: at an assertion of its own case
+  template-map-value-pardoned: at an assertion of its own case
+  template-option-gives: at an assertion of its own case
+  url-user-key-anywhere: at an assertion of its own case
+  url-user-key-glued: at an assertion of its own case
+  url-user-key-holds: at an assertion of its own case
+  url-user-key-no-braces: at an assertion of its own case
+  url-user-key-off: at an assertion of its own case
+  variable-default-any: at an assertion of its own case
+  variable-default-reads: at an assertion of its own case
+  variable-default-runs-on: at an assertion of its own case
+  variable-drawn-after-an-at: at an assertion of its own case
+  variable-glued-passes: at an assertion of its own case
+  variable-lone-quote-unread: at an assertion of its own case
+  variable-message-anywhere: at an assertion of its own case
+  variable-message-counts: at an assertion of its own case
+  variable-message-whole: at an assertion of its own case
+the older mutants of src/privacy_kit/rules.py, by the notes' quick judge: 429 mutants: 423 die at an assertion of their own case; that live: password-env-read-off, password-substitution-off, password-actions-off, template-read-off, keys-reads-off, password-cut-message-off
+of them, living since P12 and P14's: keys-reads-off, password-actions-off, password-env-read-off, password-substitution-off, template-read-off; loosened by this code, and moved to a case that it kills: password-cut-message-off
+broad_except: exit 0; broad_except: 129 files read; generic excepts: 0
+the instrument, p13c-cd1: 31 of 31 at an assertion of their own cases
+the None-check: exit 0; functions rewritten: 511; tests run: 2953; tests still passing: 0
+no_red over 2 test files: exit 0; mutants: 1; each at an assertion of its own case: 1 no_red: 5 tests new or changed since the base; with no red: 1; with no mutant: 0 
+every one as asked: yes
+exit 0
+Sat Dec 26 17:31:21 -03 2026

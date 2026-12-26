@@ -69,6 +69,9 @@ def whole(opens, closes):
 
 
 READ = re.compile(rf"\$(?:{whole(r'\(', r'\)')}|{whole(r'\{', r'\}')})|(?=\{{\{{){whole(r'\{', r'\}')}")  # a command, a variable or a template, whole
+SAYS = re.compile(r"\$\{[\w.]+:?\?(?:[^{}\n]|\{[^{}\n]*\})*+\}")  # a shell's variable with what it says when it has no value, where a quote may stand alone
+VARIABLE, ITS_NAME = re.compile(r"\$[A-Za-z_]\w*"), re.compile(r"\$\{[\w.]*\Z")  # a shell's variable with no braces; and what stands before a key that is the end of one's name
+AFTER_AT = re.compile(r"@[^\s\"'$]*")  # what a URL has after its user and its password, up to another variable
 RUN = re.compile(r"`[a-z][\w./-]*(?:[ \t][^`\n]*)?`")  # in a shell script, a command between backticks: a program's name opens it
 READ_ENDS, WORD_ENDS = re.compile(r"[}\],;&|)]*+(?:\s|$)"), re.compile(r"[;&|)]")  # what ends a value with no quotes: a blank, after a map's signs or none; in a shell script, its own signs too
 DEFAULTS = r"(?!env:)[\w.]+(?>:[-=]?|[-=])(?!\?)"  # in a ${ }, a name and what opens its default: a shell's :- or =, or the colon alone of a properties file; ${env:X} reads a variable, and :? a message
@@ -86,7 +89,7 @@ GIVEN = re.compile(r"(?i:" + KEY + r")(?:\\{0,7}[\"'])?\]?[ \t]*(?::=|=>|[:=>]|(
                    r"(?=(?P<opens>(?P<bars>\\{1,7})?(?P<oq>[\"']))(?P<said>(?:(?!(?P=oq))[^\\\n]|(?(bars)\\[^\"'\n]|\\[^\n])){8,}+)|(?P<bare>[^\s\"'$`|;&)\\{}<>][^\"'\n]{0,64}))")  # or words
 QUOTES, FILE = re.compile(r"\\{0,7}[\"']"), re.compile(r"/|\.\w{1,5}\Z")
 APIECE = re.compile(r"(?:[^\s\"'`|;&)\\{}<>]|\\[^\n])+")  # one word of a command, a sign escaped in it
-PIECES = re.compile(r"(?P<text>\"[^\"\n]*\"|'[^'\n]*')|(?P<word>[\w.$][\w.$-]*)|\|\||&&|[!=]=|\S")  # what a template is made of
+PIECES = re.compile(r"(?P<text>\"(?:[^\"\\\n]|\\.)*+\"|'[^'\n]*'|`[^`\n]*`)|(?P<word>[\w.$][\w.$-]*)|\|\||&&|[!=]=|\S")  # what a template is made of
 ALTERNATIVES = frozenset(("||", "&&", "?", ":", "|", "else"))  # what a value of its own comes after
 GIVEN_BACK = frozenset("or default d coalesce ternary b64enc quote squote print htpasswd bcrypt".split())  # a function whose text is the value itself
 NAME_ASKED = frozenset(("{ lookup query include template tpl index get env expandenv file templatefile glob required fail eq ne haskey secret vault split splitlist "
@@ -110,14 +113,14 @@ FIELDS = re.compile(r"(?:[#%]?\{\$?[\w.]*(?:->\w+|\([^()\n]*\)|\[[^\[\]\n]*\])*\
 CLOSED = re.compile(r"\{[^{}\n]*\}|\([^()\n]*\)|\[[^\[\]\n]*\]|\$\w+|%(?:[0-9]+\$)?[a-z]")
 DEFAULT = re.compile(r"\$\{" + DEFAULTS + r"([^{}\n]*)\}")
 DEFAULTED = re.compile(r"\$\{" + DEFAULTS + r"(?!\$)")
-FIELD = re.compile(r"[Pp](?<![\w.-].)(?i:assword|asswd|wd)[ \t]?=[ \t]*(?P<field>[^\s;&\"'`<>\\]{8,}+)")  # a password in a connection string, with no quotes of its own
+FIELD = re.compile(r"[Pp](?<![\w.-].)(?i:assword|asswd|wd)[ \t]*=[ \t]*(?P<field>[^\s;&\"'`<>\\]{8,}+)")  # a password in a connection string, with no quotes of its own
 BESIDE = re.compile(r"(?i)(?<![\w.-])(?:server|data source|host(?:addr|name)?|addr(?:ess)?|user(?: ?(?:id|name))?|uid|dbname|database|initial catalog|port|endpoint)"
                     r"[ \t]*=[ \t]*[^\s;&]|jdbc:|://")  # what says that a text is one
 ENDS = re.compile(r"[\"'`\n()]|,(?!\d)")  # what ends one: a quote, a line's end, a call's bracket or its comma, never a port's
 UNNAMED = re.compile(r"\d|[^\w.,)-]")  # what a password holds, and no name, marker or word does: a digit, or a sign
 CALLED = re.compile(r"[\w.]+\([^()]*\)?[,);]*\Z")  # a call, as SHA2(?,256)
-OWN = ((re.compile(r"(?:Account|SharedAccess)Key=(?P<field>[A-Za-z0-9+/]{43,88}={1,2})"), ""),  # Azure's keys, by their size and their end; and, in the file of a tool, by
-       (re.compile(r"(?m)_auth[ \t]*=[ \t]*\"?(?P<field>[A-Za-z0-9+/]{8,}={0,2})\"?[ \t]*$"), ".npmrc"),  # its name's end, what stands under its own key: npm's user and password,
+OWN = ((re.compile(r"(?:Account|SharedAccess)Key=(?!Eby8vdM02xN|C2y6yDjf5/)(?P<field>[A-Za-z0-9+/]{43,88}={1,2})"), ""),  # Azure's keys, by their size and their end, but the two that Microsoft publishes for its emulators; and, in the file of a tool, by
+       (re.compile(r"(?m)_auth[ \t]*=[ \t]*\"?(?P<field>[A-Za-z0-9+/]{8,}={0,2})\"?[ \t]*\r?$"), ".npmrc"),  # its name's end, what stands under its own key: npm's user and password,
        (re.compile(r"(?i)(?:^|\s)password\s+(?P<field>\S{8,})"), "netrc"))  # and .netrc's password, which has no sign
 NAMED = re.compile(r"(?i:[\w.-]*(?:pass|" + KEY + "))")  # a key's name, where a value would stand
 KEY_ALONE, PLACED = re.compile(r"(?i:pass|" + KEY + ")"), re.compile(r"(?i:change_me|pass|" + KEY + ")")  # a key's word; and what an example writes in a password's place besides
@@ -227,6 +230,8 @@ def holds_a_literal(text, start, end):
         return True
     seen, at = collections.Counter[str](), start  # the quotes before a place: an odd number of one kind leaves a text open
     for m in GIVEN.finditer(text, start, end):
+        if (m["bare"] or "").startswith("?") and ITS_NAME.search(text, max(start, m.start() - 100), m.start()):
+            continue  # what a shell's variable says when it has no value
         place = m.start("opens" if m["opens"] else "bare")
         seen.update(QUOTES.findall(text, at, place))
         at = place
@@ -242,9 +247,17 @@ def holds_a_literal(text, start, end):
     return text.startswith(("${", "{{"), start) and holds_a_text(text, start, end)
 
 
-def texts(text, start, end):
+def gives(text, start, end):
+    """Whether a shell's variable gives a literal when it has no value, from what follows its colon or its = to its brace: its default is one, or a read that holds one;
+    and what it says, after a ?, when a key of its own there is given one."""
+    says, at = text[start] == "?", start + (text[start] in "-+?")
+    return not says and literal(text[at:end]) or (says or text[at] == "$") and holds_a_literal(text, at, end)
+
+
+def texts(text, start, end, passed=False):
     """A template's texts, each with what it is given to: a function's name; nothing, where a value stands, as at the expression's start and in an alternative; `[`,
-    an index; `{`, a map's key; or `==`, a comparison. And with the commas before it there, and whether an index is open around it. By one walk, a piece at a time."""
+    an index; `{`, a map's key; or `==`, a comparison. And with the commas before it there, and whether an index is open around it. Where v1.0.0 stops
+    the template, a call or a keyword of its own starts anew, whatever the function around it asks for. By one walk, a piece at a time."""
     given, base, commas, picks, name, end_before = "", "", 0, False, "", -1
     around: list[tuple[str, str, int, bool]] = []  # the same of each bracket still open
     for m in PIECES.finditer(text, start + 3 if text.startswith("${{", start) else start + 2, end):
@@ -256,13 +269,13 @@ def texts(text, start, end):
             if piece == "{" or name and end_before == m.start():  # a map; or a name, or what a call gave back, glued to it
                 base = piece if piece != "(" else name
             else:
-                base = "" if given in GIVEN_BACK else given
+                base = given if passed and given not in GIVEN_BACK else ""
             given, commas, picks = base, 0, picks or base == "["
         elif piece in (")", "]", "}"):
             given, base, commas, picks = around.pop() if around else (given, base, commas, picks)
         elif piece == ",":
             given, commas = base, commas + 1
-        elif piece.lower() in ALTERNATIVES or piece == "=" and given == "{":
+        elif piece.lower() in ALTERNATIVES or piece == "=" and (given == "{" or not passed):
             given = ""
         elif piece in ("==", "!="):
             given = "=="
@@ -275,10 +288,10 @@ def texts(text, start, end):
 
 def holds_a_text(text, start, end, passed=False):
     """Whether a template holds a text that counts as a value, its own variables apart. Where a name is asked for, a key's name and a path do not count; the third
-    argument of Terraform's lookup is its default. Where v1.0.0 lets the template pass, a text counts in a value's place alone, and what an example writes there does not."""
-    for m, given, commas, picks in texts(text, start, end):
+    argument of Terraform's lookup is its default. Where v1.0.0 lets the template pass, a text counts in a value's place alone, and what an example writes there does not, nor what stands between backticks."""
+    for m, given, commas, picks in texts(text, start, end, passed):
         said = m[0][1:-1]
-        if given in ("[", "==") or not literal(re.sub(r"\$\{[^{}\n]*\}", "", said)):
+        if given in ("[", "==") or passed and m[0][0] == "`" or not literal(re.sub(r"\$\{[^{}\n]*\}", "", said)):
             continue
         if passed:
             if (not given or given in GIVEN_BACK) and not picks and not NOT_A_VALUE.match(text, m.end()) and not PLACED.fullmatch(said):
@@ -421,9 +434,17 @@ class PasswordAssignment:
     def unquoted(self, m, line, shell):
         """A value with no quotes, in a configuration file or a shell script: v1.0.0's, up to the first space or quote."""
         text, start = m.string, m.end()
+        own = (READ.match(text, m.start() - 2) or SAYS.match(text, m.start() - 2)) if text.startswith("${", max(0, m.start() - 2)) else None  # the key is a variable's own name: its default counts alone, up to its brace
+        if own and not gives(text, start, own.end() - 1) and (self.ends(text, own.end(), line, m.start(), shell) or (host := AFTER_AT.match(text, own.end())) and not DRAWN.search(host[0])):
+            return None, own.end()
         read = READ.match(text, start) or shell and ASSIGNS.fullmatch(text, line.start, m.start()) and RUN.match(text, start)
+        read = read or SAYS.match(text, start)
         if read and self.ends(text, read.end(), line, m.start(), shell) and not holds_a_literal(text, start, read.end()):
             return None, read.end()
+        if text.endswith(("://", "://$"), 0, m.start()):  # a URL whose user is named as a key: when its password is a variable, whole, the URL's own rule reads the two
+            given = VARIABLE.match(text, start) or read and not holds_a_literal(text, start, read.end()) and read
+            if given and text.startswith("@", given.end()):
+                return None, given.end()
         first = next(BARE.finditer(text, start))  # there is one, since the expression asks for it
         if not literal(first.group()):
             return None, start if len(first.group()) < MINIMUM else first.end()  # a short one may hide another key; a long read would be read again at each
