@@ -1,0 +1,58 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1918,
+   "excerpt": "wheel exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1926,
+   "excerpt": "pin exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 1946,
+   "excerpt": "timing: 12 measures; within their limits: 12"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 2069,
+   "excerpt": "proof exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 2095,
+   "excerpt": "checks exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 2113,
+   "excerpt": "passed 2646 of the 2646 collected; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 2133,
+   "excerpt": "passed 2652 of the 2652 collected; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 2140,
+   "excerpt": "tests run: 2652; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13b/notes-outputs.txt",
+   "line": 2147,
+   "excerpt": "no_red: 4 tests new or changed since the base; with no red: 0; with no mutant: 0"
+  }
+ ]
+}

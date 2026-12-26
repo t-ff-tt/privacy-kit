@@ -62,6 +62,10 @@ A blind reviewer, on Claude Fable 5.2, and a checker, on Claude Opus 5.6, at the
 - **With a `HOME` that names no folder,** and no list in the account's own home, the list is looked for where v1.0.0 looks: what v1.0.0 stops, by an empty `HOME` or by a relative one, stops (53).
 - 8 lines of `src/`, one of them a docstring's. The red is 140 failures in 10 sections now. 101 mutants are new in the step, 43 moved and 2 out, all 144 at an assertion of their own case, by the acceptance's instrument on the mended code (54). This repository's history by that code is clean: 260 commits and 2,305 files (55). The step is 1,593 lines of 2,580 (56).
 
+## The new pinned kit
+
+By decision 48, once the mends were in, the suite whole on the triage's commit and on theirs (2,646 and 2,652 tests, 62 and 63), none of them passing with the kit's functions returning None (64), and each new case fallen first (65): the wheel of `5e58981`, the pin before, kept (57); `985de17` pinned (58); the times through the pinned Python, 12 of 12 within their limits: the push of ten commits 0.55 s and 0.51 s, of 3 and 5, the co-author's history 53.3 s of 60 and a whole `git commit` 0.74 s of 1 (59); the proof through its own hooks, in a throwaway clone (60); and the session's checks with the two arguments of the next one, that commit and the freeze's sha256 (61).
+
 ## For the release's note
 
 *Decision 176: what changes for whoever uses v1.0.0. Each line is a row of [the expectation](../expectations/P13b.md).*

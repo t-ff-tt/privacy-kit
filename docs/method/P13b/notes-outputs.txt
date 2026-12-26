@@ -1,6 +1,6 @@
 # P13b's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy; section 30 at the commit of the terms list taken for missing, what the new lines of the public list say of v1.0.0; section 31 at the commit of a PDF and a Git LFS pointer, what the new lines of the public list say of v1.0.0; section 32 at the commit of what is printed of an exception and of a path, what the new lines of the public list say of v1.0.0; section 33 at the commit of the messages and the paths, what the new lines of the public list say of v1.0.0; sections 34 to 44 at the report, what was measured on the code that lands; on 2026-12-26, sections 45 to 52 at the triage of its two readers, what each finding that asked for a run was proved by; sections 53 to 56 at the commit of the two mends, the typed forms, the mutants, the history and the size on the mended code. The clock at this bring, by bring.py's `date`: Sat Dec 26 00:55:28 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-25, sections 1 to 19 at P13b's expectation, with the opening's checks, what v1.0.0 answers to the owner's points of that day, and what the expectation cites of the throwaway copy where the step was written first; sections 20 to 29 at the amendment of that expectation, before any code: the three behaviours that the owner's reader brought, the sweeps beside the pinned kit, Git LFS's own reader and the mended copy; section 30 at the commit of the terms list taken for missing, what the new lines of the public list say of v1.0.0; section 31 at the commit of a PDF and a Git LFS pointer, what the new lines of the public list say of v1.0.0; section 32 at the commit of what is printed of an exception and of a path, what the new lines of the public list say of v1.0.0; section 33 at the commit of the messages and the paths, what the new lines of the public list say of v1.0.0; sections 34 to 44 at the report, what was measured on the code that lands; on 2026-12-26, sections 45 to 52 at the triage of its two readers, what each finding that asked for a run was proved by; sections 53 to 56 at the commit of the two mends, the typed forms, the mutants, the history and the size on the mended code; sections 57 to 65 at the new pinned kit's commit. The clock at this bring, by bring.py's `date`: Sat Dec 26 01:05:48 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13b.out: P13b's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
 
@@ -1910,3 +1910,240 @@ unplaced: 0
 in all: 1,593 lines added outside docs/; src 304
 exit 0
 Sat Dec 26 00:46:17 -03 2026
+
+## 57. pin-wheel-5e58981.out: the wheel of the pin before, 5e58981, kept (decision 48); P13b's close
+
+Sat Dec 26 01:03:16 -03 2026
+pin: wheel of 5e58981da923800ea43f90c5620bf251f069a280 built: privacy_kit-1.1.0.dev0-py3-none-any.whl; sha256 2d9b67be0b813b5469ac38361cd80d194774005a0eae2c1a17ccbc38be6a1270 (recorded beside it); the venv untouched
+wheel exit 0
+Sat Dec 26 01:03:17 -03 2026
+
+## 58. pin-close-p13b.out: the pin of the commit with the two mends; P13b's close
+
+Sat Dec 26 01:03:17 -03 2026
+before: 5e58981da923800ea43f90c5620bf251f069a280
+pin: kit 1.1.0.dev0; pinned commit: 985de17c61cee7849436ea2b9a3328812c8068dd
+pin exit 0
+the commit recorded beside the venv: 985de17c61cee7849436ea2b9a3328812c8068dd
+
+## 59. timing-pin-p13b.out: tools/timing.py whole, through the pinned Python; P13b's close
+
+Sat Dec 26 01:03:18 -03 2026
+the kit: sha256 999b64e8c17d1d2ee8b892d63f48e4f1294767114690668b81ef024ce74b00d1 (src/privacy_kit/, the runner and the reader)
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path, meta_user_id), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.661 s, exit 0; limit 1 s: within
+a commit of 1000 files: 8.076 s, exit 0; limit 10 s: within
+the trap: 2.209 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 634; limit 1048576 bytes: within
+the slowest search: 0.301 s, in this process; limit 2 s: within
+a dense file: 0.698 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 43.490 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 53.274 s, exit 0; limit 60 s: within
+the installed hook: 0.627 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.740 s, exit 0; limit 1 s: within
+a push to a branch the remote has, 10 commits of 1000: 0.547 s, exit 0, 10 commits read; limit 3 s: within
+a push of a new branch, 10 commits of 1000: 0.508 s, exit 0, 10 commits read; limit 5 s: within
+timing: 12 measures; within their limits: 12
+timing exit 0
+Sat Dec 26 01:05:25 -03 2026
+
+## 60. proof-close-p13b.out: the pinned kit's proof through its own hooks, in a throwaway clone; P13b's close
+
+Sat Dec 26 01:05:25 -03 2026
+the clone at 985de17c61ce; the pinned commit 985de17c61ce; the same; the Python: the pinned one
+the remote seeded with the clone's history, before any hook: exit 0
+kit install exit 0; kit status exit 0: kit: the 3 hooks are active
+the categories, by their whole names: leak_check.sh's 10 in a content and the message and 1 in a file's name; this script's 10, and the file's name: the same
+
+## a clean push: exit 0; as expected
+   kit: clean: 1 commit, 1 file, 0 tags, 1 name
+
+## absolute home paths, in a content: exit 1; as expected
+   754b7a841dc6 proof-content-0.txt:2: home_path
+   kit: blocked: 1 finding
+
+## absolute home paths, in the message: exit 1; as expected
+   73fe5b9d75a4 message:3: home_path
+   kit: blocked: 1 finding
+
+## private key blocks, in a content: exit 1; as expected
+   59a634495c60 proof-content-1.txt:2: private_key
+   kit: blocked: 1 finding
+
+## private key blocks, in the message: exit 1; as expected
+   948af776d57e message:3: private_key
+   kit: blocked: 1 finding
+
+## token formats, in a content: exit 1; as expected
+   cc47d38e562b proof-content-2.txt:2: token
+   kit: blocked: 1 finding
+
+## token formats, in the message: exit 1; as expected
+   ecbcb0f3e3ff message:3: token
+   kit: blocked: 1 finding
+
+## assignments with a value, in a content: exit 1; as expected
+   4e2a55a208b4 proof-content-4.yaml:2: password_assignment
+   kit: blocked: 1 finding
+
+## assignments with a value, in the message: exit 1; as expected
+   b36b950795ae message:3: password_assignment
+   kit: blocked: 1 finding
+
+## URLs with credentials, in a content: exit 1; as expected
+   d5bb9caa31c3 proof-content-4.txt:2: url_credentials
+   kit: blocked: 1 finding
+
+## URLs with credentials, in the message: exit 1; as expected
+   339eb66afd20 message:3: url_credentials
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in a content: exit 1; as expected
+   a87e78b230d4 proof-content-5.txt:2: cpf
+   kit: blocked: 1 finding
+
+## CPF-shaped numbers, in the message: exit 1; as expected
+   668b997246f2 message:3: cpf
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in a content: exit 1; as expected
+   8714e9bc81a2 proof-content-6.txt:2: cnpj_numeric
+   kit: blocked: 1 finding
+
+## CNPJ-shaped numbers, in the message: exit 1; as expected
+   6e19423d72e8 message:3: cnpj_numeric
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in a content: exit 1; as expected
+   33ede7d3250d proof-content-7.txt:2: phone
+   kit: blocked: 1 finding
+
+## phone-shaped numbers, in the message: exit 1; as expected
+   954d97b02cd6 message:3: phone
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in a content: exit 1; as expected
+   6d989299b81e proof-content-8.txt:2: email
+   kit: blocked: 1 finding
+
+## e-mail addresses outside reserved domains, in the message: exit 1; as expected
+   7b030a6eabc3 message:3: email
+   kit: blocked: 1 finding
+
+## private terms, in a content: exit 1; as expected
+   dfd7cf706663 proof-content-9.txt:2: private_term
+   kit: blocked: 1 finding
+
+## private terms, in the message: exit 1; as expected
+   df851b6e1a1c message:3: private_term
+   kit: blocked: 1 finding
+
+## private terms, in a file's name: exit 1; as expected
+   b286f50c9f3b notes-[private_term].txt: in the path: private_term
+   kit: blocked: 1 finding
+
+## an author off the list: exit 1; as expected
+   8a51d26ab4ff author: identity
+   kit: blocked: 1 finding
+
+## a tagger off the list: exit 1; as expected
+   tag proof-tagged: tagger: identity
+   kit: blocked: 1 finding
+
+## a branch's name: exit 1; as expected
+   ref proof-[cpf]: in the name: cpf
+   kit: blocked: 1 finding
+
+## a tag's name: exit 1; as expected
+   ref proof-[cpf]: in the name: cpf
+   kit: blocked: 1 finding
+
+## a deletion of a ref whose name holds a value (made with the hooks off): exit 0; as expected
+   kit: clean: 0 commits, 0 files, 0 tags, 0 names
+
+## a clean push, at the end: exit 0; as expected
+   kit: clean: 1 commit, 1 file, 0 tags, 1 name
+
+the remote's refs at the end: 1 (refs/heads/main)
+attempts: 28; as expected: 28; not: 0
+proof exit 0
+Sat Dec 26 01:05:33 -03 2026
+
+## 61. session-checks-close-p13b.out: the session's checks with the two arguments of the next session; P13b's close
+
+Sat Dec 26 01:05:33 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (985de17c61cee7849436ea2b9a3328812c8068dd)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (8ccb136fc5b5f464ceb0f5437d1b0220a7d447c8ae11875007758aaf7a85ec16)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+checks exit 0
+
+## 62. suite-p13b-w6.out: the whole suite on the triage's commit
+
+Sat Dec 26 00:39:27 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 367.61s (0:06:07); expected 343 s of tests
+  no failure
+part 2, 301 functions: exit 0; 769 passed in 331.71s (0:05:31); expected 304 s of tests
+  no failure
+part 3, 302 functions: exit 0; 515 passed in 333.05s (0:05:33); expected 304 s of tests
+  no failure
+part 4, 302 functions: exit 0; 496 passed in 326.60s (0:05:26); expected 304 s of tests
+  no failure
+part 5, 323 functions: exit 0; 862 passed in 328.29s (0:05:28); expected 304 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 2643 deselected in 5.60s
+the longest files: test_counts.py 368 s; test_timing.py 310 s; test_af_instrument.py 151 s; test_rules.py 97 s; test_p13a_push.py 74 s; test_af2_instrument.py 73 s; test_tools.py 70 s; test_p13b_unread.py 44 s
+the longest tests: test_counts_with_the_kit 366 s; test_timing_takes_a_dense_file 58 s; test_timing_times_a_hook_by_its_python 33 s; test_timing_fails_a_program_that_is_not_the_kit 32 s; test_timing_fails_past_a_limit 31 s; test_timing_runs_the_kits_rules 31 s; test_timing_passes_within_its_limits 31 s; test_a_co_author_stands_in_every_message_of_the_second_histo 30 s
+passed 2646 of the 2646 collected; the tree still: yes (d33befe4e07d7245); 374 s
+exit 0
+Sat Dec 26 00:45:42 -03 2026
+
+## 63. suite-p13b-w7.out: the whole suite on the commit of the two mends
+
+Sat Dec 26 00:56:11 -03 2026
+part 1, 1 functions: exit 0; 1 passed in 405.01s (0:06:45); expected 366 s of tests
+  no failure
+part 2, 304 functions: exit 0; 492 passed in 370.88s (0:06:10); expected 329 s of tests
+  no failure
+part 3, 304 functions: exit 0; 510 passed in 367.85s (0:06:07); expected 329 s of tests
+  no failure
+part 4, 305 functions: exit 0; 817 passed in 367.84s (0:06:07); expected 329 s of tests
+  no failure
+part 5, 319 functions: exit 0; 829 passed in 362.61s (0:06:02); expected 329 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 2649 deselected in 5.57s
+the longest files: test_counts.py 405 s; test_timing.py 352 s; test_af_instrument.py 174 s; test_rules.py 108 s; test_p13a_push.py 82 s; test_af2_instrument.py 81 s; test_tools.py 81 s; test_p13b_unread.py 51 s
+the longest tests: test_counts_with_the_kit 404 s; test_timing_takes_a_dense_file 62 s; test_timing_fails_a_hook_that_fails 40 s; test_the_history_s_limit_is_a_limit 38 s; test_a_co_author_stands_in_every_message_of_the_second_histo 37 s; test_timing_passes_within_its_limits 37 s; test_timing_times_a_hook_by_its_python 34 s; test_timing_runs_the_kits_rules 34 s
+passed 2652 of the 2652 collected; the tree still: yes (ea7a37ec827df2f2); 412 s
+exit 0
+Sat Dec 26 01:03:02 -03 2026
+
+## 64. none-w7.out: the None-check on the commit of the two mends
+
+Sat Dec 26 00:48:07 -03 2026
+functions rewritten: 502; tests run: 2652; tests still passing: 0
+exit 0
+Sat Dec 26 00:50:52 -03 2026
+
+## 65. nored-w7.out: tools/no_red.py over the same commit's own test files
+
+Sat Dec 26 00:48:07 -03 2026
+no_red: 4 tests new or changed since the base; with no red: 0; with no mutant: 0
+exit 0
+Sat Dec 26 00:48:09 -03 2026
