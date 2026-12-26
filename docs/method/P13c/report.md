@@ -54,6 +54,10 @@ The [amendment](../expectations/P13c.md)'s rows are every one as written, and it
 
 A blind reviewer, on Claude Fable 5.2, a checker, on Claude Opus 5.6, and the outside review tool, over P13b and P13c together, at the same time and in one triage: 7, 22 and 3 points, and 11 doubts; no leak; every point held ([review.md](review.md); [the checker's, with the tool's](../skeptic/session-p13c-checker.md)). The two took 43 and 19 minutes, and 28.66 dollars; the tool, 10 credits. What is of text or of a test is mended, two mutants with it (39). **What asks for the code is mended by the owner's word,** after [the expectation's amendment](../expectations/P13c.md) (decision 190): two losses against v1.0.0 that the grid did not write, a text of a template inside a call of its own and one with an escaped quote in it (35); a needless refusal, of the two keys that Microsoft publishes for its emulators (38 and 44); a third thing that no reading here saw and the owner's outside reader brought, a shell's variable whose own name is a key; and, by an exception, two points that are not grave: a connection string's field with two blanks before its sign, and npm's `_auth` with Windows' line ends. One more is said in the false alarms' page, and waits: an index with a blank before its bracket.
 
+## The new pinned kit
+
+By decision 48, once the code that the readings asked for was in, the suite whole on the triage's commit, on the amendment's and on the code's (2,911, 2,911 and 2,953 tests, 52 to 54): the wheel of `985de17`, the pin before, kept (47); `ab5ecb4` pinned (48); the times through the pinned Python, each within its limit: the push of ten commits 0.739 s and 0.768 s, of 3 and 5, the co-author's history 50.595 s of 60 and a whole `git commit` 0.724 s of 1 (49); the proof through its own hooks, in a throwaway clone (50); and the session's checks with the two arguments of the next one, that commit and the freeze's sha256 (51). This repository's own history, read by it, is clean (55).
+
 ## For the release's note
 
 *Decision 176: what changes for whoever uses v1.0.0. Each line is a row of [the expectation](../expectations/P13c.md) or a note of a decision.*

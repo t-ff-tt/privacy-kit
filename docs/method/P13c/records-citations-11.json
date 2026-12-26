@@ -1,0 +1,28 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1226,
+   "excerpt": "timing: 12 measures; within their limits: 12"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1221,
+   "excerpt": "a history of 1000 commits, a co-author in each: 50.595 s, exit 0; limit 60 s: within"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1433,
+   "excerpt": "passed 2953 of the 2953 collected; the tree still: yes (eee5a1486892054e); 390 s"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 1444,
+   "excerpt": "kit: clean: 276 commits, 2474 files, 1 tag, 4 names"
+  }
+ ]
+}
