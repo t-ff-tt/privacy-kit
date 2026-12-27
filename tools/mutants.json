@@ -3760,5 +3760,7 @@
  {"id": "readme-role-of-the-ordinary-lines", "kills": "tests/test_p14_ordinary.py::test_the_writer_s_brief_has_its_role", "file": "tools/readme.py",
   "old": "r\"^ordinary-lines\\.md$\"", "new": "r\"^ordinary\\.md$\""},
  {"id": "counts-marker-hidden", "kills": "tests/test_p14_tools.py::test_a_marker_of_documentation_is_no_value_to_hide", "file": "tools/counts.py",
-  "old": " if trap[\"trap\"] != \"marker\"]", "new": "]"}
+  "old": " if trap[\"trap\"] != \"marker\"]", "new": "]"},
+ {"id": "measured-before-is-the-record", "kills": "tests/test_p14_tools.py::test_an_output_of_v1_0_0_names_that_version_s_own_record", "file": "tools/measured.py",
+  "old": "(BEFORE if before else RECORD)", "new": "RECORD"}
 ]

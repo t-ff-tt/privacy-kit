@@ -1,6 +1,7 @@
-"""The kit that v1.0.0's published numbers were measured on (the expectation of P11, E; decisions 102, (4), and 160): one list of its files, in every
-folder of src/privacy_kit/, with the runner and the reader; the record of their sha256, `evaluation/measured.sha256`, taken at the tag v1.0.0, in
-the form that `shasum -a 256 -c` reads; and what a README of a later version owes to it. Once the version holds no `dev`, its files must be the
+"""The kit that a version's published numbers were measured on (the expectation of P11, E; decisions 102, (4), and 160): one list of its files, in every
+folder of src/privacy_kit/, with the runner and the reader; the record of their sha256, `evaluation/measured.sha256`, taken when that version's code
+freezes, in the form that `shasum -a 256 -c` reads; beside it, `evaluation/measured-v1.0.0.sha256`, v1.0.0's own src/ under today's runner and reader, the
+kit that P14 measured beside this one; and what a README of a later version owes to it. Once the version holds no `dev`, its files must be the
 recorded ones, but for the version's own line; and an output of a tool that measures must name the record's kit, by the line that
 `line` gives and the tool prints. With `dev` in the version, both checks sleep: a step may change the kit before it measures it; a version's line in
 a form this tool does not read is never taken for one. A later version's record is taken by `record` again, that line still read as VERSION's.
@@ -11,12 +12,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RECORD, INIT = "evaluation/measured.sha256", "src/privacy_kit/__init__.py"
+BEFORE = "evaluation/measured-v1.0.0.sha256"  # v1.0.0's src/ with today's runner and reader: the kit that P14 measured beside this one (decision 163, its note)
 VERSION = "1.0.0"  # it stays, whatever the record is of: every record and every output reads the version's own line as this one's
 UNNAMED = "1.0.0"  # the one version whose outputs name no kit: apart from VERSION, so that no change of that one puts the checks to sleep
 UNREAD = "not read"  # a version's line in another form than NUMBER's
 OTHERS = ("evaluation/runner.py", "evaluation/reader.py")
 NUMBER = re.compile(rb'^__version__ = "([^"\n]*)"$', re.M)
-SAID = re.compile(r"^the kit: sha256 ([0-9a-f]{64}) ", re.M)
+SAID, OTHER = (re.compile(rf"^the {which}kit: sha256 ([0-9a-f]{{64}}) ", re.M) for which in ("", "other "))  # an output's own kit, and the one beside it
 
 
 def files(root):
@@ -78,11 +80,11 @@ def differing(root):
     return sum(kept.get(name) != now.get(name) for name in kept.keys() | now.keys())
 
 
-def unnamed(root, text):
-    """Why an output's text cannot stand under this root's version, or None: it names no kit, or another than the record's."""
+def unnamed(root, text, before=False, said=SAID):
+    """Why an output's text cannot stand under this root's version, or None: it names no kit, or another than the record's; with `before`, than v1.0.0's record."""
     if released(root) is None:
         return None
-    path = Path(root) / RECORD
+    path = Path(root) / (BEFORE if before else RECORD)
     wanted = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else None
-    said = SAID.findall(text)
-    return None if said and set(said) == {wanted} else "it names another kit than the record's" if said else "it names no kit"
+    named = said.findall(text)
+    return None if named and set(named) == {wanted} else "it names another kit than the record's" if named else "it names no kit"

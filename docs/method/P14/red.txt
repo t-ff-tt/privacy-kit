@@ -30,3 +30,8 @@ FAILED tests/test_p14_ordinary.py::test_the_writer_s_brief_has_its_role - Assert
 
 FAILED tests/test_p14_tools.py::test_a_marker_of_documentation_is_no_value_to_hide - AssertionError
 1 failed
+
+## 5. The freeze: v1.0.0's own record, on the counter's commit
+
+FAILED tests/test_p14_tools.py::test_an_output_of_v1_0_0_names_that_version_s_own_record - AssertionError
+1 failed, 1 passed

@@ -1,0 +1,22 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 404,
+   "excerpt": "the code's freeze: src/privacy_kit/, the runner and the reader, 15 files"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 405,
+   "excerpt": "the kit to be tagged: evaluation/measured.sha256, sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 406,
+   "excerpt": "evaluation/measured-v1.0.0.sha256, sha256 37fc8fc12d722eef753d95d7a3f73322d574121eb3c70351fe055389f3748a75"
+  }
+ ]
+}

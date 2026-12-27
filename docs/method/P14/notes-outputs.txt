@@ -1,6 +1,6 @@
 # P14's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-27, sections 1 to 17 at P14's expectation, with the opening's checks and what the expectation cites of the throwaway copy where the step was written first; 18 and 19 at the ordinary lines' run. The clock at this bring, by bring.py's `date`: Sun Dec 27 03:30:32 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-27, sections 1 to 17 at P14's expectation, with the opening's checks and what the expectation cites of the throwaway copy where the step was written first; 18 and 19 at the ordinary lines' run; 20 at the code's freeze. The clock at this bring, by bring.py's `date`: Sun Dec 27 03:31:43 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p14.out: P14's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
 
@@ -398,3 +398,11 @@ a URL's <user>:<password>: v1.1.0 passes; v1.0.0 passes
 a URL's seu_usuario:sua_senha: v1.1.0 stops; v1.0.0 stops
 exit 0
 Sun Dec 27 03:29:46 -03 2026
+
+## 20. freeze-p14.out: the code's freeze, by counts and sha256: the kit to be tagged, and v1.0.0's src/ with today's runner and reader (decision 191)
+
+the code's freeze: src/privacy_kit/, the runner and the reader, 15 files; the version's own line read as 1.0.0's in both records, whatever it says
+the kit to be tagged: evaluation/measured.sha256, sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8, in the place of 43d4dfc50c25ead0ca8daf4275cab1212204f36866b686876c4620c78dc2773d
+v1.0.0's src/ with today's runner and reader: evaluation/measured-v1.0.0.sha256, sha256 37fc8fc12d722eef753d95d7a3f73322d574121eb3c70351fe055389f3748a75, 15 files
+the files that are the same in both: 2
+the record that v1.0.0's tag holds: none
