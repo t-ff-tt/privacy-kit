@@ -144,6 +144,12 @@ def measured_by(root, binary, config):
     return hashlib.sha256("\n".join(sorted(lines)).encode()).hexdigest()
 
 
+def hidden(built, made):
+    """The values that gitleaks' report may not carry: every planted one, and the clean set's traps but its markers, what documentation writes where a value goes: gitleaks keeps the rest of the line that
+    it matches, a marker on it included, and two of them would fail its whole side (P14)."""
+    return [value for case in built for value in case["values"]] + [trap["value"] for f in made for trap in f["traps"] if trap["trap"] != "marker"]
+
+
 def gitleaks_lines(built, kit, side):
     """The planted set's table (P8's expectation, D): by each of the four content rules, gitleaks, the kit and both together;
     the places gitleaks does not read; its alarms; and the clean set's hits by their position, never a value."""
@@ -220,8 +226,7 @@ def main(argv=None):
             shipped = outcomes[:-1] if branch == "without_word" else shipped
         if args.gitleaks:
             from evaluation import gitleaks
-            values = [value for case in built for value in case["values"]] + [trap["value"] for f in made for trap in f["traps"]]
-            side = gitleaks.measured(built, shipped, clean_case, args.gitleaks, values)
+            side = gitleaks.measured(built, shipped, clean_case, args.gitleaks, hidden(built, made))
             print("\n".join(gitleaks_lines(built, shipped, side)))
             code = code or bool(side["failed"])
     return 0 if found == [] and code == 0 else 1

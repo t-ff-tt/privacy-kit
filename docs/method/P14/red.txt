@@ -25,3 +25,8 @@ FAILED tests/test_p14_ordinary.py::test_two_versions_are_counted_over_the_same_l
 
 FAILED tests/test_p14_ordinary.py::test_the_writer_s_brief_has_its_role - AssertionError
 1 failed
+
+## 4. C0, a marker of documentation beside what gitleaks redacts, on the ordinary lines' commit
+
+FAILED tests/test_p14_tools.py::test_a_marker_of_documentation_is_no_value_to_hide - AssertionError
+1 failed

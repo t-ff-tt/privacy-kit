@@ -3758,5 +3758,7 @@
  {"id": "ordinary-slip-for-nothing", "kills": "tests/test_p14_ordinary.py::test_each_stopped_line_has_its_class[one whose refusal is right]", "file": "tools/ordinary.py",
   "old": "{len(set(here) - right)} here", "new": "{len(here)} here"},
  {"id": "readme-role-of-the-ordinary-lines", "kills": "tests/test_p14_ordinary.py::test_the_writer_s_brief_has_its_role", "file": "tools/readme.py",
-  "old": "r\"^ordinary-lines\\.md$\"", "new": "r\"^ordinary\\.md$\""}
+  "old": "r\"^ordinary-lines\\.md$\"", "new": "r\"^ordinary\\.md$\""},
+ {"id": "counts-marker-hidden", "kills": "tests/test_p14_tools.py::test_a_marker_of_documentation_is_no_value_to_hide", "file": "tools/counts.py",
+  "old": " if trap[\"trap\"] != \"marker\"]", "new": "]"}
 ]
