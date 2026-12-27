@@ -11,6 +11,7 @@ import subprocess
 import pytest
 
 from evaluation import planted
+from gits import SINCE_2_45
 from privacy_kit import cli
 from repos import ENVIRONMENT, IDENTITY, committed, git, head, made
 from test_push import blocked, clean, line, push
@@ -54,8 +55,8 @@ def both(capsys, ending):
 
 
 @pytest.mark.parametrize("settings, sign", [
-    ([], "#"), ([("core.commentChar", ";")], ";"), ([("core.commentString", "//")], "//"), ([("core.commentChar", "auto")], ";"),
-    ([("core.commentChar", ";"), ("core.commentString", "%%")], "%%")], ids=["none", "char", "string", "auto", "the last one read"])
+    ([], "#"), ([("core.commentChar", ";")], ";"), pytest.param([("core.commentString", "//")], "//", marks=SINCE_2_45), ([("core.commentChar", "auto")], ";"),
+    pytest.param([("core.commentChar", ";"), ("core.commentString", "%%")], "%%", marks=SINCE_2_45)], ids=["none", "char", "string", "auto", "the last one read"])
 def test_a_trailer_above_git_s_own_comments_is_read(repo, capsys, settings, sign):  # CC1
     for key, value in settings:
         git(repo, "config", key, value)

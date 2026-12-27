@@ -35,3 +35,15 @@ FAILED tests/test_p14_tools.py::test_a_marker_of_documentation_is_no_value_to_hi
 
 FAILED tests/test_p14_tools.py::test_an_output_of_v1_0_0_names_that_version_s_own_record - AssertionError
 1 failed, 1 passed
+
+## 6. B, the same tests as they were, on git version 2.36.0
+
+FAILED tests/test_af2_identity.py::test_the_kit_agrees_with_git_on_every_ascii_character - AssertionError
+FAILED tests/test_af_build.py::test_an_identity_ending_in_a_dot_is_recorded - AssertionError
+FAILED tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[string] - AssertionError
+FAILED tests/test_p13a_trailers.py::test_a_trailer_above_git_s_own_comments_is_read[the last one read] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_ctrl_c_ends_with_one_line[a commit's hook-while it loads] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_ctrl_c_ends_with_one_line[a commit's hook-while it searches] - AssertionError
+FAILED tests/test_p13b_doors.py::test_a_folder_that_the_environment_trusts_has_the_hooks_installed - AssertionError
+FAILED tests/test_p13b_doors.py::test_any_other_hooks_path_goes_on_refused[one that Git cannot expand] - AssertionError
+8 failed, 9 passed, 89 deselected

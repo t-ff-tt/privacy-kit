@@ -16,6 +16,7 @@ import pytest
 
 from caught import caught
 from evaluation import planted
+from gits import VERSION
 from privacy_kit import identities
 from privacy_kit.cli import main
 from repos import EMAIL, ENVIRONMENT, IDENTITY, NAME, committed, listed, made
@@ -114,7 +115,8 @@ def test_the_kit_agrees_with_git_on_every_ascii_character(tmp_path):  # AI4: the
         kit = parsed(line)
         if (isinstance(kit, set) and line in kit) != git_records(tmp_path, name, email):
             disagree.append(label)
-    assert (len(cases), disagree) == (756, [])
+    dots = [] if VERSION >= (2, 42) else [f"{where}: U+002E" for where in ("name start", "name end", "e-mail start", "e-mail end")]  # which an older Git takes out, and the list keeps
+    assert (len(cases), disagree) == (756, dots)
 
 
 def test_a_name_ending_in_a_no_break_space_is_read_as_git_records_it(repo, capsys, monkeypatch):  # AI5

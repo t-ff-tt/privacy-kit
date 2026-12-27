@@ -15,6 +15,7 @@ import pytest
 from caught import caught
 from evaluation import planted, reader
 from evaluation.masked import MaskedValue
+from gits import VERSION
 
 WHO = "Lume Rava <lume.rava@example.org>"
 DEFAULT = "Kasu Tozi <kasu.tozi@example.org>"
@@ -130,7 +131,8 @@ def test_an_identity_git_records_otherwise_is_refused(tmp_path, field, fields): 
 def test_an_identity_ending_in_a_dot_is_recorded(tmp_path):  # AB8
     who = "Lume Rava Jr. <lume.rava@example.org>"
     got = caught(named, lambda: reader.commit(case(author=who, committer=who), tmp_path / "repo"))
-    assert (got, git(tmp_path / "repo", "log", "-1", "--format=%an <%ae>")) == (None, (who + "\n").encode())
+    kept = VERSION >= (2, 42)  # an older Git takes the last period out, and the reader says so
+    assert (got, git(tmp_path / "repo", "log", "-1", "--format=%an <%ae>") if kept else None) == ((None, (who + "\n").encode()) if kept else ("NotFaithful: author", None))
 
 
 def test_an_identity_ending_in_a_no_break_space_is_recorded(tmp_path):  # AB8b

@@ -17,6 +17,7 @@ import pytest
 
 import test_install
 from canary import Held
+from gits import VERSION
 from privacy_kit.engine import Engine
 from test_install import INSIDE, NAMES, WORKTREES, git, hooks, installed, kit, lines, token_line
 from test_p13b_said import in_process
@@ -25,6 +26,7 @@ from venvs import make_venv
 
 home, repo, python = test_install.home, test_install.repo, test_install.python  # its fixtures
 NOWHERE = "kit: Git gives no working tree here; git status says why"
+NO_TREE = f"{NOWHERE}: the kit's hooks live in a repository's hooks folder"
 MISSING = "kit: Git was not found: install it, or put it on the PATH"
 INTERRUPTED = "kit: interrupted; nothing passed"
 OWN = ("kit: core.hooksPath names this repository's own hooks folder: Git would run the hooks there, but the kit installs under no core.hooksPath; "
@@ -71,6 +73,9 @@ def test_a_relative_hooks_path_is_refused_for_a_linked_worktree_s_sake(repo, pyt
 @pytest.mark.parametrize("value", ["", "{home}/elsewhere", "~/hooks", "~no-such-user-of-p13b/hooks"], ids=["empty", "another folder", "under the home", "one that Git cannot expand"])
 def test_any_other_hooks_path_goes_on_refused(repo, python, home, value):  # C4: with the empty one, Git runs no hook at all
     value = value.format(home=home)
+    if subprocess.run(["git", "-c", f"core.hooksPath={value}", "rev-parse", "--show-toplevel"], cwd=repo, capture_output=True).returncode:  # an older Git gives no tree under a value that it cannot expand
+        assert refused(repo, python, value) == (4, NO_TREE)
+        return
     assert refused(repo, python, value) == (4, HOOKSPATH)
     installed(python, repo)
     git(repo, "config", "core.hooksPath", value)
@@ -132,6 +137,9 @@ def test_a_folder_that_the_environment_trusts_has_the_hooks_installed(repo, home
     for name, value in {"COUNT": "1", "KEY_0": "safe.directory", "VALUE_0": "*"}.items():
         monkeypatch.setenv(f"GIT_CONFIG_{name}", value)
     install, status = kit(python, "install", cwd=repo), kit(python, "status", cwd=repo)
+    if VERSION < (2, 38):  # which reads `safe.directory` from no variable, so that the folder stays another's
+        assert [(done.returncode, done.stderr.splitlines()[-1:]) for done in (install, status)] == [(4, [NO_TREE])] * 2
+        return
     assert (install.returncode, len(lines(install)[0]), status.returncode, lines(status)[0][-1:]) == (0, 4, 0, ["kit: the 3 hooks are active"])
 
 
@@ -255,6 +263,8 @@ def test_a_ctrl_c_ends_with_one_line(repo, home, door, when):  # D4
     before = git(repo, "rev-parse", "HEAD").stdout
     command = {"a scan": [str(own), "-I", "-m", "privacy_kit", "scan", "a.txt"], "the kit command": [str(own), "-I", "-c", SCRIPT, "scan", "a.txt"], "a commit's hook": ["git", "commit", "-q", "-m", "one"]}[door]
     said = [test_install.OFF, INTERRUPTED] if when == "while it searches" else [INTERRUPTED]
+    if door == "a commit's hook" and VERSION < (2, 37):
+        said.remove(INTERRUPTED)  # the commit does not happen there either, but that Git hands on no more of what an interrupted hook says
     assert (ctrl_c(command, repo, marker), git(repo, "rev-parse", "HEAD").stdout == before) == ((True, -signal.SIGINT, [], said), True)
 
 
