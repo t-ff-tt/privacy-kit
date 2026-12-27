@@ -139,7 +139,7 @@ A gap of one or two cases may be chance. A script writes every measured number h
 
 ## How it was made
 
-Claude Code wrote the code, the tests and the records. I set the method, made every decision but the license, and let no push go without my ok. Each step had its expectation written before its code; in the risky ones, an agent that had not seen the author's report then tried to break it. Before the blind run, a pre-mortem and a blind review caught three failures, each fixed with its test. The kit's own hooks refused my records <!-- n: own-refusals -->9<!-- /n --> times.
+Claude Code wrote the code, the tests and the records. I set the method, made every decision but the license, and let no push go without my ok. Each step had its expectation written before its code; in the risky ones, an agent that had not seen the author's report then tried to break it. Before the blind run, a pre-mortem and a blind review caught three failures, each fixed with its test. All <!-- n: planted-defects -->1,914<!-- /n --> defects planted in the code were caught, each by its own test. The kit's own hooks refused my records <!-- n: own-refusals -->9<!-- /n --> times.
 
 [The process and its counts](docs/how-it-was-made.md). [How to report a flaw](SECURITY.md).
 

@@ -1,6 +1,6 @@
 # Privacy kit
 
-<!-- translated from README.md, whose own words have the sha256 f62cfb181bcb02ab9eeae84fc76bbd17f00c6aec0d305ca6d3380048839fab9f -->
+<!-- translated from README.md, whose own words have the sha256 81d534221bfdb927ae2f59e67dd16449c2284843481c8ab5b3f446f1bf369952 -->
 
 [English](README.md) | **Português** (links em inglês)
 
@@ -141,7 +141,7 @@ Uma diferença de um ou dois casos pode ser acaso. Um script escreve cada númer
 
 ## Como foi feito
 
-O Claude Code escreveu o código, os testes e os registros. Eu montei o método, tomei todas as decisões, menos a da licença, e não deixei sair nenhum push sem o meu ok. Cada passo teve o resultado esperado escrito antes do código; nos de mais risco, um agente que não tinha visto o relatório do autor tentou quebrá-lo. Antes da corrida às cegas, um pré-mortem e uma revisão às cegas pegaram três falhas, cada uma consertada com o seu teste. Os hooks do próprio kit recusaram os meus registros <!-- n: own-refusals -->9<!-- /n --> vezes.
+O Claude Code escreveu o código, os testes e os registros. Eu montei o método, tomei todas as decisões, menos a da licença, e não deixei sair nenhum push sem o meu ok. Cada passo teve o resultado esperado escrito antes do código; nos de mais risco, um agente que não tinha visto o relatório do autor tentou quebrá-lo. Antes da corrida às cegas, um pré-mortem e uma revisão às cegas pegaram três falhas, cada uma consertada com o seu teste. Os <!-- n: planted-defects-pt -->1.914<!-- /n --> defeitos plantados no código foram todos pegos, cada um pelo seu teste. Os hooks do próprio kit recusaram os meus registros <!-- n: own-refusals -->9<!-- /n --> vezes.
 
 [O processo e as contas dele](docs/how-it-was-made.md). [Como avisar de uma falha](SECURITY.md).
 

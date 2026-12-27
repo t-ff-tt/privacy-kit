@@ -1,0 +1,136 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6239,
+   "excerpt": "mutants: 1922; killed by their case: 1922"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3822,
+   "excerpt": "mutants: 1921; killed by their case: 1911"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 4309,
+   "excerpt": "ok: the list at the freeze: entries, distinct defects, on it more than once, of these on it exactly twice and with another case: (1922, 1914, 8, 8); that declare a fall: 10, and die there, by the acceptance's instrument over the whole list (instrument-all-p14.out); 52 more declare what stops before the assertion at which they die"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6247,
+   "excerpt": "src/privacy_kit/: 13 modules; imports from outside the standard library: 0 []; imports of a network module: 0 [] (urllib.parse only reads a text)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6248,
+   "excerpt": "decisions: 192; with a line of when it is closed: 192; lacking it: []"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6249,
+   "excerpt": "the tests with neither a proved red nor a mutant, as P9 named them: 67; in the tree today: 67; named by a mutant of today's list: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6250,
+   "excerpt": "the links of the repository's own pages to a file of it: 2717, in 170 pages; 510 of them to a heading or to a line; that lead nowhere: 0 []"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6258,
+   "excerpt": "pages-p14.out: exit 0; its last line: pages: 12 blocks, 0 problems; lines the same as the recorded one's: 13 of 13"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6259,
+   "excerpt": "pages-forms-p14.out: exit 0; its last line: the two lists: 80 and 28 items; forms 180, ways out 34, 9 of them with another writing too; not as said: 0; lines the same as the recorded one's: 258 of 258"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6260,
+   "excerpt": "architecture-p14.out: exit 0; its last line: sentences 17; not so: 0; lines the same as the recorded one's: 18 of 18"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6261,
+   "excerpt": "distinct-defects-p14.out: exit 0; its last line: ok: the list at the freeze: entries, distinct defects, on it more than once, of these on it exactly twice and with another case: (1922, 1914, 8, 8); that declare a fall: 10, and die there, by the acce; lines the same as the recorded one's: 10 of 10"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6262,
+   "excerpt": "the largest file of the tree: docs/method/P10/notes-outputs.txt, 591179 bytes; the table of the times says 591179: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6288,
+   "excerpt": "the step's own diff: +2047 -387 outside docs/; the sum of its commits' 2085; src/ +1"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6289,
+   "excerpt": "the mutants from 1871 to 1922: new 52, out 1, moved 33"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6290,
+   "excerpt": "by place: tools/ 817; tools/mutants.json 140; tests/ 511; evaluation/ 339; the READMEs, SECURITY.md and AGENTS.md 233; the CI 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6297,
+   "excerpt": "tests: 1256 before, 1294 after"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6325,
+   "excerpt": "the lots: p13c, typed; scripts and configuration files read: 14,903"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6326,
+   "excerpt": "a path right after `$PWD:`: 3 files"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6356,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6386,
+   "excerpt": "the pushed commit 3e101c1ef065; the remote's refs 4; expected 4; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6397,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6461,
+   "excerpt": "uploaded: yes"
+  }
+ ]
+}
