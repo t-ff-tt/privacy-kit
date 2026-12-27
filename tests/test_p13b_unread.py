@@ -148,7 +148,7 @@ def test_the_corpus_counts_as_the_kit_does(tmp_path):  # A8: what the measure of
     for name, data in {"a.pdf": b"%PDF-1.4\nno NUL here\n", "b.txt": b"one\n", "c.bin": b"\0"}.items():
         (folder / name).write_bytes(data)
     (tmp_path / "manifest.json").write_text(json.dumps([{"repository": "o/r"}]))
-    assert counted(tmp_path) == (0, ["binary", None, "binary"], [])
+    assert counted(tmp_path) == (0, ["pdf", None, "binary"], [])  # each in review by its own cause (P14)
 
 
 # D. What could not be read is never "not there": the terms list, step by step of its path

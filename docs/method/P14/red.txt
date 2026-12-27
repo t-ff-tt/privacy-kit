@@ -47,3 +47,15 @@ FAILED tests/test_p13b_doors.py::test_a_ctrl_c_ends_with_one_line[a commit's hoo
 FAILED tests/test_p13b_doors.py::test_a_folder_that_the_environment_trusts_has_the_hooks_installed - AssertionError
 FAILED tests/test_p13b_doors.py::test_any_other_hooks_path_goes_on_refused[one that Git cannot expand] - AssertionError
 8 failed, 9 passed, 89 deselected
+
+## 7. C1, the corpus's tool: a PDF and a pointer searched, and two versions in one run, on the tests' commit for the oldest Git
+
+FAILED tests/test_p13b_unread.py::test_the_corpus_counts_as_the_kit_does - AssertionError
+FAILED tests/test_p14_corpus.py::test_a_version_that_is_not_the_one_given_is_refused - AssertionError
+FAILED tests/test_p14_corpus.py::test_the_files_with_an_e_mail_more_say_how_its_sign_is_written - AssertionError
+FAILED tests/test_p14_corpus.py::test_the_two_versions_print_no_value_nor_path - AssertionError
+FAILED tests/test_p14_corpus.py::test_two_versions_read_each_file_in_one_run - AssertionError
+FAILED tests/test_p14_corpus.py::test_what_a_pdf_has_in_clear_is_searched[measure] - AssertionError
+FAILED tests/test_p14_corpus.py::test_what_a_pdf_has_in_clear_is_searched[secrets] - AssertionError
+6 failed
+1 failed, 73 deselected
