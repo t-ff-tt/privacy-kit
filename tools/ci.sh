@@ -18,3 +18,5 @@ python tools/none_check.py
 kit --no-private-terms repository
 # The README's install, to the letter, from this checkout (P10's G)
 python tools/clean_clone.py --from-checkout .
+# And the command blocks of the pages that whoever adopts the kit follows, with the example of a CI on three clones (P14's D; decisions 173 and 176)
+python tools/pages.py --from-checkout .

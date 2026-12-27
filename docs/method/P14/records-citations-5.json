@@ -1,0 +1,58 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1223,
+   "excerpt": "git version 2.36.0: 15 passed, 2 skipped, 89 deselected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1249,
+   "excerpt": "2 skipped, as many as an older Git cannot be asked; the tree still: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1268,
+   "excerpt": "pages: 12 blocks, 0 problems"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1275,
+   "excerpt": "whose committer is GitHub's own line of the page, 30"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1287,
+   "excerpt": "now, with its two lines in the list: exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1528,
+   "excerpt": "the two lists: 78 and 26 items; forms 164, ways out 27, 7 of them with another writing too; not as said: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1545,
+   "excerpt": "in these: 722 lines of 722"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1535,
+   "excerpt": "renamed places: 346 of 454"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1560,
+   "excerpt": "in all, found by v1.0.0 and not by v1.1.0: 0"
+  }
+ ]
+}

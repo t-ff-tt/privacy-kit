@@ -1,6 +1,6 @@
 # Using the kit
 
-*What the README leaves to this page (decisions 154 and 159): how each command is used, the private terms list, what to do beside a hook you already have, each shape the kit blocks and where it looks for it, the exit codes, and how to take the kit out. What passes with no alarm is in [not-caught.md](not-caught.md).*
+*What the README leaves to this page (decisions 154 and 159): how each command is used, how to update it, how to enter a repository that already has a history, pull requests merged on GitHub, a CI, the private terms list, what to do beside a hook you already have, each shape the kit blocks and where it looks for it, the exit codes, and how to take the kit out. The CI runs each command block of this page as it stands (`tools/pages.py`). What passes with no alarm is in [not-caught.md](not-caught.md).*
 
 ## The commands
 
@@ -10,11 +10,11 @@
 
 The kit's own commands, each typed as `~/.privacy-kit/bin/kit` and its name when it is installed as the README says:
 
-- `kit install` writes the three hooks in the repository you are in. Where one of them exists already, or a `core.hooksPath` is set, it says so and writes none, exit 4.
+- `kit install` writes the three hooks in the repository you are in. Where one of them exists already, a `core.hooksPath` is set, the hooks folder may not be read, or the kit itself lives inside the repository, it says so and writes none, exit 4.
 - `kit status` says whether the three hooks are the kit's and would run; when they are, its last line is `kit: the 3 hooks are active`.
 - `kit scan <path> ...` reads the files you name, as they are on disk.
 - `kit commit` reads what the next commit holds, and who commits, as the pre-commit hook does.
-- `kit repository` reads every ref's history, then prints the exceptions and the identities list whole: each name and e-mail of that list is in its output, a CI's log included (docs/PLAN.md, 2.7).
+- `kit repository` reads every ref's history, then prints the exceptions, what a finding hides hidden in them too, and the identities list whole: each name and e-mail of that list is in its output, a CI's log included (docs/PLAN.md, 2.7).
 - `kit hook <name>` is what each hook runs; Git calls it, not you.
 
 Before the command's name, `--terms <file>` reads the private terms from that file, in place of `~/.config/privacy-kit/private-terms.txt`, and `--no-private-terms` reads none, and says so.
@@ -27,12 +27,85 @@ The commit exits 1. Before you publish, `kit repository` reads the whole history
 
 Give the message with `-m` or `-F`. From an editor, the commit-msg hook also reads the template's comment lines and, with `git commit -v`, the diff, so a value on a line you remove stops the commit too (decision 69; [the step P10b's outputs](method/P10b/notes-outputs.txt), 37).
 
-Past a thousand commits, run `git fetch` before the first push of a new branch or tag: the kit leaves out only what the destination has and your clone knows, and otherwise reads the whole history, other people's commits included (decision 76).
+At the push of a new branch or of a new tag, the kit asks the push's destination what it already has, and reads what it lacks alone. When its last line asks for a `git fetch`, a branch of the destination has moved since your last one, and what it brought was read again: after a fetch, the next push reads less. A destination that keeps quiet is waited for 60 seconds; then, up to 1,000 commits, the whole history is read again, and past them the push stops, exit 4 (decision 182).
+
+## What it asks for
+
+Git 2.36 or newer, the first whose `git worktree list` has the `-z` that `kit install` asks for, and Python 3.13 or newer; on Debian and Ubuntu, the `python3-venv` package too. The suite ran on Git 2.36.0 on one Mac, and runs on every push on GitHub's own Ubuntu and macOS. Before Git 2.42, a name that ends in a period, as `Ana Example Jr.`, loses it when Git records it: write it in the identities list with no period, or each of that person's commits is refused. Before 2.45, a partial clone opens a connection for each thing that it lacks.
+
+## Updating the kit
+
+From v1.0.0, install the new version over the old one, in the same folder; the three hooks stay as they are, and no repository asks for `kit install` again:
+
+<!-- run: update -->
+```sh
+git clone --branch v1.1.0 <repository-url> privacy-kit-1.1.0
+~/.privacy-kit/bin/pip install --no-user ./privacy-kit-1.1.0
+~/.privacy-kit/bin/kit --version
+```
+
+This version stops shapes that v1.0.0 let by, so run `~/.privacy-kit/bin/kit repository` once in each repository before the next push, and read what it names. A few exceptions written under v1.0.0 stop being enough, since the excerpt that they lift is another now, and some are no longer needed, as one for `https://x-access-token:${GH_TOKEN}@github.com/...`: the release's note names both. If you joined the kit to a pre-push of your own by v1.0.0's page, delete that joined `pre-push`, not its `.mine`, and run [the block below](#beside-a-hook-you-already-have) again: the kit now goes first at the push.
+
+## A repository that already has a history
+
+The identities list comes first. This writes it from the history itself: each author and committer, each tagger, and each person that a co-author or a sign-off line names, once:
+
+<!-- run: history -->
+```sh
+mkdir -p .privacy-kit
+{
+  git log --all --format='%an <%ae>%n%cn <%ce>'
+  git log --all --format='%(trailers:key=Co-authored-by,valueonly)%(trailers:key=Signed-off-by,valueonly)'
+  git for-each-ref refs/tags --format='%(taggername) %(taggeremail)'
+} | sed '/^ *$/d' | sort -u > .privacy-kit/identities
+git add .privacy-kit/identities
+```
+
+Read it before you commit it: it is the list of who may appear in your history, and `kit repository` prints it whole. Then `~/.privacy-kit/bin/kit repository` reads everything. Of each line that it prints, one of three things is true: it is a real secret, which you revoke at its vendor first, since the history keeps it; it is a false alarm, and gets [an exception](false-alarms.md), for whose sha256 the kit reads the version that the history holds; or it is a personal datum already published, which only a rewrite of the history takes out.
+
+## Pull requests merged on GitHub
+
+GitHub signs what its buttons make. A merge, a squash or an edit in the browser has `GitHub <noreply@github.com>` as its committer and you as its author, by the address that your account gives there. Turn on "Keep my email addresses private", in your account's e-mail settings, so that it is one that GitHub makes for you, and put both lines in the list, or a CI that runs the kit stops at `author: identity` and `committer: identity`:
+
+```
+GitHub <noreply@github.com>
+<your name> <<your number>+<your user>@users.noreply.github.com>
+```
+
+That page shows your line's whole address; one made before July 2017 may have no number. Neither address is a personal one. A bot that commits, as Dependabot, needs its own line too.
+
+## A CI that reads the whole history
+
+The hooks live in your clone, so a new clone has none, and neither has a commit made in the browser. This workflow, in `.github/workflows/privacy.yml`, reads the whole history at each push. What it finds has already left your machine: it says that a gate was missing, and takes no gate's place.
+
+<!-- run: ci -->
+```yaml
+name: privacy
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  kit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0  # the whole history: the kit refuses a shallow clone, exit 4
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install "git+<repository-url>@v1.1.0"
+      - run: kit --no-private-terms repository
+```
+
+It has no private terms list, which stays on your machine. A scanner of every vendor's tokens fits in the same job, beside it.
 
 ## The private terms list
 
 Write the words that only you know to be private, such as a client's name or a project's code name, one term a line, in `~/.config/privacy-kit/private-terms.txt`, outside every repository. Nothing makes its folder for you:
 
+<!-- run: terms-folder -->
 ```sh
 mkdir -p ~/.config/privacy-kit
 ```
@@ -45,16 +118,17 @@ Blue Heron
 word:Iris
 ```
 
-A term is found wherever it stands as you wrote it, inside a longer word too, ignoring case and accents: `Blue Heron` finds neither `blue-heron` nor `BlueHeron`, which ask for a line each. `word:` before a term asks for the whole word, so `word:Iris` leaves `Irish` alone. A hit stops the commit or the push as `private_term`. The kit never prints the term it found, and no exception lifts one; but a file let through whole passes unread, its terms too.
+A term is found wherever it stands as you wrote it, inside a longer word too, ignoring case and accents; and, as whole words, as a program or a file writes it: with one `_` or one `-` between its words, in a link, with an escape in an accent's place, or broken at a line's end. So `Blue Heron` finds `blue_heron` and `blue-heron`, and not `BlueHeron`, which asks for a line of its own ([what is not undone](not-caught.md#tokens-numbers-addresses-and-names)). `word:` before a term asks for the whole word, so `word:Iris` leaves `Irish` alone. A hit stops the commit or the push as `private_term`. The kit never prints the term it found, and no exception lifts one; but a file let through whole passes unread, its terms too, unless it is a PDF or a Git LFS pointer, which are searched first.
 
 With no list, each run says so and goes on. To stop instead, stage `.privacy-kit/config.toml` with one line, `private_terms = "required"`: a run that finds no list then ends in review, exit 3. An empty list ends there always. A CI has no list, so its command is `kit --no-private-terms repository`.
 
-The private terms cost in proportion to their list: with 500 terms, a run over one file of 1 MiB took 1.90 s on a MacBook Air M4, its start included, and a search past its 2 s limit sends the file to review (decision 69; [P10b's outputs](method/P10b/notes-outputs.txt), 18).
+The private terms cost by what a file writes another way, and by the list: on the text that costs most, 1 MiB with a term's longest word all over it, a search takes 1.33 s with 100 terms and 1.86 s with 500, on a MacBook Air M4; one past its 2 s limit sends the file to review (decision 69; [P13c's outputs](method/P13c/notes-outputs.txt), 63).
 
 ## Beside a hook you already have
 
-`kit install` writes none of its three hooks where one of their names is taken or a `core.hooksPath` is set. If you no longer need the old hook, move it away and run `kit install` again. To keep it, run this in the repository: under each of the three names it writes a small file that runs yours first, kept beside it as `<name>.mine`, and then the kit. It takes a hook in any language, the pre-commit framework's, and those of a `core.hooksPath` of your own; it writes over nothing, and a second run changes nothing. A hook of yours that the framework keeps as `.legacy` is copied to `.legacy.mine`, because the framework's next install writes over it.
+`kit install` writes none of its three hooks where one of their names is taken or a `core.hooksPath` is set. If you no longer need the old hook, move it away and run `kit install` again. To keep it, run this in the repository: under each of the three names it writes a small file that runs both, yours kept beside it as `<name>.mine`: yours first at the commit, where it may still change what the commit holds, and the kit's first at the push, where a hook as Git LFS's sends your files before Git sends the commits. It takes a hook in any language, the pre-commit framework's, and those of a `core.hooksPath` of your own; it writes over nothing, and a second run changes nothing. A hook of yours that the framework keeps as `.legacy` is copied to `.legacy.mine`, because the framework's next install writes over it.
 
+<!-- run: joined -->
 ```sh
 (
   cd "$(git rev-parse --show-toplevel)" && cd "$(git rev-parse --git-path hooks)" && set -C &&
@@ -64,31 +138,37 @@ The private terms cost in proportion to their list: with 500 terms, a run over o
     [ ! -e "$name" ] || mv -n "$name" "$name.mine"
     cat > "$name" <<'EOF' && chmod +x "$name"
 #!/bin/sh
-# The privacy kit's hook beside yours: yours first, kept as this file's name and .mine, then the kit's.
+# The privacy kit's hook beside yours, kept as this file's name and .mine: yours first at the commit, the kit's first at the push.
 input=$(cat)
+name=$(basename "$0" | cut -d. -f1)
 hand() { [ -z "$input" ] || printf '%s\n' "$input"; }
-if [ -x "$0.mine" ]; then hand | "$0.mine" "$@" || exit 1; fi
-hand | ~/.privacy-kit/bin/python -I -m privacy_kit hook "$(basename "$0" | cut -d. -f1)" -- "$@"
+yours() { [ ! -x "$0.mine" ] || hand | "$0.mine" "$@"; }
+kit() { hand | ~/.privacy-kit/bin/python -I -m privacy_kit hook "$name" -- "$@"; }
+if [ "$name" = pre-push ]; then kit "$@" && yours "$@"; else yours "$@" && kit "$@"; fi
 EOF
   done
 )
 ```
 
-husky 9 keeps its hooks in `.husky/`; there, add the kit's line to each instead, at the top of the repository:
+husky 9 keeps its hooks in `.husky/`; there, add the kit's line to each instead, at the end of the first two and at the top of the pre-push, from the top of the repository:
 
+<!-- run: husky -->
 ```sh
 for name in pre-commit commit-msg pre-push; do
-  grep -qs "privacy_kit hook" ".husky/$name" ||
-    printf '\n~/.privacy-kit/bin/python -I -m privacy_kit hook %s -- "$@"\n' "$name" >> ".husky/$name"
+  if grep -qs "privacy_kit hook" ".husky/$name"; then continue; fi
+  yours=$(cat ".husky/$name" 2>/dev/null)
+  kit="~/.privacy-kit/bin/python -I -m privacy_kit hook $name -- \"\$@\""
+  if [ "$name" = pre-push ]; then printf '%s\n%s\n' "$kit" "$yours"; else printf '%s\n%s\n' "$yours" "$kit"; fi > ".husky/$name"
 done
 ```
 
-If your `.husky/pre-push` reads what Git hands it, keep that first, `refs=$(cat)`, and hand it to both, with `printf '%s\n' "$refs" |` before your command and before the kit's.
+If your `.husky/pre-push` reads what Git hands it, keep that first, `refs=$(cat)`, and hand it to both, with `printf '%s\n' "$refs" |` before the kit's command and before yours.
 
 Three limits. A `core.hooksPath` set for the whole machine then runs the kit in every repository, and one with no `.privacy-kit/identities` stops at every commit. Hooks that the repository holds, as husky's, go with it: whoever clones it without the kit at `~/.privacy-kit` cannot commit. And a tool you add later may leave hooks out: husky leaves out the kit until its line is in husky's files, and the pre-commit framework leaves out a hook of yours kept as `.mine`.
 
 `kit status` knows only the hooks that `kit install` wrote, so try yours. The first two of these must stop, at `author: identity` and at `trailer:3: identity`; the third sends nothing, and the kit's last line there must not end in `0 names`, which says that what leaves never reached it:
 
+<!-- run: try-yours -->
 ```sh
 git -c user.name=Nobody -c user.email=nobody@example.com commit --allow-empty -m "try the kit"
 git commit --allow-empty -m "try the kit" -m "Co-authored-by: Nobody <nobody@example.com>"
@@ -99,22 +179,23 @@ If one of the first two makes a commit, that hook did not run; `git reset --soft
 
 ## What it blocks
 
-- **Secrets:** a private-key block (PEM, OpenSSH, PGP); a token with one of six vendors' prefixes (GitHub, Anthropic, OpenAI, AWS, Slack, HubSpot), its body by the kit's own rule; a password assignment, a key such as `password`, `senha`, `token` or `api_key` given a literal value of 8 characters or more; a URL with a user and a password; a `.env` file, by its path.
-- **Personal data:** a CPF and a CNPJ, numeric and alphanumeric, by their check digits; a phone number with an area code of the kit's list of 67 (docs/PLAN.md, 2.2); an e-mail address, unless its domain is reserved; an absolute path of a home folder; and, from v1.1.0, the id that Meta gives a WhatsApp user of a business: a country's two letters, a period and 15 digits or more, with `ENT.` before them in a parent's (decision 164).
+- **Secrets:** a private-key block (PEM, OpenSSH, PGP); a token with one of six vendors' prefixes (GitHub, Anthropic, OpenAI, AWS, Slack, HubSpot), its body by the kit's own rule; a password assignment, a key such as `password`, `senha`, `token` or `api_key` given a literal value of 8 characters or more, in code, typed or not, in a configuration file, in a template's expression, in a connection string, a database's, a JDBC address's or Postgres's own, and in `.npmrc`, `.pypirc` and `.netrc`; Azure's `AccountKey=` and `SharedAccessKey=`; a URL with a user and a password; a `.env` file, by its path.
+- **Personal data:** a CPF and a CNPJ, numeric and alphanumeric, by their check digits; a phone number with an area code of the kit's list of 67 (docs/PLAN.md, 2.2); an e-mail address, unless its domain is reserved; an absolute path of a home folder; and the id that Meta gives a WhatsApp user of a business: a country's two letters, a period and 15 digits or more, with `ENT.` before them in a parent's (decision 164).
 - **Your own words:** a private terms list that lives outside the repository, read by the hooks and never printed.
 - **Identities:** each commit's author and committer, each annotated tag's tagger and each identity trailer must be a pair of `.privacy-kit/identities`. The list is there against a personal address in the history, since a machine's Git may sign with one (decision 12). An address on it passes the e-mail rule in the list itself and in a trailer that names it, and nowhere else.
 - **Where:** a file's content and its path, the commit message, a tag's name and message, and the name of each branch a push sends; **when:** at the commit (the pre-commit and the commit-msg hooks), at the push (the pre-push hook, every commit and tag that leaves), and over the whole repository, its history included, by hand and in the CI.
 
 ## The exit codes
 
-The exit codes: 0, clean; 1, blocked; 2, a usage error; 3, review (a file too big, binary or unreadable; a search that fails or passes 2 s; a message with a NUL byte; a private terms list that is empty, unreadable, or required and missing; a trailer the kit cannot place; a pushed ref that names no commit); 4, a configuration error. A finding wins over review. The data a test writes on purpose invalid passes: a wrong check digit, a reserved domain such as `example.com`, an area code outside the kit's list.
+The exit codes: 0, clean; 1, blocked; 2, a usage error; 3, review (a file too big, binary or unreadable, a PDF and a Git LFS pointer; a search that fails or passes 2 s; a folder, or a path that is not there, given to `kit scan`; a file in conflict; a message with a NUL byte; a private terms list that is empty, unreadable, a link that leads nowhere on its path among it, or required and missing; a trailer the kit cannot place; a pushed ref that names no commit); 4, a configuration error (a list that is malformed, one of the kit's own files in conflict, or a folder with no Git working tree, among others). A finding wins over review. The data a test writes on purpose invalid passes: a wrong check digit, a reserved domain such as `example.com`, an area code outside the kit's list.
 
-A file too big, binary or too slow to search gets through by [a whole-file exception](false-alarms.md#a-whole-file).
+A file too big, binary or too slow to search, a PDF and a Git LFS pointer get through by [a whole-file exception](false-alarms.md#a-whole-file); a folder, a path that is not there and a file in conflict do not.
 
 ## Taking the kit out
 
 The hooks go first: once the kit's folder is gone, a hook left behind stops every commit. If husky's files or your CI call the kit, take its line out of them. Then, at the top of each repository, this deletes the kit's hooks, those that the pre-commit framework renamed `.legacy` too, and no other; puts back those kept as `.mine`; and takes the kit's lists out in a commit of their own:
 
+<!-- run: take-out -->
 ```sh
 (
   cd "$(git rev-parse --git-path hooks)" &&
@@ -131,12 +212,14 @@ git commit -m "The privacy kit out" -- .privacy-kit
 
 When no repository uses the kit any more, delete its folder. The `privacy-kit` folder you cloned served only to install it:
 
+<!-- run: take-out-kit -->
 ```sh
 rm -r ~/.privacy-kit
 ```
 
 Your private terms list is in no repository, so delete it only if you no longer want it; `rmdir` refuses a folder that holds anything else:
 
+<!-- run: take-out-terms -->
 ```sh
 rm ~/.config/privacy-kit/private-terms.txt
 rmdir ~/.config/privacy-kit

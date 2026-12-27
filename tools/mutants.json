@@ -3780,5 +3780,17 @@
  {"id": "versions-escape-in-some-is-in-each", "kills": "tests/test_p14_corpus.py::test_the_files_with_an_e_mail_more_say_how_its_sign_is_written", "file": "tools/corpus.py",
   "old": "{sum(all_ == some for all_, some in new)}", "new": "{sum(bool(some) for all_, some in new)}"},
  {"id": "timing-files-cut", "kills": "tests/test_p14_tools.py::test_the_times_read_another_repository_s_files", "file": "tools/timing.py",
-  "old": "else own_files(args.files))]", "new": "else own_files(args.files)[1:])]"}
+  "old": "else own_files(args.files))]", "new": "else own_files(args.files)[1:])]"},
+ {"id": "clean-clone-plain-pip", "kills": "tests/test_p10_clean_clone.py::test_the_block_runs_under_a_pip_set_to_install_for_the_user", "file": "tools/clean_clone.py",
+  "old": ".write_text(\"[install]\\nuser = true\\n\")", "new": ".write_text(\"\")"},
+ {"id": "pages-no-name-passes", "kills": "tests/test_p14_pages.py::test_a_block_with_no_name_or_no_case_is_said", "file": "tools/pages.py",
+  "old": "for name, block in found if not name]", "new": "for name, block in found if False]"},
+ {"id": "pages-twice-passes", "kills": "tests/test_p14_pages.py::test_a_block_with_no_name_or_no_case_is_said", "file": "tools/pages.py",
+  "old": "if names.count(name) > 1]", "new": "if False]"},
+ {"id": "pages-no-case-passes", "kills": "tests/test_p14_pages.py::test_a_block_with_no_name_or_no_case_is_said", "file": "tools/pages.py",
+  "old": "for name in sorted(set(names) - set(cases))]", "new": "for name in ()]"},
+ {"id": "pages-no-block-passes", "kills": "tests/test_p14_pages.py::test_a_block_with_no_name_or_no_case_is_said", "file": "tools/pages.py",
+  "old": "for name in sorted(set(cases) - set(names))])", "new": "for name in ()])"},
+ {"id": "timing-lifted-file-read", "kills": "tests/test_p14_tools.py::test_the_times_leave_out_the_file_that_passes_by_an_exception", "file": "tools/timing.py",
+  "old": "if root != ROOT or name not in LIFTED)\n", "new": "if root != ROOT or name)\n"}
 ]

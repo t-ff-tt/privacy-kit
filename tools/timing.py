@@ -69,11 +69,14 @@ def environment(folder):
             "GIT_COMMITTER_NAME": NAME, "GIT_COMMITTER_EMAIL": EMAIL, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
 
 
+LIFTED = ("docs/usage.md",)  # GitHub's own public address, which the page tells whoever merges in the browser to list, passes there by this repository's exceptions list, which no tool reads (decision 70)
+
+
 def own_files(root=ROOT):
     """The kit's own files, by path, from the one source the mutants' copy takes too (the expectation of P6, F11), which
-    leaves out the repository's own `.privacy-kit`; or another repository's."""
+    leaves out the repository's own `.privacy-kit`, and the file that passes by an exception alone, since a measure has no list of them (P14); or another repository's."""
     from mutants import own_files as kit_files
-    return sorted(root / name for name in kit_files(root))
+    return sorted(root / name for name in kit_files(root) if root != ROOT or name not in LIFTED)
 
 
 def staged(folder, files):

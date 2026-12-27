@@ -1,7 +1,8 @@
 """The clean clone, by the README (P10's expectation, G; AGENTS.md, 10, "A clean clone, following the README, runs"): the README's
 one block marked for the clean clone, run to the letter in one shell, in a throwaway folder with a HOME of its own, its URL's
 placeholder replaced by the source given; with `--from-checkout`, the CI's run, the clone command's `--branch` left out, since
-the checkout is the clone. The block's last command is `kit status`, whose exit is the status. Then, in the folder the block
+the checkout is the clone; and with a pip that is set to install for the user, which a virtual environment refuses unless told
+otherwise. The block's last command is `kit status`, whose exit is the status. Then, in the folder the block
 leaves the shell in, a value built at run time, a token of one of the kit's vendors, is committed, and must be refused by the
 token rule: the commit exits other than 0 and the kit's finding line names the planted file and `token`. Prints the count of
 commands, each one's exit, the refusal and the status; never the value, nor the commands' own output.
@@ -68,7 +69,8 @@ def run(readme_text, source, workdir, from_checkout=False):
     commands = block(readme_text)
     workdir.mkdir(parents=True, exist_ok=True)
     home, status, log = workdir / "home", workdir / "status.txt", workdir / "commit.log"
-    home.mkdir(exist_ok=True)
+    (home / ".config/pip").mkdir(parents=True, exist_ok=True)
+    (home / ".config/pip/pip.conf").write_text("[install]\nuser = true\n")  # as people who use Homebrew's or Debian's Python may have it: pip then refuses a virtual environment, unless told --no-user (P14)
     env = {k: os.environ[k] for k in KEPT if k in os.environ}
     env.update({"HOME": str(home), "STATUS": str(status), "COMMIT_LOG": str(log), "BUILDER": sys.executable})
     status.write_text("")

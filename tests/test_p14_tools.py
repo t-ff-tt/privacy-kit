@@ -38,3 +38,8 @@ def test_the_times_read_another_repository_s_files(tmp_path, capsys):
     caught((SystemExit,), lambda: timing.main(["--small", "--files", str(tmp_path / "r")]))
     largest = [line for line in capsys.readouterr().out.splitlines() if line.startswith("the largest file: ")]
     assert largest == ["the largest file: 6 bytes, of 2; limit 1048576 bytes: within"]
+
+
+def test_the_times_leave_out_the_file_that_passes_by_an_exception():  # a measure has no list of exceptions, and reads what is clean alone
+    names = {path.relative_to(timing.ROOT).as_posix() for path in timing.own_files()}
+    assert ("docs/usage.md" in names, "docs/false-alarms.md" in names) == (False, True)

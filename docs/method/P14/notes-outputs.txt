@@ -1,6 +1,6 @@
 # P14's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-27, sections 1 to 17 at P14's expectation, with the opening's checks and what the expectation cites of the throwaway copy where the step was written first; 18 and 19 at the ordinary lines' run; 20 at the code's freeze; 21 to 28 at the comparison with v1.0.0 on the planted and the clean sets, with the rehearsals of the reserve's launcher. The clock at this bring, by bring.py's `date`: Sun Dec 27 04:24:22 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-27, sections 1 to 17 at P14's expectation, with the opening's checks and what the expectation cites of the throwaway copy where the step was written first; 18 and 19 at the ordinary lines' run; 20 at the code's freeze; 21 to 28 at the comparison with v1.0.0 on the planted and the clean sets, with the rehearsals of the reserve's launcher; 29 to 36 at the last of the commits that change tests and tools. The clock at this bring, by bring.py's `date`: Sun Dec 27 05:43:36 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p14.out: P14's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
 
@@ -1215,3 +1215,348 @@ its divergences: {'block -> block': 1, 'block -> pass': 2, 'pass -> block': 1, '
 the rehearsal: as it had to be
 exit 0
 Sun Dec 27 04:22:01 -03 2026
+
+## 29. old-git-p14.out: B: the tests that an older Git answers otherwise, on this machine's Git, on 2.36.0 and on the CI's
+
+Sun Dec 27 04:46:55 -03 2026
+git version 2.54.0 (Apple Git-157): 17 passed, 89 deselected in 30.17s
+git version 2.36.0: 15 passed, 2 skipped, 89 deselected in 18.11s
+git version 2.56.1: 17 passed, 89 deselected in 20.46s
+exit 0
+Sun Dec 27 04:47:25 -03 2026
+
+## 30. suite-git-2.36.0-p14.out: B: the whole suite on Git 2.36.0, the oldest that the kit asks for (decision 191)
+
+Sun Dec 27 04:56:03 -03 2026
+git version 2.36.0
+part 1, 1 functions: exit 0; 1 passed in 341.36s (0:05:41); expected 439 s of tests
+  no failure
+part 2, 208 functions: exit 0; 674 passed in 291.41s (0:04:51); expected 332 s of tests
+  no failure
+part 3, 208 functions: exit 0; 400 passed in 271.24s (0:04:31); expected 332 s of tests
+  no failure
+part 4, 210 functions: exit 0; 420 passed in 278.16s (0:04:38); expected 332 s of tests
+  no failure
+part 5, 210 functions: exit 0; 331 passed in 272.89s (0:04:32); expected 332 s of tests
+  no failure
+part 6, 214 functions: exit 0; 624 passed in 263.47s (0:04:23); expected 332 s of tests
+  no failure
+part 7, 209 functions: exit 0; 513 passed, 2 skipped in 247.77s (0:04:07); expected 332 s of tests
+  no failure
+the clock's tests alone, turn 1: exit 0; 3 passed, 2965 deselected in 5.13s
+the longest files: test_timing.py 468 s; test_counts.py 342 s; test_af_instrument.py 207 s; test_rules.py 162 s; test_af2_instrument.py 98 s; test_tools.py 94 s; test_p13a_push.py 72 s; test_p13b_unread.py 37 s
+the longest tests: test_counts_with_the_kit 341 s; test_timing_takes_a_dense_file 91 s; test_timing_times_a_hook_by_its_python 52 s; test_timing_fails_a_hook_that_fails 48 s; test_timing_fails_a_program_that_is_not_the_kit 46 s; test_timing_fails_past_a_limit 46 s; test_timing_passes_within_its_limits 46 s; test_the_history_s_limit_is_a_limit 45 s
+passed 2966 of the 2968 collected, 2 skipped, as many as an older Git cannot be asked; the tree still: yes (5b2033ac95aecff2); 348 s
+exit 0
+Sun Dec 27 05:01:51 -03 2026
+
+## 31. pages-p14.out: D: the command blocks of docs/usage.md and docs/false-alarms.md, run as they are written (tools/pages.py; decisions 173 and 176)
+
+Sun Dec 27 04:35:48 -03 2026
+pages: terms-folder: as its page says
+pages: update: as its page says
+pages: history: as its page says
+pages: ci: as its page says
+pages: joined: as its page says
+pages: husky: as its page says
+pages: try-yours: as its page says
+pages: take-out: as its page says
+pages: whole-file: as its page says
+pages: clean-exceptions: as its page says
+pages: take-out-terms: as its page says
+pages: take-out-kit: as its page says
+pages: 12 blocks, 0 problems
+exit 0
+Sun Dec 27 04:36:09 -03 2026
+
+## 32. github-merges-p14.out: D: what GitHub's own buttons write in a commit, by the public API, for the page of use (AGENTS.md, 6)
+
+Sun Dec 27 04:36:16 -03 2026
+the 30 newest commits of a public repository of GitHub's, actions/checkout, by its public API: whose committer is GitHub's own line of the page, 30
+of those: with another author 30; signed, by GitHub's own word 30; whose author's address is one that GitHub makes 30
+the others, made in a person's own clone or by a program: 0
+exit 0
+Sun Dec 27 04:36:17 -03 2026
+
+## 33. before-merges-p14.out: D: a commit that GitHub's button makes, on both versions of the kit, without its two lines in the identities list and with them
+
+Sun Dec 27 04:36:43 -03 2026
+v1.0.0, a merge made on GitHub: exit 1; <id> author: identity | <id> committer: identity | kit: identity: Ana Example <[email]> | kit: blocked: 2 findings
+now, a merge made on GitHub: exit 1; <id> author: identity | <id> committer: identity | kit: identity: Ana Example <[email]> | kit: blocked: 2 findings
+v1.0.0, with its two lines in the list: exit 0; kit: identity: Ana Example <[email]> | kit: identity: Ana Example <[email]> | kit: identity: GitHub <[email]> | kit: clean: 4 commits, 3 files, 0 tags, 2 names
+now, with its two lines in the list: exit 0; kit: identity: Ana Example <[email]> | kit: identity: Ana Example <[email]> | kit: identity: GitHub <[email]> | kit: clean: 4 commits, 3 files, 0 tags, 2 names
+exit 0
+Sun Dec 27 04:36:46 -03 2026
+
+## 34. pages-forms-p14.out: D: what the two public lists say of a form, item by item, on the frozen code and on v1.0.0's, with the names that people write; and the lines of P12 and of P13c again (decision 190)
+
+Sun Dec 27 04:46:55 -03 2026
+as said: A literal given to a command that stands inside another command's argu, in a script: v1.1.0 passes; v1.0.0 password_assignment
+as said: In a command that a key's value runs, the password of a user's pair, a user with a /: v1.1.0 passes; v1.0.0 password_assignment
+as said: A secret of more than 256 characters between Rust's hashed quotes, 300 characters: v1.1.0 passes; v1.0.0 passes
+as said: A password inside a call or a list, a call: v1.1.0 passes; v1.0.0 passes
+as said: A password inside a call or a list, a field's default: v1.1.0 passes; v1.0.0 passes
+as said: A password inside a call or a list, Rust's Some: v1.1.0 passes; v1.0.0 passes
+as said: A password inside a call or a list, a list: v1.1.0 passes; v1.0.0 passes
+as said: A password inside a call or a list, JavaScript's ??=: v1.1.0 passes; v1.0.0 passes
+as said: A password inside a call or a list, C's define: v1.1.0 passes; v1.0.0 passes
+as said: A password inside a call or a list, the line after: v1.1.0 passes; v1.0.0 passes
+as said: A password inside a call or a list, a field in the text: v1.1.0 passes; v1.0.0 passes
+as said: A password inside a call or a list, doubled braces: v1.1.0 passes; v1.0.0 passes
+as said: A password inside a call or a list, an escaped quote early, and a comma right after it: v1.1.0 passes; v1.0.0 passes
+as said: A password inside a call or a list, the same, a letter between them, stops: v1.1.0 password_assignment; v1.0.0 passes
+as said: A password inside a call or a list, a type in small letters: v1.1.0 passes; v1.0.0 passes
+as said: A password inside a call or a list, Zig's bytes: v1.1.0 passes; v1.0.0 passes
+as said: A password whose key has its type between quotes, a forward reference: v1.1.0 passes; v1.0.0 passes
+as said: A password behind TypeScript's old assertion, the assertion: v1.1.0 passes; v1.0.0 passes
+as said: A password whose key only starts the name, senha first: v1.1.0 passes; v1.0.0 passes
+as said: A password whose key only starts the name, token first: v1.1.0 passes; v1.0.0 passes
+as said: A password with no quotes in a file the kit does not take for configur, prod.env: v1.1.0 passes; v1.0.0 passes
+as said: A password with no quotes in a file the kit does not take for configur, app.cfg: v1.1.0 passes; v1.0.0 passes
+as said: A password with no quotes in a file the kit does not take for configur, app.j2: v1.1.0 passes; v1.0.0 passes
+as said: A password with no quotes in a file the kit does not take for configur, app.tpl: v1.1.0 passes; v1.0.0 passes
+as said: A password with no quotes in a file the kit does not take for configur, a Dockerfile: v1.1.0 passes; v1.0.0 passes
+as said: A password with no quotes in a file the kit does not take for configur, .npmrc.example: v1.1.0 passes; v1.0.0 passes
+as said: A password with no quotes in a file the kit does not take for configur, app.ini is one: v1.1.0 password_assignment; v1.0.0 password_assignment
+as said: A password with no quotes in a file the kit does not take for configur, app.toml is one: v1.1.0 password_assignment; v1.0.0 password_assignment
+as said: A password with no quotes in a file the kit does not take for configur, app.properties is one: v1.1.0 password_assignment; v1.0.0 password_assignment
+as said: A password with no quotes in a file the kit does not take for configur, app.conf is one: v1.1.0 password_assignment; v1.0.0 password_assignment
+as said: A password with no quotes in a file the kit does not take for configur, app.sh is one: v1.1.0 password_assignment; v1.0.0 password_assignment
+as said: A password with no quotes in a file the kit does not take for configur, app.bash is one: v1.1.0 password_assignment; v1.0.0 password_assignment
+as said: A password with no quotes in a file the kit does not take for configur, app.zsh is one: v1.1.0 password_assignment; v1.0.0 password_assignment
+as said: A password with no quotes in a file the kit does not take for configur, app.yaml is one: v1.1.0 password_assignment; v1.0.0 password_assignment
+as said: A password with no quotes in a file the kit does not take for configur, app.yml is one: v1.1.0 password_assignment; v1.0.0 password_assignment
+as said: A password with no quotes in a file the kit does not take for configur, .npmrc is one: v1.1.0 password_assignment; v1.0.0 passes
+as said: A password with no quotes in a file the kit does not take for configur, .pypirc is one: v1.1.0 password_assignment; v1.0.0 passes
+as said: A password with no quotes in a file the kit does not take for configur, a short first word: v1.1.0 passes; v1.0.0 passes
+as said: A password written without quotes outside a configuration file or a sh, in a README: v1.1.0 passes; v1.0.0 passes
+as said: A password written without quotes outside a configuration file or a sh, a connection string there stops: v1.1.0 password_assignment; v1.0.0 passes
+as said: A password given another way than by `=` or `:`, a comparison: v1.1.0 passes; v1.0.0 passes
+as said: A password given another way than by `=` or `:`, PHP's define: v1.1.0 passes; v1.0.0 passes
+as said: A password given another way than by `=` or `:`, a name and a value on two lines: v1.1.0 passes; v1.0.0 passes
+as said: A password given another way than by `=` or `:`, an XML element: v1.1.0 passes; v1.0.0 passes
+as said: A typed key whose value only says that key's name again, the name again: v1.1.0 passes; v1.0.0 passes
+as said: A typed key whose value only says that key's name again, the end of the name, Final: v1.1.0 passes; v1.0.0 passes
+as said: A literal that no generator drew, as the argument of a command, words after --key: v1.1.0 passes; v1.0.0 password_assignment
+as said: A literal that no generator drew, as the argument of a command, a resource's name: v1.1.0 passes; v1.0.0 password_assignment
+as said: A literal that no generator drew, as the argument of a command, the same with no quote inside: v1.1.0 passes; v1.0.0 passes
+as said: Words between backticks in a quoted here-document, in a script: v1.1.0 passes; v1.0.0 password_assignment
+as said: A key's name of 8 characters or more, or a path, where a template asks, a chart's index, between quotes: v1.1.0 passes; v1.0.0 password_assignment
+as said: A key's name of 8 characters or more, or a path, where a template asks, with none: v1.1.0 passes; v1.0.0 passes
+as said: A key's name of 8 characters or more, or a path, where a template asks, a path: v1.1.0 passes; v1.0.0 password_assignment
+as said: A value with signs that a shell or a template reads as its own, a $ first, and a name: v1.1.0 passes; v1.0.0 password_assignment
+as said: A value with signs that a shell or a template reads as its own, a $ in the middle stops: v1.1.0 password_assignment; v1.0.0 password_assignment
+as said: A password in a connection string, outside a configuration file, letters alone: v1.1.0 passes; v1.0.0 passes
+as said: A password in a connection string, outside a configuration file, letters with signs: v1.1.0 passes; v1.0.0 passes
+as said: A password in a connection string, outside a configuration file, a $ first: v1.1.0 passes; v1.0.0 passes
+as said: A password in a connection string, outside a configuration file, a # first: v1.1.0 passes; v1.0.0 passes
+as said: A password in a connection string, outside a configuration file, a call: v1.1.0 passes; v1.0.0 passes
+as said: A password in a connection string, outside a configuration file, a space early: v1.1.0 passes; v1.0.0 passes
+as said: A password in a connection string, outside a configuration file, Redis's, by none of the fields: v1.1.0 passes; v1.0.0 passes
+as said: A password in a connection string, outside a configuration file, Azure's accountKey in JSON: v1.1.0 passes; v1.0.0 passes
+as said: A literal inside a template's expression, where the kit sees no value', printf: v1.1.0 passes; v1.0.0 passes
+as said: A literal inside a template's expression, where the kit sees no value', dig: v1.1.0 passes; v1.0.0 passes
+as said: A literal inside a template's expression, where the kit sees no value', trim: v1.1.0 passes; v1.0.0 passes
+as said: A literal inside a template's expression, where the kit sees no value', list: v1.1.0 passes; v1.0.0 passes
+as said: A literal inside a template's expression, where the kit sees no value', a workflow's format: v1.1.0 passes; v1.0.0 passes
+as said: A literal inside a template's expression, where the kit sees no value', joined by ~ after another: v1.1.0 passes; v1.0.0 passes
+as said: A literal inside a template's expression, where the kit sees no value', joined by + after another: v1.1.0 passes; v1.0.0 passes
+as said: A literal inside a template's expression, where the kit sees no value', joined by ~, before another, stops: v1.1.0 password_assignment; v1.0.0 passes
+as said: A literal inside a template's expression, where the kit sees no value', joined by +, before another, stops: v1.1.0 password_assignment; v1.0.0 passes
+as said: A literal inside a template's expression, where the kit sees no value', Go's backticks: v1.1.0 passes; v1.0.0 passes
+as said: A literal inside a template's expression, where the kit sees no value', after an else: v1.1.0 passes; v1.0.0 passes
+as said: A literal inside a template's expression, where the kit sees no value', ERB's: v1.1.0 passes; v1.0.0 passes
+as said: A literal inside a template's expression, where the kit sees no value', Terraform's own: v1.1.0 passes; v1.0.0 passes
+as said: A read's default value, os.getenv's: v1.1.0 passes; v1.0.0 passes
+as said: A read's default value, the shell's, with quotes: v1.1.0 passes; v1.0.0 passes
+as said: A read's default value, the shell's, with none: v1.1.0 passes; v1.0.0 passes
+as said: A read's default value, in a compose file: v1.1.0 passes; v1.0.0 passes
+as said: A read's default value, a literal inside a command with no quote like its own: v1.1.0 passes; v1.0.0 passes
+as said: A key's value written after a space, --api-key: v1.1.0 passes; v1.0.0 passes
+as said: A key's value written after a space, a Bearer header: v1.1.0 passes; v1.0.0 passes
+as said: A password in another tool's own file, .pgpass: v1.1.0 passes; v1.0.0 passes
+as said: A password in another tool's own file, .my.cnf: v1.1.0 passes; v1.0.0 passes
+as said: A password in another tool's own file, AWS's credentials: v1.1.0 passes; v1.0.0 passes
+as said: A password in another tool's own file, .s3cfg: v1.1.0 passes; v1.0.0 passes
+as said: A password in a systemd unit, with no quotes: v1.1.0 passes; v1.0.0 passes
+as said: A password in a systemd unit, with quotes around the whole: v1.1.0 passes; v1.0.0 passes
+as said: A password written where a shell's variable says that it has no value, after :?: v1.1.0 passes; v1.0.0 password_assignment
+as said: A password written where a shell's variable says that it has no value, in a compose file: v1.1.0 passes; v1.0.0 password_assignment
+as said: A user's password after a command's `-u` or `--user`, -u: v1.1.0 passes; v1.0.0 passes
+as said: A user's password after a command's `-u` or `--user`, --user: v1.1.0 passes; v1.0.0 passes
+as said: A user's password after a command's `-u` or `--user`, a key takes its output: v1.1.0 passes; v1.0.0 passes
+as said: A password after `=>` with a bare name as its key, Perl's hash: v1.1.0 passes; v1.0.0 passes
+as said: A space between a quoted key and the `]`, the space: v1.1.0 passes; v1.0.0 passes
+as said: Tokens outside the six vendors' formats, another vendor's: v1.1.0 passes; v1.0.0 passes
+as said: Tokens outside the six vendors' formats, a short body: v1.1.0 passes; v1.0.0 passes
+as said: A URL with credentials cut right after its `@`, the next argument: v1.1.0 passes; v1.0.0 passes
+as said: A URL's password after a user that is a field with a space in it, a host with no period: v1.1.0 passes; v1.0.0 passes
+as said: A URL's password after a user that is a field with a space in it, a host with a period stops as an e-mail: v1.1.0 email; v1.0.0 email
+as said: A token that starts with `sk-` and reads as words, a CSS class's name: v1.1.0 passes; v1.0.0 token
+as said: A URL's password that is one word, or words joined by `_` or `.`, betw, words in braces: v1.1.0 passes; v1.0.0 url_credentials
+as said: A URL's password that is the default of a shell's variable and a key's, senha, by DB_PASSWORD: v1.1.0 passes; v1.0.0 password_assignment, url_credentials
+as said: A URL's password that is the default of a shell's variable and a key's, password, by a name that is no key's: v1.1.0 passes; v1.0.0 url_credentials
+as said: A URL's password that is the default of a shell's variable and a key's, password, by DB_PASSWORD, stops: v1.1.0 password_assignment; v1.0.0 password_assignment, url_credentials
+as said: A token, a CPF, a CNPJ, a phone number or a home folder's path right a, an octal: v1.1.0 passes; v1.0.0 passes
+as said: A token, a CPF, a CNPJ, a phone number or a home folder's path right a, a \b: v1.1.0 passes; v1.0.0 passes
+as said: A token, a CPF, a CNPJ, a phone number or a home folder's path right a, a \U: v1.1.0 passes; v1.0.0 passes
+as said: A token, a CPF, a CNPJ, a phone number or a home folder's path right a, a link's escape twice: v1.1.0 passes; v1.0.0 passes
+as said: A token, a CPF, a CNPJ, a phone number or a home folder's path right a, PowerShell's: v1.1.0 passes; v1.0.0 passes
+as said: A token, a CPF, a CNPJ, a phone number or a home folder's path right a, a colour code: v1.1.0 passes; v1.0.0 passes
+as said: A token, a CPF, a CNPJ, a phone number or a home folder's path right a, quoted-printable's: v1.1.0 passes; v1.0.0 passes
+as said: An e-mail address right after a web address with no slash after its ho, a *: v1.1.0 passes; v1.0.0 passes
+as said: An e-mail address whose sign is written another way, &#x40;: v1.1.0 passes; v1.0.0 passes
+as said: An e-mail address whose sign is written another way, &#064;: v1.1.0 passes; v1.0.0 passes
+as said: An e-mail address whose sign is written another way, &commat;: v1.1.0 passes; v1.0.0 passes
+as said: An e-mail address whose sign is written another way, \x40: v1.1.0 passes; v1.0.0 passes
+as said: An e-mail address whose sign is written another way, %2540: v1.1.0 passes; v1.0.0 passes
+as said: A CPF or a CNPJ in part of its format, nine digits, a hyphen and two: v1.1.0 passes; v1.0.0 passes
+as said: A CPF or a CNPJ in part of its format, a slash and a hyphen alone: v1.1.0 passes; v1.0.0 passes
+as said: A value glued to a letter or to `_`, cpf and bare digits: v1.1.0 passes; v1.0.0 passes
+as said: A value glued to a letter or to `_`, a phone with its punctuation: v1.1.0 passes; v1.0.0 passes
+as said: A value glued to a letter or to `_`, a CPF with its own stops: v1.1.0 cpf; v1.0.0 passes
+as said: A landline written as ten bare digits, a landline: v1.1.0 passes; v1.0.0 passes
+as said: A landline written as ten bare digits, a number that starts with 7: v1.1.0 passes; v1.0.0 passes
+as said: A landline written as ten bare digits, a dot: v1.1.0 passes; v1.0.0 passes
+as said: A landline written as ten bare digits, a carrier's prefix: v1.1.0 passes; v1.0.0 passes
+as said: A landline written as ten bare digits, 12 digits whose eight start with 7: v1.1.0 passes; v1.0.0 passes
+as said: A real CNPJ shaped like a date and a time, with no word near it: v1.1.0 passes; v1.0.0 passes
+as said: A real CNPJ shaped like a date and a time, with its word near it: v1.1.0 cnpj_numeric; v1.0.0 cnpj_numeric
+as said: Data invalid by construction, on purpose, a wrong check digit: v1.1.0 passes; v1.0.0 passes
+as said: Data invalid by construction, on purpose, one repeated digit: v1.1.0 passes; v1.0.0 passes
+as said: Data invalid by construction, on purpose, a reserved domain: v1.1.0 passes; v1.0.0 passes
+as said: Data invalid by construction, on purpose, an area code that does not exist: v1.1.0 passes; v1.0.0 passes
+as said: Data invalid by construction, on purpose, 7 characters: v1.1.0 passes; v1.0.0 passes
+as said: Data invalid by construction, on purpose, changeme: v1.1.0 passes; v1.0.0 passes
+as said: Data invalid by construction, on purpose, <the-password>: v1.1.0 passes; v1.0.0 passes
+as said: Data invalid by construction, on purpose, your-api-key: v1.1.0 passes; v1.0.0 passes
+as said: Data invalid by construction, on purpose, xxxxxxxxxxxx: v1.1.0 passes; v1.0.0 passes
+as said: Data invalid by construction, on purpose, CHANGE_ME in an expression: v1.1.0 passes; v1.0.0 passes
+as said: Data invalid by construction, on purpose, a key's word in an expression: v1.1.0 passes; v1.0.0 passes
+as said: Data invalid by construction, on purpose, a token with EXAMPLE: v1.1.0 passes; v1.0.0 passes
+as said: Data invalid by construction, on purpose, .env.example: v1.1.0 passes; v1.0.0 passes
+as said: Data invalid by construction, on purpose, a shared home folder: v1.1.0 passes; v1.0.0 passes
+as said: A name and an address in free text, a name and a street: v1.1.0 passes; v1.0.0 passes
+as said: Other countries' documents, the United States': v1.1.0 passes; v1.0.0 passes
+as said: One of Meta's business-scoped user ids that holds letters, letters: v1.1.0 passes; v1.0.0 passes
+as said: One of Meta's business-scoped user ids that holds letters, 14 digits: v1.1.0 passes; v1.0.0 passes
+as said: One of Meta's business-scoped user ids that holds letters, glued: v1.1.0 passes; v1.0.0 passes
+as said: A PDF whose mark, `%PDF-`, does not come first, a line before it: v1.1.0 passes; v1.0.0 passes
+as said: A text that carries its content encoded, base64: v1.1.0 passes; v1.0.0 passes
+as said: A private term whose capitals are spelled with more letters, SS for the sharp s: v1.1.0 passes; v1.0.0 passes
+as said: A private term of two words or more that your code joins in another wa, BlueHeron: v1.1.0 passes; v1.0.0 passes
+as said: A private term of two words or more that your code joins in another wa, blue.heron: v1.1.0 passes; v1.0.0 passes
+as said: A private term of two words or more that your code joins in another wa, blue--heron: v1.1.0 passes; v1.0.0 passes
+as said: A private term of two words or more that your code joins in another wa, rio_sul: v1.1.0 passes; v1.0.0 passes
+as said: A private term of two words or more that your code joins in another wa, riosul: v1.1.0 passes; v1.0.0 passes
+as said: A private term of two words or more that your code joins in another wa, blue_heron is found: v1.1.0 private_term; v1.0.0 passes
+as said: A private term of two words or more that your code joins in another wa, blue-heron is found: v1.1.0 private_term; v1.0.0 passes
+as said: A private term that a file writes in a way that the kit does not undo, a tag between its words: v1.1.0 passes; v1.0.0 passes
+as said: A private term that a file writes in a way that the kit does not undo, a shell's escape: v1.1.0 passes; v1.0.0 passes
+as said: A private term that a file writes in a way that the kit does not undo, an empty line: v1.1.0 passes; v1.0.0 passes
+as said: A private term that a file writes in a way that the kit does not undo, inside a longer word: v1.1.0 passes; v1.0.0 passes
+as said: An id of 11 digits, a CI run's: phone; with the page's exception passes
+as said: An id of 12, 13 or 14 digits, 13 digits: phone; with the page's exception passes
+as said: An id of 12, 13 or 14 digits, 14 digits: cnpj_numeric; with the page's exception passes
+as said: A translation label, a label: password_assignment; with the page's exception passes
+as said: A command between `$(` and `)` that gives 8 characters or more to an o, a secrets manager's: password_assignment; with the page's exception passes
+as said: A command between `$(` and `)` whose words read as a secret and are no, a date that it sends: password_assignment; with the page's exception passes
+as said: A variable, or a reference, that the kit does not take for one, before the next field: password_assignment; with the page's exception passes
+as said: A variable, or a reference, that the kit does not take for one, an included template: password_assignment; with the page's exception passes
+as said: A variable, or a reference, that the kit does not take for one, glued after its brace: password_assignment; with the page's exception passes
+as said: The code after a prompt in a notebook, a prompt: password_assignment; with the page's exception passes
+as said: A typed key that holds a name and no secret, a TOKEN's: password_assignment; with the page's exception passes
+as said: A name of 8 characters or more that a template's expression gives, a resource's: password_assignment; with the page's exception passes
+as said: A name with an `@` that is no address, a package's archive: email; with the page's exception passes
+as said: A URL built from fields, its host written out, a hyphen in the field's name: url_credentials; with the page's exception passes
+as said: A URL whose password is a variable whose default is another variable, in a compose file: url_credentials; with the page's exception passes; written the page's other way passes
+as said: A name in camel case that starts with `sk-`, a CSS class's: token; with the page's exception passes
+as said: Two capitals that are a country's code, a date in a file's name: meta_user_id; with the page's exception passes
+as said: JSON written by hand, joined between single quotes: password_assignment; with the page's exception passes; written the page's other way passes
+as said: The name of a command's option in a tuple, --client-secret: password_assignment; with the page's exception passes
+as said: A marker with digits around it, 00_CHANGE_ME_00: password_assignment; with the page's exception passes; written the page's other way passes
+as said: A container's own home folder, nextjs's: home_path; with the page's exception passes
+as said: A constant whose name ends as a key's, Bootstrap's: password_assignment; with the page's exception passes
+as said: An address in an example, in a README, user and password: url_credentials; with the page's exception passes; written the page's other way passes
+as said: An example's placeholder in words, in Portuguese: password_assignment; with the page's exception passes; written the page's other way passes
+as said: The text that a condition gives when it does not hold, anonymous: password_assignment; with the page's exception passes; written the page's other way passes
+as said: The name of a secret, in a YAML file, Drone's: password_assignment; with the page's exception passes
+as said: Invented data that is valid all the same, a CPF that counts from 1: cpf; with the page's exception passes; written the page's other way passes
+P12's lines of the two lists: 165; otherwise than P12 wrote them, since P13c, as the list says today of a CPF's and a CNPJ's punctuation after an escape: 9
+P13c's lines of the two lists: W: 24 forms and 2 ways out; not as said: 0
+P13c's lines of the two lists: S: 57 forms and 0 ways out; not as said: 0
+P13c's lines of the two lists: T: 40 forms and 0 ways out; not as said: 0
+P13c's lines of the two lists: N: 28 forms and 0 ways out; not as said: 0
+P13c's lines of the two lists: X: 43 forms and 3 ways out; not as said: 0
+a drawn password with signs of a manager, 16 characters: 28 of 300 pass; the list says 28
+a drawn password with signs of a manager, 12 characters: 70 of 300 pass; the list says 70
+a drawn password with signs of a manager, 20 characters: 11 of 300 pass; the list says 11
+a drawn password with every sign of the keyboard but quotes, 16 characters: 195 of 300 pass; the list says 195
+no form here: There too, a password that a manager drew with signs may pass: drawn-signs, below
+no form here: A private term with an accent in a file whose encoding: P13c, the terms, below
+no form here: In the branch with the context word: a branch that the kit does not ship
+no form here: The content of an image, a PDF or another binary with a NUL byte: tests/test_commit.py
+no form here: Another binary with no NUL byte in it: P13b's outputs
+no form here: A file that a clean filter rewrites: P10b's outputs
+no form here: In the scan mode, the configuration and the exceptions: P13b's outputs
+no form here: A file the exceptions list lifts whole: tests/test_p13b_unread.py
+no form here: The home folder's name in what the kit prints of its own: P13b's outputs
+no form here: The end of an address in what is printed of a path: P13b's outputs
+no form here: In the scan mode, an absolute path through a linked folder: P5's review
+no form here: A merge, a cherry-pick: Git's own ways, each by its source
+no form here: What another process stages: Git's own ways, each by its source
+no form here: A submodule's own commits: Git's own ways, each by its source
+no form here: A `core.hooksPath` set for one linked worktree: Git's own ways, each by its source
+no form here: A commit's headers other than: Git's own ways, each by its source
+no form here: A shallow repository: Git's own ways, each by its source
+no form here: A stash's older entries: Git's own ways, each by its source
+no form here: A history whose blobs: Git's own ways, each by its source
+no form here: In a partial clone, made with: Git's own ways, each by its source
+no form here: What a push's destination says: Git's own ways, each by its source
+no form here: An identity in any trailer but: Git's own ways, each by its source
+no form here: A push whose commit message holds: Git's own ways, each by its source
+no form here: A commit made in GitHub's web interface: Git's own ways, each by its source
+no form here: The deliberate bypass: outside the kit
+no form here: Windows:: outside the kit
+no form here: The private terms in the CI: outside the kit
+no form here: What GitHub's own layers catch: outside the kit
+no form here: Changing a leaked key: outside the kit
+no form here: Session records: outside the kit
+no form here: In how the kit is tested: outside the kit
+no form here: A co-author who is on no list: P13a's outputs, 16 and 36
+no form here: A private term of two words that are common in code: the term's rule itself; its way out is another line in the list
+the two lists: 78 and 26 items; forms 164, ways out 27, 7 of them with another writing too; not as said: 0
+exit 0
+Sun Dec 27 04:47:20 -03 2026
+
+## 35. grid-names-p14.out: D: the passwords' grid of P13c on the frozen code, with the names that people write: each line that v1.0.0 stops and v1.1.0 lets by, with its class (decisions 163, its note, and 190)
+
+Sun Dec 27 04:59:26 -03 2026
+renamed places: 346 of 454
+454 places, 38 kinds, 41314 lines
+v1.1.0's frozen code: v1.0.0 alone stops 722 lines, in 39 places; it alone stops 5949
+  class 13, the argument of a command that a key's value runs, with no key's name right before it (decision 165): 15 places, 387 lines
+  class a user's pair whose user holds a / (decision 183, its note): 1 places, 63 lines
+  class a command inside another command's argument (decision 183, its note): 2 places, 122 lines
+  class 14, a word, or words joined by _ or ., between the braces of a URL's field (decision 165): 3 places, 75 lines
+  class where a name is asked for, a key's name or a path (this step's expectation): 3 places, 39 lines
+  class a value with signs that a shell or a template reads as its own: $, ;, |, <, >, (, { } or a space with no quotes (P12's list, 1 to 3): 14 places, 32 lines
+  class 3, a message after :? (P12's list): 1 places, 4 lines
+  in these: 722 lines of 722
+exit 0
+Sun Dec 27 04:59:29 -03 2026
+
+## 36. grid-personal-p14.out: D: the grid of the personal data and of the keys, on both versions: by type, what v1.0.0 finds and v1.1.0 does not (decision 163, its note)
+
+Sun Dec 27 04:59:55 -03 2026
+1300 contexts, 44 values, 57200 lines; stopped by v1.0.0 35415, by v1.1.0's frozen code 37608
+  an e-mail address: 13000 lines; found by v1.0.0 and not by v1.1.0 0; by v1.1.0 alone 240
+  a phone number: 10400 lines; found by v1.0.0 and not by v1.1.0 0; by v1.1.0 alone 0
+  a CPF: 3900 lines; found by v1.0.0 and not by v1.1.0 0; by v1.1.0 alone 1254
+  a CNPJ: 5200 lines; found by v1.0.0 and not by v1.1.0 0; by v1.1.0 alone 877
+  a token: 13000 lines; found by v1.0.0 and not by v1.1.0 0; by v1.1.0 alone 0
+  a private key: 3900 lines; found by v1.0.0 and not by v1.1.0 0; by v1.1.0 alone 0
+  a home folder's path: 7800 lines; found by v1.0.0 and not by v1.1.0 0; by v1.1.0 alone 0
+in all, found by v1.0.0 and not by v1.1.0: 0
+exit 0
+Sun Dec 27 04:59:58 -03 2026

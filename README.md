@@ -23,7 +23,7 @@ It guards against carelessness, not against someone who means to leak. Python 3.
 ```sh
 git clone --branch v1.0.0 <repository-url> privacy-kit
 python3 -m venv ~/.privacy-kit
-~/.privacy-kit/bin/pip install ./privacy-kit
+~/.privacy-kit/bin/pip install --no-user ./privacy-kit
 git init demo
 cd demo
 git config user.name "Ana Example"

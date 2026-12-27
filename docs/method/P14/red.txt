@@ -64,3 +64,13 @@ FAILED tests/test_p14_corpus.py::test_what_a_pdf_has_in_clear_is_searched[secret
 
 FAILED tests/test_p14_tools.py::test_the_times_read_another_repository_s_files - AssertionError
 1 failed, 2 deselected
+
+## 9. D, the pages' command blocks, and the install under a pip set for the user, on the times' tool
+
+FAILED tests/test_ci.py::test_the_script_runs_the_ci_s_steps_and_stops_at_an_error - AssertionError
+FAILED tests/test_p10_clean_clone.py::test_the_block_runs_under_a_pip_set_to_install_for_the_user - AssertionError
+FAILED tests/test_p14_pages.py::test_a_block_with_no_name_or_no_case_is_said - AssertionError
+FAILED tests/test_p14_pages.py::test_each_command_block_of_the_pages_has_its_case - AssertionError
+2 failed
+1 failed, 7 passed
+1 failed, 10 deselected

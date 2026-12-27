@@ -127,3 +127,9 @@ def test_a_relative_work_folder_is_read_whole(world, capsys, monkeypatch):  # NE
     monkeypatch.chdir(root)
     code = caught(MISSING, lambda: tool().main(["--readme", "README.md", "--source", str(source), "--workdir", "work"]))
     assert (code, capsys.readouterr().out.splitlines()[-2:]) == (0, ["clean_clone: refused: yes, by token", "clean_clone: status: 0"])
+
+
+def test_the_block_runs_under_a_pip_set_to_install_for_the_user(world, capsys):  # P14's D: such a pip stops at a virtual environment, unless the README tells it --no-user
+    fake_kit(world[0] / "bin")
+    code, _, _ = run(world, block_text(*STEPS[:-1], 'grep -qx "user = true" "$HOME/.config/pip/pip.conf"', STEPS[-1]), capsys)
+    assert (code, "/bin/pip install --no-user ./privacy-kit" in (ROOT / "README.md").read_text(encoding="utf-8")) == (0, True)

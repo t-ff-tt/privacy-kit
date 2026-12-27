@@ -27,7 +27,8 @@ COMMANDS = ['python -m pip install ".[dev]"', "kit --version",  # each pin in th
             "python tools/excerpts.py",  # decision 112's check over this repository's own list (P9's B)
             "python tools/readme.py",  # its numbers against their records and the kit measured (P11's E)
             "python -m pytest --assert=plain --tb=short", "python tools/none_check.py", "kit --no-private-terms repository",
-            "python tools/clean_clone.py --from-checkout ."]  # the README's install, to the letter (P10's CC8)
+            "python tools/clean_clone.py --from-checkout .",  # the README's install, to the letter (P10's CC8)
+            "python tools/pages.py --from-checkout ."]  # and the pages' command blocks (P14's D)
 
 
 def test_the_workflow_is_its_expected_text():  # CI1

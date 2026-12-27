@@ -4,5 +4,11 @@
   "type": "password_assignment",
   "sha256": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
   "reason": "the approved expectation's own example of a common word that a typed key blocks, no secret"
+ },
+ {
+  "path": "docs/usage.md",
+  "type": "email",
+  "sha256": "3c205d8fc749f72977b9331e3179773c315bb1f4860c366de2abe9ec9337730b",
+  "reason": "GitHub's own committer address, public, which the page tells whoever merges in the browser to list"
  }
 ]
