@@ -1,0 +1,22 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1567,
+   "excerpt": "yes what is staged is judged, and not the file on the disk"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1583,
+   "excerpt": "yes the page's limits are the code's: 2 s, 1 MiB, 60 s, 1,000 commits, 8,000 bytes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1584,
+   "excerpt": "sentences 17; not so: 0"
+  }
+ ]
+}

@@ -74,3 +74,8 @@ FAILED tests/test_p14_pages.py::test_each_command_block_of_the_pages_has_its_cas
 2 failed
 1 failed, 7 passed
 1 failed, 10 deselected
+
+## 10. E, an anchor above each decision, on the pages' commit
+
+FAILED tests/test_p14_pages.py::test_each_decision_has_its_anchor_above_it - AssertionError
+1 failed, 2 deselected

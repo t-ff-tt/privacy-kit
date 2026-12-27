@@ -1,6 +1,6 @@
 # P14's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-27, sections 1 to 17 at P14's expectation, with the opening's checks and what the expectation cites of the throwaway copy where the step was written first; 18 and 19 at the ordinary lines' run; 20 at the code's freeze; 21 to 28 at the comparison with v1.0.0 on the planted and the clean sets, with the rehearsals of the reserve's launcher; 29 to 36 at the last of the commits that change tests and tools. The clock at this bring, by bring.py's `date`: Sun Dec 27 05:43:36 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-27, sections 1 to 17 at P14's expectation, with the opening's checks and what the expectation cites of the throwaway copy where the step was written first; 18 and 19 at the ordinary lines' run; 20 at the code's freeze; 21 to 28 at the comparison with v1.0.0 on the planted and the clean sets, with the rehearsals of the reserve's launcher; 29 to 36 at the last of the commits that change tests and tools; 37 at the architecture's page and the anchors. The clock at this bring, by bring.py's `date`: Sun Dec 27 05:54:15 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p14.out: P14's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
 
@@ -1560,3 +1560,27 @@ Sun Dec 27 04:59:55 -03 2026
 in all, found by v1.0.0 and not by v1.1.0: 0
 exit 0
 Sun Dec 27 04:59:58 -03 2026
+
+## 37. architecture-p14.out: E: what docs/ARCHITECTURE.md says of a commit, a push and a file, sentence by sentence, on the frozen code (decision 177)
+
+Sun Dec 27 04:53:13 -03 2026
+yes what is staged is judged, and not the file on the disk
+yes the commit that adds an exception already passes by it
+yes and so does the one that adds an identity
+yes what is found in a path is printed as [type], in its place
+yes binary is a NUL in the first 8,000 bytes, or anywhere in a file that is not UTF-8
+yes a value right after a written escape is found, a PDF's clear text is searched and the file goes to review, and a finding wins over review
+yes an exception for the whole file lets it by unread, and `kit repository` prints it with its reason
+yes no exception lifts what a message holds
+yes a listed identity passes in its own trailer, and another does not
+yes a malformed file of .privacy-kit/ and no identities list end in 4
+yes no Git repository ends in 4
+yes a file deleted later is read still, in the commit that brought it
+yes a shallow clone is refused, exit 4
+yes a new branch reads only what the destination lacks: the token that is there already is not read again
+yes a destination that fails leaves the whole history to be read
+yes a commit made with --no-verify is read at the push
+yes the page's limits are the code's: 2 s, 1 MiB, 60 s, 1,000 commits, 8,000 bytes
+sentences 17; not so: 0
+exit 0
+Sun Dec 27 04:53:28 -03 2026
