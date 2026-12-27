@@ -59,3 +59,8 @@ FAILED tests/test_p14_corpus.py::test_what_a_pdf_has_in_clear_is_searched[measur
 FAILED tests/test_p14_corpus.py::test_what_a_pdf_has_in_clear_is_searched[secrets] - AssertionError
 6 failed
 1 failed, 73 deselected
+
+## 8. C3, the times over another repository's files, on the corpus's tool
+
+FAILED tests/test_p14_tools.py::test_the_times_read_another_repository_s_files - AssertionError
+1 failed, 2 deselected

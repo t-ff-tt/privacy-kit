@@ -19,8 +19,9 @@ writes one (decision 173), against the same limit; and, with --python, a whole `
 installed by that Python's `kit install` and its message with a co-author, within the small commit's limit (decision 180). From
 P13a, with --python too, a whole `git push` through the same hooks, to a bare repository on this disk, of the last 10 commits of
 the history with a co-author in every message: to a branch that the remote has, and as a new branch, whose other 990 the remote has
-too; each against a limit the owner set before any measure (decision 173, (4)), 3 s and 5 s.
-Usage: python tools/timing.py [--small] [--limits TEN THOUSAND TRAP] [--history-limit SECONDS] [--push-limits KNOWN NEW] [--python PYTHON]
+too; each against a limit the owner set before any measure (decision 173, (4)), 3 s and 5 s. With --files, what is read is another
+repository's own files, so that two versions of the kit are timed over the same ones, clean for both (P14).
+Usage: python tools/timing.py [--small] [--limits TEN THOUSAND TRAP] [--history-limit SECONDS] [--push-limits KNOWN NEW] [--python PYTHON] [--files REPOSITORY]
 """
 import argparse
 import os
@@ -68,11 +69,11 @@ def environment(folder):
             "GIT_COMMITTER_NAME": NAME, "GIT_COMMITTER_EMAIL": EMAIL, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
 
 
-def own_files():
+def own_files(root=ROOT):
     """The kit's own files, by path, from the one source the mutants' copy takes too (the expectation of P6, F11), which
-    leaves out the repository's own `.privacy-kit`."""
+    leaves out the repository's own `.privacy-kit`; or another repository's."""
     from mutants import own_files as kit_files
-    return sorted(ROOT / name for name in kit_files(ROOT))
+    return sorted(root / name for name in kit_files(root))
 
 
 def staged(folder, files):
@@ -236,9 +237,10 @@ def main(argv=None):
     parser.add_argument("--push-limits", nargs=2, type=float, default=(3.0, 5.0), metavar=("KNOWN", "NEW"),
                         help="a push's limits, to a branch that the remote has and as a new one (decision 173)")
     parser.add_argument("--python", help="also time the pre-commit hook run by this Python, as the hooks run it")
+    parser.add_argument("--files", type=Path, default=ROOT, metavar="REPOSITORY", help="read this repository's own files, in the place of the kit's")
     args = parser.parse_args(argv)
     few, many = (2, 5) if args.small else (10, 1000)
-    files = [(path.relative_to(ROOT).as_posix(), path.read_bytes()) for path in own_files()]
+    files = [(path.relative_to(args.files).as_posix(), path.read_bytes()) for path in (own_files() if args.files == ROOT else own_files(args.files))]
     results = []
     for count, limit, files_in in ((few, args.limits[0], files[:few]), (many, args.limits[1], [
             (f"n{n:04d}/{files[n % len(files)][0]}", files[n % len(files)][1] + f"\n{n}\n".encode()) for n in range(many)])):

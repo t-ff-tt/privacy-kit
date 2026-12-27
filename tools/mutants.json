@@ -3778,5 +3778,7 @@
  {"id": "corpus-escape-unseen", "kills": "tests/test_p14_corpus.py::test_the_files_with_an_e_mail_more_say_how_its_sign_is_written", "file": "tools/corpus.py",
   "old": "        return \"escaped\"\n", "new": "        return \"formatted\"\n"},
  {"id": "versions-escape-in-some-is-in-each", "kills": "tests/test_p14_corpus.py::test_the_files_with_an_e_mail_more_say_how_its_sign_is_written", "file": "tools/corpus.py",
-  "old": "{sum(all_ == some for all_, some in new)}", "new": "{sum(bool(some) for all_, some in new)}"}
+  "old": "{sum(all_ == some for all_, some in new)}", "new": "{sum(bool(some) for all_, some in new)}"},
+ {"id": "timing-files-cut", "kills": "tests/test_p14_tools.py::test_the_times_read_another_repository_s_files", "file": "tools/timing.py",
+  "old": "else own_files(args.files))]", "new": "else own_files(args.files)[1:])]"}
 ]

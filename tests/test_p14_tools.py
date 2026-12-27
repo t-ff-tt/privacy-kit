@@ -1,5 +1,5 @@
 """The tools that measure, at P14 (its expectation, C): what gitleaks' report may not carry, the planted values and the clean set's, but for the markers of documentation, which are no value and which its report shows beside
-what it redacts; and which kit an output has to name, this one's or v1.0.0's, each by its own record."""
+what it redacts; and which kit an output has to name, this one's or v1.0.0's, each by its own record; and the times over another repository's files, so that two versions are timed over the same ones."""
 import hashlib
 import sys
 from pathlib import Path
@@ -10,6 +10,9 @@ from tools import measured
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import counts  # noqa: E402  as tests/test_counts.py reaches it
+import timing  # noqa: E402
+
+from repos import made  # noqa: E402
 
 
 def test_a_marker_of_documentation_is_no_value_to_hide():
@@ -28,3 +31,10 @@ def test_an_output_of_v1_0_0_names_that_version_s_own_record(tmp_path, monkeypat
     said = lambda which, sha, **more: caught((TypeError, AttributeError), lambda: measured.unnamed(tmp_path, f"the {which}kit: sha256 {sha} (x\n", before=True, **more))
     other = getattr(measured, "OTHER", None)
     assert [said("", two), said("", one), said("other ", two, said=other), said("other ", one, said=other)] == [None, "it names another kit than the record's"] * 2
+
+
+def test_the_times_read_another_repository_s_files(tmp_path, capsys):
+    made(tmp_path / "r", {"a.txt": "one\n", "b.txt": "three\n"})
+    caught((SystemExit,), lambda: timing.main(["--small", "--files", str(tmp_path / "r")]))
+    largest = [line for line in capsys.readouterr().out.splitlines() if line.startswith("the largest file: ")]
+    assert largest == ["the largest file: 6 bytes, of 2; limit 1048576 bytes: within"]
