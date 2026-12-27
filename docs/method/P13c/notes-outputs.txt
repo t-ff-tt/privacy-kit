@@ -1,6 +1,6 @@
 # P13c's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say; section 27 at the commit of the private term written another way, what the public lists' lines say; section 28 at the commit of the CPF and the CNPJ with their punctuation, glued, what the public lists' lines say; section 29 at the commit of the texts that decision 183's note left, what the public lists' lines say; sections 30 to 34 at the step's report, what its commits answered to their checks, its size, and what it says of an exception of v1.0.0; sections 35 to 39 at the triage of its three readings, what each point gives when it runs; sections 40 to 44 at the amendment that follows, before its code, what its mended copy gives; sections 45 and 46 at the commit of that code, what the pages say and what it answers to its checks; sections 47 to 55 at the close, the new pinned kit, its times and its proof, with the suites of the commits before it; sections 56 to 76 after the push, the acceptance, the push and its CI, and a false alarm that no page had. The clock at this bring, by bring.py's `date`: Sat Dec 26 19:15:54 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-26, sections 1 to 24 at P13c's expectation, with the opening's checks, the alarms' limits, and what the expectation cites of the throwaway copy where the step was written first; section 25 at the commit of a template's text, what the public lists' lines say; section 26 at the commit of the connection string, the tools' files and a URL's default, what the public lists' lines say; section 27 at the commit of the private term written another way, what the public lists' lines say; section 28 at the commit of the CPF and the CNPJ with their punctuation, glued, what the public lists' lines say; section 29 at the commit of the texts that decision 183's note left, what the public lists' lines say; sections 30 to 34 at the step's report, what its commits answered to their checks, its size, and what it says of an exception of v1.0.0; sections 35 to 39 at the triage of its three readings, what each point gives when it runs; sections 40 to 44 at the amendment that follows, before its code, what its mended copy gives; sections 45 and 46 at the commit of that code, what the pages say and what it answers to its checks; sections 47 to 55 at the close, the new pinned kit, its times and its proof, with the suites of the commits before it; sections 56 to 76 after the push, the acceptance, the push and its CI, and a false alarm that no page had; on 2026-12-27, sections 77 to 79 at the next step's opening, its last bundle's and its session's cost. The clock at this bring, by bring.py's `date`: Sun Dec 27 01:10:16 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p13c.out: the session's checks at P13c's start, with the two arguments of P13b's close
 
@@ -2143,3 +2143,31 @@ the page's inner variable with no braces is one of the forms above: True
 forms: 12; a way out that does not lift: 0
 exit 0
 Sat Dec 26 19:10:02 -03 2026
+
+## 77. bundle-7d846de.out: the bundle of every ref, made at P13c's last close with 7d846de
+
+Sat Dec 26 19:23:47 -03 2026
+git bundle create --all: exit 0
+git bundle verify: exit 0; ~/Library/Mobile Documents/com~apple~CloudDocs/privacy-kit-reserve/privacy-kit-2026-12-26-7d846de.bundle is okay
+the bundle's refs 5; the repository's 4; every ref of the repository in the bundle: yes
+privacy-kit-2026-12-26-7d846de.bundle: 3,460,184 bytes, sha256 565d9d08ef37288dbcc069983cad230dea8e9a9452bfd0d24a17823910c0faec
+its upload state now: {"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUploadedKey":false,"NSURLUbiquitousItemIsUploadingKey":false}
+exit 0
+Sat Dec 26 19:23:48 -03 2026
+
+## 78. bundle-recheck-7d846de-start-p14.out: that bundle read again at the next step's opening
+
+Sun Dec 27 01:08:28 -03 2026
+privacy-kit-2026-12-26-7d846de.bundle: 3,460,184 bytes (recorded 3,460,184), sha256 565d9d08ef37288dbcc069983cad230dea8e9a9452bfd0d24a17823910c0faec
+the sha256 equal to bundle-7d846de.out's: yes
+its upload state now: {"NSURLIsUbiquitousItemKey":true,"NSURLUbiquitousItemIsUploadedKey":true,"NSURLUbiquitousItemIsUploadingKey":false}
+uploaded: yes
+exit 0
+Sun Dec 27 01:08:28 -03 2026
+
+## 79. session-cost-p13c-final.out: what P13c's session cost, by its own transcript alone
+
+Sun Dec 27 01:08:56 -03 2026
+the main session of P13c, claude-opus-5-6: 586 answers, 303,531,226 tokens, of them output 1,119,741 and read again from the cache 299,494,809; 105.62 dollars at the list prices
+exit 0
+Sun Dec 27 01:08:56 -03 2026

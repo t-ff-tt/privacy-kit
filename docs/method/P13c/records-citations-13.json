@@ -1,0 +1,22 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 2153,
+   "excerpt": "privacy-kit-2026-12-26-7d846de.bundle: 3,460,184 bytes, sha256 565d9d08ef37288dbcc069983cad230dea8e9a9452bfd0d24a17823910c0faec"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 2164,
+   "excerpt": "uploaded: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P13c/notes-outputs.txt",
+   "line": 2171,
+   "excerpt": "105.62 dollars at the list prices"
+  }
+ ]
+}
