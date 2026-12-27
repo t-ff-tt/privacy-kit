@@ -1,0 +1,13 @@
+# P14's red: each commit's cases on the code before it
+
+*Each section holds the lines of the tests that fell and each group's count, on a throwaway clone whose code stayed as it was: only the commit's test files put over it. A commit with no section has no red: each of its new or changed tests has a mutant.*
+
+## 1. O, the ordinary lines' runner, on the commit of the expectation
+
+FAILED tests/test_p14_ordinary.py::test_a_version_that_does_not_answer_is_refused[a line not searched] - AssertionError
+FAILED tests/test_p14_ordinary.py::test_a_version_that_does_not_answer_is_refused[no kit there] - AssertionError
+FAILED tests/test_p14_ordinary.py::test_each_stopped_line_has_its_class[each] - AssertionError
+FAILED tests/test_p14_ordinary.py::test_each_stopped_line_has_its_class[one too many] - AssertionError
+FAILED tests/test_p14_ordinary.py::test_each_stopped_line_has_its_class[one with none] - AssertionError
+FAILED tests/test_p14_ordinary.py::test_two_versions_are_counted_over_the_same_lines - AssertionError
+6 failed
