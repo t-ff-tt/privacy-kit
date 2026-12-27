@@ -347,7 +347,7 @@
  {"excerpt": "the turns: 3,", "file": "docs/method/P14/notes-outputs.txt", "line": 1817, "type": "repository"},
  {"excerpt": "def test_the_corpus_beside_another_kit_than_v1_0_0_is_refused(", "file": "tests/test_p14_pages.py", "line": 168, "type": "repository"},
  {"excerpt": "the turns: 3,", "file": "docs/method/P14/notes-outputs.txt", "line": 1844, "type": "repository"},
- {"excerpt": "the largest file:", "file": "docs/method/P14/notes-outputs.txt", "line": 3919, "type": "repository"},
+ {"excerpt": "the largest file:", "file": "docs/method/P14/notes-outputs.txt", "line": 4020, "type": "repository"},
  {"excerpt": "def test_the_times_read_another_repository_s_files(", "file": "tests/test_p14_tools.py", "line": 36, "type": "repository"},
  {"excerpt": "So one agent, Opus 5.5 at effort max", "file": "docs/DECISIONS.md", "line": 138, "type": "repository"},
  {"excerpt": "Read   repo     AGENTS.md  (x1)", "file": "docs/method/R/checks.txt", "line": 14, "type": "repository"},

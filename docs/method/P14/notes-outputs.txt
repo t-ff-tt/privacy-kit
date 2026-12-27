@@ -1,6 +1,6 @@
 # P14's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-27, sections 1 to 17 at P14's expectation, with the opening's checks and what the expectation cites of the throwaway copy where the step was written first; 18 and 19 at the ordinary lines' run; 20 at the code's freeze; 21 to 28 at the comparison with v1.0.0 on the planted and the clean sets, with the rehearsals of the reserve's launcher; 29 to 36 at the last of the commits that change tests and tools; 37 at the architecture's page and the anchors; 38 to 49 at the tree's freeze, with the measures; 50 to 58 at the whole list's result, with what is counted again on the frozen tree: 45 and 48, which these replace, keep their text under names that say when they were taken. The clock at this bring, by bring.py's `date`: Sun Dec 27 16:23:23 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-27, sections 1 to 17 at P14's expectation, with the opening's checks and what the expectation cites of the throwaway copy where the step was written first; 18 and 19 at the ordinary lines' run; 20 at the code's freeze; 21 to 28 at the comparison with v1.0.0 on the planted and the clean sets, with the rehearsals of the reserve's launcher; 29 to 36 at the last of the commits that change tests and tools; 37 at the architecture's page and the anchors; 38 to 49 at the tree's freeze, with the measures; 50 to 58 at the whole list's result, with what is counted again on the frozen tree: 45 and 48, which these replace, keep their text under names that say when they were taken; and 60 right after, the times again, in the place of 55. The clock at this bring, by bring.py's `date`: Sun Dec 27 16:35:55 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p14.out: P14's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
 
@@ -3908,7 +3908,7 @@ the tree's own facts: 4 of 4 as the pages say
 exit 0
 Sun Dec 27 16:20:57 -03 2026
 
-## 55. timing-p14.out: the times of v1.1.0 over its own files, on the tree of the commit that brings this; in the place of 48, taken before the tree's freeze
+## 55. timing-p14-with-a-build.out: the times of v1.1.0 over its own files, on the tree of the commit that brings this; in the place of 48, taken before the tree's freeze
 
 Sun Dec 27 16:21:18 -03 2026
 the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
@@ -4008,3 +4008,24 @@ of the ten: escape-line-end-not-counted: at an assertion of its own case
 the whole list by the acceptance's instrument: 1921 of 1921 dead, 1911 at an assertion of their own case and 10 at a fall that they declare
 exit 0
 Sun Dec 27 16:17:44 -03 2026
+
+## 60. timing-p14.out: the times of v1.1.0 over its own files, in a clean clone of the commit before the one that brings this; in the place of 55, taken where pip had left its build/
+
+Sun Dec 27 16:33:50 -03 2026
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path, meta_user_id), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.570 s, exit 0; limit 1 s: within
+a commit of 1000 files: 7.723 s, exit 0; limit 10 s: within
+the trap: 2.212 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 695; limit 1048576 bytes: within
+the slowest search: 0.293 s, in this process; limit 2 s: within
+a dense file: 0.706 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 42.246 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 52.175 s, exit 0; limit 60 s: within
+the installed hook: 0.537 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.650 s, exit 0; limit 1 s: within
+a push to a branch the remote has, 10 commits of 1000: 0.768 s, exit 0, 10 commits read; limit 3 s: within
+a push of a new branch, 10 commits of 1000: 0.799 s, exit 0, 10 commits read; limit 5 s: within
+timing: 12 measures; within their limits: 12
+exit 0
+Sun Dec 27 16:35:55 -03 2026
