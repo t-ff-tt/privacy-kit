@@ -1,0 +1,70 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 27,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 57,
+   "excerpt": "problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 68,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 131,
+   "excerpt": "kit, without_word: the clean set: 40 files; hits: 17"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 147,
+   "excerpt": "kit, without_word: the clean set: 40 files; hits: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 254,
+   "excerpt": "lines added outside docs/: 1442"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 256,
+   "excerpt": "new 37, moved 22, out 1"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 275,
+   "excerpt": "pages: 12 blocks, 0 problems"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 282,
+   "excerpt": "said yes to a wrong page: none"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 298,
+   "excerpt": "passed 2678, fallen 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 242,
+   "excerpt": "the lowest of the drawn ones: 3.784, the highest 4.322"
+  }
+ ]
+}

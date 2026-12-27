@@ -1,0 +1,337 @@
+# P14's outputs from the session notes: the numbers its records cite (decision 80)
+
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-27, sections 1 to 17 at P14's expectation, with the opening's checks and what the expectation cites of the throwaway copy where the step was written first. The clock at this bring, by bring.py's `date`: Sun Dec 27 02:16:04 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+
+## 1. session-checks-start-p14.out: P14's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
+
+Sun Dec 27 01:08:22 -03 2026
+guide: OK (71b3a3c21709a9daa76e40780ec3a644b246167ba43ea61a214594a3610e50eb)
+provisional hook's script: gone (OK)
+provisional hook's declaration: gone (OK)
+configured hooks: none (OK)
+pre-commit hook's Python: OK (the tools folder's venv)
+commit-msg hook's Python: OK (the tools folder's venv)
+pre-push hook's Python: OK (the tools folder's venv)
+pinned commit: OK (ab5ecb4b94a30bb46930d5f094a3df0904dd6e8e)
+pre-commit: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+commit-msg: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+pre-push: the kit's; it runs <home>/portfolio-tools/privacy-kit/venv/bin/python
+kit: the 3 hooks are active
+kit status exit: 0
+frozen: OK (8ccb136fc5b5f464ceb0f5437d1b0220a7d447c8ae11875007758aaf7a85ec16)
+frozen: 5 files; all match
+freeze --check exit: 0
+corpus: 3 repositories; 16268 files; all match
+corpus check exit: 0
+gitleaks: OK (ba52fb1bfabbcde42f032afad3d6e0b19dff8ed105229a16e7caa338bbc0e84f)
+session checks: all pass
+exit 0
+Sun Dec 27 01:08:25 -03 2026
+
+## 2. busy-start-p14.out: whether another session is at a long run
+
+Sun Dec 27 01:08:25 -03 2026
+not this session's: pytest 0, gitleaks 0, a Python at work 0, a long run under another session 0; other claude processes 1: free
+exit 0
+Sun Dec 27 01:08:25 -03 2026
+
+## 3. cc-version-start-p14.out: the version of Claude Code of this session
+
+Sun Dec 27 01:08:25 -03 2026
+this session's process, the first ancestor of this script named claude, by ps: pid 13164, started Sun Dec 27 01:04:43 2026
+  its executable: ~/.vscode/extensions/anthropic.claude-code-2.1.358-darwin-arm64/resources/native-binary/claude
+  its --version: 2.1.358 (Claude Code) (exit 0)
+the last version recorded: 2.1.336; this session's: 2.1.358; CHANGED: the CHANGELOG entries between them, before any run
+the home folder's absolute path and the users' root folder in this output: 0
+exit 0
+Sun Dec 27 01:08:25 -03 2026
+
+## 4. ls-remote-refs-start-p14.out: the remote's refs
+
+Sun Dec 27 01:08:25 -03 2026
+the ls-remote text: git ls-remote origin, exit 0
+  HEAD: 3e101c1ef065 (as expected)
+  refs/heads/main: 3e101c1ef065 (as expected)
+  refs/tags/v1.0.0: 20104ea70376 (as expected)
+  refs/tags/v1.0.0^{}: c058b4f2f44a (as expected)
+the pushed commit 3e101c1ef065; the remote's refs 4; expected 4; problems 0
+exit 0
+Sun Dec 27 01:08:26 -03 2026
+
+## 5. runs-vs-scanned-start-p14.out: the CI's runs against those whose logs were scanned
+
+Sun Dec 27 01:08:26 -03 2026
+gh auth status exit 0
+the scanned list: sha256 c083b58fe09d...; runs 44, attempts 44
+the API now: runs 44, attempts 44; not completed 0
+listed and not scanned: 0; scanned and not listed: 0
+the runs counted against the scanned: the same
+exit 0
+Sun Dec 27 01:08:28 -03 2026
+
+## 6. p14-start-credential.out: the credentials of gh and of Git
+
+github.com
+  ✓ Logged in to github.com account <the account> (GH_TOKEN)
+  - Active account: true
+  - Git operations protocol: https
+
+  ✓ Logged in to github.com account <the account> (keyring)
+  - Active account: false
+  - Git operations protocol: https
+gh auth status exit 0
+api privacy-kit: ok
+git ls-remote origin: ok
+
+## 7. p14-start-ci-last-run.out: the CI's last run, its four jobs
+
+the last runs, by gh run list --json (no run id):
+  {"conclusion": "success", "createdAt": "2026-12-26T21:42:00Z", "displayTitle": "P13c: the new pinned kit, its times and its proof", "event": "push", "headBranch": "main", "headSha": "3e101c1ef065c8544b48e9f4972051cc083eef03", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-26T05:06:31Z", "displayTitle": "P13b: the new pinned kit, its times and its proof", "event": "push", "headBranch": "main", "headSha": "406d85faf4324262aeb6c759f3d621066732a177", "status": "completed"}
+  {"conclusion": "success", "createdAt": "2026-12-25T21:01:23Z", "displayTitle": "P13a: the pinned kit again, its times and its proof", "event": "push", "headBranch": "main", "headSha": "6d9d432bc82b9a50c42a2f089859e826df23c0a5", "status": "completed"}
+the last run, by gh run view --json: 3e101c1ef065c8544b48e9f4972051cc083eef03 completed success
+  tests (ubuntu-latest, 3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (macos-latest, 3.15): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (ubuntu-latest, 3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+  tests (macos-latest, 3.13): completed success; steps 7 of 7 success
+    1. Set up job: success
+    2. Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    3. Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    4. The CI's one script, which the acceptance runs too (decision 79): success
+    7. Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0: success
+    8. Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1: success
+    9. Complete job: success
+
+## 8. copy-sets-p14.out: on the step's copy: the planted and the clean sets by both versions, gitleaks beside them
+
+Sun Dec 27 02:12:59 -03 2026
+== sets-v1.0.0-p14
+the kit: sha256 37fc8fc12d722eef753d95d7a3f73322d574121eb3c70351fe055389f3748a75 (src/privacy_kit/, the runner and the reader)
+kit, without_word: the clean set: 40 files; hits: 17
+gitleaks, planted private_key content: 16 of 16 caught; elsewhere 0
+both, planted private_key content: 16 of 16
+gitleaks, planted token content: 14 of 20 caught; elsewhere 0
+both, planted token content: 19 of 20
+gitleaks, planted password_assignment content: 4 of 38 caught; elsewhere 0
+both, planted password_assignment content: 16 of 38
+gitleaks, planted url_credentials content: 0 of 16 caught; elsewhere 0
+both, planted url_credentials content: 10 of 16
+gitleaks, not read: not a file's content 14, its file 0
+gitleaks, the planted set's near misses: alarms 0; other rules' cases with a finding: 0
+gitleaks, not read where quiet was expected: its file 3
+gitleaks, the clean set: hits 0; files not read: 1; inline allow comments: 0
+planted, as expected: 200 of 257: bare_11_digits 15 of 16, cnpj_alphanumeric 12 of 13, cnpj_numeric 14 of 15, cpf 13 of 14, email 23 of 28, env_file 10 of 10, home_path 14 of 19, identity 12 of 12, meta_user_id 0 of 4, password_assignment 12 of 38, phone 15 of 16, private_key 16 of 16, private_term 11 of 11, review 5 of 5, token 16 of 22, url_credentials 12 of 18
+== sets-p14
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+kit, without_word: the clean set: 40 files; hits: 0
+gitleaks, planted private_key content: 16 of 16 caught; elsewhere 0
+both, planted private_key content: 16 of 16
+gitleaks, planted token content: 14 of 20 caught; elsewhere 0
+both, planted token content: 20 of 20
+gitleaks, planted password_assignment content: 4 of 38 caught; elsewhere 0
+both, planted password_assignment content: 38 of 38
+gitleaks, planted url_credentials content: 0 of 16 caught; elsewhere 0
+both, planted url_credentials content: 16 of 16
+gitleaks, not read: not a file's content 14, its file 0
+gitleaks, the planted set's near misses: alarms 0; other rules' cases with a finding: 0
+gitleaks, not read where quiet was expected: its file 3
+gitleaks, the clean set: hits 0; files not read: 1; inline allow comments: 0
+planted, as expected: 257 of 257: bare_11_digits 16 of 16, cnpj_alphanumeric 13 of 13, cnpj_numeric 15 of 15, cpf 14 of 14, email 28 of 28, env_file 10 of 10, home_path 19 of 19, identity 12 of 12, meta_user_id 4 of 4, password_assignment 38 of 38, phone 16 of 16, private_key 16 of 16, private_term 11 of 11, review 5 of 5, token 22 of 22, url_credentials 18 of 18
+exit 0
+Sun Dec 27 02:12:59 -03 2026
+
+## 9. copy-times-p14.out: on the copy: the times of both versions, over today's files and over v1.0.0's
+
+Sun Dec 27 02:12:59 -03 2026
+== timing-v1.0.0-p14-1
+the kit: sha256 37fc8fc12d722eef753d95d7a3f73322d574121eb3c70351fe055389f3748a75 (src/privacy_kit/, the runner and the reader)
+a commit of 10 files: 0.507 s, exit 0; limit 1 s: within
+a commit of 1000 files: 7.896 s, exit 1; limit 10 s: within; not every file read clean
+the trap: 2.180 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 668; limit 1048576 bytes: within
+the slowest search: 0.313 s, in this process; limit 2 s: within
+a dense file: 0.684 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 51.485 s, exit 1; limit 60 s: within; not every commit read clean
+a history of 1000 commits, a co-author in each: 51.304 s, exit 1; limit 60 s: within; not every commit read clean
+the installed hook: 0.500 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.610 s, exit 0; limit 1 s: within
+a push to a branch the remote has, 10 commits of 1000: 0.426 s, exit 0, 10 commits read; limit 3 s: within
+a push of a new branch, 10 commits of 1000: 47.851 s, exit 1, nothing read; limit 5 s: past its limit; the push did not pass
+timing: 12 measures; within their limits: 8
+== timing-p14-1
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+a commit of 10 files: 0.258 s, exit 0; limit 1 s: within
+a commit of 1000 files: 7.478 s, exit 0; limit 10 s: within
+the trap: 2.219 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 681; limit 1048576 bytes: within
+the slowest search: 0.284 s, in this process; limit 2 s: within
+a dense file: 0.697 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 41.365 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 51.669 s, exit 0; limit 60 s: within
+the installed hook: 0.251 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.369 s, exit 0; limit 1 s: within
+a push to a branch the remote has, 10 commits of 1000: 0.444 s, exit 0, 10 commits read; limit 3 s: within
+a push of a new branch, 10 commits of 1000: 0.490 s, exit 0, 10 commits read; limit 5 s: within
+timing: 12 measures; within their limits: 12
+== timing-beside-v1.0.0-p14-2
+the kit: sha256 37fc8fc12d722eef753d95d7a3f73322d574121eb3c70351fe055389f3748a75 (src/privacy_kit/, the runner and the reader)
+a commit of 10 files: 0.514 s, exit 0; limit 1 s: within
+a commit of 1000 files: 6.773 s, exit 0; limit 10 s: within
+the trap: 2.182 s, exit 3; limit 5 s: within
+the largest file: 443746 bytes, of 500; limit 1048576 bytes: within
+the slowest search: 0.230 s, in this process; limit 2 s: within
+a dense file: 0.686 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 46.714 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 46.739 s, exit 0; limit 60 s: within
+the installed hook: 0.510 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.615 s, exit 0; limit 1 s: within
+a push to a branch the remote has, 10 commits of 1000: 0.694 s, exit 0, 10 commits read; limit 3 s: within
+a push of a new branch, 10 commits of 1000: 41.824 s, exit 0, 1000 commits read; limit 5 s: past its limit
+timing: 12 measures; within their limits: 11
+== timing-beside-p14-2
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+a commit of 10 files: 0.511 s, exit 0; limit 1 s: within
+a commit of 1000 files: 6.500 s, exit 0; limit 10 s: within
+the trap: 2.210 s, exit 3; limit 5 s: within
+the largest file: 443746 bytes, of 500; limit 1048576 bytes: within
+the slowest search: 0.195 s, in this process; limit 2 s: within
+a dense file: 0.700 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 34.417 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 44.510 s, exit 0; limit 60 s: within
+the installed hook: 0.503 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.618 s, exit 0; limit 1 s: within
+a push to a branch the remote has, 10 commits of 1000: 0.766 s, exit 0, 10 commits read; limit 3 s: within
+a push of a new branch, 10 commits of 1000: 0.727 s, exit 0, 10 commits read; limit 5 s: within
+timing: 12 measures; within their limits: 12
+exit 0
+Sun Dec 27 02:12:59 -03 2026
+
+## 10. copy-facts-p14.out: on the copy: the random ids, the planted passwords' entropy, the list's distinct defects and why gitleaks misses
+
+Sun Dec 27 02:13:00 -03 2026
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+ids of 11 digits: 8,264 of 100,000 read as a datum, 8.26%: cpf 1,006, phone 7,325
+ids of 12 digits: 341 of 100,000 read as a datum, 0.34%: phone 341
+ids of 13 digits: 77 of 100,000 read as a datum, 0.08%: phone 77
+ids of 14 digits: 1,017 of 100,000 read as a datum, 1.02%: cnpj_numeric 1,017
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+bare-id: 8.5% of 100,000 11-digit ids, seed 2026 (the kit's bare 11 digits' rule, read as a phone or a CPF)
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+the planted passwords that must block: 38; of letters alone, words of syllables: 12; drawn, letters and digits: 26
+    the highest entropy of the words: 2.846; the lowest of the drawn ones: 3.784, the highest 4.322
+    the words' lengths: {10: 9, 12: 3}; the highest such a word can have: 3.418
+ok: the list at the freeze: entries, distinct defects, on it more than once, of these on it exactly twice and with another case: (1871, 1853, 11, 9); that declare a fall: 62
+the table's gitleaks lines by the default, 16; by the downloaded configuration, 16; equal: True
+why, password_assignment: of the 34 it does not catch, by the first criterion of its generic rule each fails: not its pattern, 14; no keyword of its list, 11; under its entropy of 3.5, 9
+why, url_credentials: no rule of its default configuration is written for a URL's user and password; of its 222 rules, the 5 whose pattern holds `://` or `@` fit 0 of the 16 lines
+exit 0
+Sun Dec 27 02:13:00 -03 2026
+
+## 11. copy-size-p14.out: the copy's lines by item and its mutants
+
+Sun Dec 27 02:13:00 -03 2026
+lines added outside docs/: 1442: A and B 46, C 810, D 253, O 111, the READMEs 222
+src/: 0 files changed
+mutants: 1871 before, 1907 now: new 37, moved 22, out 1
+exit 0
+Sun Dec 27 02:13:00 -03 2026
+
+## 12. copy-pages-p14.out: on the copy: the pages' command blocks, each as its page says
+
+Sun Dec 27 02:13:00 -03 2026
+pages: terms-folder: as its page says
+pages: update: as its page says
+pages: history: as its page says
+pages: ci: as its page says
+pages: joined: as its page says
+pages: husky: as its page says
+pages: try-yours: as its page says
+pages: take-out: as its page says
+pages: whole-file: as its page says
+pages: clean-exceptions: as its page says
+pages: take-out-terms: as its page says
+pages: take-out-kit: as its page says
+pages: 12 blocks, 0 problems
+exit 0
+Sun Dec 27 02:13:11 -03 2026
+
+## 13. copy-pages-no-p14.out: each of those cases told a page wrong in one thing
+
+Sun Dec 27 02:13:11 -03 2026
+said yes to a wrong page: none ; cases 12
+exit 0
+Sun Dec 27 02:13:20 -03 2026
+
+## 14. copy-old-git-p14.out: on the copy: the tests that fell on Git 2.36.0, on three Gits
+
+Sun Dec 27 02:13:20 -03 2026
+git version 2.54.0 (Apple Git-157): 17 passed, 89 deselected in 14.96s
+git version 2.36.0: 15 passed, 2 skipped, 89 deselected in 7.60s
+git version 2.56.1: 17 passed, 89 deselected in 8.85s
+exit 0
+Sun Dec 27 02:13:52 -03 2026
+
+## 15. copy-quick-p14.out: the version's commit rehearsed: the quick tests on it
+
+Sun Dec 27 02:13:52 -03 2026
+j1b: 2678 tests in 9 parts; passed 2678, fallen 0; exits [0]
+exit 0
+Sun Dec 27 02:15:58 -03 2026
+
+## 16. refusals-1.out: question 11: five needless refusals, on v1.0.0 and on 3e101c1, and the exception that lifts each
+
+Sun Dec 27 01:13:15 -03 2026
+an option's name in a tuple, in Python: v1.0.0: passes | 3e101c1: stops, password_assignment; with an exception of the excerpt, exit 0
+the same in a list: v1.0.0: passes | 3e101c1: passes
+the same with api_key: v1.0.0: passes | 3e101c1: stops, password_assignment; with an exception of the excerpt, exit 0
+a marker with digits around it, in a connection string, in appsettings.json: v1.0.0: passes | 3e101c1: stops, password_assignment; with an exception of the excerpt, exit 0
+the same in C#: v1.0.0: passes | 3e101c1: stops, password_assignment; with an exception of the excerpt, exit 0
+the marker with no digits, CHANGE_ME, beside it: v1.0.0: passes | 3e101c1: passes
+a container's home folder, in a compose file: v1.0.0: stops, home_path; with an exception of the excerpt, exit 0 | 3e101c1: stops, home_path; with an exception of the excerpt, exit 0
+the same in a Dockerfile: v1.0.0: stops, home_path; with an exception of the excerpt, exit 0 | 3e101c1: stops, home_path; with an exception of the excerpt, exit 0
+the same with node, which passes: v1.0.0: passes | 3e101c1: passes
+Bootstrap's own key: v1.0.0: stops, password_assignment; with an exception of the excerpt, exit 0 | 3e101c1: stops, password_assignment; with an exception of the excerpt, exit 0
+a README's example of an address: v1.0.0: stops, url_credentials; with an exception of the excerpt, exit 0 | 3e101c1: stops, url_credentials; with an exception of the excerpt, exit 0
+exit 0
+Sun Dec 27 01:13:20 -03 2026
+
+## 17. refusals-2.out: the same, of three more, beside the two that a page says already
+
+Sun Dec 27 01:46:59 -03 2026
+known: a validation rule given to a key, in PHP: v1.0.0: stops, password_assignment; with an exception of the excerpt, exit 0 | 3e101c1: stops, password_assignment; with an exception of the excerpt, exit 0
+known: a screen's words given to a key, in JSON: v1.0.0: stops, password_assignment; with an exception of the excerpt, exit 0 | 3e101c1: stops, password_assignment; with an exception of the excerpt, exit 0
+the else of a condition, in JavaScript: v1.0.0: stops, password_assignment; with an exception of the excerpt, exit 0 | 3e101c1: stops, password_assignment; with an exception of the excerpt, exit 0
+the same, the key between parentheses: v1.0.0: passes | 3e101c1: passes
+the same, a short text: v1.0.0: passes | 3e101c1: passes
+a secret's name, as Drone's from_secret, in a YAML: v1.0.0: stops, password_assignment; with an exception of the excerpt, exit 0 | 3e101c1: stops, password_assignment; with an exception of the excerpt, exit 0
+a secret's name, as a chart's existingSecret, in a YAML: v1.0.0: stops, password_assignment; with an exception of the excerpt, exit 0 | 3e101c1: stops, password_assignment; with an exception of the excerpt, exit 0
+the same between quotes: v1.0.0: stops, password_assignment; with an exception of the excerpt, exit 0 | 3e101c1: stops, password_assignment; with an exception of the excerpt, exit 0
+a test CPF that is valid: v1.0.0: stops, cpf; with an exception of the excerpt, exit 0 | 3e101c1: stops, cpf; with an exception of the excerpt, exit 0
+the same with a wrong digit: v1.0.0: passes | 3e101c1: passes
+a test phone that is valid: v1.0.0: stops, phone; with an exception of the excerpt, exit 0 | 3e101c1: stops, phone; with an exception of the excerpt, exit 0
+the same with an area code that does not exist: v1.0.0: passes | 3e101c1: passes
+a test address that is no reserved one: v1.0.0: stops, email; with an exception of the excerpt, exit 0 | 3e101c1: stops, email; with an exception of the excerpt, exit 0
+the same at example.com: v1.0.0: passes | 3e101c1: passes
+exit 0
+Sun Dec 27 01:47:04 -03 2026
