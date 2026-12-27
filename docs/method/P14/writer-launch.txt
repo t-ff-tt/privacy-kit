@@ -23,3 +23,17 @@ under 270 lines, the owner decides; the set is then frozen by its sha256, commit
 after the run no line leaves. One that turns out to hold a secret's value, in the brief's own sense, is a slip of its writer's, and its refusal is right: it stays in the set, in a count apart that the page says, and is no needless refusal (the owner's rule, written before the lines exist)
 
 ## The brief: docs/method/briefs/ordinary-lines.md, sha256 479c303015f29989302a6205d68a48c1fbb66d276d7e4ff91c28c8d2f8969eb5, 4,861 bytes; what is sent, all that stands below its line: sha256 4500d5b32ff9adcf9ea480fe69bd36e0b535214e2849735849c37ce4a72ac5ef, 4,408 bytes
+
+# Its launch and its return, as the two scripts of the session notes printed them; no line of the return is here
+taken out of its environment, if there: GH_TOKEN, GITHUB_TOKEN, ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, CLAUDECODE; of the two of the API, there were 0
+exit 0; 7.2 minutes; the ceiling of 30 minutes not reached
+given: tools [], servers 0, agents 6, skills 25, plugins 8, commands 60; apiKeySource 'none'; the program 2.1.358
+the model asked claude-fable-5-2, that answered ['claude-fable-5-2'], effort high
+answers 1; turns 1; its end: success, no error
+tokens: what reached it 2,368, of 2,500 at the most, what it wrote 49,289; 2.01 dollars by the program's own count, under a ceiling of 6
+the return: 32,302 bytes, 616 rows, sha256 80067af4d0c34fb1fefd938093749ab488a66159263da144fcd14258cfb45bd3
+the return: 32,302 bytes, sha256 80067af4d0c34fb1fefd938093749ab488a66159263da144fcd14258cfb45bd3; 300 lines; doubts 5; rows not in form 0
+lines that leave before the run: 0; that stay, answered by the brief's rule: 0
+the set: 300 lines, in 10 kinds: screens 30, translations 30, validation 30, code 30, configuration 30, infrastructure 30, database 30, tests 30, scripts 30, documentation 30
+evaluation/ordinary.json: 54,790 bytes, sha256 9e8ed3b6375bd723d2449fb7deebd727bdfb67c1ab29282bda7ed0cd219473e1
+its doubts, five, and what was done of each: short lines of every day surely exist in real repositories too: kept, since none was copied from one; three lines give a placeholder, two of them after a key's sign and one inside a URL: kept, since their own words say so, as the brief lets; the documents, the phones and the addresses are ones that nobody can have, as the brief asks; some lines counted as English hold it in their names alone: kept; tabs at the start of some lines: kept, each row taken as it came
