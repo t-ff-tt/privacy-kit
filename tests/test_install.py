@@ -170,7 +170,9 @@ def test_a_kit_inside_the_repository_is_refused(repo, home):  # I7
 def test_a_kit_inside_another_worktree_is_refused(repo, home):  # I8
     git(repo, "commit", "-q", "--allow-empty", "-m", "start")
     git(repo, "worktree", "add", "-q", str(home / "linked"))
-    inside = make_venv(home / "inside", src=copy_of_the_kit(repo))
+    source = copy_of_the_kit(repo)
+    git(source, "init", "-q")  # a repository of its own there: since P13b, Git answers for the kit's folder first, and only the list of worktrees says where this one stands
+    inside = make_venv(home / "inside", src=source)
     done = kit(inside, "install", cwd=home / "linked")
     assert (done.returncode, *lines(done)) == (4, [], [INSIDE])
     assert [os.path.lexists(hooks(repo) / name) for name in NAMES] == [False, False, False]

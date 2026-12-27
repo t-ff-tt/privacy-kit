@@ -1,0 +1,19 @@
+# P14: the launch of its checker; this part is written before it starts, its return after it
+
+## What its brief lists, in bytes, by git's own diff and the files' sizes, on the commit that brings it
+the nine public pages: 140,553
+the expectation: 22,187
+the report: 14,726
+the step's other words, by its brief's own command: 76,475
+the brief, with the three texts at its end: 14,289
+in all: 268,230; besides, only what a claim rests on: of P14's outputs, 199,401 bytes in all, the sections that a text cites; and the rows of the sentence table that it doubts
+
+## The expected cost: by the last two rounds of this model at this effort on this repository, by their transcripts, at the list prices of the price page
+P13b's checker: a list of 247,634 bytes; 18 minutes; 6.40 dollars; by the bytes of this list, 6.93 dollars and 19 minutes
+P13c's checker: a list of 223,550 bytes; 19 minutes; 6.33 dollars; by the bytes of this list, 7.60 dollars and 23 minutes
+the estimate: 7 to 9 dollars, and 20 to 30 minutes, with some room for the two languages
+the ceiling: 75 minutes or 16 dollars, the owner's; the stop: either of them, a context of 800,000 tokens, another model, or a call outside its brief, read in its transcript by the session notes' readers_watch_p14.py
+
+## The model and the effort, passed explicitly at the launch: Claude Opus 5.6 (claude-opus-5-6), effort max, by decision 61's note, decision 191 and the owner's word
+
+## The brief: docs/method/briefs/session-p14-checker.md, sha256 0a60539e4fac78edace56748f1b8b65dd7c2c2bf922d32f2b3dcf6ff53267e36, 14,289 bytes, read and approved by the owner before the launch

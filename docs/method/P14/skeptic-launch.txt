@@ -1,0 +1,20 @@
+# P14: the launch of its skeptic; this part is written before it starts, its return after it
+
+## What its brief lists, in bytes, by git's own diff and the files' sizes, on the commit that brings it
+the first page, the page of use and the two lists: 81,045
+the brief: 6,936
+in all: 87,981; besides, its own scripts and what they print, which is where its cost goes; the code, only to explain a result
+
+## The expected cost: by the last two rounds of this model at this effort on this repository, by their transcripts, at the list prices of the price page
+P13b's blind reviewer: a list of 268,859 bytes; 32 minutes; 13.95 dollars
+P13c's blind reviewer: a list of 195,159 bytes; 43 minutes; 22.33 dollars
+the estimate: 14 to 24 dollars, and 35 to 60 minutes; no round before had this form, one that runs the kit, so it is the less sure of the two
+the ceiling: 75 minutes or 28 dollars, the owner's; the stop: either of them, a context of 800,000 tokens, another model, or a call outside its brief, read in its transcript by the session notes' readers_watch_p14.py
+
+## The model and the effort, passed explicitly at the launch: Claude Fable 5.2 (claude-fable-5-2), effort max, by decision 61's note, decision 191 and the owner's word: Claude Opus 5.6 wrote the step, and another model sees what that one does not
+
+## What it is given: a throwaway folder, made by the session notes' skeptic_folder_p14.sh
+the repository as someone clones it, with v1.0.0's tag and a stand-in for v1.1.0's; the pages and the code to read; and two commands that run what is its own by macOS's sandbox, with no network, no write outside the folder, no reading of this machine's home folder and an environment with no token
+rehearsed before it: the README's block ran whole inside it, and a token was refused; the network, the home folder, the corpus's folder and a write outside it were each denied
+
+## The brief: docs/method/briefs/session-p14-skeptic.md, sha256 8dee1089a2303fd81bd51052cfb0e135a633eb06ed9c21670a759840036c67bd, 6,936 bytes, read and approved by the owner before the launch

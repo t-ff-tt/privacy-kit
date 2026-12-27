@@ -1,6 +1,6 @@
 # Architecture: a commit, a push and a file, and the choices behind them
 
-*The [README](../README.md#architecture) shows the hooks and the pieces, drawn from the code. This page follows a commit, a push and one file through them, as v1.1.0 does it; then what happens when something fails, what is kept apart from what, and the choices, each with what was discarded (decisions [154](DECISIONS.md#decision-154) and [177](DECISIONS.md#decision-177)). How a team would use it is not here, since nothing of that was built.*
+*The [README](../README.md#how-it-works) shows the hooks and the pieces, drawn from the code. This page follows a commit, a push and one file through them, as v1.1.0 does it; then what happens when something fails, what is kept apart from what, and the choices, each with what was discarded (decisions [154](DECISIONS.md#decision-154) and [177](DECISIONS.md#decision-177)). How a team would use it is not here, since nothing of that was built.*
 
 ## The life of a commit
 

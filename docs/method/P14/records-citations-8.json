@@ -1,0 +1,238 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3822,
+   "excerpt": "mutants: 1921; killed by their case: 1911"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3838,
+   "excerpt": "ok: the list at the freeze: entries, distinct defects, on it more than once, of these on it exactly twice and with another case: (1921, 1913, 8, 8); that declare a fall: 10, and die there, by the acceptance's instrument over the whole list (instrument-all-p14.out); 52 more declare what stops before the assertion at which they die"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3881,
+   "excerpt": "the release's note: 34 forms that stop now and passed before, 2 that pass now and stopped before; not as said: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3895,
+   "excerpt": "the release's note: 5 forms whose exception of v1.0.0 stops being enough, 2 whose exception is no longer needed; not as said: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 4008,
+   "excerpt": "the whole list by the acceptance's instrument: 1921 of 1921 dead, 1911 at an assertion of their own case and 10 at a fall that they declare"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3903,
+   "excerpt": "src/privacy_kit/: 13 modules; imports from outside the standard library: 0 []; imports of a network module: 0 [] (urllib.parse only reads a text)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3904,
+   "excerpt": "decisions: 191; with a line of when it is closed: 191; lacking it: []"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3906,
+   "excerpt": "the links of the repository's own pages to a file of it: 2679, in 168 pages; 493 of them to a heading or to a line; that lead nowhere: 0 []"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3905,
+   "excerpt": "the tests with neither a proved red nor a mutant, as P9 named them: 67; in the tree today: 67; named by a mutant of today's list: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3928,
+   "excerpt": "timing: 12 measures; within their limits: 12"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3919,
+   "excerpt": "the largest file: 591179 bytes, of 708; limit 1048576 bytes: within"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3935,
+   "excerpt": "pages-p14.out: exit 0; its last line: pages: 12 blocks, 0 problems; lines the same as the recorded one's: 13 of 13"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3936,
+   "excerpt": "pages-forms-p14.out: exit 0; its last line: the two lists: 78 and 26 items; forms 164, ways out 27, 7 of them with another writing too; not as said: 0; lines the same as the recorded one's: 235 of 235"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3937,
+   "excerpt": "architecture-p14.out: exit 0; its last line: sentences 17; not so: 0; lines the same as the recorded one's: 18 of 18"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3960,
+   "excerpt": "the step's own diff: +2032 -384 outside docs/; the sum of its commits' 2047; src/ +1"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3961,
+   "excerpt": "the mutants from 1871 to 1921: new 51, out 1, moved 23"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3962,
+   "excerpt": "by place: tools/ 810; tools/mutants.json 137; tests/ 506; evaluation/ 339; the READMEs, SECURITY.md and AGENTS.md 233; the CI 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 3969,
+   "excerpt": "tests: 1256 before, 1293 after"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1693,
+   "excerpt": "all types: total 372; measured 372; as expected 372; divergences 0; not measured at the run 0; with the read's 0: 372 cases"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1707,
+   "excerpt": "cases that v1.0.0 stops and this kit lets by: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1049,
+   "excerpt": "in all: v1.0.0 200 of 257; v1.1.0 257 of 257"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1050,
+   "excerpt": "the clean set: hits of v1.0.0 17, of v1.1.0 0, in 40 files"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1537,
+   "excerpt": "v1.1.0's frozen code: v1.0.0 alone stops 722 lines, in 39 places; it alone stops 5949"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1560,
+   "excerpt": "in all, found by v1.0.0 and not by v1.1.0: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 357,
+   "excerpt": "stopped for nothing: 6 here, 7 by the other kit; apart, a secret's value in the line: 0 here, 0 by the other kit"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1755,
+   "excerpt": "the password: files with a new alarm 13, at most 47: within; files with one less 5"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1756,
+   "excerpt": "the e-mail: files with a new alarm 5, at most 8: within; files with one less 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1761,
+   "excerpt": "the home folder: files with a new alarm 1, at most 1: within; files with one less 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1743,
+   "excerpt": "against the other kit, password_assignment: 539 files, there 533; with an alarm more 13 (tests 10, docs and examples 2, the rest 1), with one less 5"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1747,
+   "excerpt": "against the other kit, url_credentials: 101 files, there 106; with an alarm more 0 (tests 0, docs and examples 0, the rest 0), with one less 6"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1746,
+   "excerpt": "against the other kit, token: 11 files, there 15; with an alarm more 0 (tests 0, docs and examples 0, the rest 0), with one less 6"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1772,
+   "excerpt": "ids of 11 digits: 8,264 of 100,000 read as a datum, 8.26%: cpf 1,006, phone 7,325"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1775,
+   "excerpt": "ids of 14 digits: 1,017 of 100,000 read as a datum, 1.02%: cnpj_numeric 1,017"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1249,
+   "excerpt": "passed 2966 of the 2968 collected, 2 skipped, as many as an older Git cannot be asked; the tree still: yes (5b2033ac95aecff2); 348 s"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1865,
+   "excerpt": "a push of a new branch, 10 commits of 1000: 0.722 s, exit 0, 10 commits read; limit 5 s: within"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1838,
+   "excerpt": "a push of a new branch, 10 commits of 1000: 41.405 s, exit 0, 1000 commits read; limit 5 s: past its limit"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1855,
+   "excerpt": "a history of 1000 commits: 34.291 s, exit 0; limit 60 s: within"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1828,
+   "excerpt": "a history of 1000 commits: 45.534 s, exit 0; limit 60 s: within"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P10b/notes-outputs.txt",
+   "line": 424,
+   "excerpt": "ids of 11 digits: 8,264 of 100,000 read as a datum, 8.26%: cpf 1,006, phone 7,325"
+  }
+ ]
+}
