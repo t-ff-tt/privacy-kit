@@ -11,3 +11,12 @@ FAILED tests/test_p14_ordinary.py::test_each_stopped_line_has_its_class[one too 
 FAILED tests/test_p14_ordinary.py::test_each_stopped_line_has_its_class[one with none] - AssertionError
 FAILED tests/test_p14_ordinary.py::test_two_versions_are_counted_over_the_same_lines - AssertionError
 6 failed
+
+## 2. O, a line that does hold a secret's value, on the runner's commit
+
+FAILED tests/test_p14_ordinary.py::test_each_stopped_line_has_its_class[each] - AssertionError
+FAILED tests/test_p14_ordinary.py::test_each_stopped_line_has_its_class[one too many] - AssertionError
+FAILED tests/test_p14_ordinary.py::test_each_stopped_line_has_its_class[one whose refusal is right] - AssertionError
+FAILED tests/test_p14_ordinary.py::test_each_stopped_line_has_its_class[one with none] - AssertionError
+FAILED tests/test_p14_ordinary.py::test_two_versions_are_counted_over_the_same_lines - AssertionError
+5 failed, 2 passed

@@ -3754,5 +3754,7 @@
  {"id": "ordinary-any-kit-answers", "kills": "tests/test_p14_ordinary.py::test_a_version_that_does_not_answer_is_refused[no kit there]", "file": "tools/ordinary.py",
   "old": "\"assert Path(privacy_kit.__file__).resolve().parent.parent == Path(sys.argv[1]).resolve()\\n\"", "new": "\"\\n\""},
  {"id": "ordinary-unread-passes", "kills": "tests/test_p14_ordinary.py::test_a_version_that_does_not_answer_is_refused[a line not searched]", "file": "tools/ordinary.py",
-  "old": "engine.search(text, place, name)[0]}", "new": "engine.search(text, place, name)[0] or []}"}
+  "old": "engine.search(text, place, name)[0]}", "new": "engine.search(text, place, name)[0] or []}"},
+ {"id": "ordinary-slip-for-nothing", "kills": "tests/test_p14_ordinary.py::test_each_stopped_line_has_its_class[one whose refusal is right]", "file": "tools/ordinary.py",
+  "old": "{len(set(here) - right)} here", "new": "{len(here)} here"}
 ]
