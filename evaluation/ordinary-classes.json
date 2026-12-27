@@ -1,0 +1,9 @@
+{
+ "47": "a text of 8 characters or more given to a key named as a password's, as a translation's label or a message",
+ "53": "a text of 8 characters or more given to a key named as a password's, as a translation's label or a message",
+ "80": "a text of 8 characters or more given to a key named as a password's, as a translation's label or a message",
+ "123": "an example's address, the words for a user and a password in its two fields",
+ "136": "an example's placeholder in words that the kit does not know",
+ "151": "an unquoted read with a space in it, as `${NAME:?text}`",
+ "161": "a reference inside another, as Serverless writes it"
+}

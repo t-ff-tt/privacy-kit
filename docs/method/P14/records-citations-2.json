@@ -1,0 +1,28 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 357,
+   "excerpt": "stopped for nothing: 6 here, 7 by the other kit; apart, a secret's value in the line: 0 here, 0 by the other kit"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 346,
+   "excerpt": "stopped here alone: none; there alone: [151]"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 358,
+   "excerpt": "class, a text of 8 characters or more given to a key named as a password's, as a translation's label or a message: here 3, there 3"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 373,
+   "excerpt": "coloque-a-senha-aqui: v1.1.0 stops; v1.0.0 stops"
+  }
+ ]
+}

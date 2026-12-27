@@ -1,6 +1,6 @@
 # P14's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-27, sections 1 to 17 at P14's expectation, with the opening's checks and what the expectation cites of the throwaway copy where the step was written first. The clock at this bring, by bring.py's `date`: Sun Dec 27 02:16:04 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-27, sections 1 to 17 at P14's expectation, with the opening's checks and what the expectation cites of the throwaway copy where the step was written first; 18 and 19 at the ordinary lines' run. The clock at this bring, by bring.py's `date`: Sun Dec 27 03:30:32 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p14.out: P14's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
 
@@ -335,3 +335,66 @@ a test address that is no reserved one: v1.0.0: stops, email; with an exception 
 the same at example.com: v1.0.0: passes | 3e101c1: passes
 exit 0
 Sun Dec 27 01:47:04 -03 2026
+
+## 18. ordinary-p14.out: the ordinary lines, the one run of both versions, each stopped line with its class (tools/ordinary.py; decision 191)
+
+Sun Dec 27 03:30:15 -03 2026
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+the other kit: sha256 37fc8fc12d722eef753d95d7a3f73322d574121eb3c70351fe055389f3748a75 (src/privacy_kit/, the runner and the reader)
+the set's sha256: 9e8ed3b6375bd723d2449fb7deebd727bdfb67c1ab29282bda7ed0cd219473e1
+the ordinary lines: 300, in 10 kinds; stopped: 6 here, 7 by the other kit
+stopped here alone: none; there alone: [151]
+  code: 30 lines; here 0, there 0
+  configuration: 30 lines; here 2, there 2
+  database: 30 lines; here 0, there 0
+  documentation: 30 lines; here 0, there 0
+  infrastructure: 30 lines; here 1, there 2
+  screens: 30 lines; here 0, there 0
+  scripts: 30 lines; here 0, there 0
+  tests: 30 lines; here 0, there 0
+  translations: 30 lines; here 2, there 2
+  validation: 30 lines; here 1, there 1
+stopped for nothing: 6 here, 7 by the other kit; apart, a secret's value in the line: 0 here, 0 by the other kit
+class, a text of 8 characters or more given to a key named as a password's, as a translation's label or a message: here 3, there 3
+class, a reference inside another, as Serverless writes it: here 1, there 1
+class, an example's address, the words for a user and a password in its two fields: here 1, there 1
+class, an example's placeholder in words that the kit does not know: here 1, there 1
+class, an unquoted read with a space in it, as `${NAME:?text}`: here 0, there 1
+exit 0
+Sun Dec 27 03:30:15 -03 2026
+
+## 19. placeholders-p14.out: an example's placeholder in words, on both versions, with the names that people write (decision 190)
+
+Sun Dec 27 03:29:46 -03 2026
+your-password-here: v1.1.0 passes; v1.0.0 passes
+your_password_here: v1.1.0 passes; v1.0.0 passes
+yourpassword: v1.1.0 stops; v1.0.0 stops
+put-your-password-here: v1.1.0 stops; v1.0.0 stops
+coloque-a-senha-aqui: v1.1.0 stops; v1.0.0 stops
+coloque_sua_senha_aqui: v1.1.0 stops; v1.0.0 stops
+sua-senha-aqui: v1.1.0 stops; v1.0.0 stops
+sua_senha: v1.1.0 stops; v1.0.0 stops
+<your-password>: v1.1.0 passes; v1.0.0 passes
+<sua-senha>: v1.1.0 passes; v1.0.0 passes
+changeme: v1.1.0 passes; v1.0.0 passes
+CHANGE_ME: v1.1.0 stops; v1.0.0 stops
+change-me: v1.1.0 passes; v1.0.0 passes
+change_me_please: v1.1.0 stops; v1.0.0 stops
+xxxxxxxxxxxx: v1.1.0 passes; v1.0.0 passes
+************: v1.1.0 passes; v1.0.0 passes
+replace-me: v1.1.0 stops; v1.0.0 stops
+replace_with_your_token: v1.1.0 stops; v1.0.0 stops
+preencha-aqui: v1.1.0 stops; v1.0.0 stops
+secret: v1.1.0 passes; v1.0.0 passes
+example: v1.1.0 passes; v1.0.0 passes
+placeholder: v1.1.0 stops; v1.0.0 stops
+todo-fill-this-in: v1.1.0 stops; v1.0.0 stops
+a URL's user:password: v1.1.0 stops; v1.0.0 stops
+a URL's usuario:senha: v1.1.0 stops; v1.0.0 stops
+a URL's USUARIO:SENHA: v1.1.0 stops; v1.0.0 stops
+a URL's USER:PASSWORD: v1.1.0 stops; v1.0.0 stops
+a URL's username:password: v1.1.0 stops; v1.0.0 stops
+a URL's <user>:<password>: v1.1.0 passes; v1.0.0 passes
+a URL's seu_usuario:sua_senha: v1.1.0 stops; v1.0.0 stops
+exit 0
+Sun Dec 27 03:29:46 -03 2026
