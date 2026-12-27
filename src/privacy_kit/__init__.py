@@ -2,7 +2,7 @@
 CPF and CNPJ (Brazil's tax numbers), Brazilian phone numbers, e-mail addresses, home-folder paths, and the terms of your private list."""
 import sys
 
-__version__ = "1.1.0.dev0"
+__version__ = "1.1.0"
 
 
 def interrupted(kind, error, trace):

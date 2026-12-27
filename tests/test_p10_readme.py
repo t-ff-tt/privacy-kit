@@ -29,13 +29,27 @@ def tool():
 def errors():
     """The types a case turns into a value: the tool's missing names, and its own SourceError once it exists."""
     try:
-        return MISSING + (tool().SourceError,)
+        return MISSING + (KeyError, tool().SourceError)  # a block or a number that it does not have yet is a value too (P14)
     except MISSING:
         return MISSING
 
 
 def call(name, *args, **kwargs):
     return caught(errors, lambda: getattr(tool(), name)(*args, **kwargs))
+
+
+NAMES = {"blind": ("P9", "run-1-result.out"), "again": ("P9", "run-1-result.out"), "frozen": ("P9", "freeze-sha-p9-last.out"), "untested": ("P9", "no-red-listing.out"), "harness": ("P10", "harness-sha-p10.out"),
+         "sets": ("P10", "gitleaks-plain-p10.out"), "why": ("P10", "gitleaks-why-p10.out"), "measure": ("P10", "corpus-measure-p10.out"), "secrets": ("P10", "corpus-secrets-p10.out"),
+         "times": ("P9", "timing-pin-p9.out"), "beside": ("P9", "timing-pin-p9.out"), "machine": ("P10", "machine-p10.out"),
+         "mutants": ("P9", "whole-list-p9-freeze-last.out"), "first list": ("P9", "whole-list-p9-freeze-last.out"), "distinct": ("P10b", "checker-proofs-p10b-2.out"), "ids": ("P10", "false-alarms-p10.out"), "longer ids": ("P10b", "ids-and-commit-p10b.out"),
+         "entropy": ("P10b", "audit-proofs-2-p10b.out"), "ordinary": ("P14", "ordinary.out")}  # each source by the name of v1.0.0's output, which the roots built here fabricate
+
+
+@pytest.fixture(autouse=True)
+def named_as_before(request, monkeypatch):
+    """A root of the test's own gives its outputs those names; this repository's own pages are read by the tool's (P14)."""
+    if "tmp_path" in request.fixturenames:
+        monkeypatch.setattr(tool(), "SOURCES", NAMES, raising=False)
 
 
 def outputs(root, step, sections):
@@ -344,11 +358,10 @@ def test_the_false_alarms_with_their_rates(tmp_path):  # RM17
         "SourceError: number rate-bare-id: P10's false-alarms-p10.out: its line not found")
 
 
-def test_the_about_and_its_limit(tmp_path):  # RM18
-    outputs(tmp_path, "P9", [("run-1-result.out", RESULT)])
+def test_the_about_and_its_limit(tmp_path):  # RM18: no number in it, since each new version would leave an old one on GitHub (P14)
     about = call("about", tmp_path)
-    assert (isinstance(about, str) and "7 cases" in about and len(about) <= 350, call("bounded", "x" * 351)) == (
-        True, "SourceError: the About: 351 characters, past 350")
+    assert (about.startswith("A gate that stops a commit or a push with a secret, or with someone's personal data, in a shape it knows: "), len(about) <= 350, re.findall(r"\d", about), call("bounded", "x" * 351)) == (
+        True, True, [], "SourceError: the About: 351 characters, past 350")
 
 
 def test_a_problem_names_no_source_line(tmp_path):  # RM19
@@ -395,8 +408,6 @@ def test_the_measured_block_gives_both_kits_sha256(tmp_path):  # RM21
 
 LISTED = ("private keys, tokens of six vendors, password assignments, URLs with credentials, .env files, CPF and CNPJ (Brazil's tax "
           "numbers), Brazilian phone numbers, e-mail addresses, home-folder paths, and the terms of your private list")
-LISTED_PT = ("chaves privadas, tokens de seis fornecedores, atribuições de senha, URLs com credenciais, arquivos .env, CPF e CNPJ, "
-             "telefones brasileiros, endereços de e-mail, caminhos de pastas pessoais e os termos da sua lista privada")
 
 
 def known(name):
@@ -404,31 +415,22 @@ def known(name):
     return caught(MISSING, lambda: name in tool().BLOCKS) is True
 
 
-def test_the_lead_and_the_about_say_the_listed_shapes(tmp_path):  # RM22a (decisions 141 and 156)
-    outputs(tmp_path, "P9", [("run-1-result.out", RESULT)])
-    lead = call("generated", tmp_path, "lead") if known("lead") else "no lead block"
-    about = call("about", tmp_path)
-    assert (lead, about.startswith(f"A pre-commit gate that stops a commit or a push holding a shape it knows: {LISTED}."),
-            "personal data" in lead + about) == (
-        "Whoever publishes code decides, at each commit, whether it is safe to show. This pre-commit gate stops a commit or a push "
-        f"holding a shape it knows: {LISTED}.", True, False)
+def test_the_readmes_open_by_what_the_kit_knows(tmp_path):  # RM22a (decisions 141 and 156, their notes of P14): the owner's sentence, narrow in both languages, from a source of its own
+    opening = [call("generated", tmp_path, name) if known(name) else "no such block" for name in ("opening", "opening-pt")]
+    assert [text.split("** ")[0] for text in opening] == [
+        "**It is a gate that stops a commit or a push with a secret, or with someone's personal data, in a shape it knows.",
+        "**É um portão que barra o commit ou o push com um segredo, ou com um dado pessoal de alguém, numa forma que ele conhece."]
 
 
-def test_the_pyproject_s_description_is_the_lead_s(tmp_path):  # RM22b (decision 141)
-    outputs(tmp_path, "P9", [("run-1-result.out", RESULT)])
-    lead = call("generated", tmp_path, "lead") if known("lead") else "no lead block"
-    path = readme(tmp_path, block("lead", lead))
+def test_the_pyproject_s_description_is_the_package_s(tmp_path):  # RM22b (decision 141)
+    lead = call("generated", tmp_path, "opening") if known("opening") else "no such block"
+    path = readme(tmp_path, block("opening", lead))
     project = tmp_path / "pyproject.toml"
     project.write_text('[project]\nname = "x"\ndescription = "A pre-commit gate that blocks secrets."\n')
-    wrong = call("check", tmp_path, path, required=["lead"]) if known("lead") else "no lead block"
+    wrong = call("check", tmp_path, path, required=["opening"])
     project.write_text(f'[project]\nname = "x"\ndescription = "A pre-commit gate that stops a commit or a push holding a shape it knows: {LISTED}."\n')
-    right = call("check", tmp_path, path, required=["lead"]) if known("lead") else "no lead block"
-    assert (wrong, right) == (["pyproject: its description differs from the lead"], [])
-
-
-def test_the_summary_s_lead_lists_the_same_shapes(tmp_path):  # RM22c (decision 141)
-    text = call("generated", tmp_path, "lead-pt") if known("lead-pt") else "no lead-pt block"
-    assert (f"que traga uma forma que ele conhece: {LISTED_PT}." in text, "dados pessoais" in text) == (True, False)
+    right = call("check", tmp_path, path, required=["opening"])
+    assert (wrong, right) == (["pyproject: its description differs from the package's"], [])
 
 
 def method_root(root, briefs):
@@ -496,9 +498,9 @@ def test_a_planted_case_not_measured_is_refused(tmp_path):  # RC2: never left ou
     assert call("generated", tmp_path, "planted") == "SourceError: planted: P10's gitleaks-plain-p10.out: a planted case not measured, or failed by its class"
 
 
-def test_a_clean_set_that_gitleaks_did_not_read_whole_is_refused(tmp_path):  # GK1, on the page: its zero is of the files read alone
+def test_a_clean_set_that_gitleaks_did_not_read_whole_is_said(tmp_path):  # GK1, on the page: its zero is of the files read alone
     outputs(tmp_path, "P10", [("gitleaks-plain-p10.out", PLANTED.replace("hits 0; inline", "hits 0; files not read: 2; inline"))])
-    assert call("generated", tmp_path, "clean") == "SourceError: clean: P10's gitleaks-plain-p10.out: the clean set's lines not found"
+    assert "gitleaks, 0, in the 1 of the files that it read." in call("generated", tmp_path, "clean")
 
 
 def test_a_mutant_asked_once_more_counts_by_its_second_verdict(tmp_path):  # VS12
@@ -576,8 +578,9 @@ def test_a_version_s_line_in_another_form_is_said(tmp_path, capsys, line):  # VS
     assert said(root, capsys, "measured: the version") == (1, ["readme: measured: the version's line is in a form that this tool does not read"])
 
 
-MEASURES = {"P9's timing-pin-p9.out", "P9's whole-list-p9-freeze-last.out", "P10's false-alarms-p10.out", "P10's gitleaks-plain-p10.out", "P10's corpus-measure-p10.out",
-            "P10's corpus-secrets-p10.out", "P10b's ids-and-commit-p10b.out", "P12's timing-before-2-p12.out"}  # of the outputs that the pages read, those that measure the kit
+MEASURES = {"P9's timing-pin-p9.out", "P9's whole-list-p9-freeze-last.out", "P10's false-alarms-p10.out", "P10's gitleaks-plain-p10.out", "P10's corpus-measure-p10.out", "P10's gitleaks-why-p10.out",
+            "P10's corpus-secrets-p10.out", "P10b's ids-and-commit-p10b.out", "P10b's checker-proofs-p10b-2.out",
+            "P9's run-1-result.out"}  # of the outputs that the pages read, those that measure the kit or its list, from P14 on; the last stands here for the reserve's second run
 
 
 @pytest.mark.parametrize("read_as", ["1.0.0", "1.1.0"], ids=["as-it-is", "moved"])

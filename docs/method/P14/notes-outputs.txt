@@ -1,6 +1,6 @@
 # P14's outputs from the session notes: the numbers its records cite (decision 80)
 
-*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-27, sections 1 to 17 at P14's expectation, with the opening's checks and what the expectation cites of the throwaway copy where the step was written first; 18 and 19 at the ordinary lines' run; 20 at the code's freeze; 21 to 28 at the comparison with v1.0.0 on the planted and the clean sets, with the rehearsals of the reserve's launcher; 29 to 36 at the last of the commits that change tests and tools; 37 at the architecture's page and the anchors. The clock at this bring, by bring.py's `date`: Sun Dec 27 05:54:15 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
+*Brought by phase, no time typed (decision 110; each bring's time is its commit's, in Git's history, and this bring's is stamped below by `bring.py`'s `date`): on 2026-12-27, sections 1 to 17 at P14's expectation, with the opening's checks and what the expectation cites of the throwaway copy where the step was written first; 18 and 19 at the ordinary lines' run; 20 at the code's freeze; 21 to 28 at the comparison with v1.0.0 on the planted and the clean sets, with the rehearsals of the reserve's launcher; 29 to 36 at the last of the commits that change tests and tools; 37 at the architecture's page and the anchors; 38 to 49 at the tree's freeze, with the measures. The clock at this bring, by bring.py's `date`: Sun Dec 27 06:26:16 -03 2026. From the session notes' outbox, in one step: each output as its script wrote it, masked by the notes' mask (the planted shapes, by type) and with the review tool's labels written T, as the records write them. Each section names the output, what it gives and the records that cite it; a record cites it as this file and the section's number.*
 
 ## 1. session-checks-start-p14.out: P14's opening: the session's checks, with the pinned commit and the freeze file's sha256 as arguments
 
@@ -1584,3 +1584,312 @@ yes the page's limits are the code's: 2 s, 1 MiB, 60 s, 1,000 commits, 8,000 byt
 sentences 17; not so: 0
 exit 0
 Sun Dec 27 04:53:28 -03 2026
+
+## 38. reserve-day-p14.out: the day of the reserve's second run: the tree, its two sha256, both rehearsals, the reserve's 27 sha256 before and after, the machine, and how it ended (decision 171)
+
+Sun Dec 27 05:21:55 -03 2026
+reserve, the round again
+the tree: the repository's c9c9389, the version's line alone changed
+the kit, by the repository's own record of it: c9b62112ae13..., the version 1.1.0; by tools/counts.py: db0474dd5994...; the harness: 03a14701a704...
+both rehearsals: as they had to be, by the same two sha256
+the reserve, before the run: sha256 OK 27 of 27; regular files 27
+[reserve] power: Now drawing from 'AC Power'
+[reserve] load average: 2.58, 6.27, 6.53 (printed, not judged)
+[reserve] the processes that spend most CPU (ps's %CPU, by name):
+     7.8%  fseventsd  (running 05-01:49:45)
+     4.2%  AirPlayXPCHelper  (running 33-12:34:17)
+     2.8%  mds  (running 33-12:34:19)
+     2.6%  VTEncoderXPCService  (running 05-06:28:25)
+     2.4%  WindowServer  (running 33-12:34:19)
+     2.1%  Python  (running 00:00)
+     1.6%  opendirectoryd  (running 33-12:34:19)
+     1.6%  sysmond  (running 05-02:09:57)
+[reserve] the screen's load (the owner's note: the same state at each launch): WindowServer 2.4%, WallpaperAgent 0.0%
+[reserve] Claude Code processes: 2 (running 04:17:12, running 04:21:36)
+[reserve] shells whose parent is gone, spending 10% CPU or more: 0
+[reserve] heavy runs (pytest, the mutants, the None-check): 0
+[reserve] machine: ready
+the disk: 21 GiB free
+[before reserve] the reference loop, try 1: 0.413 s (the limit 0.5 s)
+[before reserve] heat: ready
+launched: Sun Dec 27 05:21:56 -03 2026
+ended: Sun Dec 27 05:24:48 -03 2026
+[after reserve] the reference loop, try 1: 0.402 s (the limit 0.5 s)
+the launcher's line: launch: exit 0; blind: done; its exit 0
+the end: done
+the temporary parent removed: yes; the tree still: yes (685 files, 9dd9ea69e2ac...)
+the reserve, after the run: sha256 OK 27 of 27; regular files 27
+exit 0
+Sun Dec 27 05:24:48 -03 2026
+
+## 39. reserve-again-p14.out: the reserve's cases run again on v1.1.0, once and no longer blind, by counts alone, beside v1.0.0's blind run (decisions 163, its note, and 171)
+
+Sun Dec 27 05:24:48 -03 2026
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+the run's kit sha256 the freeze's: True; the harness's: True
+the kit's sha256, by tools/counts.py: db0474dd599450e994b416b1c6962815fc2c6d900e0d1db8579025ec5e37aaae; the harness's: 03a14701a7048eea5c8c92c96ebef6e50508e6f120974363fe6e465c7ad631e3
+the seed: its form int (its value not printed); the branch: without_word
+cases: 372
+not measured at the read (no type), by its why: {}; in all 0
+bare_11_digits: measured 28 of 28; as expected 28 of 28 measured
+  must block: total 15; measured 15; as expected 15; divergences 0 ; not measured 0
+  must pass: total 5; measured 5; as expected 5; divergences 0 ; not measured 0
+  near miss: total 8; measured 8; as expected 8; divergences 0 ; not measured 0
+cnpj_alphanumeric: measured 26 of 26; as expected 26 of 26 measured
+  must block: total 15; measured 15; as expected 15; divergences 0 ; not measured 0
+  must pass: total 5; measured 5; as expected 5; divergences 0 ; not measured 0
+  near miss: total 6; measured 6; as expected 6; divergences 0 ; not measured 0
+cnpj_numeric: measured 28 of 28; as expected 28 of 28 measured
+  must block: total 15; measured 15; as expected 15; divergences 0 ; not measured 0
+  must pass: total 5; measured 5; as expected 5; divergences 0 ; not measured 0
+  near miss: total 8; measured 8; as expected 8; divergences 0 ; not measured 0
+cpf: measured 25 of 25; as expected 25 of 25 measured
+  must block: total 13; measured 13; as expected 13; divergences 0 ; not measured 0
+  must pass: total 5; measured 5; as expected 5; divergences 0 ; not measured 0
+  near miss: total 7; measured 7; as expected 7; divergences 0 ; not measured 0
+email: measured 26 of 26; as expected 26 of 26 measured
+  must block: total 13; measured 13; as expected 13; divergences 0 ; not measured 0
+  must pass: total 6; measured 6; as expected 6; divergences 0 ; not measured 0
+  near miss: total 7; measured 7; as expected 7; divergences 0 ; not measured 0
+env_file: measured 23 of 23; as expected 23 of 23 measured
+  must block: total 11; measured 11; as expected 11; divergences 0 ; not measured 0
+  must pass: total 5; measured 5; as expected 5; divergences 0 ; not measured 0
+  near miss: total 7; measured 7; as expected 7; divergences 0 ; not measured 0
+home_path: measured 24 of 24; as expected 24 of 24 measured
+  must block: total 12; measured 12; as expected 12; divergences 0 ; not measured 0
+  must pass: total 5; measured 5; as expected 5; divergences 0 ; not measured 0
+  near miss: total 7; measured 7; as expected 7; divergences 0 ; not measured 0
+identity: measured 23 of 23; as expected 23 of 23 measured
+  must block: total 11; measured 11; as expected 11; divergences 0 ; not measured 0
+  must pass: total 5; measured 5; as expected 5; divergences 0 ; not measured 0
+  near miss: total 7; measured 7; as expected 7; divergences 0 ; not measured 0
+password_assignment: measured 30 of 30; as expected 30 of 30 measured
+  must block: total 13; measured 13; as expected 13; divergences 0 ; not measured 0
+  must pass: total 6; measured 6; as expected 6; divergences 0 ; not measured 0
+  near miss: total 11; measured 11; as expected 11; divergences 0 ; not measured 0
+phone: measured 26 of 26; as expected 26 of 26 measured
+  must block: total 12; measured 12; as expected 12; divergences 0 ; not measured 0
+  must pass: total 5; measured 5; as expected 5; divergences 0 ; not measured 0
+  near miss: total 9; measured 9; as expected 9; divergences 0 ; not measured 0
+private_key: measured 23 of 23; as expected 23 of 23 measured
+  must block: total 11; measured 11; as expected 11; divergences 0 ; not measured 0
+  must pass: total 6; measured 6; as expected 6; divergences 0 ; not measured 0
+  near miss: total 6; measured 6; as expected 6; divergences 0 ; not measured 0
+private_term: measured 23 of 23; as expected 23 of 23 measured
+  must block: total 12; measured 12; as expected 12; divergences 0 ; not measured 0
+  must pass: total 5; measured 5; as expected 5; divergences 0 ; not measured 0
+  near miss: total 6; measured 6; as expected 6; divergences 0 ; not measured 0
+review: measured 9 of 9; as expected 9 of 9 measured
+  near miss: total 3; measured 3; as expected 3; divergences 0 ; not measured 0
+  review: total 6; measured 6; as expected 6; divergences 0 ; not measured 0
+token: measured 34 of 34; as expected 34 of 34 measured
+  must block: total 16; measured 16; as expected 16; divergences 0 ; not measured 0
+  must pass: total 5; measured 5; as expected 5; divergences 0 ; not measured 0
+  near miss: total 13; measured 13; as expected 13; divergences 0 ; not measured 0
+url_credentials: measured 24 of 24; as expected 24 of 24 measured
+  must block: total 12; measured 12; as expected 12; divergences 0 ; not measured 0
+  must pass: total 5; measured 5; as expected 5; divergences 0 ; not measured 0
+  near miss: total 7; measured 7; as expected 7; divergences 0 ; not measured 0
+all types: total 372; measured 372; as expected 372; divergences 0; not measured at the run 0; with the read's 0: 372 cases
+divergences.json: 0 entries, by rule, kind and class (no id printed): 
+PLAN.md, 4.4's contract, the must-block cases holding a file the kit sends to review (expected 0): 0
+gitleaks, password_assignment: must block {"missed": 11, "not read: not a file's content": 2}; must pass {"quiet": 6}; near miss {"missed": 2, "quiet": 9}
+gitleaks, private_key: must block {"caught": 9, "not read: not a file's content": 2}; must pass {"quiet": 6}; near miss {"caught": 2, "quiet": 4}
+gitleaks, token: must block {"caught": 11, "missed": 3, "not read: not a file's content": 2}; must pass {"quiet": 5}; near miss {"caught": 1, "missed": 1, "quiet": 11}
+gitleaks, url_credentials: must block {"missed": 10, "not read: not a file's content": 2}; must pass {"quiet": 5}; near miss {"missed": 1, "quiet": 6}
+gitleaks, the cases scanned with no needle: {"password_assignment": 17, "private_key": 12, "token": 18, "url_credentials": 13}
+the secrets' must-block cases gitleaks read, password_assignment: read 11; the kit 11; gitleaks 0; both together 11
+the secrets' must-block cases gitleaks read, private_key: read 9; the kit 9; gitleaks 9; both together 9
+the secrets' must-block cases gitleaks read, token: read 14; the kit 14; gitleaks 11; both together 14
+the secrets' must-block cases gitleaks read, url_credentials: read 10; the kit 10; gitleaks 0; both together 10
+the checks: all add up
+beside v1.0.0's blind run: the same cases by type and kind: yes; as expected there 372 of 372, here 372 of 372
+cases that v1.0.0 stops and this kit lets by: 0
+the verdict: the same: every case as expected
+exit 0
+Sun Dec 27 05:24:48 -03 2026
+
+## 40. corpus-p14.out: the public corpus, once, both versions over each file (tools/corpus.py; decision 172)
+
+Sun Dec 27 05:24:49 -03 2026
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+the other kit: sha256 37fc8fc12d722eef753d95d7a3f73322d574121eb3c70351fe055389f3748a75 (src/privacy_kit/, the runner and the reader)
+corpus: 3 repositories; 16268 files; all match
+secrets: files read: 15734; in review: 534 (over 1 MiB 49, binary 485, unreadable 0, by its search 0)
+the other kit: files read: 15734; in review: 534 (over 1 MiB 49, binary 485, unreadable 0, by its search 0)
+alarms: 0 files of 15734 read, 0.000 per 1,000; findings: 0
+cpf, formatted: 1 file, 2 findings
+cpf, bare: 0 files, 0 findings
+phone, formatted: 0 files, 0 findings
+phone, bare: 0 files, 0 findings
+cnpj_numeric, formatted: 0 files, 0 findings
+cnpj_numeric, bare: 0 files, 0 findings
+cnpj_alphanumeric, formatted: 0 files, 0 findings
+cnpj_alphanumeric, bare: 0 files, 0 findings
+email: 162 files, 528 findings
+home_path: 78 files, 350 findings
+private_key: 13 files, 17 findings; files by class: tests 11, docs and examples 1, the rest 1
+token: 11 files, 23 findings; files by class: tests 8, docs and examples 2, the rest 1
+password_assignment: 539 files, 2060 findings; files by class: tests 429, docs and examples 45, the rest 65
+url_credentials: 101 files, 214 findings; files by class: tests 62, docs and examples 9, the rest 30
+env_file: 1 file, 1 finding; files by class: tests 0, docs and examples 0, the rest 1
+against the other kit, cnpj_alphanumeric: 0 files, there 0; with an alarm more 0 (tests 0, docs and examples 0, the rest 0), with one less 0
+against the other kit, cnpj_numeric: 0 files, there 0; with an alarm more 0 (tests 0, docs and examples 0, the rest 0), with one less 0
+against the other kit, cpf: 1 file, there 1; with an alarm more 0 (tests 0, docs and examples 0, the rest 0), with one less 0
+against the other kit, email: 162 files, there 162; with an alarm more 5 (tests 4, docs and examples 0, the rest 1), with one less 0
+against the other kit, env_file: 1 file, there 1; with an alarm more 0 (tests 0, docs and examples 0, the rest 0), with one less 0
+against the other kit, home_path: 78 files, there 78; with an alarm more 1 (tests 1, docs and examples 0, the rest 0), with one less 0
+against the other kit, meta_user_id: 0 files, there 0; with an alarm more 0 (tests 0, docs and examples 0, the rest 0), with one less 0
+against the other kit, password_assignment: 539 files, there 533; with an alarm more 13 (tests 10, docs and examples 2, the rest 1), with one less 5
+against the other kit, phone: 0 files, there 0; with an alarm more 0 (tests 0, docs and examples 0, the rest 0), with one less 0
+against the other kit, private_key: 13 files, there 13; with an alarm more 0 (tests 0, docs and examples 0, the rest 0), with one less 0
+against the other kit, token: 11 files, there 15; with an alarm more 0 (tests 0, docs and examples 0, the rest 0), with one less 6
+against the other kit, url_credentials: 101 files, there 106; with an alarm more 0 (tests 0, docs and examples 0, the rest 0), with one less 6
+of the 5 with an e-mail more, its at sign written with an escape (%40, \u0040, &#64;): in each new one 5, in some of them 0, in none 0
+exit 0
+Sun Dec 27 05:26:15 -03 2026
+
+## 41. corpus-limits-p14.out: each limit of the corpus, written in the expectation before the run, against it
+
+Sun Dec 27 05:26:15 -03 2026
+the password: files with a new alarm 13, at most 47: within; files with one less 5
+the e-mail: files with a new alarm 5, at most 8: within; files with one less 0
+the URL: files with a new alarm 0, at most 2: within; files with one less 6
+the token: files with a new alarm 0, at most 2: within; files with one less 6
+Meta's id: files with a new alarm 0, at most 1: within; files with one less 0
+the CPF, the CNPJ and the phone: files with a new alarm 0, at most 1: within; files with one less 0
+the home folder: files with a new alarm 1, at most 1: within; files with one less 0
+the private key: files with a new alarm 0, at most 1: within; files with one less 0
+the .env: files with a new alarm 0, at most 1: within; files with one less 0
+the limits: each within
+exit 0
+Sun Dec 27 05:26:15 -03 2026
+
+## 42. ids-p14.out: the random ids of 11 to 14 digits that a rule reads as a datum, seed 2026
+
+Sun Dec 27 06:03:15 -03 2026
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+ids of 11 digits: 8,264 of 100,000 read as a datum, 8.26%: cpf 1,006, phone 7,325
+ids of 12 digits: 341 of 100,000 read as a datum, 0.34%: phone 341
+ids of 13 digits: 77 of 100,000 read as a datum, 0.08%: phone 77
+ids of 14 digits: 1,017 of 100,000 read as a datum, 1.02%: cnpj_numeric 1,017
+exit 0
+Sun Dec 27 06:03:21 -03 2026
+
+## 43. false-alarms-p14.out: the bare ids of 11 digits, by the kit's own tool (tools/false_alarms.py)
+
+Sun Dec 27 06:03:15 -03 2026
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+bare-id: 8.5% of 100,000 11-digit ids, seed 2026 (the kit's bare 11 digits' rule, read as a phone or a CPF)
+exit 0
+Sun Dec 27 06:03:15 -03 2026
+
+## 44. entropy-p14.out: the planted passwords: the words and the drawn ones, their lengths and their entropy
+
+Sun Dec 27 06:03:15 -03 2026
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+the planted passwords that must block: 38; of letters alone, words of syllables: 12; drawn, letters and digits: 26
+    the highest entropy of the words: 2.846; the lowest of the drawn ones: 3.784, the highest 4.322
+    the drawn ones' lengths: {20: 26}
+    the words' lengths: {10: 9, 12: 3}; the highest such a word can have: 3.418
+exit 0
+Sun Dec 27 06:03:15 -03 2026
+
+## 45. distinct-defects-p14.out: the list of mutants: its entries, its distinct defects and those that declare a fall
+
+Sun Dec 27 06:03:15 -03 2026
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+    twice: exception-review-any-bytes, at test_a_whole_file_exception_for_other_bytes; review-lifted-by-any-bytes, at test_a_whole_file_exception_lifts_the_review_of_its_own_bytes_alone[a pointer]
+    twice: password-marker-inside, at test_a_marker_inside_a_longer_value_blocks[marker and digits]; password-actions-anywhere, at test_an_actions_expression_inside_a_longer_value_blocks
+    twice: password-your-ambiguous, at test_a_long_your_value_ends_in_time; password-your-ambiguous-hostile, at test_every_rule_ends_on_hostile_lines[underscore]
+    twice: template-read-off, at test_a_read_alone_passes[a template's expression]; url-template-blocks, at test_a_url_password_that_is_an_expression_passes
+    twice: trailers-divider, at test_a_trailer_off_the_list_after_a_line_of_hyphens_is_refused; listed-trailer-divider-stops, at test_a_listed_trailer_after_a_line_of_hyphens_passes
+    twice: push-failed-passes, at test_a_failed_search_refuses_the_push; history-review-uncounted, at test_the_trap_in_an_old_commit_ends_in_review
+    twice: needle-pem-short-kept, at test_a_key_over_several_lines_gives_its_body_lines; needle-pem-short-in-the-set, at test_the_rule_reads_the_planted_set_s_secrets_with_no_extra_and_no_short_needle
+    twice: escape-letter-blanked, at test_an_escape_that_writes_a_letter_ends_no_word[JSON's]; escape-link-letter-blanked, at test_these_forms_pass[home, a site's folder after an accent]
+ok: the list at the freeze: entries, distinct defects, on it more than once, of these on it exactly twice and with another case: (1897, 1889, 8, 8); that declare a fall: 62
+exit 0
+Sun Dec 27 06:03:23 -03 2026
+
+## 46. times-beside-v1.0.0-p14.out: the times of v1.0.0, over its own files, the middle of three turns, each beside v1.1.0's
+
+the kit: sha256 37fc8fc12d722eef753d95d7a3f73322d574121eb3c70351fe055389f3748a75 (src/privacy_kit/, the runner and the reader)
+the turns: 3, v1.0.0 and v1.1.0 one after the other in each, the machine alone; each line the middle one
+a commit of 10 files: 0.512 s, exit 0; limit 1 s: within
+    each turn: 0.544, 0.512, 0.511 s
+a commit of 1000 files: 6.770 s, exit 0; limit 10 s: within
+    each turn: 6.735, 6.770, 6.787 s
+the trap: 2.183 s, exit 3; limit 5 s: within
+    each turn: 2.183, 2.180, 2.188 s
+the slowest search: 0.229 s, in this process; limit 2 s: within
+    each turn: 0.229, 0.228, 0.231 s
+a dense file: 0.681 s, exit 1, 17000 findings; limit 10 s: within
+    each turn: 0.681, 0.680, 0.683 s
+a history of 1000 commits: 45.534 s, exit 0; limit 60 s: within
+    each turn: 45.450, 45.534, 45.570 s
+a history of 1000 commits, a co-author in each: 45.735 s, exit 0; limit 60 s: within
+    each turn: 45.302, 45.768, 45.735 s
+the installed hook: 0.506 s, exit 0; limit 1 s: within
+    each turn: 0.506, 0.507, 0.505 s
+a whole git commit of 10 files: 0.611 s, exit 0; limit 1 s: within
+    each turn: 0.610, 0.611, 0.613 s
+a push to a branch the remote has, 10 commits of 1000: 0.681 s, exit 0, 10 commits read; limit 3 s: within
+    each turn: 0.683, 0.680, 0.681 s
+a push of a new branch, 10 commits of 1000: 41.405 s, exit 0, 1000 commits read; limit 5 s: past its limit
+    each turn: 41.184, 41.405, 41.414 s
+
+## 47. times-beside-p14.out: the times of v1.1.0 over the same files, the middle of three turns, each beside v1.0.0's
+
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+the turns: 3, v1.0.0 and v1.1.0 one after the other in each, the machine alone; each line the middle one
+a commit of 10 files: 0.504 s, exit 0; limit 1 s: within
+    each turn: 0.520, 0.504, 0.501 s
+a commit of 1000 files: 6.469 s, exit 0; limit 10 s: within
+    each turn: 6.469, 6.468, 6.476 s
+the trap: 2.211 s, exit 3; limit 5 s: within
+    each turn: 2.211, 2.209, 2.212 s
+the slowest search: 0.195 s, in this process; limit 2 s: within
+    each turn: 0.195, 0.194, 0.195 s
+a dense file: 0.696 s, exit 1, 17000 findings; limit 10 s: within
+    each turn: 0.692, 0.696, 0.696 s
+a history of 1000 commits: 34.291 s, exit 0; limit 60 s: within
+    each turn: 34.475, 34.249, 34.291 s
+a history of 1000 commits, a co-author in each: 43.891 s, exit 0; limit 60 s: within
+    each turn: 44.028, 43.722, 43.891 s
+the installed hook: 0.496 s, exit 0; limit 1 s: within
+    each turn: 0.496, 0.496, 0.500 s
+a whole git commit of 10 files: 0.612 s, exit 0; limit 1 s: within
+    each turn: 0.612, 0.610, 0.615 s
+a push to a branch the remote has, 10 commits of 1000: 0.760 s, exit 0, 10 commits read; limit 3 s: within
+    each turn: 0.760, 0.762, 0.760 s
+a push of a new branch, 10 commits of 1000: 0.722 s, exit 0, 10 commits read; limit 5 s: within
+    each turn: 0.722, 0.727, 0.719 s
+
+## 48. timing-p14.out: the times of v1.1.0 over its own files
+
+Sun Dec 27 06:21:46 -03 2026
+the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)
+detectors: the kit's rules (private_key, token, password_assignment, url_credentials, env_file, cpf, bare_11_digits, cnpj_numeric, cnpj_alphanumeric, phone, email, home_path, meta_user_id), the private terms with 25 fake terms, and the tests' stall for the trap
+a commit of 10 files: 0.630 s, exit 0; limit 1 s: within
+a commit of 1000 files: 7.523 s, exit 0; limit 10 s: within
+the trap: 2.211 s, exit 3; limit 5 s: within
+the largest file: 591179 bytes, of 686; limit 1048576 bytes: within
+the slowest search: 0.289 s, in this process; limit 2 s: within
+a dense file: 0.697 s, exit 1, 17000 findings; limit 10 s: within
+a history of 1000 commits: 41.854 s, exit 0; limit 60 s: within
+a history of 1000 commits, a co-author in each: 51.674 s, exit 0; limit 60 s: within
+the installed hook: 0.619 s, exit 0; limit 1 s: within
+a whole git commit of 10 files: 0.736 s, exit 0; limit 1 s: within
+a push to a branch the remote has, 10 commits of 1000: 0.530 s, exit 0, 10 commits read; limit 3 s: within
+a push of a new branch, 10 commits of 1000: 0.560 s, exit 0, 10 commits read; limit 5 s: within
+timing: 12 measures; within their limits: 12
+exit 0
+Sun Dec 27 06:23:49 -03 2026
+
+## 49. machine-p14.out: the machine that the times were taken on
+
+Sun Dec 27 06:18:38 -03 2026
+the machine: a MacBook Air, Apple M4 (Mac16,13), macOS 27.2, the installed kit's Python 3.13.13
+its Git: 2.54.0 (Apple Git-157); its cores: 10; the power: AC Power
+exit 0
+Sun Dec 27 06:18:38 -03 2026

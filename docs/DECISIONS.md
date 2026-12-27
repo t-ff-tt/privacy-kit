@@ -19,6 +19,7 @@
 - The briefs to the agents are in English too (the owner, 2026-11-21, at the start of the kit), because they live in `docs/method/briefs/` ([AGENTS.md](../AGENTS.md), 4.2 and 13).
 - What was discarded, and why: the records in Portuguese, as in the earlier attempt; the README would be the only part a reader abroad could follow.
 - When it is closed, and what would reopen it: closed; a change of the rule in the projects' decision would reopen it.
+- **Note of 2026-12-27, no time typed (decision 191; the owner):** the README has a whole version in Portuguese, [README.pt-BR.md](../README.pt-BR.md), in the place of its summary. The English one is the source, and `tools/readme.py` says when one of the two changed alone, by its words, its numbers or its commands.
 
 <a id="decision-3"></a>
 
@@ -193,6 +194,7 @@
 - What was discarded, and why: the section waiting for the flagship; describing the four steps as running.
 - When it is closed, and what would reopen it: the flagship's publication, which turns the marked line into a link.
 - **Note of 2026-12-23, no time typed (decision 154):** the list of what the kit does not catch: the README no longer shows the list whole; its one place is [not-caught.md](not-caught.md), which the README counts and links.
+- **Note of 2026-12-27, no time typed (decision 191; the owner):** the README no longer names the agents' four planned steps, since none of them is this kit's. What runs with agents stays: their commits go through the same hooks, each agent in its own worktree. The line comes back, as a link, with the project that builds them.
 
 <a id="decision-19"></a>
 
@@ -1369,6 +1371,7 @@
 - When it is closed: when the candidate README follows it and its table finds each item there, or each missing item answered by the owner.
 - **Note of 2026-12-02, no time typed (the owner, on the sentence table's finding): the failures, by who caught each.** The table found that one failure with its fix's test comes strictly from the pre-flight, the pre-mortem or the skeptic, the independent pre-mortem's PM-H-01 (GS12 and GS13, decision 128), the checkers' and the pre-flights' fixes being records and briefs; the others with a test came from P9's blind review, each finding checked against its source (LA5 and LA6, GS9 and GS10, decision 121), and from the CI on Linux (decision 98, its note). The owner: the three stay, each saying who caught it; the correction of precision (4) widened "the skeptic" to [AGENTS.md](../AGENTS.md), 13's list without taking the method's other checks out, the blind review (decision 19) and the CI counting too, each by its name, with its fix's test; the table records the item as kept, with who caught each.
 - **Note of 2026-12-23, no time typed (decision 154):** the README's order changes: the title and its two sentences; the refused commit; the blind result beside gitleaks; what v1.0.0 lets through (decision 155); what it runs on and guards against; the summary's link; how to try it; the architecture, its drawing read from the code (the owner's decision of 2026-12-19, for every project of the portfolio); what it blocks; what it does not catch; the known false alarms; the choices; the blind result by type of secret; how it was made; the kit with agents; the license; the summary. What left is, whole, on decision 154's pages.
+- **Note of 2026-12-27, no time typed (decision 191; the owner):** the order changes for a minute of reading (decision 188): the title and the first sentence; the refused commit; four numbers; the one line of the limit; how to try it; what it blocks; what it does not catch, and what it stops by mistake; how it works, with its drawing and where it is slow; the measure by type of secret; the choices, each with what was discarded and without its number, which [ARCHITECTURE.md](ARCHITECTURE.md) gives; how it was made; agents; the license. The three failures and who caught each are whole in [how-it-was-made.md](how-it-was-made.md), and the README says them in one sentence with its link.
 
 <a id="decision-141"></a>
 
@@ -1380,6 +1383,7 @@
 - When it is closed: when the test checks the four from one source, red first; the two of `src/` at v1.1.
 - **Note of 2026-12-23, no time typed (decision 154):** the first line's words change by decision 156, from the same one source and under the same test.
 - **Note of 2026-12-25, no time typed (at P13b):** the two of `src/` say the README's own sentence, `kit --help` by the package's docstring, under its test (`tests/test_p13b_said.py`, E1), red first. Closed.
+- **Note of 2026-12-27, no time typed (decision 191; the owner):** the README's first sentence, in both languages, has a source of its own in `tools/readme.py`, and the About follows it. "In a shape it knows" is the narrowing, and the table of what it blocks lists the shapes. The `pyproject`'s description, the package's docstring and `kit --help` keep decision 156's sentence, under their own test, so that `src/` does not change.
 
 <a id="decision-142"></a>
 
@@ -1398,6 +1402,7 @@
 - What was discarded, and why: the count of 38 alone, the rest by links (decision 136's first cut, early), which leaves out what [AGENTS.md](../AGENTS.md), 13 asks for in numbers; the cost per round read from each report's prose, a fragile reader.
 - When it is closed: when the block's counts equal the records' and their tests pass, red first, within P10's ceiling.
 - **Note of 2026-12-23, no time typed (decision 154):** the findings by severity: out of the README, whole, in [how-it-was-made.md](how-it-was-made.md), which the README links; the briefs by role are there too, and stay in the README.
+- **Note of 2026-12-27, no time typed (decision 191; the owner):** the briefs by role leave the README too, and are whole in [how-it-was-made.md](how-it-was-made.md), which it links.
 
 <a id="decision-144"></a>
 
@@ -1407,6 +1412,7 @@
 - What was discarded, and why: the example out of v1.0.0; a generated block, with `tools/clean_clone.py` keeping the kit's lines, 30 to 50 lines (estimate).
 - When it is closed: when the recorded run gives the expected and the table holds each line's proof.
 - **Note of 2026-12-02, no time typed (the owner, on reading the record): where the example goes, and its guarantee.** The block goes in "Try it", short, and never shows a value; the recorded run runs in a throwaway repository. The run, its expected written before: the commit exited 1 and printed three lines, not two, the first `kit: private terms: off: no list at ~/.config/privacy-kit/private-terms.txt`, since the throwaway home held no terms list, then the two expected; so the example shows the three lines, the first with this run as its proof, by the owner's precision (1) ([method/P10/notes-outputs.txt](method/P10/notes-outputs.txt), its section `hook-output-p10.out`).
+- **Note of 2026-12-27, no time typed (decision 191; the owner):** the refused commit that the README shows is another: four files, three of them stopped, one line each, and the last line. A test runs that commit and compares what the kit prints with the block of both READMEs, line by line (`tests/test_p14_pages.py`).
 
 <a id="decision-145"></a>
 
@@ -1513,6 +1519,7 @@
 - **Note of 2026-12-23, no time typed (the owner, with decision 157's answer): the 1,200 visible words are a ruler, not a lock.** A sentence that needs it may take the README up to about 1,300, with no padding. Three passages that a draft had cut to fit stay whole: what code decides and what a person decides, which whoever reads the architecture looks for in words and not only in the drawing; what the trade that weighs most costs, without which it is no trade; and that the agents' controls are planned for the next project, without which they read as this kit's promise.
 - **Note of 2026-12-23, no time typed (decision 158):** decision 10's note on equal digits sends to the README that they pass, and the README does not say it; [not-caught.md](not-caught.md) does, in its line on data invalid by construction.
 - **Note of 2026-12-23, no time typed (decision 177):** the rest of the outside proposal's page comes at P14.
+- **Note of 2026-12-27, no time typed (decision 191; the owner):** the ruler stays for the English README, up to about 1,300 visible words; the Portuguese one has its own, 1,400. The three failures and the agents by role leave the README for the page that it links.
 
 <a id="decision-155"></a>
 
@@ -1533,6 +1540,7 @@
 - What is lost: three characters of slack, so a shape added to the list asks for another cut.
 - When it is closed: when the test of decision 141 passes on the new text and the About equals the tool's. `kit --help` and the package's docstring stay as they are in v1.0.0 (decision 141).
 - **Note of 2026-12-24, no time typed (decision 181; the owner):** v1.1's new type, Meta's id of a WhatsApp user, is said in [usage.md](usage.md) alone; the first sentence and the About, 347 characters of 350, keep their words.
+- **Note of 2026-12-27, no time typed (decision 191; the owner):** the README and the About open by the owner's new sentence, and no longer by these two, which stay in the `pyproject`, in the package's docstring and in `kit --help`.
 
 <a id="decision-157"></a>
 

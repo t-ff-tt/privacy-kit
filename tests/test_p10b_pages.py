@@ -8,7 +8,7 @@ import pytest
 
 from caught import caught
 from privacy_kit.cli import main
-from test_p10_readme import (RESULT, ROOT, SECRETS, TIMING, WHOLE, block, call, errors, known, method_root, outputs, readme,
+from test_p10_readme import (RESULT, ROOT, SECRETS, TIMING, WHOLE, block, call, errors, known, method_root, named_as_before, outputs, readme,  # noqa: F401
                              refusals_root, tool)
 
 MADE = "docs/how-it-was-made.md"
@@ -151,16 +151,16 @@ def test_the_number_behind_all_is_refused_with_one_not_killed(tmp_path):  # FN7 
 def test_the_run_s_the_times_and_the_corpus_s_numbers(tmp_path):  # FN8
     outputs(tmp_path, "P9", [("run-1-result.out", RESULT + MORE), ("timing-pin-p9.out", TIMING)])
     outputs(tmp_path, "P10", [("corpus-secrets-p10.out", SECRETS), ("machine-p10.out", "the machine: a fabricated model (X1), macOS 0")])
-    names = ("blind", "secrets-read", "secrets-kit", "secrets-gitleaks", "time-ten-files", "time-thousand-files", "time-history",
+    names = ("blind", "cases", "secrets", "secrets-gitleaks", "time-ten-files", "time-thousand-files", "time-history",
              "time-ten-thousand-commits", "machine", "corpus-files", "corpus-passwords", "corpus-passwords-in-tests")
     assert [call("number", tmp_path, name) for name in names] == [
-        "7 of 7", "5", "5", "1", "0.46 s", "6.4 s", "42 s", "7 minutes", "a fabricated model", "1,500", "30", "20"]
+        "7 of 7", "7 of 7", "5 of 5", "1", "0.46 s", "6.4 s", "42 s", "7 minutes", "a fabricated model", "1,500", "30", "20"]
 
 
 def test_the_table_of_the_secrets_by_type(tmp_path):  # SB1
     outputs(tmp_path, "P9", [("run-1-result.out", RESULT.replace("gitleaks read, alpha", "gitleaks read, url_credentials"))])
     text = call("generated", tmp_path, "secrets") if known("secrets") else "no secrets block"
-    assert (text.startswith("| Must-block secrets of the blind reserve |"), text.splitlines()[2:]) == (
+    assert (text.startswith("| Must-block secrets of the test's cases, run again, no longer blind |"), text.splitlines()[2:]) == (
         True, ["| URLs with credentials | 2 | 2 | 1 | 2 |"])
 
 
@@ -178,11 +178,11 @@ def test_the_numbers_read_from_a_step_s_outputs(tmp_path):  # RN1, RN2 (decision
         ("ids-and-commit-p10b.out", "ids of 11 digits: 80 of 1,000 read as a datum, 8.00%: phone 80\nids of 12 digits: 5 of 1,000 read as a "
          "datum, 0.50%: phone 5\nids of 14 digits: 20 of 1,000 read as a datum, 2.00%: cnpj_numeric 20"),
         ("audit-proofs-2-p10b.out", "    the highest entropy in 10 drawn: 3.000; the highest such a word can have: 3.100")])
-    outputs(tmp_path, "P12", [("timing-before-2-p12.out", "a whole git commit of 10 files: 0.654 s, exit 0; limit 1 s: within")])  # LM3 (decision 180)
+    outputs(tmp_path, "P9", [("timing-pin-p9.out", "a whole git commit of 10 files: 0.654 s, exit 0; limit 1 s: within")])  # LM3 (decision 180)
     names = ("rate-longer-ids", "whole-commit", "planted-entropy")
     found = [of(tmp_path, name) for name in names]
     outputs(tmp_path, "P10b", [("ids-and-commit-p10b.out", "another line"), ("audit-proofs-2-p10b.out", "another line")])
-    outputs(tmp_path, "P12", [("timing-before-2-p12.out", "a whole git commit of 10 files: 1.654 s, exit 0; limit 1 s: past its limit")])
+    outputs(tmp_path, "P9", [("timing-pin-p9.out", "a whole git commit of 10 files: 1.654 s, exit 0; limit 1 s: past its limit")])
     assert (found, [of(tmp_path, name) for name in names]) == (
         ["0.50% of 1,000 12-digit ids, 2.00% of 1,000 14-digit ids", "0.65 s", "3.100"],
         [f"SourceError: number {name}: its line not found" for name in names])
@@ -190,9 +190,9 @@ def test_the_numbers_read_from_a_step_s_outputs(tmp_path):  # RN1, RN2 (decision
 
 def test_the_push_s_numbers_are_a_clean_push_s_own(tmp_path):  # TP3 (P13a; decision 173): each case's middle, of a push that read what it had to
     names, found = ("push-known", "push-new"), []
-    for few, many in ((10, 1000), (11, 10)):
-        outputs(tmp_path, "P13a", [("push-times-v1.0.0-2-p13a.out", f"(a) known: the whole git push: 9.9 s; the middle 0.512 s; exit 0, kit: clean: {few} commits, 50 files\n"
-                                    f"(b) new: the whole git push: 9.9 s; the middle 45.948 s; exit 0, kit: clean: {many} commits, 5580 files")])
+    for few, many in ((10, 1000), (11, 11)):
+        outputs(tmp_path, "P9", [("timing-pin-p9.out", f"a push to a branch the remote has, 10 commits of 1000: 0.512 s, exit 0, {few} commits read; limit 3 s: within\n"
+                                  f"a push of a new branch, 10 commits of 1000: 45.948 s, exit 0, {many} commits read; limit 5 s: past its limit")])
         found.append([of(tmp_path, name) for name in names])
     assert found == [["0.51 s", "46 s"], [f"SourceError: number {name}: its line not found" for name in names]]
 

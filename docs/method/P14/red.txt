@@ -79,3 +79,46 @@ FAILED tests/test_p14_pages.py::test_each_command_block_of_the_pages_has_its_cas
 
 FAILED tests/test_p14_pages.py::test_each_decision_has_its_anchor_above_it - AssertionError
 1 failed, 2 deselected
+
+## 11. C2 and the version: the numbers' tool, the two READMEs and the line at 1.1.0, on the architecture's commit
+
+FAILED tests/test_cli.py::test_kit_command_points_at_main - AssertionError
+FAILED tests/test_cli.py::test_version - AssertionError
+FAILED tests/test_install.py::test_the_entry_point_runs_main_only_as_main - AssertionError
+FAILED tests/test_p10_readme.py::test_a_clean_set_that_gitleaks_did_not_read_whole_is_said - AssertionError
+FAILED tests/test_p10_readme.py::test_every_output_of_a_measure_names_a_later_version_s_kit[as-it-is] - AssertionError
+FAILED tests/test_p10_readme.py::test_every_output_of_a_measure_names_a_later_version_s_kit[moved] - AssertionError
+FAILED tests/test_p10_readme.py::test_the_about_and_its_limit - AssertionError
+FAILED tests/test_p10_readme.py::test_the_pyproject_s_description_is_the_package_s - AssertionError
+FAILED tests/test_p10_readme.py::test_the_readmes_open_by_what_the_kit_knows - AssertionError
+FAILED tests/test_p10b_pages.py::test_the_numbers_read_from_a_step_s_outputs - AssertionError
+FAILED tests/test_p10b_pages.py::test_the_push_s_numbers_are_a_clean_push_s_own - AssertionError
+FAILED tests/test_p10b_pages.py::test_the_run_s_the_times_and_the_corpus_s_numbers - AssertionError
+FAILED tests/test_p10b_pages.py::test_the_table_of_the_secrets_by_type - AssertionError
+FAILED tests/test_p14_pages.py::test_a_change_of_one_readme_alone_is_said[a command] - AssertionError
+FAILED tests/test_p14_pages.py::test_a_change_of_one_readme_alone_is_said[a number] - AssertionError
+FAILED tests/test_p14_pages.py::test_a_change_of_one_readme_alone_is_said[a word] - AssertionError
+FAILED tests/test_p14_pages.py::test_a_fault_of_the_second_run_is_named_as_its_own - AssertionError
+FAILED tests/test_p14_pages.py::test_a_number_as_portuguese_writes_it - AssertionError
+FAILED tests/test_p14_pages.py::test_a_number_typed_in_the_portuguese_page_is_named - AssertionError
+FAILED tests/test_p14_pages.py::test_a_number_written_by_the_tool_changes_no_word - AssertionError
+FAILED tests/test_p14_pages.py::test_ordinary_lines_of_another_run_are_refused[the other kit] - AssertionError
+FAILED tests/test_p14_pages.py::test_ordinary_lines_of_another_run_are_refused[the set] - AssertionError
+FAILED tests/test_p14_pages.py::test_the_cases_run_again_say_each_divergence[none] - AssertionError
+FAILED tests/test_p14_pages.py::test_the_cases_run_again_say_each_divergence[some] - AssertionError
+FAILED tests/test_p14_pages.py::test_the_corpus_beside_another_kit_than_v1_0_0_is_refused - AssertionError
+FAILED tests/test_p14_pages.py::test_the_corpus_names_its_kit_by_the_record_s_line - AssertionError
+FAILED tests/test_p14_pages.py::test_the_drawing_has_the_same_words_in_both_languages - AssertionError
+FAILED tests/test_p14_pages.py::test_the_first_block_is_what_the_kit_prints - AssertionError
+FAILED tests/test_p14_pages.py::test_the_first_version_s_own_list_is_read_too - AssertionError
+FAILED tests/test_p14_pages.py::test_the_numbers_of_the_second_run_are_the_tagged_kit_s - AssertionError
+FAILED tests/test_p14_pages.py::test_the_numbers_that_the_pages_count_themselves - AssertionError
+FAILED tests/test_p14_pages.py::test_the_ordinary_lines_by_class - AssertionError
+FAILED tests/test_p14_pages.py::test_the_page_says_when_the_whole_list_has_not_run - AssertionError
+FAILED tests/test_p14_pages.py::test_the_pages_name_one_version - AssertionError
+FAILED tests/test_p14_pages.py::test_the_times_give_every_measure_of_their_record - AssertionError
+FAILED tests/test_p14_pages.py::test_the_two_readmes_say_the_same_numbers_and_commands - AssertionError
+FAILED tests/test_p14_pages.py::test_the_two_versions_beside_each_other - AssertionError
+24 failed, 3 passed
+10 failed, 70 passed
+3 failed, 71 deselected
