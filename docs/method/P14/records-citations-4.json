@@ -1,0 +1,58 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 551,
+   "excerpt": "the kit: sha256 c9b62112ae131634ce06a7b40ed8c2d5a8170493a98163586c8fe063acaa19f8 (src/privacy_kit/, the runner and the reader)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 787,
+   "excerpt": "the kit: sha256 37fc8fc12d722eef753d95d7a3f73322d574121eb3c70351fe055389f3748a75 (src/privacy_kit/, the runner and the reader)"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1049,
+   "excerpt": "in all: v1.0.0 200 of 257; v1.1.0 257 of 257"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1050,
+   "excerpt": "the clean set: hits of v1.0.0 17, of v1.1.0 0, in 40 files"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1105,
+   "excerpt": "its divergences: {}; wanted {}; gitleaks' side: failed: the report carries 2 values"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1106,
+   "excerpt": "the rehearsal: NOT as it had to be"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1143,
+   "excerpt": "the side: failed: the report carries 2 values"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1179,
+   "excerpt": "the rehearsal: as it had to be"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 1215,
+   "excerpt": "the rehearsal: as it had to be"
+  }
+ ]
+}
