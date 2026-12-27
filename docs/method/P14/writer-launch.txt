@@ -1,0 +1,25 @@
+# P14: the launch of the writer of the ordinary lines; this part is written before it starts, its return after it
+
+## Why it is a process apart, and no agent of the session
+the owner: it reads the kit's promise and nothing else, neither the code, nor the tests, nor the public lists, nor the sets
+an agent that a session launches gets more than its brief, unasked: AGENTS.md whole, the session's own memory of this project, some of whose lines say how a rule behaves, and the titles of the last commits (seen by marks alone in what P13c's two agents were given)
+so the writer is Claude Code by itself, in a new empty folder: no tool, no file of instructions, no memory, no hook, no server, no record kept, one sentence as its system prompt; out of its environment, GitHub's token and the two variables by which a key of the API would be charged in the place of the owner's own login
+its proof, after it: the tokens that reached it, 2,500 at the most (the owner): the 951 of the rehearsal below and the brief's own, some 1,340, an estimate; AGENTS.md alone would be some 14,000, an estimate
+
+## The rehearsal by the real program, the owner's condition: the same command, with one short sentence in the place of the brief, not about the kit
+tools none; servers none; the model that answered, claude-fable-5-2; apiKeySource none; 0.04 dollars
+951 tokens reached it, past the 600 written before it, so the round stopped and went to the owner. What they were, seen whole with no call to the model, by a server on this machine alone and a made-up key: the program's own rows, 2,873 of 3,132 characters: the folder, the system and advice on temporary files, the model's name, the budget, the date and the account's address; no mark of the method, of the owner's rules, of the memory nor of this repository
+the owner's word: launch it so
+
+## The model and the effort, passed explicitly at the launch: Claude Fable 5.2 (claude-fable-5-2), effort high: Claude Opus wrote the rules, and another model writes the lines
+
+## The expected cost, an estimate, at the list prices of the session notes' script
+300 lines, a path and a line each, and one to three times that of thinking: 1.05 to 2.06 dollars; no time is given, since none was measured for such a task
+the ceiling: 6 dollars, by the program's own flag, and 30 minutes, by the session notes' script, which stops only what it started; rehearsed first against a made-up program, in seven turns, six of them wrong in one thing each
+
+## What is done with its return, written before it
+a script that does not import the kit reads its form; before any version of the kit runs, a line leaves when it is not in form, when the set has it already, or when it holds someone's data, which the brief forbids; each is counted, by its reason
+under 270 lines, the owner decides; the set is then frozen by its sha256, committed, and run once by both versions
+after the run no line leaves. One that turns out to hold a secret's value, in the brief's own sense, is a slip of its writer's, and its refusal is right: it stays in the set, in a count apart that the page says, and is no needless refusal (the owner's rule, written before the lines exist)
+
+## The brief: docs/method/briefs/ordinary-lines.md, sha256 479c303015f29989302a6205d68a48c1fbb66d276d7e4ff91c28c8d2f8969eb5, 4,861 bytes; what is sent, all that stands below its line: sha256 4500d5b32ff9adcf9ea480fe69bd36e0b535214e2849735849c37ce4a72ac5ef, 4,408 bytes

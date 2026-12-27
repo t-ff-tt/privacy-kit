@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pytest
 
+import test_p10_readme
 from caught import caught
 from tools import measured
 
@@ -60,3 +61,8 @@ def test_a_version_that_does_not_answer_is_refused(roots, monkeypatch, old, new)
     listed = [("b.json", "screens", f'{{"{KEY}": "Senha"}}\n')]
     asked = lambda src: caught((ImportError, ValueError), lambda: importlib.import_module("tools.ordinary").stopped(src, listed))
     assert (asked(ROOT / "src"), asked(roots / "other/src" if old else roots)) == ([[]], "ValueError: a version did not answer")
+
+
+def test_the_writer_s_brief_has_its_role(tmp_path):  # by its name, as every brief (decision 143)
+    test_p10_readme.method_root(tmp_path, ["ordinary-lines.md", "reserve.md"])
+    assert "1 writer of the blind reserve, 1 writer of the ordinary lines;" in str(test_p10_readme.call("generated", tmp_path, "process"))

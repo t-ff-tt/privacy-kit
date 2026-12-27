@@ -20,3 +20,8 @@ FAILED tests/test_p14_ordinary.py::test_each_stopped_line_has_its_class[one whos
 FAILED tests/test_p14_ordinary.py::test_each_stopped_line_has_its_class[one with none] - AssertionError
 FAILED tests/test_p14_ordinary.py::test_two_versions_are_counted_over_the_same_lines - AssertionError
 5 failed, 2 passed
+
+## 3. O, the role of the writer's brief, on the commit before it
+
+FAILED tests/test_p14_ordinary.py::test_the_writer_s_brief_has_its_role - AssertionError
+1 failed
