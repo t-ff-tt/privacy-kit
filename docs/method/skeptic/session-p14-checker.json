@@ -1,0 +1,576 @@
+{
+ "checked": [
+  "Item 1. README.md, whole, sentence by sentence, against src/privacy_kit/ (cli, install, engine, exceptions, lists, identities and the parts of gitindex, rules, personal and terms on which a sentence rests), P14's outputs 18, 20, 23, 34 to 60 and v1.0.0's blind run (P9's outputs, 115). v1.0.0's own code was read by git show where a sentence speaks of it. Each marked number is of the right version and set, and 'blind' is said only of v1.0.0's run. Two sentences do not hold: C-02 and C-15.",
+  "Item 2. README.pt-BR.md beside README.md, line by line: no promise, limit or admission is in one and not in the other. Its two findings, C-03 and C-16, are the English ones translated.",
+  "Item 3. Counted again on the tree. Right: 78 limits, 11 lines with 'v1.0.0 stopped it', 26 false alarms, 22 steps, 191 decisions and as many anchors, 55 briefs and their roles, 23 session checkers' records, 13 modules, 1,921 mutants, 695 own files (699 tracked, less the three of .privacy-kit/ and docs/usage.md), the largest file's bytes, 13 commands, 9 refusals in their record, 2,032 lines. Not right, or of an older tree: C-04, C-05, C-06, C-07, C-21, C-22, C-24. The 1,913 distinct defects I could not recount by the allowed programs: read from output 51 alone.",
+  "Item 4. The release's note, the tag's message and the About, each sentence against outputs 46, 47, 52 and 53, the four reports' sections that the note links, and v1.0.0's tree. The tag's message holds once C-01 is mended. The About holds, and has 271 characters. The note: C-08 to C-12, C-29. The headings that it links are there.",
+  "Item 5. docs/not-caught.md and docs/false-alarms.md, whole, against P14's outputs 34 to 36, P13c's 26 to 29, 35, 40 to 42 and 45, and P12's what-stops-being-blocked.md. I listed each form of P13c's outputs where v1.0.0 stops and this code passes, and held it against the list: C-01 and C-20 came from there. The ways out were read against output 34 (27 of 27 lift their line), and not derived one by one again.",
+  "Item 6. SECURITY.md, docs/usage.md, docs/how-it-was-measured.md, docs/how-it-was-made.md and docs/ARCHITECTURE.md, whole. The command blocks were read against tools/pages.py and output 31. ARCHITECTURE.md: nothing found.",
+  "Item 7. The report and the expectation, whole; the added lines of STATUS, START-HERE, PLAN and AGENTS.md, whole; the new notes of DECISIONS.md, whole. Each number of the report was held against the section that it cites, but the two READMEs' word counts and what cites P10b's outputs 19.",
+  "Item 8. The leak read, over the nine pages, the brief with the three texts, the expectation, the report and the added lines of the diff. Secrets 0; CPF, CNPJ and phone numbers 0; home folders with a user's name 0; the account's name, the owner's names and the owner's own project 0; e-mail addresses 1, a vendor's public service address, twice in docs/usage.md; <words of one of the kinds that its brief names> 4, read one by one, none about that. No leak.",
+  "Read less closely: STATUS's older lines, and the rows of the sentence table for ARCHITECTURE.md.",
+  "Besides the listed sources, for item 3 and for the proofs that a row names, I read in this repository: tools/timing.py, tools/mutants.py, evaluation/clean.py, evaluation/planted.py, tests/test_clean.py, the CI's workflow, docs/PLAN.md, and the records and outputs of P10b, P12, P13a, P13b and P13c. Besides the brief's programs I used cat, ls, cut, sort, uniq, xargs, printf and diff, read only. Nothing was written, run or fetched; reserve/ was not opened."
+ ],
+ "findings": [
+  {
+   "id": "C-01",
+   "severity": "high",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "- A URL's password that is the default of a shell's variable and a key's word alone, when its user has a default too: `senha`; and `password`, but where the variable's own name ends as a key's, as `DB_PASSWORD`, which is stopped; v1.0.0 stopped it (decisions 189 and 190).",
+   "source": "docs/method/P13c/notes-outputs.txt:683, 685 and 805; src/privacy_kit/rules.py:472; docs/method/P12/what-stops-being-blocked.md:16",
+   "source_excerpt": "the sentence on a URL: a user's default of 3 letters, the password's the same: v1.0.0 stops, this commit passes",
+   "problem": "A class that v1.0.0 stopped and v1.1.0 lets by, by the outputs, and that the list does not name: a URL's password whose default is the user's own default once more, as `guest` in both. The rule counts a default only when it stands once in the URL (`times[value] == 1`). P12's class 8 has it, P13c's outputs prove it three times, and P13c's checker had proposed the words 'or the user's own there', which did not go in; false-alarms.md only hints at it ('unless the password's default is the same'). The tag's condition (decision 163's note, DECISIONS.md:1614) asks for each such class by its name in this list, the release's note says that the list 'names each', and the tag's message sends here for good. Said in this same line, both READMEs' 78 and 11 stay.",
+   "new_text": "- A URL's password that is the default of a shell's variable, when its user has a default too, and that is the user's own default once more, as `guest` in both, or a key's word alone: `senha`; and `password`, but where the variable's own name ends as a key's, as `DB_PASSWORD`, which is stopped; v1.0.0 stopped it (decisions 181, 189 and 190; [method/P13c/notes-outputs.txt](method/P13c/notes-outputs.txt), 29 and 35).",
+   "blocks": true,
+   "grave": "by its letter the first kind, a secret that v1.0.0 stops and that would pass; but the owner accepted the class by its name (class 8 of P12's list, decision 181), so the line settles it and no code need change",
+   "rung": "the path followed in rules.py until it does not get through, and the recorded outputs of both versions",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13c/notes-outputs.txt",
+    "line": 683,
+    "excerpt": "the sentence on a URL: a user's default of 3 letters, the password's the same: v1.0.0 stops, this commit passes"
+   }
+  },
+  {
+   "id": "C-02",
+   "severity": "medium",
+   "file": "README.md",
+   "text_excerpt": "ten commits over a thousand take",
+   "source": "docs/DECISIONS.md:756; docs/method/P14/notes-outputs.txt:1838",
+   "source_excerpt": "a new ref reads the whole history it reaches, and past 1,000 commits to read, the push mode asks the remote, at that moment, what it has",
+   "problem": "The 41 s were measured with ten commits over 990, 1,000 in all ('1000 commits read'), the last size at which v1.0.0 reads the whole history again. Over a thousand, v1.0.0 asks the destination and reads the ten alone (its cli.py, `gitindex.count(root, tips, sent) > PAST`), so 'against 41 s on v1.0.0' is false at the size that the sentence gives. The page of the measures and the release's note say 990. If there is room, 'with no network between' would help too: the remote was a folder of the same disk, and on GitHub the question alone takes 0.56 to 0.96 s (P13a's report, 11).",
+   "new_text": "ten commits over 990 take",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the path followed in v1.0.0's code until it does not get through",
+   "citation": {
+    "type": "repository",
+    "file": "docs/DECISIONS.md",
+    "line": 756,
+    "excerpt": "a new ref reads the whole history it reaches, and past 1,000 commits to read, the push mode asks the remote, at that moment, what it has"
+   }
+  },
+  {
+   "id": "C-03",
+   "severity": "medium",
+   "file": "README.pt-BR.md",
+   "text_excerpt": "dez commits em cima de mil levam",
+   "source": "docs/method/P14/notes-outputs.txt:1838; docs/DECISIONS.md:756",
+   "source_excerpt": "a push of a new branch, 10 commits of 1000: 41.405 s, exit 0, 1000 commits read; limit 5 s: past its limit",
+   "problem": "The same as C-02, in Portuguese: with more than a thousand commits v1.0.0 asks the destination, and does not take 41 s. The two pages change together, and the sha256 of the English words in this page's third line with them.",
+   "new_text": "dez commits em cima de 990 levam",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the path followed in v1.0.0's code until it does not get through",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P14/notes-outputs.txt",
+    "line": 1838,
+    "excerpt": "a push of a new branch, 10 commits of 1000: 41.405 s, exit 0, 1000 commits read; limit 5 s: past its limit"
+   }
+  },
+  {
+   "id": "C-04",
+   "severity": "medium",
+   "file": "docs/how-it-was-made.md",
+   "text_excerpt": "five died by another test alone, and five broke before they reached their own; none lived.",
+   "source": "docs/method/P14/notes-outputs.txt:2135, 2547, 3339, 3340, 3361 and 3362; and 2156, 2541, 2723 and 3482",
+   "source_excerpt": "git-error-argv: killed by another case",
+   "problem": "The whole list's output gives six 'killed by another case' (install-toplevel-only, git-error-argv and the four escape-*) and four 'error' (install-worktrees-fail-open, trailers-in-repository, link-target-unsized, fetch-refuses): 6 and 4, not 5 and 5. The sentence table proves the sentence by the list's last line, which does not give the split. The same count stands in three records, to be mended with it: docs/DECISIONS.md:987 ('five by another case alone and five broken before theirs'), docs/method/P14/report.md:37 ('Five died by another test alone, and five broke before their own.') and docs/method/expectations/P14.md:159, where, of the nine in tools/mutants.json, four break and five pass their case, git-error-argv for another reason than the glued CPF's.",
+   "new_text": "six died by another test alone, and four broke before they reached their own; none lived.",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the line pointed at, each of the ten",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P14/notes-outputs.txt",
+    "line": 2547,
+    "excerpt": "git-error-argv: killed by another case"
+   }
+  },
+  {
+   "id": "C-05",
+   "severity": "medium",
+   "file": "docs/usage.md",
+   "text_excerpt": "The README shows one: a file holding a planted token, committed in a home with no private terms list.",
+   "source": "README.md:10 to 14",
+   "source_excerpt": "notes.md:3: private_term",
+   "problem": "It describes the README of before. Today's shows four files, none with a token, and one of its lines is a private term, so that home had a list. In the sentence table, row 21 of this page still cites P10's outputs; its proof is now tests/test_p14_pages.py:21.",
+   "new_text": "The README shows one, of four files: three of them stop it, each on a line of its own, and the fourth, of invented data, passes.",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "README.md",
+    "line": 12,
+    "excerpt": "notes.md:3: private_term"
+   }
+  },
+  {
+   "id": "C-06",
+   "severity": "medium",
+   "file": "docs/how-it-was-measured.md",
+   "text_excerpt": "The kit's zeros speak of these traps alone: in a copy changed to stop four other shapes that must pass, among them a PGP public key, they stayed zeros ([P10b's outputs](method/P10b/notes-outputs.txt), 20).",
+   "source": "docs/method/P14/notes-outputs.txt:535; docs/method/P10b/notes-outputs.txt:455",
+   "source_excerpt": "clean public_key content: 1",
+   "problem": "P10b's copy was of c2b00f7, whose clean set had 26 files and 288 traps. P12 froze the set again with 33 traps more, and three of the four shapes of that copy are now among them: a PGP public key, a `.env` named in a content, and a 55 glued to a number. So right under 'holding 321 traps' the sentence is false of those traps: today's set would see that copy.",
+   "new_text": "The kit's zeros speak of these traps alone: over v1.0.0's set, of 288 traps, a copy changed to stop four other shapes that must pass, among them a PGP public key, kept its zeros ([P10b's outputs](method/P10b/notes-outputs.txt), 20). The public key is one of the 33 traps that P12 added, so today's set would see that one, and no shape that it still lacks.",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the line pointed at, in the set and in its output",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P14/notes-outputs.txt",
+    "line": 535,
+    "excerpt": "clean public_key content: 1"
+   }
+  },
+  {
+   "id": "C-07",
+   "severity": "medium",
+   "file": "docs/how-it-was-measured.md",
+   "text_excerpt": "Nor do the set's totals say how wide a rule is, since the set holds few shapes of each type: in a copy of the kit changed to let six other shapes through, among them an e-mail address with a digit and a password in a `.toml` file, every total came out the same ([P10b's outputs](method/P10b/notes-outputs.txt), 20).",
+   "source": "evaluation/planted.py:81 and 103; docs/method/P10b/notes-outputs.txt:439",
+   "source_excerpt": "WIDE = {\"digits\": \"{a}{n}@{b}.com.br\"",
+   "problem": "The same as C-06, for the planted set: P10b's copy was measured on 191 cases, and P12's 66 more hold at least three of those six shapes, an e-mail address with a digit, with a capital and with a `_`. Under a table of 257 cases, 'every total came out the same' is false of the set that it speaks of.",
+   "new_text": "Nor do a set's totals say how wide a rule is, since a set holds few shapes of each type: over v1.0.0's, of 191 cases, a copy of the kit changed to let six other shapes through, among them an e-mail address with a digit and a password in a `.toml` file, changed no total ([P10b's outputs](method/P10b/notes-outputs.txt), 20). P12 added cases of some of them, the address with a digit among them, so today's totals would see those, and no shape that the set still lacks.",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the line pointed at, in the generator",
+   "citation": {
+    "type": "repository",
+    "file": "evaluation/planted.py",
+    "line": 81,
+    "excerpt": "WIDE = {\"digits\": \"{a}{n}@{b}.com.br\""
+   }
+  },
+  {
+   "id": "C-08",
+   "severity": "medium",
+   "file": "the release's note",
+   "text_excerpt": "- Two pages are new: the README [in Portuguese](https://github.com/<owner>/privacy-kit/blob/v1.1.0/README.pt-BR.md), whole, and [how to report a flaw](https://github.com/<owner>/privacy-kit/blob/v1.1.0/SECURITY.md).",
+   "source": "docs/method/expectations/P10b.md:11",
+   "source_excerpt": "(`docs/usage.md`, `docs/how-it-was-measured.md`, `docs/how-it-was-made.md` and `docs/ARCHITECTURE.md`, new;",
+   "problem": "Against v1.0.0, which is what the note compares, six pages are new: these two, and the four that P10b made after v1.0.0's tag. `git ls-tree -r --name-only v1.0.0` holds none of them. Whoever comes from v1.0.0 will look for the README's old sections, and the note does not say where they went.",
+   "new_text": "- The README has a version [in Portuguese](https://github.com/<owner>/privacy-kit/blob/v1.1.0/README.pt-BR.md), whole. What it no longer holds has pages of its own, [how to use the kit](https://github.com/<owner>/privacy-kit/blob/v1.1.0/docs/usage.md) the first of them; and a new one says [how to report a flaw](https://github.com/<owner>/privacy-kit/blob/v1.1.0/SECURITY.md).",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the line pointed at, and v1.0.0's tree listed by Git",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P10b.md",
+    "line": 11,
+    "excerpt": "(`docs/usage.md`, `docs/how-it-was-measured.md`, `docs/how-it-was-made.md` and `docs/ARCHITECTURE.md`, new;"
+   }
+  },
+  {
+   "id": "C-09",
+   "severity": "medium",
+   "file": "the release's note",
+   "text_excerpt": "The second row favors v1.1.0, since its set holds cases written for the new rules.",
+   "source": "docs/method/P14/notes-outputs.txt:882 to 898; tests/test_clean.py:41",
+   "source_excerpt": "kit, a clean hit, without_word: file 26, line 4: password_assignment; on the trap text_s_end",
+   "problem": "The third row favors it for the same reason, and by naming the second alone the note says that it does not. All of v1.0.0's 17 hits are on files 26 to 39, the fourteen that P12 added to the clean set ('P12's, after the 26 of before'), each a form that the new rules let by. Over the set of its own day v1.0.0 had 0, and its published README says so, so a reader who compares the two finds 0 there and 17 here. By the criterion's letter it does not block; it is the first of the others that I would mend.",
+   "new_text": "The second and the third rows favor v1.1.0, since their sets hold cases written for the new rules.",
+   "blocks": false,
+   "grave": "none",
+   "rung": "the line pointed at, each of the 17",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P14/notes-outputs.txt",
+    "line": 889,
+    "excerpt": "kit, a clean hit, without_word: file 26, line 4: password_assignment; on the trap text_s_end"
+   }
+  },
+  {
+   "id": "C-10",
+   "severity": "low",
+   "file": "the release's note",
+   "text_excerpt": "Both versions, by the same tools:",
+   "source": "docs/how-it-was-measured.md:19",
+   "source_excerpt": "But for the reserve's cases, whose number for v1.0.0 is that of its blind run, each measure ran both versions by the same tool",
+   "problem": "False of the first row: v1.0.0's 372 is its blind run's, by the runner and the reader of then, which changed since. The page that the note links says the exception.",
+   "new_text": "Both versions, by the same tools, but for v1.0.0's first number, which is its own blind run's:",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/how-it-was-measured.md",
+    "line": 19,
+    "excerpt": "But for the reserve's cases, whose number for v1.0.0 is that of its blind run, each measure ran both versions by the same tool"
+   }
+  },
+  {
+   "id": "C-11",
+   "severity": "medium",
+   "file": "the release's note",
+   "text_excerpt": "a CPF or a CNPJ with its punctuation, glued to a letter;",
+   "source": "docs/method/P13c/notes-outputs.txt:631 and 848; docs/not-caught.md:46",
+   "source_excerpt": "still open: a CNPJ after a capital: v1.0.0 passes, this commit passes",
+   "problem": "Under 'What stops now', and a CNPJ right after a capital still passes. It is no rare form: the word CNPJ in capitals right before the number is one, and P13c's outputs run it (848). P13c's section for the note has the exception; the note dropped it. Output 52 ran the small letter alone.",
+   "new_text": "a CPF or a CNPJ with its punctuation, glued to a letter, but for a CNPJ right after a capital;",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the line pointed at, and the rule's own expression",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13c/notes-outputs.txt",
+    "line": 631,
+    "excerpt": "still open: a CNPJ after a capital: v1.0.0 passes, this commit passes"
+   }
+  },
+  {
+   "id": "C-12",
+   "severity": "medium",
+   "file": "the release's note",
+   "text_excerpt": "when a folder on its path is a link that leads nowhere: v1.0.0 took it for no list at all.",
+   "source": "docs/false-alarms.md:64, 65 and 66; docs/method/P13c/report.md:77 and 79",
+   "source_excerpt": "in a table of options: v1.0.0 let it by, and so does this version in a list.",
+   "problem": "A line that whoever uses v1.0.0 needs is not there: v1.1.0 also stops, for nothing, everyday code that v1.0.0 let by. The note has what is lost and what no longer stops, and is silent on the new needless refusals, which false-alarms.md says and P13c's section for the note names. The person meets them at the first commit after the update.",
+   "new_text": "when a folder on its path is a link that leads nowhere: v1.0.0 took it for no list at all.\n- **Some everyday code too,** which v1.0.0 let by: a name of 8 characters or more that a template's expression gives to a password's key, an option's name in a tuple, a marker with digits around it in a connection string; and, if a term of your list is two common words, as `Next Step`, the variable `next_step`. [Each, with its way out](https://github.com/<owner>/privacy-kit/blob/v1.1.0/docs/false-alarms.md).",
+   "blocks": false,
+   "grave": "none",
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/false-alarms.md",
+    "line": 65,
+    "excerpt": "in a table of options: v1.0.0 let it by, and so does this version in a list."
+   }
+  },
+  {
+   "id": "C-13",
+   "severity": "low",
+   "file": "docs/usage.md",
+   "text_excerpt": "If you joined the kit to a pre-push of your own by v1.0.0's page, delete that joined `pre-push`, not its `.mine`, and run [the block below](#beside-a-hook-you-already-have) again: the kit now goes first at the push.",
+   "source": "docs/usage.md:158",
+   "source_excerpt": "if grep -qs \"privacy_kit hook\" \".husky/$name\"; then continue; fi",
+   "problem": "It leaves out husky, whose recipe the page had too (3e101c1's docs/usage.md, 77 to 84), with the kit's line at the end of `.husky/pre-push`. That file is the person's own and has no `.mine`, so 'delete that joined pre-push' would take their commands away; and husky's block run again does nothing, since it skips a file that holds the kit's line. So the release's note, 'join it again: at the push, the kit goes first now', is false for them. Besides, no page at v1.0.0's tag teaches to join a hook: it was this page, on `main`, after it.",
+   "new_text": "If you joined the kit to a pre-push of your own by this page as it stood before v1.1.0, delete that joined `pre-push`, not its `.mine`, and run [the block below](#beside-a-hook-you-already-have) again; in husky's `.husky/pre-push`, which is your own file, take out the kit's line alone, since husky's block skips a file that holds it, and then run that block again. The kit now goes first at the push.",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the path followed in the page's own block until it does nothing",
+   "citation": {
+    "type": "repository",
+    "file": "docs/usage.md",
+    "line": 158,
+    "excerpt": "if grep -qs \"privacy_kit hook\" \".husky/$name\"; then continue; fi"
+   }
+  },
+  {
+   "id": "C-14",
+   "severity": "low",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "a use of the network that is not the kit's own and that it does not announce (decision 155).",
+   "source": "README.md:116; src/privacy_kit/gitindex.py:284",
+   "source_excerpt": "The kit uses the network for two things alone: to ask a push's destination what it has and, in a partial clone, to fetch what is missing.",
+   "problem": "True of v1.0.0 alone. From P13a on, the kit itself asks for what the partial clone lacks (`git pack-objects`, run by `checked`), and both READMEs and the page of the measures count it as one of the kit's two uses of the network. Two pages contradict each other on what a reader of a privacy tool checks first.",
+   "new_text": "one of the kit's two uses of the network, and one that it does not announce (decisions 155 and 182).",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the path followed in gitindex.py",
+   "citation": {
+    "type": "repository",
+    "file": "README.md",
+    "line": 116,
+    "excerpt": "The kit uses the network for two things alone: to ask a push's destination what it has and, in a partial clone, to fetch what is missing."
+   }
+  },
+  {
+   "id": "C-15",
+   "severity": "low",
+   "file": "README.md",
+   "text_excerpt": "It looks in contents, paths, messages, tags and branch names: at the commit, and again at the push, which sees everything that leaves.",
+   "source": "docs/PLAN.md:140 to 142",
+   "source_excerpt": "| commit | the pre-commit hook | the index's content and paths; the effective identity (2.8) |",
+   "problem": "At the commit the kit reads contents, paths, who commits and the message; a tag's and a branch's name are read at the push alone. With a private term in the branch's name, `git commit` passes, and the sentence says that it does not. Before this step the README listed the places with no moment. With C-02's edit, the English page's word count stays the same.",
+   "new_text": "At the commit it looks in contents, paths and messages; at the push, which sees everything that leaves, in tags and branch names too.",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the path followed in cli.py: the commit and message modes read no name",
+   "citation": {
+    "type": "repository",
+    "file": "docs/PLAN.md",
+    "line": 140,
+    "excerpt": "| commit | the pre-commit hook | the index's content and paths; the effective identity (2.8) |"
+   }
+  },
+  {
+   "id": "C-16",
+   "severity": "low",
+   "file": "README.pt-BR.md",
+   "text_excerpt": "Ele procura no conteúdo, nos caminhos, nas mensagens, nas tags e nos nomes de branch: no commit e, de novo, no push, que vê tudo o que sai.",
+   "source": "docs/PLAN.md:140 to 142",
+   "source_excerpt": "| commit | the pre-commit hook | the index's content and paths; the effective identity (2.8) |",
+   "problem": "The same as C-15, in Portuguese. The new text has as many words as the old one, since this page stands near its own ruler.",
+   "new_text": "Ele procura no conteúdo, nos caminhos e nas mensagens, no commit e, de novo, no push, que vê tudo o que sai, tags e nomes de branch também.",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the path followed in cli.py",
+   "citation": {
+    "type": "repository",
+    "file": "docs/PLAN.md",
+    "line": 140,
+    "excerpt": "| commit | the pre-commit hook | the index's content and paths; the effective identity (2.8) |"
+   }
+  },
+  {
+   "id": "C-17",
+   "severity": "medium",
+   "file": "docs/usage.md",
+   "text_excerpt": "Of each line that it prints, one of three things is true:",
+   "source": "src/privacy_kit/cli.py:32 and 594",
+   "source_excerpt": "WAY = \"to let it pass, add a whole-file exception to .privacy-kit/exceptions.json\"",
+   "problem": "In a repository that already has a history, what most often comes out first is neither a secret, nor a false alarm, nor a published datum: it is a file in review, as each version of an image, and then the exceptions and the identities list. The page says 'each line', and leaves whoever enters with images with a run that ends in exit 3 and no word on what to do.",
+   "new_text": "Each file in review, as an image, is one that it did not read: look at it yourself, and give it [a whole-file exception](false-alarms.md#a-whole-file). Of each finding, one of three things is true:",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the path followed in cli.py: review lines and the two lists are printed too",
+   "citation": {
+    "type": "repository",
+    "file": "src/privacy_kit/cli.py",
+    "line": 32,
+    "excerpt": "WAY = \"to let it pass, add a whole-file exception to .privacy-kit/exceptions.json\""
+   }
+  },
+  {
+   "id": "C-18",
+   "severity": "low",
+   "file": "docs/how-it-was-measured.md",
+   "text_excerpt": "Every other number is of v1.1.0's own code, frozen before its measures, or of v1.0.0's, by its name, measured again beside it",
+   "source": "docs/how-it-was-measured.md:171",
+   "source_excerpt": "Both versions read each line once, alone, as a file of its own, before v1.1.0's code froze.",
+   "problem": "The page contradicts itself: the ordinary lines' two numbers were taken before the freeze, as its own section says. The number stands, since output 18 names the same kit's sha256 as the freeze's record; the sentence does not.",
+   "new_text": "Every other number is of v1.1.0's own code, frozen before its measures but for [the ordinary lines](#ordinary-lines), which the same code read just before; or of v1.0.0's, by its name, measured again beside it",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/how-it-was-measured.md",
+    "line": 171,
+    "excerpt": "Both versions read each line once, alone, as a file of its own, before v1.1.0's code froze."
+   }
+  },
+  {
+   "id": "C-19",
+   "severity": "low",
+   "file": "docs/how-it-was-measured.md",
+   "text_excerpt": "at a push that brings a new branch or a new tag, the kit asks the push's destination what it already has;",
+   "source": "docs/ARCHITECTURE.md:46; src/privacy_kit/cli.py:486",
+   "source_excerpt": "opt a ref that is new there, or that points there at what your clone lacks",
+   "problem": "It says 'two uses of the network alone' and leaves out one case of the first: the kit also asks when a branch that is already there points at a commit that this clone lacks, as in a forced push with no fetch before it. ARCHITECTURE.md says it.",
+   "new_text": "at a push that brings a new branch or a new tag, or moves one that stands there at what your clone lacks, the kit asks the push's destination what it already has;",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the path followed in cli.py",
+   "citation": {
+    "type": "repository",
+    "file": "docs/ARCHITECTURE.md",
+    "line": 46,
+    "excerpt": "opt a ref that is new there, or that points there at what your clone lacks"
+   }
+  },
+  {
+   "id": "C-20",
+   "severity": "low",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "- A key's name of 8 characters or more, or a path, where a template asks for a name, as a chart's `index .Values \"db-password\"`; v1.0.0 stopped it (decision 189; [method/P13c/notes-outputs.txt](method/P13c/notes-outputs.txt), 9).",
+   "source": "docs/method/P13c/notes-outputs.txt:834 and 836",
+   "source_excerpt": "C-15 a text compared: v1.0.0 stops, before passes, now passes",
+   "problem": "Two forms beside this one stop on v1.0.0 and pass now, by the same triage, and the list does not name them: any words, and not only a key's name or a path, that pick an index in brackets, and any that are compared. In rules.py, `holds_a_text` goes past both whatever they say. Neither is a password written where it works, so it does not block; but the note says that the list names each class. In this same line, the counts stay.",
+   "new_text": "- A key's name of 8 characters or more, or a path, where a template asks for a name, as a chart's `index .Values \"db-password\"`; and any words there that pick an index in brackets or are compared, as in `{{ x if mode == \"<words>\" }}`; v1.0.0 stopped it (decision 189; [method/P13c/notes-outputs.txt](method/P13c/notes-outputs.txt), 9 and 35).",
+   "blocks": false,
+   "grave": "none",
+   "rung": "the path followed in rules.py, and the recorded output",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13c/notes-outputs.txt",
+    "line": 836,
+    "excerpt": "C-15 a text compared: v1.0.0 stops, before passes, now passes"
+   }
+  },
+  {
+   "id": "C-21",
+   "severity": "low",
+   "file": "docs/method/P14/report.md",
+   "text_excerpt": "Of the 2,649 links inside the repository",
+   "source": "docs/method/P14/notes-outputs.txt:3906",
+   "source_excerpt": "the links of the repository's own pages to a file of it: 2679, in 168 pages",
+   "problem": "The report cites section 54 for 2,649, and that section gives 2,679.",
+   "new_text": "Of the 2,679 links inside the repository",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P14/notes-outputs.txt",
+    "line": 3906,
+    "excerpt": "the links of the repository's own pages to a file of it: 2679, in 168 pages"
+   }
+  },
+  {
+   "id": "C-22",
+   "severity": "low",
+   "file": "docs/method/P14/report.md",
+   "text_excerpt": "`evaluation/` 339, the READMEs, `SECURITY.md` and AGENTS.md 233, the mutants' list 137 (57)",
+   "source": "docs/method/P14/notes-outputs.txt:3962",
+   "source_excerpt": "by place: tools/ 810; tools/mutants.json 137; tests/ 506; evaluation/ 339;",
+   "problem": "The parts add up to 2,026 with the line of src/, and the sentence gives 2,032. The 6 that no place says are `.privacy-kit/exceptions.json`'s, by `git diff --numstat 6374f1f HEAD`.",
+   "new_text": "`evaluation/` 339, the READMEs, `SECURITY.md` and AGENTS.md 233, the mutants' list 137, and `.privacy-kit/exceptions.json` 6 (57)",
+   "blocks": false,
+   "grave": "none",
+   "rung": "counted again by Git's own diff",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P14/notes-outputs.txt",
+    "line": 3962,
+    "excerpt": "by place: tools/ 810; tools/mutants.json 137; tests/ 506; evaluation/ 339;"
+   }
+  },
+  {
+   "id": "C-23",
+   "severity": "low",
+   "file": "docs/how-it-was-measured.md",
+   "text_excerpt": "What this version lets by and v1.0.0 stopped is said by its name in [the list of what the kit does not catch](not-caught.md).",
+   "source": "tests/test_clean.py:41; docs/method/P14/notes-outputs.txt:882 to 898",
+   "source_excerpt": "P12's, after the 26 of before",
+   "problem": "The table of the two versions has the rows of C-09, and the page, which the note links for 'what each measure is', admits nothing of what favors v1.1.0 in them. The note would then say more than the page.",
+   "new_text": "What this version lets by and v1.0.0 stopped is said by its name in [the list of what the kit does not catch](not-caught.md). The planted and the clean sets' rows favor v1.1.0: P12 added to each set cases written for the new rules, and all of v1.0.0's 17 hits are on those ([P14's outputs](method/P14/notes-outputs.txt), 22).",
+   "blocks": false,
+   "grave": "none",
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "tests/test_clean.py",
+    "line": 41,
+    "excerpt": "P12's, after the 26 of before"
+   }
+  },
+  {
+   "id": "C-24",
+   "severity": "low",
+   "file": "docs/not-caught.md",
+   "text_excerpt": "The README shows five of its items, the list's count, which `tools/readme.py` reads here.",
+   "source": "README.md:66 to 71",
+   "source_excerpt": "- A name or an address in free text.",
+   "problem": "A count of P10b's README, whose section had five lines, Windows the fifth. Today's has four, and a sentence below them that names one item more; by the list's own items, six there, and Windows in another section. No check holds the number, so the mend is to give none.",
+   "new_text": "The README shows a few of its items, and the list's count, which `tools/readme.py` reads here.",
+   "blocks": true,
+   "grave": "none",
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "README.md",
+    "line": 66,
+    "excerpt": "- A name or an address in free text."
+   }
+  },
+  {
+   "id": "C-25",
+   "severity": "low",
+   "file": "docs/method/P13c/report.md",
+   "text_excerpt": "Decision 189's three classes are in none, on purpose: no line of theirs is a password written where it would work.",
+   "source": "docs/not-caught.md:21, 22 and 29",
+   "source_excerpt": "v1.0.0 stopped it (decision 189;",
+   "problem": "The release's note links this very section, and it says that the three classes are in no list. At the tag each is a line of not-caught.md, as P14's expectation asks. The reader whom the note sends there reads the contrary of the note.",
+   "new_text": "Decision 189's three classes are in none, on purpose: no line of theirs is a password written where it would work. *Note of P14 (decision 191): from v1.1.0's tag on, each of the three is a line of the list, with the words \"v1.0.0 stopped it\".*",
+   "blocks": false,
+   "grave": "none",
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/not-caught.md",
+    "line": 21,
+    "excerpt": "v1.0.0 stopped it (decision 189;"
+   }
+  },
+  {
+   "id": "C-26",
+   "severity": "low",
+   "file": "docs/how-it-was-measured.md",
+   "text_excerpt": "a count of alarms, not of errors, since nobody marked what a real datum is there.",
+   "source": "docs/method/P14/notes-outputs.txt:1627 and 1630",
+   "source_excerpt": "the kit's sha256, by tools/counts.py: db0474dd599450e994b416b1c6962815fc2c6d900e0d1db8579025ec5e37aaae",
+   "problem": "The page gives v1.1.0's kit two sha256, `db0474dd...` and, under the corpus, `c9b62112...`, and says that the first ran the corpus too. They are one kit by two readings, and only a decision's number says so: a stranger who compares them sees two kits.",
+   "new_text": "a count of alarms, not of errors, since nobody marked what a real datum is there. The two sha256 of v1.1.0's kit on this page are of one kit: this section's is taken over its code, the runner and the reader alone; the other, over gitleaks' binary and its configuration too.",
+   "blocks": false,
+   "grave": "none",
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P14/notes-outputs.txt",
+    "line": 1630,
+    "excerpt": "the kit's sha256, by tools/counts.py: db0474dd599450e994b416b1c6962815fc2c6d900e0d1db8579025ec5e37aaae"
+   }
+  },
+  {
+   "id": "C-27",
+   "severity": "low",
+   "file": "docs/how-it-was-measured.md",
+   "text_excerpt": "Every measured number in the README and on this page is a block or a marked number that `tools/readme.py` writes from a committed record,",
+   "source": "docs/how-it-was-measured.md:244",
+   "source_excerpt": "takes longer, 1.1 s at P12",
+   "problem": "Not every one: 1.1 s is typed, and so are the twelve, the 38 and the 26 of the planted passwords. The README's own sentence on it holds.",
+   "new_text": "Every measured number in the README, and on this page but for the few that cite a step's outputs beside them, is a block or a marked number that `tools/readme.py` writes from a committed record,",
+   "blocks": false,
+   "grave": "none",
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/how-it-was-measured.md",
+    "line": 244,
+    "excerpt": "takes longer, 1.1 s at P12"
+   }
+  },
+  {
+   "id": "C-28",
+   "severity": "low",
+   "file": "docs/method/P14/report.md",
+   "text_excerpt": "| the pages' command blocks in the CI | 12 blocks, each as its page says (31), and again on this tree (56) |",
+   "source": "docs/method/expectations/P14.md:71 and 96",
+   "source_excerpt": "| **an anchor** above each decision; a link to one | 190 without | 190 with; each link leads somewhere |",
+   "problem": "What the expectation asks and the table 'number by number' does not say: the anchors, the texts of decision 176 and of the tag, SECURITY.md and the architecture's page. STATUS says them, with their outputs.",
+   "new_text": "| the pages' command blocks in the CI | 12 blocks, each as its page says (31), and again on this tree (56) |\n| the texts, `SECURITY.md`, the architecture's page and an anchor above each decision | in: 164 forms and 27 ways out of the two public lists, each as said (34); the architecture's 17 sentences on the frozen code (37), and both again on this tree (56); 191 anchors, one a decision |",
+   "blocks": false,
+   "grave": "none",
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/expectations/P14.md",
+    "line": 71,
+    "excerpt": "| **an anchor** above each decision; a link to one | 190 without | 190 with; each link leads somewhere |"
+   }
+  },
+  {
+   "id": "C-29",
+   "severity": "low",
+   "file": "the release's note",
+   "text_excerpt": "| the push of a new branch, ten commits over 990 more | 41 s | 0.72 s |",
+   "source": "docs/method/P13a/report.md:11; docs/how-it-was-measured.md:244",
+   "source_excerpt": "one connection more at a push of a new branch, 0.56 to 0.96 s on GitHub, the middle of five (26)",
+   "problem": "The remote was a folder of the same disk. On GitHub the question that v1.1.0 now asks at each new branch takes about as long as the 0.72 s that the row gives for the whole push, and the note does not say that this connection is new.",
+   "new_text": "| the push of a new branch, ten commits over 990 more, to a folder of the same disk | 41 s | 0.72 s |",
+   "blocks": false,
+   "grave": "none",
+   "rung": "the line pointed at",
+   "citation": {
+    "type": "repository",
+    "file": "docs/method/P13a/report.md",
+    "line": 11,
+    "excerpt": "one connection more at a push of a new branch, 0.56 to 0.96 s on GitHub, the middle of five (26)"
+   }
+  }
+ ],
+ "doubts": [
+  "The 695 files of the kit's own are right on this tree and will not be on the tagged one if the triage's commit adds a file, as the two readers' records. It is the only count of the repository's files that a page takes from an output; the briefs, the steps, the decisions and the rounds are counted when the tool writes. Either the times run again on that tree, or the row loses its count.",
+  "The record of the hooks' refusals (docs/method/own-data-refusals.md) has its last line at P9 and last changed at P10. 'Refused my records 9 times' is right if no commit from P10b to P14 was refused for a datum of the owner's; the repository cannot say it, and the session notes can.",
+  "A shell's variable named as a key with a default under 8 characters, as `${DB_PASSWORD:-secret}` in a compose file, stops on v1.0.0, by the accident of the sign and the brace, and passes now (decision 190; row V1 of P13c's expectation). The list covers it only by 'a password under 8 characters' and by the read's default, with no 'v1.0.0 stopped it'. Does decision 163's note ask for the words there too? If they get a line of their own, the 78 and the 11 change.",
+  "The expectation names the history with a new image in each commit as the narrowest time: 54.4 s of 60 at P13c's acceptance, with 662 files of the kit's own. No section of P14's outputs times it, and the files are now 695. I take it as left for the acceptance.",
+  "The README's times for v1.1.0 are the ones over v1.0.0's files, so that the two compare: 34 s for the history, where the page's own table gives 42.246 s over v1.1.0's files. The page says why; the README does not. A matter of wording, for the owner.",
+  "docs/how-it-was-measured.md:184, 'Each class is said in the known false alarms, with its way out; the last one is v1.0.0's alone': the last class has no item there, and the sentence can be read as if it had. And docs/false-alarms.md:57 still speaks of 'the two sets that v1.0.0 was measured on', where every other item says 'the planted nor the clean set'.",
+  "The sentences on the last whole list ('The whole list runs once more, the last, on the tree to be tagged') change tense with its result: how-it-was-made.md is read at the tag."
+ ]
+}

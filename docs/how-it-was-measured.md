@@ -10,9 +10,9 @@ On the blind reserve, 372 cases written before any code by an agent that never s
 v1.1.0 ran the same 372 cases again, no longer blind, since the reserve is public from v1.0.0 on: 372 of 372 measured as expected, where v1.0.0 had 372; 0 divergences, 0 not measured.
 <!-- end: again -->
 
-Python 3.13 or newer, the standard library alone at run time, no AI, and two uses of the network alone: at a push that brings a new branch or a new tag, the kit asks the push's destination what it already has; and, in a partial clone, Git brings what the clone left at its remote (decisions 169 and 182). It guards against carelessness, a person's or an agent's, not against someone who means to leak; the reserve's two numbers cover its cases alone, not the whole-repository mode nor another disk or system ([what it does not catch](not-caught.md)). To try it, the commands of [Try it](../README.md#try-it).
+Python 3.13 or newer, the standard library alone at run time, no AI, and two uses of the network alone: at a push that brings a new branch or a new tag, or moves one that stands there at what your clone lacks, the kit asks the push's destination what it already has; and, in a partial clone, Git brings what the clone left at its remote (decisions 169 and 182). It guards against carelessness, a person's or an agent's, not against someone who means to leak; the reserve's two numbers cover its cases alone, not the whole-repository mode nor another disk or system ([what it does not catch](not-caught.md)). To try it, the commands of [Try it](../README.md#try-it).
 
-Every measured number in the README and on this page is a block or a marked number that `tools/readme.py` writes from a committed record, and the suite fails when a block differs from its record. The blind number is v1.0.0's: the code of `40cbbfb`, frozen before the reserve was read, from which v1.0.0 differs in its version's line alone. Every other number is of v1.1.0's own code, frozen before its measures, or of v1.0.0's, by its name, measured again beside it ([What was measured](#what-was-measured)).
+Every measured number in the README, and on this page but for the few that cite a step's outputs beside them, is a block or a marked number that `tools/readme.py` writes from a committed record, and the suite fails when a block differs from its record. The blind number is v1.0.0's: the code of `40cbbfb`, frozen before the reserve was read, from which v1.0.0 differs in its version's line alone. Every other number is of v1.1.0's own code, frozen before its measures but for [the ordinary lines](#ordinary-lines), which the same code read just before; or of v1.0.0's, by its name, measured again beside it ([What was measured](#what-was-measured)).
 
 ## The two versions, beside each other
 
@@ -40,7 +40,7 @@ v1.1.0 was to go out only if it was better than v1.0.0, and that was a condition
 | the same, a co-author in each message | 46 s | 44 s |
 <!-- end: versions -->
 
-What this version lets by and v1.0.0 stopped is said by its name in [the list of what the kit does not catch](not-caught.md). The corpus has no answer key, so its rows count alarms, and not errors. The times of this table are over the same files for both, v1.0.0's own, which are clean for both, each the middle one of three turns; those of [Time and cost](#time-and-cost) are v1.1.0's over its own files, which are more.
+What this version lets by and v1.0.0 stopped is said by its name in [the list of what the kit does not catch](not-caught.md). The planted and the clean sets' rows favor v1.1.0: P12 added to each set cases written for the new rules, and all of v1.0.0's 17 hits are on those ([P14's outputs](method/P14/notes-outputs.txt), 22). The corpus has no answer key, so its rows count alarms, and not errors. The times of this table are over the same files for both, v1.0.0's own, which are clean for both, each the middle one of three turns; those of [Time and cost](#time-and-cost) are v1.1.0's over its own files, which are more.
 
 ## The blind reserve, the main measure
 
@@ -156,7 +156,7 @@ Why gitleaks does not catch them, by counts, never a value:
 
 Twelve of the set's 38 passwords could not reach that entropy: each is a word of five or six syllables, whose entropy is at most <!-- n: planted-entropy -->3.418<!-- /n -->. The other 26, which came with v1.1's shapes, are drawn, twenty letters and digits each, and pass it ([P14's outputs](method/P14/notes-outputs.txt), `entropy-p14.out`): what gitleaks misses among them, it misses by its rule's pattern or for want of a keyword. Why it caught none of the reserve's passwords was not recorded (decision 157).
 
-Nor do the set's totals say how wide a rule is, since the set holds few shapes of each type: in a copy of the kit changed to let six other shapes through, among them an e-mail address with a digit and a password in a `.toml` file, every total came out the same ([P10b's outputs](method/P10b/notes-outputs.txt), 20).
+Nor do a set's totals say how wide a rule is, since a set holds few shapes of each type: over v1.0.0's, of 191 cases, a copy of the kit changed to let six other shapes through, among them an e-mail address with a digit and a password in a `.toml` file, changed no total ([P10b's outputs](method/P10b/notes-outputs.txt), 20). P12 added cases of some of them, the address with a digit among them, so today's totals would see those, and no shape that the set still lacks.
 
 ## The clean set
 
@@ -164,7 +164,7 @@ Nor do the set's totals say how wide a rule is, since the set holds few shapes o
 The clean set, 40 files holding 321 traps that must pass (ids, hashes, dates, UUIDs, base64, timestamps, documentation markers, data invalid by construction): the kit, 0 hits in the branch it ships and 0 in the other; gitleaks, 0, in the 39 of the files that it read.
 <!-- end: clean -->
 
-The kit's zeros speak of these traps alone: in a copy changed to stop four other shapes that must pass, among them a PGP public key, they stayed zeros ([P10b's outputs](method/P10b/notes-outputs.txt), 20).
+The kit's zeros speak of these traps alone: over v1.0.0's set, of 288 traps, a copy changed to stop four other shapes that must pass, among them a PGP public key, kept its zeros ([P10b's outputs](method/P10b/notes-outputs.txt), 20). The public key is one of the 33 traps that P12 added, so today's set would see that one, and no shape that it still lacks.
 
 ## Ordinary lines
 
@@ -181,11 +181,11 @@ The clean set was written by whoever wrote the rules. So an AI agent, on another
 | **in all** | 7 | 6 |
 <!-- end: ordinary -->
 
-Each class is said in [the known false alarms](false-alarms.md), with its way out; the last one is v1.0.0's alone. A stopped line that does hold a secret's value would be a slip of its writer's, and its refusal right, so it is counted apart: <!-- n: ordinary-right -->0<!-- /n --> of them. The lines are in [evaluation/ordinary.json](../evaluation/ordinary.json), in pieces, since the kit's own hooks read that file.
+Each class is said in [the known false alarms](false-alarms.md), with its way out, but for the last, which v1.0.0 alone stops. A stopped line that does hold a secret's value would be a slip of its writer's, and its refusal right, so it is counted apart: <!-- n: ordinary-right -->0<!-- /n --> of them. The lines are in [evaluation/ordinary.json](../evaluation/ordinary.json), in pieces, since the kit's own hooks read that file.
 
 ## A public corpus
 
-The kit's alarms on three public Python repositories, pinned by commit; a count of alarms, not of errors, since nobody marked what a real datum is there.
+The kit's alarms on three public Python repositories, pinned by commit; a count of alarms, not of errors, since nobody marked what a real datum is there. The two sha256 of v1.1.0's kit on this page are of one kit: this section's is taken over its code, the runner and the reader alone; the other, over gitleaks' binary and its configuration too.
 
 <!-- generated by tools/readme.py: corpus -->
 The bare 11 and 14 digits, on a public corpus of three Python repositories: 0 files of 15,734 read, 0.0 per 1,000, in the branch the kit ships. The other personal data, as alarms (the corpus has no answer key):
@@ -228,7 +228,7 @@ The kit of `40cbbfb`, the measured kit's sha256 `3be84f67da477f8d0f379ccf5ed1eb2
 | a commit of 10 files | 0.570 s | 1 s |
 | a commit of 1,000 files | 7.723 s, 0.008 s a file | 10 s |
 | the trap file | 2.212 s, exit 3: sent to review | 5 s |
-| the largest of the kit's own 695 files | 591,179 bytes | 1,048,576 bytes |
+| the largest of the kit's own files | 591,179 bytes | 1,048,576 bytes |
 | the slowest search over the kit's own files, in one process | 0.293 s | 2 s |
 | a dense file, every line a formatted CPF, phone and address | 0.706 s, exit 1: blocked, 17,000 findings | 10 s |
 | a history of 1,000 commits, the whole-repository mode | 42.246 s | 60 s |

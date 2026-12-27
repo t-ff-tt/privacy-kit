@@ -18,3 +18,9 @@ the repository as someone clones it, with v1.0.0's tag and a stand-in for v1.1.0
 rehearsed before it: the README's block ran whole inside it, and a token was refused; the network, the home folder, the corpus's folder and a write outside it were each denied
 
 ## The brief: docs/method/briefs/session-p14-skeptic.md, sha256 8dee1089a2303fd81bd51052cfb0e135a633eb06ed9c21670a759840036c67bd, 6,936 bytes, read and approved by the owner before the launch
+
+# Its stop, while it ran, and its return
+the brief handed whole, word for word, in its first message, checked by a script, the path of its folder in the place of the mark; every 15 seconds, its transcript read by the watcher: no call outside its brief, and none outside its cage
+what else reached it: the owner's last messages to the session, which the session's program hands to each agent launched. The brief says that no message beside it is part of it
+the agent finished, under the stop: the context's peak 326,990 tokens, 61 calls, model claude-fable-5-2; 37 minutes; 13.14 dollars, against 14 to 24 expected
+its return: findings 8 (blocking 2), doubts 9; each script there, and the four of its first findings run again, with the same result

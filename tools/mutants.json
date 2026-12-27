@@ -2104,7 +2104,7 @@
  {"id": "reserve-block-empty-passes", "kills": "tests/test_p10_reserve.py::test_the_block_parses_to_27_lines_and_an_empty_one_fails", "file": "tools/reserve_check.py",
   "old": "    if not lines:\n        return [\"the block: empty\"]\n", "new": "    if not lines:\n        return []\n"},
  {"id": "readme-times-five-rows", "kills": "tests/test_p10_readme.py::test_the_times_and_the_time_per_file", "file": "tools/readme.py",
-  "old": "         (\"the trap\", \"the trap file\"), (\"the largest file\", \"the largest of the kit's own {of} files\"),\n         (\"the slowest search\", \"the slowest search over the kit's own files, in one process\"),\n         (\"a dense file\", \"a dense file, every line a formatted CPF, phone and address\"),\n", "new": "         (\"the trap\", \"the trap file\"),\n"},
+  "old": "         (\"the trap\", \"the trap file\"), (\"the largest file\", \"the largest of the kit's own files\"),\n         (\"the slowest search\", \"the slowest search over the kit's own files, in one process\"),\n         (\"a dense file\", \"a dense file, every line a formatted CPF, phone and address\"),\n", "new": "         (\"the trap\", \"the trap file\"),\n"},
  {"id": "readme-about-own-text", "kills": "tests/test_p10_readme.py::test_the_about_and_its_limit", "file": "tools/readme.py",
   "old": "return bounded(\"A\" + OPENING[0].removeprefix(\"It is a\").removesuffix(\".\")", "new": "return bounded(\"A gate that stops a commit or a push with a secret, or with someone's personal data\""},
  {"id": "readme-pyproject-unchecked", "kills": "tests/test_p10_readme.py::test_the_pyproject_s_description_is_the_package_s", "file": "tools/readme.py",
@@ -3840,5 +3840,7 @@
  {"id": "opening-with-no-shape", "kills": "tests/test_p10_readme.py::test_the_readmes_open_by_what_the_kit_knows", "file": "tools/readme.py",
   "old": "or with someone's personal data, in a shape it knows.\",  # the", "new": "or with someone's personal data.\",  # the"},
  {"id": "drawing-portuguese-word-missing", "kills": "tests/test_p14_pages.py::test_the_drawing_has_the_same_words_in_both_languages", "file": "tools/architecture.py",
-  "old": "\"hits\": \"achados\",\n", "new": "\n"}
+  "old": "\"hits\": \"achados\",\n", "new": "\n"},
+ {"id": "push-over-is-all", "kills": "tests/test_p14_pages.py::test_what_the_timed_push_stood_on", "file": "tools/readme.py",
+  "old": "str(int(made.group(2)) - int(made.group(1)))", "new": "made.group(2)"}
 ]

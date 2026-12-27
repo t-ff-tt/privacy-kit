@@ -122,3 +122,10 @@ FAILED tests/test_p14_pages.py::test_the_two_versions_beside_each_other - Assert
 24 failed, 3 passed
 10 failed, 70 passed
 3 failed, 71 deselected
+
+## 12. The triage: the times' table with no count of files, on the times' commit
+
+FAILED tests/test_p10_readme.py::test_the_times_and_the_time_per_file - AssertionError
+FAILED tests/test_p14_pages.py::test_what_the_timed_push_stood_on - AssertionError
+1 failed, 56 passed
+1 failed, 27 passed

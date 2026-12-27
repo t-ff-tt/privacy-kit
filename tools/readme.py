@@ -341,7 +341,7 @@ def mutants(root):
 
 
 TIMES = (("a commit of 10 files", "a commit of 10 files"), ("a commit of 1000 files", "a commit of 1,000 files"),
-         ("the trap", "the trap file"), ("the largest file", "the largest of the kit's own {of} files"),
+         ("the trap", "the trap file"), ("the largest file", "the largest of the kit's own files"),
          ("the slowest search", "the slowest search over the kit's own files, in one process"),
          ("a dense file", "a dense file, every line a formatted CPF, phone and address"),
          ("a history of 1000 commits", "a history of 1,000 commits, the whole-repository mode"),
@@ -670,6 +670,12 @@ def taken(root, name, pattern):
     return found.groups()
 
 
+def push_over(root):
+    """What the new branch's push stood on when it was timed: the commits that its destination had already."""
+    made = re.search(r"^a push of a new branch, (\d+) commits of (\d+):", output(root, "beside"), re.M)
+    return made and str(int(made.group(2)) - int(made.group(1)))
+
+
 def planted_defects(root):
     """The distinct defects of the frozen list, all of it killed; the list holds some twice, each time with another case (decision 158)."""
     killed, listed = taken(root, "mutants", r"([\d,]+) of ([\d,]+) killed")
@@ -784,7 +790,7 @@ NUMBERS = {"limits": lambda root: f"{sum(not line.startswith('- From v1.1.0') fo
            **dict.fromkeys(("corpus-files", "corpus-passwords", "corpus-passwords-in-tests", "bound-passwords", "bound-tokens",
                             "bound-urls"), corpus_numbers),
            **dict.fromkeys(("rate-longer-ids", "planted-entropy"), recorded), "whole-commit": whole_commit,
-           **dict.fromkeys(("push-known", "push-new"), whole_push), "time-co-author": lambda root: two_digits(timed(output(root, "beside"), "beside", "a history of 1000 commits, a co-author in each")),
+           **dict.fromkeys(("push-known", "push-new"), whole_push), "push-over": push_over, "time-co-author": lambda root: two_digits(timed(output(root, "beside"), "beside", "a history of 1000 commits, a co-author in each")),
            **dict.fromkeys(("whole-commit-before", "time-thousand-files-before", "push-new-before"), beside),
            **dict.fromkeys(("rate-bare-id", "bare-ids", "bare-ids-read"), rate_numbers), **dict.fromkeys(("ordinary-lines", "ordinary-kinds", "ordinary-stopped", "ordinary-stopped-before", "ordinary-right", "ordinary-right-before"), ordinary_numbers)}  # each number of the prose, by its record
 

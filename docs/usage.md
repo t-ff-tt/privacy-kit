@@ -21,13 +21,13 @@ Before the command's name, `--terms <file>` reads the private terms from that fi
 
 The kit lives in a virtual environment outside your repositories, and `kit install` writes the three hooks to run it; it never writes over a hook nor under a `core.hooksPath`. The identities list comes before the first commit, with your own name and e-mail, and the kit reads it from the index: the first commit holds it, and already goes through the hooks. A line that Git would write otherwise, as a name that ends in a comma, is refused, exit 4, and named by its number (decision 85). `kit status` says whether the three hooks are the kit's and would run.
 
-Then commit as usual. A commit holding a secret or a personal datum stops, and the kit names the place and the type, never the value: for a content, the file and the line. The README shows one: a file holding a planted token, committed in a home with no private terms list.
+Then commit as usual. A commit holding a secret or a personal datum stops, and the kit names the place and the type, never the value: for a content, the file and the line. The README shows one, of four files: three of them stop it, each on a line of its own, and the fourth, of invented data, passes.
 
 The commit exits 1. Before you publish, `kit repository` reads the whole history, every branch and tag.
 
 Give the message with `-m` or `-F`. From an editor, the commit-msg hook also reads the template's comment lines and, with `git commit -v`, the diff, so a value on a line you remove stops the commit too (decision 69; [the step P10b's outputs](method/P10b/notes-outputs.txt), 37).
 
-At the push of a new branch or of a new tag, the kit asks the push's destination what it already has, and reads what it lacks alone. When its last line asks for a `git fetch`, a branch of the destination has moved since your last one, and what it brought was read again: after a fetch, the next push reads less. A destination that keeps quiet is waited for 60 seconds; then, up to 1,000 commits, the whole history is read again, and past them the push stops, exit 4 (decision 182).
+At the push of a new branch or of a new tag, the kit asks the push's destination what it already has, and reads the commits that it lacks alone; a merge among them is read against its first parent, so that what it brings from the destination is read again. When its last line asks for a `git fetch`, a branch of the destination has moved since your last one, and what it brought was read again: after a fetch, the next push reads less. A destination that keeps quiet is waited for 60 seconds; then, up to 1,000 commits, the whole history is read again, and past them the push stops, exit 4 (decision 182).
 
 ## What it asks for
 
@@ -44,7 +44,7 @@ git clone --branch v1.1.0 <repository-url> privacy-kit-1.1.0
 ~/.privacy-kit/bin/kit --version
 ```
 
-This version stops shapes that v1.0.0 let by, so run `~/.privacy-kit/bin/kit repository` once in each repository before the next push, and read what it names. A few exceptions written under v1.0.0 stop being enough, since the excerpt that they lift is another now, and some are no longer needed, as one for `https://x-access-token:${GH_TOKEN}@github.com/...`: the release's note names both. If you joined the kit to a pre-push of your own by v1.0.0's page, delete that joined `pre-push`, not its `.mine`, and run [the block below](#beside-a-hook-you-already-have) again: the kit now goes first at the push.
+This version stops shapes that v1.0.0 let by, so run `~/.privacy-kit/bin/kit repository` once in each repository before the next push, and read what it names. A few exceptions written under v1.0.0 stop being enough, since the excerpt that they lift is another now, and some are no longer needed, as one for `https://x-access-token:${GH_TOKEN}@github.com/...`: the release's note names both. If you joined the kit to a pre-push of your own by this page as it stood before v1.1.0, delete that joined `pre-push`, not its `.mine`, and run [the block below](#beside-a-hook-you-already-have) again; in husky's `.husky/pre-push`, which is your own file, take out the kit's line alone, since husky's block skips a file that holds it, and then run that block again. The kit now goes first at the push.
 
 ## A repository that already has a history
 
@@ -61,7 +61,7 @@ mkdir -p .privacy-kit
 git add .privacy-kit/identities
 ```
 
-Read it before you commit it: it is the list of who may appear in your history, and `kit repository` prints it whole. Then `~/.privacy-kit/bin/kit repository` reads everything. Of each line that it prints, one of three things is true: it is a real secret, which you revoke at its vendor first, since the history keeps it; it is a false alarm, and gets [an exception](false-alarms.md), for whose sha256 the kit reads the version that the history holds; or it is a personal datum already published, which only a rewrite of the history takes out.
+Read it before you commit it: it is the list of who may appear in your history, and `kit repository` prints it whole. Then `~/.privacy-kit/bin/kit repository` reads everything. Each file in review, as an image, is one that it did not read: look at it yourself, and give it [a whole-file exception](false-alarms.md#a-whole-file). Of each finding, one of three things is true: it is a real secret, which you revoke at its vendor first, since the history keeps it; it is a false alarm, and gets [an exception](false-alarms.md), for whose sha256 the kit reads the version that the history holds; or it is a personal datum already published, which only a rewrite of the history takes out.
 
 ## Pull requests merged on GitHub
 
@@ -117,6 +117,8 @@ Then, in that file:
 Blue Heron
 word:Iris
 ```
+
+A `#` after a term, or quotes around it, are part of the term: a comment has a line of its own.
 
 A term is found wherever it stands as you wrote it, inside a longer word too, ignoring case and accents; and, as whole words, as a program or a file writes it: with one `_` or one `-` between its words, in a link, with an escape in an accent's place, or broken at a line's end. So `Blue Heron` finds `blue_heron` and `blue-heron`, and not `BlueHeron`, which asks for a line of its own ([what is not undone](not-caught.md#tokens-numbers-addresses-and-names)). `word:` before a term asks for the whole word, so `word:Iris` leaves `Irish` alone. A hit stops the commit or the push as `private_term`. The kit never prints the term it found, and no exception lifts one; but a file let through whole passes unread, its terms too, unless it is a PDF or a Git LFS pointer, which are searched first.
 

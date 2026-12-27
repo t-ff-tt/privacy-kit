@@ -302,7 +302,7 @@ def test_the_times_and_the_time_per_file(tmp_path):  # RM13
     text = call("generated", tmp_path, "times")
     rows = [line for line in str(text).splitlines() if line.startswith("| ") and not line.startswith("| Measure")]
     assert ("0.006 s a file" in text, "2.162 s, exit 3" in text, "a fabricated model" in text, "8 of 8" in text, len(rows),
-            "| the largest of the kit's own 435 files | 388,293 bytes | 1,048,576 bytes |" in rows,
+            "| the largest of the kit's own files | 388,293 bytes | 1,048,576 bytes |" in rows,
             "| the slowest search over the kit's own files, in one process | 0.201 s | 2 s |" in rows,
             "| a dense file, every line a formatted CPF, phone and address | 0.664 s, exit 1: blocked, 17,000 findings | 10 s |"
             in rows) == (True, True, True, True, 8, True, True, True)

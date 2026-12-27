@@ -46,7 +46,7 @@ git commit -m "The identities list"
 ~/.privacy-kit/bin/kit status
 ```
 
-Replace `<repository-url>` with this page's address. The first three commands install it, outside your repositories. The rest try it in an empty one, where an empty `.env` is refused.
+Replace `<repository-url>` with this page's address. The first three commands install it, outside your repositories. It is not on PyPI: the `privacy-kit` there is another project. The rest try it in an empty one, where an empty `.env` is refused.
 
 **In a repository of yours,** start at `mkdir`, with your own name and e-mail: that list keeps a personal address out of the history. `kit install` never writes over a hook you have. Before you publish, `~/.privacy-kit/bin/kit repository` reads the whole history. [How to update from v1.0.0, to start in a repository with a history, to merge pull requests on GitHub, and to run it in a CI](docs/usage.md).
 
@@ -59,7 +59,7 @@ Replace `<repository-url>` with this page's address. The first three commands in
 | **Your own words** | the terms of your private list, also as a program writes them: `blue_heron`, `S%C3%A3o`, `S\u00e3o` |
 | **Identities** | an author, a committer or a co-author who is not on the repository's list |
 
-It looks in contents, paths, messages, tags and branch names: at the commit, and again at the push, which sees everything that leaves. [Each shape, and the exit codes](docs/usage.md).
+At the commit it looks in contents, paths and messages; at the push, which sees everything that leaves, in tags and branch names too. [Each shape, and the exit codes](docs/usage.md).
 
 ## What it does not catch
 
@@ -68,7 +68,7 @@ It looks in contents, paths, messages, tags and branch names: at the commit, and
 - Tokens of any other vendor: a general scanner belongs beside it.
 - A commit and a push both made with `--no-verify`.
 
-[All <!-- n: limits -->78<!-- /n --> known limits](docs/not-caught.md). In <!-- n: classes-let-by -->11<!-- /n --> classes of them v1.0.0 stopped, and v1.1.0 lets by so as not to stop everyday code, such as words given to a command inside `$( )`.
+[All <!-- n: limits -->80<!-- /n --> known limits](docs/not-caught.md). In <!-- n: classes-let-by -->12<!-- /n --> classes of them v1.0.0 stopped, and v1.1.0 lets by so as not to stop everyday code, such as words given to a command inside `$( )`.
 
 **It also stops what it should not.** Of <!-- n: ordinary-lines -->300<!-- /n --> ordinary lines with no secret, written by an AI agent that never saw the code, it stopped <!-- n: ordinary-stopped -->6<!-- /n --> for nothing, and v1.0.0 <!-- n: ordinary-stopped-before -->7<!-- /n -->; the most common is a screen's text kept under a key such as `invalid_token`. In <!-- n: corpus-files -->15,734<!-- /n --> files of three public Python repositories, <!-- n: corpus-passwords -->539<!-- /n --> raised a password alarm, <!-- n: corpus-passwords-in-tests -->429<!-- /n --> of them in tests; nobody checked which were real. Of <!-- n: bare-ids -->100,000<!-- /n --> random numbers of 11 digits, <!-- n: bare-ids-read -->8.5%<!-- /n --> read as a phone or a CPF. [An exception for one excerpt](docs/false-alarms.md) lets one pass; a private term has none.
 
@@ -113,7 +113,7 @@ Code decides, by fixed rules. A person decides in three lists: who may commit, w
 
 **"Not read" is never "clean".** A file too big, binary or too slow to search, a PDF or a Git LFS pointer stops the commit until an exception names it. It costs a stop with no finding. It buys that nobody takes silence for safety, except where [the list](docs/not-caught.md) says so.
 
-**Where it slows down.** On <!-- n: machine -->a MacBook Air, Apple M4<!-- /n -->, a commit of ten files takes <!-- n: whole-commit -->0.61 s<!-- /n --> (<!-- n: whole-commit-before -->0.61 s<!-- /n --> on v1.0.0), and the hook, on a thousand files, <!-- n: time-thousand-files -->6.5 s<!-- /n --> (<!-- n: time-thousand-files-before -->6.8 s<!-- /n -->). A new branch's push reads only what its destination lacks: ten commits over a thousand take <!-- n: push-new -->0.72 s<!-- /n -->, against <!-- n: push-new-before -->41 s<!-- /n --> on v1.0.0. The whole history, by `kit repository`, takes <!-- n: time-history -->34 s<!-- /n --> for a thousand commits, and <!-- n: time-co-author -->44 s<!-- /n --> with a co-author in each. The kit uses the network for two things alone: to ask a push's destination what it has and, in a partial clone, to fetch what is missing.
+**Where it slows down.** On <!-- n: machine -->a MacBook Air, Apple M4<!-- /n -->, a commit of ten files takes <!-- n: whole-commit -->0.61 s<!-- /n --> (<!-- n: whole-commit-before -->0.61 s<!-- /n --> on v1.0.0), and the hook, on a thousand files, <!-- n: time-thousand-files -->6.5 s<!-- /n --> (<!-- n: time-thousand-files-before -->6.8 s<!-- /n -->). A new branch's push reads only the commits that its destination lacks: ten commits over <!-- n: push-over -->990<!-- /n --> take <!-- n: push-new -->0.72 s<!-- /n --> with no network between, against <!-- n: push-new-before -->41 s<!-- /n --> on v1.0.0. The whole history, by `kit repository`, takes <!-- n: time-history -->34 s<!-- /n --> for a thousand commits, and <!-- n: time-co-author -->44 s<!-- /n --> with a co-author in each. The kit uses the network for two things alone: to ask a push's destination what it has and, in a partial clone, to fetch what is missing.
 
 ## How it was measured
 

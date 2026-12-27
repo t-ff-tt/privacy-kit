@@ -1,0 +1,127 @@
+{
+ "checked": [
+  "Round: started 16:48:35 by `date`, last read 17:23:57; every run by `in` or `in-v1.0.0`; macOS, Git 2.54.0, Python 3.13.13, no network. All scripts are in {the folder}/work/ and draw their values as they run.",
+  "Item 1, install: the README's 13 commands as written on v1.1.0 (00_install.sh): all exit 0, last line `kit: the 3 hooks are active`, `kit 1.1.0`; an empty `.env` refused, exit 1, `[env_file]: in the path: env_file`.",
+  "Item 1, a day (t1_day.py): 60 steps on v1.1.0 and the same 60 on v1.0.0: first commit; a staged secret; commit -a; commit <path> both ways; --amend with a secret staged and with a value in the new message; -m and -F messages; a file staged in part, both ways; renamed and changed; add -N; a link to a home folder; a value in a file's name; .env.production; a binary; a PDF; 6 identity steps; a merge with a conflict, unresolved and resolved; a merge with none; a cherry-pick; a rebase; a file with a secret deleted; a linked worktree (3 steps); 20 push steps (new branch, nothing new, --force, --delete of a branch and of a tag, lightweight and annotated tags, a value in a tag's message, in a tag's name and in a branch's name, a tagger off the list, --tags, notes, --all, HEAD:refs/heads/x, --dry-run, --no-verify); kit status; kit repository. v1.1.0 did what the pages say in all 60. Between versions 58 the same; the 2 others are v1.1.0 stopping more (a PDF to review, a file in conflict named).",
+  "Item 1, the order of things and a team's remote (t5_order.py): 62 steps on both versions: kit install outside a repository, before the list, twice; a commit with no list and with the list not staged; kit commit, kit status and git commit from a subfolder; an identity at a domain anyone may own, its -s, its address in pyproject.toml (stops, as docs/usage.md says); a pull with a merge, with --rebase, fast-forward, each followed by a push; a second empty remote; a fresh clone; an exception by the page's command at the commit, the push, the message and kit repository. 60 the same on both versions.",
+  "Item 1, the update and the history (t6_update.py, in v1.0.0's home, whose folder was copied aside and put back, `kit 1.0.0` again): the update block as written, exit 0; `kit status` active with no new kit install; a secret stops; `kit repository` names a PDF committed under v1.0.0, exit 3; the joined block (run twice), the three try-yours commands (stop, stop, last line `1 name`), the take-out block (my hook back, .privacy-kit gone), the history block (4 people of 4 on the list, 0 malformed lines) and kit repository there (exit 1, the old commit's token). t9_trailers.sh: 13 messages on both versions, same results.",
+  "Item 1, not reached: the husky, ci, take-out-kit and take-out-terms blocks; a partial or shallow clone; submodules; a remote over the network; Linux; Git 2.36; GitHub's own merges.",
+  "Item 2, whole files (t2_files.py): 34 files, 670 lines: settings, application code, compose, a workflow, Terraform and tfvars, a chart's values and template, a Kubernetes secret, a notebook, a shell script, .env.example, a CSV of customers, a log, a SQL dump, two translations, .properties, appsettings.json, .npmrc, a Dockerfile, TypeScript, Java, Go, PHP, database.yml, a page, a service account's JSON, two key files, Ansible vars, three everyday files. Planted lines that must stop: v1.1.0 126 of 126, v1.0.0 120 of 126. Lines of forms that not-caught.md lists: 0 of 13 stopped on both. Clean lines stopped: v1.1.0 10 of 531, v1.0.0 15.",
+  "Item 2, around the line (t3_context.py): 1,188 files, 36 planted forms in a script, a YAML file, a Python file and a page, each under 29 contexts (a quote, a backtick, a `$(` or a `{{` left open, here-documents, comments, conflict markers, 300 lines before) and 4 shapes (CRLF, a byte order mark, a tab, 8 spaces): 1,188 of 1,188 stopped on both versions.",
+  "Item 2, everyday lines with no secret (t2b_everyday.py, 114 lines, one a file): v1.1.0 stops 16, v1.0.0 18. Command lines with a secret (t12_commands.py, 40 lines in a script, a workflow and a page, 120 files): v1.1.0 stops 79, v1.0.0 78; the 41 that pass on both are forms of not-caught.md (a value after a space, no quotes in a page, a literal in `$( )`).",
+  "Item 3, v1.0.0 stops and v1.1.0 does not: 0 of 126 planted lines, 0 of 1,188 context files, 0 of 120 command lines, 0 of 53 ways to write a private term (t8_terms.py: v1.1.0 finds 51, v1.0.0 20; the 2 that pass are listed), 0 of the 60 day steps, 0 of 25 steps of t7_more.py, and 1 of the 62 order steps: the push of a new branch whose history holds a secret that the destination already has (first doubt).",
+  "Item 4, a 'clean' of what was not read (t4_unread.py a and b, t7_more.py, t10_last.py, t11_closed.sh): 25 encodings and sizes with three planted values each, never exit 0 (UTF-16 and UTF-32, a NUL at the end, gzip, zip, over 1 MiB: review; Latin-1, cp1252, bytes that are no UTF-8, CR alone, one line of 900 kB, exactly 1 MiB, a NUL after 10 kB, a PDF's mark: findings); 20 texts built to stall a search: each 0.2 to 0.3 s, all blocked; 18 odd file names and one in Latin-1 bytes in the index alone: all read; files that .gitattributes calls binary or -diff, an ignored file added with -f, .privacy-kit/notes.txt, a new root on an orphan branch: all read; tags that name a blob or a tree: review, 'which the kit does not read'; a tag of a tag: the inner message read; a commit that only a detached HEAD reaches: read by kit repository; each hook with no git on its PATH: exit 4; 3,000 files with a token in 3: 3 named.",
+  "Item 4, the terms list (t4_unread.py c): 10 ways to write a term, all found; 18 broken lists (CRLF, a byte order mark, blanks before and after, Latin-1, UTF-16, empty, comments alone, a NUL, no last line end, decomposed accents, 100,000 letters, signs) and 3 absent ones: never exit 0 with the terms in the file; Latin-1, UTF-16, empty, NUL, a link to nowhere, a folder, absent: exit 3.",
+  "Item 4, a value printed (t4_unread.py d, 17 cases, plus every output of the other scripts, searched for each planted value): 0 printed by the kit. A term or a value in a folder's, a file's, a branch's or a tag's name, beside a finding, a review line or a sha256 line, shows as `[private_term]`, `[cpf]`, `[email]`; malformed identities, exceptions.json and config.toml are named by line or by entry, never quoted; kit repository hides values in an exception's path and reason; a destination's address with a token in it is not printed.",
+  "Item 5, the first page sentence by sentence: the opening example reproduced letter by letter (`customers.csv:2: cpf, email, phone`, `notes.md:3: private_term`, `settings.py:1: url_credentials`, `kit: blocked: 3 findings`), fixtures.csv passing; a PDF stops; 'never writes over a hook' (exit 4); the six vendors' tokens; private keys in four forms; each personal datum; the three written forms of a term; identities; tag and branch names; a commit of ten files 0.31 s here (page: 0.61 s); 78 items counted in docs/not-caught.md and 11 that end in 'v1.0.0 stopped it'. Contradicted by a run: 1 sentence (S-01). Not checked: the measured numbers (372, 44, 20, 300, 6, 7, 15,734, 539, 429, 100,000, 8.5%), the sentence on the network, the other times."
+ ],
+ "findings": [
+  {
+   "id": "S-01",
+   "severity": "medium",
+   "kind": "a sentence of the first page",
+   "blocks": true,
+   "problem": "A push refuses a merge for a file that its destination already has. The kit reads each commit that the destination lacks against its first parent (`--diff-merges=first-parent`, read/src/privacy_kit/gitindex.py:331), so what a merge's other parent brought counts as the merge's own. The run: a colleague with no kit pushes a file with `GH_TOKEN = \"<a token>\"` to main; I branch, commit one clean file, merge origin/main and push the new branch. The destination lacks 2 commits and holds the file's blob; the push exits 1 and names the merge commit with `legacy.py:1: password_assignment, token`. The same work rebased passes, exit 0. Nothing in my own commits lifts it: only an exception or a rebase. It needs a finding with no exception at the destination (a colleague, a browser commit, a merged pull request), so it never shows where `kit repository` is clean. docs/usage.md:30 ('reads what it lacks alone') and docs/not-caught.md:83 ('is not read again') say the same as the first page. In t5_order.py the plain `git pull` then `git push` on main is refused the same way on both versions.",
+   "script": "{the folder}/work/f1_merge_reads_again.sh",
+   "v1.1.0": "push of the new branch with the merge: exit 1, `<merge commit> legacy.py:1: password_assignment, token`; the same branch rebased: exit 0, `kit: clean: 1 commit, 1 file, 0 tags, 1 name`",
+   "v1.0.0": "exit 1 at both pushes, naming the colleague's commit: it reads a new branch's whole history",
+   "page": "README.md:116: \"A new branch's push reads only what its destination lacks: ten commits over a thousand take <!-- n: push-new -->0.72 s<!-- /n -->, against <!-- n: push-new-before -->41 s<!-- /n --> on v1.0.0.\"",
+   "new_text": "A new branch's push reads only the commits that its destination lacks, and a merge among them against its first parent, so what that merge brings from the destination is read again: ten commits over a thousand take <!-- n: push-new -->0.72 s<!-- /n -->, against <!-- n: push-new-before -->41 s<!-- /n --> on v1.0.0."
+  },
+  {
+   "id": "S-02",
+   "severity": "medium",
+   "kind": "grave 4",
+   "blocks": true,
+   "problem": "In a shell script or a YAML file, a path right after `$PWD:` stops as a password: `PWD` ends as the key `pwd`, the `:` reads as its sign, and a path of 8 characters or more as its value. Refused, each with no secret: `docker run --rm -v $PWD:/workspace ...` in deploy.sh, in .gitlab-ci.yml and in a workflow's `run:`; `-v \"$PWD:/workspace\"`; `-v $PWD:/usr/src/app`; `export PATH=$PWD:/usr/local/bin:$PATH`; `export PYTHONPATH=$PWD:/opt/lib/python`; `- $PWD:/var/www/html` in docker-compose.yml. The same cause refuses a file's path given to a variable named as a key: `KUBE_TOKEN=/var/run/secrets/kubernetes.io/serviceaccount/token`, `HTPASSWD=/etc/nginx/.htpasswd`. `${PWD}:`, `$(pwd):`, `$PWD:/app`, a Makefile and a page pass. Neither docs/false-alarms.md nor docs/not-caught.md names it (0 lines with `$PWD`). v1.0.0 refuses the same 10 lines, so the tag adds no refusal. The way out works: an exception of type password_assignment for the path alone, `/workspace`, exit 0 (f4_template_default.py, its last lines).",
+   "script": "{the folder}/work/f2_path_after_key.sh",
+   "v1.1.0": "exit 1, `password_assignment`, on each of 10 lines; exit 0 on the 4 written another way",
+   "v1.0.0": "the same: exit 1 on the same 10, exit 0 on the same 4",
+   "page": "none",
+   "new_text": "If the code stays, an item for docs/false-alarms.md: **A path right after `$PWD:`, or after a variable named as a key, in a shell script or a YAML file**, as `docker run -v $PWD:/workspace`, `export PATH=$PWD:/usr/local/bin:$PATH` or `KUBE_TOKEN=/var/run/secrets/kubernetes.io/serviceaccount/token`: `PWD` ends as a key, and the path is read as its password. The way out: `${PWD}` or `$(pwd)`, which pass; or an exception for the path, its sha256 from `printf '%s' '/workspace' | shasum -a 256`, of type `password_assignment`."
+  },
+  {
+   "id": "S-03",
+   "severity": "medium",
+   "kind": "the rest",
+   "blocks": false,
+   "problem": "A phone, a CPF or a CNPJ passes when its hyphen or its space is the one that a document or a web page writes: an en dash (U+2013), a non-breaking hyphen (U+2011) or a minus sign (U+2212) in the hyphen's place, and, for a phone, a no-break space (U+00A0) after its area code. 10 of 13 forms exit 0; the 3 with the keyboard's hyphen stop. Both versions the same, so no loss. docs/not-caught.md names a dot and a carrier's prefix for a phone and a partial format for a CPF, and not these signs.",
+   "script": "{the folder}/work/f3_document_signs.py",
+   "v1.1.0": "exit 0, `clean: 1 file`, on 10 forms; exit 1 (`phone`, `cpf`, `cnpj_numeric`) on the 3 usual ones",
+   "v1.0.0": "the same 10 and 3",
+   "page": "none",
+   "new_text": "For docs/not-caught.md, under 'Tokens, numbers, addresses and names': - A phone, a CPF or a CNPJ whose hyphen is another sign than the keyboard's, as an en dash, a non-breaking hyphen or a minus sign, and a phone with a no-break space after its area code: a document or a web page writes them so."
+  },
+  {
+   "id": "S-04",
+   "severity": "medium",
+   "kind": "the rest",
+   "blocks": false,
+   "problem": "A value that a tool encrypted, after a password's key, stops as a password: SOPS's `db_password: ENC[AES256_GCM,data:...,iv:...,tag:...,type:str]`, a sealed secret's `password: AgB...`, Jasypt's `password: ENC(...)` in application.yml and in .properties. Whoever commits ciphertexts on purpose is refused at each one, and each new encryption changes the excerpt. docs/false-alarms.md has no line for it (0 lines with `ENC[`, SOPS, sealed or Jasypt). The way out works: an exception for the value, whole (t7_more.py: exit 0). A SOPS file named `.env.enc` stops by its path, as `env_file`. Both versions the same.",
+   "script": "{the folder}/work/t2b_everyday.py",
+   "v1.1.0": "exit 1, `password_assignment`, on 6 lines of 4 files; `.env.enc`: exit 1, `in the path: env_file`",
+   "v1.0.0": "the same",
+   "page": "none",
+   "new_text": "For docs/false-alarms.md: **A value that a tool encrypted, after a password's key**, as SOPS's `ENC[AES256_GCM,data:...]`, a sealed secret's or Jasypt's `ENC(...)`: the kit cannot tell a ciphertext from a password. The way out: an exception for the value, whole, one more each time the tool encrypts it again."
+  },
+  {
+   "id": "S-05",
+   "severity": "low",
+   "kind": "the rest",
+   "blocks": false,
+   "problem": "Four more everyday shapes with no secret that stop and that docs/false-alarms.md does not name as written: Ansible's `update_password: on_create` in a playbook (the page names it only inside a template's expression); a workflow's service container, `POSTGRES_PASSWORD: postgres` or `POSTGRES_PASSWORD: password`, which is a password by the kit's own promise and a throwaway one; Alembic's own first line, `sqlalchemy.url = <a driver's address with user and pass in its two fields>` in alembic.ini, as `url_credentials` (the page names `user` and `password` in a README or a .env.example); and a commented default, `;secret_key = <text>`, in an .ini. Both versions the same.",
+   "script": "{the folder}/work/t2b_everyday.py",
+   "v1.1.0": "exit 1 on each: `password_assignment` on 4 lines, `url_credentials` on 1",
+   "v1.0.0": "the same",
+   "page": "none",
+   "new_text": "For docs/false-alarms.md, in the item 'A name of 8 characters or more that a template's expression gives to a password's key': 'and, with no template, an option's name after a key, as Ansible's `update_password: on_create`'; in the item 'An address in an example': 'or `user` and `pass`, as the first line of an alembic.ini'."
+  },
+  {
+   "id": "S-06",
+   "severity": "low",
+   "kind": "the rest",
+   "blocks": false,
+   "problem": "A `.env.<name>` file with no secret, as `.env.test`, is refused by its path, as the first page says, and no page says how to let one pass: the paragraph of docs/false-alarms.md that lists each type's excerpt has none for `env_file`. By trial, an exception of type `env_file` whose sha256 is that of the file's name works for a file at the top of the repository (exit 0); for one in a folder it was not run. The refusal prints `[env_file]` in the name's place, so two such files in one folder print the same line.",
+   "script": "{the folder}/work/t7_more.py",
+   "v1.1.0": "`.env.test`: exit 1, `[env_file]: in the path: env_file`; with `{\"type\": \"env_file\", \"sha256\": <of the name>}`: exit 0",
+   "v1.0.0": "the same",
+   "page": "none",
+   "new_text": "For docs/false-alarms.md, in the sentence that lists the excerpts: 'a `.env` file's name, for the type `env_file`' (to be validated for a file inside a folder)."
+  },
+  {
+   "id": "S-07",
+   "severity": "low",
+   "kind": "the rest",
+   "blocks": false,
+   "problem": "In the private terms list, a term with a comment after it on its line (`<term>  # the client`) or between quotes is taken whole, marks and all, and the term itself then passes in silence: of three terms in the probe file, 2 are found. docs/usage.md says only that a line that starts with `#` is a comment. Every other broken list either found the three terms or ended in review.",
+   "script": "{the folder}/work/t4_unread.py",
+   "v1.1.0": "exit 1 with 2 findings of 3, for a list with a comment after the term and for one with the term between quotes (run it with the argument c)",
+   "v1.0.0": "not run on v1.0.0",
+   "page": "none",
+   "new_text": "For docs/usage.md, after the list's example: 'A `#` after a term, or quotes around it, are part of the term: a comment has a line of its own.'"
+  },
+  {
+   "id": "S-08",
+   "severity": "low",
+   "kind": "the rest",
+   "blocks": false,
+   "problem": "The default password of a template's expression passes in a file named `.j2` or `.tpl` when the expression has no quotes around it: `db_password: {{ db_password | default('<literal>') }}` and `{{ .Values.dbPassword | default \"<literal>\" | quote }}` exit 0 in config.yml.j2, app.conf.j2 and secret.tpl, and stop in secret.yaml and all.yml; with quotes around the expression they stop in all five. docs/not-caught.md:14 names `.j2` and `.tpl` for 'a password with no quotes', and here the literal has quotes while its expression has none: the line could say so. No loss: v1.0.0 passes every one of these, in every file.",
+   "script": "{the folder}/work/f4_template_default.py",
+   "v1.1.0": "2 forms pass (exit 0) in the 3 files named .j2 or .tpl and stop (exit 1) in the .yaml and the .yml; the 2 forms with quotes around the expression stop in all 5",
+   "v1.0.0": "all 4 forms with an expression pass in all 5 files",
+   "page": "none",
+   "new_text": "For docs/not-caught.md:14, after 'a template's `.j2` or `.tpl`': 'where a default inside an expression with no quotes around it passes too, as `{{ db_password | default('...') }}`'."
+  }
+ ],
+ "doubts": [
+  "A class that v1.0.0 stopped and that no line marks so: at the push of a new branch, v1.0.0 reads the whole history and stops for a secret in a commit that the destination already has (t5_order.py, 'a new branch from main, pushed': exit 1, 3 findings), and v1.1.0 does not (exit 0). It is the design that README.md:116 announces, and nothing new leaves; but docs/not-caught.md:83 does not end in 'v1.0.0 stopped it'. If the README's 11 is meant to count every such class, this is a twelfth; if the destination having it settles it, nothing changes. The owner's call.",
+  "Whether S-02 is 'everyday' enough to change frozen code is the owner's call. I marked it grave 4 because `docker run -v $PWD:/workspace` and `export PATH=$PWD:...` are lines of CI scripts and compose files, and no list names them; against it: v1.0.0 refuses the same lines, an exception for the path lifts it, and a line on docs/false-alarms.md would make it known. S-04 I left in the rest, since it reaches only who commits ciphertexts; the same criterion could call it grave 4.",
+  "S-01 blocks by the letter (a first-page sentence that a run contradicts), and the page's text can mend it with no change of code. As a refusal it needs a finding with no exception at the destination, a state in which `kit repository` already fails; whether that is everyday use is the owner's call.",
+  "GitHub's reading of a `Co-authored-by:` line that Git does not take for a trailer (after a text in the same paragraph, before a blank line and another trailer, or indented): the kit passes the three at example.com (t9_trailers.sh, exit 0), and with a real address the e-mail rule stops the message. Whether GitHub credits such a line as a co-author: to be validated, there was no network.",
+  "README.md:57, 'a password given to a key, in code, a configuration file, a template or a connection string': in a page, `export DB_PASSWORD=<literal>` with no quotes passes on both versions (t12_commands.py, docs/runbook.md), as docs/not-caught.md lists. The cell is exact; a newcomer may read a page's code block as code, and the first page's four bullets do not name it. No run contradicts the sentence.",
+  "S-06 rests on my memory that some frameworks ask for `.env.production` or `.env.test` to be committed: to be validated at their own pages before it enters any text.",
+  "Two of my leak marks were not the kit's: Git's own warning quoted a planted address when I filled a `.gitattributes` with planted text, and one two-digit piece of a number matched inside a sha256. Neither is a finding.",
+  "The exit codes of the hooks were read through `git commit` and `git push`, which show 1 for any refusal; the kit's own 3 and 4 were read where I called `kit` directly (scan, repository, the hooks by hand).",
+  "Not reached, so nothing here speaks for it: a real remote over the network and the 60-second wait; a partial or a shallow clone; submodules; two processes in one worktree; Linux; Git 2.36; the husky and ci blocks; a search slow enough to pass 2 s (none of 20 traps did); the README's measured numbers."
+ ]
+}

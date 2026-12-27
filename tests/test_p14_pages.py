@@ -148,6 +148,10 @@ def test_the_two_versions_beside_each_other(two):  # decision 163, its note
         "| a push of ten commits, as a new branch over 990 more | 0.67 s | 0.72 s |", "| the whole history of a thousand commits | 42 s | 42 s |", "| the same, a co-author in each message | 50 s | 50 s |"]
 
 
+def test_what_the_timed_push_stood_on(two):  # the README says over how many commits, by the times' own output
+    assert call("number", two, "push-over") == "990"
+
+
 def test_the_ordinary_lines_by_class(two):  # decision 191: both versions, the largest class first; and what does hold a secret's value, apart
     assert (call("generated", two, "ordinary").splitlines()[2:], call("number", two, "ordinary-stopped"), call("number", two, "ordinary-right")) == (["| a label | 12 | 14 |", "| a rule | 6 | 6 |", "| **in all** | 18 | 20 |"], "20", "1")
 

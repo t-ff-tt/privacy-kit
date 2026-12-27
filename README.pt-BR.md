@@ -1,6 +1,6 @@
 # Privacy kit
 
-<!-- translated from README.md, whose own words have the sha256 5303c7b486b7078dcadbcd907a466cb8e29e323d5ce814d508d10d03111461e6 -->
+<!-- translated from README.md, whose own words have the sha256 f62cfb181bcb02ab9eeae84fc76bbd17f00c6aec0d305ca6d3380048839fab9f -->
 
 [English](README.md) | **Português** (links em inglês)
 
@@ -48,7 +48,7 @@ git commit -m "The identities list"
 ~/.privacy-kit/bin/kit status
 ```
 
-Troque `<repository-url>` pelo endereço desta página. Os três primeiros comandos instalam o kit, fora dos seus repositórios. Os outros o experimentam num repositório vazio, onde um `.env` vazio é recusado.
+Troque `<repository-url>` pelo endereço desta página. Os três primeiros comandos instalam o kit, fora dos seus repositórios. Ele não está no PyPI: o `privacy-kit` de lá é outro projeto. Os outros o experimentam num repositório vazio, onde um `.env` vazio é recusado.
 
 **Num repositório seu,** comece no `mkdir`, com o seu nome e o seu e-mail: essa lista mantém um endereço pessoal fora da história. O `kit install` nunca escreve por cima de um hook que você já tenha. Antes de publicar, `~/.privacy-kit/bin/kit repository` lê a história inteira. [Como atualizar da v1.0.0, começar num repositório com história, juntar pull requests no GitHub e rodar o kit num CI](docs/usage.md).
 
@@ -61,7 +61,7 @@ Troque `<repository-url>` pelo endereço desta página. Os três primeiros coman
 | **As suas palavras** | os termos da sua lista privada, também do jeito que um programa os escreve: `blue_heron`, `S%C3%A3o`, `S\u00e3o` |
 | **Identidades** | um autor, um committer ou um coautor que não esteja na lista do repositório |
 
-Ele procura no conteúdo, nos caminhos, nas mensagens, nas tags e nos nomes de branch: no commit e, de novo, no push, que vê tudo o que sai. [Cada forma, e os códigos de saída](docs/usage.md).
+No commit, ele procura no conteúdo, nos caminhos e nas mensagens; no push, que vê tudo o que sai, também nas tags e nos nomes de branch. [Cada forma, e os códigos de saída](docs/usage.md).
 
 ## O que ele não pega
 
@@ -70,7 +70,7 @@ Ele procura no conteúdo, nos caminhos, nas mensagens, nas tags e nos nomes de b
 - Tokens de qualquer outro fornecedor: um varredor geral cabe ao lado dele.
 - Um commit e um push feitos, os dois, com `--no-verify`.
 
-[Os <!-- n: limits -->78<!-- /n --> limites conhecidos](docs/not-caught.md). Em <!-- n: classes-let-by -->11<!-- /n --> classes deles a v1.0.0 barrava, e a v1.1.0 deixa passar para não parar o código de todo dia, como palavras dadas a um comando dentro de `$( )`.
+[Os <!-- n: limits -->80<!-- /n --> limites conhecidos](docs/not-caught.md). Em <!-- n: classes-let-by -->12<!-- /n --> classes deles a v1.0.0 barrava, e a v1.1.0 deixa passar para não parar o código de todo dia, como palavras dadas a um comando dentro de `$( )`.
 
 **Ele também barra o que não devia.** De <!-- n: ordinary-lines -->300<!-- /n --> linhas comuns, sem segredo, escritas por um agente de IA que nunca viu o código, ele barrou <!-- n: ordinary-stopped -->6<!-- /n --> à toa, e a v1.0.0, <!-- n: ordinary-stopped-before -->7<!-- /n -->; o caso mais comum é um texto de tela guardado numa chave como `invalid_token`. Em <!-- n: corpus-files-pt -->15.734<!-- /n --> arquivos de três repositórios públicos de Python, <!-- n: corpus-passwords -->539<!-- /n --> deram alarme de senha, <!-- n: corpus-passwords-in-tests -->429<!-- /n --> deles em testes; ninguém conferiu quais eram de verdade. De <!-- n: bare-ids-pt -->100.000<!-- /n --> números sorteados de 11 dígitos, <!-- n: bare-ids-read-pt -->8,5%<!-- /n --> foram lidos como telefone ou CPF. [Uma exceção para um trecho](docs/false-alarms.md) deixa passar; um termo privado não tem exceção.
 
@@ -115,7 +115,7 @@ O código decide, por regras fixas. Uma pessoa decide em três listas: quem pode
 
 **“Não lido” nunca é “limpo”.** Um arquivo grande demais, binário ou lento demais para procurar, um PDF ou um ponteiro do Git LFS param o commit até uma exceção dizer o nome dele. O preço é uma parada sem achado; o ganho, que ninguém toma o silêncio por segurança, fora os casos que [a lista](docs/not-caught.md) diz.
 
-**Onde ele fica lento.** Em <!-- n: machine-pt -->um MacBook Air, Apple M4<!-- /n -->, um commit de dez arquivos leva <!-- n: whole-commit-pt -->0,61 s<!-- /n --> (<!-- n: whole-commit-before-pt -->0,61 s<!-- /n --> na v1.0.0), e o hook, com mil arquivos, <!-- n: time-thousand-files-pt -->6,5 s<!-- /n --> (<!-- n: time-thousand-files-before-pt -->6,8 s<!-- /n -->). O push de um branch novo lê só o que falta no destino: dez commits em cima de mil levam <!-- n: push-new-pt -->0,72 s<!-- /n -->, contra <!-- n: push-new-before-pt -->41 s<!-- /n --> na v1.0.0. A história inteira, pelo `kit repository`, leva <!-- n: time-history-pt -->34 s<!-- /n --> para mil commits, e <!-- n: time-co-author-pt -->44 s<!-- /n --> com um coautor em cada um. Ele usa a rede só para duas coisas: perguntar ao destino de um push o que ele já tem e, num clone parcial, buscar o que falta.
+**Onde ele fica lento.** Em <!-- n: machine-pt -->um MacBook Air, Apple M4<!-- /n -->, um commit de dez arquivos leva <!-- n: whole-commit-pt -->0,61 s<!-- /n --> (<!-- n: whole-commit-before-pt -->0,61 s<!-- /n --> na v1.0.0), e o hook, com mil arquivos, <!-- n: time-thousand-files-pt -->6,5 s<!-- /n --> (<!-- n: time-thousand-files-before-pt -->6,8 s<!-- /n -->). O push de um branch novo lê só os commits que faltam no destino: dez commits em cima de <!-- n: push-over -->990<!-- /n --> levam <!-- n: push-new-pt -->0,72 s<!-- /n --> sem rede no meio, contra <!-- n: push-new-before-pt -->41 s<!-- /n --> na v1.0.0. A história inteira, pelo `kit repository`, leva <!-- n: time-history-pt -->34 s<!-- /n --> para mil commits, e <!-- n: time-co-author-pt -->44 s<!-- /n --> com um coautor em cada um. Ele usa a rede só para duas coisas: perguntar ao destino de um push o que ele já tem e, num clone parcial, buscar o que falta.
 
 ## Como foi medido
 
