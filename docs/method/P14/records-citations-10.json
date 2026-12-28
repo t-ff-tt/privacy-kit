@@ -1,0 +1,262 @@
+{
+ "citations": [
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6487,
+   "excerpt": "passed 3004 of the 3004 collected; the tree still: yes (81639fb51138aa9f); 499 s"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6504,
+   "excerpt": "the commit recorded beside the venv: 757427396856894c1cb80d9b4bee69c296397da4"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6523,
+   "excerpt": "timing: 12 measures; within their limits: 12"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6518,
+   "excerpt": "a history of 1000 commits, a co-author in each: 54.384 s, exit 0; limit 60 s: within"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6646,
+   "excerpt": "proof exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6671,
+   "excerpt": "session checks: all pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6694,
+   "excerpt": "passed 3004 of the 3004 collected; the tree still: yes (81639fb51138aa9f); 482 s"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6909,
+   "excerpt": "ci_steps: tools/ci.sh passed"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6939,
+   "excerpt": "passed 3002 of the 3004 collected, 2 skipped, as many as an older Git cannot be asked; the tree still: yes (35fb2ccf32985ca9); 311 s"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6957,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6964,
+   "excerpt": "kit: clean: 22 commits, 205 files, 0 tags, 1 name"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6973,
+   "excerpt": "tools/mutants.py --reasons over the step's mutants and over every one whose case reads a page, 23 groups: 152 judged; 152 at an assertion of its own case; the groups' exits: {'0': 23}"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6976,
+   "excerpt": "the None-check: exit 0; functions rewritten: 552; tests run: 3004; tests still passing: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 6993,
+   "excerpt": "no_red: 61 tests new or changed since the base; with no red: 3; with no mutant: 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7242,
+   "excerpt": "judged: every line is one that the owner approved; held 22, not 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7269,
+   "excerpt": "the step's own diff: +2047 -387 outside docs/; the sum of its commits' 2088; src/ +1"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7283,
+   "excerpt": "the tree's own facts: 4 of 4 as the pages say"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7294,
+   "excerpt": "the largest file of the tree: docs/method/P10/notes-outputs.txt, 591179 bytes; the table of the times says 591179: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7304,
+   "excerpt": "the history: 59.3 s of 60, exit 3, ['kit: review: 999 places']: within; with its making, 70 s"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7311,
+   "excerpt": "kit: clean: 22 commits, 205 files, 0 tags, 1 name"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7319,
+   "excerpt": "push exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7330,
+   "excerpt": "the remote's refs 5; expected 5; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7337,
+   "excerpt": "7574273 on v1.1.0-candidate: the run 52198027507: success; 4 jobs"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7362,
+   "excerpt": "the scan: clean but for the classes decision 148 accepts, both planted ones as expected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7373,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7389,
+   "excerpt": "the tag v1.1.0: object b89ea3f74c1848360bfe64f9be1353836add4cdd; points 9, not so 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7432,
+   "excerpt": "the clean clone by v1.1.0, local: both READMEs pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7450,
+   "excerpt": "the checks before publishing: every one holds"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7461,
+   "excerpt": "push exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7470,
+   "excerpt": "push exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7483,
+   "excerpt": "the remote's refs 7; expected 7; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7490,
+   "excerpt": "GitHub, of the tag v1.1.0, the object b89ea3f, on 7574273: verified yes, reason valid"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7497,
+   "excerpt": "7574273 on v1.1.0: the run 52204433933: success; 4 jobs"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7508,
+   "excerpt": "7574273 on main: the run 52204463005: success; 4 jobs"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7544,
+   "excerpt": "the scan: clean but for the classes decision 148 accepts, both planted ones as expected"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7555,
+   "excerpt": "the runs counted against the scanned: the same"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7563,
+   "excerpt": "gh release create exit 0; read back: its tag, its title and its text as given, published; the tag after it: the object given: as asked"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7604,
+   "excerpt": "the clean clone by v1.1.0, url: both READMEs pass"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7611,
+   "excerpt": "the repository's own line: 271 characters, its source's 271; the same as its source: yes; topics 9; public: yes"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7622,
+   "excerpt": "remove exit 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7634,
+   "excerpt": "the remote's refs 6; expected 6; problems 0"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7641,
+   "excerpt": "the main session of P14, its first session, claude-opus-5-6: 836 answers, 459,341,669 tokens, of them output 1,380,528 and read again from the cache 453,527,942; 153.77 dollars at the list prices"
+  },
+  {
+   "type": "repository",
+   "file": "docs/method/P14/notes-outputs.txt",
+   "line": 7648,
+   "excerpt": "the main session of P14, its second session, claude-opus-5-6: 107 answers, 44,289,224 tokens, of them output 188,594 and read again from the cache 43,065,711; 20.66 dollars at the list prices"
+  }
+ ]
+}

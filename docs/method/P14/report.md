@@ -1,6 +1,6 @@
 # P14's report: the freeze, the measures, the README of one minute, and v1.1.0
 
-*Written against [its expectation](../expectations/P14.md), number by number. No time typed (decision 110). P14, the last step of v1.1: its size is counted from `6374f1f`. Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named. Its readers, its pinned kit, its acceptance and the way out come after, each in a section of its own.*
+*Written against [its expectation](../expectations/P14.md), number by number. No time typed (decision 110). P14, the last step of v1.1: its size is counted from `6374f1f`. Each number cites [its outputs](notes-outputs.txt) by section, unless another record is named. Its readers, its pinned kit, its acceptance, the way out and the cost come after, each in a section of its own.*
 
 ## The result
 
@@ -63,6 +63,32 @@ A checker, on Claude Opus 5.6, and a skeptic, on Claude Fable 5.2, at the same t
 **What they change is words, and one row of a table.** Two sentences of the README said more than the kit does; one class of what v1.0.0 stopped had no line in the public list, and another no such words; and this session had counted the ten mutants five and five, where they are six and four. Nothing asks for the code: four needless refusals more, the same on v1.0.0, are said and wait. The README's 990 is a number that its tool reads now, with a test and a mutant of its own (62). Every form that a page says now ran on both versions, in the names that people write: 180 forms and 34 ways out (61).
 
 **Two people of the owner's read the README too,** from outside the field, one in Portuguese and the other in English, and answered the owner aloud: both understood what the kit does, a gate that stops certain data from leaking, but not all, and said that the page says so. What held them was the project's name, which stays. No sentence changes.
+
+## The new pinned kit
+
+By decision 48, once the last whole list's commit was in, the suite whole on it (3,004 tests, 77): the wheel of `ab5ecb4`, the pin before, kept (78); `7574273` pinned, the commit that the tag holds (79); the times through the pinned Python, 12 of 12 within their limits: the push of ten commits 0.546 s and 0.567 s, of 3 and 5, the co-author's history 54.384 s of 60 and a whole `git commit` 0.662 s of 1 (80); the proof through its own hooks, in a throwaway clone (81); and the session's checks with the two arguments of the next one, that commit and the freeze's sha256 (82).
+
+## Its acceptance
+
+- **Once, on `7574273`, the commit that the tag holds:** the suite, 3,004 of 3,004, on this machine's Git, 2.54.0, and Python 3.13 (83); again whole in the CI's steps, in a clone, on the CI's Git, 2.56.1, and its newest Python, 3.15.3 (84; decision 184); and again on Git 2.36.0, the oldest that the kit asks for, 3,002 of 3,004, the two others skipped, as said (85; decision 191).
+- **The step's tests:** the None-check, 3,004 judged and 0 passing; 61 tests new or changed, 3 of them with no red, each by its mutants (89); 152 mutants, every one of the step and every one whose case reads a page, 152 dead at an assertion of their own case and 0 at the fall that they declare (88); and the check of deleted tests, each line one that the owner approved (91).
+- **What goes out:** the checks before publishing, each one (86), and the dry run of the push (87); the planted and the clean sets, as expected (90); what the pages say of the tree itself, the same on it (93 and 94); and the step's size, 2,047 lines of 2,250 (92).
+- **The narrowest time, alone on the machine:** the history with a new image in each commit, 59.3 s of 60, where P13c had 54.4, and its two pushes, 0.515 s of 3 and 0.558 s of 5 (95). The code is P13c's but for the version's line; the repository's own files, which that history is made of, are 700, from 662, and the machine came from the acceptance's other runs: which of the two it was is not measured. It is within its limit, and past the 57 s that [STATUS.md](../../STATUS.md) gives as the trigger of the history read on several cores: the trigger is met, and that item waits for the next version.
+
+## The way out
+
+Each piece by the owner's word at that moment, and secret scanning's alerts counted by the owner before each push: 0 open and 0 closed.
+
+- **The branch.** `7574273` went up on `v1.1.0-candidate`, by a piece of its own and through the kit's own pre-push alone: 22 commits, 205 files, 0 tags, 1 name, clean (96); the remote's refs as expected (97); its CI green, four systems of four (98), each on Git 2.56.1, its suite 3,004 passed (99); and the 45 runs' logs scanned, clean but for the classes decision 148 accepts (100 and 101).
+- **The tag.** `v1.1.0`, on `7574273`, signed by the owner with the owner's key: its commit, its message, its tagger and its signature as given, 9 points of 9 (102). Before it went up, the clean clone by it from this disk, with no network, by both READMEs (103), and the checks before publishing once more, on the repository with it (104).
+- **The two pushes.** The tag alone (105), and right after it the main branch, by `push_close.sh` of decision 97's sha256 (106); the refs as expected (107), and GitHub's own answer of the tag's signature, verified (108); the two runs that they opened green, four systems of four each (109 to 112); and the 47 runs' logs scanned (113 and 114).
+- **The release,** made by its tag with `--verify-tag` and read back as given (115); and the clean clone by the real address, with no login, by both READMEs (116).
+- **The "About",** set by the owner and read back (117); and the branch taken out, the refs as expected (118 and 119).
+- **These records** go up in one last push, of `docs/` alone, by the owner's word too; what it answers stays in the session notes, since no step comes after it to carry it.
+
+## What it cost
+
+At the list prices: its two sessions, on Claude Opus 5.6, 153.77 and 20.66 dollars, the second up to these records, 836 and 107 answers, most of their tokens read again from the cache (120 and 121); the writer of the ordinary lines, 2.01 ([its launch](writer-launch.txt)); and its two readers, 9.94 and 13.14 ([the checker's launch](checker-launch.txt); [the skeptic's](skeptic-launch.txt)): in all 199.52 dollars.
 
 ## The mutants, commit by commit
 

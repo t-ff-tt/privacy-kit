@@ -1614,6 +1614,7 @@
 - When it is closed, and what would reopen it: closed when v1.1.0 is published; a step past its ceiling comes back to the owner.
 - **Note of 2026-12-24, no time typed (the owner, at P12's close): v1.1.0 goes out only if it is better than v1.0.0, and that is proved before the tag, at P14.** On the same sets it stops at least what v1.0.0 stops, in each type: the reserve's 372 cases, no longer blind, and the 257 planted. Its false alarms keep to the limits already written. What v1.0.0 stops and v1.1.0 lets through is said by its name and by its number, in the release's note and in [not-caught.md](not-caught.md), and the README says that this trade exists. If the first or the second fails, the tag does not go out, and the question goes to the owner.
 - **Note of 2026-12-25, no time typed (decision 183; the owner): one step more, P13c, after P13b and before P14,** for the password's shapes that no list named; [PLAN.md](PLAN.md), 3, has its row.
+- **Note of 2026-12-27, no time typed (at v1.1.0's publication): closed.** v1.1.0 stops at least what v1.0.0 stops, in each type, on the reserve's 372 cases and on the 257 planted ([method/P14/notes-outputs.txt](method/P14/notes-outputs.txt), 23 and 39); each limit of its false alarms held (41); what it lets by and v1.0.0 stops is 12 classes, each by its name in [not-caught.md](not-caught.md) and counted in the release's note and in both READMEs. The tag is on `7574273`.
 
 <a id="decision-164"></a>
 
@@ -1751,6 +1752,7 @@
 - What was discarded, and why: code for any of the four, as a command that names the exceptions no longer used, which nobody rehearsed; an exception for a commit already published.
 - What is lost: whoever has a long history goes on writing one exception for each finding.
 - When it is closed: when the four texts are in, and the CI runs both pages' blocks green.
+- **Note of 2026-12-27, no time typed (at v1.1.0's publication): closed.** The four texts are in [usage.md](usage.md), and the CI runs both pages' command blocks, green on its four systems, on the commit that the tag holds ([method/P14/notes-outputs.txt](method/P14/notes-outputs.txt), 109).
 
 <a id="decision-177"></a>
 
@@ -1881,6 +1883,7 @@
 - What was discarded, and why: every finding of the reviewer's mended now, R-02, R-05 and R-06 written and passing on a copy, by the same why; and none of them said.
 - What is lost: the four defects that wait go out in v1.1.0, each known and written.
 - When it is closed, and what would reopen it: closed with v1.1.0's publication. A finding of one of the four kinds changes the code still, and comes to the owner.
+- **Note of 2026-12-27, no time typed (at v1.1.0's publication): closed.** Of what was found after P13b, the code changed only at P13c, for what was grave (decision 190); at P14, nothing of it. The defects that wait go out known and written: R-02, R-05, R-06 and R-07 of P13b, and the needless refusals that [false-alarms.md](false-alarms.md) says.
 
 <a id="decision-189"></a>
 
@@ -1932,6 +1935,7 @@
 - When it is closed, and what would reopen it: closed when v1.1.0 is published. A case that v1.0.0 stops and v1.1.0 does not, a limit or the ceiling passed, or a finding that asks for `src/`, comes back to the owner.
 - **Note of 2026-12-27, no time typed (at P14's whole list): the why, which this record left out.** What v1.1 mends reaches nobody before its tag, and a tag is never undone: so each thing that it makes final was asked first, with its price, and [the expectation](method/expectations/P14.md) gives the why of each beside what it changes.
 - **Note of 2026-12-27, no time typed (the owner): the two people have read, one in Portuguese and the other in English.** From outside the field, both answered the owner aloud: they understood what the kit does, a gate that stops certain data from leaking, but not all, and said that the page says so. What held them was the project's name, which stays. No sentence changes.
+- **Note of 2026-12-27, no time typed (at v1.1.0's publication): closed.** The way out went by the order given: the branch, its CI, the signed tag, the main branch right after it, the release, the "About" and the branch out, each by the owner's word ([method/P14/notes-outputs.txt](method/P14/notes-outputs.txt), 96 to 119).
 
 <a id="decision-192"></a>
 
@@ -1945,3 +1949,4 @@
 - What is lost: v1.1.0 goes out with those refusals.
 - When it is closed, and what would reopen it: closed when v1.1.0 is published; a report of one of those refusals, or the first change of code after the tag.
 - **Note of 2026-12-27, no time typed (the owner): the 3 files with `$PWD:` are of two projects, and not of one.** Counted again, file by file ([method/P14/notes-outputs.txt](method/P14/notes-outputs.txt), 68): two are workflows of expo, and one of scikit-learn. The first count had taken a lot's own folder for a project. The why stands, 3 files in 14,903.
+- **Note of 2026-12-27, no time typed (at v1.1.0's publication): closed.** v1.1.0 is out with those refusals said, each with its way out; they open the next version's list ([STATUS.md](STATUS.md)).
